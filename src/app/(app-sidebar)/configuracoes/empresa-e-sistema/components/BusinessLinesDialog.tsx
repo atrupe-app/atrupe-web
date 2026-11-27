@@ -10,7 +10,7 @@
 // worksWithRental), mas só entram aqui quando as telas delas existirem: o
 // que não está pronto não aparece.
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { IconArrowRight } from '@tabler/icons-react'
@@ -27,18 +27,24 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
+import { Input } from '@/components/ui/input'
 import { getItem, updateItemNew } from '@/actions/_cruds'
 import { useRefreshCompanySession } from '@/hooks/useRefreshCompanySession'
 import { usePlanErrorToast } from '@/hooks/usePlanErrorToast'
 
-type BusinessLines = {
+type Lines = {
   worksWithQuickPrint: boolean
   worksWithOffset: boolean
   worksWithRental: boolean
 }
+type BusinessLines = Lines & {
+  // O padrão da gráfica (antes era do setor): vazio = o do sistema
+  printBleedMm: number | null
+  printSetupSheets: number | null
+}
 
 const LINES: {
-  key: keyof BusinessLines
+  key: keyof Lines
   title: string
   description: string
 }[] = [
@@ -67,8 +73,43 @@ export function BusinessLinesDialog() {
     },
     enabled: open,
   })
+  const [bleed, setBleed] = useState('')
+  const [setup, setSetup] = useState('')
+  useEffect(() => {
+    if (!data) return
+    setBleed(data.printBleedMm === null ? '' : String(data.printBleedMm))
+    setSetup(
+      data.printSetupSheets === null ? '' : String(data.printSetupSheets),
+    )
+  }, [data])
 
-  const change = async (key: keyof BusinessLines, value: boolean) => {
+  const numberOrNull = (value: string) =>
+    value.trim() === '' ? null : Number(value.replace(',', '.'))
+  const printChanged =
+    !!data &&
+    (numberOrNull(bleed) !== data.printBleedMm ||
+      numberOrNull(setup) !== data.printSetupSheets)
+
+  const savePrint = async () => {
+    setSaving('print')
+    const res = await updateItemNew({
+      route: '/company/business-lines',
+      data: {
+        printBleedMm: numberOrNull(bleed),
+        printSetupSheets: numberOrNull(setup),
+      },
+    })
+    setSaving(null)
+    if (!res.success) {
+      notifyActionError(res)
+      return
+    }
+    queryClient.setQueryData(QUERY_KEY, res.data)
+    queryClient.invalidateQueries({ queryKey: ['print-settings'] })
+    toast.success('Padrão da gráfica salvo')
+  }
+
+  const change = async (key: keyof Lines, value: boolean) => {
     setSaving(key)
     const res = await updateItemNew({
       route: '/company/business-lines',
@@ -124,6 +165,59 @@ export function BusinessLinesDialog() {
               />
             </label>
           ))}
+          {data?.worksWithQuickPrint && (
+            <div className="space-y-3 rounded-lg border border-gray-200 p-4">
+              <div>
+                <p className="text-sm font-semibold text-gray-800">
+                  Padrão da gráfica
+                </p>
+                <p className="text-sm text-gray">
+                  A sangria e as folhas de acerto que valem na contagem de
+                  folhas. O produto e o item do orçamento podem trocar. Vazio,
+                  vale a sangria de 2 mm por lado e nenhuma folha de acerto.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-end gap-4">
+                <div className="flex-[1_0_150px] space-y-1.5">
+                  <label htmlFor="print-bleed" className="text-sm font-medium">
+                    Sangria por lado (mm)
+                  </label>
+                  <Input
+                    id="print-bleed"
+                    type="number"
+                    min={0}
+                    max={20}
+                    step="0.5"
+                    placeholder="2"
+                    value={bleed}
+                    onChange={(event) => setBleed(event.target.value)}
+                  />
+                </div>
+                <div className="flex-[1_0_150px] space-y-1.5">
+                  <label htmlFor="print-setup" className="text-sm font-medium">
+                    Folhas de acerto por trabalho
+                  </label>
+                  <Input
+                    id="print-setup"
+                    type="number"
+                    min={0}
+                    step="1"
+                    placeholder="0"
+                    value={setup}
+                    onChange={(event) => setSetup(event.target.value)}
+                  />
+                </div>
+                <Button
+                  type="button"
+                  variant="neutralOutline"
+                  onClick={savePrint}
+                  disabled={!printChanged || saving === 'print'}
+                >
+                  Salvar padrão
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogBody>
         <DialogFooter>
           <Button type="button" onClick={() => setOpen(false)}>

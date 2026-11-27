@@ -26,8 +26,6 @@ import { IconComponent } from '@/components/common/Icon'
 import { FormInput } from '@/components/common/form/FormInput'
 import { FormSelect, SelectBasic } from '@/components/common/form/FormSelect'
 import { CheckboxBasic } from '@/components/common/form/FormCheckbox'
-import { Checkbox } from '@/components/ui/checkbox'
-import { PRODUCTIONS } from '@/consts/productions'
 
 // Icons
 import { IconCircleCheck } from '@tabler/icons-react'
@@ -97,9 +95,6 @@ const saleUnitOptions = [
 
 type SaleUnit = NonNullable<ListSectorDataType['saleUnit']>
 
-// O que o setor produz que imprime em folha: ganha sangria e folhas de acerto
-const SHEET_PRODUCTIONS = ['grafica_rapida', 'offset']
-
 const moneyText = (cents?: number | null) =>
   cents === null || cents === undefined ? '' : String(cents / 100)
 const centsOrNull = (value: string) => {
@@ -121,29 +116,9 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
   const [saleUnit, setSaleUnit] = useState<SaleUnit>('HOUR')
   const [hourCost, setHourCost] = useState('')
   const [hourSale, setHourSale] = useState('')
-  // Gráfica rápida (GR-1.1, 12/11/2026): o padrão do setor para a contagem
-  // de folhas. Vazio = o do sistema (2 mm, nenhuma folha de acerto)
-  const [bleedMm, setBleedMm] = useState('')
-  const [setupSheets, setSetupSheets] = useState('')
-  // O que o setor produz (PS-1; Maicol, 23/11/2026)
-  const [productions, setProductions] = useState<string[]>([])
-  // Só o setor que imprime em folha (gráfica rápida ou offset) tem sangria e
-  // folhas de acerto; o que já tem o padrão gravado continua mostrando
-  // (Maicol, 27/11/2026: aparecia em todo setor)
-  const printing =
-    hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER) &&
-    (productions.some((key) => SHEET_PRODUCTIONS.includes(key)) ||
-      rowData?.bleedMm != null ||
-      rowData?.setupSheets != null)
-
   useEffect(() => {
     if (!open) return
-    setBleedMm(rowData?.bleedMm == null ? '' : String(rowData.bleedMm))
-    setSetupSheets(
-      rowData?.setupSheets == null ? '' : String(rowData.setupSheets),
-    )
     setSaleUnit(rowData?.saleUnit || 'HOUR')
-    setProductions(rowData?.productions || [])
     setHourCost(moneyText(rowData?.hourCost))
     setHourSale(moneyText(rowData?.hourSale))
   }, [open, rowData])
@@ -183,16 +158,7 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
         saleUnit?: SaleUnit
         hourCost?: number | null
         hourSale?: number | null
-        bleedMm?: number | null
-        setupSheets?: number | null
-        productions?: string[]
       } = { ...data }
-      if (printing) {
-        const bleed = bleedMm.trim() === '' ? null : Number(bleedMm)
-        const setup = setupSheets.trim() === '' ? null : Number(setupSheets)
-        if (bleed !== (rowData?.bleedMm ?? null)) body.bleedMm = bleed
-        if (setup !== (rowData?.setupSheets ?? null)) body.setupSheets = setup
-      }
       // Vai só o que mudou: gravar custo ou venda da hora pede a permissão
       // de valores
       if (composition) {
@@ -205,10 +171,6 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
           if (cost !== (rowData?.hourCost ?? null)) body.hourCost = cost
           if (sale !== (rowData?.hourSale ?? null)) body.hourSale = sale
         }
-      }
-      const before = [...(rowData?.productions || [])].sort().join(',')
-      if ([...productions].sort().join(',') !== before) {
-        body.productions = productions
       }
       if (color !== initialColor) {
         const padrao = sectorDefaultColor({ name: data.name, icon: data.icon })
@@ -396,90 +358,6 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                   )}
                 </div>
               )}
-              {printing && (
-                <div className="w-full space-y-3 rounded-lg border border-gray-200 p-3">
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <p className="text-sm font-medium">Impressão</p>
-                      <InfoHint title="Impressão do setor">
-                        <p>
-                          A sangria e as folhas de acerto que valem para os
-                          produtos deste setor na contagem de folhas.
-                        </p>
-                        <p>
-                          O produto e o item do orçamento podem trocar. Vazio,
-                          vale a sangria de 2 mm por lado e nenhuma folha de
-                          acerto.
-                        </p>
-                      </InfoHint>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-4">
-                    <div className="flex-[1_0_160px] space-y-1.5">
-                      <label
-                        htmlFor="sector-bleed"
-                        className="text-sm font-medium"
-                      >
-                        Sangria por lado (mm)
-                      </label>
-                      <Input
-                        id="sector-bleed"
-                        type="number"
-                        min={0}
-                        max={20}
-                        step="0.5"
-                        placeholder="2"
-                        value={bleedMm}
-                        onChange={(event) => setBleedMm(event.target.value)}
-                      />
-                    </div>
-                    <div className="flex-[1_0_160px] space-y-1.5">
-                      <label
-                        htmlFor="sector-setup-sheets"
-                        className="text-sm font-medium"
-                      >
-                        Folhas de acerto por trabalho
-                      </label>
-                      <Input
-                        id="sector-setup-sheets"
-                        type="number"
-                        min={0}
-                        step="1"
-                        placeholder="0"
-                        value={setupSheets}
-                        onChange={(event) => setSetupSheets(event.target.value)}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-              {/* O que o setor produz (PS-1): as produções ligadas à mão,
-                  conforme a empresa quer controlar */}
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-gray-800">
-                  O que este setor produz
-                </p>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {PRODUCTIONS.map((item) => (
-                    <label
-                      key={item.key}
-                      className="flex items-center gap-2 text-sm text-gray-800"
-                    >
-                      <Checkbox
-                        checked={productions.includes(item.key)}
-                        onCheckedChange={(checked) =>
-                          setProductions((current) =>
-                            checked
-                              ? [...current, item.key]
-                              : current.filter((key) => key !== item.key),
-                          )
-                        }
-                      />
-                      {item.label}
-                    </label>
-                  ))}
-                </div>
-              </div>
             </form>
           </Form>
         </DialogBody>

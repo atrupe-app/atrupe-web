@@ -21446,5 +21446,25 @@
   "67b70fe26b": {
     "es": "Activa la gráfica si tu empresa imprime en hoja. Lo que queda desactivado no aparece en los registros.",
     "en": "Turn on the print shop if your company prints on sheets. What stays off does not show in the registers."
+  },
+  "c2363859d1": {
+    "es": "Estándar de la gráfica guardado",
+    "en": "Print shop default saved"
+  },
+  "6c12938b4a": {
+    "es": "Estándar de la gráfica",
+    "en": "Print shop default"
+  },
+  "6ad5d05065": {
+    "es": "La sangría y las hojas de ajuste que valen en el conteo de hojas. El producto y el ítem de la cotización pueden cambiarlas. Vacío, vale la sangría de 2 mm por lado y ninguna hoja de ajuste.",
+    "en": "The bleed and the setup sheets used in the sheet count. The product and the quote item can change them. Empty, the bleed is 2 mm per side and there are no setup sheets."
+  },
+  "02df41508b": {
+    "es": "Guardar estándar",
+    "en": "Save default"
+  },
+  "f14b6bbfcb": {
+    "es": "El papel viene de la variación del producto. Deja el campo vacío para usar el estándar de la empresa, en Configuración › Empresa y sistema.",
+    "en": "The paper comes from the product variation. Leave the field empty to use the company default, in Settings › Company and system."
   }
 }

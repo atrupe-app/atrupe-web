@@ -33,7 +33,7 @@ import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 const SOURCE_TEXT = {
   ITEM: 'ajustada neste item',
   PRODUCT: 'do produto',
-  SECTOR: 'padrão do setor',
+  COMPANY: 'padrão da empresa',
   DEFAULT: 'padrão do sistema',
   // O item vendido pela composição do PRO (18/11/2026)
   COMPOSITION: 'da composição',

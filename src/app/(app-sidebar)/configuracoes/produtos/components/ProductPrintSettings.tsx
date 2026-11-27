@@ -2,7 +2,7 @@
 
 // A impressão do produto na gráfica rápida (LITE, 12/11/2026), com Papéis no
 // plano: a sangria por lado (GR-1.1) e as folhas de acerto que o orçamento
-// usa para contar as folhas. Vazias, valem as do setor; a tela diz o valor
+// usa para contar as folhas. Vazias, valem as da empresa; a tela diz o valor
 // em uso e de onde ele vem. O papel vem da variação. Grava por ação (botão
 // Salvar), depois que o produto existe.
 
@@ -47,18 +47,18 @@ export function ProductPrintSettings({ productId }: { productId: string }) {
 
   if (isLoading || !settings) return null
 
-  const sectorBleed = settings.sector.bleedMm
-  const sectorSetup = settings.sector.setupSheets
+  const companyBleed = settings.company.bleedMm
+  const companySetup = settings.company.setupSheets
   const bleedHint =
     bleed.trim() === ''
-      ? sectorBleed !== null
-        ? `Vazio: vale a do setor, ${sectorBleed} mm por lado.`
+      ? companyBleed !== null
+        ? `Vazio: vale a da empresa, ${companyBleed} mm por lado.`
         : 'Vazio: vale o padrão do sistema, 2 mm por lado.'
       : `Vale ${bleed} mm por lado, deste produto.`
   const setupHint =
     setup.trim() === ''
-      ? sectorSetup
-        ? `Vazio: vale a do setor, ${sectorSetup} por trabalho.`
+      ? companySetup
+        ? `Vazio: vale a da empresa, ${companySetup} por trabalho.`
         : 'Vazio: nenhuma.'
       : `${setup} por trabalho, deste produto.`
 
@@ -97,7 +97,7 @@ export function ProductPrintSettings({ productId }: { productId: string }) {
           </p>
           <p>
             O papel vem da variação do produto. Deixe o campo vazio para usar o
-            valor do setor.
+            padrão da empresa, em Configurações › Empresa e sistema.
           </p>
         </InfoHint>
       </div>
@@ -113,7 +113,7 @@ export function ProductPrintSettings({ productId }: { productId: string }) {
             min={0}
             max={20}
             step="0.5"
-            placeholder={String(sectorBleed ?? 2)}
+            placeholder={String(companyBleed ?? 2)}
             value={bleed}
             onChange={(event) => setBleed(event.target.value)}
           />
@@ -128,7 +128,7 @@ export function ProductPrintSettings({ productId }: { productId: string }) {
             type="number"
             min={0}
             step="1"
-            placeholder={String(sectorSetup ?? 0)}
+            placeholder={String(companySetup ?? 0)}
             value={setup}
             onChange={(event) => setSetup(event.target.value)}
           />

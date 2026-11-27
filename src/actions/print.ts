@@ -12,15 +12,15 @@ import { getItem, putItemNew, createItemNew } from '@/actions/_cruds'
 export type BleedSource =
   | 'ITEM'
   | 'PRODUCT'
-  | 'SECTOR'
+  | 'COMPANY'
   | 'DEFAULT'
   | 'COMPOSITION'
 
 export type PrintSettings = {
-  // Nulo = herda do setor
+  // Nulo = herda da empresa (o padrão da gráfica)
   bleedMm: number | null
   setupSheets: number | null
-  sector: { bleedMm: number | null; setupSheets: number | null }
+  company: { bleedMm: number | null; setupSheets: number | null }
   effective: {
     bleedMm: number
     bleedSource: BleedSource
