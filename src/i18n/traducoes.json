@@ -21478,5 +21478,29 @@
   "e5bc5f8de5": {
     "es": "Ya organicé los sectores",
     "en": "I have set up the departments"
+  },
+  "69bda99db3": {
+    "es": "Impreso en hoja: el producto gana papel, sangría, hojas de ajuste y el conteo de hojas.",
+    "en": "Printed on sheets: the product gets paper, bleed, setup sheets and the sheet count."
+  },
+  "0c5788f4f5": {
+    "es": "El producto común de la comunicación visual, sin papel.",
+    "en": "The regular signage product, with no paper."
+  },
+  "779b4ac4b8": {
+    "es": "Tipo definido en {valor} productos",
+    "en": "Type set on {valor} products"
+  },
+  "d7ffac3465": {
+    "es": "Definir el tipo de los productos",
+    "en": "Set the product type"
+  },
+  "836c30199b": {
+    "es": "Vale para los {valor} productos marcados. Lo que tenía el tipo anterior queda guardado, y las cotizaciones ya hechas no cambian. Los productos tercerizados siguen como están.",
+    "en": "Applies to the {valor} checked products. What the old type had is kept, and quotes already made do not change. Outsourced products stay as they are."
+  },
+  "abb9947f57": {
+    "es": "Definir tipo",
+    "en": "Set type"
   }
 }

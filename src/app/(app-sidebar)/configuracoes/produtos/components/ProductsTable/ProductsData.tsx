@@ -10,6 +10,7 @@ import { NewProduct, NewProductTriggerButton } from '../NewProduct'
 import { DuplicateProductButton } from '../DuplicateProductButton'
 import { ProductFiscalDataDialog } from '../ProductFiscalData'
 import { BulkNcmDialog } from '../ProductFiscalData/BulkNcmDialog'
+import { BulkTypeDialog } from '../BulkTypeDialog'
 import { TablePagination } from '@/components/common/TablePagination'
 import { FilteredDataEmpty } from '@/components/common/TableEmptyState'
 import { PermissionGate } from '@/components/common/PermissionGate'
@@ -85,6 +86,13 @@ export function ProductsData({ searchParams, tabs }: Props) {
   const showNcmColumn = hasFiscalModule()
   const canConfigureFiscalData =
     showNcmColumn && hasAllPermissions(['nota_fiscal:config:edit'])
+  // Definir o tipo de vários produtos (27/11/2026): só para quem tem a
+  // gráfica, que é o único tipo além do Padrão que se escolhe em lote
+  const canBulkType =
+    hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER) &&
+    hasAllPermissions(['product_settings:products:edit'])
+  // A caixa de marcar aparece para qualquer das duas ações em lote
+  const canSelect = canConfigureFiscalData || canBulkType
 
   const status =
     tabs?.find((tab) => tab.tab === searchParams.status)?.value || ''
@@ -176,7 +184,7 @@ export function ProductsData({ searchParams, tabs }: Props) {
 
   return (
     <>
-      {canConfigureFiscalData && selectedIds.length > 0 && (
+      {canSelect && selectedIds.length > 0 && (
         <div className="space-y-2 border-b border-gray-100 bg-brand-50 px-6 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm font-medium text-gray-700">
@@ -202,18 +210,31 @@ export function ProductsData({ searchParams, tabs }: Props) {
               >
                 Limpar seleção
               </Button>
-              <Button
-                type="button"
-                size="sm"
-                RightIcon={IconReceiptTax}
-                onClick={() => setOpenDialog('bulk-ncm')}
-              >
-                Alterar NCM
-              </Button>
+              {/* O tipo vale só para os marcados, não para "todos da lista" */}
+              {canBulkType && !selecionouTodos && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="neutralOutline"
+                  onClick={() => setOpenDialog('bulk-type')}
+                >
+                  Definir tipo
+                </Button>
+              )}
+              {canConfigureFiscalData && (
+                <Button
+                  type="button"
+                  size="sm"
+                  RightIcon={IconReceiptTax}
+                  onClick={() => setOpenDialog('bulk-ncm')}
+                >
+                  Alterar NCM
+                </Button>
+              )}
             </div>
           </div>
 
-          {podeSelecionarTodos && (
+          {canConfigureFiscalData && podeSelecionarTodos && (
             <p className="text-xs text-gray-600">
               {selecionouTodos ? (
                 <>
@@ -249,7 +270,7 @@ export function ProductsData({ searchParams, tabs }: Props) {
             <Table>
               <TableHeader>
                 <TableRow className="bg-gray-50">
-                  {canConfigureFiscalData && (
+                  {canSelect && (
                     <TableHead className="w-10">
                       <Checkbox
                         aria-label="Selecionar todos os produtos desta página"
@@ -278,7 +299,7 @@ export function ProductsData({ searchParams, tabs }: Props) {
                   <TableSkeletonRows
                     cols={
                       3 +
-                      Number(canConfigureFiscalData) +
+                      Number(canSelect) +
                       Number(showNcmColumn) +
                       Number(canSeeValues)
                     }
@@ -287,7 +308,7 @@ export function ProductsData({ searchParams, tabs }: Props) {
                   products.map((product) => (
                     <Fragment key={product?.id}>
                       <TableRow>
-                        {canConfigureFiscalData && (
+                        {canSelect && (
                           <TableCell className="w-10">
                             <Checkbox
                               aria-label={`Selecionar ${product?.name}`}
@@ -427,7 +448,7 @@ export function ProductsData({ searchParams, tabs }: Props) {
                             key={variation.id}
                             className="bg-gray-50/60 hover:bg-gray-50/60"
                           >
-                            {canConfigureFiscalData && <TableCell />}
+                            {canSelect && <TableCell />}
                             <TableCell>
                               <div className="flex items-center gap-2 pl-4 text-sm text-gray-700">
                                 <span
@@ -522,6 +543,14 @@ export function ProductsData({ searchParams, tabs }: Props) {
             setSelectedProductName('')
           }
         }}
+      />
+      <BulkTypeDialog
+        open={openDialog === 'bulk-type'}
+        productIds={selectedIds}
+        onOpenChange={(open) => {
+          if (!open) setOpenDialog('')
+        }}
+        onApplied={limparSelecao}
       />
       <BulkNcmDialog
         open={openDialog === 'bulk-ncm'}
