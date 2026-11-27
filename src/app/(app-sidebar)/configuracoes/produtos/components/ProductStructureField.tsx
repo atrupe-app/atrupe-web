@@ -101,14 +101,11 @@ function KeptNotice({
 export function ProductStructureField({
   saved,
   sheetAvailable,
-  locked,
 }: {
   // A estrutura gravada, na edição: avisa o que fica guardado na troca
   saved?: ProductStructure
   // Gráfica e offset abrem a configuração de Papéis do plano
   sheetAvailable: boolean
-  // O produto já entrou num orçamento: o tipo não muda (25/11/2026)
-  locked?: boolean
 }) {
   const { watch, setValue } = useFormContext<NewProductsFormType>()
   const current = watch('structure') || 'STANDARD'
@@ -138,10 +135,8 @@ export function ProductStructureField({
             Padrão.
           </p>
           <p>
-            Dá para trocar o tipo enquanto o produto não entrou em nenhum
-            orçamento; o que o tipo antigo tinha fica guardado e volta se ele
-            voltar. Depois de usado, o tipo não muda: duplique o produto ou
-            inative este e cadastre um novo.
+            Dá para trocar o tipo quando quiser: o que o tipo antigo tinha fica
+            guardado e volta se ele voltar. Os orçamentos já feitos não mudam.
           </p>
         </InfoHint>
       </legend>
@@ -152,7 +147,7 @@ export function ProductStructureField({
       >
         {options.map(({ value, label, description, Icon, soon }) => {
           const checked = current === value
-          const disabled = (!!soon || !!locked) && saved !== value
+          const disabled = !!soon && saved !== value
           return (
             <button
               key={value}
@@ -201,14 +196,7 @@ export function ProductStructureField({
           )
         })}
       </div>
-      {locked ? (
-        <p className="text-xs text-gray">
-          Este produto já foi usado em orçamento, e o tipo dele não muda. Para
-          outro tipo, duplique o produto ou inative este e cadastre um novo.
-        </p>
-      ) : (
-        saved && <KeptNotice from={saved} to={current} />
-      )}
+      {saved && <KeptNotice from={saved} to={current} />}
     </fieldset>
   )
 }

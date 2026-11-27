@@ -21378,5 +21378,9 @@
   "656fd7ea99": {
     "es": "por mes. El cálculo no descuenta el material de cada trabajo.",
     "en": "per month. The calculation does not deduct the material of each job."
+  },
+  "68c8c48591": {
+    "es": "Puedes cambiar el tipo cuando quieras: lo que tenía el tipo anterior queda guardado y vuelve si el tipo vuelve. Las cotizaciones ya hechas no cambian.",
+    "en": "You can change the type whenever you want: what the old type had is kept and comes back if you switch back. Quotes already made do not change."
   }
 }
