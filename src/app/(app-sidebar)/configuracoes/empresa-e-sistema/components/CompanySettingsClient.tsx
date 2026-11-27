@@ -4,6 +4,7 @@ import { useSession } from 'next-auth/react'
 
 // Components
 import { CompanyInfo } from '../components/CompanyInfo'
+import { BusinessLinesDialog } from '../components/BusinessLinesDialog'
 
 // Hooks / Consts
 import { FEATURES } from '@/consts/features'
@@ -17,6 +18,7 @@ import type { CompanySettingsType } from '../../components/CompanySettingsList'
 import {
   IconRuler2,
   IconBuilding,
+  IconPrinter,
   IconCalendarTime,
   IconFileDollar,
   IconUserShield,
@@ -68,6 +70,20 @@ export function CompanySettingsClient() {
                 description:
                   'O espaço dos arquivos da empresa: o que ocupa, as O.S. que mais ocupam e a limpeza.',
                 link: `${defaultPath}/armazenamento`,
+              },
+            ]
+          : []),
+        // Gráfica e locação são ligadas na empresa, fora dos setores (Maicol,
+        // 27/11/2026). Do LITE em diante: no START o produto é sempre simples
+        ...(hasFeature(FEATURES.PRODUCTS.PRODUCT_PRODUCTION_STAGES)
+          ? [
+              {
+                title: 'O que a empresa faz',
+                icon: IconPrinter,
+                description:
+                  'Ligue a gráfica se a sua empresa imprime em folha. O que fica desligado não aparece nos cadastros.',
+                cta: <BusinessLinesDialog />,
+                permission: 'company_settings:company:edit',
               },
             ]
           : []),

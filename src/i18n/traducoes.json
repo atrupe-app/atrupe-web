@@ -21426,5 +21426,25 @@
   "178ed8dbc3": {
     "es": "Inactivar sector",
     "en": "Deactivate department"
+  },
+  "8633585223": {
+    "es": "Impresión en hoja: tarjeta de presentación, volante, impresión A4. Habilita el registro de Papeles y el tipo Gráfica en el producto, con papel, sangría, hojas de ajuste y el conteo de hojas.",
+    "en": "Sheet printing: business cards, flyers, A4 prints. Enables the Papers register and the Print shop product type, with paper, bleed, setup sheets and the sheet count."
+  },
+  "9d67287c65": {
+    "es": "Qué hace tu empresa",
+    "en": "What your company does"
+  },
+  "3b13c32233": {
+    "es": "Activa solo aquello con lo que tu empresa trabaja. Lo que quede desactivado no aparece en los registros ni en el menú, y nada de lo ya registrado se borra: vuelve a aparecer cuando lo actives de nuevo.",
+    "en": "Turn on only what your company works with. What stays off does not show in the registers or in the menu, and nothing already registered is deleted: it shows again when you turn it back on."
+  },
+  "c45e80bb9a": {
+    "es": "Qué hace la empresa",
+    "en": "What the company does"
+  },
+  "67b70fe26b": {
+    "es": "Activa la gráfica si tu empresa imprime en hoja. Lo que queda desactivado no aparece en los registros.",
+    "en": "Turn on the print shop if your company prints on sheets. What stays off does not show in the registers."
   }
 }

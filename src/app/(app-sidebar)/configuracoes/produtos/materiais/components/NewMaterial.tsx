@@ -47,6 +47,8 @@ import {
 import { assetUnitOptions } from '@/consts/assets'
 import { sheetFormatObj, sheetFormatOptions } from '@/consts/papers'
 import { useSector } from '@/hooks/queries/useSector'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 
 // Third-party
 import { toast } from 'sonner'
@@ -193,6 +195,8 @@ export function NewMaterialModal({
   // O papel (Papéis, GR-0): gramatura, formato da folha e área útil. Sem
   // formato, a folha é só uma chapa (ACM, PS). O padrão preenche a medida
   const [grammage, setGrammage] = useState(text(material?.grammage))
+  const { hasFeature } = usePlanFeatures()
+  const hasPaper = hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER)
   const [sheetFormat, setSheetFormat] = useState<SheetFormat | ''>(
     material?.sheetFormat || '',
   )
@@ -517,37 +521,44 @@ export function NewMaterialModal({
                 )}
                 {shape === 'SHEET' && (
                   <>
-                    <div className="grid grid-cols-2 gap-3">
-                      <SelectBasic
-                        name="sheet-format"
-                        label="Formato da folha (papel)"
-                        options={[
-                          { value: '', label: 'Não é papel' },
-                          ...sheetFormatOptions,
-                        ]}
-                        value={sheetFormat}
-                        onChange={(value) =>
-                          pickFormat((value ?? '') as SheetFormat | '')
-                        }
-                      />
-                      <div className="space-y-1.5">
-                        <label
-                          htmlFor="adv-grammage"
-                          className="text-sm font-medium"
-                        >
-                          Gramatura (g/m²)
-                        </label>
-                        <Input
-                          id="adv-grammage"
-                          type="number"
-                          min={1}
-                          step={1}
-                          disabled={!sheetFormat}
-                          value={grammage}
-                          onChange={(event) => setGrammage(event.target.value)}
+                    {/* O papel só para quem trabalha com gráfica (Maicol,
+                        27/11/2026): a chapa de ACM não pergunta formato de
+                        papel nem gramatura */}
+                    {hasPaper && (
+                      <div className="grid grid-cols-2 gap-3">
+                        <SelectBasic
+                          name="sheet-format"
+                          label="Formato da folha (papel)"
+                          options={[
+                            { value: '', label: 'Não é papel' },
+                            ...sheetFormatOptions,
+                          ]}
+                          value={sheetFormat}
+                          onChange={(value) =>
+                            pickFormat((value ?? '') as SheetFormat | '')
+                          }
                         />
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor="adv-grammage"
+                            className="text-sm font-medium"
+                          >
+                            Gramatura (g/m²)
+                          </label>
+                          <Input
+                            id="adv-grammage"
+                            type="number"
+                            min={1}
+                            step={1}
+                            disabled={!sheetFormat}
+                            value={grammage}
+                            onChange={(event) =>
+                              setGrammage(event.target.value)
+                            }
+                          />
+                        </div>
                       </div>
-                    </div>
+                    )}
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
                         <label htmlFor="adv-w" className="text-sm font-medium">
