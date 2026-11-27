@@ -27,6 +27,7 @@ export interface SectorPdfSector {
   name: string
   icon: string
   value: number
+  isActive?: boolean
 }
 
 export interface SectorReportPdfData {

@@ -3,6 +3,7 @@
 import { useQuery } from '@tanstack/react-query'
 
 // UI
+import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 
@@ -40,6 +41,7 @@ function SectorCard({ sector }: { sector: SectorResult }) {
           className="text-gray-600"
         />
         <span className="font-semibold text-gray-900">{sector.name}</span>
+        {sector.isActive === false && <Badge variant="neutral">Inativo</Badge>}
       </div>
       <Separator />
       <div className="flex items-center justify-between mt-8">

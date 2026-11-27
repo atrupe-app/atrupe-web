@@ -5,6 +5,8 @@ export interface SectorResult {
   name: string
   icon: string
   value: number
+  // Setor inativado depois da venda: aparece quando teve venda no período
+  isActive?: boolean
   isGeneral?: boolean
 }
 

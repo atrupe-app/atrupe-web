@@ -12,7 +12,10 @@ export function generateSectorExcel(data: SectorReportPdfData) {
 
   // Sector rows
   data.sectors.forEach((sector) => {
-    rows.push([sector.name, sector.value])
+    rows.push([
+      sector.isActive === false ? `${sector.name} (inativo)` : sector.name,
+      sector.value,
+    ])
   })
 
   // Total row

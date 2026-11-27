@@ -109,7 +109,9 @@ export function SectorReportPdf({ data }: Props) {
   const renderSector = (sector: SectorPdfSector) => (
     <View key={sector.id} style={styles.tableRow} wrap={false}>
       <View style={styles.colSector}>
-        <Text style={styles.cellText}>{sector.name}</Text>
+        <Text style={styles.cellText}>
+          {sector.isActive === false ? `${sector.name} (inativo)` : sector.name}
+        </Text>
       </View>
       <View style={styles.colValue}>
         <Text style={styles.cellValue}>
