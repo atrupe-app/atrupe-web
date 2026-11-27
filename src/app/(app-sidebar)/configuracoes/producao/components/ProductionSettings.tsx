@@ -38,6 +38,7 @@ import {
 
 // Components
 import { Topbar } from '@/components/common/Topbar'
+import { FlowOrderCard } from './FlowOrderCard'
 import { ProductionCalendarCard } from './ProductionCalendar'
 import { SectorIcon } from '@/components/common/SectorIcon'
 import { ActionButton } from '@/components/common/ActionButton'
@@ -242,6 +243,8 @@ export function ProductionSettings() {
     <TooltipProvider>
       <div className="space-y-5">
         {topbar}
+
+        {tab === 'gerenciadores' && <FlowOrderCard />}
 
         {tab === 'gerenciadores' && (
           <Card>
