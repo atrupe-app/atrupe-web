@@ -5,6 +5,12 @@ import { useState } from 'react'
 
 // Components
 import { EditItemDialog } from './Actions/Edit'
+import {
+  ActivateSectorDialog,
+  InactivateSectorDialog,
+  type BaseProduct,
+  type InactivationImpact,
+} from './SectorActivation'
 import { Topbar } from '@/components/common/Topbar'
 import { ActionButton } from '@/components/common/ActionButton'
 import { TableSkeletonRows } from '@/components/common/TableSkeleton'
@@ -33,7 +39,12 @@ import type { SearchParamsType } from '@/types/coreTypes'
 import { IconPencil, IconSettingsOff } from '@tabler/icons-react'
 
 // Actions
-import { getDataOld, updateItemNew } from '@/actions/_cruds'
+import {
+  createItemNew,
+  getDataOld,
+  getItem,
+  updateItemNew,
+} from '@/actions/_cruds'
 
 // Third-party
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -47,6 +58,19 @@ export function Main({ searchParams }: Props) {
   const [openDialog, setOpenDialog] = useState('')
   const [rowData, setRowData] = useState<ListSectorDataType>()
   const [isSwitching, setIsSwitching] = useState<string[]>([])
+  // A lista de produtos da primeira ativação e o aviso antes de inativar
+  // (27/11/2026)
+  const [activating, setActivating] = useState<{
+    id: string
+    name: string
+    products: BaseProduct[]
+  } | null>(null)
+  const [inactivating, setInactivating] = useState<{
+    id: string
+    name: string
+    impact: InactivationImpact
+  } | null>(null)
+  const [saving, setSaving] = useState(false)
 
   const { data, isLoading } = useQuery({
     staleTime: Infinity,
@@ -65,6 +89,9 @@ export function Main({ searchParams }: Props) {
   const queryClient = useQueryClient()
   const { notifyActionError } = usePlanErrorToast()
 
+  const release = (id: string) =>
+    setIsSwitching((prev) => prev.filter((switchingId) => switchingId !== id))
+
   const handleSwitchChange = async (
     id: string,
     value: boolean,
@@ -73,7 +100,56 @@ export function Main({ searchParams }: Props) {
     if (isSwitching.includes(id) || kind === 'ADMINISTRATIVE') return
 
     setIsSwitching((prev) => [...prev, id])
+    const name = sectorsArray.find((sector) => sector.id === id)?.name ?? ''
 
+    if (value) {
+      // Na primeira ativação, a empresa escolhe os produtos do setor
+      const list = await getItem({ route: `/sector/${id}/base-products` })
+      if (list.success && list.data?.pending) {
+        setActivating({ id, name, products: list.data.products })
+        return
+      }
+    } else {
+      const impact = await getItem({
+        route: `/sector/${id}/inactivation-impact`,
+      })
+      if (
+        impact.success &&
+        (impact.data?.ownProducts > 0 || impact.data?.passingProducts > 0)
+      ) {
+        setInactivating({ id, name, impact: impact.data })
+        return
+      }
+    }
+    await saveSwitch(id, value)
+  }
+
+  const confirmActivation = async (codes: string[]) => {
+    if (!activating) return
+    setSaving(true)
+    const res = await createItemNew({
+      route: `/sector/${activating.id}/activate`,
+      data: { codes },
+    })
+    setSaving(false)
+    if (!res.success) {
+      notifyActionError(res)
+      return
+    }
+    queryClient.invalidateQueries()
+    release(activating.id)
+    setActivating(null)
+  }
+
+  const confirmInactivation = async () => {
+    if (!inactivating) return
+    setSaving(true)
+    await saveSwitch(inactivating.id, false)
+    setSaving(false)
+    setInactivating(null)
+  }
+
+  const saveSwitch = async (id: string, value: boolean) => {
     const res = await updateItemNew({
       route: `/sector/${id}`,
       data: { isActive: value },
@@ -93,6 +169,31 @@ export function Main({ searchParams }: Props) {
 
   return (
     <div className="space-y-5">
+      {activating && (
+        <ActivateSectorDialog
+          key={activating.id}
+          sectorName={activating.name}
+          products={activating.products}
+          saving={saving}
+          onCancel={() => {
+            release(activating.id)
+            setActivating(null)
+          }}
+          onConfirm={confirmActivation}
+        />
+      )}
+      {inactivating && (
+        <InactivateSectorDialog
+          sectorName={inactivating.name}
+          impact={inactivating.impact}
+          saving={saving}
+          onCancel={() => {
+            release(inactivating.id)
+            setInactivating(null)
+          }}
+          onConfirm={confirmInactivation}
+        />
+      )}
       <Topbar
         title="Configuração de setores"
         previousPage="/configuracoes/empresa-e-sistema"

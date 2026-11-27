@@ -21386,5 +21386,45 @@
   "7e3b23fb5b": {
     "es": "{name} (inactivo)",
     "en": "{name} (inactive)"
+  },
+  "a8ace661f6": {
+    "es": "Productos del sector {sectorName}",
+    "en": "Products of the {sectorName} department"
+  },
+  "c5138282b3": {
+    "es": "Estos son los productos que el sistema sugiere para este sector. Desmarca lo que tu empresa no vende: solo los marcados entran en el registro, todos con el precio inicial de R$ 100,00 para que lo ajustes. Esta lista aparece solo ahora, la primera vez que se activa el sector.",
+    "en": "These are the products the system suggests for this department. Uncheck what your company does not sell: only the checked ones are added, all with a starting price of R$ 100,00 for you to adjust. This list appears only now, the first time the department is turned on."
+  },
+  "98b02f104d": {
+    "es": "Ahora no",
+    "en": "Not now"
+  },
+  "54bc084711": {
+    "es": "Activar con {valor} productos",
+    "en": "Turn on with {valor} products"
+  },
+  "3425dd59fe": {
+    "es": "Activar sin productos",
+    "en": "Turn on with no products"
+  },
+  "053474a15d": {
+    "es": "¿Inactivar el sector {sectorName}?",
+    "en": "Deactivate the {sectorName} department?"
+  },
+  "8f7880fbb5": {
+    "es": "Lo que ya se vendió no cambia. De aquí en adelante:",
+    "en": "What was already sold does not change. From now on:"
+  },
+  "d1e021ba24": {
+    "es": "{ownProducts} productos de este sector quedan inactivos. Si el sector se activa de nuevo, siguen inactivos: reactiva en Productos los que quieras.",
+    "en": "{ownProducts} products of this department become inactive. If the department is turned on again, they stay inactive: reactivate the ones you want in Products."
+  },
+  "cb8d449921": {
+    "es": "{passingProducts} productos de otros sectores pasan por este: siguen activos y solo pierden esta etapa.",
+    "en": "{passingProducts} products from other departments pass through this one: they stay active and only lose this stage."
+  },
+  "178ed8dbc3": {
+    "es": "Inactivar sector",
+    "en": "Deactivate department"
   }
 }
