@@ -14,10 +14,17 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Icon } from '@/components/ui/icon'
 import { useSector } from '@/hooks/queries/useSector'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 import { cn } from '@/lib/utils'
 import { DELIVERY_STAGE_NAMES, WORK_QUERY, fetchWork } from '../work'
 
 export function SectorsHome() {
+  // No PRO e no ELITE, o produto com composição vira tarefa no gerenciador
+  const { hasFeature } = usePlanFeatures()
+  const withManager =
+    hasFeature(FEATURES.PRODUCTION.SECTOR_BOARD) ||
+    hasFeature(FEATURES.PRODUCTION.PRODUCTION_MANAGER)
   const { data: sectors, isLoading: loadingSectors } = useSector({
     isProductionStage: true,
   })
@@ -34,7 +41,11 @@ export function SectorsHome() {
     <div className="space-y-5">
       <Topbar
         title="Setores"
-        supportText="Cada setor tem a sua lista de trabalhos. Concluir aqui ou no ícone da Agenda de entrega é a mesma coisa."
+        supportText={
+          withManager
+            ? 'Os trabalhos dos produtos que ainda não têm composição aprovada, por setor. Os que têm composição ficam no Gerenciador de produção.'
+            : 'Cada setor tem a sua lista de trabalhos. Concluir aqui ou no ícone da Agenda de entrega é a mesma coisa.'
+        }
       />
       {loadingSectors ? (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
