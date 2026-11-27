@@ -41,7 +41,7 @@ import type { SearchParamsType } from '@/types/coreTypes'
 import { ListSectorDataType } from '@/types/settings/sector'
 
 // Actions
-import { updateItemNew } from '@/actions/_cruds'
+import { createItemNew, updateItemNew } from '@/actions/_cruds'
 
 // Consts
 import {
@@ -128,7 +128,8 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
     values: {
       name: rowData?.name || '',
       icon: rowData?.icon || '',
-      isProductionStage: rowData?.isProductionStage || false,
+      // O setor novo nasce como setor de produção
+      isProductionStage: rowData ? !!rowData.isProductionStage : true,
     },
   })
 
@@ -176,6 +177,20 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
         const padrao = sectorDefaultColor({ name: data.name, icon: data.icon })
         body.color = color && color !== padrao ? color : null
       }
+      // Sem setor aberto, é o setor novo da empresa (27/11/2026): nasce
+      // ativo e genérico, sem lista de produtos de fábrica
+      if (!rowData?.id) {
+        return createItemNew({
+          route: '/sector',
+          data: {
+            name: data.name.trim(),
+            icon: data.icon,
+            ...(canConfigProductionStages
+              ? { isProductionStage: !!data.isProductionStage }
+              : {}),
+          },
+        })
+      }
       return updateItemNew({
         route: `/sector/${rowData?.id}`,
         data: body,
@@ -190,7 +205,7 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
       }
       queryClient.invalidateQueries()
       queryClient.invalidateQueries({ queryKey: [SECTOR_COLORS_QUERY_KEY] })
-      toast.success('Setor atualizado')
+      toast.success(rowData?.id ? 'Setor atualizado' : 'Setor criado')
       handleOpenChange(false)
     },
     onError: () => {
@@ -214,7 +229,7 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
         <DialogHeader>
           <DialogTitle>
             <div className="flex items-center gap-4">
-              <span>Editar setor</span>
+              <span>{rowData?.id ? 'Editar setor' : 'Novo setor'}</span>
             </div>
           </DialogTitle>
           <DialogDescription hidden></DialogDescription>
@@ -291,7 +306,7 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                   </div>
                 </div>
               </div>
-              {composition && (
+              {composition && rowData?.id && (
                 <div className="w-full space-y-3 rounded-lg border border-gray-200 p-3">
                   <div>
                     <div className="flex items-center gap-1.5">

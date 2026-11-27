@@ -5,6 +5,7 @@ import { useState } from 'react'
 
 // Components
 import { EditItemDialog } from './Actions/Edit'
+import { ProductionSectorsNotice } from '@/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup'
 import {
   ActivateSectorDialog,
   InactivateSectorDialog,
@@ -27,6 +28,8 @@ import {
   TableHeader,
 } from '@/components/ui/table'
 import { Switch } from '@/components/ui/switch'
+import { Button } from '@/components/ui/button'
+import { Icon } from '@/components/ui/icon'
 import { Card, CardContent } from '@/components/ui/card'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { SectorIcon } from '@/components/common/SectorIcon'
@@ -36,7 +39,7 @@ import type { ListSectorDataType } from '@/types/settings/sector'
 import type { SearchParamsType } from '@/types/coreTypes'
 
 // Icons
-import { IconPencil, IconSettingsOff } from '@tabler/icons-react'
+import { IconPencil, IconPlus, IconSettingsOff } from '@tabler/icons-react'
 
 // Actions
 import {
@@ -196,8 +199,24 @@ export function Main({ searchParams }: Props) {
       )}
       <Topbar
         title="Configuração de setores"
+        supportText="Ative os setores que a sua empresa tem e crie os que faltam. Cada empresa divide a produção de um jeito."
         previousPage="/configuracoes/empresa-e-sistema"
+        primaryCta={
+          <PermissionGate permissions={['company_settings:sectors:create']}>
+            <Button
+              type="button"
+              onClick={() => {
+                setRowData(undefined)
+                setOpenDialog('edit')
+              }}
+            >
+              <Icon icon={IconPlus} size="sm" />
+              Novo setor
+            </Button>
+          </PermissionGate>
+        }
       />
+      <ProductionSectorsNotice />
       <div className="space-y-2">
         <Card>
           {!isLoading && !hasData ? (

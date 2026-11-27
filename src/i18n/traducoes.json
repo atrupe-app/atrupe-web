@@ -21466,5 +21466,17 @@
   "f14b6bbfcb": {
     "es": "El papel viene de la variación del producto. Deja el campo vacío para usar el estándar de la empresa, en Configuración › Empresa y sistema.",
     "en": "The paper comes from the product variation. Leave the field empty to use the company default, in Settings › Company and system."
+  },
+  "2abfc1e8dc": {
+    "es": "Nuevo sector",
+    "en": "New department"
+  },
+  "87a2edd864": {
+    "es": "Activa los sectores por los que pasan los trabajos de tu empresa hasta la entrega, como creación, impresión, acabado e instalación, y crea los que falten. Cada sector activo se vuelve una etapa en la Agenda de entrega.",
+    "en": "Turn on the departments your company's jobs pass through until delivery, such as design, printing, finishing and installation, and create the ones that are missing. Each active department becomes a stage in the Delivery schedule."
+  },
+  "e5bc5f8de5": {
+    "es": "Ya organicé los sectores",
+    "en": "I have set up the departments"
   }
 }
