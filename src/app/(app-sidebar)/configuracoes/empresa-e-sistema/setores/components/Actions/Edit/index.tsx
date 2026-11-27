@@ -97,6 +97,9 @@ const saleUnitOptions = [
 
 type SaleUnit = NonNullable<ListSectorDataType['saleUnit']>
 
+// O que o setor produz que imprime em folha: ganha sangria e folhas de acerto
+const SHEET_PRODUCTIONS = ['grafica_rapida', 'offset']
+
 const moneyText = (cents?: number | null) =>
   cents === null || cents === undefined ? '' : String(cents / 100)
 const centsOrNull = (value: string) => {
@@ -120,11 +123,18 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
   const [hourSale, setHourSale] = useState('')
   // Gráfica rápida (GR-1.1, 12/11/2026): o padrão do setor para a contagem
   // de folhas. Vazio = o do sistema (2 mm, nenhuma folha de acerto)
-  const printing = hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER)
   const [bleedMm, setBleedMm] = useState('')
   const [setupSheets, setSetupSheets] = useState('')
   // O que o setor produz (PS-1; Maicol, 23/11/2026)
   const [productions, setProductions] = useState<string[]>([])
+  // Só o setor que imprime em folha (gráfica rápida ou offset) tem sangria e
+  // folhas de acerto; o que já tem o padrão gravado continua mostrando
+  // (Maicol, 27/11/2026: aparecia em todo setor)
+  const printing =
+    hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER) &&
+    (productions.some((key) => SHEET_PRODUCTIONS.includes(key)) ||
+      rowData?.bleedMm != null ||
+      rowData?.setupSheets != null)
 
   useEffect(() => {
     if (!open) return
