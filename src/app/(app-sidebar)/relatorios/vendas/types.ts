@@ -45,6 +45,27 @@ export interface SalesSummary {
   approvalTime: string // e.g., "48h35"
 }
 
+/**
+ * Ponto de equilíbrio da empresa (PRO, GET report/sales/break-even): custo do
+ * mês da Base de custos ÷ (1 − encargos da Precificação). Dinheiro em
+ * centavos.
+ */
+export interface SalesBreakEven {
+  status: 'OK' | 'NO_COSTS' | 'CHARGES_TOO_HIGH'
+  referenceMonth: string
+  startDate: string
+  endDate: string
+  fixedCost: number
+  chargesPercent: number
+  monthlyRequired: number | null
+  periodRequired: number | null
+  sold: number
+  missing: number | null
+  reachedPercent: number | null
+  months: number | null
+  days: number
+}
+
 export interface SalesEvolutionData {
   day: string
   approved: number

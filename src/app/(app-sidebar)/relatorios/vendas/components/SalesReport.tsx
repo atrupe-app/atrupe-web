@@ -6,6 +6,7 @@ import { useMemo } from 'react'
 import { SalesTable } from './SalesTable'
 import { FiltersBar } from './FiltersBar'
 import { SummaryCards } from './SummaryCards'
+import { BreakEvenCard } from './BreakEvenCard'
 import { Topbar } from '@/components/common/Topbar'
 import { TopClientsChart } from './TopClientsChart'
 import { LossesByReasonCharts } from './LossesByReasonChart'
@@ -62,6 +63,11 @@ export function SalesReport({ searchParams }: SearchParamsType) {
 
       {/* Summary Cards */}
       <SummaryCards searchParams={effectiveSearchParams} />
+
+      {/* Ponto de equilíbrio da empresa (PRO, com a Base de custos) */}
+      <FeatureGate features={[FEATURES.COSTS.COST_BASE]}>
+        <BreakEvenCard searchParams={effectiveSearchParams} />
+      </FeatureGate>
 
       {/* Sales Evolution Chart */}
       <SalesEvolutionChart searchParams={effectiveSearchParams} />

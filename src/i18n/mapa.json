@@ -14587,7 +14587,7 @@
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionCalendar.tsx:262 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:2105 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/ProductFields.tsx:300 (jsx)",
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:270 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:273 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskSlots.tsx:432 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:137 (jsx)"
   ]
@@ -15888,6 +15888,7 @@
   "usos": [
    "src/app/(app-sidebar)/base-de-custos/layout.tsx:47 (propriedade:title)",
    "src/app/(app-sidebar)/base-de-custos/layout.tsx:55 (atributo:title)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:148 (jsx)",
    "src/app/sandbox/estados-de-plano/page.tsx:80 (propriedade:title)",
    "src/consts/nav.ts:214 (propriedade:title)"
   ]
@@ -17776,6 +17777,7 @@
    "src/app/(app-sidebar)/base-de-custos/mao-de-obra/components/LaborCosts.tsx:83 (jsx)",
    "src/app/(app-sidebar)/precificacao/layout.tsx:39 (propriedade:title)",
    "src/app/(app-sidebar)/precificacao/layout.tsx:47 (atributo:title)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:154 (jsx)",
    "src/consts/nav.ts:223 (propriedade:title)"
   ]
  },
@@ -36854,7 +36856,7 @@
  "dashboard.inicio.aDepartmentWithThatName": {
   "pt": "Já existe um setor com esse nome",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:152 (aviso)"
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:155 (aviso)"
   ]
  },
  "dashboard.inicio.approved": {
@@ -36965,7 +36967,7 @@
  "dashboard.inicio.eGMetalworkChannelLetters": {
   "pt": "Ex.: Serralheria, Letra caixa",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:253 (atributo:placeholder)"
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:256 (atributo:placeholder)"
   ]
  },
  "dashboard.inicio.estimatedCommission": {
@@ -37033,13 +37035,13 @@
  "dashboard.inicio.later": {
   "pt": "Depois",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:281 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:284 (jsx)"
   ]
  },
  "dashboard.inicio.missingADepartmentCreateIt": {
   "pt": "Falta algum setor? Crie aqui",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:248 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:251 (jsx)"
   ]
  },
  "dashboard.inicio.moduloFiscalAtivado": {
@@ -37126,7 +37128,7 @@
  "dashboard.inicio.productionDepartmentsSaved": {
   "pt": "Setores de produção salvos",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:180 (aviso)"
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:183 (aviso)"
   ]
  },
  "dashboard.inicio.proposals": {
@@ -37191,7 +37193,7 @@
   "pt": "Relatório de vendas",
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/QuickAccess.tsx:37 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesReport.tsx:56 (atributo:title)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesReport.tsx:57 (atributo:title)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/RankingReportPdf.tsx:117 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/page.tsx:10 (propriedade:title)"
   ]
@@ -37205,7 +37207,7 @@
  "dashboard.inicio.saveDepartments": {
   "pt": "Salvar setores",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:284 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:287 (jsx)"
   ]
  },
  "dashboard.inicio.seeTodaySList": {
@@ -37217,7 +37219,7 @@
  "dashboard.inicio.setUpYourCompanyS": {
   "pt": "Monte o fluxo de produção da sua empresa",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:93 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:96 (jsx)"
   ]
  },
  "dashboard.inicio.show": {
@@ -37229,7 +37231,7 @@
  "dashboard.inicio.tellUsWhichDepartmentsThe": {
   "pt": "Diga por quais setores os trabalhos passam até a entrega. É por eles que você acompanha a produção na Agenda de entrega.",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:96 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:99 (jsx)"
   ]
  },
  "dashboard.inicio.texto1Year": {
@@ -37254,7 +37256,7 @@
  "dashboard.inicio.tickTheDepartmentsYourCompany": {
   "pt": "Marque os setores por onde os trabalhos da sua empresa passam até a entrega, como criação, impressão, acabamento e instalação. Cada setor vira uma etapa na Agenda de entrega: você vê em que setor está cada pedido, o que ainda falta e, filtrando pelo setor, a fila de trabalho dele. Os que você não marcar ficam guardados e podem ser ligados depois em Configurações › Setores.",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:190 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:193 (jsx)"
   ]
  },
  "dashboard.inicio.toBeRealized": {
@@ -37313,7 +37315,7 @@
  "dashboard.inicio.whereDoTheJobsGo": {
   "pt": "Por onde passam os trabalhos?",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:188 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:191 (jsx)"
   ]
  },
  "dashboard.inicio.youDonTHavePermission": {
@@ -51239,7 +51241,8 @@
   "pt": "Vendido no período",
   "usos": [
    "src/app/(app-sidebar)/relatorios/comissoes/components/SummaryCards.tsx:94 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/comissoes/components/SummaryCards.tsx:108 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/comissoes/components/SummaryCards.tsx:108 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:114 (jsx)"
   ]
  },
  "relatorios.comissoes.soldOn": {
@@ -51896,6 +51899,12 @@
    "src/app/(app-sidebar)/relatorios/resultado-por-setor/page.tsx:23 (jsx)"
   ]
  },
+ "relatorios.vendas.aboveTheBreakEvenPoint": {
+  "pt": "Passou do ponto de equilíbrio",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:123 (jsx)"
+  ]
+ },
  "relatorios.vendas.advancedSalesReport": {
   "pt": "Relatório avançado de vendas",
   "usos": [
@@ -51973,10 +51982,22 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/TopProductsChart.tsx:41 (atributo:title)"
   ]
  },
+ "relatorios.vendas.breakEvenPoint": {
+  "pt": "Ponto de equilíbrio",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:72 (jsx)"
+  ]
+ },
  "relatorios.vendas.cancelledSalesByReason": {
   "pt": "Vendas canceladas por motivo",
   "usos": [
    "src/app/(app-sidebar)/relatorios/vendas/components/LossesByReasonChart.tsx:61 (atributo:title)"
+  ]
+ },
+ "relatorios.vendas.checkThePricingParameters": {
+  "pt": "Confira os parâmetros da Precificação",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:96 (jsx)"
   ]
  },
  "relatorios.vendas.city": {
@@ -52058,6 +52079,12 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:77 (propriedade:label)"
   ]
  },
+ "relatorios.vendas.fillInTheCostBase": {
+  "pt": "Preencha a Base de custos",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:84 (jsx)"
+  ]
+ },
  "relatorios.vendas.filterPeriodBy": {
   "pt": "Filtrar período por",
   "usos": [
@@ -52072,10 +52099,37 @@
    "src/components/common/CollapsibleFilters.tsx:81 (atributo:aria-label)"
   ]
  },
+ "relatorios.vendas.forTheWholeCompanyWithout": {
+  "pt": ". Da empresa inteira, sem os filtros acima",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:75 (jsx)"
+  ]
+ },
+ "relatorios.vendas.howMuchTheCompanyNeeds": {
+  "pt": "Quanto a empresa precisa vender para pagar o custo do mês",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:74 (jsx)"
+  ]
+ },
  "relatorios.vendas.inTheSelectedPeriod": {
   "pt": "no período selecionado",
   "usos": [
    "src/app/(app-sidebar)/relatorios/vendas/components/RankingExpandedDialog.tsx:63 (jsx)"
+  ]
+ },
+ "relatorios.vendas.monthSCostInThe": {
+  "pt": "Custo do mês na",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:146 (jsx)"
+  ]
+ },
+ "relatorios.vendas.needsToSell": {
+  "pt": "Precisa vender {data}",
+  "vars": [
+   "data"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:106 (frase)"
   ]
  },
  "relatorios.vendas.noCustomerWithoutPurchasesFor": {
@@ -52109,6 +52163,27 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:89 (propriedade:label)"
   ]
  },
+ "relatorios.vendas.ofTaxesCommissionAndFinancial": {
+  "pt": "de tributação, comissão e custo financeiro da",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:151 (jsx)"
+  ]
+ },
+ "relatorios.vendas.ofThePriceNoSale": {
+  "pt": "do preço: nenhuma venda paga o custo do mês.",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:93 (jsx)"
+  ]
+ },
+ "relatorios.vendas.ofWhatIsNeeded": {
+  "pt": "{valor} do necessário",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:140 (frase)"
+  ]
+ },
  "relatorios.vendas.pending": {
   "pt": "Aguardando ({noResponseCount})",
   "vars": [
@@ -52116,6 +52191,12 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:84 (propriedade:label)"
+  ]
+ },
+ "relatorios.vendas.perMonthTheCalculationDoes": {
+  "pt": "por mês. A conta não desconta o material de cada trabalho.",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:157 (jsx)"
   ]
  },
  "relatorios.vendas.px": {
@@ -52197,6 +52278,18 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/print/SalesReportPdf.tsx:247 (jsx)"
   ]
  },
+ "relatorios.vendas.stillToSell": {
+  "pt": "Falta vender",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:122 (jsx)"
+  ]
+ },
+ "relatorios.vendas.taxesCommissionAndFinancialCost": {
+  "pt": "Tributação, comissão e custo financeiro somam",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:92 (jsx)"
+  ]
+ },
  "relatorios.vendas.texto": {
   "pt": "{valor}%",
   "vars": [
@@ -52204,6 +52297,24 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/relatorios/vendas/components/RankingExpandedDialog.tsx:89 (jsx)"
+  ]
+ },
+ "relatorios.vendas.theCompanyNeedsToSell": {
+  "pt": ", a empresa precisa vender",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:156 (jsx)"
+  ]
+ },
+ "relatorios.vendas.theCostBaseDoesNot": {
+  "pt": "A Base de custos ainda não tem o custo do mês.",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:82 (jsx)"
+  ]
+ },
+ "relatorios.vendas.toSeeHowMuchThe": {
+  "pt": "para ver quanto a empresa precisa vender.",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:86 (jsx)"
   ]
  },
  "relatorios.vendas.total": {
@@ -52227,6 +52338,12 @@
   "usos": [
    "src/app/(app-sidebar)/relatorios/vendas/components/RankingBarChart.tsx:240 (atributo:title)",
    "src/app/(app-sidebar)/relatorios/vendas/components/RankingBarChart.tsx:241 (atributo:aria-label)"
+  ]
+ },
+ "relatorios.vendas.with": {
+  "pt": ". Com",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:150 (jsx)"
   ]
  },
  "relatorios.vendas.workOrderSources": {

@@ -21306,5 +21306,77 @@
   "5c0945c67a": {
     "es": "El flujo de",
     "en": "The flow of"
+  },
+  "48e91f6ebb": {
+    "es": "Punto de equilibrio",
+    "en": "Break-even point"
+  },
+  "58fee2d63e": {
+    "es": "Cuánto necesita vender la empresa para pagar el costo del mes",
+    "en": "How much the company needs to sell to pay the month's cost"
+  },
+  "4b95e284cf": {
+    "es": ". De toda la empresa, sin los filtros de arriba",
+    "en": ". For the whole company, without the filters above"
+  },
+  "6f733d9713": {
+    "es": "La Base de costos todavía no tiene el costo del mes.",
+    "en": "The cost base does not have the month's cost yet."
+  },
+  "3e9fec641a": {
+    "es": "Complete la Base de costos",
+    "en": "Fill in the cost base"
+  },
+  "6d65f66086": {
+    "es": "para ver cuánto necesita vender la empresa.",
+    "en": "to see how much the company needs to sell."
+  },
+  "cafe452422": {
+    "es": "Impuestos, comisión y costo financiero suman",
+    "en": "Taxes, commission and financial cost add up to"
+  },
+  "4afab0db8d": {
+    "es": "del precio: ninguna venta paga el costo del mes.",
+    "en": "of the price: no sale pays the month's cost."
+  },
+  "9177fab3af": {
+    "es": "Revise los parámetros de Precios",
+    "en": "Check the pricing parameters"
+  },
+  "d91e603207": {
+    "es": "Necesita vender {data}",
+    "en": "Needs to sell {data}"
+  },
+  "60fd7480c0": {
+    "es": "Falta vender",
+    "en": "Still to sell"
+  },
+  "e2dd993f2a": {
+    "es": "Superó el punto de equilibrio",
+    "en": "Above the break-even point"
+  },
+  "0904b9f95f": {
+    "es": "{valor} de lo necesario",
+    "en": "{valor} of what is needed"
+  },
+  "07fbf5feb6": {
+    "es": "Costo del mes en la",
+    "en": "Month's cost in the"
+  },
+  "2e24404451": {
+    "es": ". Con",
+    "en": ". With"
+  },
+  "1c0646c9b5": {
+    "es": "de impuestos, comisión y costo financiero de",
+    "en": "of taxes, commission and financial cost from"
+  },
+  "dd538a477b": {
+    "es": ", la empresa necesita vender",
+    "en": ", the company needs to sell"
+  },
+  "656fd7ea99": {
+    "es": "por mes. El cálculo no descuenta el material de cada trabajo.",
+    "en": "per month. The calculation does not deduct the material of each job."
   }
 }

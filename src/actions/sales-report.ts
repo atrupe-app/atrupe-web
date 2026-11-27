@@ -3,6 +3,7 @@
 import apiInstance from '@/lib/api'
 import type {
   SalesSummary,
+  SalesBreakEven,
   SalesEvolutionResponse,
   ApprovedRejectedData,
   OriginChartData,
@@ -41,6 +42,21 @@ export async function getSalesReportSummary(
     return res.data
   } catch (error) {
     console.error('Error fetching sales summary:', error)
+    return null
+  }
+}
+
+/** O ponto de equilíbrio da empresa: só o período vale (PRO). */
+export async function getSalesBreakEven(filters: {
+  startDate?: string
+  endDate?: string
+}): Promise<SalesBreakEven | null> {
+  const api = await apiInstance()
+  try {
+    const res = await api.get(`${BASE_ROUTE}/break-even`, { params: filters })
+    return res.data
+  } catch (error) {
+    console.error('Error fetching sales break-even:', error)
     return null
   }
 }
