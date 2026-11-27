@@ -25,8 +25,6 @@ export type WorkItem = {
   description: string | null
   item: string
   measure: string
-  // Os setores que ainda faltam antes, no mesmo item
-  waitingFor: string[]
   // O fluxo inteiro do item, só para ver: a etapa desta linha é a current
   flow: {
     id: string

@@ -21502,5 +21502,9 @@
   "abb9947f57": {
     "es": "Definir tipo",
     "en": "Set type"
+  },
+  "38e5fa2844": {
+    "es": "Sin sector (no entra en la producción)",
+    "en": "No department (not in production)"
   }
 }

@@ -43,7 +43,6 @@ import { useSector } from '@/hooks/queries/useSector'
 import { usePermissions } from '@/hooks/usePermissions'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { usePlanErrorToast } from '@/hooks/usePlanErrorToast'
-import { useAlertDialog } from '@/store/useAlertDialog'
 import { cn } from '@/lib/utils'
 import { StagePendingDialog } from '../../agenda-de-entrega/components/DeliveryScheduleTable/Stages/StagePendingDialog'
 import { WORK_QUERY, fetchWork, type WorkItem } from '../work'
@@ -69,7 +68,6 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
   const [view, setView] = useState<View>('open')
   const [pending, setPending] = useState<WorkItem | null>(null)
   const queryClient = useQueryClient()
-  const alertDialog = useAlertDialog()
   const { notifyActionError } = usePlanErrorToast()
   const { hasPermission } = usePermissions()
   const { hasFeature } = usePlanFeatures()
@@ -105,20 +103,11 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
     toast.success(ok)
   }
 
-  const conclude = (work: WorkItem) => {
-    if (!work.waitingFor.length) {
-      setStatus(work, 'DONE', 'Trabalho concluído')
-      return
-    }
-    // O setor anterior ainda não terminou: avisa, sem travar (no LITE a
-    // ordem é a sequência dos ícones, e a edição é livre)
-    alertDialog.open({
-      title: 'Concluir mesmo assim?',
-      description: `Neste item, ainda falta concluir: ${work.waitingFor.join(' e ')}.`,
-      confirmLabel: 'Concluir',
-      onConfirm: () => setStatus(work, 'DONE', 'Trabalho concluído'),
-    })
-  }
+  // No LITE não há dependência entre os setores (Maicol, 27/11/2026): a
+  // sequência dos ícones só organiza, e qualquer etapa pode ser concluída a
+  // qualquer momento, sem aviso
+  const conclude = (work: WorkItem) =>
+    setStatus(work, 'DONE', 'Trabalho concluído')
 
   return (
     <div className="space-y-5">
@@ -323,13 +312,6 @@ function WorkStatus({ work, view }: { work: WorkItem; view: View }) {
           </span>
         )}
       </div>
-    )
-  }
-  if (work.waitingFor.length) {
-    return (
-      <Badge status variant="neutralLight">
-        Depois de {work.waitingFor.join(' e ')}
-      </Badge>
     )
   }
   if (work.status === 'IN_PROGRESS') {

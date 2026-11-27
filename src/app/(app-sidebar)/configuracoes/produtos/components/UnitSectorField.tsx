@@ -16,7 +16,7 @@ export function UnitSectorField({ index }: { index: number }) {
       ...(sectors ?? [])
         .filter((sector) => sector.isActive)
         .map((sector) => ({ value: sector.id, label: sector.name })),
-      { value: NO_SECTOR, label: 'Não passa por setor' },
+      { value: NO_SECTOR, label: 'Sem setor (não entra na produção)' },
     ],
     [sectors],
   )
