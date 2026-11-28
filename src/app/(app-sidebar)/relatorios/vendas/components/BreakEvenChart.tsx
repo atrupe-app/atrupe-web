@@ -7,6 +7,9 @@
 // Precificação). A da receita é o que foi vendido. Quando a barra da receita
 // passa a da despesa, o período se pagou: é a mesma conta do card, vista de
 // outro jeito. Um eixo só, em reais.
+//
+// Guardado: saiu do relatório de vendas em 28/11/2026 (lá fica a receita dia
+// a dia) e espera um dashboard, onde o gráfico menor cabe melhor.
 
 // UI
 import {

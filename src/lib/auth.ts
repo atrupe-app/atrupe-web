@@ -17,8 +17,9 @@ class AccessTransferred extends CredentialsSignin {
 const BACKEND_TOKEN_MARGIN_MS = 60 * 1000
 
 /**
- * O access_token do backend vale 4h a partir do login e não é renovado. A
- * sessão do NextAuth, sim: cada consulta do navegador a reassina por mais 4h.
+ * O access_token do backend vale 4h a partir do login (24h com "Continuar
+ * conectado") e não é renovado. A sessão do NextAuth, sim: cada consulta do
+ * navegador a reassina.
  * Sem esta checagem a sessão seguia aberta com um token que o backend já
  * recusava, toda chamada voltava 401 e o redirect para /logout entrava em
  * laço. Lê o `exp` do token sem validar a assinatura, que é do backend.
@@ -116,13 +117,16 @@ export const {
 } = NextAuth({
   session: {
     strategy: 'jwt',
-    maxAge: 60 * 60 * 4, // 4 horas
+    // O teto é o de "Continuar conectado" (24 horas). Quem manda de fato é
+    // o token do backend: 4 horas, ou 24 com a caixa marcada no login
+    maxAge: 60 * 60 * 24,
   },
   providers: [
     Credentials({
       credentials: {
         username: { label: 'E-mail' },
         password: { label: 'Senha', type: 'password' },
+        remember: { label: 'Continuar conectado' },
       },
       authorize: async (credentials, request) => {
         const headers = request.headers
@@ -179,6 +183,7 @@ export const {
           const res = await api.post<LoginResponse>('/auth/login', {
             username: credentials.username,
             password: credentials.password,
+            remember: credentials.remember === 'true',
           })
           return buildUser(res.data)
         } catch (firstError: unknown) {
@@ -240,6 +245,7 @@ export const {
             const res = await api.post<LoginResponse>('/auth/login', {
               username: credentials.username,
               password: credentials.password,
+              remember: credentials.remember === 'true',
             })
             return buildUser(res.data)
           } catch {

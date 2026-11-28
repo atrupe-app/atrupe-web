@@ -78,6 +78,8 @@ export function LoginForm() {
     const res = await signIn('credentials', {
       username: formValues.username,
       password: formValues.password,
+      // Marcado, a sessão vale 24 horas no lugar de 4
+      remember: formValues.remember ? 'true' : 'false',
       redirect: false,
     })
 
