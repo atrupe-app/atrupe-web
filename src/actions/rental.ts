@@ -4,7 +4,7 @@
 // bem único e os dados do ponto. Rota /product/:id/rental-settings da API
 // (recurso rental).
 
-import { getItem, putItemNew } from '@/actions/_cruds'
+import { createItemNew, getItem, putItemNew } from '@/actions/_cruds'
 
 export type RentalSpot = {
   address: string
@@ -51,6 +51,63 @@ export const saveRentalSettings = async (
   return {
     success: res.success,
     data: res.success ? (res.data as RentalSettings) : null,
+    message: res.message,
+  }
+}
+
+// O que já segura o bem: a reserva do Aguardando vale até a proposta vencer
+export type RentalReservation = {
+  id: string
+  quotationId: string
+  quotationNumber: number | null
+  client: string | null
+  period: string | null
+  quantity: number
+  start: string
+  end: string
+  monthly: boolean
+  confirmed: boolean
+  validUntil: string | null
+}
+
+export type RentalAvailability = {
+  isRental: boolean
+  days: number
+  start: string | null
+  end: string | null
+  single: boolean
+  monthlyAllowed: boolean
+  spot: RentalSpot | null
+  // Só o bem único trava: as reservas que cruzam o período pedido
+  conflicts: RentalReservation[]
+  reservations: RentalReservation[]
+}
+
+// A locação gravada no item do orçamento
+export type RentalItem = {
+  start: string | null
+  end: string | null
+  days: number | null
+  monthly: boolean
+  single: boolean
+  spot: RentalSpot | null
+}
+
+export const getRentalAvailability = async (
+  productId: string,
+  body: {
+    start?: string | null
+    variationId?: string | null
+    itemId?: string | null
+  },
+) => {
+  const res = await createItemNew({
+    route: `/product/${productId}/rental-availability`,
+    data: body,
+  })
+  return {
+    success: res.success,
+    data: res.success ? (res.data as RentalAvailability) : null,
     message: res.message,
   }
 }

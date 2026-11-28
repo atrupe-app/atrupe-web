@@ -73,6 +73,7 @@ import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { SaleCompositionFields } from './SaleCompositionFields'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { PrintCountPanel } from './PrintCountPanel'
+import { RentalPeriodPanel, type RentalChange } from './RentalPeriodPanel'
 import type { PrintSpec } from '@/actions/print'
 
 import {
@@ -156,6 +157,8 @@ export function QuotationProdDetailModal({
   // O fornecedor do produto terceirizado nesta venda (12/11/2026):
   // undefined = não mexeu
   const [supplierId, setSupplierId] = React.useState<string | undefined>()
+  // O início e a cobrança mensal da locação (área 14): undefined = não mexeu
+  const [rental, setRental] = React.useState<RentalChange | undefined>()
   // No celular a imagem fica fechada atrás de um botão: os dados do item vêm
   // primeiro (ajuste de mobile, 20/11/2026)
   const [showImage, setShowImage] = React.useState(false)
@@ -631,6 +634,9 @@ export function QuotationProdDetailModal({
     if (supplierId !== undefined) {
       Object.assign(newFormData, { supplierId })
     }
+    if (rental !== undefined) {
+      Object.assign(newFormData, rental)
+    }
 
     // console.info('SUBMIT:', newFormData)
 
@@ -1070,6 +1076,17 @@ export function QuotationProdDetailModal({
                     />
                   </div>
                 ) : null}
+                {/* O período da locação (área 14), com a Locação no plano */}
+                <FeatureGate features={[FEATURES.PRODUCTS.RENTAL]}>
+                  <RentalPeriodPanel
+                    key={`${data?.id || product?.id}:rental`}
+                    productId={product?.id || data?.product?.originalProductId}
+                    variationId={itemVariationId}
+                    itemId={editMode ? data?.id : undefined}
+                    initial={editMode ? (data?.rental ?? null) : null}
+                    onChange={setRental}
+                  />
+                </FeatureGate>
                 {/* A contagem de folhas da gráfica rápida (12/11/2026),
                     com Papéis no plano */}
                 <FeatureGate features={[FEATURES.PRODUCTS.PAPER_REGISTER]}>

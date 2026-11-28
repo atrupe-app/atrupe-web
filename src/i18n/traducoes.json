@@ -21606,5 +21606,77 @@
   "c10bed236b": {
     "es": "Cada tipo tiene su estructura: el registro abre solo sus campos. La Imprenta pide papel, sangrado y hojas de arranque; el Alquiler pide los días del período; el Tercerizado pide proveedor y costo. La mayoría de los productos de la comunicación visual es Estándar.",
     "en": "Each type has its own structure: the form opens only its fields. Print shop asks for paper, bleed and make-ready sheets; Rental asks for the days in the period; Outsourced asks for supplier and cost. Most visual communication products are Standard."
+  },
+  "b3d55feb6c": {
+    "es": "Alquiler del",
+    "en": "Rental from"
+  },
+  "f1c21ec18e": {
+    "es": "· cobro mensual",
+    "en": "· billed monthly"
+  },
+  "95d6ad210b": {
+    "es": "Alquiler sin fecha de inicio: abra el ítem e informe el período.",
+    "en": "Rental without a start date: open the item and enter the period."
+  },
+  "c715e1a04c": {
+    "es": "· {quantity} un.",
+    "en": "· {quantity} units"
+  },
+  "d861173244": {
+    "es": "· {client}",
+    "en": "· {client}"
+  },
+  "b300272acb": {
+    "es": "Informe el inicio. El fin sale de los días del período: la quincena que empieza el 01/12 va hasta el 14/12.",
+    "en": "Enter the start. The end comes from the days in the period: a two-week period starting on 12/01 runs until 12/14."
+  },
+  "8d43d1aa5c": {
+    "es": "Cada ítem es un período. Para un tiempo mayor, agregue otro ítem con el inicio siguiente o elija un período mayor.",
+    "en": "Each item is one period. For a longer time, add another item with the next start date or pick a longer period."
+  },
+  "6011185caa": {
+    "es": "El bien queda reservado cuando la cotización pasa a En espera, hasta que venza la propuesta. Aprobada, la reserva queda confirmada.",
+    "en": "The asset is booked when the quote moves to Pending, until the proposal expires. Once approved, the booking is confirmed."
+  },
+  "28e8d69d41": {
+    "es": "· termina el",
+    "en": "· ends on"
+  },
+  "78421d2060": {
+    "es": "· {face}",
+    "en": "· {face}"
+  },
+  "085c32780a": {
+    "es": "· arte {artSize}",
+    "en": "· artwork {artSize}"
+  },
+  "069f6b1c41": {
+    "es": "El período ya está reservado",
+    "en": "The period is already booked"
+  },
+  "7f92fdee10": {
+    "es": "Elija otro inicio. Con este período, la cotización no se finaliza ni se aprueba.",
+    "en": "Pick another start date. With this period, the quote cannot be finished or approved."
+  },
+  "1ec1ae31c6": {
+    "es": "Una cuota cada 30 días de alquiler, con vencimiento al inicio de cada tramo. Terminar el contrato antes cancela las cuotas que aún no vencieron.",
+    "en": "One installment for every 30 days of rental, due at the start of each stretch. Ending the contract early cancels the installments not yet due."
+  },
+  "735bfc9ee3": {
+    "es": ", vence el",
+    "en": ", due on"
+  },
+  "aa1e525c86": {
+    "es": "Lo que ya se alquiló de este producto",
+    "en": "What is already rented of this product"
+  },
+  "fc3c93918f": {
+    "es": "Este producto acepta varios alquileres en el mismo período: verifique el saldo antes de vender.",
+    "en": "This product accepts several rentals in the same period: check what is left before selling."
+  },
+  "687d411a91": {
+    "es": "Lo que ya se alquiló de este producto",
+    "en": "What is already rented of this product"
   }
 }

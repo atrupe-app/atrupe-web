@@ -85,6 +85,12 @@ import { FEATURES } from '@/consts/features'
 import { useAlertDialog } from '@/store/useAlertDialog'
 import { useInactiveQuotationItems } from '@/hooks/queries/useInactiveQuotationItems'
 
+// As datas da locação são dias inteiros, gravados em UTC
+const rentalDay = (value: string) => {
+  const [year, month, day] = value.slice(0, 10).split('-')
+  return `${day}/${month}/${year}`
+}
+
 // A unidade do material de venda direta, como a tela mostra
 const MATERIAL_UNIT_LABEL: Record<string, string> = {
   HR: 'h',
@@ -678,6 +684,26 @@ export function QuotationItems({ data }: Props) {
 
                               {/* As folhas da gráfica rápida (12/11/2026) */}
                               <SheetCountBadges counts={item.sheetCounts} />
+
+                              {/* O período da locação (área 14) */}
+                              {item.rental ? (
+                                <p className="text-sm text-gray-700">
+                                  {item.rental.start && item.rental.end ? (
+                                    <>
+                                      Locação de {rentalDay(item.rental.start)}{' '}
+                                      a {rentalDay(item.rental.end)}
+                                      {item.rental.monthly
+                                        ? ' · cobrança mensal'
+                                        : ''}
+                                    </>
+                                  ) : (
+                                    <span className="text-warning-700">
+                                      Locação sem data de início: abra o item e
+                                      informe o período.
+                                    </span>
+                                  )}
+                                </p>
+                              ) : null}
 
                               {chosen ? (
                                 <div className="flex flex-wrap items-center gap-2">

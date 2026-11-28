@@ -405,7 +405,7 @@
     "reservas": "Reservas",
     "locacoes": "Locações",
     "oQueJaSeguraEste": "O que já segura este bem.",
-    "oQueJaFoiLocado": "O que já foi locado deste produto, para conferir o saldo.",
+    "whatIsAlreadyRentedOf": "O que já foi locado deste produto, para conferir o saldo.",
     "aTelaDeAgendaCom": "A tela de agenda, com a ocupação de todos os bens, fica para depois do Elite.",
     "texto6": "{count}",
     "confirmada": "Confirmada",

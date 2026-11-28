@@ -55771,15 +55771,6 @@
    "src/app/sandbox/locacao/components/RentalFinance.tsx:175 (jsx)"
   ]
  },
- "sandbox.locacao.oQueJaFoiLocado": {
-  "pt": "O que já foi locado deste produto, para conferir o saldo.",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:592 (jsx)"
-  ]
- },
  "sandbox.locacao.oQueJaSeguraEste": {
   "pt": "O que já segura este bem.",
   "marcas": [
@@ -56388,6 +56379,15 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:425 (jsx)"
+  ]
+ },
+ "sandbox.locacao.whatIsAlreadyRentedOf": {
+  "pt": "O que já foi locado deste produto, para conferir o saldo.",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:592 (jsx)"
   ]
  },
  "sandbox.memberSelect.aSemLabelNomeApenas": {
