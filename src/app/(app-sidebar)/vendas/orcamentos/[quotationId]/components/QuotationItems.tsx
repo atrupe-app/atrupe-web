@@ -1,4 +1,6 @@
 // React
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { PriceExplanationLink } from './PriceExplanationLink'
 import { SheetCountBadges } from '@/components/common/SheetCountBadges'
 import { useEffect, useState } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
@@ -112,6 +114,8 @@ export function QuotationItems({ data }: Props) {
   const [accordionValue, setAccordionValue] = useState<string[]>()
 
   const { openChangeModal, modalType } = useQuotation()
+  // O "Por que este preço?" é do plano com a Base de custos (IA-4)
+  const { hasFeature } = usePlanFeatures()
 
   const status = data?.status
 
@@ -700,6 +704,13 @@ export function QuotationItems({ data }: Props) {
                                     </span>
                                   )}
                                 </p>
+                              ) : null}
+
+                              {/* Explicar o preço (IA-4): complementar, num
+                                  link pequeno, só no item da composição */}
+                              {chosen &&
+                              hasFeature(FEATURES.COSTS.COST_BASE) ? (
+                                <PriceExplanationLink itemId={item.id} />
                               ) : null}
 
                               {chosen ? (

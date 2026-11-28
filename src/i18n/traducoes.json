@@ -22342,5 +22342,77 @@
   "78e5d1385a": {
     "es": "No aceptan este papel o esta pieza: {valor}.",
     "en": "Do not accept this paper or this piece: {valor}."
+  },
+  "e8b2ee8c04": {
+    "es": "entró en la composición",
+    "en": "was added to the composition"
+  },
+  "b25600cbd3": {
+    "es": "salió de la composición",
+    "en": "was removed from the composition"
+  },
+  "4d890285ff": {
+    "es": "el costo cambió",
+    "en": "the cost changed"
+  },
+  "a2b8ef5d76": {
+    "es": "el valor de esta línea cambió",
+    "en": "the value of this line changed"
+  },
+  "70f886185e": {
+    "es": "¿Por qué este precio?",
+    "en": "Why this price?"
+  },
+  "50f28f25de": {
+    "es": "La comparación con la última venta aprobada del mismo producto.",
+    "en": "The comparison with the last approved sale of the same product."
+  },
+  "219d099207": {
+    "es": "No hay una venta anterior de este producto para comparar.",
+    "en": "There is no earlier sale of this product to compare."
+  },
+  "1d263443f5": {
+    "es": "La composición es la misma en las dos ventas.",
+    "en": "The composition is the same in both sales."
+  },
+  "a4e7aee1ce": {
+    "es": "la cantidad pasó de {quantityFrom} a {quantityTo} {unit}",
+    "en": "the quantity went from {quantityFrom} to {quantityTo} {unit}"
+  },
+  "ec8fa5f07a": {
+    "es": "el costo pasó de {unitCostFrom} a {unitCostTo}",
+    "en": "the cost went from {unitCostFrom} to {unitCostTo}"
+  },
+  "dc9924af00": {
+    "es": "Venta anterior: presupuesto",
+    "en": "Previous sale: quote"
+  },
+  "b7558e467f": {
+    "es": ", {client}",
+    "en": ", {client}"
+  },
+  "07222471ab": {
+    "es": ", el {approvedAt}",
+    "en": ", on {approvedAt}"
+  },
+  "06de52bb00": {
+    "es": "El valor es el mismo.",
+    "en": "The value is the same."
+  },
+  "75e4685503": {
+    "es": "{valor} {valor2}: de {from} a {to}.",
+    "en": "{valor} {valor2}: from {from} to {to}."
+  },
+  "67d52fcf9b": {
+    "es": "({stage})",
+    "en": "({stage})"
+  },
+  "d6c31feb67": {
+    "es": "· {valor} {valor2}",
+    "en": "· {valor} {valor2}"
+  },
+  "29436bc20d": {
+    "es": "El resto ( {valor}) viene de margen, descuento o ajuste del valor en el ítem.",
+    "en": "The rest ( {valor}) comes from margin, discount or an adjustment of the item value."
   }
 }
