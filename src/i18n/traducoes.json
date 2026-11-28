@@ -22098,5 +22098,25 @@
   "d577fb806a": {
     "es": "La línea es la venta aprobada sumada día a día. Cuando supera el punto de equilibrio, el período pagó el costo del mes y los cargos.",
     "en": "The line is approved sales added up day by day. When it passes the break-even point, the period has paid the month's cost and the charges."
+  },
+  "d56ec82abd": {
+    "es": "Gasto fijo",
+    "en": "Fixed expense"
+  },
+  "c514216680": {
+    "es": "Gasto variable",
+    "en": "Variable expense"
+  },
+  "151e823c01": {
+    "es": "Gastos e ingresos del período",
+    "en": "Expenses and revenue for the period"
+  },
+  "d2fa16e82f": {
+    "es": "El gasto fijo es el costo del mes. El variable crece con la venta: impuestos, comisión y costo financiero.",
+    "en": "The fixed expense is the month's cost. The variable one grows with sales: taxes, commission and financial cost."
+  },
+  "e3173701ca": {
+    "es": "Ingresos día a día",
+    "en": "Revenue day by day"
   }
 }

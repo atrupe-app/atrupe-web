@@ -24,6 +24,7 @@ import { DEFAULT_LOCALE } from '@/i18n/config'
 import type { SearchParamsType } from '@/types/coreTypes'
 import type { SalesBreakEven } from '../types'
 import { BreakEvenChart } from './BreakEvenChart'
+import { BreakEvenLineChart } from './BreakEvenLineChart'
 
 const percentOf = (value: number) => formatPercent(value, DEFAULT_LOCALE, 1)
 
@@ -143,7 +144,15 @@ export function BreakEvenCard({ searchParams }: SearchParamsType) {
             </span>
           </div>
 
-          <BreakEvenChart data={data} startDate={startDate} endDate={endDate} />
+          {/* As duas barras da primeira versão e a receita dia a dia */}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,380px)_1fr]">
+            <BreakEvenChart data={data} />
+            <BreakEvenLineChart
+              data={data}
+              startDate={startDate}
+              endDate={endDate}
+            />
+          </div>
 
           <p className="text-xs text-gray-500">
             Custo do mês na{' '}
