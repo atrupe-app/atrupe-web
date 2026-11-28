@@ -37,6 +37,8 @@ export const FEATURES = {
   PRODUCTS: {
     // Papéis no LITE (GR-0): o papel sem custo, sem a base de custos
     PAPER_REGISTER: 'paper_register',
+    // Locação do LITE em diante (área 14): períodos, reserva e contrato
+    RENTAL: 'rental',
     PRODUCT_COMPOSITION: 'product_composition',
     PRODUCT_PRODUCTION_STAGES: 'product_production_stages',
     DELIVERY_PRODUCTION_TABS: 'delivery_production_tabs',

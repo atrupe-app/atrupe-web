@@ -81,7 +81,7 @@ export function CompanySettingsClient() {
                 title: 'O que a empresa faz',
                 icon: IconPrinter,
                 description:
-                  'Ligue a gráfica se a sua empresa imprime em folha. O que fica desligado não aparece nos cadastros.',
+                  'Ligue a gráfica se a sua empresa imprime em folha, e a locação se ela aluga outdoor, painel ou estruturas. O que fica desligado não aparece nos cadastros.',
                 cta: <BusinessLinesDialog />,
                 permission: 'company_settings:company:edit',
               },

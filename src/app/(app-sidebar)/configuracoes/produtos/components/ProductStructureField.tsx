@@ -27,8 +27,6 @@ type Option = {
   label: string
   description: string
   Icon: TablerIcon
-  // A locação ainda não tem os campos dela (período, agenda e ponto)
-  soon?: boolean
 }
 
 const OPTIONS: Option[] = [
@@ -56,9 +54,8 @@ const OPTIONS: Option[] = [
   {
     value: 'RENTAL',
     label: 'Locação',
-    description: 'Período, agenda e ponto.',
+    description: 'Vendido por período, com reserva e dados do ponto.',
     Icon: IconCalendarEvent,
-    soon: true,
   },
   {
     value: 'OUTSOURCED',
@@ -95,17 +92,28 @@ function KeptNotice({
         Se o produto voltar a ser impresso em folha, eles voltam.
       </p>
     )
+  if (from === 'RENTAL')
+    return (
+      <p className="text-xs text-gray">
+        Os dias do período e os dados do ponto ficam guardados. Se o produto
+        voltar a ser de locação, eles voltam.
+      </p>
+    )
   return null
 }
 
 export function ProductStructureField({
   saved,
   sheetAvailable,
+  rentalAvailable,
 }: {
   // A estrutura gravada, na edição: avisa o que fica guardado na troca
   saved?: ProductStructure
   // Gráfica e offset abrem a configuração de Papéis do plano
   sheetAvailable: boolean
+  // A locação é do LITE em diante, para a empresa que ligou em O que a
+  // empresa faz (área 14, 28/11/2026)
+  rentalAvailable: boolean
 }) {
   const { watch, setValue } = useFormContext<NewProductsFormType>()
   const current = watch('structure') || 'STANDARD'
@@ -115,9 +123,7 @@ export function ProductStructureField({
       // O offset saiu da escolha (item 2, 25/11/2026): só aparece no produto
       // que já foi gravado como offset, para não mudar o que ele é
       (option.value !== 'OFFSET' || saved === 'OFFSET') &&
-      // O que ainda não está pronto não aparece (Maicol, 25/11/2026): nada de
-      // "Em breve" sem ter sido pedido. A Locação volta com os campos dela
-      (!option.soon || saved === option.value) &&
+      (rentalAvailable || option.value !== 'RENTAL' || saved === 'RENTAL') &&
       (sheetAvailable ||
         (option.value !== 'SHEET' && option.value !== 'OFFSET') ||
         option.value === saved),
@@ -130,9 +136,9 @@ export function ProductStructureField({
         <InfoHint title="Tipo de produto">
           <p>
             Cada tipo tem a sua estrutura: o cadastro abre só os campos dele. A
-            Gráfica pede papel, sangria e folhas de acerto; o Terceirizado pede
-            fornecedor e custo. A maioria dos produtos da comunicação visual é
-            Padrão.
+            Gráfica pede papel, sangria e folhas de acerto; a Locação pede os
+            dias do período; o Terceirizado pede fornecedor e custo. A maioria
+            dos produtos da comunicação visual é Padrão.
           </p>
           <p>
             Dá para trocar o tipo quando quiser: o que o tipo antigo tinha fica
@@ -145,9 +151,8 @@ export function ProductStructureField({
         aria-label="Tipo de produto"
         className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"
       >
-        {options.map(({ value, label, description, Icon, soon }) => {
+        {options.map(({ value, label, description, Icon }) => {
           const checked = current === value
-          const disabled = !!soon && saved !== value
           return (
             <button
               key={value}
@@ -156,7 +161,6 @@ export function ProductStructureField({
               aria-checked={checked}
               aria-label={label}
               aria-describedby={`estrutura-${value}`}
-              disabled={disabled}
               onClick={() =>
                 setValue('structure', value, {
                   shouldDirty: true,
@@ -168,7 +172,6 @@ export function ProductStructureField({
                 'border-gray-200 bg-white hover:bg-gray-50',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
                 checked && 'border-brand-500 bg-brand-50 hover:bg-brand-50',
-                disabled && 'cursor-not-allowed opacity-60 hover:bg-white',
               )}
             >
               <span className="flex w-full items-center gap-1.5">
@@ -187,11 +190,6 @@ export function ProductStructureField({
               <span id={`estrutura-${value}`} className="text-xs text-gray">
                 {description}
               </span>
-              {soon && (
-                <span className="mt-auto rounded-full bg-gray-100 px-2 text-xs text-gray-600">
-                  Em breve
-                </span>
-              )}
             </button>
           )
         })}

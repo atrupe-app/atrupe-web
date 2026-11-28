@@ -21546,5 +21546,65 @@
   "14a79c0979": {
     "es": "La consulta no lo trajo, quedó como estaba: {valor}.",
     "en": "Not returned by the lookup, left as it was: {valor}."
+  },
+  "ca481a678e": {
+    "es": "Alquiler de vallas, pantallas LED, estructuras y mobiliario. Habilita el tipo Alquiler en el producto, vendido por período, con la reserva del bien y los datos del punto.",
+    "en": "Rental of billboards, LED panels, structures and furniture. Enables the Rental type on the product, sold by period, with asset booking and location details."
+  },
+  "9a2be79591": {
+    "es": "Active la imprenta si su empresa imprime en hoja, y el alquiler si alquila vallas, pantallas o estructuras. Lo que queda desactivado no aparece en los registros.",
+    "en": "Turn on printing if your company prints on sheets, and rental if it rents out billboards, panels or structures. Whatever stays off does not appear in the records."
+  },
+  "eddde9487e": {
+    "es": "Guarde el producto para configurar el alquiler: los días del período, el bien único y los datos del punto.",
+    "en": "Save the product to set up the rental: the days in the period, the single asset and the location details."
+  },
+  "fe1b933fa2": {
+    "es": "Alquiler del producto guardado",
+    "en": "Product rental saved"
+  },
+  "7b085b0664": {
+    "es": "El producto de alquiler se vende por período. El valor del período es el precio de venta del producto, y los días indican cuándo termina el alquiler: la quincena que empieza el 01/12 va hasta el 14/12.",
+    "en": "A rental product is sold by period. The price of the period is the product's sale price, and the days tell when the rental ends: a two-week period starting on 12/01 runs until 12/14."
+  },
+  "bbe6c0e6d5": {
+    "es": "Para vender el mismo bien por día, por quincena y por mes, registre una variación para cada período, cada una con su precio y sus días.",
+    "en": "To sell the same asset by day, by two weeks and by month, add one variation for each period, each with its own price and days."
+  },
+  "85139c72de": {
+    "es": "En la cotización, la cantidad es la común: 1 valla, 14 piezas, 2 anuncios. Para un tiempo mayor, el vendedor agrega otra línea o elige un período mayor.",
+    "en": "In the quote, the quantity is the usual one: 1 billboard, 14 pieces, 2 ads. For a longer time, the salesperson adds another line or picks a longer period."
+  },
+  "7e1e2004bb": {
+    "es": "Días de cada período",
+    "en": "Days in each period"
+  },
+  "d4565bf8e7": {
+    "es": "Cada variación del producto es un período. Sin los días, el período vale 1 día.",
+    "en": "Each product variation is a period. Without the days, the period counts as 1 day."
+  },
+  "6ab83fb081": {
+    "es": "Diaria = 1, quincena = 14, mes = 30. El precio de venta del producto es el valor de este período.",
+    "en": "Daily = 1, two weeks = 14, month = 30. The product's sale price is the price of this period."
+  },
+  "609f47246b": {
+    "es": "Opcional. Se incluyen en la propuesta y en el contrato.",
+    "en": "Optional. They go into the proposal and the contract."
+  },
+  "689abe383f": {
+    "es": "Guardar alquiler",
+    "en": "Save rental"
+  },
+  "cb5de90528": {
+    "es": "Vendido por período, con reserva y datos del punto.",
+    "en": "Sold by period, with booking and location details."
+  },
+  "aced00aba8": {
+    "es": "Los días del período y los datos del punto quedan guardados. Si el producto vuelve a ser de alquiler, vuelven.",
+    "en": "The days in the period and the location details are kept. If the product becomes a rental again, they come back."
+  },
+  "c10bed236b": {
+    "es": "Cada tipo tiene su estructura: el registro abre solo sus campos. La Imprenta pide papel, sangrado y hojas de arranque; el Alquiler pide los días del período; el Tercerizado pide proveedor y costo. La mayoría de los productos de la comunicación visual es Estándar.",
+    "en": "Each type has its own structure: the form opens only its fields. Print shop asks for paper, bleed and make-ready sheets; Rental asks for the days in the period; Outsourced asks for supplier and cost. Most visual communication products are Standard."
   }
 }

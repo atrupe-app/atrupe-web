@@ -29,6 +29,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 // Components
 import { ProductVariations } from './ProductVariations'
 import { ProductPrintSettings } from './ProductPrintSettings'
+import { ProductRentalSettings } from './ProductRentalSettings'
 import { AssemblyEditor } from '../[id]/composicao/components/AssemblyEditor'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { FormInput } from '@/components/common/form/FormInput'
@@ -377,6 +378,11 @@ function NewProductModal({
   // mínima, preço por quantidade e a impressão em folha, numa sanfona
   // fechada. O terceirizado saiu dela: abre pela estrutura
   const showSheetPrinting = hasPaperRegister && passesSheetPrinting
+  // A locação (área 14, 28/11/2026): do LITE em diante, com a locação ligada
+  // em O que a empresa faz. Fica fora da sanfona: o período é o que define o
+  // produto de locação
+  const hasRental = hasFeature(FEATURES.PRODUCTS.RENTAL)
+  const showRental = hasRental && structure === 'RENTAL'
   const showAdvancedSale =
     items?.fields?.length === 1 &&
     (showVariations || showMinQuantity || showSheetPrinting)
@@ -774,6 +780,7 @@ function NewProductModal({
                       <ProductStructureField
                         saved={editMode ? savedStructure : undefined}
                         sheetAvailable={hasPaperRegister}
+                        rentalAvailable={hasRental}
                       />
                       <SelectSectorField
                         name="sectorId"
@@ -1006,6 +1013,15 @@ function NewProductModal({
                           produto é composto acima (dados e unidades de
                           venda); numa sanfona ficam o terceirizado e as
                           regras de venda dele */}
+                      {showRental &&
+                        (editMode && productId ? (
+                          <ProductRentalSettings productId={productId} />
+                        ) : (
+                          <p className="w-full text-xs text-gray">
+                            Salve o produto para configurar a locação: os dias
+                            do período, o bem único e os dados do ponto.
+                          </p>
+                        ))}
                       {showAdvancedSale && (
                         <ProductFormAccordion
                           title="Configurações avançadas de venda"

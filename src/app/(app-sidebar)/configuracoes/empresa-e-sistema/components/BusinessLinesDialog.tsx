@@ -6,9 +6,9 @@
 // trabalha com aquilo. A API tira o recurso da sessão quando a chave está
 // desligada, então o menu e as telas seguem sozinhos.
 //
-// A offset e a locação já têm a chave na API (worksWithOffset,
-// worksWithRental), mas só entram aqui quando as telas delas existirem: o
-// que não está pronto não aparece.
+// A offset já tem a chave na API (worksWithOffset), mas só entra aqui quando
+// as telas dela existirem: o que não está pronto não aparece. A locação
+// entrou em 28/11/2026, com o tipo Locação do produto.
 
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -53,6 +53,12 @@ const LINES: {
     title: 'Gráfica rápida',
     description:
       'Impressão em folha: cartão de visita, panfleto, impressão A4. Libera o cadastro de Papéis e o tipo Gráfica no produto, com papel, sangria, folhas de acerto e a contagem de folhas.',
+  },
+  {
+    key: 'worksWithRental',
+    title: 'Locação',
+    description:
+      'Aluguel de outdoor, painel de LED, estruturas e mobiliário. Libera o tipo Locação no produto, vendido por período, com a reserva do bem e os dados do ponto.',
   },
 ]
 
