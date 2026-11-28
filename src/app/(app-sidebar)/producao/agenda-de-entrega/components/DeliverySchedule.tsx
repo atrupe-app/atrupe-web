@@ -16,6 +16,8 @@ import { TableFiltersHeader } from '@/components/common/TableHeader'
 import { ListSkeleton } from '@/components/common/ListSkeleton'
 import { DeliveryScheduleData } from './DeliveryScheduleTable/DeliveryScheduleData'
 import { DeliveryScheduleFilter } from './DeliveryScheduleTable/DeliveryScheduleFilter'
+import { DeliveryBoard } from './DeliveryBoard'
+import { useRouter } from '@/hooks/useRouter'
 
 // Types
 import type { SearchParamsType } from '@/types/coreTypes'
@@ -45,6 +47,17 @@ export function DeliverySchedule({ searchParams }: SearchParamsType) {
   const withOccupancy =
     DEMO_DATA && hasFeature(FEATURES.PRODUCTION.PRODUCTION_MANAGER)
   const [showOccupancy, setShowOccupancy] = useState(false)
+  // Lista ou quadro (kanban): a pessoa escolhe como ver a mesma agenda
+  // (Maicol, 28/11/2026). A escolha fica no endereço, com os filtros
+  const router = useRouter()
+  const board = searchParams?.ver === 'quadro'
+  const setView = (view: 'lista' | 'quadro') => {
+    const params = new URLSearchParams(searchParams)
+    if (view === 'quadro') params.set('ver', 'quadro')
+    else params.delete('ver')
+    params.delete('page')
+    router.push(`?${params.toString()}`)
+  }
 
   const { data, isLoading } = useQuery({
     staleTime: Infinity,
@@ -128,18 +141,30 @@ export function DeliverySchedule({ searchParams }: SearchParamsType) {
         // O botão da ocupação na linha do título, não numa faixa própria
         // (24/11/2026: mais espaço para a agenda)
         secondaryCta={
-          withOccupancy ? (
-            <Button
-              type="button"
-              variant="neutralOutline"
-              size="sm"
-              onClick={() => setShowOccupancy((value) => !value)}
-            >
-              {showOccupancy
-                ? 'Esconder a ocupação'
-                : 'Ver a ocupação dos setores'}
-            </Button>
-          ) : undefined
+          <div className="flex flex-wrap items-center gap-2">
+            {canManageDeliverySchedule() && (
+              <Button
+                type="button"
+                variant="neutralOutline"
+                size="sm"
+                onClick={() => setView(board ? 'lista' : 'quadro')}
+              >
+                {board ? 'Ver em lista' : 'Ver em quadro'}
+              </Button>
+            )}
+            {withOccupancy && (
+              <Button
+                type="button"
+                variant="neutralOutline"
+                size="sm"
+                onClick={() => setShowOccupancy((value) => !value)}
+              >
+                {showOccupancy
+                  ? 'Esconder a ocupação'
+                  : 'Ver a ocupação dos setores'}
+              </Button>
+            )}
+          </div>
         }
       />
       {withOccupancy && showOccupancy && (
@@ -151,6 +176,13 @@ export function DeliverySchedule({ searchParams }: SearchParamsType) {
         <Card>
           {isLoading ? (
             <ListSkeleton cols={4} filters={2} />
+          ) : board && canManageDeliverySchedule() ? (
+            <>
+              <TableFiltersHeader searchParams={searchParams} compact>
+                <DeliveryScheduleFilter searchParams={searchParams} />
+              </TableFiltersHeader>
+              <DeliveryBoard searchParams={searchParams} />
+            </>
           ) : totals?.todos && totals?.todos > 0 ? (
             statusEmpty ? (
               <ListDataStatusEmpty

@@ -22162,5 +22162,29 @@
   "bdfb07388a": {
     "es": "Ningún archivo. Guarde aquí el boleto, la factura y el comprobante.",
     "en": "No files. Keep the payment slip, the invoice and the receipt here."
+  },
+  "8aa3a3b423": {
+    "es": "Ningún trabajo en curso para mostrar en el tablero.",
+    "en": "No work in progress to show on the board."
+  },
+  "abf24da770": {
+    "es": "Listo para entregar",
+    "en": "Ready to deliver"
+  },
+  "d250b0092a": {
+    "es": "{name} {valor}",
+    "en": "{name} {valor}"
+  },
+  "8c2a4aac4f": {
+    "es": "· {done} de {total} etapas",
+    "en": "· {done} of {total} steps"
+  },
+  "71fad83d74": {
+    "es": "Ver en lista",
+    "en": "View as list"
+  },
+  "88e513c3b7": {
+    "es": "Ver en tablero",
+    "en": "View as board"
   }
 }

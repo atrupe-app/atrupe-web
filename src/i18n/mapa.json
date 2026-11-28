@@ -14091,12 +14091,6 @@
    "src/consts/deliverySchedule.ts:155 (propriedade:tooltip)"
   ]
  },
- "comum.consts.onHold2": {
-  "pt": "Com pendência",
-  "usos": [
-   "src/consts/productionManager.ts:64 (propriedade:text)"
-  ]
- },
  "comum.consts.onTheJourneyToExcellence": {
   "pt": "Na jornada da excelência, tudo começa com a organização e estruturação das informações. Esse ponto de partida cria as bases para que o negócio avance de forma organizada e profissional.",
   "usos": [
@@ -16004,7 +15998,8 @@
  "comum.geral.delivery": {
   "pt": "Entrega",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:76 (propriedade:label)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:203 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:89 (propriedade:label)",
    "src/app/(app-sidebar)/producao/projetos/[id]/components/ProjectDetail.tsx:292 (jsx)",
    "src/app/(app-sidebar)/producao/projetos/components/Projects.tsx:165 (jsx)",
    "src/app/(app-sidebar)/producao/setores/components/SectorWork.tsx:155 (jsx)",
@@ -16022,7 +16017,7 @@
   "pt": "Agenda de entrega",
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/QuickAccess.tsx:29 (propriedade:label)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:123 (atributo:title)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:136 (atributo:title)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/page.tsx:10 (propriedade:title)",
    "src/consts/nav.ts:260 (propriedade:title)"
   ]
@@ -16791,7 +16786,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:92 (propriedade:label)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:105 (propriedade:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/SectorScreen.tsx:451 (propriedade:title)",
    "src/app/(app-sidebar)/producao/setores/components/SectorWork.tsx:320 (jsx)",
    "src/app/(app-sidebar)/vendas/locacoes/components/OngoingRentals.tsx:53 (jsx)",
@@ -17549,6 +17544,17 @@
    "src/consts/sectors.ts:107 (propriedade:text)"
   ]
  },
+ "comum.geral.overdue": {
+  "pt": "Atrasado",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:169 (propriedade:label)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:214 (jsx)",
+   "src/app/sandbox/icones/page.tsx:112 (jsx)"
+  ]
+ },
  "comum.geral.owner": {
   "pt": "Responsável",
   "marcas": [
@@ -17908,7 +17914,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/Materials.tsx:324 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/MaterialsFilter.tsx:97 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:903 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:70 (propriedade:label)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:83 (propriedade:label)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:349 (jsx)",
    "src/app/sandbox/locacao/page.tsx:121 (jsx)",
    "src/components/common/fiscal/FiscalEnvironmentBadge.tsx:74 (jsx)",
@@ -38002,7 +38008,7 @@
   "pt": "Finalizados",
   "usos": [
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:90 (propriedade:label)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:98 (propriedade:label)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:111 (propriedade:label)"
   ]
  },
  "estoque.compras.closed2": {
@@ -41618,16 +41624,6 @@
   "pt": "⚠️ Só as que liberam venda",
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:183 (propriedade:label)"
-  ]
- },
- "financeiro.fluxoFinanceiro.overdue": {
-  "pt": "Atrasado",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:169 (propriedade:label)",
-   "src/app/sandbox/icones/page.tsx:112 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.paid": {
@@ -48645,7 +48641,7 @@
  "producao.agendaDeEntrega.hideOccupancy": {
   "pt": "Esconder a ocupação",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:139 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:163 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.invalidTimeExpectedFormatHh": {
@@ -48688,7 +48684,7 @@
  "producao.agendaDeEntrega.noDeliveriesScheduled": {
   "pt": "Nenhuma entrega agendada",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:171 (atributo:title)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:203 (atributo:title)"
   ]
  },
  "producao.agendaDeEntrega.noDeliveriesWithStatus": {
@@ -48697,7 +48693,30 @@
    "statusLabel"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:157 (atributo:title)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:189 (atributo:title)"
+  ]
+ },
+ "producao.agendaDeEntrega.noWorkInProgressTo": {
+  "pt": "Nenhum trabalho em andamento para mostrar no quadro.",
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:134 (jsx)"
+  ]
+ },
+ "producao.agendaDeEntrega.ofSteps": {
+  "pt": "· {done} de {total} etapas",
+  "vars": [
+   "done",
+   "total"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:205 (frase)"
+  ]
+ },
+ "producao.agendaDeEntrega.onHold": {
+  "pt": "Com pendência",
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:219 (jsx)",
+   "src/consts/productionManager.ts:64 (propriedade:text)"
   ]
  },
  "producao.agendaDeEntrega.ordersSelected": {
@@ -48707,6 +48726,12 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:323 (jsx)"
+  ]
+ },
+ "producao.agendaDeEntrega.readyToDeliver": {
+  "pt": "Pronto para entregar",
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:150 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.removeFromTheOrder": {
@@ -48725,7 +48750,7 @@
  "producao.agendaDeEntrega.seeDepartmentOccupancy": {
   "pt": "Ver a ocupação dos setores",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:140 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:164 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.selectADate": {
@@ -48810,6 +48835,22 @@
   ]
  },
  "producao.agendaDeEntrega.texto": {
+  "pt": "{name} {valor}",
+  "vars": [
+   "name",
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:195 (atributo:tooltip)"
+  ]
+ },
+ "producao.agendaDeEntrega.texto1OrderSelected": {
+  "pt": "1 pedido marcado",
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:322 (jsx)"
+  ]
+ },
+ "producao.agendaDeEntrega.texto2": {
   "pt": "{name} · {sector} {valor}",
   "vars": [
    "name",
@@ -48818,12 +48859,6 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:797 (atributo:tooltip)"
-  ]
- },
- "producao.agendaDeEntrega.texto1OrderSelected": {
-  "pt": "1 pedido marcado",
-  "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:322 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.thisCustomerIsBlockedIn": {
@@ -48853,7 +48888,19 @@
  "producao.agendaDeEntrega.toInvoice": {
   "pt": "A faturar",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:85 (propriedade:label)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:98 (propriedade:label)"
+  ]
+ },
+ "producao.agendaDeEntrega.viewAsBoard": {
+  "pt": "Ver em quadro",
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:152 (jsx)"
+  ]
+ },
+ "producao.agendaDeEntrega.viewAsList": {
+  "pt": "Ver em lista",
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:152 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.viewWorkOrder": {
