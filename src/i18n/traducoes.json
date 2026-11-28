@@ -21854,5 +21854,13 @@
   "27c0cdb70d": {
     "es": "({days} {valor})",
     "en": "({days} {valor})"
+  },
+  "2ae2cf50bd": {
+    "es": "Edite las cláusulas del contrato de alquiler y tenga más de un modelo, como vallas y eventos.",
+    "en": "Edit the rental contract clauses and keep more than one template, such as billboards and events."
+  },
+  "0f5f23e547": {
+    "es": "Guardar modelo",
+    "en": "Save template"
   }
 }

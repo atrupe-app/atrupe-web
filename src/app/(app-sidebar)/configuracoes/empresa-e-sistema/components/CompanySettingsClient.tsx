@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 // Components
 import { CompanyInfo } from '../components/CompanyInfo'
 import { BusinessLinesDialog } from '../components/BusinessLinesDialog'
+import { RentalContractModelsDialog } from '../components/RentalContractModelsDialog'
 
 // Hooks / Consts
 import { FEATURES } from '@/consts/features'
@@ -25,6 +26,7 @@ import {
   IconSettingsCog,
   IconBuildingWarehouse,
   IconDatabase,
+  IconFileDescription,
 } from '@tabler/icons-react'
 import { MeasureDefaultsDialog } from '../padrao-de-medida/components/MeasureDefaultsDialog'
 
@@ -83,6 +85,19 @@ export function CompanySettingsClient() {
                 description:
                   'Ligue a gráfica se a sua empresa imprime em folha, e a locação se ela aluga outdoor, painel ou estruturas. O que fica desligado não aparece nos cadastros.',
                 cta: <BusinessLinesDialog />,
+                permission: 'company_settings:company:edit',
+              },
+            ]
+          : []),
+        // Os modelos do contrato de locação (LC-15), com a Locação ligada
+        ...(hasFeature(FEATURES.PRODUCTS.RENTAL)
+          ? [
+              {
+                title: 'Contrato de locação',
+                icon: IconFileDescription,
+                description:
+                  'Edite as cláusulas do contrato de locação e tenha mais de um modelo, como outdoor e eventos.',
+                cta: <RentalContractModelsDialog />,
                 permission: 'company_settings:company:edit',
               },
             ]
