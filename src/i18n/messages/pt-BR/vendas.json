@@ -412,6 +412,7 @@
     "offsetPrinting": "Impressão offset",
     "enterTheFrontAndBack": "Informe as cores da frente e do verso. O sistema testa as máquinas offset que aceitam o papel e fica com a de menor custo.",
     "eachColorOnEachSide": "Cada cor de cada lado é uma chapa. No tira e retira, frente e verso usam o mesmo jogo de chapas.",
+    "theSuggestedPriceIsApplied": "O preço sugerido entra sozinho no valor do item. Você pode alterar o valor depois.",
     "coresFrenteVerso": "Cores (frente × verso)",
     "useWorkAndTurnWhen": "Usar tira e retira quando a máquina aceita",
     "texto9": "{paper} ·",

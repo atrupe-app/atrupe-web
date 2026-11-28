@@ -8,7 +8,7 @@
 // inteiras a comprar (OF-2). Só no produto do tipo Offset, com a Gráfica
 // offset ligada em O que a empresa faz. As cores vão no `printSpec` do item.
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
 
 import { InfoHint } from '@/components/common/InfoHint'
@@ -33,6 +33,11 @@ interface Props {
   quantity: number
   initialSpec?: Partial<OffsetSpec> | null
   onChange: (spec: OffsetSpec) => void
+  // O preço sugerido da máquina escolhida entra sozinho no item (Maicol,
+  // 28/11/2026): vai o total e a tiragem em que ele foi calculado
+  onSuggestedPrice?: (totalCents: number, quantity: number) => void
+  // Na edição, o preço gravado fica até o vendedor mudar o trabalho
+  keepSavedPrice?: boolean
 }
 
 const COLORS = [
@@ -89,6 +94,8 @@ export function OffsetPlanPanel({
   quantity,
   initialSpec,
   onChange,
+  onSuggestedPrice,
+  keepSavedPrice,
 }: Props) {
   const [front, setFront] = useState(initialSpec?.frontColors ?? 4)
   const [back, setBack] = useState(initialSpec?.backColors ?? 4)
@@ -120,13 +127,23 @@ export function OffsetPlanPanel({
     ),
     400,
   )
-  const { data: res } = useQuery({
+  const { data: res, isPlaceholderData } = useQuery({
     enabled: !!productId && quantity > 0,
     placeholderData: keepPreviousData,
     queryKey: ['offset-plan', productId, body],
     queryFn: () => getOffsetPlan(productId as string, body),
   })
   const plan = res?.data
+  const suggested = plan?.viable?.[0]?.suggestedCents
+  const firstPrice = useRef(true)
+  useEffect(() => {
+    if (isPlaceholderData || typeof suggested !== 'number' || suggested <= 0)
+      return
+    const skip = firstPrice.current && keepSavedPrice
+    firstPrice.current = false
+    if (!skip) onSuggestedPrice?.(suggested, body.quantity)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [suggested, isPlaceholderData])
   // Sem a offset ligada ou sem o recurso no plano, o painel não aparece
   if (res && !res.success) return null
   const current =
@@ -145,6 +162,10 @@ export function OffsetPlanPanel({
           <p>
             Cada cor de cada lado é uma chapa. No tira e retira, frente e verso
             usam o mesmo jogo de chapas.
+          </p>
+          <p>
+            O preço sugerido entra sozinho no valor do item. Você pode alterar o
+            valor depois.
           </p>
         </InfoHint>
       </div>

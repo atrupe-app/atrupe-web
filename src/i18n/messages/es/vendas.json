@@ -377,6 +377,7 @@
     "offsetPrinting": "Impresión offset",
     "enterTheFrontAndBack": "Indique los colores del frente y del dorso. El sistema prueba las máquinas offset que aceptan el papel y se queda con la de menor costo.",
     "eachColorOnEachSide": "Cada color de cada lado es una plancha. En el tira y retira, frente y dorso usan el mismo juego de planchas.",
+    "theSuggestedPriceIsApplied": "El precio sugerido entra solo en el valor del ítem. Puede cambiar el valor después.",
     "useWorkAndTurnWhen": "Usar tira y retira cuando la máquina lo acepta",
     "texto9": "{paper} ·",
     "bleedOf": "sangría de",

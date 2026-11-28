@@ -377,6 +377,7 @@
     "offsetPrinting": "Offset printing",
     "enterTheFrontAndBack": "Enter the front and back colors. The system tries the offset presses that accept the paper and keeps the lowest-cost one.",
     "eachColorOnEachSide": "Each color on each side is one plate. With work-and-turn, front and back use the same set of plates.",
+    "theSuggestedPriceIsApplied": "The suggested price is applied to the item automatically. You can change the amount afterwards.",
     "useWorkAndTurnWhen": "Use work-and-turn when the press accepts it",
     "texto9": "{paper} ·",
     "bleedOf": "bleed of",

@@ -1132,6 +1132,18 @@ export function QuotationProdDetailModal({
                           : null
                       }
                       onChange={setOffsetSpec}
+                      keepSavedPrice={editMode}
+                      onSuggestedPrice={(totalCents, quantity) => {
+                        // Só no item simples por unidade: o valor por
+                        // unidade é o total do trabalho pela tiragem
+                        if ((watch('items') || []).length !== 1) return
+                        if (itemUnitKind !== 'UNITY' || !(quantity > 0)) return
+                        setValue('items.0.unitCost', totalCents / quantity)
+                        const { total, measurementValue } =
+                          calculateSalesValue(0)
+                        setValue('items.0.salePrice', total)
+                        setValue('items.0.measurementValue', measurementValue)
+                      }}
                     />
                   </FeatureGate>
                 )}

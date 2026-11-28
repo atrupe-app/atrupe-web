@@ -22438,5 +22438,9 @@
   "4d2082e1ce": {
     "es": "(el costo con el markup de la Fijación de precios)",
     "en": "(the cost with the Pricing markup)"
+  },
+  "9ebda4a0e3": {
+    "es": "El precio sugerido entra solo en el valor del ítem. Puede cambiar el valor después.",
+    "en": "The suggested price is applied to the item automatically. You can change the amount afterwards."
   }
 }

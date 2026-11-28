@@ -15287,7 +15287,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationComposeModal.tsx:658 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:637 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationOutsourcedModal.tsx:250 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1213 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1225 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:177 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/EditOrderInfo/index.tsx:338 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/RedoOrder.tsx:300 (jsx)",
@@ -16203,7 +16203,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:91 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:104 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:771 (atributo:placeholder)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1141 (atributo:placeholder)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1153 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:112 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:121 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:128 (atributo:placeholder)",
@@ -18162,7 +18162,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationOutsourcedModal.tsx:207 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationOutsourcedModal.tsx:215 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:993 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1173 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1185 (jsx)",
    "src/components/common/BrlInput.tsx:38 (jsx)",
    "src/components/common/PickValuePercentSelect.tsx:14 (propriedade:label)",
    "src/components/common/form/global-inputs/products/UnitCostInput.tsx:298 (jsx)"
@@ -18659,7 +18659,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:367 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/MaterialItemDialog.tsx:244 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationOutsourcedModal.tsx:258 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1223 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1235 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/EditOrderInfo/index.tsx:346 (jsx)",
    "src/components/common/GenericDialog.tsx:56 (jsx)",
    "src/components/common/fiscal/ListaServicosNfse.tsx:560 (jsx)",
@@ -19034,7 +19034,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:368 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/index.tsx:446 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:348 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1191 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1203 (jsx)"
   ]
  },
  "comum.geral.texto": {
@@ -19502,7 +19502,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/RentalContractPage.tsx:74 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/MaterialItemDialog.tsx:231 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:615 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1205 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1217 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CancelOrder.tsx:251 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/CancelOrderButton.tsx:235 (jsx)",
    "src/app/(blank-layout-pages)/assinatura/components/checkout/CheckoutHeader.tsx:27 (atributo:aria-label)",
@@ -31108,7 +31108,7 @@
   "pt": "· escolhida",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:2018 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:57 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:62 (jsx)"
   ]
  },
  "configuracoes.produtos.code": {
@@ -34532,7 +34532,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:1759 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:1769 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:997 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1140 (atributo:label)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1152 (atributo:label)"
   ]
  },
  "configuracoes.produtos.technicalDescriptionNotSavedYet": {
@@ -35982,7 +35982,7 @@
   "pt": "Escrever descritivo com IA",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1004 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1148 (atributo:label)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1160 (atributo:label)"
   ]
  },
  "configuracoes.produtos.writeTheTechnicalDescriptionOf": {
@@ -61779,7 +61779,7 @@
    "maxDiscount"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1161 (frase)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1173 (frase)"
   ]
  },
  "vendas.orcamentos.auxiliaryDescription": {
@@ -61810,7 +61810,7 @@
  "vendas.orcamentos.bleedOf": {
   "pt": "sangria de",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:195 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:216 (jsx)"
   ]
  },
  "vendas.orcamentos.bleedOfMmPerSide": {
@@ -61983,7 +61983,7 @@
  "vendas.orcamentos.cm": {
   "pt": "cm ·",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:75 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:80 (jsx)"
   ]
  },
  "vendas.orcamentos.cnpj": {
@@ -62098,7 +62098,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:155 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:176 (atributo:label)",
    "src/app/sandbox/offset/components/OffsetItem.tsx:168 (jsx)"
   ]
  },
@@ -62255,7 +62255,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:211 (frase)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:232 (frase)"
   ]
  },
  "vendas.orcamentos.doYouWantToReopen": {
@@ -62363,7 +62363,7 @@
  "vendas.orcamentos.eachColorOnEachSide": {
   "pt": "Cada cor de cada lado é uma chapa. No tira e retira, frente e verso usam o mesmo jogo de chapas.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:146 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:163 (jsx)"
   ]
  },
  "vendas.orcamentos.eachItemIsOnePeriod": {
@@ -62458,7 +62458,7 @@
  "vendas.orcamentos.enterTheFrontAndBack": {
   "pt": "Informe as cores da frente e do verso. O sistema testa as máquinas offset que aceitam o papel e fica com a de menor custo.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:142 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:159 (jsx)"
   ]
  },
  "vendas.orcamentos.enterTheItemName": {
@@ -62639,7 +62639,7 @@
  "vendas.orcamentos.finalValue": {
   "pt": "Valor Final",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1176 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1188 (jsx)"
   ]
  },
  "vendas.orcamentos.finish": {
@@ -62763,7 +62763,7 @@
  "vendas.orcamentos.fullSheets": {
   "pt": "folhas inteiras ·",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:77 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:82 (jsx)"
   ]
  },
  "vendas.orcamentos.generates": {
@@ -63133,7 +63133,7 @@
  "vendas.orcamentos.makeready": {
   "pt": "de acerto) ·",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:76 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:81 (jsx)"
   ]
  },
  "vendas.orcamentos.markupDifferenceAboveTheBase": {
@@ -63198,7 +63198,7 @@
  "vendas.orcamentos.mmPerSide": {
   "pt": "mm por lado",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:195 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:216 (jsx)"
   ]
  },
  "vendas.orcamentos.moveBackToDraft": {
@@ -63439,8 +63439,8 @@
  "vendas.orcamentos.offsetPrinting": {
   "pt": "Impressão offset",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:139 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:140 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:156 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:157 (atributo:title)"
   ]
  },
  "vendas.orcamentos.oldestFirst": {
@@ -63617,7 +63617,7 @@
  "vendas.orcamentos.piecesPerSheetOf": {
   "pt": "peças por folha de",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:74 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:79 (jsx)"
   ]
  },
  "vendas.orcamentos.pngOrJpgUpTo": {
@@ -63630,7 +63630,7 @@
  "vendas.orcamentos.pressSheets": {
   "pt": "folhas de máquina (",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:75 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:80 (jsx)"
   ]
  },
  "vendas.orcamentos.previousSaleQuote": {
@@ -64389,7 +64389,7 @@
  "vendas.orcamentos.suggestedPrice": {
   "pt": "Preço sugerido:",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:66 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:71 (jsx)"
   ]
  },
  "vendas.orcamentos.supplierCost": {
@@ -64568,7 +64568,7 @@
    "paper"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:195 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:216 (jsx)"
   ]
  },
  "vendas.orcamentos.theAmountEnteredExceedsThe": {
@@ -64644,7 +64644,7 @@
  "vendas.orcamentos.theCostWithThePricing": {
   "pt": "(o custo com o markup da Precificação)",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:70 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:75 (jsx)"
   ]
  },
  "vendas.orcamentos.theCustomerCreditLimitAllows": {
@@ -64810,6 +64810,12 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationComposeModal.tsx:314 (propriedade:description)"
   ]
  },
+ "vendas.orcamentos.theSuggestedPriceIsApplied": {
+  "pt": "O preço sugerido entra sozinho no valor do item. Você pode alterar o valor depois.",
+  "usos": [
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:167 (jsx)"
+  ]
+ },
  "vendas.orcamentos.theTermsCanBeSet": {
   "pt": "As condições podem ser definidas, mas este orçamento não é aprovado nem gera cobrança enquanto o cliente estiver bloqueado no cadastro.",
   "usos": [
@@ -64955,7 +64961,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:78 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:83 (jsx)",
    "src/app/sandbox/offset/components/OffsetItem.tsx:480 (jsx)"
   ]
  },
@@ -65094,7 +65100,7 @@
  "vendas.orcamentos.useWorkAndTurnWhen": {
   "pt": "Usar tira e retira quando a máquina aceita",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:179 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:200 (jsx)"
   ]
  },
  "vendas.orcamentos.usesPcMAndIs": {
@@ -65325,7 +65331,7 @@
  "vendas.orcamentos.writeTheTechnicalDescriptionOf": {
   "pt": "Escreva o descritivo técnico deste item do orçamento.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1149 (atributo:message)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1161 (atributo:message)"
   ]
  },
  "vendas.orcamentos.x": {
