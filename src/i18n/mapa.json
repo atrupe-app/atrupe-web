@@ -16575,6 +16575,7 @@
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:836 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDetail.tsx:316 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/ImportFinancial/ImportFinancialModal.tsx:409 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:179 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:398 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/SaleReceiptDialog.tsx:249 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1659 (jsx)",
@@ -17638,6 +17639,7 @@
   "pt": "A pagar",
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:125 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:136 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:286 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:21 (propriedade:label)",
    "src/consts/nav.ts:154 (propriedade:title)"
@@ -18206,6 +18208,7 @@
   "pt": "A receber",
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:119 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:136 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:253 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:286 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:15 (propriedade:label)",
@@ -24221,7 +24224,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:295 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:436 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:125 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:129 (atributo:tooltip)"
   ]
  },
  "configuracoes.financeiro.howTheFeeIsCharged": {
@@ -24886,7 +24889,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:295 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:436 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:125 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:129 (atributo:tooltip)"
   ]
  },
  "configuracoes.financeiro.show2": {
@@ -40481,7 +40484,8 @@
  "financeiro.conciliacao.suggestion": {
   "pt": "Sugestão:",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:281 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:281 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:143 (jsx)"
   ]
  },
  "financeiro.conciliacao.systemEntryWithTheSame": {
@@ -40585,7 +40589,7 @@
   "pt": "Ordenação crescente",
   "usos": [
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:569 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:91 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:95 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:324 (atributo:tooltip)"
   ]
  },
@@ -40727,7 +40731,7 @@
   "pt": "Ordenação decrescente",
   "usos": [
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:568 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:90 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:94 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:323 (atributo:tooltip)"
   ]
  },
@@ -41206,7 +41210,7 @@
   "pt": "Transferência entre contas",
   "usos": [
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:651 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:136 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:159 (atributo:tooltip)"
   ]
  },
  "financeiro.controleDeCaixa.turnOnControl": {
@@ -41441,6 +41445,21 @@
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:182 (propriedade:label)"
   ]
  },
+ "financeiro.fluxoFinanceiro.applyTheSelected": {
+  "pt": "Aplicar as {size} marcadas",
+  "vars": [
+   "size"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:181 (frase)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.applyTheSuggestion": {
+  "pt": "Aplicar a sugestão",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:126 (atributo:aria-label)"
+  ]
+ },
  "financeiro.fluxoFinanceiro.cashFlow": {
   "pt": "Fluxo financeiro",
   "usos": [
@@ -41464,6 +41483,13 @@
   "pt": "vence no período e está em aberto",
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:114 (jsx)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.entriesWithoutACategory": {
+  "pt": "Lançamentos sem categoria",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:139 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:105 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.expectedExpense": {
@@ -41497,6 +41523,12 @@
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:144 (jsx)"
   ]
  },
+ "financeiro.fluxoFinanceiro.noEntriesWithoutACategory": {
+  "pt": "Nenhum lançamento sem categoria.",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:116 (jsx)"
+  ]
+ },
  "financeiro.fluxoFinanceiro.noFinancialTransactionsAvailableTo": {
   "pt": "Nenhuma movimentacao financeira disponível para exportação",
   "usos": [
@@ -41507,6 +41539,12 @@
   "pt": "sem pagamento no período",
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:113 (jsx)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.noSuggestionClassifyItIn": {
+  "pt": "Sem sugestão: classifique no lançamento.",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:155 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.notRealized": {
@@ -41607,13 +41645,44 @@
  "financeiro.fluxoFinanceiro.show": {
   "pt": "Mostrar por data de vencimento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:108 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:112 (atributo:tooltip)"
   ]
  },
  "financeiro.fluxoFinanceiro.show2": {
   "pt": "Mostrar por data de pagamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:109 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:113 (atributo:tooltip)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.showingTheMostRecentOf": {
+  "pt": "Mostrando os {valor} mais recentes de {total}.",
+  "vars": [
+   "valor",
+   "total"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:168 (frase)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.similar": {
+  "pt": "parecidos)",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:152 (jsx)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.texto": {
+  "pt": "· {party}",
+  "vars": [
+   "party"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:138 (jsx)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.theSuggestedCategoryComesFrom": {
+  "pt": "A categoria sugerida vem dos lançamentos parecidos que a empresa já classificou. Confira os marcados e aplique de uma vez.",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:107 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.yourSearchReturnedNoResults": {

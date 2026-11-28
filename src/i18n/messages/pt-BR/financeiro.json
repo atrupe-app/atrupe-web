@@ -323,12 +323,21 @@
     "selectACsvFileTo": "Selecione um arquivo CSV para importar receitas e despesas em lote",
     "show": "Mostrar por data de vencimento",
     "show2": "Mostrar por data de pagamento",
+    "entriesWithoutACategory": "Lançamentos sem categoria",
     "notRealized": "Não realizado",
     "noPaymentInThePeriod": "sem pagamento no período",
     "dueInThePeriodAnd": "vence no período e está em aberto",
     "movedInThePeriod": "movimentado no período",
     "ofInvoicesDueInThe": "de títulos que vencem no período",
-    "received": "Recebido"
+    "received": "Recebido",
+    "theSuggestedCategoryComesFrom": "A categoria sugerida vem dos lançamentos parecidos que a empresa já classificou. Confira os marcados e aplique de uma vez.",
+    "noEntriesWithoutACategory": "Nenhum lançamento sem categoria.",
+    "applyTheSuggestion": "Aplicar a sugestão",
+    "texto": "· {party}",
+    "similar": "parecidos)",
+    "noSuggestionClassifyItIn": "Sem sugestão: classifique no lançamento.",
+    "showingTheMostRecentOf": "Mostrando os {valor} mais recentes de {total}.",
+    "applyTheSelected": "Aplicar as {size} marcadas"
   },
   "folhaDePagamento": {
     "payrollOperation": "Operação em folha",

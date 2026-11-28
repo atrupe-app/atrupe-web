@@ -319,11 +319,20 @@
     "selectACsvFileTo": "Seleccione un archivo CSV para importar ingresos y gastos en lote",
     "show": "Mostrar",
     "show2": "Mostrar",
+    "entriesWithoutACategory": "Movimientos sin categoría",
     "notRealized": "No realizado",
     "noPaymentInThePeriod": "sin pago en el período",
     "dueInThePeriodAnd": "vence en el período y está abierto",
     "movedInThePeriod": "movido en el período",
-    "ofInvoicesDueInThe": "de títulos que vencen en el período"
+    "ofInvoicesDueInThe": "de títulos que vencen en el período",
+    "theSuggestedCategoryComesFrom": "La categoría sugerida viene de los movimientos similares que la empresa ya clasificó. Revise los marcados y aplique de una vez.",
+    "noEntriesWithoutACategory": "Ningún movimiento sin categoría.",
+    "applyTheSuggestion": "Aplicar la sugerencia",
+    "texto": "· {party}",
+    "similar": "similares)",
+    "noSuggestionClassifyItIn": "Sin sugerencia: clasifique en el movimiento.",
+    "showingTheMostRecentOf": "Mostrando los {valor} más recientes de {total}.",
+    "applyTheSelected": "Aplicar las {size} marcadas"
   },
   "folhaDePagamento": {
     "payrollOperation": "Operación en nómina",

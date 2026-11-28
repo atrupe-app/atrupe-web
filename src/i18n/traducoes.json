@@ -22118,5 +22118,41 @@
   "e3173701ca": {
     "es": "Ingresos día a día",
     "en": "Revenue day by day"
+  },
+  "3703b5f33d": {
+    "es": "Movimientos sin categoría",
+    "en": "Entries without a category"
+  },
+  "99f4cd4b1c": {
+    "es": "La categoría sugerida viene de los movimientos similares que la empresa ya clasificó. Revise los marcados y aplique de una vez.",
+    "en": "The suggested category comes from similar entries the company has already classified. Review the selected ones and apply them all at once."
+  },
+  "1109f946b7": {
+    "es": "Ningún movimiento sin categoría.",
+    "en": "No entries without a category."
+  },
+  "7ce7b8d907": {
+    "es": "Aplicar la sugerencia",
+    "en": "Apply the suggestion"
+  },
+  "65811c55d5": {
+    "es": "· {party}",
+    "en": "· {party}"
+  },
+  "f75dc0e08e": {
+    "es": "similares)",
+    "en": "similar)"
+  },
+  "4bea85dba4": {
+    "es": "Sin sugerencia: clasifique en el movimiento.",
+    "en": "No suggestion: classify it in the entry."
+  },
+  "93db9de2c8": {
+    "es": "Mostrando los {valor} más recientes de {total}.",
+    "en": "Showing the {valor} most recent of {total}."
+  },
+  "91efe4bb94": {
+    "es": "Aplicar las {size} marcadas",
+    "en": "Apply the {size} selected"
   }
 }

@@ -319,11 +319,20 @@
     "selectACsvFileTo": "Select a CSV file to import income and expenses in bulk",
     "show": "Show",
     "show2": "Show",
+    "entriesWithoutACategory": "Entries without a category",
     "notRealized": "Not realized",
     "noPaymentInThePeriod": "no payment in the period",
     "dueInThePeriodAnd": "due in the period and still open",
     "movedInThePeriod": "moved in the period",
-    "ofInvoicesDueInThe": "of invoices due in the period"
+    "ofInvoicesDueInThe": "of invoices due in the period",
+    "theSuggestedCategoryComesFrom": "The suggested category comes from similar entries the company has already classified. Review the selected ones and apply them all at once.",
+    "noEntriesWithoutACategory": "No entries without a category.",
+    "applyTheSuggestion": "Apply the suggestion",
+    "texto": "· {party}",
+    "similar": "similar)",
+    "noSuggestionClassifyItIn": "No suggestion: classify it in the entry.",
+    "showingTheMostRecentOf": "Showing the {valor} most recent of {total}.",
+    "applyTheSelected": "Apply the {size} selected"
   },
   "folhaDePagamento": {
     "payrollOperation": "Payroll operation",

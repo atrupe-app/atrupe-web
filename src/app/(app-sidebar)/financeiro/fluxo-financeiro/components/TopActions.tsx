@@ -12,6 +12,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { ActionButton } from '@/components/common/ActionButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { FeatureGate } from '@/components/common/FeatureGate'
+import { UncategorizedDialog } from './UncategorizedDialog'
 import { TransferDialog } from '../../controle-de-caixa/components/CashDayDialogs'
 
 // Actions
@@ -29,6 +30,7 @@ import {
   IconSortAscending,
   IconSortDescending,
   IconArrowsLeftRight,
+  IconTags,
 } from '@tabler/icons-react'
 
 // Types
@@ -54,6 +56,8 @@ export function TopActions({
   const queryClient = useQueryClient()
   // O mesmo gesto e a mesma janela do Controle de caixa (PAD-1)
   const [transferOpen, setTransferOpen] = useState(false)
+  // Os lançamentos sem categoria, com a sugestão de cada um (AF-4)
+  const [uncategorizedOpen, setUncategorizedOpen] = useState(false)
   const { data: accountsRes } = useQuery({
     enabled: allowTransfer && transferOpen,
     queryKey: ['bank-accounts'],
@@ -129,6 +133,25 @@ export function TopActions({
             onClick={handleShowTotals}
           />
         </PermissionGate>
+        {allowTransfer && (
+          <PermissionGate permissions={['financial:flow:edit']}>
+            <ActionButton
+              tooltip="Lançamentos sem categoria"
+              size="iconMd"
+              variant="neutralOutline"
+              Icon={IconTags}
+              onClick={() => setUncategorizedOpen(true)}
+            />
+            <UncategorizedDialog
+              open={uncategorizedOpen}
+              onOpenChange={setUncategorizedOpen}
+              onDone={() => {
+                queryClient.invalidateQueries()
+                router.refresh()
+              }}
+            />
+          </PermissionGate>
+        )}
         {allowTransfer && (
           <FeatureGate features={[FEATURES.FINANCIAL.CASH_CONTROL]}>
             <PermissionGate permissions={['financial:cash_control:create']}>
