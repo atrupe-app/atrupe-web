@@ -7,6 +7,8 @@
 // os prazos, os valores e a forma de pagamento. START: um modelo. LITE:
 // mais de um modelo e as parcelas mensais da cobrança recorrente.
 
+import { useState } from 'react'
+
 import { IconPlus, IconPrinter, IconTrash } from '@tabler/icons-react'
 import { toast } from 'sonner'
 
@@ -94,6 +96,7 @@ export function RentalContract({
   onModelId: (id: string) => void
   onModels: (models: ContractModel[]) => void
 }) {
+  const [scope, setScope] = useState<'ALL' | 'RENTAL'>('ALL')
   const manyModels = planHas(plan, 'LITE')
   // No START existe um modelo só: o primeiro
   const model =
@@ -131,8 +134,22 @@ export function RentalContract({
             },
           ]
         : []
-  const extrasCents = extras.reduce((sum, item) => sum + item.cents, 0)
+  const orderCents =
+    line.totalCents + extras.reduce((sum, item) => sum + item.cents, 0)
+  // O que entra no contrato (Maicol, 28/11/2026): a negociação inteira ou só
+  // a locação. A ordem de serviço continua uma só, com um pagamento só; no
+  // contrato só da locação, saem os outros itens e cada parcela mostra a
+  // parte da locação, na proporção do valor
+  const rentalOnly = scope === 'RENTAL' && extras.length > 0
+  const shown = rentalOnly ? [] : extras
+  const extrasCents = shown.reduce((sum, item) => sum + item.cents, 0)
   const totalCents = line.totalCents + extrasCents
+
+  // A primeira das duas parcelas da ordem; no contrato só da locação, a
+  // parte da locação nela (a segunda leva o resto, para a soma fechar)
+  const firstCents = rentalOnly
+    ? Math.round((Math.ceil(orderCents / 2) * line.totalCents) / orderCents)
+    : Math.ceil(totalCents / 2)
 
   // Forma de pagamento: a condição do orçamento. Com a cobrança mensal
   // (LITE), a locação vai nas parcelas mensais e o resto na entrada
@@ -167,13 +184,13 @@ export function RentalContract({
             label: 'Parcela 1/2',
             method: 'Boleto',
             due: today(),
-            cents: Math.ceil(totalCents / 2),
+            cents: firstCents,
           },
           {
             label: 'Parcela 2/2',
             method: 'Boleto',
             due: addDays(today(), 30),
-            cents: Math.floor(totalCents / 2),
+            cents: totalCents - firstCents,
           },
         ]
 
@@ -214,16 +231,37 @@ export function RentalContract({
                   PDF, com o cabeçalho da empresa.
                 </CardDescription>
               </div>
-              <Button
-                type="button"
-                LeftIcon={IconPrinter}
-                disabled={!days}
-                onClick={() =>
-                  toast.success('Na tela real, o contrato abre em PDF.')
-                }
-              >
-                Imprimir contrato
-              </Button>
+              <div className="flex flex-wrap items-end gap-3">
+                {extras.length > 0 && (
+                  <div className="w-56 space-y-1.5">
+                    <Label>O que entra no contrato</Label>
+                    <Select
+                      value={scope}
+                      onValueChange={(value) =>
+                        setScope(value as 'ALL' | 'RENTAL')
+                      }
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="ALL">Todos os itens</SelectItem>
+                        <SelectItem value="RENTAL">Só a locação</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
+                <Button
+                  type="button"
+                  LeftIcon={IconPrinter}
+                  disabled={!days}
+                  onClick={() =>
+                    toast.success('Na tela real, o contrato abre em PDF.')
+                  }
+                >
+                  Imprimir contrato
+                </Button>
+              </div>
             </div>
           </CardHeader>
           <CardContent className="bg-gray-100 px-6 py-6">
@@ -291,7 +329,7 @@ export function RentalContract({
 
               <div className="space-y-1">
                 <p className="font-semibold text-gray-900">
-                  Itens da negociação
+                  {rentalOnly ? 'Item do contrato' : 'Itens da negociação'}
                 </p>
                 <table className="w-full border-collapse text-left">
                   <thead>
@@ -319,7 +357,7 @@ export function RentalContract({
                         {formatBrl(line.totalCents)}
                       </td>
                     </tr>
-                    {extras.map((item) => (
+                    {shown.map((item) => (
                       <tr key={item.name} className="border-b border-gray-200">
                         <td className="py-1">{item.name}</td>
                         <td className="py-1">{item.term}</td>
@@ -338,6 +376,13 @@ export function RentalContract({
                     </tr>
                   </tbody>
                 </table>
+                {rentalOnly && (
+                  <p className="text-xs text-gray-500">
+                    Os demais itens desta venda estão na ordem de serviço nº
+                    41-T1 e não fazem parte deste contrato. As parcelas abaixo
+                    mostram a parte da locação em cada vencimento.
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1">
