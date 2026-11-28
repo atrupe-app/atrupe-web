@@ -4455,7 +4455,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/migracao/page.tsx:685 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:239 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:255 (jsx)"
   ]
  },
  "admin.sistema.gravarFicaLiberadoDepoisDe": {
@@ -15761,7 +15761,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/BusinessLinesDialog.tsx:153 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/NewCompanyInfo.tsx:336 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/index.tsx:95 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:154 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:155 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/RentalContractModelsDialog.tsx:122 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/padrao-de-medida/components/MeasureDefaultsDialog.tsx:137 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/frente-de-caixa/CashFrontSettings.tsx:27 (jsx)",
@@ -20061,7 +20061,7 @@
  "configuracoes.empresaESistema.acceptsWorkAndTurnOne": {
   "pt": "Aceita tira e retira (um jogo de chapas para frente e verso)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:212 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:228 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.acquisitionAndDepreciation": {
@@ -20242,7 +20242,7 @@
  "configuracoes.empresaESistema.assetMachine": {
   "pt": "Máquina do patrimônio",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:175 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:176 (atributo:label)"
   ]
  },
  "configuracoes.empresaESistema.assetMonthlyVolume": {
@@ -20459,13 +20459,13 @@
  "configuracoes.empresaESistema.chooseTheMachine": {
   "pt": "Escolher a máquina",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:176 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:177 (atributo:placeholder)"
   ]
  },
  "configuracoes.empresaESistema.chooseThePressFromYour": {
   "pt": "Escolha a máquina do patrimônio e informe os dados que a impressão offset usa. O cálculo do orçamento testa as máquinas e fica com a de menor custo.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:161 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:162 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.color": {
@@ -21054,7 +21054,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:85 (propriedade:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:86 (propriedade:label)",
    "src/app/sandbox/offset/components/OffsetMachines.tsx:179 (atributo:label)"
   ]
  },
@@ -21064,7 +21064,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:87 (propriedade:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:88 (propriedade:label)",
    "src/app/sandbox/offset/components/OffsetMachines.tsx:189 (atributo:label)"
   ]
  },
@@ -21117,7 +21117,7 @@
  "configuracoes.empresaESistema.gripperMm": {
   "pt": "Pinça (mm)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:83 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:84 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.groupCreated": {
@@ -21418,13 +21418,13 @@
  "configuracoes.empresaESistema.maximumSheetHeightMm": {
   "pt": "Folha máxima: altura (mm)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:80 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:81 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.maximumSheetWidthMm": {
   "pt": "Folha máxima: largura (mm)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:79 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:80 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.meterReading": {
@@ -21449,13 +21449,13 @@
  "configuracoes.empresaESistema.minimumSheetHeightMm": {
   "pt": "Folha mínima: altura (mm)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:82 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:83 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.minimumSheetWidthMm": {
   "pt": "Folha mínima: largura (mm)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:81 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:82 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.moduleRemoved": {
@@ -21722,7 +21722,7 @@
  "configuracoes.empresaESistema.noMachinesInYourAssets": {
   "pt": "Nenhuma máquina no patrimônio. Cadastre a impressora offset em Patrimônios e volte aqui.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:169 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:170 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.noModulesPurchasedSeparately": {
@@ -21788,7 +21788,7 @@
  "configuracoes.empresaESistema.notAnOffsetPress": {
   "pt": "Não é máquina offset",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:225 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:241 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.notAvailableOnYourCurrent": {
@@ -21847,7 +21847,7 @@
   "pt": "Máquinas offset",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanySettingsClient.tsx:108 (propriedade:title)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:159 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:160 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.offsetPrintingRunLengthColors": {
@@ -22090,13 +22090,13 @@
  "configuracoes.empresaESistema.plateEngravingR": {
   "pt": "Gravação da chapa (R$)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:89 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:90 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.plateR": {
   "pt": "Chapa (R$)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:88 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:89 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.positionPermissions": {
@@ -22132,14 +22132,14 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:86 (propriedade:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:87 (propriedade:label)",
    "src/app/sandbox/offset/components/OffsetMachines.tsx:184 (atributo:label)"
   ]
  },
  "configuracoes.empresaESistema.pressCostPerHourR": {
   "pt": "Custo-hora da máquina (R$)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:90 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:91 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.previewProposal": {
@@ -23020,6 +23020,15 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/grupos/components/AssetGroups.tsx:74 (propriedade:description)"
   ]
  },
+ "configuracoes.empresaESistema.theHourlyCostUsedIn": {
+  "pt": "O custo-hora usado no cálculo é o da Base de custos: {costBaseHourCents}. O informado acima só vale se o bem ficar sem configuração produtiva.",
+  "vars": [
+   "costBaseHourCents"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:208 (frase)"
+  ]
+ },
  "configuracoes.empresaESistema.theIncomeWasRecordedIn": {
   "pt": "A receita foi lançada no financeiro e o bem foi inativado.",
   "usos": [
@@ -23132,6 +23141,12 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:186 (jsx)"
   ]
  },
+ "configuracoes.empresaESistema.thisAssetHasNoProduction": {
+  "pt": "Este bem não tem configuração produtiva na Base de custos: o cálculo usa o custo-hora informado acima.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:216 (jsx)"
+  ]
+ },
  "configuracoes.empresaESistema.thisAssetHasProductionSetups": {
   "pt": "Este bem tem configurações produtivas em uso. As composições que dependem dele perdem o custo da máquina.",
   "usos": [
@@ -23217,7 +23232,7 @@
  "configuracoes.empresaESistema.towersColorsPerPass": {
   "pt": "Torres (cores por passada)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:84 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:85 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.transferCanceled": {
@@ -61795,7 +61810,7 @@
  "vendas.orcamentos.bleedOf": {
   "pt": "sangria de",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:186 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:195 (jsx)"
   ]
  },
  "vendas.orcamentos.bleedOfMmPerSide": {
@@ -61968,7 +61983,7 @@
  "vendas.orcamentos.cm": {
   "pt": "cm ·",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:66 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:75 (jsx)"
   ]
  },
  "vendas.orcamentos.cnpj": {
@@ -62083,7 +62098,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:146 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:155 (atributo:label)",
    "src/app/sandbox/offset/components/OffsetItem.tsx:168 (jsx)"
   ]
  },
@@ -62240,7 +62255,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:202 (frase)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:211 (frase)"
   ]
  },
  "vendas.orcamentos.doYouWantToReopen": {
@@ -62348,7 +62363,7 @@
  "vendas.orcamentos.eachColorOnEachSide": {
   "pt": "Cada cor de cada lado é uma chapa. No tira e retira, frente e verso usam o mesmo jogo de chapas.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:137 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:146 (jsx)"
   ]
  },
  "vendas.orcamentos.eachItemIsOnePeriod": {
@@ -62443,7 +62458,7 @@
  "vendas.orcamentos.enterTheFrontAndBack": {
   "pt": "Informe as cores da frente e do verso. O sistema testa as máquinas offset que aceitam o papel e fica com a de menor custo.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:133 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:142 (jsx)"
   ]
  },
  "vendas.orcamentos.enterTheItemName": {
@@ -62748,7 +62763,7 @@
  "vendas.orcamentos.fullSheets": {
   "pt": "folhas inteiras ·",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:68 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:77 (jsx)"
   ]
  },
  "vendas.orcamentos.generates": {
@@ -63118,7 +63133,7 @@
  "vendas.orcamentos.makeready": {
   "pt": "de acerto) ·",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:67 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:76 (jsx)"
   ]
  },
  "vendas.orcamentos.markupDifferenceAboveTheBase": {
@@ -63183,7 +63198,7 @@
  "vendas.orcamentos.mmPerSide": {
   "pt": "mm por lado",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:186 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:195 (jsx)"
   ]
  },
  "vendas.orcamentos.moveBackToDraft": {
@@ -63424,8 +63439,8 @@
  "vendas.orcamentos.offsetPrinting": {
   "pt": "Impressão offset",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:130 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:131 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:139 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:140 (atributo:title)"
   ]
  },
  "vendas.orcamentos.oldestFirst": {
@@ -63602,7 +63617,7 @@
  "vendas.orcamentos.piecesPerSheetOf": {
   "pt": "peças por folha de",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:65 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:74 (jsx)"
   ]
  },
  "vendas.orcamentos.pngOrJpgUpTo": {
@@ -63615,7 +63630,7 @@
  "vendas.orcamentos.pressSheets": {
   "pt": "folhas de máquina (",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:66 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:75 (jsx)"
   ]
  },
  "vendas.orcamentos.previousSaleQuote": {
@@ -64371,6 +64386,12 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/index.tsx:330 (atributo:title)"
   ]
  },
+ "vendas.orcamentos.suggestedPrice": {
+  "pt": "Preço sugerido:",
+  "usos": [
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:66 (jsx)"
+  ]
+ },
  "vendas.orcamentos.supplierCost": {
   "pt": "Custo do fornecedor",
   "usos": [
@@ -64547,7 +64568,7 @@
    "paper"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:186 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:195 (jsx)"
   ]
  },
  "vendas.orcamentos.theAmountEnteredExceedsThe": {
@@ -64618,6 +64639,12 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/PriceExplanationLink.tsx:74 (frase)"
+  ]
+ },
+ "vendas.orcamentos.theCostWithThePricing": {
+  "pt": "(o custo com o markup da Precificação)",
+  "usos": [
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:70 (jsx)"
   ]
  },
  "vendas.orcamentos.theCustomerCreditLimitAllows": {
@@ -64928,7 +64955,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:69 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:78 (jsx)",
    "src/app/sandbox/offset/components/OffsetItem.tsx:480 (jsx)"
   ]
  },
@@ -65067,7 +65094,7 @@
  "vendas.orcamentos.useWorkAndTurnWhen": {
   "pt": "Usar tira e retira quando a máquina aceita",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:170 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:179 (jsx)"
   ]
  },
  "vendas.orcamentos.usesPcMAndIs": {

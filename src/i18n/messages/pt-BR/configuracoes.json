@@ -292,6 +292,8 @@
     "noMachinesInYourAssets": "Nenhuma máquina no patrimônio. Cadastre a impressora offset em Patrimônios e volte aqui.",
     "assetMachine": "Máquina do patrimônio",
     "chooseTheMachine": "Escolher a máquina",
+    "theHourlyCostUsedIn": "O custo-hora usado no cálculo é o da Base de custos: {costBaseHourCents}. O informado acima só vale se o bem ficar sem configuração produtiva.",
+    "thisAssetHasNoProduction": "Este bem não tem configuração produtiva na Base de custos: o cálculo usa o custo-hora informado acima.",
     "acceptsWorkAndTurnOne": "Aceita tira e retira (um jogo de chapas para frente e verso)",
     "notAnOffsetPress": "Não é máquina offset",
     "contractTemplateSaved": "Modelo do contrato salvo",

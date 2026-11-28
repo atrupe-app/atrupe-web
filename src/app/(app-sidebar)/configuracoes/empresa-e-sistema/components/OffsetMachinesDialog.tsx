@@ -32,6 +32,7 @@ import {
   saveOffsetMachine,
   type OffsetMachineConfig,
 } from '@/actions/offset'
+import { formatCurrencyToBrl } from '@/lib/utils'
 
 type Draft = Record<
   Exclude<keyof OffsetMachineConfig, 'workAndTurn'>,
@@ -202,6 +203,21 @@ export function OffsetMachinesDialog() {
                   </div>
                 ))}
               </div>
+              <p className="text-xs text-gray">
+                {typeof current.costBaseHourCents === 'number' ? (
+                  <>
+                    O custo-hora usado no cálculo é o da Base de custos:{' '}
+                    {formatCurrencyToBrl(current.costBaseHourCents)}. O
+                    informado acima só vale se o bem ficar sem configuração
+                    produtiva.
+                  </>
+                ) : (
+                  <>
+                    Este bem não tem configuração produtiva na Base de custos: o
+                    cálculo usa o custo-hora informado acima.
+                  </>
+                )}
+              </p>
               <label className="flex items-center gap-3 text-sm text-gray-800">
                 <Switch
                   checked={draft.workAndTurn}

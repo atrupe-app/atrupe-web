@@ -367,6 +367,8 @@
     "chooseTheVariantForThe": "Choose the variant for the item's price and name.",
     "pricePer": "Price per {unit}",
     "chooseAVariant": "choose a variant",
+    "suggestedPrice": "Suggested price:",
+    "theCostWithThePricing": "(the cost with the Pricing markup)",
     "piecesPerSheetOf": "pieces per sheet of",
     "cm": "cm ·",
     "pressSheets": "press sheets (",

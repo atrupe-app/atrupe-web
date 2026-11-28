@@ -285,6 +285,8 @@
     "noMachinesInYourAssets": "No machines in your assets. Register the offset press under Assets and come back here.",
     "assetMachine": "Asset machine",
     "chooseTheMachine": "Choose the machine",
+    "theHourlyCostUsedIn": "The hourly cost used in the calculation is the one from the Cost base: {costBaseHourCents}. The one entered above only applies if the asset has no production setup.",
+    "thisAssetHasNoProduction": "This asset has no production setup in the Cost base: the calculation uses the hourly cost entered above.",
     "acceptsWorkAndTurnOne": "Accepts work-and-turn (one set of plates for front and back)",
     "notAnOffsetPress": "Not an offset press",
     "contractTemplateSaved": "Contract template saved",

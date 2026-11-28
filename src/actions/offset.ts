@@ -30,6 +30,9 @@ export type OffsetMachineConfig = {
 export type OffsetMachineRow = {
   id: string
   name: string
+  // O custo-hora da Base de custos, quando o bem tem configuração produtiva:
+  // é ele que o cálculo usa
+  costBaseHourCents?: number | null
   offset: OffsetMachineConfig | null
 }
 
@@ -55,6 +58,8 @@ export type OffsetResult = {
     runCents?: number
     totalCents?: number
   }
+  // O custo com o markup de referência da Precificação
+  suggestedCents?: number
 }
 
 export type OffsetPlan = {

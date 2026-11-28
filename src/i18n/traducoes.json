@@ -22422,5 +22422,21 @@
   "997bc1950b": {
     "es": "Vincular",
     "en": "Link"
+  },
+  "493b87e18a": {
+    "es": "El costo por hora usado en el cálculo es el de la Base de costos: {costBaseHourCents}. El indicado arriba solo vale si el bien queda sin configuración productiva.",
+    "en": "The hourly cost used in the calculation is the one from the Cost base: {costBaseHourCents}. The one entered above only applies if the asset has no production setup."
+  },
+  "06a5ed99c6": {
+    "es": "Este bien no tiene configuración productiva en la Base de costos: el cálculo usa el costo por hora indicado arriba.",
+    "en": "This asset has no production setup in the Cost base: the calculation uses the hourly cost entered above."
+  },
+  "3f0058e127": {
+    "es": "Precio sugerido:",
+    "en": "Suggested price:"
+  },
+  "4d2082e1ce": {
+    "es": "(el costo con el markup de la Fijación de precios)",
+    "en": "(the cost with the Pricing markup)"
   }
 }

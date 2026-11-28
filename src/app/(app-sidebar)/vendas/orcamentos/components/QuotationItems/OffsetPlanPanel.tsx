@@ -61,6 +61,15 @@ function Row({ result, chosen }: { result: OffsetResult; chosen: boolean }) {
           </span>
         ) : null}
       </p>
+      {chosen && typeof result.suggestedCents === 'number' ? (
+        <p className="text-xs text-gray-800">
+          Preço sugerido:{' '}
+          <span className="font-medium">
+            {formatCurrencyToBrl(result.suggestedCents)}
+          </span>{' '}
+          (o custo com o markup da Precificação)
+        </p>
+      ) : null}
       <p className="text-xs text-gray-700">
         {result.piecesPerSheet} peças por folha de {cm(result.sheet.short)} ×{' '}
         {cm(result.sheet.long)} cm · {int(result.machineSheets)} folhas de

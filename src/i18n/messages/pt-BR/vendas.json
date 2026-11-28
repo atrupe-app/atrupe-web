@@ -401,6 +401,8 @@
     "chooseTheVariantForThe": "Escolha a variação para o preço e o nome do item.",
     "pricePer": "Preço por {unit}",
     "chooseAVariant": "escolha a variação",
+    "suggestedPrice": "Preço sugerido:",
+    "theCostWithThePricing": "(o custo com o markup da Precificação)",
     "piecesPerSheetOf": "peças por folha de",
     "cm": "cm ·",
     "pressSheets": "folhas de máquina (",
