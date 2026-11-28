@@ -15220,11 +15220,11 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:237 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:426 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:136 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:205 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:204 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/PendencyNotice.tsx:148 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:98 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/UnpayInstallment.tsx:38 (propriedade:cancelLabel)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:364 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:361 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:86 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:112 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/Actions/OpenCashAction.tsx:83 (jsx)",
@@ -17401,7 +17401,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/ChangeValue/ChangeValueAlert.tsx:158 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Notes/index.tsx:82 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/CancelTransaction/Alert.tsx:153 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:335 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:332 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:493 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:230 (atributo:label)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/Notes/index.tsx:82 (jsx)",
@@ -17657,7 +17657,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:301 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:188 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/InstallmentsForm.tsx:82 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:285 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:282 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:165 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:177 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:214 (atributo:label)",
@@ -18606,8 +18606,8 @@
    "src/app/(app-sidebar)/estoque/components/StockItemDialog.tsx:129 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:431 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Notes/index.tsx:136 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:214 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:372 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:213 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:369 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/NewItem/index.tsx:185 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:406 (jsx)",
    "src/app/(app-sidebar)/precificacao/components/EditPriceModal.tsx:556 (jsx)",
@@ -18998,7 +18998,7 @@
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:388 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:271 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:529 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:359 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:356 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/index.tsx:446 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:348 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1157 (jsx)"
@@ -39378,7 +39378,7 @@
  "financeiro.components.accrualMonth": {
   "pt": "Competência",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:309 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:306 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/dfc/config.ts:3 (propriedade:label)"
   ]
  },
@@ -39551,7 +39551,7 @@
  "financeiro.components.dueDate": {
   "pt": "Data de vencimento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:314 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:311 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:156 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:227 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:71 (propriedade:label)"
@@ -39671,13 +39671,22 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:344 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:341 (atributo:label)"
   ]
  },
  "financeiro.components.matched": {
   "pt": "Bateu",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/cash/CashCountCheck.tsx:75 (jsx)"
+  ]
+ },
+ "financeiro.components.natureAndCategoryFilledIn": {
+  "pt": "Natureza e categoria preenchidas pelo histórico ({similar} parecidos). Troque se não for.",
+  "vars": [
+   "similar"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/_components/transactions/CategorySuggestionHint.tsx:81 (frase)"
   ]
  },
  "financeiro.components.newAmount": {
@@ -39746,7 +39755,7 @@
  "financeiro.components.numberOfInstallments": {
   "pt": "Quantidade de parcelas",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:299 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:296 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:221 (atributo:label)"
   ]
  },
@@ -39941,6 +39950,12 @@
    "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:427 (atributo:label)"
   ]
  },
+ "financeiro.components.similar": {
+  "pt": "parecidos):",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/_components/transactions/CategorySuggestionHint.tsx:90 (jsx)"
+  ]
+ },
  "financeiro.components.statement": {
   "pt": "Extrato",
   "usos": [
@@ -39949,21 +39964,10 @@
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDetail.tsx:225 (jsx)"
   ]
  },
- "financeiro.components.suggestCategoryWithAi": {
-  "pt": "Sugerir categoria com IA",
+ "financeiro.components.suggestedFromHistory": {
+  "pt": "Sugestão pelo histórico (",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:193 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:278 (atributo:label)"
-  ]
- },
- "financeiro.components.suggestTheCategoryForThis": {
-  "pt": "Sugira a categoria deste lançamento: {valor}",
-  "vars": [
-   "valor"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:194 (atributo:message)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:279 (atributo:message)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/CategorySuggestionHint.tsx:90 (jsx)"
   ]
  },
  "financeiro.components.texto": {

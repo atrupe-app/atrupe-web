@@ -22062,5 +22062,17 @@
   "6ae1bcaff6": {
     "es": "Tema",
     "en": "Theme"
+  },
+  "a219f58bd0": {
+    "es": "Naturaleza y categoría completadas por el historial ({similar} similares). Cámbielas si no corresponden.",
+    "en": "Nature and category filled in from history ({similar} similar). Change them if they are wrong."
+  },
+  "1fa170730c": {
+    "es": "Sugerencia del historial (",
+    "en": "Suggested from history ("
+  },
+  "c8bf92f6e0": {
+    "es": "similares):",
+    "en": "similar):"
   }
 }
