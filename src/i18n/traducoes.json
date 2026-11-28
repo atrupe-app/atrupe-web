@@ -22154,5 +22154,13 @@
   "91efe4bb94": {
     "es": "Aplicar las {size} marcadas",
     "en": "Apply the {size} selected"
+  },
+  "837fc4142a": {
+    "es": "Hasta {maxFileBytes} por archivo",
+    "en": "Up to {maxFileBytes} per file"
+  },
+  "bdfb07388a": {
+    "es": "Ningún archivo. Guarde aquí el boleto, la factura y el comprobante.",
+    "en": "No files. Keep the payment slip, the invoice and the receipt here."
   }
 }

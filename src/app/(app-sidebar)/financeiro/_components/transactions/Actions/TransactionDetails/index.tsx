@@ -1,5 +1,8 @@
 // React
 import { useState } from 'react'
+import { FeatureGate } from '@/components/common/FeatureGate'
+import { FEATURES } from '@/consts/features'
+import { FinancialFiles } from '../../FinancialFiles'
 
 // UI
 import {
@@ -307,6 +310,17 @@ export function TransactionDetailsDialog({
               </TableBody>
             </Table>
           </div>
+          {/* Boleto, nota e comprovante do lançamento (ARQ-1), do LITE em
+              diante */}
+          {open && type && rowData?.id && (
+            <FeatureGate features={[FEATURES.FINANCIAL.CASH_CONTROL]}>
+              <FinancialFiles
+                type={type}
+                entryId={rowData.id}
+                locked={rowData.status === 'CANCELED'}
+              />
+            </FeatureGate>
+          )}
         </DialogBody>
         <DialogFooter className="sm:justify-between">
           <div className="flex gap-6">

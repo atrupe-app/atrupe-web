@@ -88,17 +88,6 @@
    "src/app/(app-sidebar)/admin/academy/page.tsx:357 (jsx)"
   ]
  },
- "admin.academy.arquivos": {
-  "pt": "Arquivos",
-  "marcas": [
-   "interno"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/admin/academy/page.tsx:474 (jsx)",
-   "src/app/(app-sidebar)/admin/academy/page.tsx:567 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:981 (jsx)"
-  ]
- },
  "admin.academy.aulasCadastradas": {
   "pt": "Aulas Cadastradas",
   "marcas": [
@@ -14601,6 +14590,7 @@
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionCalendar.tsx:262 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:2105 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/ProductFields.tsx:300 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/FinancialFiles.tsx:120 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskSlots.tsx:432 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:137 (jsx)"
   ]
@@ -14789,6 +14779,18 @@
    "src/app/sandbox/tipografia/page.tsx:136 (jsx)",
    "src/consts/financial.ts:7 (propriedade:text)",
    "src/consts/quotations.ts:10 (propriedade:text)"
+  ]
+ },
+ "comum.geral.arquivos": {
+  "pt": "Arquivos",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/academy/page.tsx:474 (jsx)",
+   "src/app/(app-sidebar)/admin/academy/page.tsx:567 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/FinancialFiles.tsx:99 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:981 (jsx)"
   ]
  },
  "comum.geral.artworkSize": {
@@ -15222,7 +15224,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:136 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:204 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/PendencyNotice.tsx:148 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:98 (propriedade:cancelLabel)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:101 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/UnpayInstallment.tsx:38 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:361 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:87 (jsx)",
@@ -15702,7 +15704,7 @@
  "comum.geral.completed": {
   "pt": "Realizado",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:190 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:193 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:176 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:141 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:75 (jsx)",
@@ -17325,7 +17327,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:467 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:158 (atributo:text)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:161 (atributo:text)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/avulsa/page.tsx:36 (propriedade:title)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceTypeSelectModal.tsx:44 (propriedade:title)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/IssueInvoice.tsx:103 (propriedade:title)"
@@ -17666,7 +17668,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:203 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:289 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:301 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:188 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:191 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/InstallmentsForm.tsx:82 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:282 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:165 (jsx)",
@@ -18884,7 +18886,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:295 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/NewItem/index.tsx:134 (atributo:label)",
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:169 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:191 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:194 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:161 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:73 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/components/Payroll.tsx:193 (jsx)",
@@ -19161,7 +19163,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/ReceiptPdf.tsx:243 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:317 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:331 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir-nfse/[orderId]/components/NfseTomadorSection.tsx:104 (jsx)",
    "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:64 (jsx)",
    "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:95 (jsx)",
@@ -19312,7 +19314,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:951 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:225 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:341 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:189 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:192 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:164 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:267 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:428 (jsx)",
@@ -19468,7 +19470,7 @@
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:328 (jsx)",
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:749 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/CancelTransaction/Alert.tsx:162 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:335 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:349 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/ViewPayment/index.tsx:147 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:675 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:782 (jsx)",
@@ -19709,7 +19711,8 @@
  "comum.lib.couldNotSaveTheFile": {
   "pt": "Não foi possível guardar o arquivo",
   "usos": [
-   "src/lib/production-upload.ts:337 (propriedade:message)"
+   "src/lib/production-upload.ts:337 (propriedade:message)",
+   "src/lib/production-upload.ts:452 (propriedade:message)"
   ]
  },
  "comum.lib.couldnTSaveTheAttachment": {
@@ -19764,7 +19767,8 @@
   ],
   "usos": [
    "src/lib/production-upload.ts:168 (propriedade:message)",
-   "src/lib/production-upload.ts:308 (propriedade:message)"
+   "src/lib/production-upload.ts:308 (propriedade:message)",
+   "src/lib/production-upload.ts:425 (propriedade:message)"
   ]
  },
  "comum.lib.estimatedVersusActualCosts": {
@@ -19776,14 +19780,17 @@
  "comum.lib.fileDeleted": {
   "pt": "Arquivo apagado",
   "usos": [
-   "src/lib/production-upload.ts:261 (propriedade:message)"
+   "src/lib/production-upload.ts:261 (propriedade:message)",
+   "src/lib/production-upload.ts:382 (propriedade:message)"
   ]
  },
  "comum.lib.fileSaved": {
   "pt": "Arquivo guardado",
   "usos": [
    "src/lib/production-upload.ts:317 (propriedade:message)",
-   "src/lib/production-upload.ts:335 (propriedade:message)"
+   "src/lib/production-upload.ts:335 (propriedade:message)",
+   "src/lib/production-upload.ts:433 (propriedade:message)",
+   "src/lib/production-upload.ts:450 (propriedade:message)"
   ]
  },
  "comum.lib.fullCustomerHistory": {
@@ -19814,7 +19821,8 @@
    "maxBytes"
   ],
   "usos": [
-   "src/lib/production-upload.ts:287 (propriedade:message)"
+   "src/lib/production-upload.ts:287 (propriedade:message)",
+   "src/lib/production-upload.ts:408 (propriedade:message)"
   ]
  },
  "comum.lib.issuedEveryCycleDueWithin": {
@@ -19912,14 +19920,17 @@
   "usos": [
    "src/lib/production-upload.ts:136 (propriedade:message)",
    "src/lib/production-upload.ts:256 (propriedade:message)",
-   "src/lib/production-upload.ts:280 (propriedade:message)"
+   "src/lib/production-upload.ts:280 (propriedade:message)",
+   "src/lib/production-upload.ts:377 (propriedade:message)",
+   "src/lib/production-upload.ts:401 (propriedade:message)"
   ]
  },
  "comum.lib.theFileExceeds20Mb": {
   "pt": "O arquivo passa de 20 MB",
   "usos": [
    "src/lib/production-upload.ts:209 (propriedade:message)",
-   "src/lib/production-upload.ts:331 (propriedade:message)"
+   "src/lib/production-upload.ts:331 (propriedade:message)",
+   "src/lib/production-upload.ts:447 (propriedade:message)"
   ]
  },
  "comum.lib.trackingOfActualMaterialUsage": {
@@ -39434,7 +39445,7 @@
  "financeiro.components.areYouSureYouWant": {
   "pt": "Tem certeza que deseja desfazer o cancelamento desta movimentação?",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:95 (propriedade:description)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:98 (propriedade:description)"
   ]
  },
  "financeiro.components.balanceToCarryOver": {
@@ -39475,6 +39486,13 @@
   "pt": "Alterar valor do título?",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/ChangeValue/ChangeValueAlert.tsx:124 (jsx)"
+  ]
+ },
+ "financeiro.components.chooseFiles": {
+  "pt": "Escolher arquivos",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/_components/transactions/FinancialFiles.tsx:107 (atributo:aria-label)",
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:124 (atributo:aria-label)"
   ]
  },
  "financeiro.components.chooseThePaymentMethod": {
@@ -39536,6 +39554,13 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/ReceiptPdf.tsx:220 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/FinancialReportPdf.tsx:224 (jsx)"
+  ]
+ },
+ "financeiro.components.deleteFile": {
+  "pt": "Apagar arquivo",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/_components/transactions/FinancialFiles.tsx:167 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:195 (atributo:label)"
   ]
  },
  "financeiro.components.doYouWantToContinue": {
@@ -39725,6 +39750,15 @@
   "pt": "Nenhuma conta recebe nesta forma",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:330 (atributo:emptyMessage)"
+  ]
+ },
+ "financeiro.components.noFilesKeepThePayment": {
+  "pt": "Nenhum arquivo. Guarde aqui o boleto, a nota e o comprovante.",
+  "marcas": [
+   "pais-br"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/_components/transactions/FinancialFiles.tsx:133 (jsx)"
   ]
  },
  "financeiro.components.noTransactionAvailableToExport": {
@@ -40094,7 +40128,7 @@
  "financeiro.components.transaction": {
   "pt": "Movimentação",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:121 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:124 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/FixedExpenses.tsx:364 (jsx)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowTable.tsx:89 (atributo:label)"
   ]
@@ -40102,7 +40136,7 @@
  "financeiro.components.transactionAmount": {
   "pt": "Valor da movimentação",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:324 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:338 (jsx)"
   ]
  },
  "financeiro.components.transactionCanceled": {
@@ -40168,9 +40202,9 @@
  "financeiro.components.undoCancellation": {
   "pt": "Desfazer cancelamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:94 (propriedade:title)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:97 (propriedade:confirmLabel)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:346 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:97 (propriedade:title)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:100 (propriedade:confirmLabel)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:360 (jsx)"
   ]
  },
  "financeiro.components.undone": {
@@ -40180,6 +40214,25 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/UnpayInstallment.tsx:58 (aviso)"
+  ]
+ },
+ "financeiro.components.upToPerFile": {
+  "pt": "Até {maxFileBytes} por arquivo",
+  "vars": [
+   "maxFileBytes"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/_components/transactions/FinancialFiles.tsx:123 (frase)"
+  ]
+ },
+ "financeiro.components.uploading": {
+  "pt": "Enviando {sending}",
+  "vars": [
+   "sending"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/_components/transactions/FinancialFiles.tsx:120 (jsx)",
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:137 (jsx)"
   ]
  },
  "financeiro.components.valueCorrection": {
@@ -64940,12 +64993,6 @@
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/EmitNfeDialog.tsx:211 (jsx)"
   ]
  },
- "vendas.ordensDeServico.chooseFiles": {
-  "pt": "Escolher arquivos",
-  "usos": [
-   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:124 (atributo:aria-label)"
-  ]
- },
  "vendas.ordensDeServico.codigoDeVerificacao": {
   "pt": "Código de Verificação:",
   "marcas": [
@@ -65049,12 +65096,6 @@
   "usos": [
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/EmitNfe/index.tsx:50 (atributo:title)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersData.tsx:416 (atributo:tooltip)"
-  ]
- },
- "vendas.ordensDeServico.deleteFile": {
-  "pt": "Apagar arquivo",
-  "usos": [
-   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:195 (atributo:label)"
   ]
  },
  "vendas.ordensDeServico.department": {
@@ -65484,15 +65525,6 @@
   "pt": "Para guardar os arquivos do trabalho: imagens, o PDF da impressão, o projeto. Vê quem vê esta O.S.",
   "usos": [
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:106 (jsx)"
-  ]
- },
- "vendas.ordensDeServico.uploading": {
-  "pt": "Enviando {sending}",
-  "vars": [
-   "sending"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:137 (jsx)"
   ]
  },
  "vendas.ordensDeServico.viewSale": {

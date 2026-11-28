@@ -337,3 +337,118 @@ export async function uploadOrderFile({
     return { success: false, message: 'Não foi possível guardar o arquivo' }
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Arquivos do financeiro (ARQ-1): o mesmo armazenamento e o mesmo caminho dos
+ * arquivos da O.S., na rota do lançamento (/financial/file/<lado>/<id>)
+ * ------------------------------------------------------------------------- */
+
+export type FinancialFile = Omit<OrderFile, 'removedAt'>
+
+const financialBase = (kind: 'payable' | 'receivable', id: string) =>
+  `/financial/file/${kind}/${id}`
+
+export async function fetchFinancialFiles(
+  token: string | null | undefined,
+  kind: 'payable' | 'receivable',
+  id: string,
+): Promise<{
+  files: FinancialFile[]
+  storage: ProductionStorage | null
+} | null> {
+  if (!token) return null
+  try {
+    const res = await api(token, financialBase(kind, id))
+    return res.ok
+      ? (res.payload as { files: FinancialFile[]; storage: ProductionStorage })
+      : null
+  } catch {
+    return null
+  }
+}
+
+export async function deleteFinancialFile(
+  token: string | null | undefined,
+  kind: 'payable' | 'receivable',
+  id: string,
+  fileId: string,
+): Promise<Result> {
+  if (!token)
+    return { success: false, message: 'Sessão expirada: entre de novo' }
+  const res = await api(token, `${financialBase(kind, id)}/${fileId}`, {
+    method: 'DELETE',
+  })
+  return res.ok
+    ? { success: true, message: 'Arquivo apagado' }
+    : failure(res.payload, 'Não foi possível apagar o arquivo')
+}
+
+/** Envia um arquivo ao lançamento: direto ao armazenamento ou pela API. */
+export async function uploadFinancialFile({
+  token,
+  kind,
+  id,
+  file,
+  storage,
+}: {
+  token: string | null | undefined
+  kind: 'payable' | 'receivable'
+  id: string
+  file: File
+  storage?: ProductionStorage | null
+}): Promise<Result> {
+  if (!token) {
+    return { success: false, message: 'Sessão expirada: entre de novo' }
+  }
+  const maxBytes = storage?.maxFileBytes ?? ATTACHMENT_MAX_BYTES
+  if (file.size > maxBytes) {
+    return {
+      success: false,
+      code: 'FILE_TOO_LARGE',
+      message: `${file.name} passa de ${formatBytes(maxBytes)}.`,
+    }
+  }
+  const route = financialBase(kind, id)
+  try {
+    if (storage?.directUpload) {
+      const link = await api(token, `${route}/upload-link`, {
+        method: 'POST',
+        body: { fileName: file.name, size: file.size },
+      })
+      if (!link.ok) {
+        return failure(link.payload, 'Não foi possível enviar o arquivo')
+      }
+      const sent = await putFile(link.payload.url, file, link.payload.mime)
+      if (!sent) {
+        return {
+          success: false,
+          message: `${file.name} não chegou ao armazenamento. Envie de novo.`,
+        }
+      }
+      const saved = await api(token, `${route}/direct`, {
+        method: 'POST',
+        body: { key: link.payload.key, fileName: file.name },
+      })
+      return saved.ok
+        ? { success: true, message: 'Arquivo guardado' }
+        : failure(saved.payload, 'Não foi possível guardar o arquivo')
+    }
+    const base = (await productionUploadBase()).data
+    const form = new FormData()
+    form.append('file', file)
+    const response = await fetch(`${base}${route}`, {
+      method: 'POST',
+      headers: { Authorization: bearer(token) },
+      body: form,
+    })
+    if (!response.ok) {
+      const payload = await response.json().catch(() => null)
+      return response.status === 413
+        ? { success: false, message: 'O arquivo passa de 20 MB' }
+        : failure(payload, 'Não foi possível guardar o arquivo')
+    }
+    return { success: true, message: 'Arquivo guardado' }
+  } catch {
+    return { success: false, message: 'Não foi possível guardar o arquivo' }
+  }
+}
