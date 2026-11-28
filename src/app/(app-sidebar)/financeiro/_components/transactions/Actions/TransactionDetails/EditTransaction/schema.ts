@@ -21,6 +21,8 @@ export const schema = z.object({
   description: z.string().trim(),
   subCategoryId: z.string().optional(),
   natureId: z.string().optional(),
+  // A empresa (CNPJ) do título, na conta com duas ou mais (LL-1)
+  subCompanyId: z.string().optional(),
 })
 
 export type FormType = z.infer<typeof schema>

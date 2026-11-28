@@ -67,6 +67,7 @@ export function ApprovedRejectedChart({
       searchParams?.originId,
       searchParams?.clientId,
       searchParams?.serieId,
+      searchParams?.subCompanyId,
     ],
     queryFn: () =>
       getApprovedRejected({
@@ -74,6 +75,7 @@ export function ApprovedRejectedChart({
         originId: searchParams?.originId as string,
         clientId: searchParams?.clientId as string,
         serieId: searchParams?.serieId as string,
+        subCompanyId: searchParams?.subCompanyId as string,
         startDate: fixedRange.startDate,
         endDate: fixedRange.endDate,
       }),

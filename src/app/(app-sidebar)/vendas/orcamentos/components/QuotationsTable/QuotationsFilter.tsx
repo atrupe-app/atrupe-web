@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
 import { useRouter } from '@/hooks/useRouter'
 import type { DateRange } from 'react-day-picker'
 
@@ -172,6 +173,12 @@ export function QuotationsFilter({ searchParams }: SearchParamsType) {
           />
         </TooltipProvider>
       </div>
+      {/* A empresa (CNPJ), na conta com duas ou mais (LL-1) */}
+      <AccountCompanySelect
+        withAll
+        value={searchParams?.subCompanyId as string | undefined}
+        onChange={(value) => handleFilter('subCompanyId', value)}
+      />
     </>
   )
 }

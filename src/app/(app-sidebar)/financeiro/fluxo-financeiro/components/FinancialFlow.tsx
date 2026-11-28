@@ -305,7 +305,7 @@ export function FinancialFlow({ searchParams }: Props) {
         <Card>
           {/* Filtro */}
           <TableFiltersHeader searchParams={searchParams}>
-            <FinancialFlowFilter searchParams={searchParams} />
+            <FinancialFlowFilter searchParams={searchParams} showCompany />
           </TableFiltersHeader>
 
           {/* Totals */}

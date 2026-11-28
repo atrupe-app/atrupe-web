@@ -96,6 +96,7 @@ export function ConversionTables({ searchParams }: SearchParamsType) {
       searchParams?.originId,
       searchParams?.clientId,
       searchParams?.serieId,
+      searchParams?.subCompanyId,
     ],
     queryFn: () =>
       getConversion({
@@ -103,6 +104,7 @@ export function ConversionTables({ searchParams }: SearchParamsType) {
         originId: searchParams?.originId as string,
         clientId: searchParams?.clientId as string,
         serieId: searchParams?.serieId as string,
+        subCompanyId: searchParams?.subCompanyId as string,
         startDate: searchParams?.startDate as string,
         endDate: searchParams?.endDate as string,
       }),

@@ -63,7 +63,8 @@ export function BreakEvenCard({ searchParams }: SearchParamsType) {
     searchParams?.sellerId ||
       searchParams?.originId ||
       searchParams?.clientId ||
-      searchParams?.serieId,
+      searchParams?.serieId ||
+      searchParams?.subCompanyId,
   )
 
   return (

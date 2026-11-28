@@ -546,7 +546,7 @@
    "src/app/(app-sidebar)/admin/avaliacao/contas-trial/components/Table/Filter.tsx:13 (propriedade:label)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Table/Filter.tsx:23 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/Summary.tsx:249 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:150 (propriedade:label)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:151 (propriedade:label)"
   ]
  },
  "admin.avaliacao.digiteSuaSenha": {
@@ -14669,7 +14669,7 @@
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:218 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:225 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:11 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:140 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:141 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:123 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:131 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/Orders.tsx:235 (propriedade:label)",
@@ -14748,8 +14748,8 @@
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/SalesEvolution/Chart.tsx:29 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:28 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:163 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesEvolutionChart.tsx:121 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:165 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesEvolutionChart.tsx:123 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/vendas-de-hoje/components/TodayQuickSales.tsx:155 (propriedade:label)",
    "src/app/sandbox/tema/page.tsx:176 (propriedade:label)"
   ]
@@ -14760,8 +14760,8 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:238 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:295 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:239 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:296 (jsx)",
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:472 (jsx)",
    "src/app/sandbox/tema/page.tsx:343 (jsx)",
    "src/app/sandbox/tipografia/page.tsx:136 (jsx)",
@@ -15060,7 +15060,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Main.tsx:83 (propriedade:label)",
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:85 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:32 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:170 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:172 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/Orders.tsx:229 (propriedade:label)"
   ]
  },
@@ -15210,7 +15210,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:237 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:426 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:136 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:204 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:221 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/PendencyNotice.tsx:148 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:101 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/UnpayInstallment.tsx:38 (propriedade:cancelLabel)",
@@ -15366,7 +15366,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:218 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:402 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:185 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:202 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:282 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:197 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:332 (atributo:label)",
@@ -15463,8 +15463,8 @@
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceRecipientEditDialog.tsx:717 (atributo:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceRecipientSection.tsx:59 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceTransport.tsx:272 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:237 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:294 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:238 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:295 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Delivery/index.tsx:356 (atributo:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/EditOrderInfo/index.tsx:303 (atributo:label)",
    "src/app/(blank-layout-pages)/assinatura/configurar-fiscal/page.tsx:469 (jsx)",
@@ -15493,7 +15493,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/components/ClientsTable/ClientsData.tsx:171 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:159 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:165 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:250 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:184 (atributo:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:995 (jsx)",
@@ -15502,9 +15502,9 @@
    "src/app/(app-sidebar)/relatorios/financeiro/components/FiltersBar.tsx:60 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:233 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:27 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:177 (atributo:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:178 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/InactiveClientsTable.tsx:68 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:198 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:199 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:63 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:253 (atributo:label)",
    "src/app/(app-sidebar)/vendas/locacoes/components/OngoingRentals.tsx:107 (jsx)",
@@ -15649,7 +15649,7 @@
    "src/app/(app-sidebar)/precificacao/components/EditPriceModal.tsx:202 (propriedade:label)",
    "src/app/(app-sidebar)/precificacao/resumo/components/PricingSummaryView.tsx:110 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/CommissionTable.tsx:166 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:103 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:105 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/Commission.tsx:258 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/Commission.tsx:324 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/Commission.tsx:356 (atributo:label)",
@@ -15898,7 +15898,7 @@
   "usos": [
    "src/app/(app-sidebar)/base-de-custos/layout.tsx:47 (propriedade:title)",
    "src/app/(app-sidebar)/base-de-custos/layout.tsx:55 (atributo:title)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:160 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:161 (jsx)",
    "src/app/sandbox/estados-de-plano/page.tsx:80 (propriedade:title)",
    "src/consts/nav.ts:224 (propriedade:title)"
   ]
@@ -15998,8 +15998,8 @@
    "src/app/(app-sidebar)/producao/projetos/components/Projects.tsx:165 (jsx)",
    "src/app/(app-sidebar)/producao/setores/components/SectorWork.tsx:155 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:55 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:239 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:296 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:240 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:297 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/Delivery.tsx:58 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:255 (jsx)",
    "src/components/common/PrintQuotation/GeneratePdf.tsx:1734 (jsx)",
@@ -16116,7 +16116,7 @@
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:216 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:149 (atributo:label)",
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:340 (atributo:aria-label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:173 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:190 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:262 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:266 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:171 (jsx)",
@@ -17521,7 +17521,7 @@
    "src/app/(app-sidebar)/admin/sistema/migracao/page.tsx:519 (jsx)",
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:316 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1404 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:166 (atributo:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:167 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:237 (atributo:label)"
   ]
  },
@@ -17754,12 +17754,12 @@
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:264 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/FiltersBar.tsx:40 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/FiltersBar.tsx:40 (atributo:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:198 (atributo:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:208 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:262 (atributo:label)",
    "src/app/(app-sidebar)/vendas/locacoes/components/OngoingRentals.tsx:108 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:251 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:267 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:110 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:111 (atributo:label)",
    "src/app/sandbox/forms/page.tsx:329 (atributo:label)",
    "src/app/sandbox/forms/page.tsx:331 (atributo:label)",
    "src/app/sandbox/forms/page.tsx:337 (atributo:label)",
@@ -17870,7 +17870,7 @@
    "src/app/(app-sidebar)/base-de-custos/mao-de-obra/components/LaborCosts.tsx:83 (jsx)",
    "src/app/(app-sidebar)/precificacao/layout.tsx:39 (propriedade:title)",
    "src/app/(app-sidebar)/precificacao/layout.tsx:47 (atributo:title)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:166 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:167 (jsx)",
    "src/consts/nav.ts:233 (propriedade:title)"
   ]
  },
@@ -18531,8 +18531,8 @@
    "src/app/(app-sidebar)/dashboard/components/SalesBySeller/Chart.tsx:29 (propriedade:label)",
    "src/app/(app-sidebar)/dashboard/components/SalesBySeller/Chart.tsx:39 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:232 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:240 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:297 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:241 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:298 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/SalesReportPdf.tsx:227 (jsx)",
    "src/app/sandbox/nav-menu/page.tsx:237 (propriedade:label)",
    "src/consts/nav.ts:99 (propriedade:title)",
@@ -18551,16 +18551,16 @@
    "src/app/(app-sidebar)/producao/projetos/[id]/components/ProjectDetail.tsx:274 (jsx)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/FiltersBar.tsx:93 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/config.ts:5 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:154 (atributo:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:200 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:155 (atributo:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:201 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:64 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:229 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/resultado/components/QuotationResult.tsx:209 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:304 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:126 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:127 (atributo:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/EditOrderInfo/index.tsx:250 (atributo:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersData.tsx:186 (jsx)",
-   "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersFilter.tsx:70 (atributo:label)"
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersFilter.tsx:71 (atributo:label)"
   ]
  },
  "comum.geral.salvar": {
@@ -18634,7 +18634,7 @@
    "src/app/(app-sidebar)/estoque/components/StockItemDialog.tsx:129 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:431 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Notes/index.tsx:136 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:213 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:230 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:381 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/NewItem/index.tsx:185 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:406 (jsx)",
@@ -18712,7 +18712,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Actions/AddSeller/schema.ts:4 (validacao)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/FiltersBar.tsx:94 (atributo:placeholder)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:155 (atributo:placeholder)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:156 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/schema.ts:25 (propriedade:message)"
   ]
  },
@@ -18730,10 +18730,10 @@
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/FiltersBar.tsx:41 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/FiltersBar.tsx:51 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/FiltersBar.tsx:41 (atributo:placeholder)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:199 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:209 (atributo:placeholder)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:219 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:263 (atributo:placeholder)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:111 (atributo:placeholder)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:112 (atributo:placeholder)"
   ]
  },
  "comum.geral.sellingPrice": {
@@ -18790,13 +18790,13 @@
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/tabs/DocumentosTabs.tsx:273 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/vendas/venda-rapida/components/QuickSaleSettingsForm.tsx:238 (atributo:label)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleFilter.tsx:56 (atributo:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:190 (atributo:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:191 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:246 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:134 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:293 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:118 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:119 (atributo:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/EditOrderInfo/index.tsx:264 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersFilter.tsx:62 (atributo:label)"
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersFilter.tsx:63 (atributo:label)"
   ]
  },
  "comum.geral.sheet": {
@@ -18853,8 +18853,8 @@
    "src/app/(app-sidebar)/relatorios/comissoes/components/CommissionTable.tsx:183 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:155 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowTable.tsx:109 (atributo:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:206 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:147 (atributo:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:207 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:148 (atributo:label)",
    "src/components/common/form/global-inputs/SortSelectField.tsx:38 (jsx)",
    "src/components/common/form/global-inputs/SortSelectField.tsx:41 (atributo:placeholder)"
   ]
@@ -18940,7 +18940,7 @@
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:308 (atributo:label)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:162 (jsx)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:374 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:165 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:171 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:256 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FiltersBar.tsx:60 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:240 (atributo:label)",
@@ -19136,13 +19136,13 @@
    "src/app/(app-sidebar)/precificacao/components/PricingList.tsx:80 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/FiltersBar.tsx:56 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:209 (atributo:placeholder)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:135 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:136 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:115 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/AddToItem.tsx:688 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:471 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/Quotations.tsx:341 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/AwaitingFocus.tsx:29 (propriedade:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:137 (propriedade:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:138 (propriedade:label)",
    "src/components/common/form/global-inputs/ClientCategorySelectField.tsx:32 (propriedade:label)",
    "src/components/common/form/global-inputs/EmployeeProfileSelectField.tsx:49 (propriedade:label)",
    "src/components/common/form/global-inputs/NatureSelectField.tsx:53 (propriedade:label)",
@@ -37421,7 +37421,7 @@
   "pt": "Melhores clientes",
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/TopClients/index.tsx:36 (atributo:title)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/TopClientsChart.tsx:41 (atributo:title)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/TopClientsChart.tsx:43 (atributo:title)"
   ]
  },
  "dashboard.inicio.approved": {
@@ -39560,7 +39560,7 @@
  "financeiro.components.dataChanged": {
   "pt": "Dados alterados",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:125 (aviso)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:131 (aviso)"
   ]
  },
  "financeiro.components.date": {
@@ -39616,8 +39616,8 @@
  "financeiro.components.editData": {
   "pt": "Editar dados",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:137 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:142 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:143 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:148 (jsx)"
   ]
  },
  "financeiro.components.editInstallments": {
@@ -40197,7 +40197,7 @@
   "pt": "Natureza",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:391 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:179 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:196 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:276 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:181 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:316 (atributo:label)"
@@ -41543,7 +41543,7 @@
    "src/app/(app-sidebar)/relatorios/financeiro/components/FiltersBar.tsx:84 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/FiltersBar.tsx:50 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/FiltersBar.tsx:50 (atributo:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:208 (atributo:label)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:218 (atributo:label)"
   ]
  },
  "financeiro.fluxoFinanceiro.dueInThePeriodAnd": {
@@ -51848,7 +51848,7 @@
    "src/app/(app-sidebar)/relatorios/comissoes/components/CommissionTable.tsx:175 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:144 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowTable.tsx:99 (atributo:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:192 (atributo:label)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:193 (atributo:label)"
   ]
  },
  "relatorios.comissoes.highestAmount": {
@@ -51858,7 +51858,7 @@
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:38 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:45 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:23 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:213 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:214 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:71 (propriedade:label)"
   ]
  },
@@ -51875,7 +51875,7 @@
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:39 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:46 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:24 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:214 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:215 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:72 (propriedade:label)"
   ]
  },
@@ -51893,7 +51893,7 @@
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:26 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:31 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:17 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:197 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:198 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:65 (propriedade:label)"
   ]
  },
@@ -51974,7 +51974,7 @@
   "usos": [
    "src/app/(app-sidebar)/relatorios/comissoes/components/SummaryCards.tsx:94 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/SummaryCards.tsx:108 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:116 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:117 (jsx)"
   ]
  },
  "relatorios.comissoes.soldOn": {
@@ -52189,7 +52189,7 @@
   "usos": [
    "src/app/(app-sidebar)/relatorios/financeiro/components/FiltersBar.tsx:62 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:234 (atributo:placeholder)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:178 (atributo:placeholder)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:179 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:254 (atributo:placeholder)"
   ]
  },
@@ -52318,7 +52318,7 @@
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:16 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:22 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:36 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:174 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:176 (jsx)",
    "src/app/sandbox/tema/page.tsx:178 (propriedade:label)"
   ]
  },
@@ -52643,7 +52643,7 @@
  "relatorios.vendas.aboveTheBreakEvenPoint": {
   "pt": "Passou do ponto de equilíbrio",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:125 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:126 (jsx)"
   ]
  },
  "relatorios.vendas.advancedSalesReport": {
@@ -52655,14 +52655,14 @@
  "relatorios.vendas.allSeries": {
   "pt": "Todas as séries",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:191 (atributo:placeholder)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:192 (atributo:placeholder)"
   ]
  },
  "relatorios.vendas.approvalDate": {
   "pt": "Data de aprovação",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:211 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:224 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:212 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:225 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:69 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:76 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/Summary.tsx:283 (atributo:label)"
@@ -52671,7 +52671,7 @@
  "relatorios.vendas.approved": {
   "pt": "Aprovadas x Não aprovadas",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:85 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:87 (jsx)"
   ]
  },
  "relatorios.vendas.approved2": {
@@ -52687,7 +52687,7 @@
    "name"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesEvolutionChart.tsx:240 (frase)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesEvolutionChart.tsx:242 (frase)"
   ]
  },
  "relatorios.vendas.approved4": {
@@ -52696,7 +52696,7 @@
    "approvedCount"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:79 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:81 (propriedade:label)"
   ]
  },
  "relatorios.vendas.approvedValue": {
@@ -52708,37 +52708,37 @@
  "relatorios.vendas.averageApproval": {
   "pt": "Aprovação média",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:108 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:110 (propriedade:label)"
   ]
  },
  "relatorios.vendas.averageWorkOrderTicket": {
   "pt": "Ticket médio O.S",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:98 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:100 (propriedade:label)"
   ]
  },
  "relatorios.vendas.bestSellingProducts": {
   "pt": "Produtos mais vendidos",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/TopProductsChart.tsx:41 (atributo:title)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/TopProductsChart.tsx:43 (atributo:title)"
   ]
  },
  "relatorios.vendas.breakEvenPoint": {
   "pt": "Ponto de equilíbrio",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:74 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:75 (jsx)"
   ]
  },
  "relatorios.vendas.cancelledSalesByReason": {
   "pt": "Vendas canceladas por motivo",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/LossesByReasonChart.tsx:61 (atributo:title)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/LossesByReasonChart.tsx:63 (atributo:title)"
   ]
  },
  "relatorios.vendas.checkThePricingParameters": {
   "pt": "Confira os parâmetros da Precificação",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:98 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:99 (jsx)"
   ]
  },
  "relatorios.vendas.city": {
@@ -52750,13 +52750,13 @@
  "relatorios.vendas.conversionByContactSource": {
   "pt": "Conversão por origem de contato",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/ConversionTables.tsx:114 (atributo:title)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/ConversionTables.tsx:116 (atributo:title)"
   ]
  },
  "relatorios.vendas.conversionBySeller": {
   "pt": "Conversão por vendedor",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/ConversionTables.tsx:120 (atributo:title)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/ConversionTables.tsx:122 (atributo:title)"
   ]
  },
  "relatorios.vendas.counter": {
@@ -52776,7 +52776,7 @@
  "relatorios.vendas.customerTotal": {
   "pt": "Total do cliente",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:329 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:330 (jsx)"
   ]
  },
  "relatorios.vendas.customersWithoutPurchasesForDays": {
@@ -52821,8 +52821,8 @@
  "relatorios.vendas.deliveryDate": {
   "pt": "Data de entrega",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:212 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:225 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:213 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:226 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:70 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:77 (propriedade:label)"
   ]
@@ -52836,20 +52836,20 @@
  "relatorios.vendas.fillInTheCostBase": {
   "pt": "Preencha a Base de custos",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:86 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:87 (jsx)"
   ]
  },
  "relatorios.vendas.filterPeriodBy": {
   "pt": "Filtrar período por",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:219 (atributo:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:220 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:269 (atributo:label)"
   ]
  },
  "relatorios.vendas.filters": {
   "pt": "Filtros",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:82 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:83 (jsx)",
    "src/components/common/CollapsibleFilters.tsx:81 (atributo:aria-label)"
   ]
  },
@@ -52863,13 +52863,13 @@
  "relatorios.vendas.forTheWholeCompanyWithout": {
   "pt": ". Da empresa inteira, sem os filtros acima",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:77 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:78 (jsx)"
   ]
  },
  "relatorios.vendas.howMuchTheCompanyNeeds": {
   "pt": "Quanto a empresa precisa vender para pagar o custo do mês",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:76 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:77 (jsx)"
   ]
  },
  "relatorios.vendas.inTheSelectedPeriod": {
@@ -52881,7 +52881,7 @@
  "relatorios.vendas.monthSCostInThe": {
   "pt": "Custo do mês na",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:158 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:159 (jsx)"
   ]
  },
  "relatorios.vendas.needsToSell": {
@@ -52890,7 +52890,7 @@
    "data"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:108 (frase)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:109 (frase)"
   ]
  },
  "relatorios.vendas.noCustomerWithoutPurchasesFor": {
@@ -52921,19 +52921,19 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:89 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:91 (propriedade:label)"
   ]
  },
  "relatorios.vendas.ofTaxesCommissionAndFinancial": {
   "pt": "de tributação, comissão e custo financeiro da",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:163 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:164 (jsx)"
   ]
  },
  "relatorios.vendas.ofThePriceNoSale": {
   "pt": "do preço: nenhuma venda paga o custo do mês.",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:95 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:96 (jsx)"
   ]
  },
  "relatorios.vendas.ofWhatIsNeeded": {
@@ -52942,7 +52942,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:142 (frase)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:143 (frase)"
   ]
  },
  "relatorios.vendas.pending": {
@@ -52951,13 +52951,13 @@
    "noResponseCount"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:84 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:86 (propriedade:label)"
   ]
  },
  "relatorios.vendas.perMonthTheCalculationDoes": {
   "pt": "por mês. A conta não desconta o material de cada trabalho.",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:169 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:170 (jsx)"
   ]
  },
  "relatorios.vendas.px": {
@@ -52972,7 +52972,7 @@
  "relatorios.vendas.quoteSources": {
   "pt": "Origens dos orçamentos",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/QuotationsOriginChart.tsx:62 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/QuotationsOriginChart.tsx:64 (jsx)"
   ]
  },
  "relatorios.vendas.rate": {
@@ -52988,14 +52988,14 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:40 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:178 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:180 (jsx)",
    "src/app/sandbox/tema/page.tsx:177 (propriedade:label)"
   ]
  },
  "relatorios.vendas.rejectedQuotationsByReason": {
   "pt": "Orçamentos rejeitados por motivo",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/LossesByReasonChart.tsx:55 (atributo:title)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/LossesByReasonChart.tsx:57 (atributo:title)"
   ]
  },
  "relatorios.vendas.revenueDayByDay": {
@@ -53007,8 +53007,8 @@
  "relatorios.vendas.saleStage": {
   "pt": "Etapa da venda",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:241 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:298 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:242 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:299 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:245 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersData.tsx:187 (jsx)"
   ]
@@ -53016,26 +53016,26 @@
  "relatorios.vendas.salesTrendForThePeriod": {
   "pt": "Evolução de vendas do período",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesEvolutionChart.tsx:295 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesEvolutionChart.tsx:297 (jsx)"
   ]
  },
  "relatorios.vendas.salespersonTotal": {
   "pt": "Total do Vendedor",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:330 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:331 (jsx)"
   ]
  },
  "relatorios.vendas.selectASource": {
   "pt": "Selecione uma origem",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:167 (atributo:placeholder)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:168 (atributo:placeholder)"
   ]
  },
  "relatorios.vendas.services": {
   "pt": "Serviços",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:236 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:288 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:237 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:289 (jsx)",
    "src/consts/client.ts:15 (propriedade:label)"
   ]
  },
@@ -53048,13 +53048,13 @@
  "relatorios.vendas.stillToSell": {
   "pt": "Falta vender",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:124 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:125 (jsx)"
   ]
  },
  "relatorios.vendas.taxesCommissionAndFinancialCost": {
   "pt": "Tributação, comissão e custo financeiro somam",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:94 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:95 (jsx)"
   ]
  },
  "relatorios.vendas.texto": {
@@ -53069,13 +53069,13 @@
  "relatorios.vendas.theCompanyNeedsToSell": {
   "pt": ", a empresa precisa vender",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:168 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:169 (jsx)"
   ]
  },
  "relatorios.vendas.theCostBaseDoesNot": {
   "pt": "A Base de custos ainda não tem o custo do mês.",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:84 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:85 (jsx)"
   ]
  },
  "relatorios.vendas.theFixedExpenseIsThe": {
@@ -53093,7 +53093,7 @@
  "relatorios.vendas.toSeeHowMuchThe": {
   "pt": "para ver quanto a empresa precisa vender.",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:88 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:89 (jsx)"
   ]
  },
  "relatorios.vendas.total": {
@@ -53129,13 +53129,13 @@
  "relatorios.vendas.with": {
   "pt": ". Com",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:162 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:163 (jsx)"
   ]
  },
  "relatorios.vendas.workOrderSources": {
   "pt": "Origens das OS",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/OrdersOriginChart.tsx:60 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/OrdersOriginChart.tsx:62 (jsx)"
   ]
  },
  "relatorios.vendas.youDonTHavePermission": {
@@ -63052,7 +63052,7 @@
  "vendas.orcamentos.newestFirst": {
   "pt": "Mais novo primeiro",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:164 (atributo:tooltip)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:165 (atributo:tooltip)"
   ]
  },
  "vendas.orcamentos.nextContact": {
@@ -63061,7 +63061,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/FollowUp.tsx:221 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/FollowUp/NextContactDialog.tsx:103 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:248 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:153 (propriedade:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:154 (propriedade:label)",
    "src/components/ai/AiProposalCard.tsx:568 (jsx)"
   ]
  },
@@ -63237,7 +63237,7 @@
  "vendas.orcamentos.oldestFirst": {
   "pt": "Mais antigo primeiro",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:164 (atributo:tooltip)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:165 (atributo:tooltip)"
   ]
  },
  "vendas.orcamentos.onHold": {
@@ -64102,7 +64102,7 @@
   "pt": "Fase",
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/FollowUp.tsx:216 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:135 (atributo:label)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:136 (atributo:label)"
   ]
  },
  "vendas.orcamentos.stage2": {

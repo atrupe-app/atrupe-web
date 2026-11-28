@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
 import { createPortal } from 'react-dom'
 import { useState, useEffect } from 'react'
 import { useRouter } from '@/hooks/useRouter'
@@ -192,6 +193,15 @@ function FiltersContent({ searchParams }: SearchParamsType) {
         width="lg:w-[260px] w-full"
         value={searchParams?.serieId || 'all'}
         onChange={(value) => updateFilterParam('serieId', value, updateOptions)}
+      />
+      {/* A empresa (CNPJ), na conta com duas ou mais (LL-1) */}
+      <AccountCompanySelect
+        withAll
+        className="lg:w-[260px] w-full"
+        value={searchParams?.subCompanyId as string | undefined}
+        onChange={(value) =>
+          updateFilterParam('subCompanyId', value, updateOptions)
+        }
       />
       <SelectBasic
         name="period"

@@ -24,6 +24,7 @@ export function TopClientsChart({ searchParams }: TopClientsChartProps) {
       searchParams?.originId,
       searchParams?.clientId,
       searchParams?.serieId,
+      searchParams?.subCompanyId,
     ],
     queryFn: () =>
       getTopClients({
@@ -31,6 +32,7 @@ export function TopClientsChart({ searchParams }: TopClientsChartProps) {
         originId: searchParams?.originId as string,
         clientId: searchParams?.clientId as string,
         serieId: searchParams?.serieId as string,
+        subCompanyId: searchParams?.subCompanyId as string,
         startDate: searchParams?.startDate as string,
         endDate: searchParams?.endDate as string,
       }),

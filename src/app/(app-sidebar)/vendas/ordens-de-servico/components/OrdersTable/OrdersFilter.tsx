@@ -2,6 +2,7 @@
 
 // React Imports
 // import { useState } from 'react'
+import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
 
 // Next Imports
 import { useRouter } from '@/hooks/useRouter'
@@ -71,6 +72,12 @@ export function OrdersFilter({ searchParams }: SearchParamsType) {
         width="w-full sm:w-[220px]"
         value={searchParams?.sellerId || 'all'}
         onChange={(value) => handleFilter('sellerId', value)}
+      />
+      {/* A empresa (CNPJ), na conta com duas ou mais (LL-1) */}
+      <AccountCompanySelect
+        withAll
+        value={searchParams?.subCompanyId as string | undefined}
+        onChange={(value) => handleFilter('subCompanyId', value)}
       />
     </>
   )

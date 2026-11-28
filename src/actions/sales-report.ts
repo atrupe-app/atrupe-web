@@ -22,6 +22,8 @@ interface SalesReportFilters {
   originId?: string
   clientId?: string
   serieId?: string
+  // A empresa (CNPJ) da conta (LL-1)
+  subCompanyId?: string
   startDate?: string
   endDate?: string
   groupBy?: 'none' | 'client' | 'seller'

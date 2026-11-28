@@ -1,6 +1,7 @@
 // React
 import { useEffect, useState } from 'react'
 import { CategorySuggestionHint } from '../../../CategorySuggestionHint'
+import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
 
 // UI
 import { toast } from 'sonner'
@@ -71,10 +72,12 @@ export function EditTransactionData({
       description: rowData?.description || '',
       natureId: rowData?.nature?.id || '',
       subCategoryId: rowData?.subCategory?.id || '',
+      subCompanyId:
+        (rowData as { subCompanyId?: string | null })?.subCompanyId || '',
     },
   })
 
-  const { watch, reset, handleSubmit, formState } = form
+  const { watch, reset, handleSubmit, formState, setValue } = form
 
   const queryClient = useQueryClient()
 
@@ -100,6 +103,8 @@ export function EditTransactionData({
       description: rowData?.description || '',
       natureId: rowData?.nature?.id || '',
       subCategoryId: rowData?.subCategory?.id || '',
+      subCompanyId:
+        (rowData as { subCompanyId?: string | null })?.subCompanyId || '',
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
@@ -110,6 +115,7 @@ export function EditTransactionData({
 
     if (!data.natureId) delete data.natureId
     if (!data.subCategoryId) delete data.subCategoryId
+    if (!data.subCompanyId) delete data.subCompanyId
 
     const res = await updateItemNew({
       route: `/financial/${type}/${rowData?.id}`,
@@ -167,6 +173,17 @@ export function EditTransactionData({
                     />
                   )}
                 </>
+              )}
+              {/* A empresa (CNPJ) do título manual; o título de uma venda
+                  segue a empresa da venda (LL-1) */}
+              {!rowData?.quotationId && (
+                <AccountCompanySelect
+                  value={watch('subCompanyId')}
+                  onChange={(value) =>
+                    setValue('subCompanyId', value, { shouldDirty: true })
+                  }
+                  className="w-full"
+                />
               )}
               <FormInput<FormType>
                 name="description"

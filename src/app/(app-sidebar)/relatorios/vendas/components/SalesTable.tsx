@@ -112,6 +112,7 @@ export function SalesTable({ searchParams }: SalesTableProps) {
         originId: searchParams?.originId as string,
         clientId: searchParams?.clientId as string,
         serieId: searchParams?.serieId as string,
+        subCompanyId: searchParams?.subCompanyId as string,
         startDate: searchParams?.startDate as string,
         endDate: searchParams?.endDate as string,
       }),
