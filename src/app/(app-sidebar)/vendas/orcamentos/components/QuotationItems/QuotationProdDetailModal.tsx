@@ -74,6 +74,7 @@ import { SaleCompositionFields } from './SaleCompositionFields'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { PrintCountPanel } from './PrintCountPanel'
 import { RentalPeriodPanel, type RentalChange } from './RentalPeriodPanel'
+import { OffsetPlanPanel, type OffsetSpec } from './OffsetPlanPanel'
 import type { PrintSpec } from '@/actions/print'
 
 import {
@@ -157,6 +158,10 @@ export function QuotationProdDetailModal({
   // O fornecedor do produto terceirizado nesta venda (12/11/2026):
   // undefined = não mexeu
   const [supplierId, setSupplierId] = React.useState<string | undefined>()
+  // As cores e o tira e retira do trabalho offset: undefined = não mexeu
+  const [offsetSpec, setOffsetSpec] = React.useState<OffsetSpec | undefined>()
+  // O que o item já tinha gravado, para as cores não apagarem a sangria
+  const savedPrintSpec = data?.printSpec
   // O início e a cobrança mensal da locação (área 14): undefined = não mexeu
   const [rental, setRental] = React.useState<RentalChange | undefined>()
   // No celular a imagem fica fechada atrás de um botão: os dados do item vêm
@@ -628,8 +633,14 @@ export function QuotationProdDetailModal({
       variationId: !editMode && variationId ? variationId : undefined,
       composition: composition ? choicesOf(composition) : undefined,
     })
-    if (printSpec !== undefined) {
-      Object.assign(newFormData, { printSpec })
+    if (printSpec !== undefined || offsetSpec !== undefined) {
+      // A sangria do item e as cores do trabalho offset vão juntas
+      Object.assign(newFormData, {
+        printSpec: {
+          ...(printSpec !== undefined ? printSpec : savedPrintSpec),
+          ...(offsetSpec ?? {}),
+        },
+      })
     }
     if (supplierId !== undefined) {
       Object.assign(newFormData, { supplierId })
@@ -1101,6 +1112,29 @@ export function QuotationProdDetailModal({
                     onChange={setPrintSpec}
                   />
                 </FeatureGate>
+                {/* O trabalho offset (área 8 §3.11): só no produto do tipo
+                    Offset, com a Base de custos no plano */}
+                {(product as { structure?: string } | undefined)?.structure ===
+                  'OFFSET' && (
+                  <FeatureGate features={[FEATURES.COSTS.COST_BASE]}>
+                    <OffsetPlanPanel
+                      key={`${data?.id || product?.id}:offset`}
+                      productId={
+                        product?.id || data?.product?.originalProductId
+                      }
+                      variationId={itemVariationId}
+                      width={Number(watch('items.0.width') || 0)}
+                      height={Number(watch('items.0.height') || 0)}
+                      quantity={itemQuantity}
+                      initialSpec={
+                        editMode
+                          ? ((data?.printSpec as Partial<OffsetSpec>) ?? null)
+                          : null
+                      }
+                      onChange={setOffsetSpec}
+                    />
+                  </FeatureGate>
+                )}
                 <FormTextarea<ProductsFormType>
                   name="technicalDescription"
                   label="Descritivo técnico"

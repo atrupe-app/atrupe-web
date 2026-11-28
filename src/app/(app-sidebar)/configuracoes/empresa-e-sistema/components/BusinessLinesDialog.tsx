@@ -6,9 +6,9 @@
 // trabalha com aquilo. A API tira o recurso da sessão quando a chave está
 // desligada, então o menu e as telas seguem sozinhos.
 //
-// A offset já tem a chave na API (worksWithOffset), mas só entra aqui quando
-// as telas dela existirem: o que não está pronto não aparece. A locação
-// entrou em 28/11/2026, com o tipo Locação do produto.
+// A locação entrou em 28/11/2026, com o tipo Locação do produto, e a offset
+// no mesmo dia, só no plano com a Base de custos (PRO): com ela ligada
+// aparecem as máquinas offset e o cálculo do trabalho no orçamento.
 
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -31,6 +31,7 @@ import { Input } from '@/components/ui/input'
 import { getItem, updateItemNew } from '@/actions/_cruds'
 import { useRefreshCompanySession } from '@/hooks/useRefreshCompanySession'
 import { usePlanErrorToast } from '@/hooks/usePlanErrorToast'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 
 type Lines = {
   worksWithQuickPrint: boolean
@@ -47,12 +48,22 @@ const LINES: {
   key: keyof Lines
   title: string
   description: string
+  // O recurso de plano que a linha pede; sem ele, a linha não aparece
+  feature?: string
 }[] = [
   {
     key: 'worksWithQuickPrint',
     title: 'Gráfica rápida',
     description:
       'Impressão em folha: cartão de visita, panfleto, impressão A4. Libera o cadastro de Papéis e o tipo Gráfica no produto, com papel, sangria, folhas de acerto e a contagem de folhas.',
+  },
+  // A offset é do PRO: o cálculo usa a Base de custos (28/11/2026)
+  {
+    key: 'worksWithOffset',
+    title: 'Gráfica offset',
+    feature: 'cost_base',
+    description:
+      'Impressão offset: tiragem, cores, chapas e tira e retira. Libera as máquinas offset e o cálculo do trabalho no orçamento, com a escolha da máquina de menor custo.',
   },
   {
     key: 'worksWithRental',
@@ -70,6 +81,7 @@ export function BusinessLinesDialog() {
   const queryClient = useQueryClient()
   const { refresh } = useRefreshCompanySession()
   const { notifyActionError } = usePlanErrorToast()
+  const { hasFeature } = usePlanFeatures()
 
   const { data } = useQuery({
     queryKey: QUERY_KEY,
@@ -151,7 +163,9 @@ export function BusinessLinesDialog() {
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="flex flex-col gap-3">
-          {LINES.map((line) => (
+          {LINES.filter(
+            (line) => !line.feature || hasFeature(line.feature),
+          ).map((line) => (
             <label
               key={line.key}
               className="flex cursor-pointer items-start justify-between gap-4 rounded-lg border border-gray-200 p-4"

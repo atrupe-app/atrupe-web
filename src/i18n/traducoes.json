@@ -22218,5 +22218,129 @@
   "0141ed06b2": {
     "es": "Sin medida de pieza",
     "en": "No piece size"
+  },
+  "2469a42bfd": {
+    "es": "Impresión offset: tirada, colores, planchas y tira y retira. Habilita las máquinas offset y el cálculo del trabajo en el presupuesto, con la elección de la máquina de menor costo.",
+    "en": "Offset printing: run length, colors, plates and work-and-turn. Enables the offset presses and the job calculation in the quote, choosing the lowest-cost press."
+  },
+  "cfb5dc9dc1": {
+    "es": "Máquinas offset",
+    "en": "Offset presses"
+  },
+  "68e4aed8a0": {
+    "es": "Indique el formato de la hoja, la pinza, las torres, el ajuste y la plancha de cada impresora offset.",
+    "en": "Enter the sheet format, gripper, towers, makeready and plate of each offset press."
+  },
+  "5965fd94c9": {
+    "es": "Hoja máxima: ancho (mm)",
+    "en": "Maximum sheet: width (mm)"
+  },
+  "a890579659": {
+    "es": "Hoja máxima: alto (mm)",
+    "en": "Maximum sheet: height (mm)"
+  },
+  "d77f5e8083": {
+    "es": "Hoja mínima: ancho (mm)",
+    "en": "Minimum sheet: width (mm)"
+  },
+  "3c69867cf4": {
+    "es": "Hoja mínima: alto (mm)",
+    "en": "Minimum sheet: height (mm)"
+  },
+  "2442dce45e": {
+    "es": "Pinza (mm)",
+    "en": "Gripper (mm)"
+  },
+  "2ceb986ea5": {
+    "es": "Torres (colores por pasada)",
+    "en": "Towers (colors per pass)"
+  },
+  "364f04b944": {
+    "es": "Plancha (R$)",
+    "en": "Plate (R$)"
+  },
+  "f1ef5e7c75": {
+    "es": "Grabado de la plancha (R$)",
+    "en": "Plate engraving (R$)"
+  },
+  "8413f940e5": {
+    "es": "Costo por hora de la máquina (R$)",
+    "en": "Press cost per hour (R$)"
+  },
+  "6e5fe34c0f": {
+    "es": "Elija la máquina del patrimonio e indique los datos que usa la impresión offset. El cálculo del presupuesto prueba las máquinas y se queda con la de menor costo.",
+    "en": "Choose the press from your assets and enter the data offset printing uses. The quote calculation tries the presses and keeps the lowest-cost one."
+  },
+  "79f49317d2": {
+    "es": "Ninguna máquina en el patrimonio. Registre la impresora offset en Patrimonios y vuelva aquí.",
+    "en": "No machines in your assets. Register the offset press under Assets and come back here."
+  },
+  "6c67376dbf": {
+    "es": "Máquina del patrimonio",
+    "en": "Asset machine"
+  },
+  "857cb6c86c": {
+    "es": "Elegir la máquina",
+    "en": "Choose the machine"
+  },
+  "1bf819b8c8": {
+    "es": "Acepta tira y retira (un juego de planchas para frente y dorso)",
+    "en": "Accepts work-and-turn (one set of plates for front and back)"
+  },
+  "4a4d6633c1": {
+    "es": "No es máquina offset",
+    "en": "Not an offset press"
+  },
+  "9c9bd09e4a": {
+    "es": "piezas por hoja de",
+    "en": "pieces per sheet of"
+  },
+  "c5013ed430": {
+    "es": "cm ·",
+    "en": "cm ·"
+  },
+  "dac497be15": {
+    "es": "hojas de máquina (",
+    "en": "press sheets ("
+  },
+  "4f83d4faa0": {
+    "es": "de ajuste) ·",
+    "en": "makeready) ·"
+  },
+  "0b772db708": {
+    "es": "hojas enteras ·",
+    "en": "full sheets ·"
+  },
+  "1cc3d48305": {
+    "es": "Impresión offset",
+    "en": "Offset printing"
+  },
+  "a85e43762d": {
+    "es": "Indique los colores del frente y del dorso. El sistema prueba las máquinas offset que aceptan el papel y se queda con la de menor costo.",
+    "en": "Enter the front and back colors. The system tries the offset presses that accept the paper and keeps the lowest-cost one."
+  },
+  "dfca134a6a": {
+    "es": "Cada color de cada lado es una plancha. En el tira y retira, frente y dorso usan el mismo juego de planchas.",
+    "en": "Each color on each side is one plate. With work-and-turn, front and back use the same set of plates."
+  },
+  "30cbed9cf3": {
+    "es": "Usar tira y retira cuando la máquina lo acepta",
+    "en": "Use work-and-turn when the press accepts it"
+  },
+  "8d19c7473a": {
+    "es": "{paper} ·",
+    "en": "{paper} ·"
+  },
+  "8287ec3f45": {
+    "es": "sangría de",
+    "en": "bleed of"
+  },
+  "dadc9badaf": {
+    "es": "mm por lado",
+    "en": "mm per side"
+  },
+  "78e5d1385a": {
+    "es": "No aceptan este papel o esta pieza: {valor}.",
+    "en": "Do not accept this paper or this piece: {valor}."
   }
 }

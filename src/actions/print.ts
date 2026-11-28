@@ -31,6 +31,10 @@ export type PrintSettings = {
 /** O que o item do orçamento guarda: a sangria só dele. */
 export type PrintSpec = {
   bleedMm?: number | null
+  // O trabalho offset: as cores de cada lado e o tira e retira
+  frontColors?: number | null
+  backColors?: number | null
+  workAndTurn?: 'AUTO' | 'NO' | null
 }
 
 export type PrintCount = {
