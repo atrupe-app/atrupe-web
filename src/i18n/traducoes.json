@@ -21866,5 +21866,13 @@
   "03c5f360cd": {
     "es": "Alquiler del {start} al {end}",
     "en": "Rental from {start} to {end}"
+  },
+  "5acf10c40c": {
+    "es": "Cotización de la renovación abierta: revise el período y defina el pago.",
+    "en": "Renewal quote opened: check the period and set the payment."
+  },
+  "5930e2d990": {
+    "es": "Renovar alquiler",
+    "en": "Renew rental"
   }
 }

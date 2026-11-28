@@ -13,6 +13,7 @@ import { CancelOrder } from './CancelOrder'
 import { EmitNfe } from './EmitNfe'
 import { ReprocessApproval } from './ReprocessApproval'
 import { RedoOrder } from './RedoOrder'
+import { RentalActions } from './RentalActions'
 import { CustomButton } from '@/components/common/CustomButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { buildPdfFileName } from '@/components/common/PrintQuotation/buildPdfFileName'
@@ -25,6 +26,7 @@ import { PrintQuotationDialog } from '@/components/common/PrintQuotation/PrintQu
 
 import { getItem } from '@/actions/_cruds'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 
 interface Props {
   data: OrderType
@@ -120,6 +122,10 @@ export function OrderActions({ data }: Props) {
               }}
             />
           </PermissionGate>
+          {/* O contrato e o Renovar da locação (área 14) */}
+          {hasFeature(FEATURES.PRODUCTS.RENTAL) && (
+            <RentalActions data={data} />
+          )}
           {hasFiscalModule && (
             <PermissionGate permissions={['nota_fiscal:emitir:create']}>
               <EmitNfe data={data} />

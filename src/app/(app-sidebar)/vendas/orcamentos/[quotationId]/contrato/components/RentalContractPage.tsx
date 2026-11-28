@@ -68,9 +68,10 @@ export function RentalContractPage({ quotationId }: { quotationId: string }) {
             type="button"
             variant="neutralOutline"
             LeftIcon={IconArrowLeft}
-            onClick={() => router.push(`/vendas/orcamentos/${quotationId}`)}
+            // Volta para de onde veio: o orçamento ou a ordem de serviço
+            onClick={() => router.back()}
           >
-            Voltar ao orçamento
+            Voltar
           </Button>
           <div className="flex flex-wrap items-end gap-3">
             {models.length > 1 && (
