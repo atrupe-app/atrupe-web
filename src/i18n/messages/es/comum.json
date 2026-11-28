@@ -177,6 +177,7 @@
     "selectPeriod": "Seleccionar período",
     "selectDate": "Seleccionar fecha",
     "maximumAllowed": "Máximo permitido: {maxNumber}",
+    "selectTheCompany": "Seleccione la empresa",
     "selectAState": "Seleccione un estado",
     "texto4": "{valor} — {street}, {number} - {neighborhood}, {city}/{state}",
     "otherCustomAddress": "Otro (dirección personalizada)",

@@ -43,6 +43,8 @@ export type MethodRule = {
 }
 
 export type BankAccount = {
+  // A empresa (CNPJ) da conta bancária (LL-1); nulo = a principal
+  subCompanyId?: string | null
   id: string
   name: string
   kind: AccountKind

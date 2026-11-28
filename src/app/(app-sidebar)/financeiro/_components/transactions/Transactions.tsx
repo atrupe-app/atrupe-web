@@ -127,6 +127,7 @@ export function Transactions({ type, searchParams }: Props) {
                   permissions={viewPermissions}
                   allowAllPeriods
                   showPendency={type === 'receivable'}
+                  showCompany
                 />
               </TableFiltersHeader>
               {showTotals && (

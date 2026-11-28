@@ -45,6 +45,7 @@ import {
 
 // Actions
 import { saveBankAccount } from '@/actions/cash-accounts'
+import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
 
 // Third-party
 import { toast } from 'sonner'
@@ -257,6 +258,14 @@ export function AccountDialog({
                 </button>
               ))}
             </div>
+
+            {/* A empresa (CNPJ) dona da conta: só na conta com duas ou
+                mais; vazia, a principal (LL-1) */}
+            <AccountCompanySelect
+              value={draft.subCompanyId}
+              onChange={(value) => set('subCompanyId', value)}
+              className="w-full sm:w-[320px]"
+            />
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">

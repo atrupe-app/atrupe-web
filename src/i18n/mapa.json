@@ -830,7 +830,7 @@
    "src/app/(app-sidebar)/admin/avaliacao/cadastros-incompletos/components/Table/Filter.tsx:13 (propriedade:label)",
    "src/app/(app-sidebar)/admin/avaliacao/contas-trial/components/Table/Filter.tsx:11 (propriedade:label)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Table/Filter.tsx:21 (propriedade:label)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:263 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:272 (jsx)"
   ]
  },
  "admin.avaliacao.nomeDoResponsavel": {
@@ -2289,7 +2289,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/billing.ts:76 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:166 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:171 (propriedade:label)"
   ]
  },
  "admin.clientes.osModulosAdicionaisEUsuarios": {
@@ -2329,7 +2329,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/billing.ts:79 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/PaymentsTable.tsx:62 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/PaymentsTable.tsx:63 (propriedade:label)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:521 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:530 (jsx)"
   ]
  },
  "admin.clientes.paraConfirmarDigiteONome": {
@@ -3027,19 +3027,6 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/(sessoes)/components/SessionDetailsDialog.tsx:109 (jsx)"
-  ]
- },
- "admin.inicio.empresa": {
-  "pt": "Empresa",
-  "marcas": [
-   "interno"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/admin/(sessoes)/components/Main.tsx:142 (jsx)",
-   "src/app/(app-sidebar)/admin/clientes/acessos/components/Main.tsx:207 (jsx)",
-   "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/[companyId]/components/AccountDetails.tsx:267 (atributo:title)",
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiUsageCard.tsx:88 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:321 (atributo:label)"
   ]
  },
  "admin.inicio.empresasComUsuariosAtivos": {
@@ -12729,6 +12716,12 @@
    "src/components/common/form/DateRangePickerBasic.tsx:237 (jsx)"
   ]
  },
+ "comum.components.selectTheCompany": {
+  "pt": "Selecione a empresa",
+  "usos": [
+   "src/components/common/form/global-inputs/AccountCompanySelect.tsx:39 (atributo:placeholder)"
+  ]
+ },
  "comum.components.selectTheSizeToAdd": {
   "pt": "Selecione o tamanho para adicionar arquivo",
   "usos": [
@@ -14670,7 +14663,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Table/Filter.tsx:42 (propriedade:label)",
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:86 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:165 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:170 (propriedade:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/shared.tsx:44 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:87 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:218 (atributo:placeholder)",
@@ -14681,6 +14674,7 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:131 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/Orders.tsx:235 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/vendas-de-hoje/components/TodayQuickSales.tsx:145 (propriedade:label)",
+   "src/components/common/form/global-inputs/AccountCompanySelect.tsx:42 (propriedade:label)",
    "src/components/common/form/global-inputs/AvailablePaymentConditionsSelectField.tsx:54 (propriedade:label)",
    "src/components/common/form/global-inputs/BankAccountSelectField.tsx:69 (propriedade:label)",
    "src/components/common/form/global-inputs/InUseBankAccountsSelectField.tsx:67 (propriedade:label)",
@@ -14972,7 +14966,7 @@
   "pt": "Banco",
   "usos": [
    "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSuppiler/PaymentTab.tsx:36 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:326 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:335 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:210 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:307 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PaymentSplit.tsx:323 (atributo:label)"
@@ -15137,7 +15131,7 @@
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:276 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:538 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/PaymentConditionsTable/PaymentConditionsData.tsx:86 (propriedade:cancelLabel)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:599 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:608 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:125 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/EditPayrollItem.tsx:272 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/ManageItems/EditItem.tsx:238 (jsx)",
@@ -15220,7 +15214,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/PendencyNotice.tsx:148 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:101 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/UnpayInstallment.tsx:38 (propriedade:cancelLabel)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:361 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:373 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:87 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:112 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/Actions/OpenCashAction.tsx:83 (jsx)",
@@ -15333,7 +15327,7 @@
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:57 (propriedade:text)",
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:64 (propriedade:text)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:301 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:170 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:175 (propriedade:label)",
    "src/consts/financial.ts:9 (propriedade:text)",
    "src/consts/productionManager.ts:93 (propriedade:text)",
    "src/consts/receivables.ts:57 (propriedade:text)"
@@ -15356,8 +15350,8 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:411 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:424 (atributo:aria-label)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:420 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:433 (atributo:aria-label)",
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:353 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:388 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/page.tsx:30 (propriedade:title)",
@@ -15373,7 +15367,7 @@
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:218 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:402 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:185 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:270 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:282 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:197 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:332 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/dfc/components/DfcTable.tsx:136 (jsx)"
@@ -15500,7 +15494,7 @@
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/components/ClientsTable/ClientsData.tsx:171 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:159 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:247 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:250 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:184 (atributo:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:995 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/GeneralViews.tsx:272 (jsx)",
@@ -15928,7 +15922,7 @@
  "comum.geral.custom": {
   "pt": "Personalizado",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:31 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:32 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/dfc/config.ts:13 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:9 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:7 (propriedade:label)",
@@ -16123,7 +16117,7 @@
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:149 (atributo:label)",
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:340 (atributo:aria-label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:173 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:259 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:262 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:266 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:171 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir-nfse/[orderId]/components/NfseServicosSection.tsx:64 (jsx)",
@@ -16368,6 +16362,20 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:51 (propriedade:label)",
    "src/consts/orders.ts:8 (propriedade:text)",
    "src/consts/productionManager.ts:91 (propriedade:text)"
+  ]
+ },
+ "comum.geral.empresa": {
+  "pt": "Empresa",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/(sessoes)/components/Main.tsx:142 (jsx)",
+   "src/app/(app-sidebar)/admin/clientes/acessos/components/Main.tsx:207 (jsx)",
+   "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/[companyId]/components/AccountDetails.tsx:267 (atributo:title)",
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiUsageCard.tsx:88 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:321 (atributo:label)",
+   "src/components/common/form/global-inputs/AccountCompanySelect.tsx:38 (atributo:label)"
   ]
  },
  "comum.geral.entrada": {
@@ -17084,7 +17092,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:518 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:527 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:646 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:317 (jsx)",
    "src/app/sandbox/locacao/components/RentalContract.tsx:396 (jsx)"
@@ -17105,7 +17113,7 @@
   "pt": "Mês atual",
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/DashboardPeriodFilter.tsx:9 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:27 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:28 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/dfc/config.ts:8 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:7 (propriedade:label)"
   ]
@@ -17303,14 +17311,14 @@
   "pt": "Próximos 30 dias",
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/DashboardPeriodFilter.tsx:11 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:30 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:31 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:6 (propriedade:label)"
   ]
  },
  "comum.geral.next7Days": {
   "pt": "Próximos 7 dias",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:29 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:30 (propriedade:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/shared.tsx:46 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:4 (propriedade:label)"
   ]
@@ -17408,7 +17416,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/ChangeValue/ChangeValueAlert.tsx:158 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Notes/index.tsx:82 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/CancelTransaction/Alert.tsx:153 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:332 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:344 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:493 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:230 (atributo:label)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/Notes/index.tsx:82 (jsx)",
@@ -17550,7 +17558,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:169 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:174 (propriedade:label)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:214 (jsx)",
    "src/app/sandbox/icones/page.tsx:112 (jsx)"
   ]
@@ -17676,7 +17684,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:301 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:191 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/InstallmentsForm.tsx:82 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:282 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:294 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:165 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:177 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:214 (atributo:label)",
@@ -17738,7 +17746,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/DatePicker.tsx:105 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:129 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:134 (atributo:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/GeneralViews.tsx:121 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/FiltersBar.tsx:74 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/dfc/components/FiltersBar.tsx:56 (atributo:label)",
@@ -18123,7 +18131,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:342 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:350 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/InstallmentsForm.tsx:89 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:233 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:236 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:162 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/NewItem/index.tsx:165 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PaymentSplit.tsx:341 (jsx)",
@@ -18399,13 +18407,13 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/schema.ts:8 (validacao)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/CancelTransaction/schema.ts:10 (validacao)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:17 (propriedade:message)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:20 (validacao)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:21 (validacao)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:22 (validacao)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:25 (validacao)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:33 (propriedade:required_error)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:39 (propriedade:required_error)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:40 (validacao)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:23 (validacao)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:24 (validacao)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:27 (validacao)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:35 (propriedade:required_error)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:41 (propriedade:required_error)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:42 (validacao)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PaymentSplit.tsx:88 (validacao)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Delivery/index.tsx:193 (propriedade:message)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/index.tsx:218 (propriedade:message)",
@@ -18585,7 +18593,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Actions/Edit/index.tsx:405 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:284 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:546 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:602 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:611 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/EditPayrollItem.tsx:280 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/ManageItems/EditItem.tsx:246 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/limite-de-credito/CreditLimit.tsx:495 (jsx)",
@@ -18627,7 +18635,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:431 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Notes/index.tsx:136 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:213 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:369 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:381 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/NewItem/index.tsx:185 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:406 (jsx)",
    "src/app/(app-sidebar)/precificacao/components/EditPriceModal.tsx:556 (jsx)",
@@ -18679,7 +18687,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/ProductFiscalTab.tsx:199 (atributo:placeholder)",
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:548 (atributo:placeholder)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:179 (atributo:placeholder)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:184 (atributo:placeholder)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:752 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/RejectQuotation.tsx:156 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CancelOrder.tsx:218 (atributo:placeholder)",
@@ -18711,8 +18719,8 @@
  "comum.geral.selectThePeriod": {
   "pt": "Selecione o período",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:130 (atributo:placeholder)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:143 (atributo:placeholder)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:135 (atributo:placeholder)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:148 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/FiltersBar.tsx:75 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/dfc/components/FiltersBar.tsx:57 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/dfc/components/FiltersBar.tsx:67 (atributo:placeholder)",
@@ -18893,7 +18901,7 @@
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/NewItem/index.tsx:134 (atributo:label)",
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:169 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:194 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:161 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:166 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:73 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/components/Payroll.tsx:193 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:998 (jsx)",
@@ -18933,7 +18941,7 @@
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:162 (jsx)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:374 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:165 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:253 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:256 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FiltersBar.tsx:60 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:240 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:32 (propriedade:label)",
@@ -19018,7 +19026,7 @@
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:388 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:271 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:529 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:356 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:368 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/index.tsx:446 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:348 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1157 (jsx)"
@@ -19120,7 +19128,7 @@
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:92 (propriedade:label)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:92 (propriedade:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:398 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:134 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:139 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceFilter.tsx:33 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceFilter.tsx:109 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:868 (jsx)",
@@ -19253,7 +19261,7 @@
  "comum.geral.upTo": {
   "pt": "Até",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:482 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:491 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:296 (atributo:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1004 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:141 (jsx)"
@@ -21698,7 +21706,7 @@
   "pt": "Não informada",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:278 (atributo:placeholder)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:310 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:319 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.notProvidedYet": {
@@ -23452,7 +23460,7 @@
  "configuracoes.financeiro.aNewAccountComesWith": {
   "pt": "A conta nova vem com tudo desmarcado: marque as formas que ela usa.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:508 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:517 (jsx)"
   ]
  },
  "configuracoes.financeiro.acceptsInstallments": {
@@ -23464,7 +23472,7 @@
  "configuracoes.financeiro.accountPaymentMethods": {
   "pt": "Formas de pagamento da conta",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:502 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:511 (atributo:title)"
   ]
  },
  "configuracoes.financeiro.accountReactivated": {
@@ -23491,7 +23499,7 @@
  "configuracoes.financeiro.addAccount": {
   "pt": "Cadastrar conta",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:602 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:611 (jsx)"
   ]
  },
  "configuracoes.financeiro.addRegularExpensesAccordingTo": {
@@ -23619,7 +23627,7 @@
  "configuracoes.financeiro.balanceDate": {
   "pt": "Data do saldo",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:365 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:374 (jsx)"
   ]
  },
  "configuracoes.financeiro.bankAccountSettings": {
@@ -23655,15 +23663,15 @@
  "configuracoes.financeiro.blindCount": {
   "pt": "Contagem às cegas",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:433 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:451 (atributo:aria-label)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:442 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:460 (atributo:aria-label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:255 (propriedade:label)"
   ]
  },
  "configuracoes.financeiro.blindCount2": {
   "pt": "Conferência às cegas",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:435 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:444 (atributo:title)"
   ]
  },
  "configuracoes.financeiro.cannotBeNegative": {
@@ -23675,13 +23683,13 @@
  "configuracoes.financeiro.cardProcessorAccount": {
   "pt": "Conta de operadora",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:394 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:403 (atributo:title)"
   ]
  },
  "configuracoes.financeiro.cardProcessorBank": {
   "pt": "Banco da operadora",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:294 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:303 (atributo:title)"
   ]
  },
  "configuracoes.financeiro.cardProcessorFee": {
@@ -23693,7 +23701,7 @@
  "configuracoes.financeiro.cashOnHandTheDrawer": {
   "pt": "Dinheiro em espécie: a gaveta, o cofre. O dia se fecha contando.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:75 (propriedade:text)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:76 (propriedade:text)"
   ]
  },
  "configuracoes.financeiro.category": {
@@ -23739,7 +23747,7 @@
  "configuracoes.financeiro.checkingOrDigitalAccountThe": {
   "pt": "Conta corrente ou digital. O dia se fecha conferindo o extrato.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:80 (propriedade:text)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:81 (propriedade:text)"
   ]
  },
  "configuracoes.financeiro.chooseADepartmentThatHas": {
@@ -23751,7 +23759,7 @@
  "configuracoes.financeiro.chooseTheBankAccount": {
   "pt": "Escolha a conta do banco",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:306 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:315 (atributo:placeholder)"
   ]
  },
  "configuracoes.financeiro.clt": {
@@ -23812,7 +23820,7 @@
  "configuracoes.financeiro.counterRegister": {
   "pt": "Caixa do balcão",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:268 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:277 (atributo:placeholder)"
   ]
  },
  "configuracoes.financeiro.countsInTheMonthS": {
@@ -24227,7 +24235,7 @@
  "configuracoes.financeiro.fromThenOnTheAccount": {
   "pt": "Daí em diante o saldo da conta é sempre calculado pelos lançamentos.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:353 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:362 (jsx)"
   ]
  },
  "configuracoes.financeiro.hideTheCharges": {
@@ -24318,7 +24326,7 @@
  "configuracoes.financeiro.itIsTheOnlyBalance": {
   "pt": "É o único saldo digitado à mão, na data escolhida.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:351 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:360 (jsx)"
   ]
  },
  "configuracoes.financeiro.itemRemovedFromTheTeam": {
@@ -24416,7 +24424,7 @@
  "configuracoes.financeiro.newAccount": {
   "pt": "Nova conta",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:222 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:223 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:286 (jsx)"
   ]
  },
@@ -24487,7 +24495,7 @@
  "configuracoes.financeiro.noClosing": {
   "pt": "Sem fechamento",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:393 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:402 (jsx)"
   ]
  },
  "configuracoes.financeiro.noCostItemsYet": {
@@ -24569,7 +24577,7 @@
  "configuracoes.financeiro.offReceivesAndPaysWithout": {
   "pt": "Desligado: recebe e paga sem abrir nem fechar caixa. O saldo e o histórico continuam registrados.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:418 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:427 (jsx)"
   ]
  },
  "configuracoes.financeiro.on": {
@@ -24578,7 +24586,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:379 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:388 (jsx)"
   ]
  },
  "configuracoes.financeiro.openAndCloseEveryDay": {
@@ -24590,14 +24598,14 @@
  "configuracoes.financeiro.openingBalance": {
   "pt": "Saldo inicial",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:349 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:350 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:358 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:359 (atributo:title)"
   ]
  },
  "configuracoes.financeiro.openingBalanceOf": {
   "pt": "Saldo inicial de",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:377 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:386 (jsx)"
   ]
  },
  "configuracoes.financeiro.operating": {
@@ -24630,7 +24638,7 @@
  "configuracoes.financeiro.paymentMethods": {
   "pt": "Formas de pagamento",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:500 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:509 (jsx)"
   ]
  },
  "configuracoes.financeiro.paymentTerms": {
@@ -24679,7 +24687,7 @@
    "methodName"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:567 (atributo:aria-label)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:576 (atributo:aria-label)"
   ]
  },
  "configuracoes.financeiro.peopleWhoAlreadyHaveThe": {
@@ -24713,7 +24721,7 @@
  "configuracoes.financeiro.processor": {
   "pt": "Operadora",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:279 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:288 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:338 (atributo:label)"
   ]
  },
@@ -24755,7 +24763,7 @@
  "configuracoes.financeiro.receives": {
   "pt": "Recebe",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:519 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:528 (jsx)"
   ]
  },
  "configuracoes.financeiro.receivesIn": {
@@ -24764,13 +24772,13 @@
    "methodName"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:541 (atributo:aria-label)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:550 (atributo:aria-label)"
   ]
  },
  "configuracoes.financeiro.reconcilingThatAccountAlreadySuggests": {
   "pt": "A conciliação dessa conta já sugere a operadora quando o depósito cai (liquidação).",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:299 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:308 (jsx)"
   ]
  },
  "configuracoes.financeiro.recurrence": {
@@ -24783,7 +24791,7 @@
  "configuracoes.financeiro.redeCieloStoneGetnet": {
   "pt": "Rede, Cielo, Stone, Getnet",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:282 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:291 (atributo:placeholder)"
   ]
  },
  "configuracoes.financeiro.referenceIsRequired": {
@@ -24805,7 +24813,7 @@
  "configuracoes.financeiro.registerTheBankAccountFirst": {
   "pt": "Cadastre antes a conta do banco",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:307 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:316 (atributo:placeholder)"
   ]
  },
  "configuracoes.financeiro.registerTheCashRegistersAnd": {
@@ -24854,7 +24862,7 @@
  "configuracoes.financeiro.searchByNameOrCode": {
   "pt": "Busque pelo nome ou código",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:327 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:336 (atributo:placeholder)"
   ]
  },
  "configuracoes.financeiro.selectLevel1": {
@@ -24884,7 +24892,7 @@
  "configuracoes.financeiro.settlementAccount": {
   "pt": "Conta onde cai",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:292 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:301 (atributo:label)"
   ]
  },
  "configuracoes.financeiro.sheet": {
@@ -24896,8 +24904,8 @@
  "configuracoes.financeiro.shortageTolerance": {
   "pt": "Tolerância da quebra",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:458 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:477 (atributo:aria-label)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:467 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:486 (atributo:aria-label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:267 (jsx)"
   ]
  },
@@ -24983,7 +24991,7 @@
    "name"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:180 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:181 (propriedade:label)"
   ]
  },
  "configuracoes.financeiro.texto01Administrative": {
@@ -25066,7 +25074,7 @@
  "configuracoes.financeiro.theAccountAlreadyHasEntries": {
   "pt": ". A conta já tem lançamentos, então o saldo inicial não se altera por aqui: o saldo é calculado pelos lançamentos.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:381 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:390 (jsx)"
   ]
  },
  "configuracoes.financeiro.theAdvanceIsPartOf": {
@@ -25087,7 +25095,7 @@
  "configuracoes.financeiro.theBankWhereTheCard": {
   "pt": "O banco onde a operadora de cartão deposita as vendas.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:296 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:305 (jsx)"
   ]
  },
  "configuracoes.financeiro.theBaseSalaryIsAlways": {
@@ -25114,7 +25122,7 @@
  "configuracoes.financeiro.theCardProcessorAccountDoes": {
   "pt": "A conta da operadora de cartão não abre nem fecha caixa: o dia mostra só o total que entrou, pelo valor cheio.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:396 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:405 (jsx)"
   ]
  },
  "configuracoes.financeiro.theCardProcessorChargesBy": {
@@ -25132,7 +25140,7 @@
  "configuracoes.financeiro.theCheckHappensAtSettlement": {
   "pt": "A conferência acontece na liquidação, quando o dinheiro cai no banco já com a taxa descontada.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:400 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:409 (jsx)"
   ]
  },
  "configuracoes.financeiro.theDeductionCoversTheAddition": {
@@ -25147,7 +25155,7 @@
  "configuracoes.financeiro.theDefaultIsTheSimple": {
   "pt": "O padrão é a conferência simples, com o esperado à vista.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:442 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:451 (jsx)"
   ]
  },
  "configuracoes.financeiro.theDefaultValueGoesInto": {
@@ -25192,7 +25200,7 @@
  "configuracoes.financeiro.thePaymentMethodsThisAccount": {
   "pt": "As formas de pagamento que esta conta recebe e paga. O dinheiro dessas formas cai aqui.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:504 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:513 (jsx)"
   ]
  },
  "configuracoes.financeiro.thePayrollToPayIs": {
@@ -25228,7 +25236,7 @@
  "configuracoes.financeiro.tolerance": {
   "pt": "Tolerância",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:460 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:469 (atributo:title)"
   ]
  },
  "configuracoes.financeiro.upToInstallmentsAllowed": {
@@ -25238,7 +25246,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/schema.ts:18 (validacao)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:28 (validacao)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/schema.ts:30 (validacao)"
   ]
  },
  "configuracoes.financeiro.upfront": {
@@ -25264,25 +25272,25 @@
  "configuracoes.financeiro.whatTheProcessorStillOwes": {
   "pt": "O que a operadora ainda deve, pelo valor cheio. Não fecha o dia: confere na liquidação.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:85 (propriedade:text)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:86 (propriedade:text)"
   ]
  },
  "configuracoes.financeiro.whenOffAnyDifferenceAt": {
   "pt": "Desligada, qualquer diferença no fechamento é lançada como quebra de caixa.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:462 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:471 (jsx)"
   ]
  },
  "configuracoes.financeiro.whenOnADifferenceUp": {
   "pt": "Ligada, a diferença até o valor informado aparece no fechamento, mas não é lançada.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:466 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:475 (jsx)"
   ]
  },
  "configuracoes.financeiro.whenOnWhoeverClosesThe": {
   "pt": "Ligada, quem fecha o caixa digita o que contou sem ver quanto era esperado. Isso evita ajustar a contagem ao número da tela.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:437 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:446 (jsx)"
   ]
  },
  "configuracoes.financeiro.whenYouCheckTheOptions": {
@@ -25294,7 +25302,7 @@
  "configuracoes.financeiro.whereTheCompanySMoney": {
   "pt": "Onde o dinheiro da empresa fica: a gaveta, o cofre ou uma conta no banco.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:225 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:226 (jsx)"
   ]
  },
  "configuracoes.financeiro.withCashControl": {
@@ -39400,7 +39408,7 @@
  "financeiro.components.accrualMonth": {
   "pt": "Competência",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:306 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:318 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/dfc/config.ts:3 (propriedade:label)"
   ]
  },
@@ -39587,7 +39595,7 @@
  "financeiro.components.dueDate": {
   "pt": "Data de vencimento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:311 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:323 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:156 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:227 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:71 (propriedade:label)"
@@ -39707,7 +39715,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:341 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:353 (atributo:label)"
   ]
  },
  "financeiro.components.matched": {
@@ -39735,15 +39743,15 @@
  "financeiro.components.newExpense": {
   "pt": "Nova despesa",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:213 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:223 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:216 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:226 (jsx)"
   ]
  },
  "financeiro.components.newIncome": {
   "pt": "Nova receita",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:213 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:223 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:216 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:226 (jsx)"
   ]
  },
  "financeiro.components.noAccountPaysWithThis": {
@@ -39801,7 +39809,7 @@
  "financeiro.components.numberOfInstallments": {
   "pt": "Quantidade de parcelas",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:296 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:308 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:221 (atributo:label)"
   ]
  },
@@ -40116,7 +40124,7 @@
  "financeiro.components.thereIsStillABalance2": {
   "pt": "Ainda há saldo a repassar nas parcelas",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:165 (propriedade:message)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:166 (propriedade:message)"
   ]
  },
  "financeiro.components.thisTransactionCanTBe": {
@@ -40190,7 +40198,7 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:391 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:179 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:264 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:276 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:181 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:316 (atributo:label)"
   ]
@@ -41501,7 +41509,7 @@
  "financeiro.fluxoFinanceiro.allTransactions": {
   "pt": "Todas as movimentações",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:182 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:187 (propriedade:label)"
   ]
  },
  "financeiro.fluxoFinanceiro.applyTheSelected": {
@@ -41530,7 +41538,7 @@
  "financeiro.fluxoFinanceiro.customPeriod": {
   "pt": "Período personalizado",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:142 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:147 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/dfc/components/FiltersBar.tsx:66 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FiltersBar.tsx:84 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/FiltersBar.tsx:50 (atributo:label)",
@@ -41572,7 +41580,7 @@
  "financeiro.fluxoFinanceiro.month": {
   "pt": "Mês passado",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:28 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:29 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:8 (propriedade:label)"
   ]
  },
@@ -41623,13 +41631,13 @@
  "financeiro.fluxoFinanceiro.onlyThoseThatReleaseA": {
   "pt": "⚠️ Só as que liberam venda",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:183 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:188 (propriedade:label)"
   ]
  },
  "financeiro.fluxoFinanceiro.paid": {
   "pt": "Pago",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:167 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:172 (propriedade:label)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:156 (jsx)",
    "src/components/common/PrintQuotation/GeneratePdf.tsx:1852 (jsx)",
    "src/consts/financial.ts:12 (propriedade:text)"
@@ -41638,13 +41646,13 @@
  "financeiro.fluxoFinanceiro.paymentHolds": {
   "pt": "Pendências",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:178 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:183 (atributo:label)"
   ]
  },
  "financeiro.fluxoFinanceiro.provisioned": {
   "pt": "Provisionado",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:168 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:173 (propriedade:label)",
    "src/consts/receivables.ts:36 (propriedade:text)"
   ]
  },
@@ -41676,19 +41684,19 @@
  "financeiro.fluxoFinanceiro.selectAPaymentMethod": {
   "pt": "Selecione uma forma de pagamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:192 (atributo:placeholder)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:204 (atributo:placeholder)"
   ]
  },
  "financeiro.fluxoFinanceiro.selectAnAccount": {
   "pt": "Selecione uma conta",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:153 (atributo:placeholder)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:158 (atributo:placeholder)"
   ]
  },
  "financeiro.fluxoFinanceiro.selectTheStatus": {
   "pt": "Selecione o status",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:162 (atributo:placeholder)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:167 (atributo:placeholder)"
   ]
  },
  "financeiro.fluxoFinanceiro.show": {

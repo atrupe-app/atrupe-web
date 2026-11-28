@@ -14,6 +14,7 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 import type { SearchParamsType } from '@/types/coreTypes'
 import { InUsePaymentConditionsSelectField } from '@/components/common/form/global-inputs/InUsePaymentConditionsSelectField'
 import { InUseBankAccountsSelectField } from '@/components/common/form/global-inputs/InUseBankAccountsSelectField'
+import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
 
 // Utils
 import {
@@ -40,6 +41,9 @@ interface Props extends SearchParamsType {
   // O filtro "Pendências" (PA-5): os títulos que liberam venda pendente.
   // Não vale em Contas a pagar
   showPendency?: boolean
+  // O filtro da empresa (CNPJ), na conta com duas ou mais (LL-1): em Contas
+  // a pagar e a receber
+  showCompany?: boolean
 }
 
 export function FinancialFlowFilter({
@@ -47,6 +51,7 @@ export function FinancialFlowFilter({
   permissions = ['financial:flow:edit'],
   allowAllPeriods = false,
   showPendency = true,
+  showCompany = false,
 }: Props) {
   const router = useRouter()
 
@@ -184,6 +189,13 @@ export function FinancialFlowFilter({
             ]}
             value={searchParams?.pendency || 'all'}
             onChange={(value) => handleFilter('pendency', value)}
+          />
+        )}
+        {showCompany && (
+          <AccountCompanySelect
+            withAll
+            value={searchParams?.subCompanyId as string | undefined}
+            onChange={(value) => handleFilter('subCompanyId', value)}
           />
         )}
         <InUsePaymentConditionsSelectField

@@ -17,6 +17,8 @@ export const schema = z.object({
       message: 'Campo obrigatório',
     }),
   description: z.string(),
+  // A empresa (CNPJ) do título, na conta com duas ou mais (LL-1)
+  subCompanyId: z.string().optional(),
   natureId: z.string().min(1, 'Campo obrigatório'),
   subCategoryId: z.string().min(1, 'Campo obrigatório'),
   paymentConditionId: z.string().min(1, 'Campo obrigatório'),
@@ -51,6 +53,7 @@ export const defaultValues = {
   totalValue: 0,
   clientOrSupplierId: null,
   description: '',
+  subCompanyId: '',
   natureId: '',
   subCategoryId: '',
   paymentConditionId: '',

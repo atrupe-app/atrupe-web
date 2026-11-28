@@ -3,6 +3,7 @@
 // React
 import { useCallback, useEffect, useState } from 'react'
 import { CategorySuggestionHint } from '../CategorySuggestionHint'
+import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
 
 // UI
 import { toast } from 'sonner'
@@ -184,6 +185,8 @@ export function NewTransaction({ type }: Props) {
       installments: data.installments,
       subCategoryId: data.subCategoryId,
       natureId: data.natureId,
+      // Sem escolha, o título é da empresa padrão, a principal (LL-1)
+      subCompanyId: data.subCompanyId || undefined,
     }
 
     if (data.paid && data.installmentQty === 1) {
@@ -258,6 +261,15 @@ export function NewTransaction({ type }: Props) {
                     name="description"
                     label="Descrição"
                     width="flex-[1_0_300px]"
+                  />
+                  {/* A empresa (CNPJ) do título: só na conta com duas ou
+                      mais; vazio, vale a principal (LL-1) */}
+                  <AccountCompanySelect
+                    value={watch('subCompanyId')}
+                    onChange={(value) =>
+                      setValue('subCompanyId', value, { shouldDirty: true })
+                    }
+                    className="flex-[1_0_280px]"
                   />
                   <SelectTransactionNatureField
                     name="natureId"

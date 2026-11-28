@@ -85,6 +85,7 @@ const toAccount = (row: Raw): BankAccount => ({
   balance: row.balance ?? 0,
   rules: (row.bankAccountCashControl ?? []).map(toRule),
   settlementAccountId: row.settlementAccountId ?? null,
+  subCompanyId: row.subCompanyId ?? null,
   settlementAccountName: row.settlementAccount?.name ?? null,
 })
 
@@ -153,6 +154,8 @@ export const saveBankAccount = async (
         }
       : {}),
     kind: input.kind,
+    // A empresa (CNPJ) da conta bancária (LL-1); vazia, a principal
+    subCompanyId: input.subCompanyId || null,
     cashControl: input.cashControl,
     blindCount: input.blindCount,
     shortageTolerance: input.shortageTolerance,
