@@ -161,8 +161,10 @@ for (const file of files) {
     if (/^src\/app\/sandbox\//.test(rel)) marks.push('vitrine')
     if (/^src\/app\/\(app-sidebar\)\/admin\//.test(rel)) marks.push('interno')
     if (
-      /assinatura\/components\/Subscript|termos|contrato/i.test(rel) &&
-      /^\d+(\.\d+)*[.)]?\s|CONTRATANTE|CONTRATADA|cl[aá]usula/i.test(text)
+      // A folha do contrato de locação inteira (LC-15): contrato não se traduz
+      /\/ContractSheet\.tsx$/.test(rel) ||
+      (/assinatura\/components\/Subscript|termos|contrato/i.test(rel) &&
+        /^\d+(\.\d+)*[.)]?\s|CONTRATANTE|CONTRATADA|cl[aá]usula/i.test(text))
     )
       marks.push('juridico')
     entries.push({ text, file: rel, line, kind, vars, marks })

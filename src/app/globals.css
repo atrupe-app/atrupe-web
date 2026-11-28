@@ -709,3 +709,21 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* O contrato de locação (LC-15, área 14): na impressão sai só a folha. A
+   regra só vale na página que tem a folha. */
+@media print {
+  body:has(#contrato-de-locacao) * {
+    visibility: hidden !important;
+  }
+  body:has(#contrato-de-locacao) #contrato-de-locacao,
+  body:has(#contrato-de-locacao) #contrato-de-locacao * {
+    visibility: visible !important;
+  }
+  body:has(#contrato-de-locacao) #contrato-de-locacao {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}

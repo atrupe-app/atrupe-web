@@ -4,7 +4,12 @@
 // bem único e os dados do ponto. Rota /product/:id/rental-settings da API
 // (recurso rental).
 
-import { createItemNew, getItem, putItemNew } from '@/actions/_cruds'
+import {
+  createItemNew,
+  deleteItemNew,
+  getItem,
+  putItemNew,
+} from '@/actions/_cruds'
 
 export type RentalSpot = {
   address: string
@@ -150,3 +155,37 @@ export const applyRentalPlan = async (quotationId: string) => {
     message: res.message,
   }
 }
+
+// Os modelos do contrato de locação (LC-15): as cláusulas da empresa
+export type ContractClause = { title: string; text: string }
+export type ContractModel = {
+  id: string
+  name: string
+  clauses: ContractClause[]
+}
+
+const modelsOf = (res: {
+  success: boolean
+  data?: { data?: ContractModel[] } | null
+  message?: string
+}) => ({
+  success: res.success,
+  data: res.success ? (res.data?.data ?? []) : [],
+  message: res.message ?? '',
+})
+
+export const getContractModels = async () =>
+  modelsOf(await getItem({ route: '/rental/contract-model' }))
+
+export const createContractModel = async (data: {
+  name: string
+  clauses: ContractClause[]
+}) => modelsOf(await createItemNew({ route: '/rental/contract-model', data }))
+
+export const saveContractModel = async (
+  id: string,
+  data: { name?: string; clauses?: ContractClause[] },
+) => modelsOf(await putItemNew({ route: `/rental/contract-model/${id}`, data }))
+
+export const deleteContractModel = async (id: string) =>
+  modelsOf(await deleteItemNew({ route: `/rental/contract-model/${id}` }))

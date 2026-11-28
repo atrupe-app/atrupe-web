@@ -21710,5 +21710,141 @@
   "c3d4d25181": {
     "es": "Cobro mensual del alquiler",
     "en": "Monthly rental billing"
+  },
+  "97bc17ca14": {
+    "es": "Cargando el contrato…",
+    "en": "Loading the contract…"
+  },
+  "d79291e806": {
+    "es": "No fue posible abrir esta cotización.",
+    "en": "This quote could not be opened."
+  },
+  "974d543ca4": {
+    "es": "Modelo del contrato guardado",
+    "en": "Contract template saved"
+  },
+  "89cfeddcd2": {
+    "es": "Volver a la cotización",
+    "en": "Back to the quote"
+  },
+  "3f4e449874": {
+    "es": "Esta cotización no tiene ítem de alquiler. El contrato sale de la cotización que tiene un producto del tipo Alquiler.",
+    "en": "This quote has no rental item. The contract comes from a quote that has a product of the Rental type."
+  },
+  "077fcb7920": {
+    "es": "Nombre del modelo",
+    "en": "Template name"
+  },
+  "1cabe10bca": {
+    "es": "Eliminar este modelo",
+    "en": "Delete this template"
+  },
+  "b2ab952d59": {
+    "es": "Nuevo modelo a partir de este",
+    "en": "New template based on this one"
+  },
+  "9abc82612f": {
+    "es": "No tiene permiso para ver el contrato de esta cotización.",
+    "en": "You do not have permission to view this quote's contract."
+  },
+  "275e70c2ca": {
+    "es": "Alquiler",
+    "en": "Rental"
+  },
+  "8126c479a4": {
+    "es": "Días del período",
+    "en": "Days in the period"
+  },
+  "51e5c3e262": {
+    "es": "Bien único: no alquilar el mismo período dos veces",
+    "en": "Single asset: do not rent the same period twice"
+  },
+  "77dfaa6de6": {
+    "es": "Activado para la valla y la pantalla entera. Desactivado para lo que acepta varios alquileres en el mismo período: piezas de box truss, anuncios en la pantalla LED.",
+    "en": "On for a billboard or a whole panel. Off for what accepts several rentals in the same period: box truss pieces, ads on an LED panel."
+  },
+  "b069a0dd36": {
+    "es": "Datos del punto",
+    "en": "Location details"
+  },
+  "3d8596a999": {
+    "es": "Dirección del punto",
+    "en": "Location address"
+  },
+  "492a13733c": {
+    "es": "Cara y sentido",
+    "en": "Face and direction"
+  },
+  "3abcc78e5b": {
+    "es": "Medida del arte",
+    "en": "Artwork size"
+  },
+  "adb7022a9f": {
+    "es": "Iluminado",
+    "en": "Lit"
+  },
+  "11b1cef4e8": {
+    "es": "Contrato de alquiler",
+    "en": "Rental contract"
+  },
+  "6e6b3480e4": {
+    "es": "Modelo del contrato",
+    "en": "Contract template"
+  },
+  "9a23a6ad65": {
+    "es": "Qué entra en el contrato",
+    "en": "What goes into the contract"
+  },
+  "208865c8d7": {
+    "es": "Todos los ítems",
+    "en": "All items"
+  },
+  "9af343de12": {
+    "es": "Solo el alquiler",
+    "en": "Rental only"
+  },
+  "b6e895d95b": {
+    "es": "Imprimir contrato",
+    "en": "Print contract"
+  },
+  "3b5821f9e3": {
+    "es": "Título de la cláusula {valor}",
+    "en": "Title of clause {valor}"
+  },
+  "5af7fb9a9d": {
+    "es": "Texto de la cláusula {valor}",
+    "en": "Text of clause {valor}"
+  },
+  "b106f960a7": {
+    "es": "Quitar cláusula",
+    "en": "Remove clause"
+  },
+  "99b21e2f2b": {
+    "es": "Nueva cláusula",
+    "en": "New clause"
+  },
+  "810d6720d0": {
+    "es": "Guardar cláusulas",
+    "en": "Save clauses"
+  },
+  "9db741b800": {
+    "es": "· cotización",
+    "en": "· quote"
+  },
+  "6dbf079f13": {
+    "es": "Período del alquiler",
+    "en": "Rental period"
+  },
+  "5b64143974": {
+    "es": "El período está libre. La reserva empieza cuando la cotización pasa a En espera.",
+    "en": "The period is free. The booking starts when the quote moves to Pending."
+  },
+  "d894247afa": {
+    "es": "Cobrar todos los meses mientras dure el alquiler",
+    "en": "Bill every month while the rental lasts"
+  },
+  "17fdf50f52": {
+    "es": "Las cláusulas valen para todos los contratos de este modelo. Las partes, el bien, el período, los valores y las cuotas vienen de la cotización.",
+    "en": "The clauses apply to every contract using this template. The parties, the asset, the period, the amounts and the installments come from the quote."
   }
 }

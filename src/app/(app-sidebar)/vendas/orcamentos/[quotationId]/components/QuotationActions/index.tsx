@@ -22,7 +22,11 @@ import { cn } from '@/lib/utils'
 import { QuotationType } from '@/types/sales/quotation'
 
 // Icons
-import { IconChartPie, IconPrinter } from '@tabler/icons-react'
+import {
+  IconChartPie,
+  IconFileDescription,
+  IconPrinter,
+} from '@tabler/icons-react'
 
 interface Props {
   data: QuotationType
@@ -109,6 +113,20 @@ export function QuotationActions({ data, primaryAction, hidePrint }: Props) {
               />
             </PermissionGate>
           )}
+          {/* O contrato de locação (LC-15, área 14): no orçamento que tem
+              um item de locação */}
+          {hasFeature(FEATURES.PRODUCTS.RENTAL) &&
+            data?.quotationItems?.some((item) => item.rental) && (
+              <PermissionGate permissions={['sale:quotation:view']}>
+                <CustomButton
+                  icon={IconFileDescription}
+                  title="Contrato de locação"
+                  onClick={() =>
+                    router.push(`/vendas/orcamentos/${data.id}/contrato`)
+                  }
+                />
+              </PermissionGate>
+            )}
           {canOpen ? (
             <PermissionGate permissions={['sale:quotation:edit']}>
               <OpenQuotation data={data} />

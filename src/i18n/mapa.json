@@ -16961,17 +16961,6 @@
    "src/app/(app-sidebar)/producao/gerenciador/components/SectorScreen.tsx:775 (jsx)"
   ]
  },
- "comum.geral.locacao": {
-  "pt": "Locação",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductStructureField.tsx:58 (propriedade:label)",
-   "src/app/sandbox/locacao/page.tsx:82 (jsx)",
-   "src/consts/productions.ts:16 (propriedade:label)"
-  ]
- },
  "comum.geral.logradouro": {
   "pt": "Logradouro",
   "marcas": [
@@ -18205,6 +18194,17 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:1211 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationComposeModal.tsx:307 (propriedade:label)",
    "src/app/sandbox/fluxo/page.tsx:125 (propriedade:label)"
+  ]
+ },
+ "comum.geral.rental": {
+  "pt": "Locação",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductStructureField.tsx:58 (propriedade:label)",
+   "src/app/sandbox/locacao/page.tsx:82 (jsx)",
+   "src/consts/productions.ts:16 (propriedade:label)"
   ]
  },
  "comum.geral.reopen": {
@@ -54811,6 +54811,16 @@
    "src/app/sandbox/locacao/data.ts:420 (propriedade:title)"
   ]
  },
+ "sandbox.locacao.artworkSize": {
+  "pt": "Medida da arte",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalContract.tsx:282 (atributo:label)",
+   "src/app/sandbox/locacao/components/RentalProductForm.tsx:330 (jsx)"
+  ]
+ },
  "sandbox.locacao.asPecasSaoEntreguesE": {
   "pt": "As peças são entregues e retiradas no endereço do evento, com conferência das quantidades e do estado na entrega e na devolução, assinada pelas duas partes.",
   "marcas": [
@@ -54870,13 +54880,13 @@
    "src/app/sandbox/locacao/components/RentalContract.tsx:269 (atributo:label)"
   ]
  },
- "sandbox.locacao.bemUnicoNaoAlugarO": {
-  "pt": "Bem único: não alugar o mesmo período duas vezes",
+ "sandbox.locacao.billEveryMonthWhileThe": {
+  "pt": "Cobrar todo mês enquanto a locação durar",
   "marcas": [
    "vitrine"
   ],
   "usos": [
-   "src/app/sandbox/locacao/components/RentalProductForm.tsx:285 (jsx)"
+   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:540 (jsx)"
   ]
  },
  "sandbox.locacao.cadaDiaDeAtrasoNa": {
@@ -54936,15 +54946,6 @@
   "usos": [
    "src/app/sandbox/locacao/components/RentalContract.tsx:260 (jsx)",
    "src/app/sandbox/locacao/components/RentalContract.tsx:264 (jsx)"
-  ]
- },
- "sandbox.locacao.cobrarTodoMesEnquantoA": {
-  "pt": "Cobrar todo mês enquanto a locação durar",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:540 (jsx)"
   ]
  },
  "sandbox.locacao.comSedeEm": {
@@ -55051,13 +55052,13 @@
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:626 (jsx)"
   ]
  },
- "sandbox.locacao.contratoDeLocacao": {
-  "pt": "Contrato de locação",
+ "sandbox.locacao.contractTemplate": {
+  "pt": "Modelo do contrato",
   "marcas": [
    "vitrine"
   ],
   "usos": [
-   "src/app/sandbox/locacao/components/RentalContract.tsx:211 (jsx)"
+   "src/app/sandbox/locacao/components/RentalContract.tsx:403 (jsx)"
   ]
  },
  "sandbox.locacao.contratoDeLocacaoN41": {
@@ -55135,15 +55136,6 @@
    "src/app/sandbox/locacao/components/RentalComposition.tsx:251 (jsx)"
   ]
  },
- "sandbox.locacao.dadosDoPonto": {
-  "pt": "Dados do ponto",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalProductForm.tsx:301 (jsx)"
-  ]
- },
  "sandbox.locacao.danosEManutencao": {
   "pt": "Danos e manutenção",
   "marcas": [
@@ -55151,6 +55143,17 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/data.ts:428 (propriedade:title)"
+  ]
+ },
+ "sandbox.locacao.daysInThePeriod": {
+  "pt": "Dias do período",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalProductForm.tsx:114 (jsx)",
+   "src/app/sandbox/locacao/components/RentalProductForm.tsx:193 (jsx)",
+   "src/app/sandbox/locacao/components/RentalProductForm.tsx:217 (atributo:aria-label)"
   ]
  },
  "sandbox.locacao.despesasDoPonto": {
@@ -55200,17 +55203,6 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalComposition.tsx:170 (jsx)"
-  ]
- },
- "sandbox.locacao.diasDoPeriodo": {
-  "pt": "Dias do período",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalProductForm.tsx:114 (jsx)",
-   "src/app/sandbox/locacao/components/RentalProductForm.tsx:193 (jsx)",
-   "src/app/sandbox/locacao/components/RentalProductForm.tsx:217 (atributo:aria-label)"
   ]
  },
  "sandbox.locacao.diasReferencia": {
@@ -55287,16 +55279,6 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalFinance.tsx:158 (jsx)"
-  ]
- },
- "sandbox.locacao.enderecoDoPonto": {
-  "pt": "Endereço do ponto",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalContract.tsx:277 (atributo:label)",
-   "src/app/sandbox/locacao/components/RentalProductForm.tsx:310 (jsx)"
   ]
  },
  "sandbox.locacao.entradaServicos": {
@@ -55389,7 +55371,7 @@
    "src/app/sandbox/locacao/components/RentalContract.tsx:278 (atributo:label)"
   ]
  },
- "sandbox.locacao.faceESentido": {
+ "sandbox.locacao.faceAndDirection": {
   "pt": "Face e sentido",
   "marcas": [
    "vitrine"
@@ -55463,24 +55445,6 @@
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:350 (jsx)"
   ]
  },
- "sandbox.locacao.iluminado": {
-  "pt": "Iluminado",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalProductForm.tsx:345 (jsx)"
-  ]
- },
- "sandbox.locacao.imprimirContrato": {
-  "pt": "Imprimir contrato",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalContract.tsx:225 (jsx)"
-  ]
- },
  "sandbox.locacao.instalacaoERetirada": {
   "pt": "Instalação e retirada",
   "marcas": [
@@ -55519,13 +55483,13 @@
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:632 (jsx)"
   ]
  },
- "sandbox.locacao.ligadoParaOOutdoorE": {
-  "pt": "Ligado para o outdoor e o painel inteiro. Desligado para o que aceita várias locações no mesmo período: peças de box truss, anúncios no painel de LED.",
+ "sandbox.locacao.lit": {
+  "pt": "Iluminado",
   "marcas": [
    "vitrine"
   ],
   "usos": [
-   "src/app/sandbox/locacao/components/RentalProductForm.tsx:288 (jsx)"
+   "src/app/sandbox/locacao/components/RentalProductForm.tsx:345 (jsx)"
   ]
  },
  "sandbox.locacao.locacao": {
@@ -55595,6 +55559,25 @@
    "src/app/sandbox/locacao/components/RentalContract.tsx:394 (jsx)"
   ]
  },
+ "sandbox.locacao.locationAddress": {
+  "pt": "Endereço do ponto",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalContract.tsx:277 (atributo:label)",
+   "src/app/sandbox/locacao/components/RentalProductForm.tsx:310 (jsx)"
+  ]
+ },
+ "sandbox.locacao.locationDetails": {
+  "pt": "Dados do ponto",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalProductForm.tsx:301 (jsx)"
+  ]
+ },
  "sandbox.locacao.maisDeUmModelo": {
   "pt": "Mais de um modelo",
   "marcas": [
@@ -55623,16 +55606,6 @@
    "src/app/sandbox/offset/components/OffsetItem.tsx:341 (jsx)"
   ]
  },
- "sandbox.locacao.medidaDaArte": {
-  "pt": "Medida da arte",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalContract.tsx:282 (atributo:label)",
-   "src/app/sandbox/locacao/components/RentalProductForm.tsx:330 (jsx)"
-  ]
- },
  "sandbox.locacao.modeloDesteOrcamento": {
   "pt": "Modelo deste orçamento",
   "marcas": [
@@ -55640,15 +55613,6 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalContract.tsx:417 (jsx)"
-  ]
- },
- "sandbox.locacao.modeloDoContrato": {
-  "pt": "Modelo do contrato",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalContract.tsx:403 (jsx)"
   ]
  },
  "sandbox.locacao.monthlyRentalBilling": {
@@ -55687,6 +55651,15 @@
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:641 (jsx)"
   ]
  },
+ "sandbox.locacao.newClause": {
+  "pt": "Nova cláusula",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalContract.tsx:477 (jsx)"
+  ]
+ },
  "sandbox.locacao.noOrcamentoAoLadoDe": {
   "pt": "No orçamento, ao lado de &quot;Imprimir proposta&quot;. Sai em PDF, com o cabeçalho da empresa.",
   "marcas": [
@@ -55694,15 +55667,6 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalContract.tsx:213 (jsx)"
-  ]
- },
- "sandbox.locacao.novaClausula": {
-  "pt": "Nova cláusula",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalContract.tsx:477 (jsx)"
   ]
  },
  "sandbox.locacao.oBemSaiuDaReserva": {
@@ -55751,15 +55715,6 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalProduction.tsx:72 (frase)"
-  ]
- },
- "sandbox.locacao.oPeriodoEstaLivreA": {
-  "pt": "O período está livre. A reserva começa quando o orçamento vai para Aguardando.",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:490 (jsx)"
   ]
  },
  "sandbox.locacao.oQueCadaBemRecebeu": {
@@ -55830,6 +55785,15 @@
    "src/app/sandbox/locacao/components/RentalComposition.tsx:343 (jsx)"
   ]
  },
+ "sandbox.locacao.onForABillboardOr": {
+  "pt": "Ligado para o outdoor e o painel inteiro. Desligado para o que aceita várias locações no mesmo período: peças de box truss, anúncios no painel de LED.",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalProductForm.tsx:288 (jsx)"
+  ]
+ },
  "sandbox.locacao.opcionalEntramNaPropostaE": {
   "pt": "Opcional. Entram na proposta e no contrato: o cliente escolhe o ponto pela foto e pelo endereço.",
   "marcas": [
@@ -55837,15 +55801,6 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:303 (jsx)"
-  ]
- },
- "sandbox.locacao.orcamento": {
-  "pt": "· orçamento",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:470 (jsx)"
   ]
  },
  "sandbox.locacao.orcamento41T1": {
@@ -55891,15 +55846,6 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalFinance.tsx:109 (jsx)"
-  ]
- },
- "sandbox.locacao.periodoDaLocacao": {
-  "pt": "Período da locação",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalProductForm.tsx:103 (jsx)"
   ]
  },
  "sandbox.locacao.por": {
@@ -55948,6 +55894,15 @@
    "src/app/sandbox/locacao/components/RentalContract.tsx:300 (jsx)"
   ]
  },
+ "sandbox.locacao.printContract": {
+  "pt": "Imprimir contrato",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalContract.tsx:225 (jsx)"
+  ]
+ },
  "sandbox.locacao.produtoDeExemplo": {
   "pt": "Produto de exemplo",
   "marcas": [
@@ -55986,6 +55941,15 @@
    "src/app/sandbox/locacao/components/RentalComposition.tsx:162 (jsx)"
   ]
  },
+ "sandbox.locacao.quote": {
+  "pt": "· orçamento",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:470 (jsx)"
+  ]
+ },
  "sandbox.locacao.realizadoNosUltimos12Meses": {
   "pt": "Realizado nos últimos 12 meses: média de {realized} dias por mês",
   "vars": [
@@ -55998,7 +55962,7 @@
    "src/app/sandbox/locacao/components/RentalComposition.tsx:201 (frase)"
   ]
  },
- "sandbox.locacao.removerClausula": {
+ "sandbox.locacao.removeClause": {
   "pt": "Remover cláusula",
   "marcas": [
    "vitrine"
@@ -56032,6 +55996,24 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:294 (jsx)"
+  ]
+ },
+ "sandbox.locacao.rentalContract": {
+  "pt": "Contrato de locação",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalContract.tsx:211 (jsx)"
+  ]
+ },
+ "sandbox.locacao.rentalPeriod": {
+  "pt": "Período da locação",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalProductForm.tsx:103 (jsx)"
   ]
  },
  "sandbox.locacao.rescisao": {
@@ -56147,6 +56129,15 @@
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:272 (jsx)"
   ]
  },
+ "sandbox.locacao.singleAssetDoNotRent": {
+  "pt": "Bem único: não alugar o mesmo período duas vezes",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalProductForm.tsx:285 (jsx)"
+  ]
+ },
  "sandbox.locacao.tarefasDaLocacao": {
   "pt": "Tarefas da locação",
   "marcas": [
@@ -56154,6 +56145,18 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalProduction.tsx:71 (jsx)"
+  ]
+ },
+ "sandbox.locacao.textOfClause": {
+  "pt": "Texto da cláusula {valor}",
+  "vars": [
+   "valor"
+  ],
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalContract.tsx:459 (atributo:aria-label)"
   ]
  },
  "sandbox.locacao.texto": {
@@ -56225,19 +56228,16 @@
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:621 (jsx)"
   ]
  },
- "sandbox.locacao.textoDaClausula": {
-  "pt": "Texto da cláusula {valor}",
-  "vars": [
-   "valor"
-  ],
+ "sandbox.locacao.thePeriodIsFreeThe": {
+  "pt": "O período está livre. A reserva começa quando o orçamento vai para Aguardando.",
   "marcas": [
    "vitrine"
   ],
   "usos": [
-   "src/app/sandbox/locacao/components/RentalContract.tsx:459 (atributo:aria-label)"
+   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:490 (jsx)"
   ]
  },
- "sandbox.locacao.tituloDaClausula": {
+ "sandbox.locacao.titleOfClause": {
   "pt": "Título da cláusula {valor}",
   "vars": [
    "valor"
