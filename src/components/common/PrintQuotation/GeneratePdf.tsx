@@ -447,6 +447,24 @@ type PdfItemExtras = {
   lines?: { name: string; sector: string; tags: string[]; price?: number }[]
   // As folhas da gráfica rápida (AP-5, 12/11/2026): uma por parte impressa
   sheetCounts?: PrintCount[]
+  // A locação (área 14): o período e os dados do ponto
+  rental?: {
+    start: string | null
+    end: string | null
+    days: number | null
+    spot: {
+      address: string
+      face: string
+      lit: boolean
+      artSize: string
+    } | null
+  } | null
+}
+
+// As datas da locação são dias inteiros, gravados em UTC
+const rentalDay = (value: string) => {
+  const [year, month, day] = value.slice(0, 10).split('-')
+  return `${day}/${month}/${year}`
 }
 
 const extraQuantity = (quantity: number | null, unit: string) =>
@@ -464,7 +482,14 @@ function ItemExtras({
   const stages = item.stages ?? []
   const lines = item.lines ?? []
   const counts = item.sheetCounts ?? []
-  if (!stages.length && !lines.length && !item.variation && !counts.length)
+  const rental = item.rental?.start && item.rental.end ? item.rental : null
+  if (
+    !stages.length &&
+    !lines.length &&
+    !item.variation &&
+    !counts.length &&
+    !rental
+  )
     return null
 
   return (
@@ -475,6 +500,29 @@ function ItemExtras({
           {item.variation.name}
         </Text>
       )}
+      {rental && (
+        <Text style={styles.itemTechnicalDescription}>
+          <Text style={styles.itemTechnicalLabel}>Período da locação: </Text>
+          {rentalDay(rental.start as string)} a{' '}
+          {rentalDay(rental.end as string)}
+          {rental.days
+            ? ` (${rental.days} ${rental.days === 1 ? 'dia' : 'dias'})`
+            : ''}
+        </Text>
+      )}
+      {rental?.spot?.address ? (
+        <Text style={styles.itemTechnicalDescription}>
+          <Text style={styles.itemTechnicalLabel}>Ponto: </Text>
+          {[
+            rental.spot.address,
+            rental.spot.face,
+            rental.spot.lit ? 'iluminado' : '',
+            rental.spot.artSize ? `arte ${rental.spot.artSize}` : '',
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </Text>
+      ) : null}
       {stages.map((stage, index) => (
         <Text key={`etapa-${index}`} style={styles.itemTechnicalDescription}>
           <Text style={styles.itemTechnicalLabel}>{stage.name}: </Text>

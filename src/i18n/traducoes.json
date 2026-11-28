@@ -21846,5 +21846,13 @@
   "17fdf50f52": {
     "es": "Las cláusulas valen para todos los contratos de este modelo. Las partes, el bien, el período, los valores y las cuotas vienen de la cotización.",
     "en": "The clauses apply to every contract using this template. The parties, the asset, the period, the amounts and the installments come from the quote."
+  },
+  "57a0d16e02": {
+    "es": "Período del alquiler:",
+    "en": "Rental period:"
+  },
+  "27c0cdb70d": {
+    "es": "({days} {valor})",
+    "en": "({days} {valor})"
   }
 }
