@@ -447,8 +447,8 @@ export function RentalContract({
           <CardHeader>
             <CardTitle>Modelo do contrato</CardTitle>
             <CardDescription>
-              Configurações › Vendas › Contrato de locação. As cláusulas valem
-              para todos os contratos deste modelo.
+              Configurações › Empresa e sistema › Contrato de locação. As
+              cláusulas valem para todos os contratos deste modelo.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 px-6 pb-6">
