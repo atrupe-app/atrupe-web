@@ -19,7 +19,12 @@ import { Button } from '@/components/ui/button'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 
 // Actions
-import { getTaskLots, registerTaskLotUse } from '@/actions/purchasing'
+import {
+  getTaskLots,
+  getTaskMaterials,
+  registerTaskLotUse,
+  registerTaskMaterialUse,
+} from '@/actions/purchasing'
 
 // Utils
 import {
@@ -39,6 +44,105 @@ const keyOf = (lot: { materialId: string; variationId: string | null }) =>
 
 const size = (width: number | null, length: number | null) =>
   width !== null && length !== null ? `${qty(width)} × ${qty(length)} m` : ''
+
+// O apontamento do material (FULL; Maicol, 28/11/2026): no FULL o material
+// da produção só sai do estoque pelo que o operador informa na tarefa, e
+// concluir pede o apontamento. Aparecem os materiais da etapa que a empresa
+// controla no estoque. O que saiu de um rolo já conta; o resto é apontado
+// aqui, e zero vale quando a etapa não usou o material.
+function TaskMaterialUse({
+  taskId,
+  onChanged,
+}: {
+  taskId: string
+  onChanged: () => void
+}) {
+  const queryClient = useQueryClient()
+  const { data } = useQuery({
+    queryKey: ['task-materials', taskId],
+    queryFn: () => getTaskMaterials(taskId),
+  })
+  const [values, setValues] = useState<Record<string, string>>({})
+  const [saving, setSaving] = useState<string | null>(null)
+  const materials = data?.data?.materials ?? []
+  if (!materials.length) return null
+
+  const save = async (key: string) => {
+    setSaving(key)
+    const res = await registerTaskMaterialUse(taskId, {
+      key,
+      quantity: toNumber(values[key]),
+    })
+    setSaving(null)
+    if (!res.success) return toast.error(res.message)
+    toast.success(res.message)
+    setValues((current) => ({ ...current, [key]: '' }))
+    queryClient.invalidateQueries({ queryKey: ['task-materials', taskId] })
+    onChanged()
+  }
+
+  return (
+    <div className="space-y-2">
+      <p className="text-sm text-gray-700">
+        Informe o que a etapa usou de cada material. Sem isso a tarefa não é
+        concluída; se não usou, informe zero.
+      </p>
+      <ul className="space-y-2">
+        {materials.map((item) => (
+          <li
+            key={item.key}
+            className="flex flex-wrap items-end justify-between gap-3 border-b border-gray-100 pb-2 last:border-b-0"
+          >
+            <div className="min-w-0 text-sm">
+              <p className="font-medium text-gray-900">{item.name}</p>
+              <p className="text-xs text-gray">
+                {item.planned !== null
+                  ? `Previsto ${qty(item.planned)} ${item.unit} · `
+                  : ''}
+                {item.reported
+                  ? `apontado ${qty(item.used)} ${item.unit}`
+                  : 'falta apontar'}
+                {` · saldo ${qty(item.balance)} ${item.unit}`}
+              </p>
+            </div>
+            <div className="flex items-end gap-2">
+              <div className="flex flex-col gap-1">
+                <Label htmlFor={`task-material-${taskId}-${item.key}`}>
+                  Quanto usou ({item.unit})
+                </Label>
+                <Input
+                  id={`task-material-${taskId}-${item.key}`}
+                  className="w-32"
+                  inputMode="decimal"
+                  value={values[item.key] ?? ''}
+                  onChange={(event) =>
+                    setValues((current) => ({
+                      ...current,
+                      [item.key]: event.target.value,
+                    }))
+                  }
+                />
+              </div>
+              <Button
+                type="button"
+                variant="neutralOutline"
+                isLoading={saving === item.key}
+                disabled={
+                  !!saving ||
+                  (values[item.key] ?? '').trim() === '' ||
+                  !(toNumber(values[item.key]) >= 0)
+                }
+                onClick={() => save(item.key)}
+              >
+                Apontar
+              </Button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export function TaskLotUse({
   taskId,
@@ -104,12 +208,15 @@ export function TaskLotUse({
     setNote('')
     setLotId('')
     queryClient.invalidateQueries({ queryKey: ['task-lots', taskId] })
+    queryClient.invalidateQueries({ queryKey: ['task-materials', taskId] })
     onChanged()
   }
 
   return (
     <div className="space-y-3 rounded-lg border border-gray-200 p-4">
       <p className="text-sm font-medium text-gray-800">Baixa no material</p>
+
+      <TaskMaterialUse taskId={taskId} onChanged={onChanged} />
 
       {info.uses.length > 0 && (
         <ul className="space-y-1 text-sm">

@@ -168,6 +168,21 @@ export type TaskLots = {
   }[]
 }
 
+// O apontamento do material na tarefa (FULL, 28/11/2026): os materiais da
+// etapa que a empresa controla no estoque
+export type TaskMaterials = {
+  materials: {
+    key: string
+    name: string
+    unit: string
+    planned: number | null
+    balance: number
+    reported: boolean
+    used: number
+  }[]
+  pending: string[]
+}
+
 export type LotPlan = {
   itemId: string
   measure: LotMeasure

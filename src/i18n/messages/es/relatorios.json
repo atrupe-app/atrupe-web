@@ -124,6 +124,7 @@
     "youDonTHavePermission": "Usted no tiene permiso para ver la proyección de caja."
   },
   "resultadoPorSetor": {
+    "inactive": "{name} (inactivo)",
     "resultsByDepartment": "Resultados por sector",
     "department": "SECTOR",
     "result": "RESULTADO",

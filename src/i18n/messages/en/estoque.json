@@ -47,7 +47,6 @@
     "placeOrder": "Place order",
     "purchaseOrder": "Purchase order {number} · {supplierName}",
     "reason": "Reason: {cancelReason}",
-    "price": "Price",
     "received": "Received",
     "noMaterialDoesNotGo": "no material: does not go into stock",
     "receivedOf": "Received of {description}",

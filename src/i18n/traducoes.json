@@ -21922,5 +21922,145 @@
   "e7b84dc45f": {
     "es": "Alquileres",
     "en": "Rentals"
+  },
+  "b39db600f2": {
+    "es": "Indique lo que la etapa usó de cada material. Sin eso la tarea no se concluye; si no usó, indique cero.",
+    "en": "Enter what the step used of each material. Without it the task cannot be completed; if none was used, enter zero."
+  },
+  "08dc64380c": {
+    "es": "Previsto {planned} {unit} ·",
+    "en": "Planned {planned} {unit} ·"
+  },
+  "ecf625339a": {
+    "es": "registrado {used} {unit}",
+    "en": "reported {used} {unit}"
+  },
+  "f6ac29b654": {
+    "es": "falta registrar",
+    "en": "not reported yet"
+  },
+  "e2bad86a33": {
+    "es": "· saldo {balance} {unit}",
+    "en": "· balance {balance} {unit}"
+  },
+  "1ef6d0c1df": {
+    "es": "Registrar",
+    "en": "Report"
+  },
+  "f4d4990bac": {
+    "es": "Presupuestos",
+    "en": "Quotes"
+  },
+  "a5afb2b83b": {
+    "es": "Finanzas",
+    "en": "Finance"
+  },
+  "b1ce0b05fa": {
+    "es": "Responsable",
+    "en": "Owner"
+  },
+  "a0cf533c2c": {
+    "es": "Nuevo cliente",
+    "en": "New customer"
+  },
+  "c057f7abc7": {
+    "es": "Datos de pago",
+    "en": "Payment details"
+  },
+  "5fce301abe": {
+    "es": "Proveedores",
+    "en": "Suppliers"
+  },
+  "38469e8ea8": {
+    "es": "ª",
+    "en": "."
+  },
+  "63a77c77e0": {
+    "es": "Descartar",
+    "en": "Discard"
+  },
+  "a62405e2ce": {
+    "es": "Buscar",
+    "en": "Search"
+  },
+  "bbe9252872": {
+    "es": "Quitar etapa",
+    "en": "Remove step"
+  },
+  "5bc921d85d": {
+    "es": "Quitar {name}",
+    "en": "Remove {name}"
+  },
+  "0f0143ba01": {
+    "es": "Sin recursos",
+    "en": "No resources"
+  },
+  "7bc9cf0222": {
+    "es": "Vincular a…",
+    "en": "Link to…"
+  },
+  "3cfe5d3549": {
+    "es": "Ventas",
+    "en": "Sales"
+  },
+  "42b917d264": {
+    "es": "Control de caja",
+    "en": "Cash control"
+  },
+  "dbeb4db188": {
+    "es": "Concluido",
+    "en": "Done"
+  },
+  "aac1f55c74": {
+    "es": "Por hacer",
+    "en": "To do"
+  },
+  "1c2efffeca": {
+    "es": "Nueva venta rápida",
+    "en": "New quick sale"
+  },
+  "9605a03361": {
+    "es": "Valor de venta",
+    "en": "Sale price"
+  },
+  "c23b590f24": {
+    "es": "Verificar",
+    "en": "Check"
+  },
+  "795fe2fefb": {
+    "es": "Ancho",
+    "en": "Width"
+  },
+  "34d9e38867": {
+    "es": "Alto",
+    "en": "Height"
+  },
+  "95af7f62ea": {
+    "es": "Etapa después de {name}",
+    "en": "Step after {name}"
+  },
+  "1eb7ec3aa2": {
+    "es": "Insertar entre {name} y {name2}",
+    "en": "Insert between {name} and {name2}"
+  },
+  "64b2d0d634": {
+    "es": "Siguiente",
+    "en": "Next"
+  },
+  "7d80af55c8": {
+    "es": "Registros",
+    "en": "Records"
+  },
+  "ea2e6ea9b8": {
+    "es": "Empresa y sistema",
+    "en": "Company and system"
+  },
+  "709a23220f": {
+    "es": "Nombre",
+    "en": "Name"
+  },
+  "6ae1bcaff6": {
+    "es": "Tema",
+    "en": "Theme"
   }
 }

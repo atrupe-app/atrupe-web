@@ -6,6 +6,7 @@
 // Types
 import type {
   TaskLots,
+  TaskMaterials,
   LotPlan,
   OrderInvoice,
   PurchaseOrder,
@@ -263,6 +264,27 @@ export const registerTaskLotUse = async (
     `/production/task/${taskId}/lot-use`,
     values,
     'Baixa registrada no rolo',
+  )
+
+// O apontamento do material na tarefa (FULL, 28/11/2026): o que o operador
+// usou de cada material da etapa com controle de estoque
+export const getTaskMaterials = async (taskId: string) => {
+  const res: ApiResult = await getItem({
+    route: `/production/task/${taskId}/materials`,
+  })
+  return res.success
+    ? { success: true, data: res.data as TaskMaterials, message: '' }
+    : { success: false, data: null, message: res.message || '' }
+}
+
+export const registerTaskMaterialUse = async (
+  taskId: string,
+  values: { key: string; quantity: number; note?: string },
+) =>
+  post<unknown>(
+    `/production/task/${taskId}/material-use`,
+    values,
+    'Material apontado',
   )
 
 // A baixa conjunta (VS-2, FULL): vários trabalhos numa impressão só

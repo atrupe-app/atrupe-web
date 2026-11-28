@@ -580,6 +580,7 @@
     "ligueOuDesligueCadaRecurso": "Ligue ou desligue cada recurso por plano. Incluir vale na hora para as assinaturas do plano; ao retirar, você escolhe se atinge as assinaturas atuais ou só as novas contratações. A senha gerencial é pedida quando a alteração atinge assinaturas.",
     "modulosPagosComoANota": "{PROPAGATION_NOTE} Módulos pagos, como a Nota Fiscal, não entram na matriz.",
     "ondeORecursoEBloqueado": "Onde o recurso é bloqueado quando o plano não o inclui:",
+    "comingSoon": "Em breve",
     "restaurarPadrao": "Restaurar padrão",
     "exige": "Exige: {valor}",
     "noPlano": "{name} no plano {name2}",

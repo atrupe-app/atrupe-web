@@ -47,7 +47,6 @@
     "placeOrder": "Hacer pedido",
     "purchaseOrder": "Pedido de compra {number} · {supplierName}",
     "reason": "Motivo: {cancelReason}",
-    "price": "Precio",
     "received": "Llegó",
     "noMaterialDoesNotGo": "sin material: no entra al inventario",
     "receivedOf": "Llegó de {description}",

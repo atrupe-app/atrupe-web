@@ -216,7 +216,6 @@
     "closedByAt": "· fechado por {closedBy} às {closedAt}",
     "waitsFor": "Esperado",
     "counted": "Contado",
-    "of": "{valor} de {valor2}",
     "postedAsACashShortage": "Lançada como quebra de caixa, no nome de quem operou.",
     "withinToleranceRecordedNotPosted": "Dentro da tolerância: registrada, não lançada como quebra.",
     "clearedInflows": "Entradas compensadas",
@@ -269,7 +268,7 @@
     "how": "Como",
     "rate": "Taxa da operadora",
     "reachesTheDestinationTheFee": "Caem {valor} no destino; a taxa vai para a tarifa de cartão.",
-    "controleDeCaixa": "Controle de Caixa",
+    "cashControl": "Controle de Caixa",
     "trackTheCompanySCash": "Controle as entradas e as saídas de caixa da empresa."
   },
   "despesasFixas": {
@@ -308,6 +307,7 @@
     "customPeriod": "Período personalizado",
     "selectAnAccount": "Selecione uma conta",
     "selectTheStatus": "Selecione o status",
+    "paid": "Pago",
     "provisioned": "Provisionado",
     "overdue": "Atrasado",
     "paymentHolds": "Pendências",

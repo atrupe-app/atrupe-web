@@ -124,6 +124,7 @@
     "youDonTHavePermission": "You don't have permission to view the cash projection."
   },
   "resultadoPorSetor": {
+    "inactive": "{name} (inactive)",
     "resultsByDepartment": "Results by department",
     "department": "DEPARTMENT",
     "result": "RESULT",
