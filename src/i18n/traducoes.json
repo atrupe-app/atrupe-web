@@ -21522,5 +21522,29 @@
   "ccfb6f836b": {
     "es": "Bajar en el orden",
     "en": "Move down"
+  },
+  "0e26df37af": {
+    "es": "Actualizar registro",
+    "en": "Update record"
+  },
+  "b032e34fb3": {
+    "es": "La consulta por documento actualizó el registro. Guarde para grabar.",
+    "en": "The document lookup updated the record. Save to keep the changes."
+  },
+  "61399cad8c": {
+    "es": "La consulta por documento no trajo nada diferente.",
+    "en": "The document lookup returned nothing different."
+  },
+  "bfc118b949": {
+    "es": "Actualizado: {valor}.",
+    "en": "Updated: {valor}."
+  },
+  "80328a2ba7": {
+    "es": "Ya estaba igual: {valor}.",
+    "en": "Already the same: {valor}."
+  },
+  "14a79c0979": {
+    "es": "La consulta no lo trajo, quedó como estaba: {valor}.",
+    "en": "Not returned by the lookup, left as it was: {valor}."
   }
 }

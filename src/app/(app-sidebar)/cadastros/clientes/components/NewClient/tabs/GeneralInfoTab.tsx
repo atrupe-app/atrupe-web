@@ -29,6 +29,9 @@ export type DocumentLookup = {
   values: Record<string, string | Date>
 }
 
+/** O que a consulta pelo documento fez em cada campo (CL-3). */
+type RefreshResult = { updated: string[]; same: string[]; missing: string[] }
+
 interface Props {
   type: 'PERSON' | 'COMPANY'
   context?: 'client' | 'supplier'
@@ -171,6 +174,7 @@ export function GeneralInfoTab({ type, context = 'client', lookupRef }: Props) {
   )
 
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [refreshResult, setRefreshResult] = useState<RefreshResult | null>(null)
 
   const currentDocument =
     type === 'PERSON'
@@ -193,80 +197,52 @@ export function GeneralInfoTab({ type, context = 'client', lookupRef }: Props) {
         return
       }
 
-      const updated: string[] = []
-
-      if (freshData.name && freshData.name !== watch('general.name')) {
-        setValue('general.name', freshData.name)
-        updated.push('Nome')
-      }
-      if (
-        type === 'COMPANY' &&
-        freshData.corporateName &&
-        freshData.corporateName !== watch('general.corporateName')
-      ) {
-        setValue('general.corporateName', freshData.corporateName)
-        updated.push('Razão social')
-      }
-      if (freshData.phone && freshData.phone !== watch('general.phone')) {
-        setValue('general.phone', freshData.phone)
-        updated.push('Telefone')
-      }
-      if (freshData.address) {
-        if (
-          freshData.address.street &&
-          freshData.address.street !== watch('addresses.0.street')
-        ) {
-          setValue('addresses.0.street', freshData.address.street)
-          updated.push('Rua')
-        }
-        if (
-          freshData.address.number &&
-          freshData.address.number !== watch('addresses.0.number')
-        ) {
-          setValue('addresses.0.number', freshData.address.number)
-          updated.push('Número')
-        }
-        if (
-          freshData.address.neighborhood &&
-          freshData.address.neighborhood !== watch('addresses.0.neighborhood')
-        ) {
-          setValue('addresses.0.neighborhood', freshData.address.neighborhood)
-          updated.push('Bairro')
-        }
-        if (
-          freshData.address.city &&
-          freshData.address.city !== watch('addresses.0.city')
-        ) {
-          setValue('addresses.0.city', freshData.address.city)
-          updated.push('Cidade')
-        }
-        if (
-          freshData.address.state &&
-          freshData.address.state !== watch('addresses.0.state')
-        ) {
-          setValue('addresses.0.state', freshData.address.state)
-          updated.push('UF')
-        }
-        if (
-          freshData.address.zipcode &&
-          freshData.address.zipcode !== watch('addresses.0.zipcode')
-        ) {
-          setValue('addresses.0.zipcode', freshData.address.zipcode)
-          updated.push('CEP')
+      // CL-3: a consulta atualiza o que mudou, não mexe no que ela não
+      // trouxe, e o resultado fica na tela, campo a campo
+      const fields: [string, FieldName, string | null | undefined][] = [
+        ['Nome', 'general.name', freshData.name],
+        ...(type === 'COMPANY'
+          ? ([
+              [
+                'Razão social',
+                'general.corporateName',
+                freshData.corporateName,
+              ],
+            ] as [string, FieldName, string | null | undefined][])
+          : []),
+        ['Telefone', 'general.phone', freshData.phone],
+        ['Rua', 'addresses.0.street', freshData.address?.street],
+        ['Número', 'addresses.0.number', freshData.address?.number],
+        ['Bairro', 'addresses.0.neighborhood', freshData.address?.neighborhood],
+        ['Cidade', 'addresses.0.city', freshData.address?.city],
+        ['UF', 'addresses.0.state', freshData.address?.state],
+        ['CEP', 'addresses.0.zipcode', freshData.address?.zipcode],
+      ]
+      const result: RefreshResult = { updated: [], same: [], missing: [] }
+      for (const [label, field, value] of fields) {
+        if (!value) {
+          result.missing.push(label)
+        } else if (value === getValues(field)) {
+          result.same.push(label)
+        } else {
+          setValue(field, value as never, { shouldDirty: true })
+          result.updated.push(label)
         }
       }
-
-      if (updated.length > 0) {
-        toast.success(`Dados atualizados: ${updated.join(', ')}`)
-      } else {
-        toast.info('Todos os dados já estão atualizados.')
-      }
+      setRefreshResult(result)
     } catch {
       toast.error('Erro ao buscar dados oficiais.')
     } finally {
       setIsRefreshing(false)
     }
-  }, [hasDocument, currentDocument, searchByDocument, setValue, watch, type])
+  }, [
+    hasDocument,
+    currentDocument,
+    searchByDocument,
+    setValue,
+    getValues,
+    type,
+  ])
 
   return (
     <div className="space-y-4">
@@ -281,8 +257,32 @@ export function GeneralInfoTab({ type, context = 'client', lookupRef }: Props) {
             isLoading={isRefreshing}
             LeftIcon={IconRefresh}
           >
-            Atualizar dados oficiais
+            Atualizar cadastro
           </Button>
+        </div>
+      )}
+      {refreshResult && (
+        <div
+          role="status"
+          className="space-y-1 rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700"
+        >
+          <p className="font-medium text-gray-900">
+            {refreshResult.updated.length
+              ? 'A consulta pelo documento atualizou o cadastro. Salve para gravar.'
+              : 'A consulta pelo documento não trouxe nada diferente.'}
+          </p>
+          {!!refreshResult.updated.length && (
+            <p>Atualizado: {refreshResult.updated.join(', ')}.</p>
+          )}
+          {!!refreshResult.same.length && (
+            <p>Já estava igual: {refreshResult.same.join(', ')}.</p>
+          )}
+          {!!refreshResult.missing.length && (
+            <p>
+              A consulta não trouxe, ficou como estava:{' '}
+              {refreshResult.missing.join(', ')}.
+            </p>
+          )}
         </div>
       )}
       <div className="grid grid-cols-2 gap-4">
