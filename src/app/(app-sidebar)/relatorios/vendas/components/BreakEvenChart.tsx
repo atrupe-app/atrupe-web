@@ -79,8 +79,6 @@ export function BreakEvenChart({
   // Na comparação de anos não há uma receita só para somar
   if (evolution?.mode === 'yearly' || points.length < 2) return null
 
-  const top = Math.max(required, cost, points[points.length - 1].revenue)
-
   return (
     <div className="space-y-2">
       <p className="text-sm font-medium text-gray-800">
@@ -105,7 +103,6 @@ export function BreakEvenChart({
           <YAxis
             tickLine={false}
             axisLine={false}
-            domain={[0, Math.ceil(top * 1.08)]}
             tickFormatter={(value) => formatCurrencyToBrl(value)}
             width={90}
           />
@@ -125,21 +122,23 @@ export function BreakEvenChart({
           />
           <ReferenceLine
             y={cost}
+            ifOverflow="extendDomain"
             stroke="var(--color-gray-400, #98A2B3)"
             strokeDasharray="4 4"
             label={{
               value: `Despesa (custo do mês) ${formatCurrencyToBrl(cost)}`,
-              position: 'insideBottomLeft',
+              position: 'insideTopLeft',
               fill: 'var(--color-gray-600, #475467)',
               fontSize: 11,
             }}
           />
           <ReferenceLine
             y={required}
+            ifOverflow="extendDomain"
             stroke="var(--color-gray-700, #344054)"
             label={{
               value: `Ponto de equilíbrio ${formatCurrencyToBrl(required)}`,
-              position: 'insideTopLeft',
+              position: 'insideBottomLeft',
               fill: 'var(--color-gray-700, #344054)',
               fontSize: 11,
             }}
@@ -150,6 +149,7 @@ export function BreakEvenChart({
             stroke="var(--color-revenue)"
             strokeWidth={2}
             dot={false}
+            isAnimationActive={false}
             activeDot={{ r: 4, strokeWidth: 2 }}
           />
         </LineChart>
