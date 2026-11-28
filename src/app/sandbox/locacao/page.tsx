@@ -2,8 +2,9 @@
 
 // Vitrine da locação (área 14 do openspec, 16/11/2026): as telas plano a
 // plano, com dados de exemplo, para conferir o desenho sem depender da API.
-// START: produto de locação com valor por período, a locação no orçamento e
-// o contrato. LITE: reserva, cobrança mensal e o financeiro por bem. PRO:
+// START (27/11/2026, T12): produto simples no setor Locação, sem datas nem
+// contrato. LITE: o tipo Locação (períodos, datas, dados do ponto), o
+// contrato, a reserva, a cobrança mensal e o financeiro por bem. PRO:
 // composição com os custos do patrimônio. ELITE: tarefas e comprovação. A
 // tela de agenda fica para depois do ELITE.
 
@@ -40,6 +41,10 @@ import { RentalFinance } from './components/RentalFinance'
 import { RentalProduction } from './components/RentalProduction'
 import { RentalProductForm } from './components/RentalProductForm'
 import {
+  RentalStartProduct,
+  RentalStartQuotation,
+} from './components/RentalStartSimple'
+import {
   RentalQuotationItem,
   type RentalDraft,
 } from './components/RentalQuotationItem'
@@ -48,8 +53,8 @@ export const dynamic = 'force-dynamic'
 
 const PLAN_SUMMARY: Record<Plan, string> = {
   START:
-    'Cadastra o bem com um período e um valor, faz a locação no orçamento e imprime o contrato. Sem reserva.',
-  LITE: 'Os períodos viram variações do produto. Reserva a partir do Aguardando, cobrança mensal, contratos que vencem e resultado de caixa por bem.',
+    'A locação é um produto comum do setor Locação: nome, unidade e preço. A venda vai para o financeiro. Sem datas, reserva nem contrato.',
+  LITE: 'O produto ganha o tipo Locação: períodos como variações, datas no orçamento e dados do ponto. Contrato, reserva a partir do Aguardando, cobrança mensal, contratos que vencem e resultado de caixa por bem.',
   PRO: 'O produto ganha a composição com os custos do patrimônio: custo por dia, preço sugerido e resultado por bem.',
   ELITE:
     'Instalação, retirada e manutenção viram tarefas, com a foto de comprovação enviada ao cliente.',
@@ -132,36 +137,61 @@ export default function LocacaoSandbox() {
               </SelectContent>
             </Select>
           </div>
-          <RentalProductForm
-            plan={plan}
-            product={editing}
-            onChange={(next) =>
-              setProducts((current) =>
-                current.map((item) => (item.id === next.id ? next : item)),
-              )
-            }
-          />
+          {plan === 'START' ? (
+            <RentalStartProduct
+              product={editing}
+              onChange={(next) =>
+                setProducts((current) =>
+                  current.map((item) => (item.id === next.id ? next : item)),
+                )
+              }
+            />
+          ) : (
+            <RentalProductForm
+              plan={plan}
+              product={editing}
+              onChange={(next) =>
+                setProducts((current) =>
+                  current.map((item) => (item.id === next.id ? next : item)),
+                )
+              }
+            />
+          )}
         </TabsContent>
 
         <TabsContent value="orcamento" className="pt-4">
-          <RentalQuotationItem
-            plan={plan}
-            products={products}
-            draft={draft}
-            onChange={setDraft}
-          />
+          {plan === 'START' ? (
+            <RentalStartQuotation products={[editing]} />
+          ) : (
+            <RentalQuotationItem
+              plan={plan}
+              products={products}
+              draft={draft}
+              onChange={setDraft}
+            />
+          )}
         </TabsContent>
 
         <TabsContent value="contrato" className="pt-4">
-          <RentalContract
+          {/* O plano do contrato está a confirmar com o Maicol: a regra de
+              16/11 punha o modelo único no START; pela T12 (27/11), datas e
+              contrato ficam do LITE em diante */}
+          <PlanLock
             plan={plan}
-            product={drafted}
-            draft={draft}
-            models={models}
-            modelId={modelId}
-            onModelId={setModelId}
-            onModels={setModels}
-          />
+            from="LITE"
+            title="Contrato de locação"
+            locked="No Lite o orçamento aprovado imprime o contrato de locação, com o bem, o período, os valores, as parcelas e as cláusulas que a empresa edita. No Start a locação é uma venda comum, sem período, e por isso não tem contrato."
+          >
+            <RentalContract
+              plan={plan}
+              product={drafted}
+              draft={draft}
+              models={models}
+              modelId={modelId}
+              onModelId={setModelId}
+              onModels={setModels}
+            />
+          </PlanLock>
         </TabsContent>
 
         <TabsContent value="financeiro" className="pt-4">
