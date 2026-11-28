@@ -54938,15 +54938,6 @@
    "src/app/sandbox/locacao/components/RentalContract.tsx:264 (jsx)"
   ]
  },
- "sandbox.locacao.cobrancaMensalDaLocacaoLonga": {
-  "pt": "Cobrança mensal da locação longa",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:527 (atributo:title)"
-  ]
- },
  "sandbox.locacao.cobrarTodoMesEnquantoA": {
   "pt": "Cobrar todo mês enquanto a locação durar",
   "marcas": [
@@ -55658,6 +55649,15 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalContract.tsx:403 (jsx)"
+  ]
+ },
+ "sandbox.locacao.monthlyRentalBilling": {
+  "pt": "Cobrança mensal da locação longa",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:527 (atributo:title)"
   ]
  },
  "sandbox.locacao.naTelaRealAbreUm": {

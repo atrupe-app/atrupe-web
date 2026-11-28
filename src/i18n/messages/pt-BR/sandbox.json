@@ -398,7 +398,7 @@
     "aOBemSoVolta": "{start} a {end}. O bem só volta a ficar livre no fim do período ou se o contrato for encerrado antes.",
     "aPropostaVenceuEm": "A proposta venceu em {validUntil}",
     "oBemSaiuDaReserva": "O bem saiu da reserva e voltou a ficar livre. Para reservar de novo, renove a validade da proposta.",
-    "cobrancaMensalDaLocacaoLonga": "Cobrança mensal da locação longa",
+    "monthlyRentalBilling": "Cobrança mensal da locação longa",
     "cobrarTodoMesEnquantoA": "Cobrar todo mês enquanto a locação durar",
     "valeParaOPeriodoDe": "Vale para o período de mais de 30 dias. Este usa a condição de pagamento do orçamento.",
     "umaParcelaACada30": "Uma parcela a cada 30 dias de locação. Encerrar o contrato antes cancela as parcelas que ainda não venceram.",

@@ -21678,5 +21678,37 @@
   "687d411a91": {
     "es": "Lo que ya se alquiló de este producto",
     "en": "What is already rented of this product"
+  },
+  "facf98a713": {
+    "es": "Cuotas del alquiler guardadas en las condiciones de pago",
+    "en": "Rental installments saved to the payment terms"
+  },
+  "19f03c3a4c": {
+    "es": "Cobro mensual del alquiler",
+    "en": "Monthly rental billing"
+  },
+  "c5ac7f9754": {
+    "es": "Una cuota cada 30 días de alquiler, con vencimiento al inicio de cada tramo. Los demás ítems de la cotización van en el anticipo.",
+    "en": "One installment for every 30 days of rental, due at the start of each stretch. The other items in the quote go into the down payment."
+  },
+  "2f7650d0c1": {
+    "es": "Usar estas cuotas",
+    "en": "Use these installments"
+  },
+  "1cf5dcd826": {
+    "es": "Anticipo (demás ítems):",
+    "en": "Down payment (other items):"
+  },
+  "7447073c3f": {
+    "es": ", cuota",
+    "en": ", installment"
+  },
+  "77d49b85fb": {
+    "es": "El botón guarda el anticipo y las cuotas en la forma de pago de la cotización. Si los ítems cambian después, use el botón de nuevo.",
+    "en": "The button saves the down payment and the installments to the quote's payment method. If the items change later, use the button again."
+  },
+  "c3d4d25181": {
+    "es": "Cobro mensual del alquiler",
+    "en": "Monthly rental billing"
   }
 }

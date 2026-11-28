@@ -111,3 +111,42 @@ export const getRentalAvailability = async (
     message: res.message,
   }
 }
+
+// A cobrança mensal da locação longa (LC-12): valores em centavos
+export type RentalPlan = {
+  // O que não é locação mensal: vai na entrada
+  downPayment: number
+  installments: {
+    itemId: string
+    name: string
+    number: number
+    of: number
+    from: string
+    to: string
+    dueDate: string
+    amount: number
+  }[]
+  total: number
+}
+
+export const getRentalPlan = async (quotationId: string) => {
+  const res = await getItem({ route: `/rental/quotation/${quotationId}/plan` })
+  return {
+    success: res.success,
+    data: res.success ? ((res.data?.plan ?? null) as RentalPlan | null) : null,
+    message: res.message,
+  }
+}
+
+// Grava a entrada e as parcelas mensais na condição de pagamento do orçamento
+export const applyRentalPlan = async (quotationId: string) => {
+  const res = await createItemNew({
+    route: `/rental/quotation/${quotationId}/plan`,
+    data: {},
+  })
+  return {
+    success: res.success,
+    data: res.success ? ((res.data?.plan ?? null) as RentalPlan | null) : null,
+    message: res.message,
+  }
+}

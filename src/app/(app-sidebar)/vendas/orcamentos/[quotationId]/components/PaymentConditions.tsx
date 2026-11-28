@@ -17,6 +17,7 @@ import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { TextSupportingText } from '@/components/common/TextSupportingText'
 import { useClientBlocked } from './useClientBlocked'
 import { PaymentConditionsDialog } from './QuotationActions/PaymentConditions'
+import { RentalBilling } from './RentalBilling'
 
 // Icons
 import { IconCoin, IconFileInvoice } from '@tabler/icons-react'
@@ -191,6 +192,15 @@ export function QuotationPaymentConditions({ quotationData }: Props) {
                   />
                 </PermissionGate>
               </DetailCardRowItem>
+              {/* A cobrança mensal da locação longa (LC-12, área 14) */}
+              {quotationData.quotationItems.some(
+                (item) => item.rental?.monthly,
+              ) && (
+                <RentalBilling
+                  quotationData={quotationData}
+                  queryKey="quotation-data"
+                />
+              )}
               {/* {data?.description && (
                 <DetailCardRowItem
                   showSeparator={false}
