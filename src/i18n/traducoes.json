@@ -22086,5 +22086,17 @@
   "e15c60add8": {
     "es": "· reconocida por el nombre",
     "en": "· recognized by name"
+  },
+  "dacafd731c": {
+    "es": "Ingresos acumulados",
+    "en": "Cumulative revenue"
+  },
+  "839436eb16": {
+    "es": "Ingresos y gastos del período",
+    "en": "Revenue and expenses for the period"
+  },
+  "d577fb806a": {
+    "es": "La línea es la venta aprobada sumada día a día. Cuando supera el punto de equilibrio, el período pagó el costo del mes y los cargos.",
+    "en": "The line is approved sales added up day by day. When it passes the break-even point, the period has paid the month's cost and the charges."
   }
 }

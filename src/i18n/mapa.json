@@ -15908,7 +15908,7 @@
   "usos": [
    "src/app/(app-sidebar)/base-de-custos/layout.tsx:47 (propriedade:title)",
    "src/app/(app-sidebar)/base-de-custos/layout.tsx:55 (atributo:title)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:148 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:151 (jsx)",
    "src/app/sandbox/estados-de-plano/page.tsx:80 (propriedade:title)",
    "src/consts/nav.ts:224 (propriedade:title)"
   ]
@@ -17843,7 +17843,7 @@
    "src/app/(app-sidebar)/base-de-custos/mao-de-obra/components/LaborCosts.tsx:83 (jsx)",
    "src/app/(app-sidebar)/precificacao/layout.tsx:39 (propriedade:title)",
    "src/app/(app-sidebar)/precificacao/layout.tsx:47 (atributo:title)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:154 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:157 (jsx)",
    "src/consts/nav.ts:233 (propriedade:title)"
   ]
  },
@@ -51794,7 +51794,7 @@
   "usos": [
    "src/app/(app-sidebar)/relatorios/comissoes/components/SummaryCards.tsx:94 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/SummaryCards.tsx:108 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:114 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:115 (jsx)"
   ]
  },
  "relatorios.comissoes.soldOn": {
@@ -52463,7 +52463,7 @@
  "relatorios.vendas.aboveTheBreakEvenPoint": {
   "pt": "Passou do ponto de equilíbrio",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:123 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:124 (jsx)"
   ]
  },
  "relatorios.vendas.advancedSalesReport": {
@@ -52546,7 +52546,7 @@
  "relatorios.vendas.breakEvenPoint": {
   "pt": "Ponto de equilíbrio",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:72 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:73 (jsx)"
   ]
  },
  "relatorios.vendas.cancelledSalesByReason": {
@@ -52558,7 +52558,7 @@
  "relatorios.vendas.checkThePricingParameters": {
   "pt": "Confira os parâmetros da Precificação",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:96 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:97 (jsx)"
   ]
  },
  "relatorios.vendas.city": {
@@ -52584,6 +52584,13 @@
   "usos": [
    "src/app/(app-sidebar)/relatorios/vendas/components/OrdersOriginChart.tsx:27 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/QuotationsOriginChart.tsx:27 (propriedade:label)"
+  ]
+ },
+ "relatorios.vendas.cumulativeRevenue": {
+  "pt": "Receita acumulada",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenChart.tsx:42 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenChart.tsx:117 (jsx)"
   ]
  },
  "relatorios.vendas.customerTotal": {
@@ -52643,7 +52650,7 @@
  "relatorios.vendas.fillInTheCostBase": {
   "pt": "Preencha a Base de custos",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:84 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:85 (jsx)"
   ]
  },
  "relatorios.vendas.filterPeriodBy": {
@@ -52663,13 +52670,13 @@
  "relatorios.vendas.forTheWholeCompanyWithout": {
   "pt": ". Da empresa inteira, sem os filtros acima",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:75 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:76 (jsx)"
   ]
  },
  "relatorios.vendas.howMuchTheCompanyNeeds": {
   "pt": "Quanto a empresa precisa vender para pagar o custo do mês",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:74 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:75 (jsx)"
   ]
  },
  "relatorios.vendas.inTheSelectedPeriod": {
@@ -52681,7 +52688,7 @@
  "relatorios.vendas.monthSCostInThe": {
   "pt": "Custo do mês na",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:146 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:149 (jsx)"
   ]
  },
  "relatorios.vendas.needsToSell": {
@@ -52690,7 +52697,7 @@
    "data"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:106 (frase)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:107 (frase)"
   ]
  },
  "relatorios.vendas.noCustomerWithoutPurchasesFor": {
@@ -52727,13 +52734,13 @@
  "relatorios.vendas.ofTaxesCommissionAndFinancial": {
   "pt": "de tributação, comissão e custo financeiro da",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:151 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:154 (jsx)"
   ]
  },
  "relatorios.vendas.ofThePriceNoSale": {
   "pt": "do preço: nenhuma venda paga o custo do mês.",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:93 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:94 (jsx)"
   ]
  },
  "relatorios.vendas.ofWhatIsNeeded": {
@@ -52742,7 +52749,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:140 (frase)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:141 (frase)"
   ]
  },
  "relatorios.vendas.pending": {
@@ -52757,7 +52764,7 @@
  "relatorios.vendas.perMonthTheCalculationDoes": {
   "pt": "por mês. A conta não desconta o material de cada trabalho.",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:157 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:160 (jsx)"
   ]
  },
  "relatorios.vendas.px": {
@@ -52796,6 +52803,12 @@
   "pt": "Orçamentos rejeitados por motivo",
   "usos": [
    "src/app/(app-sidebar)/relatorios/vendas/components/LossesByReasonChart.tsx:55 (atributo:title)"
+  ]
+ },
+ "relatorios.vendas.revenueAndExpensesForThe": {
+  "pt": "Receita e despesa do período",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenChart.tsx:87 (jsx)"
   ]
  },
  "relatorios.vendas.saleStage": {
@@ -52842,13 +52855,13 @@
  "relatorios.vendas.stillToSell": {
   "pt": "Falta vender",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:122 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:123 (jsx)"
   ]
  },
  "relatorios.vendas.taxesCommissionAndFinancialCost": {
   "pt": "Tributação, comissão e custo financeiro somam",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:92 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:93 (jsx)"
   ]
  },
  "relatorios.vendas.texto": {
@@ -52863,19 +52876,25 @@
  "relatorios.vendas.theCompanyNeedsToSell": {
   "pt": ", a empresa precisa vender",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:156 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:159 (jsx)"
   ]
  },
  "relatorios.vendas.theCostBaseDoesNot": {
   "pt": "A Base de custos ainda não tem o custo do mês.",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:82 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:83 (jsx)"
+  ]
+ },
+ "relatorios.vendas.theLineIsApprovedSales": {
+  "pt": "A linha é a venda aprovada somada dia a dia. Quando ela passa do ponto de equilíbrio, o período pagou o custo do mês e os encargos.",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenChart.tsx:158 (jsx)"
   ]
  },
  "relatorios.vendas.toSeeHowMuchThe": {
   "pt": "para ver quanto a empresa precisa vender.",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:86 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:87 (jsx)"
   ]
  },
  "relatorios.vendas.total": {
@@ -52904,7 +52923,7 @@
  "relatorios.vendas.with": {
   "pt": ". Com",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:150 (jsx)"
+   "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:153 (jsx)"
   ]
  },
  "relatorios.vendas.workOrderSources": {

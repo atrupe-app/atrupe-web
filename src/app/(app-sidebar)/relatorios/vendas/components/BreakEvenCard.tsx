@@ -23,6 +23,7 @@ import { DEFAULT_LOCALE } from '@/i18n/config'
 // Types
 import type { SearchParamsType } from '@/types/coreTypes'
 import type { SalesBreakEven } from '../types'
+import { BreakEvenChart } from './BreakEvenChart'
 
 const percentOf = (value: number) => formatPercent(value, DEFAULT_LOCALE, 1)
 
@@ -141,6 +142,8 @@ export function BreakEvenCard({ searchParams }: SearchParamsType) {
               {percentOf(data.reachedPercent ?? 0)} do necessário
             </span>
           </div>
+
+          <BreakEvenChart data={data} startDate={startDate} endDate={endDate} />
 
           <p className="text-xs text-gray-500">
             Custo do mês na{' '}
