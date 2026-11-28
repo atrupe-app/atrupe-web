@@ -21514,5 +21514,13 @@
   "620b04f8f4": {
     "es": "Activada, la tarea solo empieza después de que la etapa anterior de la composición termina o libera. Desactivada, cada sector concluye su tarea cuando quiera, y el flujo sirve solo para organizar.",
     "en": "When on, a task only starts after the previous stage of the composition finishes or releases it. When off, each department finishes its task whenever it wants, and the flow is only for organizing."
+  },
+  "e9f1ecc548": {
+    "es": "Subir en el orden",
+    "en": "Move up"
+  },
+  "ccfb6f836b": {
+    "es": "Bajar en el orden",
+    "en": "Move down"
   }
 }

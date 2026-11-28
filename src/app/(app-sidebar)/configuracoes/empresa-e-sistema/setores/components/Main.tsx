@@ -39,7 +39,13 @@ import type { ListSectorDataType } from '@/types/settings/sector'
 import type { SearchParamsType } from '@/types/coreTypes'
 
 // Icons
-import { IconPencil, IconPlus, IconSettingsOff } from '@tabler/icons-react'
+import {
+  IconChevronDown,
+  IconChevronUp,
+  IconPencil,
+  IconPlus,
+  IconSettingsOff,
+} from '@tabler/icons-react'
 
 // Actions
 import {
@@ -170,6 +176,27 @@ export function Main({ searchParams }: Props) {
     setIsSwitching((prev) => prev.filter((switchingId) => switchingId !== id))
   }
 
+  // A ordem dos setores (28/11/2026): a seta troca o setor com o vizinho do
+  // mesmo bloco da lista (os de produção ativos, os inativos, os de apoio)
+  const [ordering, setOrdering] = useState(false)
+  const sameBlock = (a?: ListSectorDataType, b?: ListSectorDataType) =>
+    !!a && !!b && a.kind === b.kind && a.isActive === b.isActive
+
+  const move = async (index: number, step: -1 | 1) => {
+    const target = index + step
+    if (ordering || !sameBlock(sectorsArray[index], sectorsArray[target])) {
+      return
+    }
+    const ids = sectorsArray.map((sector) => sector.id)
+    ids[index] = sectorsArray[target].id
+    ids[target] = sectorsArray[index].id
+    setOrdering(true)
+    const res = await createItemNew({ route: '/sector/order', data: { ids } })
+    if (!res.success) notifyActionError(res)
+    await queryClient.invalidateQueries()
+    setOrdering(false)
+  }
+
   return (
     <div className="space-y-5">
       {activating && (
@@ -241,7 +268,7 @@ export function Main({ searchParams }: Props) {
                     {isLoading ? (
                       <TableSkeletonRows cols={2} rows={16} />
                     ) : sectorsArray?.length ? (
-                      sectorsArray.map((item) => {
+                      sectorsArray.map((item, index) => {
                         return (
                           <TableRow key={item?.id}>
                             <TableCell className="flex items-center gap-3">
@@ -274,6 +301,36 @@ export function Main({ searchParams }: Props) {
                                   }
                                 />
                                 <TooltipProvider>
+                                  <PermissionGate
+                                    permissions={[
+                                      'company_settings:sectors:edit',
+                                    ]}
+                                  >
+                                    <ActionButton
+                                      Icon={IconChevronUp}
+                                      tooltip="Subir na ordem"
+                                      disabled={
+                                        ordering ||
+                                        !sameBlock(
+                                          item,
+                                          sectorsArray[index - 1],
+                                        )
+                                      }
+                                      onClick={() => move(index, -1)}
+                                    />
+                                    <ActionButton
+                                      Icon={IconChevronDown}
+                                      tooltip="Descer na ordem"
+                                      disabled={
+                                        ordering ||
+                                        !sameBlock(
+                                          item,
+                                          sectorsArray[index + 1],
+                                        )
+                                      }
+                                      onClick={() => move(index, 1)}
+                                    />
+                                  </PermissionGate>
                                   <PermissionGate
                                     permissions={[
                                       'company_settings:sectors:edit',
