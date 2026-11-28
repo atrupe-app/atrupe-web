@@ -147,3 +147,33 @@ export const saveContractModel = async (
 
 export const deleteContractModel = async (id: string) =>
   modelsOf(await deleteItemNew({ route: `/rental/contract-model/${id}` }))
+
+// As locações em andamento: as vendas aprovadas que ainda não terminaram
+export type OngoingRental = {
+  id: string
+  name: string
+  period: string | null
+  quantity: number
+  client: string | null
+  seller: string | null
+  quotationId: string
+  quotationNumber: number | null
+  orderId: string | null
+  start: string
+  end: string
+  days: number | null
+  // Dias que faltam, contando hoje
+  daysLeft: number
+  started: boolean
+  // Já começou e vence em até 15 dias
+  expiring: boolean
+}
+
+export const getOngoingRentals = async () => {
+  const res = await getItem({ route: '/rental/ongoing' })
+  return {
+    success: res.success,
+    data: res.success ? ((res.data?.data ?? []) as OngoingRental[]) : [],
+    message: res.message,
+  }
+}

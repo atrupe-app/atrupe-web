@@ -7,6 +7,7 @@ import {
   IconListCheck,
   IconClipboardList,
   IconNews,
+  IconCalendarEvent,
   IconBook,
   IconCoins,
   IconArrowsDiff,
@@ -122,6 +123,15 @@ export const defaultMainNavigation: MainNavigationType[] = [
         title: 'Ordens de serviço',
         path: '/vendas/ordens-de-servico',
         permission: 'sale:order:view',
+      },
+      // As locações em andamento (área 14, 28/11/2026): com a Locação no
+      // plano e ligada em O que a empresa faz
+      {
+        icon: IconCalendarEvent,
+        title: 'Locações',
+        path: '/vendas/locacoes',
+        permission: 'sale:order:view',
+        requiredFeature: 'rental',
       },
     ],
   },

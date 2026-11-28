@@ -54958,18 +54958,6 @@
    "src/app/sandbox/locacao/components/RentalContract.tsx:265 (jsx)"
   ]
  },
- "sandbox.locacao.comecaEm": {
-  "pt": "Começa em {start}",
-  "vars": [
-   "start"
-  ],
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalFinance.tsx:121 (frase)"
-  ]
- },
  "sandbox.locacao.companyLogo": {
   "pt": "Logo da empresa",
   "marcas": [
@@ -55281,6 +55269,15 @@
    "src/app/sandbox/locacao/components/RentalFinance.tsx:158 (jsx)"
   ]
  },
+ "sandbox.locacao.endsIn": {
+  "pt": "Vence em",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalFinance.tsx:118 (jsx)"
+  ]
+ },
  "sandbox.locacao.entradaServicos": {
   "pt": "Entrada (serviços)",
   "marcas": [
@@ -55521,15 +55518,6 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/page.tsx:112 (jsx)"
-  ]
- },
- "sandbox.locacao.locacoes": {
-  "pt": "Locações",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:587 (jsx)"
   ]
  },
  "sandbox.locacao.locadora": {
@@ -55980,7 +55968,7 @@
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:240 (atributo:tooltip)"
   ]
  },
- "sandbox.locacao.renovar": {
+ "sandbox.locacao.renew": {
   "pt": "Renovar",
   "marcas": [
    "vitrine"
@@ -56014,6 +56002,15 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:103 (jsx)"
+  ]
+ },
+ "sandbox.locacao.rentals": {
+  "pt": "Locações",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:587 (jsx)"
   ]
  },
  "sandbox.locacao.rescisao": {
@@ -56136,6 +56133,18 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:285 (jsx)"
+  ]
+ },
+ "sandbox.locacao.startsOn": {
+  "pt": "Começa em {start}",
+  "vars": [
+   "start"
+  ],
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/sandbox/locacao/components/RentalFinance.tsx:121 (frase)"
   ]
  },
  "sandbox.locacao.tarefasDaLocacao": {
@@ -56352,15 +56361,6 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalComposition.tsx:110 (frase)"
-  ]
- },
- "sandbox.locacao.venceEm": {
-  "pt": "Vence em",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/sandbox/locacao/components/RentalFinance.tsx:118 (jsx)"
   ]
  },
  "sandbox.locacao.verComoOPlano": {

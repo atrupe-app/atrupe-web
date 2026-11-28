@@ -21874,5 +21874,53 @@
   "5930e2d990": {
     "es": "Renovar alquiler",
     "en": "Renew rental"
+  },
+  "9ae7642026": {
+    "es": "Alquileres en curso",
+    "en": "Ongoing rentals"
+  },
+  "e55482e866": {
+    "es": "Las ventas aprobadas con alquiler que aún no terminó, de las que vencen primero a las que vencen después. El alquiler termina solo en la fecha de fin y sale de esta lista.",
+    "en": "Approved sales with a rental that has not ended yet, from the ones ending first to the ones ending later. A rental ends on its own on the end date and leaves this list."
+  },
+  "05ba0b57dd": {
+    "es": "Cargando los alquileres…",
+    "en": "Loading rentals…"
+  },
+  "9b655604e4": {
+    "es": "Ningún alquiler en curso. Aparecen aquí cuando se aprueba la cotización con un producto del tipo Alquiler.",
+    "en": "No ongoing rentals. They appear here when a quote with a product of the Rental type is approved."
+  },
+  "561a3ecc9c": {
+    "es": "· {seller}",
+    "en": "· {seller}"
+  },
+  "e7d05ed74e": {
+    "es": "No tiene permiso para ver los alquileres.",
+    "en": "You do not have permission to view rentals."
+  },
+  "0a6186118b": {
+    "es": "Qué está alquilado, hasta cuándo, con el contrato y la renovación.",
+    "en": "What is rented, until when, with the contract and the renewal."
+  },
+  "39e35d1157": {
+    "es": "Vence en",
+    "en": "Ends in"
+  },
+  "4f7bf99767": {
+    "es": "Empieza el {start}",
+    "en": "Starts on {start}"
+  },
+  "ca4cc1c4c5": {
+    "es": "{quantity} ×",
+    "en": "{quantity} ×"
+  },
+  "e151d25829": {
+    "es": "Renovar",
+    "en": "Renew"
+  },
+  "e7b84dc45f": {
+    "es": "Alquileres",
+    "en": "Rentals"
   }
 }
