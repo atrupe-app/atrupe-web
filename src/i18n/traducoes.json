@@ -22074,5 +22074,17 @@
   "c8bf92f6e0": {
     "es": "similares):",
     "en": "similar):"
+  },
+  "29d332cb62": {
+    "es": "Confirmar las {suggested} sugerencias",
+    "en": "Confirm the {suggested} suggestions"
+  },
+  "728eadc282": {
+    "es": "· reconocida por el historial",
+    "en": "· recognized from history"
+  },
+  "e15c60add8": {
+    "es": "· reconocida por el nombre",
+    "en": "· recognized by name"
   }
 }

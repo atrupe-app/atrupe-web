@@ -33,6 +33,8 @@ export type StatementLine = {
   payableInstallmentId: string | null
   matchedWith: string | null
   matchedBy: string | null
+  // Reconhecida pelo histórico (MEMORY) ou pelo nome do extrato (NAME)
+  reason?: 'MEMORY' | 'NAME' | null
 }
 
 export type SystemEntry = {
@@ -103,6 +105,24 @@ const lineAction = async (
 }
 
 export const confirmLine = async (id: string) => lineAction(id, 'confirm')
+// Confirma de uma vez todas as sugestões da conta (AC-3)
+export const confirmAllLines = async (bankAccountId: string) => {
+  const res: ApiResult = await createItemNew({
+    route: '/financial/conciliation/confirm-all',
+    data: { bankAccountId },
+  })
+  if (!res.success) {
+    return fail(res.message, null as { confirmed: number } | null)
+  }
+  const failed = (res.data?.failed ?? []).length as number
+  return {
+    success: true,
+    data: { confirmed: res.data?.confirmed as number },
+    message: failed
+      ? `${res.data?.confirmed} confirmadas; ${failed} ficaram como sugestão`
+      : `${res.data?.confirmed} sugestões confirmadas`,
+  }
+}
 export const unmatchLine = async (id: string) => lineAction(id, 'unmatch')
 export const ignoreLine = async (id: string) => lineAction(id, 'ignore')
 export const matchLine = async (id: string, targetId: string) =>

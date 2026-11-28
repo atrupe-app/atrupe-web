@@ -34,6 +34,7 @@ import {
   type StatementLine,
   type SystemEntry,
 } from '@/actions/conciliation'
+import { getCategorySuggestion } from '@/actions/category-suggestion'
 
 // Hooks
 import { useTransactionNature } from '@/hooks/queries/useTransactionNature'
@@ -108,11 +109,30 @@ export function CreateFromLineDialog({ line, onDone, onOpenChange }: Base) {
   )
   const { data: categories } = useTransactionCategory({ natureId })
 
+  // Quantos lançamentos parecidos indicaram a categoria (AC-4): zero, a
+  // pessoa escolhe
+  const [similar, setSimilar] = useState(0)
+
   useEffect(() => {
     if (!line) return
     setNatureId('')
     setCategoryId('')
+    setSimilar(0)
     setDescription(line.memo)
+    // A tarifa ou os juros do mês passado já dizem a categoria deste mês
+    let current = true
+    getCategorySuggestion({
+      type: line.amount > 0 ? 'receivable' : 'payable',
+      description: line.memo,
+    }).then((result) => {
+      if (!current || !result?.suggestion) return
+      setNatureId(result.suggestion.natureId)
+      setCategoryId(result.suggestion.subCategoryId ?? '')
+      setSimilar(result.similar)
+    })
+    return () => {
+      current = false
+    }
   }, [line])
 
   const save = async () => {
@@ -187,6 +207,12 @@ export function CreateFromLineDialog({ line, onDone, onOpenChange }: Base) {
           value={categoryId}
           onChange={setCategoryId}
         />
+        {similar > 0 && (
+          <p className="text-xs text-gray">
+            Natureza e categoria preenchidas pelo histórico ({similar}{' '}
+            parecidos). Troque se não for.
+          </p>
+        )}
       </div>
     </Shell>
   )

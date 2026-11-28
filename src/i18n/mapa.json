@@ -15225,7 +15225,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:98 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/UnpayInstallment.tsx:38 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:361 (jsx)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:86 (jsx)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:87 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:112 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/Actions/OpenCashAction.tsx:83 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/FixedExpensesFilter.tsx:151 (propriedade:cancelLabel)",
@@ -15378,7 +15378,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:402 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:185 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:270 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:177 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:197 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:332 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/dfc/components/DfcTable.tsx:136 (jsx)"
   ]
@@ -15810,7 +15810,7 @@
    "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSuppiler/PaymentTab.tsx:46 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:217 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:318 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:210 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:221 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:497 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:549 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:585 (jsx)",
@@ -15987,8 +15987,8 @@
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/gestao/components/NfeListClient.tsx:249 (jsx)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/gestao/components/NfseListClient.tsx:240 (jsx)",
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:310 (jsx)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:240 (jsx)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:395 (jsx)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:265 (jsx)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:426 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollPdf.tsx:361 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:730 (atributo:tooltip)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:18 (propriedade:label)",
@@ -16127,8 +16127,8 @@
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:340 (atributo:aria-label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:173 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:259 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:241 (jsx)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:151 (jsx)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:266 (jsx)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:171 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir-nfse/[orderId]/components/NfseServicosSection.tsx:64 (jsx)",
    "src/app/sandbox/inputs-extended/page.tsx:151 (atributo:label)",
    "src/app/sandbox/inputs-extended/page.tsx:178 (atributo:label)",
@@ -17817,7 +17817,7 @@
   "pt": "Lançar",
   "usos": [
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:416 (jsx)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:146 (jsx)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:166 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/FixedExpenses.tsx:515 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/FixedExpensesFilter.tsx:152 (propriedade:confirmLabel)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:214 (jsx)",
@@ -18808,7 +18808,7 @@
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:167 (jsx)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:489 (jsx)",
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:174 (jsx)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:243 (jsx)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:268 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:173 (jsx)",
    "src/app/(app-sidebar)/producao/setores/components/SectorWork.tsx:158 (jsx)",
    "src/app/(app-sidebar)/producao/veiculos/components/Vehicles.tsx:169 (jsx)",
@@ -19302,8 +19302,8 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:341 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:189 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:164 (jsx)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:242 (jsx)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:397 (jsx)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:267 (jsx)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:428 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:308 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:697 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:160 (atributo:label)",
@@ -24692,7 +24692,7 @@
   "pt": "Operadora",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:279 (jsx)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:312 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:338 (atributo:label)"
   ]
  },
  "configuracoes.financeiro.provisions": {
@@ -39686,7 +39686,8 @@
    "similar"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/CategorySuggestionHint.tsx:81 (frase)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/CategorySuggestionHint.tsx:81 (frase)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:211 (frase)"
   ]
  },
  "financeiro.components.newAmount": {
@@ -39960,7 +39961,7 @@
   "pt": "Extrato",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/cash/CashCountCheck.tsx:69 (jsx)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:234 (jsx)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:245 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDetail.tsx:225 (jsx)"
   ]
  },
@@ -40145,7 +40146,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:391 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:179 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:264 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:161 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:181 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:316 (atributo:label)"
   ]
  },
@@ -40209,13 +40210,13 @@
    "line"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:138 (atributo:description)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:158 (atributo:description)"
   ]
  },
  "financeiro.conciliacao.bankReconciliation": {
   "pt": "Conciliação bancária",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:179 (atributo:title)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:190 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/conciliacao/page.tsx:11 (propriedade:title)",
    "src/app/(app-sidebar)/financeiro/conciliacao/page.tsx:27 (propriedade:title)",
    "src/consts/nav.ts:179 (propriedade:title)"
@@ -40227,34 +40228,43 @@
    "fee"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:288 (aviso)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:314 (aviso)"
   ]
  },
  "financeiro.conciliacao.chooseTheCategory": {
   "pt": "Escolha a categoria",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:179 (atributo:placeholder)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:199 (atributo:placeholder)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:334 (atributo:placeholder)"
   ]
  },
  "financeiro.conciliacao.chooseTheType": {
   "pt": "Escolha a natureza",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:162 (atributo:placeholder)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:182 (atributo:placeholder)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:317 (atributo:placeholder)"
   ]
  },
  "financeiro.conciliacao.chooseTheTypeFirst": {
   "pt": "Escolha a natureza antes",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:179 (atributo:placeholder)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:199 (atributo:placeholder)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:334 (atributo:placeholder)"
   ]
  },
  "financeiro.conciliacao.confirmTheMatch": {
   "pt": "Confirmar o casamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:290 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:321 (atributo:tooltip)"
+  ]
+ },
+ "financeiro.conciliacao.confirmTheSuggestions": {
+  "pt": "Confirmar as {suggested} sugestões",
+  "vars": [
+   "suggested"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:249 (frase)"
   ]
  },
  "financeiro.conciliacao.enterTheSalesAmountThis": {
@@ -40263,44 +40273,44 @@
    "line"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:298 (atributo:description)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:324 (atributo:description)"
   ]
  },
  "financeiro.conciliacao.entry": {
   "pt": "Lançamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:396 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:427 (jsx)"
   ]
  },
  "financeiro.conciliacao.entryCreatedAndReconciled": {
   "pt": "Lançamento criado e conciliado",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:128 (aviso)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:148 (aviso)"
   ]
  },
  "financeiro.conciliacao.everythingTheSystemHasFor": {
   "pt": "Tudo o que o sistema tem no período está no extrato.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:423 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:454 (jsx)"
   ]
  },
  "financeiro.conciliacao.ignoreThisLine": {
   "pt": "Ignorar esta linha",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:342 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:373 (atributo:tooltip)"
   ]
  },
  "financeiro.conciliacao.ignored": {
   "pt": "Ignorada",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:89 (propriedade:text)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:90 (propriedade:text)",
    "src/consts/materials.ts:27 (propriedade:text)"
   ]
  },
  "financeiro.conciliacao.importOfxStatement": {
   "pt": "Importar extrato OFX",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:200 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:211 (jsx)"
   ]
  },
  "financeiro.conciliacao.importTheBankStatementAnd": {
@@ -40312,13 +40322,13 @@
  "financeiro.conciliacao.inTheSystemButNot": {
   "pt": "No sistema e não no extrato",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:389 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:420 (jsx)"
   ]
  },
  "financeiro.conciliacao.lineMatched": {
   "pt": "Linha casada",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:216 (aviso)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:242 (aviso)"
   ]
  },
  "financeiro.conciliacao.lineSImportedMatchedSuggestion": {
@@ -40331,7 +40341,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:155 (aviso)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:156 (aviso)"
   ]
  },
  "financeiro.conciliacao.lineSOnlyOnThe": {
@@ -40340,57 +40350,57 @@
    "pending"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:222 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:233 (jsx)"
   ]
  },
  "financeiro.conciliacao.match": {
   "pt": "Casar",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:234 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:260 (jsx)"
   ]
  },
  "financeiro.conciliacao.matchWithAnEntry": {
   "pt": "Casar com um lançamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:316 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:225 (atributo:title)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:347 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:251 (atributo:title)"
   ]
  },
  "financeiro.conciliacao.matched": {
   "pt": "Casada",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:85 (propriedade:text)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:86 (propriedade:text)"
   ]
  },
  "financeiro.conciliacao.matchedWith": {
   "pt": "Casou com:",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:257 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:282 (jsx)"
   ]
  },
  "financeiro.conciliacao.noStatementLinesInThis": {
   "pt": "Nenhuma linha de extrato no período. Importe o OFX que o banco exporta.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:377 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:408 (jsx)"
   ]
  },
  "financeiro.conciliacao.noUnmatchedEntriesWithThe": {
   "pt": "Nenhum lançamento do mesmo valor sem casar no período. Lance a linha no sistema ou ignore-a.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:251 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:277 (jsx)"
   ]
  },
  "financeiro.conciliacao.postToTheSystem": {
   "pt": "Lançar no sistema",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:324 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:137 (atributo:title)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:355 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:157 (atributo:title)"
   ]
  },
  "financeiro.conciliacao.posted": {
   "pt": "Lançada",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:88 (propriedade:text)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:89 (propriedade:text)"
   ]
  },
  "financeiro.conciliacao.rate": {
@@ -40399,7 +40409,7 @@
    "fee"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:326 (frase)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:352 (frase)"
   ]
  },
  "financeiro.conciliacao.receivable": {
@@ -40409,61 +40419,73 @@
    "balance"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:317 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:343 (propriedade:label)"
+  ]
+ },
+ "financeiro.conciliacao.recognizedByName": {
+  "pt": "· reconhecida pelo nome",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:288 (jsx)"
+  ]
+ },
+ "financeiro.conciliacao.recognizedFromHistory": {
+  "pt": "· reconhecida pelo histórico",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:285 (jsx)"
   ]
  },
  "financeiro.conciliacao.rejectTheSuggestion": {
   "pt": "Recusar a sugestão",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:301 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:332 (atributo:tooltip)"
   ]
  },
  "financeiro.conciliacao.salesAmount": {
   "pt": "Valor das vendas",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:322 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:348 (atributo:label)"
   ]
  },
  "financeiro.conciliacao.settle": {
   "pt": "Liquidar",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:306 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:332 (jsx)"
   ]
  },
  "financeiro.conciliacao.settleCardSales": {
   "pt": "Liquidar o cartão",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:297 (atributo:title)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:323 (atributo:title)"
   ]
  },
  "financeiro.conciliacao.settleCardSalesWithThis": {
   "pt": "Liquidar o cartão com este depósito",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:333 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:364 (atributo:tooltip)"
   ]
  },
  "financeiro.conciliacao.statementOnly": {
   "pt": "Só no extrato",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:87 (propriedade:text)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:88 (propriedade:text)"
   ]
  },
  "financeiro.conciliacao.suggested": {
   "pt": "Sugestão",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:86 (propriedade:text)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:87 (propriedade:text)"
   ]
  },
  "financeiro.conciliacao.suggestion": {
   "pt": "Sugestão:",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:256 (jsx)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:281 (jsx)"
   ]
  },
  "financeiro.conciliacao.systemEntryWithTheSame": {
   "pt": "Lançamento do sistema, do mesmo valor",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:241 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:267 (atributo:label)"
   ]
  },
  "financeiro.conciliacao.texto": {
@@ -40473,13 +40495,13 @@
    "description"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:246 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:272 (propriedade:label)"
   ]
  },
  "financeiro.conciliacao.undo": {
   "pt": "Desfazer",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:357 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:388 (atributo:tooltip)"
   ]
  },
  "financeiro.conciliacao.youDonTHavePermission": {

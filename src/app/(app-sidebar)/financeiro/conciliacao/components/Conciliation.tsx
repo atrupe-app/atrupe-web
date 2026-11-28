@@ -39,6 +39,7 @@ import {
 // Actions
 import {
   ignoreLine,
+  confirmAllLines,
   confirmLine,
   unmatchLine,
   importStatement,
@@ -171,6 +172,16 @@ export function Conciliation() {
   const lines = view?.lines || []
   const systemOnly = view?.systemOnly || []
   const pending = lines.filter((line) => line.status === 'UNMATCHED').length
+  const suggested = lines.filter((line) => line.status === 'SUGGESTED').length
+  const [confirmingAll, setConfirmingAll] = useState(false)
+  const confirmAll = async () => {
+    setConfirmingAll(true)
+    const res = await confirmAllLines(accountId)
+    setConfirmingAll(false)
+    if (!res.success) return toast.error(res.message)
+    toast.success(res.message)
+    await refresh()
+  }
 
   return (
     <TooltipProvider>
@@ -230,8 +241,22 @@ export function Conciliation() {
         ) : (
           <>
             <Card>
-              <CardHeader>
+              <CardHeader className="flex flex-row items-center justify-between gap-3">
                 <CardTitle>Extrato</CardTitle>
+                {/* Confirmar os reconhecidos de uma vez (AC-3) */}
+                {suggested > 1 && (
+                  <PermissionGate permissions={['financial:cash_control:edit']}>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="neutralOutline"
+                      isLoading={confirmingAll}
+                      onClick={confirmAll}
+                    >
+                      Confirmar as {suggested} sugestões
+                    </Button>
+                  </PermissionGate>
+                )}
               </CardHeader>
               <CardContent>
                 <Table>
@@ -256,6 +281,12 @@ export function Conciliation() {
                                 ? 'Sugestão: '
                                 : 'Casou com: '}
                               {line.matchedWith}
+                              {line.reason === 'MEMORY' && (
+                                <span> · reconhecida pelo histórico</span>
+                              )}
+                              {line.reason === 'NAME' && (
+                                <span> · reconhecida pelo nome</span>
+                              )}
                             </p>
                           )}
                         </TableCell>
