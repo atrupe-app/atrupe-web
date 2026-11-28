@@ -21862,5 +21862,9 @@
   "0f5f23e547": {
     "es": "Guardar modelo",
     "en": "Save template"
+  },
+  "03c5f360cd": {
+    "es": "Alquiler del {start} al {end}",
+    "en": "Rental from {start} to {end}"
   }
 }

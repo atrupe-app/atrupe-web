@@ -34,7 +34,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Switch } from '@/components/ui/switch'
 import {
   Table,
   TableBody,
@@ -219,7 +218,6 @@ export function RentalQuotationItem({
     hasReserve && hasDates && single && availability.conflicts.length > 0
   const belowLimit = line.totalCents < line.minCents
   const editable = draft.status === 'DRAFT'
-  const installments = draft.monthly ? installmentsOf(draft, line) : []
 
   const productReservations = RESERVATIONS.filter(
     (reservation) => reservation.productId === product.id,
@@ -521,62 +519,9 @@ export function RentalQuotationItem({
             )}
           </PlanLock>
 
-          <PlanLock
-            plan={plan}
-            from="LITE"
-            title="Cobrança mensal da locação longa"
-            locked="No Start a locação é cobrada pela condição de pagamento do orçamento. No Lite, o período de mais de 30 dias pode gerar uma cobrança por mês em Contas a receber, enquanto a locação durar."
-          >
-            <div className="space-y-3 rounded-lg border border-gray-200 p-4">
-              <div className="flex items-start gap-3">
-                <Switch
-                  id="rental-monthly"
-                  checked={draft.monthly && line.period.days > 30}
-                  disabled={!editable || line.period.days <= 30}
-                  onCheckedChange={(monthly) => patch({ monthly })}
-                />
-                <div>
-                  <Label htmlFor="rental-monthly">
-                    Cobrar todo mês enquanto a locação durar
-                  </Label>
-                  <p className="text-sm text-gray">
-                    {line.period.days <= 30
-                      ? 'Vale para o período de mais de 30 dias. Este usa a condição de pagamento do orçamento.'
-                      : 'Uma parcela a cada 30 dias de locação. Encerrar o contrato antes cancela as parcelas que ainda não venceram.'}
-                  </p>
-                </div>
-              </div>
-              {installments.length > 0 && (
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-gray-50">
-                      <TableHead>Parcela</TableHead>
-                      <TableHead>Período</TableHead>
-                      <TableHead>Vencimento</TableHead>
-                      <TableHead className="text-right">Valor</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {installments.map((installment, index) => (
-                      <TableRow key={index}>
-                        <TableCell>
-                          {index + 1} de {installments.length}
-                        </TableCell>
-                        <TableCell>
-                          {formatDate(installment.from)} a{' '}
-                          {formatDate(installment.to)}
-                        </TableCell>
-                        <TableCell>{formatDate(installment.due)}</TableCell>
-                        <TableCell className="text-right">
-                          {formatBrl(installment.cents)}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              )}
-            </div>
-          </PlanLock>
+          {/* A cobrança mensal própria saiu (Maicol, 28/11/2026): a locação
+              usa as condições de pagamento do orçamento, e quem continua
+              renova por novo prazo */}
         </CardContent>
       </Card>
 

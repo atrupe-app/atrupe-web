@@ -5,15 +5,15 @@
 // produto). Cada item é um período: para um tempo maior, outra linha com o
 // início seguinte ou uma variação maior. O bem único não aluga o mesmo
 // período duas vezes: a reserva começa quando o orçamento vai para
-// Aguardando (LC-8), e o conflito já aparece aqui, na digitação. A locação
-// de mais de 30 dias pode ser cobrada todo mês (LC-12).
+// Aguardando (LC-8), e o conflito já aparece aqui, na digitação. O pagamento
+// é o do orçamento, sem regra própria: quem continua renova a locação por
+// novo prazo (Maicol, 28/11/2026).
 
 import { useEffect, useMemo, useState } from 'react'
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
 
 import { InfoHint } from '@/components/common/InfoHint'
 import { Input } from '@/components/ui/input'
-import { Switch } from '@/components/ui/switch'
 
 import {
   getRentalAvailability,
@@ -23,7 +23,6 @@ import {
 
 export type RentalChange = {
   rentalStart: string | null
-  rentalMonthly: boolean
 }
 
 interface Props {
@@ -42,23 +41,6 @@ const formatDay = (value?: string | null) => {
   if (!value) return '-'
   const [year, month, day] = value.slice(0, 10).split('-')
   return `${day}/${month}/${year}`
-}
-
-const addDays = (value: string, days: number) => {
-  const date = new Date(`${value.slice(0, 10)}T00:00:00.000Z`)
-  date.setUTCDate(date.getUTCDate() + days)
-  return date.toISOString()
-}
-
-// Uma parcela a cada 30 dias de locação, com vencimento no início do trecho
-const installmentsOf = (start: string, days: number) => {
-  const list: { from: string; to: string }[] = []
-  for (let offset = 0; offset < days; offset += 30) {
-    const block = Math.min(30, days - offset)
-    const from = addDays(start, offset)
-    list.push({ from, to: addDays(from, block - 1) })
-  }
-  return list
 }
 
 function ReservationLine({ item }: { item: RentalReservation }) {
@@ -85,7 +67,6 @@ export function RentalPeriodPanel({
   onChange,
 }: Props) {
   const [start, setStart] = useState(toInput(initial?.start))
-  const [monthly, setMonthly] = useState(!!initial?.monthly)
   const [touched, setTouched] = useState(false)
 
   const body = useMemo(
@@ -102,20 +83,11 @@ export function RentalPeriodPanel({
 
   // Só vai o que o vendedor mudou
   useEffect(() => {
-    if (!touched) return
-    onChange({
-      rentalStart: start || null,
-      rentalMonthly: monthly && !!info?.monthlyAllowed,
-    })
+    if (touched) onChange({ rentalStart: start || null })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [start, monthly, touched, info?.monthlyAllowed])
+  }, [start, touched])
 
   if (!info?.isRental) return null
-
-  const installments =
-    monthly && info.monthlyAllowed && start
-      ? installmentsOf(start, info.days)
-      : []
 
   return (
     <div className="w-full space-y-3 rounded-xl border border-gray-200 p-4">
@@ -193,42 +165,6 @@ export function RentalPeriodPanel({
           O período está livre. A reserva começa quando o orçamento vai para
           Aguardando.
         </p>
-      ) : null}
-
-      {info.monthlyAllowed ? (
-        <div className="space-y-2">
-          <div className="flex items-start gap-3">
-            <Switch
-              id="rental-monthly"
-              checked={monthly}
-              onCheckedChange={(value) => {
-                setMonthly(value)
-                setTouched(true)
-              }}
-            />
-            <div>
-              <label htmlFor="rental-monthly" className="text-sm font-medium">
-                Cobrar todo mês enquanto a locação durar
-              </label>
-              <p className="text-xs text-gray">
-                Uma parcela a cada 30 dias de locação, com vencimento no início
-                de cada trecho. Encerrar o contrato antes cancela as parcelas
-                que ainda não venceram.
-              </p>
-            </div>
-          </div>
-          {installments.length > 0 ? (
-            <ul className="space-y-0.5 text-sm text-gray-700">
-              {installments.map((installment, index) => (
-                <li key={installment.from}>
-                  Parcela {index + 1} de {installments.length}:{' '}
-                  {formatDay(installment.from)} a {formatDay(installment.to)},
-                  vence em {formatDay(installment.from)}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
       ) : null}
 
       {!info.single && info.reservations.length > 0 ? (

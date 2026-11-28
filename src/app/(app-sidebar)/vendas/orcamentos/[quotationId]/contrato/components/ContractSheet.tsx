@@ -32,7 +32,6 @@ export type ContractItem = {
     start: string | null
     end: string | null
     days: number | null
-    monthly: boolean
     spot: {
       address: string
       face: string

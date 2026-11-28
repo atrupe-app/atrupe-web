@@ -692,9 +692,6 @@ export function QuotationItems({ data }: Props) {
                                     <>
                                       Locação de {rentalDay(item.rental.start)}{' '}
                                       a {rentalDay(item.rental.end)}
-                                      {item.rental.monthly
-                                        ? ' · cobrança mensal'
-                                        : ''}
                                     </>
                                   ) : (
                                     <span className="text-warning-700">

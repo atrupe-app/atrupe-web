@@ -54,7 +54,7 @@ export const dynamic = 'force-dynamic'
 const PLAN_SUMMARY: Record<Plan, string> = {
   START:
     'A locação é um produto comum do setor Locação: nome, unidade e preço. A venda vai para o financeiro. Sem datas, reserva nem contrato.',
-  LITE: 'O produto ganha o tipo Locação: períodos como variações, datas no orçamento e dados do ponto. Contrato, reserva a partir do Aguardando, cobrança mensal, contratos que vencem e resultado de caixa por bem.',
+  LITE: 'O produto ganha o tipo Locação: períodos como variações, datas no orçamento e dados do ponto. Contrato, reserva a partir do Aguardando, contratos que vencem e resultado de caixa por bem.',
   PRO: 'O produto ganha a composição com os custos do patrimônio: custo por dia, preço sugerido e resultado por bem.',
   ELITE:
     'Instalação, retirada e manutenção viram tarefas, com a foto de comprovação enviada ao cliente.',
@@ -199,7 +199,7 @@ export default function LocacaoSandbox() {
             plan={plan}
             from="LITE"
             title="Financeiro da locação"
-            locked="No Start a receita da locação aparece por produto, nos relatórios de venda. No Lite entram os contratos com a cobrança mensal, o aviso dos que estão para vencer e o resultado de caixa de cada bem."
+            locked="No Start a receita da locação aparece por produto, nos relatórios de venda. No Lite entram os contratos, o aviso dos que estão para vencer e o resultado de caixa de cada bem."
           >
             <RentalFinance />
           </PlanLock>

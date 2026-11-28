@@ -160,8 +160,8 @@ export function RentalStartQuotation({
       <PlanLock
         plan="START"
         from="LITE"
-        title="Datas, reserva e cobrança mensal"
-        locked="No Lite o item de locação pede a data de início e o período, calcula o fim, reserva o bem quando o orçamento vai para o cliente e avisa quando o período já está ocupado. A locação longa pode ser cobrada todo mês."
+        title="Datas e reserva"
+        locked="No Lite o item de locação pede a data de início e o período, calcula o fim, reserva o bem quando o orçamento vai para o cliente e avisa quando o período já está ocupado."
       />
     </div>
   )
