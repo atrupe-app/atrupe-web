@@ -22190,5 +22190,33 @@
   "727165b8d3": {
     "es": "Seleccione la empresa",
     "en": "Select the company"
+  },
+  "75f152ad71": {
+    "es": "Plan de corte",
+    "en": "Cutting plan"
+  },
+  "13cffa9583": {
+    "es": "Las piezas de cada ítem, según la composición del producto.",
+    "en": "The pieces of each item, from the product composition."
+  },
+  "18e401cc7b": {
+    "es": "Ningún ítem de esta orden tiene material en la composición.",
+    "en": "No item in this order has material in its composition."
+  },
+  "b5216c8651": {
+    "es": "Piezas",
+    "en": "Pieces"
+  },
+  "82318b5c6c": {
+    "es": "Medida de cada pieza",
+    "en": "Size of each piece"
+  },
+  "a4e085a475": {
+    "es": "Total: {total} {unit}",
+    "en": "Total: {total} {unit}"
+  },
+  "0141ed06b2": {
+    "es": "Sin medida de pieza",
+    "en": "No piece size"
   }
 }

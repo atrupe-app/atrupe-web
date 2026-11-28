@@ -16434,7 +16434,7 @@
    "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPrintButton.tsx:78 (aviso)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/RankingPrintButton.tsx:101 (aviso)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/SalesReportPrintButton.tsx:96 (aviso)",
-   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/index.tsx:93 (aviso)"
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/index.tsx:94 (aviso)"
   ]
  },
  "comum.geral.errorSFoundInThe": {
@@ -16481,7 +16481,8 @@
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/migracao/page.tsx:518 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductionStages.tsx:176 (jsx)",
-   "src/app/(app-sidebar)/producao/projetos/[id]/components/ProjectDetail.tsx:368 (jsx)"
+   "src/app/(app-sidebar)/producao/projetos/[id]/components/ProjectDetail.tsx:368 (jsx)",
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:111 (jsx)"
   ]
  },
  "comum.geral.excluir": {
@@ -16592,6 +16593,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:281 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/AiQuotationDraftDialog.tsx:141 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/ImportQuotation/ImportQuotationModal.tsx:379 (jsx)",
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:151 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/ImportOrder/ImportOrderModal.tsx:378 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/EmitNfeDialog.tsx:277 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/EmitNfseButton.tsx:287 (jsx)",
@@ -17082,7 +17084,8 @@
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:169 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:846 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/MaterialItemDialog.tsx:124 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:561 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:561 (jsx)",
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:110 (jsx)"
   ]
  },
  "comum.geral.method": {
@@ -61422,7 +61425,8 @@
   "usos": [
    "src/app/(app-sidebar)/vendas/locacoes/components/OngoingRentals.tsx:118 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:235 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:277 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:277 (jsx)",
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:104 (jsx)"
   ]
  },
  "vendas.locacoes.texto2": {
@@ -65109,8 +65113,15 @@
  "vendas.ordensDeServico.customerCopy": {
   "pt": "Via do cliente",
   "usos": [
-   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/index.tsx:118 (atributo:title)",
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/index.tsx:119 (atributo:title)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersData.tsx:359 (atributo:tooltip)"
+  ]
+ },
+ "vendas.ordensDeServico.cuttingPlan": {
+  "pt": "Plano de corte",
+  "usos": [
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:82 (atributo:title)",
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:88 (jsx)"
   ]
  },
  "vendas.ordensDeServico.danfe": {
@@ -65336,6 +65347,12 @@
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:66 (jsx)"
   ]
  },
+ "vendas.ordensDeServico.noItemInThisOrder": {
+  "pt": "Nenhum item desta ordem tem material na composição.",
+  "usos": [
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:98 (jsx)"
+  ]
+ },
  "vendas.ordensDeServico.noOneCustomerRequest": {
   "pt": "Ninguém (pedido do cliente)",
   "usos": [
@@ -65346,6 +65363,12 @@
   "pt": "Nenhum pagamento registrado",
   "usos": [
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:142 (jsx)"
+  ]
+ },
+ "vendas.ordensDeServico.noPieceSize": {
+  "pt": "Sem medida de peça",
+  "usos": [
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:133 (jsx)"
   ]
  },
  "vendas.ordensDeServico.noWorkOrdersAvailableFor": {
@@ -65411,10 +65434,16 @@
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:141 (jsx)"
   ]
  },
+ "vendas.ordensDeServico.pieces": {
+  "pt": "Peças",
+  "usos": [
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:112 (jsx)"
+  ]
+ },
  "vendas.ordensDeServico.productionCopy": {
   "pt": "Via de produção",
   "usos": [
-   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/index.tsx:112 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/index.tsx:113 (atributo:title)"
   ]
  },
  "vendas.ordensDeServico.productionDelivery": {
@@ -65534,6 +65563,12 @@
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/CancelOrderButton.tsx:207 (jsx)"
   ]
  },
+ "vendas.ordensDeServico.sizeOfEachPiece": {
+  "pt": "Medida de cada peça",
+  "usos": [
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:113 (jsx)"
+  ]
+ },
  "vendas.ordensDeServico.surplus": {
   "pt": "Excedente",
   "usos": [
@@ -65558,6 +65593,12 @@
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/RedoOrder.tsx:247 (jsx)"
   ]
  },
+ "vendas.ordensDeServico.thePiecesOfEachItem": {
+  "pt": "As peças de cada item, pela composição do produto.",
+  "usos": [
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:90 (jsx)"
+  ]
+ },
  "vendas.ordensDeServico.theWorkOrderIsBeing": {
   "pt": "A O.S. está sendo refeita agora. Atualize a tela em instantes.",
   "usos": [
@@ -65580,6 +65621,16 @@
   "pt": "Para guardar os arquivos do trabalho: imagens, o PDF da impressão, o projeto. Vê quem vê esta O.S.",
   "usos": [
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:106 (jsx)"
+  ]
+ },
+ "vendas.ordensDeServico.total": {
+  "pt": "Total: {total} {unit}",
+  "vars": [
+   "total",
+   "unit"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:132 (jsx)"
   ]
  },
  "vendas.ordensDeServico.viewSale": {

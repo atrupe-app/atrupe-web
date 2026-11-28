@@ -14,6 +14,7 @@ import { EmitNfe } from './EmitNfe'
 import { ReprocessApproval } from './ReprocessApproval'
 import { RedoOrder } from './RedoOrder'
 import { RentalActions } from './RentalActions'
+import { CutPlanButton } from './CutPlanButton'
 import { CustomButton } from '@/components/common/CustomButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { buildPdfFileName } from '@/components/common/PrintQuotation/buildPdfFileName'
@@ -122,6 +123,8 @@ export function OrderActions({ data }: Props) {
               }}
             />
           </PermissionGate>
+          {/* O plano de corte dos itens montados pela composição (CP-20) */}
+          <CutPlanButton quotationId={data?.quotation?.id} />
           {/* O contrato e o Renovar da locação (área 14) */}
           {hasFeature(FEATURES.PRODUCTS.RENTAL) && (
             <RentalActions data={data} />
