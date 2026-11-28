@@ -22414,5 +22414,13 @@
   "29436bc20d": {
     "es": "El resto ( {valor}) viene de margen, descuento o ajuste del valor en el ítem.",
     "en": "The rest ( {valor}) comes from margin, discount or an adjustment of the item value."
+  },
+  "7bf5f2227e": {
+    "es": "Se parece a",
+    "en": "Looks like"
+  },
+  "997bc1950b": {
+    "es": "Vincular",
+    "en": "Link"
   }
 }

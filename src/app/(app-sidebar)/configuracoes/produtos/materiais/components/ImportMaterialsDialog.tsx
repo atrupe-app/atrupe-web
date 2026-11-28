@@ -352,6 +352,31 @@ export function ImportMaterialsDialog({
                                 }
                               />
                             )}
+                            {/* O material de nome parecido (IA-2): a pessoa
+                                confirma, e o vínculo fica como de-para */}
+                            {row.status === 'NEW' &&
+                              row.suggestion &&
+                              !links[row.line] && (
+                                <p className="mt-1 text-xs text-gray">
+                                  Parece com{' '}
+                                  <span className="font-medium text-gray-800">
+                                    {row.suggestion.materialName}
+                                  </span>
+                                  .{' '}
+                                  <button
+                                    type="button"
+                                    className="font-medium text-primary-700 underline"
+                                    onClick={() =>
+                                      setLinks((current) => ({
+                                        ...current,
+                                        [row.line]: row.suggestion!.materialId,
+                                      }))
+                                    }
+                                  >
+                                    Vincular
+                                  </button>
+                                </p>
+                              )}
                           </TableCell>
                         </TableRow>
                       )

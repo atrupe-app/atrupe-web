@@ -1425,6 +1425,8 @@
     "rowsSkipped": "rows skipped",
     "inTheSpreadsheet": "In the spreadsheet",
     "importedAs": "Imported as",
+    "looksLike": "Looks like",
+    "link": "Link",
     "anExistingMaterialGetsThe": "An existing material gets the cost from the spreadsheet (when it has no variant). A link to a different name is saved as a mapping.",
     "backToSpreadsheet": "Back to spreadsheet",
     "reconcile": "Reconcile",

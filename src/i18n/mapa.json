@@ -15178,7 +15178,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/index.tsx:217 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/grupo-de-produtos/components/DangerActionProductGroupDialog.tsx:71 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/grupo-de-produtos/components/NewProductGroup.tsx:169 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:389 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:414 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/InactivateMaterialDialog.tsx:142 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/MaterialFiscalDialog.tsx:213 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/NewMaterial.tsx:809 (jsx)",
@@ -16772,7 +16772,7 @@
    "src/app/(app-sidebar)/cadastros/fornecedores/components/ImportSupplier/ImportSupplierModal.tsx:379 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ImportProduct/ImportProductModal.tsx:268 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ImportProduct/ImportProductModal.tsx:382 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:398 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:423 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/ImportFinancial/ImportFinancialModal.tsx:321 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/ImportFinancial/ImportFinancialModal.tsx:418 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/ImportQuotation/ImportQuotationModal.tsx:291 (jsx)",
@@ -30621,7 +30621,7 @@
  "configuracoes.produtos.anExistingMaterialGetsThe": {
   "pt": "Material já cadastrado recebe o custo da planilha (quando não tem variação). O vínculo com nome diferente fica guardado como de-para.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:363 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:388 (jsx)"
   ]
  },
  "configuracoes.produtos.andWillBeRemovedFrom": {
@@ -30719,7 +30719,7 @@
  "configuracoes.produtos.backToSpreadsheet": {
   "pt": "Voltar à planilha",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:378 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:403 (jsx)"
   ]
  },
  "configuracoes.produtos.backToStandard": {
@@ -32293,6 +32293,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/components/ProcessEditor.tsx:495 (propriedade:success)"
   ]
  },
+ "configuracoes.produtos.link": {
+  "pt": "Vincular",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:376 (jsx)"
+  ]
+ },
  "configuracoes.produtos.lit": {
   "pt": "Iluminado",
   "marcas": [
@@ -32326,6 +32332,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/InactivateProductDialog.tsx:104 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/InactivateMaterialDialog.tsx:102 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/InactivateProcessDialog.tsx:96 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.looksLike": {
+  "pt": "Parece com",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:361 (jsx)"
   ]
  },
  "configuracoes.produtos.m2MetroQuadrado": {
@@ -33640,7 +33652,7 @@
  "configuracoes.produtos.reconcile": {
   "pt": "Conciliar",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:407 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:432 (jsx)"
   ]
  },
  "configuracoes.produtos.reducaoBc": {
@@ -33849,7 +33861,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:407 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:432 (jsx)"
   ]
  },
  "configuracoes.produtos.rowsSkipped": {

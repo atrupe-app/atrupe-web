@@ -318,6 +318,8 @@ export type ImportPreviewRow = ImportRow & {
   unitKey: MaterialUnit | null
   // O motivo da linha inválida, ou o aviso da linha nova sem setor
   problem?: string
+  // O material de nome parecido (IA-2): a tela sugere, a pessoa confirma
+  suggestion?: { materialId: string; materialName: string } | null
 }
 
 export const previewMaterialImport = async ({

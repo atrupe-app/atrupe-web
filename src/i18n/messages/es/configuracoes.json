@@ -1425,6 +1425,8 @@
     "rowsSkipped": "líneas omitidas",
     "inTheSpreadsheet": "En la hoja",
     "importedAs": "Entra como",
+    "looksLike": "Se parece a",
+    "link": "Vincular",
     "anExistingMaterialGetsThe": "El material ya registrado recibe el costo de la hoja (cuando no tiene variante). El vínculo con un nombre distinto queda guardado como equivalencia.",
     "backToSpreadsheet": "Volver a la hoja",
     "reconcile": "Conciliar",

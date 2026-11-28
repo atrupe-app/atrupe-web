@@ -1982,6 +1982,8 @@
     "rowsSkipped": "linhas ignoradas",
     "inTheSpreadsheet": "Na planilha",
     "importedAs": "Entra como",
+    "looksLike": "Parece com",
+    "link": "Vincular",
     "anExistingMaterialGetsThe": "Material já cadastrado recebe o custo da planilha (quando não tem variação). O vínculo com nome diferente fica guardado como de-para.",
     "backToSpreadsheet": "Voltar à planilha",
     "reconcile": "Conciliar",
