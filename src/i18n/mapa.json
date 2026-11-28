@@ -24212,7 +24212,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:295 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:436 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:101 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:125 (atributo:tooltip)"
   ]
  },
  "configuracoes.financeiro.howTheFeeIsCharged": {
@@ -24884,7 +24884,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:295 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:436 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:101 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:125 (atributo:tooltip)"
   ]
  },
  "configuracoes.financeiro.show2": {
@@ -40583,7 +40583,7 @@
   "pt": "Ordenação crescente",
   "usos": [
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:569 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:67 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:91 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:324 (atributo:tooltip)"
   ]
  },
@@ -40725,7 +40725,7 @@
   "pt": "Ordenação decrescente",
   "usos": [
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:568 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:66 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:90 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:323 (atributo:tooltip)"
   ]
  },
@@ -41203,7 +41203,8 @@
  "financeiro.controleDeCaixa.transferBetweenAccounts": {
   "pt": "Transferência entre contas",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:651 (atributo:title)"
+   "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:651 (atributo:title)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:136 (atributo:tooltip)"
   ]
  },
  "financeiro.controleDeCaixa.turnOnControl": {
@@ -41604,13 +41605,13 @@
  "financeiro.fluxoFinanceiro.show": {
   "pt": "Mostrar por data de vencimento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:84 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:108 (atributo:tooltip)"
   ]
  },
  "financeiro.fluxoFinanceiro.show2": {
   "pt": "Mostrar por data de pagamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:85 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:109 (atributo:tooltip)"
   ]
  },
  "financeiro.fluxoFinanceiro.yourSearchReturnedNoResults": {

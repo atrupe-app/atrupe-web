@@ -293,6 +293,7 @@ export function FinancialFlow({ searchParams }: Props) {
               />
             </PermissionGate>
             <TopActions
+              allowTransfer
               showTotals={showTotals}
               setShowTotals={setShowTotals}
               searchParams={searchParams}

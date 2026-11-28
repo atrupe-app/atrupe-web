@@ -2,7 +2,8 @@
 
 // React
 import { useRouter } from '@/hooks/useRouter'
-import { Dispatch, SetStateAction } from 'react'
+import { Dispatch, SetStateAction, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 // UI
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -10,6 +11,14 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 // Components
 import { ActionButton } from '@/components/common/ActionButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { FeatureGate } from '@/components/common/FeatureGate'
+import { TransferDialog } from '../../controle-de-caixa/components/CashDayDialogs'
+
+// Actions
+import { getBankAccounts } from '@/actions/cash-accounts'
+
+// Consts
+import { FEATURES } from '@/consts/features'
 
 // Icons
 import {
@@ -19,6 +28,7 @@ import {
   IconCalendarCheck,
   IconSortAscending,
   IconSortDescending,
+  IconArrowsLeftRight,
 } from '@tabler/icons-react'
 
 // Types
@@ -29,6 +39,8 @@ interface Props extends SearchParamsType {
   viewPermissions?: string[]
   showTotals: boolean
   setShowTotals: Dispatch<SetStateAction<boolean>>
+  // A Transferência entre contas (PAD-1), só no Fluxo financeiro
+  allowTransfer?: boolean
 }
 
 export function TopActions({
@@ -36,8 +48,20 @@ export function TopActions({
   setShowTotals,
   searchParams,
   viewPermissions = ['financial:flow:view'],
+  allowTransfer = false,
 }: Props) {
   const router = useRouter()
+  const queryClient = useQueryClient()
+  // O mesmo gesto e a mesma janela do Controle de caixa (PAD-1)
+  const [transferOpen, setTransferOpen] = useState(false)
+  const { data: accountsRes } = useQuery({
+    enabled: allowTransfer && transferOpen,
+    queryKey: ['bank-accounts'],
+    queryFn: () => getBankAccounts(),
+  })
+  const accounts = (accountsRes?.data || []).filter(
+    (account) => account.isActive,
+  )
 
   const searchParamsObject = new URLSearchParams(searchParams)
   const params = new URLSearchParams(searchParamsObject.toString())
@@ -105,6 +129,28 @@ export function TopActions({
             onClick={handleShowTotals}
           />
         </PermissionGate>
+        {allowTransfer && (
+          <FeatureGate features={[FEATURES.FINANCIAL.CASH_CONTROL]}>
+            <PermissionGate permissions={['financial:cash_control:create']}>
+              <ActionButton
+                tooltip="Transferência entre contas"
+                size="iconMd"
+                variant="neutralOutline"
+                Icon={IconArrowsLeftRight}
+                onClick={() => setTransferOpen(true)}
+              />
+              <TransferDialog
+                open={transferOpen}
+                accounts={accounts}
+                onOpenChange={() => setTransferOpen(false)}
+                onDone={() => {
+                  queryClient.invalidateQueries()
+                  router.refresh()
+                }}
+              />
+            </PermissionGate>
+          </FeatureGate>
+        )}
       </TooltipProvider>
     </div>
   )
