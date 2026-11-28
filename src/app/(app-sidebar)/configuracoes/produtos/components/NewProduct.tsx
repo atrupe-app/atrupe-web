@@ -97,6 +97,7 @@ import { ICON_SIZE } from '@/components/ui/icon'
 import {
   createItemNew,
   getItemOld,
+  getItem,
   updateItemNew,
   getData,
   getDataOld,
@@ -258,6 +259,14 @@ function NewProductModal({
     defaultValues: defaultFiscalDataValues,
   })
 
+  // O que a empresa faz: a Gráfica offset libera o tipo Offset
+  const { data: businessLines } = useQuery({
+    queryKey: ['company-business-lines'],
+    queryFn: async () => {
+      const res = await getItem({ route: '/company/business-lines' })
+      return res.success ? (res.data as { worksWithOffset?: boolean }) : null
+    },
+  })
   const { data: existingFiscalData } = useQuery({
     queryKey: ['product-fiscal-data', productId],
     queryFn: () => fetchFiscalData(productId ?? ''),
@@ -781,6 +790,10 @@ function NewProductModal({
                         saved={editMode ? savedStructure : undefined}
                         sheetAvailable={hasPaperRegister}
                         rentalAvailable={hasRental}
+                        offsetAvailable={
+                          hasFeature(FEATURES.COSTS.COST_BASE) &&
+                          !!businessLines?.worksWithOffset
+                        }
                       />
                       <SelectSectorField
                         name="sectorId"

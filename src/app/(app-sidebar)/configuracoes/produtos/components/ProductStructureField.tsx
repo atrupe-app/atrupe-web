@@ -106,6 +106,7 @@ export function ProductStructureField({
   saved,
   sheetAvailable,
   rentalAvailable,
+  offsetAvailable = false,
 }: {
   // A estrutura gravada, na edição: avisa o que fica guardado na troca
   saved?: ProductStructure
@@ -114,15 +115,18 @@ export function ProductStructureField({
   // A locação é do LITE em diante, para a empresa que ligou em O que a
   // empresa faz (área 14, 28/11/2026)
   rentalAvailable: boolean
+  // A offset é do PRO, para a empresa que ligou a Gráfica offset em O que a
+  // empresa faz (28/11/2026)
+  offsetAvailable?: boolean
 }) {
   const { watch, setValue } = useFormContext<NewProductsFormType>()
   const current = watch('structure') || 'STANDARD'
 
   const options = OPTIONS.filter(
     (option) =>
-      // O offset saiu da escolha (item 2, 25/11/2026): só aparece no produto
-      // que já foi gravado como offset, para não mudar o que ele é
-      (option.value !== 'OFFSET' || saved === 'OFFSET') &&
+      // O offset só aparece para a empresa que ligou a Gráfica offset
+      // (28/11/2026) e no produto que já foi gravado como offset
+      (option.value !== 'OFFSET' || offsetAvailable || saved === 'OFFSET') &&
       (rentalAvailable || option.value !== 'RENTAL' || saved === 'RENTAL') &&
       (sheetAvailable ||
         (option.value !== 'SHEET' && option.value !== 'OFFSET') ||
