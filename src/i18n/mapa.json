@@ -8614,9 +8614,9 @@
   ]
  },
  "cadastro.inicio.byContinuingIAgreeTo": {
-  "pt": "Ao continuar, estou de acordo com os",
+  "pt": "Ao continuar, estou de acordo com a",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:170 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:173 (jsx)"
   ]
  },
  "cadastro.inicio.createYourAccount": {
@@ -8672,20 +8672,14 @@
  "cadastro.inicio.ofAtrupe": {
   "pt": "da Atrupe.",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:186 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:182 (jsx)",
    "src/app/(blank-layout-pages)/assinatura/components/checkout/CheckoutLayout.tsx:354 (jsx)"
   ]
  },
- "cadastro.inicio.privacyNotice": {
-  "pt": "Aviso de Privacidade",
+ "cadastro.inicio.privacyPolicy": {
+  "pt": "Política de Privacidade",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:184 (jsx)"
-  ]
- },
- "cadastro.inicio.termsOfUse": {
-  "pt": "Termos de Uso",
-  "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:176 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:180 (jsx)"
   ]
  },
  "cadastro.inicio.tradeName": {

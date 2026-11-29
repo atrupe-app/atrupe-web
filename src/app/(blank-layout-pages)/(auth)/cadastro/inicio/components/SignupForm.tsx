@@ -167,22 +167,18 @@ export function SignupForm({ redirectTo }: { redirectTo?: string }) {
         </div>
 
         <div className="text-sm text-gray-700 text-center">
-          Ao continuar, estou de acordo com os{' '}
-          <Link
-            href="/termos-de-uso"
+          {/* A política é a do site, que já cobre o cadastro do teste
+              grátis (Maicol, 29/11/2026). Os dois links antigos davam
+              página não encontrada; o contrato é aceito na contratação */}
+          Ao continuar, estou de acordo com a{' '}
+          <a
+            href="https://www.atrupe.com.br/politica-de-privacidade/"
             className="text-brand hover:underline"
             target="_blank"
+            rel="noopener noreferrer"
           >
-            Termos de Uso
-          </Link>{' '}
-          e{' '}
-          <Link
-            href="/aviso-de-privacidade"
-            className="text-brand hover:underline"
-            target="_blank"
-          >
-            Aviso de Privacidade
-          </Link>{' '}
+            Política de Privacidade
+          </a>{' '}
           da Atrupe.
         </div>
       </form>
