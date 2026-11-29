@@ -25,6 +25,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { MoneyInput } from '../../_components/cash/CashCountCheck'
+import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
 
 // Types
 import type { CashFrontValues } from '../types'
@@ -33,6 +34,9 @@ import type { CashFrontValues } from '../types'
 import { getCashFronts, saveCashFront } from '@/actions/cash-front'
 import { getBankAccounts } from '@/actions/cash-accounts'
 import { getData } from '@/actions/_cruds'
+
+// Hooks
+import { useCompany } from '@/hooks/queries/useCompany'
 
 // Third-party
 import { toast } from 'sonner'
@@ -58,6 +62,7 @@ const blank: CashFrontValues = {
   pixAccountId: null,
   cardAccountId: null,
   userIds: [],
+  subCompanyId: null,
 }
 
 export function CashFrontSettingsDialog({
@@ -107,6 +112,9 @@ export function CashFrontSettingsDialog({
       name: employee.name || employee.user?.name || 'Sem nome',
     }))
   const fronts = useMemo(() => frontsRes?.data || [], [frontsRes])
+  // A principal vem primeiro: é a empresa da frente sem empresa escolhida
+  const { data: companies } = useCompany()
+  const principalId = companies?.[0]?.id
   // A gaveta é sempre uma conta Caixa (caixa físico)
   const drawers = (accountsRes?.data || []).filter(
     (account) => account.isActive && account.kind === 'CASH',
@@ -139,6 +147,7 @@ export function CashFrontSettingsDialog({
         pixAccountId: front.pixAccountId,
         cardAccountId: front.cardAccountId,
         userIds: front.userIds ?? [],
+        subCompanyId: front.subCompanyId ?? null,
       })
     }
   }, [selected, fronts])
@@ -207,6 +216,24 @@ export function CashFrontSettingsDialog({
               placeholder="Ex.: Caixa 1, Balcão"
               onChange={(event) => set('name', event.target.value)}
             />
+          </div>
+
+          {/* A empresa (CNPJ) da frente (LL-7): só na conta com duas ou
+              mais; vazia, a principal */}
+          <div className="space-y-2">
+            <AccountCompanySelect
+              className="w-full"
+              value={form.subCompanyId || principalId}
+              onChange={(value) =>
+                set('subCompanyId', value === principalId ? null : value)
+              }
+            />
+            {(companies?.length ?? 0) > 1 && (
+              <p className="text-sm text-gray">
+                A venda rápida recebida nesta frente e a NFC-e dela saem por
+                esta empresa.
+              </p>
+            )}
           </div>
 
           {/* Quem abre e movimenta esta frente (Lista Lite 19/11, item 2).

@@ -464,6 +464,7 @@
     "texto2": "{name}{valor}{valor2}",
     "newPointOfSale": "Nova frente de caixa",
     "eGRegister1Counter": "Ex.: Caixa 1, Balcão",
+    "aVendaRapidaRecebidaNesta": "A venda rápida recebida nesta frente e a NFC-e dela saem por esta empresa.",
     "whoOperatesThisPointOf": "Quem opera esta frente",
     "onlyThePeopleCheckedCan": "Só quem estiver marcado abre e movimenta esta frente. Sem ninguém marcado, vale para todos com acesso à frente de caixa. O administrador abre qualquer uma.",
     "noUsersFound": "Nenhum usuário encontrado.",

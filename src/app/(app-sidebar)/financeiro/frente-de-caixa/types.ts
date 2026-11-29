@@ -227,6 +227,8 @@ export type CashFront = {
   // Quem pode abrir e movimentar esta frente (Lista Lite 19/11, item 2);
   // vazia, todos com a permissão da frente de caixa
   userIds: string[]
+  // A empresa (CNPJ) da frente (LL-7); vazia, a principal
+  subCompanyId?: string | null
   // Se quem está logado pode abrir esta frente
   mine?: boolean
 }

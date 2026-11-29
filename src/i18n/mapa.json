@@ -14835,7 +14835,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/ClientHistoryDialog/index.tsx:157 (jsx)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/billing.ts:65 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/SubscriptionManagementClient.tsx:45 (propriedade:text)",
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:388 (jsx)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:415 (jsx)"
   ]
  },
  "comum.geral.ativar": {
@@ -16593,7 +16593,7 @@
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDetail.tsx:316 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/ImportFinancial/ImportFinancialModal.tsx:409 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:179 (jsx)",
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:398 (jsx)",
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:425 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/SaleReceiptDialog.tsx:249 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1661 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/AddToItem.tsx:450 (jsx)",
@@ -17256,7 +17256,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/NewMaterial.tsx:336 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/origens-de-contato/components/Main.tsx:93 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/origens-de-contato/components/NewItem/index.tsx:102 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:203 (jsx)",
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:212 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:953 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:61 (atributo:label)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:86 (jsx)",
@@ -17306,7 +17306,7 @@
   "pt": "Nova",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/vendas/origens-de-contato/components/NewItem/index.tsx:89 (jsx)",
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:198 (jsx)",
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:207 (jsx)",
    "src/app/(app-sidebar)/novidades/components/ReleaseNotesPage.tsx:55 (jsx)"
   ]
  },
@@ -18652,7 +18652,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:230 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:381 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/NewItem/index.tsx:185 (jsx)",
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:406 (jsx)",
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:433 (jsx)",
    "src/app/(app-sidebar)/precificacao/components/EditPriceModal.tsx:556 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/Notes/index.tsx:117 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/ScheduleDate/index.tsx:193 (jsx)",
@@ -19278,7 +19278,7 @@
   "pt": "Até",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:491 (jsx)",
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:296 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:323 (atributo:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1006 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:141 (jsx)"
   ]
@@ -21209,7 +21209,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:790 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:193 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:537 (jsx)",
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:360 (jsx)",
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:387 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:802 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:910 (jsx)"
   ]
@@ -23845,7 +23845,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:442 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:460 (atributo:aria-label)",
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:255 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:282 (propriedade:label)"
   ]
  },
  "configuracoes.financeiro.blindCount2": {
@@ -24893,7 +24893,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/FinanceSettingsClient.tsx:86 (propriedade:title)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:144 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:179 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:188 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:230 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/page.tsx:30 (propriedade:title)"
   ]
@@ -25086,7 +25086,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:467 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:486 (atributo:aria-label)",
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:267 (jsx)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:294 (jsx)"
   ]
  },
  "configuracoes.financeiro.show": {
@@ -42442,6 +42442,15 @@
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:917 (jsx)"
   ]
  },
+ "financeiro.frenteDeCaixa.aVendaRapidaRecebidaNesta": {
+  "pt": "A venda rápida recebida nesta frente e a NFC-e dela saem por esta empresa.",
+  "marcas": [
+   "fiscal-br"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:233 (jsx)"
+  ]
+ },
  "financeiro.frenteDeCaixa.afterCounting": {
   "pt": "após a contagem",
   "usos": [
@@ -42470,13 +42479,13 @@
  "financeiro.frenteDeCaixa.asAPercentageOfThe": {
   "pt": "Em percentual da venda",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:290 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:317 (propriedade:label)"
   ]
  },
  "financeiro.frenteDeCaixa.asAnAmount": {
   "pt": "Em valor",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:289 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:316 (propriedade:label)"
   ]
  },
  "financeiro.frenteDeCaixa.atClosingTheAmountGoes": {
@@ -42572,7 +42581,7 @@
  "financeiro.frenteDeCaixa.cardAccount": {
   "pt": "Conta do cartão",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:348 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:375 (atributo:label)"
   ]
  },
  "financeiro.frenteDeCaixa.cardAtTheRegister": {
@@ -42632,7 +42641,7 @@
  "financeiro.frenteDeCaixa.closingCheck": {
   "pt": "Conferência do fechamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:250 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:277 (atributo:label)"
   ]
  },
  "financeiro.frenteDeCaixa.closingJustification": {
@@ -42668,7 +42677,7 @@
  "financeiro.frenteDeCaixa.counterRounding": {
   "pt": "Arredondamento no balcão",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:282 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:309 (atributo:label)"
   ]
  },
  "financeiro.frenteDeCaixa.cpfNaNotaOpcional": {
@@ -42705,7 +42714,7 @@
  "financeiro.frenteDeCaixa.defaultPointOfSale": {
   "pt": "Frente padrão",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:381 (jsx)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:408 (jsx)"
   ]
  },
  "financeiro.frenteDeCaixa.deliverNow": {
@@ -42733,7 +42742,7 @@
  "financeiro.frenteDeCaixa.differenceShownButNotPosted": {
   "pt": "Diferença que aparece mas não é lançada como quebra",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:272 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:299 (atributo:label)"
   ]
  },
  "financeiro.frenteDeCaixa.discard": {
@@ -42776,7 +42785,7 @@
  "financeiro.frenteDeCaixa.drawerCashAccount": {
   "pt": "Gaveta (conta Caixa)",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:323 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:350 (atributo:label)"
   ]
  },
  "financeiro.frenteDeCaixa.eGAboveTheCash": {
@@ -42800,7 +42809,7 @@
  "financeiro.frenteDeCaixa.eGRegister1Counter": {
   "pt": "Ex.: Caixa 1, Balcão",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:207 (atributo:placeholder)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:216 (atributo:placeholder)"
   ]
  },
  "financeiro.frenteDeCaixa.eGTheCustomerHasn": {
@@ -42812,7 +42821,7 @@
  "financeiro.frenteDeCaixa.eachPointOfSaleHas": {
   "pt": "Cada frente tem a sua conferência do fechamento, a tolerância da quebra, o arredondamento no balcão e a gaveta.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:171 (jsx)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:180 (jsx)"
   ]
  },
  "financeiro.frenteDeCaixa.emitirNfcE": {
@@ -42923,7 +42932,7 @@
  "financeiro.frenteDeCaixa.newPointOfSale": {
   "pt": "Nova frente de caixa",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:188 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:197 (propriedade:label)"
   ]
  },
  "financeiro.frenteDeCaixa.nfcEAguardandoASefaz": {
@@ -42973,7 +42982,7 @@
  "financeiro.frenteDeCaixa.noUsersFound": {
   "pt": "Nenhum usuário encontrado.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:243 (jsx)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:270 (jsx)"
   ]
  },
  "financeiro.frenteDeCaixa.nothingAwaitingPickup": {
@@ -43024,7 +43033,7 @@
  "financeiro.frenteDeCaixa.onlyThePeopleCheckedCan": {
   "pt": "Só quem estiver marcado abre e movimenta esta frente. Sem ninguém marcado, vale para todos com acesso à frente de caixa. O administrador abre qualquer uma.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:217 (jsx)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:244 (jsx)"
   ]
  },
  "financeiro.frenteDeCaixa.openTheRegisterToStart": {
@@ -43071,7 +43080,7 @@
    "pais-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:336 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:363 (atributo:label)"
   ]
  },
  "financeiro.frenteDeCaixa.pointOfSale": {
@@ -43083,7 +43092,7 @@
  "financeiro.frenteDeCaixa.pointOfSaleSaved": {
   "pt": "Frente de caixa salva",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:159 (aviso)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:168 (aviso)"
   ]
  },
  "financeiro.frenteDeCaixa.posClosingNo": {
@@ -43133,7 +43142,7 @@
  "financeiro.frenteDeCaixa.receivingAccounts": {
   "pt": "Contas de recebimento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:361 (atributo:title)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:388 (atributo:title)"
   ]
  },
  "financeiro.frenteDeCaixa.recordDirectSalesAtThe": {
@@ -43298,14 +43307,14 @@
  "financeiro.frenteDeCaixa.setUpPointOfSale": {
   "pt": "Configurar frente de caixa",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:169 (jsx)",
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:178 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:310 (atributo:tooltip)"
   ]
  },
  "financeiro.frenteDeCaixa.simpleCheckDefault": {
   "pt": "Conferência simples (padrão)",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:254 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:281 (propriedade:label)"
   ]
  },
  "financeiro.frenteDeCaixa.splitWithAnotherMethod": {
@@ -43356,7 +43365,7 @@
    "valor2"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:185 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:194 (propriedade:label)"
   ]
  },
  "financeiro.frenteDeCaixa.texto3": {
@@ -43411,7 +43420,7 @@
  "financeiro.frenteDeCaixa.theMethodSDefault": {
   "pt": "A padrão da forma",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:116 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:124 (propriedade:label)"
   ]
  },
  "financeiro.frenteDeCaixa.theOpeningBalanceIsThe": {
@@ -43562,7 +43571,7 @@
  "financeiro.frenteDeCaixa.upTo": {
   "pt": "Até (%)",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:302 (jsx)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:329 (jsx)"
   ]
  },
  "financeiro.frenteDeCaixa.waitingFor": {
@@ -43601,7 +43610,7 @@
    "pais-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:363 (jsx)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:390 (jsx)"
   ]
  },
  "financeiro.frenteDeCaixa.whoDiscardedItWhenAnd": {
@@ -43613,7 +43622,7 @@
  "financeiro.frenteDeCaixa.whoOperatesThisPointOf": {
   "pt": "Quem opera esta frente",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:215 (jsx)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:242 (jsx)"
   ]
  },
  "financeiro.frenteDeCaixa.whoeverCalls": {
@@ -43631,7 +43640,7 @@
  "financeiro.frenteDeCaixa.withNoAccountChosenThe": {
   "pt": "Sem conta escolhida, vale a conta padrão da forma de pagamento, em Configurações › Financeiro › Contas bancárias.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:368 (jsx)"
+   "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:395 (jsx)"
   ]
  },
  "financeiro.frenteDeCaixa.withYou": {
