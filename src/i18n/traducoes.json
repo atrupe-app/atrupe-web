@@ -22554,5 +22554,21 @@
   "f04ea2a044": {
     "es": "y la",
     "en": "and the"
+  },
+  "f928ee0817": {
+    "es": "La etapa no tiene tiempo en la composición del producto",
+    "en": "The step has no time in the product build-up"
+  },
+  "2ffad62dd2": {
+    "es": "Sin tiempo previsto",
+    "en": "No planned time"
+  },
+  "da5055bc3a": {
+    "es": "Previsto {estimatedMinutes}",
+    "en": "Planned {estimatedMinutes}"
+  },
+  "f2dadde589": {
+    "es": "Sin tiempo previsto: la etapa no tiene tiempo en la composición del producto",
+    "en": "No planned time: the step has no time in the product build-up"
   }
 }

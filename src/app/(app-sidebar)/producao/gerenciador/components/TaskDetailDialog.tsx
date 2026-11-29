@@ -718,8 +718,10 @@ export function TaskDetailDialog({
               </TableBody>
             </Table>
             <p className="mt-2 text-sm text-gray">
-              Previsto {duration(task.estimatedMinutes)} · apontado{' '}
-              {duration(task.actualMinutes)}
+              {task.estimatedMinutes
+                ? `Previsto ${duration(task.estimatedMinutes)}`
+                : 'Sem tempo previsto: a etapa não tem tempo na composição do produto'}{' '}
+              · apontado {duration(task.actualMinutes)}
               {task.setupMinutes > 0 && task.machine
                 ? ` · preparo de ${duration(task.setupMinutes)} ocupa ${task.machine}`
                 : task.setupMinutes > 0

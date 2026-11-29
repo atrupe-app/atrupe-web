@@ -6241,8 +6241,8 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/planos/components/HistoryTab.tsx:156 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1399 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1482 (atributo:label)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1401 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1484 (atributo:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskSlots.tsx:251 (atributo:label)"
   ]
  },
@@ -14774,7 +14774,7 @@
    "src/app/(app-sidebar)/admin/academy/page.tsx:474 (jsx)",
    "src/app/(app-sidebar)/admin/academy/page.tsx:567 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/FinancialFiles.tsx:99 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:981 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:983 (jsx)"
   ]
  },
  "comum.geral.artworkSize": {
@@ -15240,8 +15240,8 @@
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/Stages/StagePendingDialog.tsx:135 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/BatchPrintDialog.tsx:214 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:611 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1063 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1541 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1065 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1543 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskSlots.tsx:305 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskSlots.tsx:440 (jsx)",
    "src/app/(app-sidebar)/producao/projetos/[id]/components/ProjectDetail.tsx:194 (propriedade:cancelLabel)",
@@ -16595,7 +16595,7 @@
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:179 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:398 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/SaleReceiptDialog.tsx:249 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1659 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1661 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/AddToItem.tsx:450 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/CompositionReport.tsx:272 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:297 (jsx)",
@@ -16752,7 +16752,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:421 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:484 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:157 (atributo:tooltip)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1633 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1635 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:520 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersData.tsx:458 (atributo:tooltip)"
   ]
@@ -17153,7 +17153,7 @@
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:347 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/ImportFinancial/ImportFinancialModal.tsx:463 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:748 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1493 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1495 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskSlots.tsx:394 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/RejectQuotation.tsx:153 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/ImportQuotation/ImportQuotationModal.tsx:424 (jsx)",
@@ -17257,7 +17257,7 @@
    "src/app/(app-sidebar)/configuracoes/vendas/origens-de-contato/components/Main.tsx:93 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/origens-de-contato/components/NewItem/index.tsx:102 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:203 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:951 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:953 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:61 (atributo:label)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:86 (jsx)",
    "src/app/sandbox/locacao/components/RentalStartSimple.tsx:56 (jsx)",
@@ -17535,7 +17535,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/migracao/page.tsx:519 (jsx)",
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:316 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1404 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1406 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:167 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:237 (atributo:label)"
   ]
@@ -18657,7 +18657,7 @@
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/Notes/index.tsx:117 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/ScheduleDate/index.tsx:193 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/Stages/StagePendingDialog.tsx:143 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1533 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1535 (jsx)",
    "src/app/(app-sidebar)/producao/projetos/[id]/components/ProjectDetail.tsx:513 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Image/index.tsx:311 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Notes/index.tsx:118 (jsx)",
@@ -18883,7 +18883,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/CostModal.tsx:311 (jsx)",
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionCalendar.tsx:164 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1092 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1094 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/RentalPeriodPanel.tsx:115 (jsx)",
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:380 (atributo:label)"
   ]
@@ -19073,7 +19073,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:1326 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:1542 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:172 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1402 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1404 (jsx)",
    "src/components/common/form/global-inputs/products/MeasurementInput.tsx:144 (atributo:label)"
   ]
  },
@@ -19095,7 +19095,7 @@
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceConfigSection.tsx:34 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceEmissionConfigSection.tsx:234 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:675 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:966 (atributo:label)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:968 (atributo:label)",
    "src/app/(blank-layout-pages)/assinatura/configurar-fiscal/page.tsx:537 (jsx)",
    "src/components/fiscal/FiscalOnboardingModal.tsx:564 (jsx)"
   ]
@@ -19279,7 +19279,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:491 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashFrontSettingsDialog.tsx:296 (atributo:label)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1004 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1006 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderFiles.tsx:141 (jsx)"
   ]
  },
@@ -20794,7 +20794,7 @@
   "pt": "Duração (min)",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/CostModal.tsx:325 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1107 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1109 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.eG4642701": {
@@ -21483,7 +21483,7 @@
   "pt": "Mais espaço",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/armazenamento/components/StorageOverview.tsx:105 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:774 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:776 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.moveDown": {
@@ -30150,7 +30150,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettings.tsx:666 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/GeneralViews.tsx:270 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1225 (atributo:label)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1227 (atributo:label)",
    "src/app/(app-sidebar)/producao/veiculos/components/Vehicles.tsx:165 (jsx)",
    "src/app/(app-sidebar)/producao/veiculos/components/Vehicles.tsx:405 (atributo:label)"
   ]
@@ -40158,8 +40158,7 @@
  "financeiro.components.planned": {
   "pt": "Previsto",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:210 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:721 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:210 (jsx)"
   ]
  },
  "financeiro.components.printOptions": {
@@ -41101,7 +41100,7 @@
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:526 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:184 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:716 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1078 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1080 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskSlots.tsx:351 (jsx)",
    "src/app/(app-sidebar)/producao/veiculos/components/Vehicles.tsx:1055 (jsx)"
   ]
@@ -49254,7 +49253,7 @@
  "producao.gerenciador.aNoteForWhoeverPicks": {
   "pt": "Um recado para quem pega esta tarefa",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1605 (atributo:placeholder)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1607 (atributo:placeholder)"
   ]
  },
  "producao.gerenciador.above80": {
@@ -49298,7 +49297,7 @@
  "producao.gerenciador.assign": {
   "pt": "Atribuir",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1307 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1309 (jsx)"
   ]
  },
  "producao.gerenciador.atTheRollWidthM": {
@@ -49322,13 +49321,13 @@
  "producao.gerenciador.attach": {
   "pt": "Anexar",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:792 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:794 (jsx)"
   ]
  },
  "producao.gerenciador.attachmentsForThisStep": {
   "pt": "Anexos desta etapa",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:742 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:744 (jsx)"
   ]
  },
  "producao.gerenciador.balance": {
@@ -49373,7 +49372,7 @@
  "producao.gerenciador.clock": {
   "pt": "relógio",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1423 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1425 (jsx)"
   ]
  },
  "producao.gerenciador.closed": {
@@ -49392,20 +49391,20 @@
  "producao.gerenciador.comment": {
   "pt": "Comentários",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:407 (atributo:label)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1574 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:418 (atributo:label)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1576 (jsx)"
   ]
  },
  "producao.gerenciador.comment2": {
   "pt": "Comentário",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1602 (atributo:aria-label)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1604 (atributo:aria-label)"
   ]
  },
  "producao.gerenciador.comment3": {
   "pt": "Comentar",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1625 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1627 (jsx)"
   ]
  },
  "producao.gerenciador.completedAndCanceled": {
@@ -49427,7 +49426,7 @@
  "producao.gerenciador.correctEntry": {
   "pt": "Corrigir apontamento",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1460 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1462 (jsx)"
   ]
  },
  "producao.gerenciador.corrected": {
@@ -49437,7 +49436,7 @@
    "minutes"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1552 (frase)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1554 (frase)"
   ]
  },
  "producao.gerenciador.couldNotReadTheOccupancy": {
@@ -49467,7 +49466,7 @@
  "producao.gerenciador.dayOnlyNoTime": {
   "pt": "Só o dia, sem horário",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1128 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1130 (jsx)"
   ]
  },
  "producao.gerenciador.delete": {
@@ -49476,13 +49475,13 @@
    "name"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:841 (atributo:aria-label)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:843 (atributo:aria-label)"
   ]
  },
  "producao.gerenciador.deleteTheAttachment": {
   "pt": "Apagar o anexo",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:842 (atributo:title)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:844 (atributo:title)"
   ]
  },
  "producao.gerenciador.delivery": {
@@ -49566,19 +49565,19 @@
    "maintenance"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:508 (frase)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:519 (frase)"
   ]
  },
  "producao.gerenciador.eGFinalArtwork": {
   "pt": "Ex.: Arte final",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:959 (atributo:placeholder)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:961 (atributo:placeholder)"
   ]
  },
  "producao.gerenciador.eGForgotTheClock": {
   "pt": "Ex.: esqueceu o relógio no almoço",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1497 (atributo:placeholder)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1499 (atributo:placeholder)"
   ]
  },
  "producao.gerenciador.eachDepartmentSQueueWith": {
@@ -49591,7 +49590,7 @@
  "producao.gerenciador.eachFileSName": {
   "pt": "O nome de cada arquivo",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:958 (atributo:placeholder)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:960 (atributo:placeholder)"
   ]
  },
  "producao.gerenciador.enterWhatTheStepUsed": {
@@ -49615,7 +49614,7 @@
  "producao.gerenciador.file": {
   "pt": "Arquivo",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:981 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:983 (jsx)"
   ]
  },
  "producao.gerenciador.finish": {
@@ -49661,7 +49660,7 @@
    "name2"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1652 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1654 (jsx)"
   ]
  },
  "producao.gerenciador.forTheDay": {
@@ -49688,13 +49687,13 @@
  "producao.gerenciador.hasAttachments": {
   "pt": "Tem anexos",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:416 (atributo:label)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:427 (atributo:label)"
   ]
  },
  "producao.gerenciador.hasBeenOnTheTask": {
   "pt": "está na tarefa desde",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1338 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1340 (jsx)"
   ]
  },
  "producao.gerenciador.hasRoom": {
@@ -49767,7 +49766,7 @@
    "breakExcess"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:503 (frase)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:514 (frase)"
   ]
  },
  "producao.gerenciador.isInAnotherDepartment": {
@@ -49821,7 +49820,7 @@
  "producao.gerenciador.lastStepFinishingClosesThe": {
   "pt": "Última etapa: finalizar fecha a tarefa e libera o que espera por ela.",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1651 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1653 (jsx)"
   ]
  },
  "producao.gerenciador.late": {
@@ -49830,7 +49829,7 @@
    "delayMinutes"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:527 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:538 (jsx)"
   ]
  },
  "producao.gerenciador.left": {
@@ -49839,7 +49838,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:386 (frase)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:397 (frase)"
   ]
  },
  "producao.gerenciador.lengthOnTheSecondRoll": {
@@ -49866,13 +49865,13 @@
   "usos": [
    "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:306 (atributo:aria-label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:311 (atributo:title)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1185 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1187 (jsx)"
   ]
  },
  "producao.gerenciador.lockedOnTheSchedule": {
   "pt": "Travada na agenda",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1185 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1187 (jsx)"
   ]
  },
  "producao.gerenciador.lockedOnTheScheduleClick": {
@@ -49903,13 +49902,13 @@
  "producao.gerenciador.logTime": {
   "pt": "Lançar tempo",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1459 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1461 (jsx)"
   ]
  },
  "producao.gerenciador.logTimeManually": {
   "pt": "Lançar tempo à mão",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1391 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1393 (jsx)"
   ]
  },
  "producao.gerenciador.logWhoAndHowMuch": {
@@ -49921,7 +49920,7 @@
  "producao.gerenciador.logged": {
   "pt": "· apontado",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:721 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:724 (jsx)"
   ]
  },
  "producao.gerenciador.m": {
@@ -49946,7 +49945,7 @@
  "producao.gerenciador.makeCurrent": {
   "pt": "tornar válida",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:910 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:912 (jsx)"
   ]
  },
  "producao.gerenciador.materialWriteOff": {
@@ -49971,14 +49970,14 @@
  "producao.gerenciador.newAttachment": {
   "pt": "Novo anexo",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:947 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:949 (jsx)"
   ]
  },
  "producao.gerenciador.newVersion": {
   "pt": "Nova versão",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:837 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:947 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:839 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:949 (jsx)"
   ]
  },
  "producao.gerenciador.nextOneReleased": {
@@ -50004,7 +50003,7 @@
  "producao.gerenciador.noAttachmentsTheArtworkGoes": {
   "pt": "Nenhum anexo. A arte vai na impressão, o desenho de corte no router, a foto do trabalho pronto na última etapa.",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:940 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:942 (jsx)"
   ]
  },
  "producao.gerenciador.noManagerConfiguredCreateOne": {
@@ -50018,6 +50017,18 @@
   "usos": [
    "src/app/(app-sidebar)/producao/gerenciador/components/BatchPrintDialog.tsx:131 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskLotUse.tsx:240 (jsx)"
+  ]
+ },
+ "producao.gerenciador.noPlannedTime": {
+  "pt": "Sem tempo previsto",
+  "usos": [
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:380 (jsx)"
+  ]
+ },
+ "producao.gerenciador.noPlannedTimeTheStep": {
+  "pt": "Sem tempo previsto: a etapa não tem tempo na composição do produto",
+  "usos": [
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:723 (jsx)"
   ]
  },
  "producao.gerenciador.noResourcesInThisStep": {
@@ -50041,7 +50052,7 @@
  "producao.gerenciador.noTimeLoggedYet": {
   "pt": "Nenhum tempo apontado ainda.",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1452 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1454 (jsx)"
   ]
  },
  "producao.gerenciador.noTripsScheduledInThis": {
@@ -50053,7 +50064,7 @@
  "producao.gerenciador.noVehicle": {
   "pt": "Sem veículo",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1227 (propriedade:label)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1229 (propriedade:label)"
   ]
  },
  "producao.gerenciador.noVehiclesRegisteredAddOne": {
@@ -50087,7 +50098,7 @@
  "producao.gerenciador.nonWorkingDay": {
   "pt": "dia sem expediente",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:514 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:525 (jsx)"
   ]
  },
  "producao.gerenciador.noneExtraMaterial": {
@@ -50122,7 +50133,7 @@
  "producao.gerenciador.nothingHere": {
   "pt": "Nada aqui.",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:466 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:477 (jsx)"
   ]
  },
  "producao.gerenciador.nothingScheduledInThisPeriod": {
@@ -50145,7 +50156,7 @@
    "setupMinutes"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1131 (frase)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1133 (frase)"
   ]
  },
  "producao.gerenciador.of": {
@@ -50200,7 +50211,7 @@
    "machine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:724 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:726 (jsx)"
   ]
  },
  "producao.gerenciador.on": {
@@ -50257,13 +50268,13 @@
    "dayExcess"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:518 (frase)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:529 (frase)"
   ]
  },
  "producao.gerenciador.pastThePlannedTime": {
   "pt": "Passou do horário planejado",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:434 (atributo:label)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:445 (atributo:label)"
   ]
  },
  "producao.gerenciador.pause": {
@@ -50281,10 +50292,19 @@
  "producao.gerenciador.perFile": {
   "pt": "por arquivo",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1004 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1006 (jsx)"
   ]
  },
  "producao.gerenciador.planned": {
+  "pt": "Previsto {estimatedMinutes}",
+  "vars": [
+   "estimatedMinutes"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:722 (jsx)"
+  ]
+ },
+ "producao.gerenciador.planned2": {
   "pt": "Previsto {planned} {unit} ·",
   "vars": [
    "planned",
@@ -50297,7 +50317,7 @@
  "producao.gerenciador.plannedKm": {
   "pt": "Km previstos",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1239 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1241 (jsx)"
   ]
  },
  "producao.gerenciador.play": {
@@ -50306,7 +50326,7 @@
    "src/app/(app-sidebar)/producao/gerenciador/components/SectorScreen.tsx:300 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/SectorScreen.tsx:319 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/SectorScreen.tsx:328 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1329 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1331 (jsx)"
   ]
  },
  "producao.gerenciador.previousWeek": {
@@ -50363,7 +50383,7 @@
  "producao.gerenciador.removeFromSchedule": {
   "pt": "Tirar da agenda",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1206 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1208 (jsx)"
   ]
  },
  "producao.gerenciador.removeUrgency": {
@@ -50378,7 +50398,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:882 (frase)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:884 (frase)"
   ]
  },
  "producao.gerenciador.report": {
@@ -50400,13 +50420,13 @@
  "producao.gerenciador.reschedule": {
   "pt": "Reagendar",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1163 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1165 (jsx)"
   ]
  },
  "producao.gerenciador.reserveVehicle": {
   "pt": "Reservar veículo",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1267 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1269 (jsx)"
   ]
  },
  "producao.gerenciador.roll": {
@@ -50424,7 +50444,7 @@
  "producao.gerenciador.save": {
   "pt": "Guardar",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1055 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1057 (jsx)"
   ]
  },
  "producao.gerenciador.saveFiles": {
@@ -50433,21 +50453,21 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1054 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1056 (jsx)"
   ]
  },
  "producao.gerenciador.schedule": {
   "pt": "Agenda",
   "usos": [
    "src/app/(app-sidebar)/producao/gerenciador/components/ManagersHome.tsx:123 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1075 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1077 (jsx)"
   ]
  },
  "producao.gerenciador.schedule2": {
   "pt": "Agendar",
   "usos": [
    "src/app/(app-sidebar)/producao/gerenciador/components/SectorScreen.tsx:364 (jsx)",
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1163 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1165 (jsx)"
   ]
  },
  "producao.gerenciador.scheduleBlocks": {
@@ -50531,7 +50551,7 @@
    "estimatedMinutes"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:381 (frase)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:392 (frase)"
   ]
  },
  "producao.gerenciador.splitIntoTwoDays": {
@@ -50550,7 +50570,7 @@
  "producao.gerenciador.startEnd": {
   "pt": "Início · fim",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1400 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1402 (jsx)"
   ]
  },
  "producao.gerenciador.startOptional": {
@@ -50581,7 +50601,7 @@
  "producao.gerenciador.stop": {
   "pt": "Stop",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1358 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1360 (jsx)"
   ]
  },
  "producao.gerenciador.takeOffTheTask": {
@@ -50671,7 +50691,7 @@
    "plate"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1230 (propriedade:label)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1232 (propriedade:label)"
   ]
  },
  "producao.gerenciador.texto5": {
@@ -50715,7 +50735,7 @@
  "producao.gerenciador.theCorrectionIsRecordedWhat": {
   "pt": "A correção fica registrada: o que era, o que ficou, quem alterou e quando. Quem teve o tempo alterado vê a alteração.",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1463 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1465 (jsx)"
   ]
  },
  "producao.gerenciador.theNextDaysWithWhat": {
@@ -50725,6 +50745,12 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/producao/gerenciador/components/PersonAgenda.tsx:104 (frase)"
+  ]
+ },
+ "producao.gerenciador.theStepHasNoTime": {
+  "pt": "A etapa não tem tempo na composição do produto",
+  "usos": [
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:378 (atributo:title)"
   ]
  },
  "producao.gerenciador.theTimeMustBeGreater": {
@@ -50748,7 +50774,7 @@
  "producao.gerenciador.thisTaskTypeDoesnT": {
   "pt": "Este tipo de tarefa não controla tempo: só se conclui.",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1364 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1366 (jsx)"
   ]
  },
  "producao.gerenciador.thisWeek": {
@@ -50766,13 +50792,13 @@
  "producao.gerenciador.timeEntries": {
   "pt": "Apontamentos",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1376 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1378 (jsx)"
   ]
  },
  "producao.gerenciador.timeMin": {
   "pt": "Tempo (min)",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1469 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1471 (jsx)"
   ]
  },
  "producao.gerenciador.toDo": {
@@ -50811,7 +50837,7 @@
  "producao.gerenciador.tripWithVehicle": {
   "pt": "Saída com veículo",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1221 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1223 (jsx)"
   ]
  },
  "producao.gerenciador.twoTripsAtTheSame": {
@@ -50829,7 +50855,7 @@
  "producao.gerenciador.urgent": {
   "pt": "Urgente",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:399 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:410 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:442 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:566 (jsx)"
   ]
@@ -50861,7 +50887,7 @@
    "version"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:820 (frase)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:822 (frase)"
   ]
  },
  "producao.gerenciador.waitingFor": {
@@ -50870,7 +50896,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:424 (atributo:label)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:435 (atributo:label)"
   ]
  },
  "producao.gerenciador.waitingFor2": {
@@ -50895,7 +50921,7 @@
    "start"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:526 (jsx)"
+   "src/app/(app-sidebar)/producao/gerenciador/components/QueueList.tsx:537 (jsx)"
   ]
  },
  "producao.gerenciador.wasteSplice": {
@@ -50920,7 +50946,7 @@
  "producao.gerenciador.whoDoesIt": {
   "pt": "Quem faz",
   "usos": [
-   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1275 (jsx)",
+   "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1277 (jsx)",
    "src/app/(app-sidebar)/producao/projetos/[id]/components/ProjectDetail.tsx:374 (jsx)"
   ]
  },

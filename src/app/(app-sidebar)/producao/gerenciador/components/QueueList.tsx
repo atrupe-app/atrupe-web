@@ -370,13 +370,24 @@ export function QueueList({
                   </div>
 
                   <div className="text-xs">
-                    <p className="text-gray-800">
-                      {duration(
-                        split && item.block
-                          ? item.block.minutes
-                          : item.estimatedMinutes,
-                      )}
-                    </p>
+                    {/* A etapa sem tempo na composição (a vazia que veio do
+                        LITE) entra na fila sem previsão, com o aviso */}
+                    {!item.estimatedMinutes && !(split && item.block) ? (
+                      <p
+                        className="text-warning-700"
+                        title="A etapa não tem tempo na composição do produto"
+                      >
+                        Sem tempo previsto
+                      </p>
+                    ) : (
+                      <p className="text-gray-800">
+                        {duration(
+                          split && item.block
+                            ? item.block.minutes
+                            : item.estimatedMinutes,
+                        )}
+                      </p>
+                    )}
                     {split && (
                       <p className="text-gray">
                         vendido {duration(item.estimatedMinutes)}
