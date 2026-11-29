@@ -22450,5 +22450,73 @@
   "588a15f1c7": {
     "es": "Usar el precio sugerido ({suggested})",
     "en": "Use the suggested price ({suggested})"
+  },
+  "4e4dd0e729": {
+    "es": "cobro:",
+    "en": "charge:"
+  },
+  "94d8a8ff26": {
+    "es": "Cobro que paga la etapa",
+    "en": "Charge that pays for the step"
+  },
+  "d28698e95f": {
+    "es": "Sin cobro",
+    "en": "Not charged"
+  },
+  "05d9212d7c": {
+    "es": "Costo de cada cobro",
+    "en": "Cost of each charge"
+  },
+  "7c4acc8558": {
+    "es": "El precio es lo que usted cobra en cada línea. La composición muestra cuánto cuestan las etapas vinculadas a ella, en la medida simulada.",
+    "en": "The price is what you charge on each line. The build-up shows how much the steps linked to it cost, at the simulated size."
+  },
+  "da25578622": {
+    "es": "Usted cobra",
+    "en": "You charge"
+  },
+  "0c8a2d06c8": {
+    "es": "Sobrante",
+    "en": "Left over"
+  },
+  "19169c479e": {
+    "es": "Sugerido",
+    "en": "Suggested"
+  },
+  "2fe6a9d435": {
+    "es": "ninguna etapa vinculada",
+    "en": "no step linked"
+  },
+  "64fcbbdabd": {
+    "es": "{unitPrice} por {unit}",
+    "en": "{unitPrice} per {unit}"
+  },
+  "d934b9dffd": {
+    "es": "{valor} %",
+    "en": "{valor}%"
+  },
+  "652ed6b3c0": {
+    "es": "{suggestedUnitPrice} por {unit}",
+    "en": "{suggestedUnitPrice} per {unit}"
+  },
+  "64ab07fb5e": {
+    "es": "Ya es el precio.",
+    "en": "Already the price."
+  },
+  "e158c06426": {
+    "es": "Costo sin cobro:",
+    "en": "Cost not charged:"
+  },
+  "21d9b69ca8": {
+    "es": ", de 1 etapa que no está vinculada a ningún cobro.",
+    "en": ", from 1 step that is not linked to any charge."
+  },
+  "70206682fe": {
+    "es": ", de {stages} etapas que no están vinculadas a ningún cobro.",
+    "en": ", from {stages} steps that are not linked to any charge."
+  },
+  "190f809b9a": {
+    "es": "Entra en el costo del producto y no va al precio de ninguna línea.",
+    "en": "It is part of the product cost and does not go into the price of any line."
   }
 }

@@ -100,6 +100,7 @@ import {
   type FormulaInput,
   type UnitKind,
   type ComputedLine,
+  type ChargeLine,
   type ComputedBlock,
   type AssemblyStatus,
   type AssemblyMeasure,
@@ -162,6 +163,7 @@ import type { ResourceKind, DimensionRule } from '../../../processos/types'
 import { ResourceKindButtons } from './ResourceKindButtons'
 import { ProductFields } from './ProductFields'
 import { ProductFormulas } from './ProductFormulas'
+import { ChargeCosts } from './ChargeCosts'
 import { SimulationCard } from './SimulationCard'
 import { useCompanySectors } from '@/hooks/queries/useCompanySectors'
 
@@ -267,6 +269,9 @@ const zeroInput = (
       return false
   }
 }
+
+// O valor do seletor para a etapa que não é cobrada
+const NO_CHARGE = 'none'
 
 const money = (value: number | null) =>
   value === null ? '-' : formatCurrencyToBrl(value)
@@ -691,6 +696,16 @@ function AssemblyEditorBody({
       'Valor de venda atualizado para o sugerido',
     )
 
+  // Com mais de uma cobrança (Adesivo por m² e Instalação por hora), cada
+  // etapa diz qual delas a paga, e o custo e o sugerido são de cada linha.
+  // A variação segue com o preço único dela
+  const manyCharges = !inVariation && assembly.charges.length > 1
+  const adoptChargeSuggested = (charge: ChargeLine) =>
+    run(
+      adoptSuggestedPrice({ productId, chargeItemId: charge.id }),
+      `Preço de ${charge.name} atualizado para o sugerido`,
+    )
+
   // Salvar e Fechar da página (rodapé). O que pode estar pendente é só o
   // descritivo técnico, que tem campo livre; o resto grava por ação
   const PRODUCTS_PATH = '/configuracoes/produtos'
@@ -778,7 +793,11 @@ function AssemblyEditorBody({
   const saveStage = (
     block: ComputedBlock,
     patch: Partial<SaleRules>,
-    extra: { name?: string; taskType?: string } = {},
+    extra: {
+      name?: string
+      taskType?: string
+      chargeItemId?: string | null
+    } = {},
     message = 'Etapa configurada',
   ) =>
     run(
@@ -1005,6 +1024,54 @@ function AssemblyEditorBody({
                             {type}
                           </SelectItem>
                         ))}
+                      </SelectContent>
+                    </Select>
+                  </PermissionGate>
+                )}
+                {/* A cobrança que paga a etapa, no produto com mais de uma */}
+                {manyCharges && (
+                  <PermissionGate
+                    permissions={EDIT}
+                    fallback={
+                      <Badge variant="neutralLight">
+                        cobrança:{' '}
+                        {assembly.charges.find(
+                          (charge) => charge.id === item.chargeItemId,
+                        )?.name ?? 'sem cobrança'}
+                      </Badge>
+                    }
+                  >
+                    <Select
+                      value={
+                        assembly.charges.some(
+                          (charge) => charge.id === item.chargeItemId,
+                        )
+                          ? (item.chargeItemId as string)
+                          : NO_CHARGE
+                      }
+                      onValueChange={(value) =>
+                        saveStage(
+                          item,
+                          {},
+                          { chargeItemId: value === NO_CHARGE ? null : value },
+                          'Cobrança da etapa alterada',
+                        )
+                      }
+                    >
+                      <SelectTrigger
+                        aria-label="Cobrança que paga a etapa"
+                        className="h-6 w-auto gap-1 rounded-full border-gray-200 bg-gray-50 px-2 text-xs"
+                      >
+                        <span className="text-gray">cobrança:</span>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {assembly.charges.map((charge) => (
+                          <SelectItem key={charge.id} value={charge.id}>
+                            {charge.name}
+                          </SelectItem>
+                        ))}
+                        <SelectItem value={NO_CHARGE}>Sem cobrança</SelectItem>
                       </SelectContent>
                     </Select>
                   </PermissionGate>
@@ -1994,7 +2061,8 @@ function AssemblyEditorBody({
                         {/* O sugerido ao lado de onde se define a cobrança
                             (17/11/2026): quem olha o valor de venda vê o que
                             a composição sugere, sem descer à simulação */}
-                        {assembly.blocks.length > 0 &&
+                        {!manyCharges &&
+                          assembly.blocks.length > 0 &&
                           assembly.cost > 0 &&
                           assembly.suggestedUnitPrice !== null && (
                             <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-brand-25 px-3 py-2 text-xs text-gray-700">
@@ -2036,6 +2104,17 @@ function AssemblyEditorBody({
                       </div>
                     </PermissionGate>
                   </div>
+
+                  {manyCharges && assembly.blocks.length > 0 && (
+                    <PermissionGate permissions={['values:values:view']}>
+                      <ChargeCosts
+                        charges={assembly.charges}
+                        unassigned={assembly.unassigned}
+                        onAdopt={adoptChargeSuggested}
+                        canEdit={EDIT}
+                      />
+                    </PermissionGate>
+                  )}
 
                   <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
                     <SelectBasic
@@ -2193,20 +2272,22 @@ function AssemblyEditorBody({
                         Salvar como padrão
                       </Button>
                     )}
-                    {assembly.blocks.length > 0 && assembly.cost > 0 && (
-                      <PermissionGate permissions={['values:values:view']}>
-                        <Button
-                          type="button"
-                          variant="neutralOutline"
-                          disabled={
-                            assembly.unitPrice === assembly.suggestedUnitPrice
-                          }
-                          onClick={adoptSuggested}
-                        >
-                          Usar preço sugerido
-                        </Button>
-                      </PermissionGate>
-                    )}
+                    {!manyCharges &&
+                      assembly.blocks.length > 0 &&
+                      assembly.cost > 0 && (
+                        <PermissionGate permissions={['values:values:view']}>
+                          <Button
+                            type="button"
+                            variant="neutralOutline"
+                            disabled={
+                              assembly.unitPrice === assembly.suggestedUnitPrice
+                            }
+                            onClick={adoptSuggested}
+                          >
+                            Usar preço sugerido
+                          </Button>
+                        </PermissionGate>
+                      )}
                   </PermissionGate>
                 </div>
               </>

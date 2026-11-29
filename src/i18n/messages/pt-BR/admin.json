@@ -323,8 +323,7 @@
     "manualSemCobranca": "Manual (sem cobrança)",
     "comAlgumModulo": "Com algum módulo",
     "semModulo": "Sem módulo",
-    "additionalUsers": "Usuários adicionais",
-    "cobranca": "Cobrança"
+    "additionalUsers": "Usuários adicionais"
   },
   "sistema": {
     "nenhumCupomSelecionado": "Nenhum cupom selecionado",

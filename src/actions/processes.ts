@@ -269,6 +269,7 @@ const toBlock = (detail: ApiDetail): ComputedBlock => ({
   role: 'BASE',
   dependsOn: [],
   baseBlockId: null,
+  chargeItemId: null,
   setupMinutes: detail.setupMinutes,
   sectorHourCost: 0,
   taskType: detail.taskType,

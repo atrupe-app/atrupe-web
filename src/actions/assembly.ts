@@ -12,6 +12,7 @@
 
 // Types
 import type {
+  ChargeLine,
   AssemblyMeasure,
   AssemblyStatus,
   ComputedAssembly,
@@ -161,6 +162,7 @@ type ApiBlock = {
   sector: string
   dependsOn: string[]
   baseBlockId: string | null
+  chargeItemId?: string | null
   role: 'BASE' | 'FINISHING'
   setupMinutes: number
   taskType: string
@@ -226,6 +228,10 @@ type ApiAssembly = {
     error: string | null
   }[]
   cost?: number
+  // Sem a permissão de ver valores, as linhas chegam sem custo e sugerido
+  charges?: (Partial<ChargeLine> &
+    Pick<ChargeLine, 'id' | 'name' | 'unitKind' | 'amount' | 'stages'>)[]
+  unassigned?: { stages: number; cost?: number; sale?: number }
   suggestedPrice?: number
   saleAmount: number
   priceForMeasure?: number | null
@@ -327,6 +333,7 @@ const toBlock = (block: ApiBlock): ComputedBlock => {
     role: block.role,
     dependsOn: block.dependsOn,
     baseBlockId: block.baseBlockId,
+    chargeItemId: block.chargeItemId ?? null,
     setupMinutes: block.setupMinutes,
     sectorHourCost: 0,
     taskType: block.taskType,
@@ -391,6 +398,20 @@ const toAssembly = (hostId: string, api: ApiAssembly): ComputedAssembly => ({
     ...(processId ? { processId } : {}),
   })),
   cost: api.cost ?? 0,
+  charges: (api.charges ?? []).map((charge) => ({
+    ...charge,
+    unitPrice: charge.unitPrice ?? null,
+    cost: charge.cost ?? 0,
+    sale: charge.sale ?? 0,
+    suggestedUnitPrice: charge.suggestedUnitPrice ?? null,
+    priceForMeasure: charge.priceForMeasure ?? null,
+    margin: charge.margin ?? null,
+  })),
+  unassigned: {
+    stages: api.unassigned?.stages ?? 0,
+    cost: api.unassigned?.cost ?? 0,
+    sale: api.unassigned?.sale ?? 0,
+  },
   suggestedPrice: api.suggestedPrice ?? 0,
   saleAmount: api.saleAmount,
   priceForMeasure: api.priceForMeasure ?? null,
@@ -840,12 +861,15 @@ export const setBlockLocalRules = async ({
   rules,
   name,
   taskType,
+  chargeItemId,
 }: {
   productId: string
   blockId: string
   rules: SaleRules | null
   name?: string
   taskType?: string
+  // A cobrança que paga a etapa; nulo é a etapa que não é cobrada
+  chargeItemId?: string | null
 }) =>
   patchBlock(productId, blockId, {
     // Nulo volta às regras do processo
@@ -858,6 +882,7 @@ export const setBlockLocalRules = async ({
       : null,
     ...(name !== undefined ? { name } : {}),
     ...(taskType !== undefined ? { taskType } : {}),
+    ...(chargeItemId !== undefined ? { chargeItemId } : {}),
   })
 
 export const restoreProcessLines = async ({
@@ -1240,13 +1265,19 @@ export const removeProductVariant = async ({
 /** Adota o preço sugerido na medida padrão (o servidor calcula). */
 export const adoptSuggestedPrice = async ({
   productId,
+  chargeItemId,
 }: {
   productId: string
+  // No produto com mais de uma cobrança, a linha que adota o sugerido dela
+  chargeItemId?: string
 }) => {
   const host = hostOf(productId)
   const res: ApiResult = await createItemNew({
     route: `${host.base}/assembly/adopt-suggested-price`,
-    data: withVariation(host.variationId),
+    data: {
+      ...withVariation(host.variationId),
+      ...(chargeItemId ? { chargeItemId } : {}),
+    },
   })
   return res.success ? ok(res.data?.unitPrice as number) : fail(res, null)
 }

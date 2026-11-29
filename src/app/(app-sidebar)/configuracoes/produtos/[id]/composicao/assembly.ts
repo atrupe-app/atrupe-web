@@ -414,7 +414,26 @@ export type FlowStage = {
   partFlow: FlowStage[] | null
 }
 
+// O custo de uma linha de cobrança do produto (Adesivo por m², Instalação
+// por hora): o que as etapas ligadas a ela custam e o sugerido delas. O
+// preço é o que a pessoa cobra; a composição só dá o custo
+export type ChargeLine = {
+  id: string
+  name: string
+  unitKind: UnitKind
+  unitPrice: number | null
+  amount: number
+  stages: number
+  cost: number
+  sale: number
+  suggestedUnitPrice: number | null
+  priceForMeasure: number | null
+  margin: number | null
+}
+
 export type ComputedBlock = Omit<AssemblyBlock, 'lines'> & {
+  // A cobrança que paga a etapa; nula na que não é cobrada
+  chargeItemId: string | null
   rules: SaleRules
   measure: AssemblyMeasure
   setupCost: number
@@ -463,6 +482,10 @@ export type ComputedAssembly = Omit<ProductAssembly, 'blocks'> & {
   // As fórmulas do produto, onde são usadas e se calculam na medida padrão
   formulas: (ProductFormula & { usedBy: string[]; error: string | null })[]
   cost: number
+  // As linhas de cobrança do produto, cada uma com o custo das etapas dela,
+  // e o custo das etapas sem cobrança
+  charges: ChargeLine[]
+  unassigned: { stages: number; cost: number; sale: number }
   // A soma do preço de venda de cada recurso, como o "valor sugerido" do
   // legado (IP-25). Não muda o valor de venda: adotá-lo é decisão do usuário
   suggestedPrice: number
