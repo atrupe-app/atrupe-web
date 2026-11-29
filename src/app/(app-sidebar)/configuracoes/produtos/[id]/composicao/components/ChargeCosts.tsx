@@ -118,7 +118,9 @@ export function ChargeCosts({
           </tbody>
         </table>
       </div>
-      {unassigned.stages > 0 && (
+      {/* A etapa vazia (Criação e Acabamento vindos do LITE) não tem custo:
+          não há o que avisar */}
+      {unassigned.stages > 0 && unassigned.cost > 0 && (
         <p className="border-t border-gray-200 px-4 py-3 text-xs text-gray-700">
           Custo sem cobrança:{' '}
           <strong className="text-gray-900">{money(unassigned.cost)}</strong>
