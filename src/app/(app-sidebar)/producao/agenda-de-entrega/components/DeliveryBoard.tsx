@@ -76,13 +76,18 @@ export function DeliveryBoard({ searchParams }: SearchParamsType) {
   })
 
   const columns = useMemo(() => {
-    const groups: ListDeliveryScheduleDataType[] = data?.data || []
+    // Só as listas: um corpo de outro formato não derruba o quadro
+    const groups: ListDeliveryScheduleDataType[] = Array.isArray(data?.data)
+      ? data.data
+      : []
     const today = new Date().toISOString().slice(0, 10)
     const cards: Card[] = groups.flatMap((group) =>
-      (group.deliveries || [])
+      (Array.isArray(group.deliveries) ? group.deliveries : [])
         .filter((delivery) => !['DONE', 'FINISHED'].includes(delivery.status))
         .map((delivery) => {
-          const stages = delivery.productionStages || []
+          const stages = Array.isArray(delivery.productionStages)
+            ? delivery.productionStages
+            : []
           const date = String(group.date || '').slice(0, 10)
           return {
             delivery,
@@ -99,7 +104,10 @@ export function DeliveryBoard({ searchParams }: SearchParamsType) {
     // As colunas na ordem em que os setores aparecem nos fluxos
     const position = new Map<string, { sum: number; count: number }>()
     for (const card of cards) {
-      ;(card.delivery.productionStages || []).forEach((stage, index) => {
+      ;(Array.isArray(card.delivery.productionStages)
+        ? card.delivery.productionStages
+        : []
+      ).forEach((stage, index) => {
         const name = stage.stage?.name || ''
         const row = position.get(name) ?? { sum: 0, count: 0 }
         position.set(name, { sum: row.sum + index, count: row.count + 1 })

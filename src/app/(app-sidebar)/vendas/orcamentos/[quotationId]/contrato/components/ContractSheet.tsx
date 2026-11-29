@@ -72,7 +72,7 @@ export type ContractData = {
     } | null
   } | null
   total: { finalTotal: number }
-  delivery?: { value?: number | null } | null
+  delivery?: { freightPrice?: number | null } | null
 }
 
 const day = (value?: string | null) => {
@@ -126,18 +126,17 @@ export function ContractSheet({
   number: string
 }) {
   const { company, client } = data
-  const rentals = data.quotationItems.filter((item) => item.rental)
-  const others = data.quotationItems.filter((item) => !item.rental)
-  const shown = rentalOnly ? rentals : data.quotationItems
+  // Só o formato esperado: um corpo de outro formato não derruba a folha
+  const items = Array.isArray(data.quotationItems) ? data.quotationItems : []
+  const rentals = items.filter((item) => item.rental)
+  const others = items.filter((item) => !item.rental)
+  const shown = rentalOnly ? rentals : items
 
-  const itemsCents = data.quotationItems.reduce(
-    (sum, item) => sum + valueOf(item),
-    0,
-  )
+  const itemsCents = items.reduce((sum, item) => sum + valueOf(item), 0)
   const rentalCents = rentals.reduce((sum, item) => sum + valueOf(item), 0)
   // O que o cliente paga: os itens com o desconto geral, o frete e a comissão
   const orderCents =
-    (data.total?.finalTotal ?? itemsCents) + (data.delivery?.value ?? 0)
+    (data.total?.finalTotal ?? itemsCents) + (data.delivery?.freightPrice ?? 0)
   // No contrato só da locação, a parte da locação no total, na proporção
   const share = rentalOnly && itemsCents > 0 ? rentalCents / itemsCents : 1
   const totalCents = Math.round(orderCents * share)
@@ -161,14 +160,19 @@ export function ContractSheet({
       cents: installment.value,
     })),
   ]
-  // A soma das parcelas fecha com o total do contrato: a última leva a sobra
+  // Com todos os itens, as parcelas saem como estão no orçamento. Só a
+  // locação: a parte de cada parcela, e a última leva a sobra, para a soma
+  // fechar com o total do contrato
   let left = totalCents
-  const payments = rows.map((row, index) => {
-    const cents =
-      index === rows.length - 1 ? left : Math.round(row.cents * share)
-    left -= cents
-    return { ...row, cents }
-  })
+  const payments =
+    share === 1
+      ? rows
+      : rows.map((row, index) => {
+          const cents =
+            index === rows.length - 1 ? left : Math.round(row.cents * share)
+          left -= cents
+          return { ...row, cents }
+        })
 
   const city = [company.address?.city, company.address?.state]
     .filter(Boolean)

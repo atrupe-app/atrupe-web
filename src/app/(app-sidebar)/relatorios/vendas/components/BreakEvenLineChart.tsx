@@ -62,7 +62,8 @@ export function BreakEvenLineChart({
 
   const points = useMemo(() => {
     let total = 0
-    return (evolution?.data ?? []).map((row) => {
+    const rows = Array.isArray(evolution?.data) ? evolution.data : []
+    return rows.map((row) => {
       total += row.approved ?? 0
       return { day: row.day, revenue: total }
     })

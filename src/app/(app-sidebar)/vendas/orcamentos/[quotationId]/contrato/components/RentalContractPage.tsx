@@ -53,8 +53,11 @@ export function RentalContractPage({ quotationId }: { quotationId: string }) {
   if (!pdfRes)
     return <div className="p-4">Não foi possível abrir este orçamento.</div>
 
-  const rentals = pdfRes.quotationItems.filter((item) => item.rental)
-  const hasOthers = rentals.length < pdfRes.quotationItems.length
+  const items = Array.isArray(pdfRes.quotationItems)
+    ? pdfRes.quotationItems
+    : []
+  const rentals = items.filter((item) => item.rental)
+  const hasOthers = rentals.length < items.length
   const number = [pdfRes.quotation?.number, pdfRes.quotation?.seriesCode]
     .filter(Boolean)
     .join('-')

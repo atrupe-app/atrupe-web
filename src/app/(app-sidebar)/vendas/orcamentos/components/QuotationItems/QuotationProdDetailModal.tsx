@@ -1133,6 +1133,7 @@ export function QuotationProdDetailModal({
                       }
                       onChange={setOffsetSpec}
                       keepSavedPrice={editMode}
+                      currentUnitCents={Number(watch('items.0.unitCost') || 0)}
                       onSuggestedPrice={(totalCents, quantity) => {
                         // Só no item simples por unidade: o valor por
                         // unidade é o total do trabalho pela tiragem

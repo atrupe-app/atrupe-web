@@ -73,7 +73,11 @@ export function CutPlanButton({ quotationId }: { quotationId?: string }) {
   if (!quotationId || !hasFeature(FEATURES.PRODUCTS.PRODUCT_COMPOSITION)) {
     return null
   }
-  const items = data?.items ?? []
+  // Só as listas: um corpo de outro formato não derruba a janela
+  const items = (Array.isArray(data?.items) ? data.items : []).map((item) => ({
+    ...item,
+    pieces: Array.isArray(item.pieces) ? item.pieces : [],
+  }))
 
   return (
     <>

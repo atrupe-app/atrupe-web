@@ -26,7 +26,9 @@ export function CategorySuggestionHint({ type, partyField }: Props) {
     String(watch('description') ?? '').trim(),
     600,
   )
-  const partyId = String(watch(partyField) ?? '')
+  // O campo do cliente ou fornecedor guarda { value, label } no formulário
+  const party = watch(partyField) as string | { value?: string } | null
+  const partyId = typeof party === 'string' ? party : String(party?.value ?? '')
   const natureId = String(watch('natureId') ?? '')
   const subCategoryId = String(watch('subCategoryId') ?? '')
   const filled = useRef<string | null>(null)

@@ -169,14 +169,20 @@ export function Conciliation() {
     await refresh()
   }
 
-  const lines = view?.lines || []
-  const systemOnly = view?.systemOnly || []
+  const lines = Array.isArray(view?.lines) ? view.lines : []
+  const systemOnly = Array.isArray(view?.systemOnly) ? view.systemOnly : []
   const pending = lines.filter((line) => line.status === 'UNMATCHED').length
   const suggested = lines.filter((line) => line.status === 'SUGGESTED').length
   const [confirmingAll, setConfirmingAll] = useState(false)
   const confirmAll = async () => {
     setConfirmingAll(true)
-    const res = await confirmAllLines(accountId)
+    // Só as sugestões que estão na tela: as de outros períodos ficam
+    const res = await confirmAllLines(
+      accountId,
+      lines
+        .filter((line) => line.status === 'SUGGESTED')
+        .map((line) => line.id),
+    )
     setConfirmingAll(false)
     if (!res.success) return toast.error(res.message)
     toast.success(res.message)

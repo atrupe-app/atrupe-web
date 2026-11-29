@@ -36,11 +36,22 @@ export type SaveRentalSettings = {
   variations?: { id: string; days: number | null }[]
 }
 
+// As variações sempre como lista: um corpo de outro formato não derruba o
+// cadastro do produto
+const settingsOf = (data: unknown): RentalSettings | null => {
+  if (!data || typeof data !== 'object') return null
+  const settings = data as RentalSettings
+  return {
+    ...settings,
+    variations: Array.isArray(settings.variations) ? settings.variations : [],
+  }
+}
+
 export const getRentalSettings = async (productId: string) => {
   const res = await getItem({ route: `/product/${productId}/rental-settings` })
   return {
     success: res.success,
-    data: res.success ? (res.data as RentalSettings) : null,
+    data: res.success ? settingsOf(res.data) : null,
     message: res.message,
   }
 }
@@ -55,7 +66,7 @@ export const saveRentalSettings = async (
   })
   return {
     success: res.success,
-    data: res.success ? (res.data as RentalSettings) : null,
+    data: res.success ? settingsOf(res.data) : null,
     message: res.message,
   }
 }
@@ -107,9 +118,21 @@ export const getRentalAvailability = async (
     route: `/product/${productId}/rental-availability`,
     data: body,
   })
+  const raw = res.success ? (res.data as RentalAvailability | null) : null
   return {
     success: res.success,
-    data: res.success ? (res.data as RentalAvailability) : null,
+    // As listas sempre como lista: um corpo de outro formato não derruba o
+    // painel do período
+    data:
+      raw && typeof raw === 'object'
+        ? {
+            ...raw,
+            conflicts: Array.isArray(raw.conflicts) ? raw.conflicts : [],
+            reservations: Array.isArray(raw.reservations)
+              ? raw.reservations
+              : [],
+          }
+        : null,
     message: res.message,
   }
 }
@@ -128,7 +151,11 @@ const modelsOf = (res: {
   message?: string
 }) => ({
   success: res.success,
-  data: res.success ? (res.data?.data ?? []) : [],
+  // Só a lista: um corpo de outro formato não derruba a tela
+  data:
+    res.success && Array.isArray(res.data?.data)
+      ? (res.data?.data as ContractModel[])
+      : [],
   message: res.message ?? '',
 })
 
@@ -173,7 +200,10 @@ export const getOngoingRentals = async () => {
   const res = await getItem({ route: '/rental/ongoing' })
   return {
     success: res.success,
-    data: res.success ? ((res.data?.data ?? []) as OngoingRental[]) : [],
+    data:
+      res.success && Array.isArray(res.data?.data)
+        ? (res.data.data as OngoingRental[])
+        : [],
     message: res.message,
   }
 }

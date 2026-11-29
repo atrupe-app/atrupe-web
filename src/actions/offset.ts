@@ -68,6 +68,8 @@ export type OffsetPlan = {
   viable: OffsetResult[]
   unfit: { id: string; name: string }[]
   warnings: string[]
+  // O papel sem custo no cadastro: o preço sugerido não inclui o papel
+  paperCostMissing?: boolean
 }
 
 const rows = (res: {
@@ -76,7 +78,11 @@ const rows = (res: {
   message?: string
 }) => ({
   success: res.success,
-  data: res.success ? (res.data?.data ?? []) : [],
+  // Só a lista: um corpo de outro formato não derruba o cartão
+  data:
+    res.success && Array.isArray(res.data?.data)
+      ? (res.data?.data as OffsetMachineRow[])
+      : [],
   message: res.message ?? '',
 })
 
@@ -108,9 +114,20 @@ export const getOffsetPlan = async (
     route: `/product/${productId}/offset-plan`,
     data: body,
   })
+  const raw = res.success ? (res.data as OffsetPlan | null) : null
   return {
     success: res.success,
-    data: res.success ? (res.data as OffsetPlan) : null,
+    // As listas sempre como lista: um corpo de outro formato não derruba o
+    // painel do item
+    data:
+      raw && typeof raw === 'object'
+        ? {
+            ...raw,
+            viable: Array.isArray(raw.viable) ? raw.viable : [],
+            unfit: Array.isArray(raw.unfit) ? raw.unfit : [],
+            warnings: Array.isArray(raw.warnings) ? raw.warnings : [],
+          }
+        : null,
     message: (res.message as string) ?? '',
   }
 }

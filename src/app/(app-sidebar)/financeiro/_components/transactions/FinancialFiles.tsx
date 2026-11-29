@@ -56,7 +56,7 @@ export function FinancialFiles({
   const load = useCallback(async () => {
     const res = await fetchFinancialFiles(token, type, entryId)
     if (res) {
-      setFiles(res.files)
+      setFiles(Array.isArray(res.files) ? res.files : [])
       setStorage(res.storage)
     }
     setLoaded(true)

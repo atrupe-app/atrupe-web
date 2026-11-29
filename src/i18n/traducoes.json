@@ -22442,5 +22442,13 @@
   "9ebda4a0e3": {
     "es": "El precio sugerido entra solo en el valor del ítem. Puede cambiar el valor después.",
     "en": "The suggested price is applied to the item automatically. You can change the amount afterwards."
+  },
+  "b066f4dd0a": {
+    "es": "El precio sugerido entra solo en el valor del ítem hasta que usted escriba otro valor. Después de eso, use el botón para traer el sugerido.",
+    "en": "The suggested price goes into the item value automatically until you type another value. After that, use the button to bring in the suggested one."
+  },
+  "588a15f1c7": {
+    "es": "Usar el precio sugerido ({suggested})",
+    "en": "Use the suggested price ({suggested})"
   }
 }

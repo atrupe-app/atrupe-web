@@ -64,7 +64,9 @@ function TaskMaterialUse({
   })
   const [values, setValues] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState<string | null>(null)
-  const materials = data?.data?.materials ?? []
+  const materials = Array.isArray(data?.data?.materials)
+    ? data.data.materials
+    : []
   if (!materials.length) return null
 
   const save = async (key: string) => {
@@ -134,7 +136,8 @@ function TaskMaterialUse({
                 }
                 onClick={() => save(item.key)}
               >
-                Apontar
+                {/* O valor é o total da etapa: apontar de novo corrige */}
+                {item.reported ? 'Corrigir' : 'Apontar'}
               </Button>
             </div>
           </li>

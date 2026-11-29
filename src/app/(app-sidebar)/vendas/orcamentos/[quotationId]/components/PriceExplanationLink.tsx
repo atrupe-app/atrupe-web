@@ -136,7 +136,8 @@ export function PriceExplanationLink({ itemId }: { itemId: string }) {
                       : `${explanation.diff > 0 ? 'Subiu' : 'Baixou'} ${formatCurrencyToBrl(Math.abs(explanation.diff))}: de ${formatCurrencyToBrl(explanation.from)} para ${formatCurrencyToBrl(explanation.to)}.`}
                   </p>
                 )}
-                {explanation.changes.length ? (
+                {Array.isArray(explanation.changes) &&
+                explanation.changes.length ? (
                   <ul className="list-disc space-y-1 pl-5 text-gray-800">
                     {explanation.changes.slice(0, 8).map((change, index) => (
                       <li key={index}>

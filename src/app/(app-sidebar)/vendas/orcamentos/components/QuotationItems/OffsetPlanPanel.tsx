@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
 
 import { InfoHint } from '@/components/common/InfoHint'
+import { Button } from '@/components/ui/button'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { Switch } from '@/components/ui/switch'
 import { getOffsetPlan, type OffsetResult } from '@/actions/offset'
@@ -36,8 +37,11 @@ interface Props {
   // O preço sugerido da máquina escolhida entra sozinho no item (Maicol,
   // 28/11/2026): vai o total e a tiragem em que ele foi calculado
   onSuggestedPrice?: (totalCents: number, quantity: number) => void
-  // Na edição, o preço gravado fica até o vendedor mudar o trabalho
+  // Na edição, o preço gravado fica: o sugerido vira um botão
   keepSavedPrice?: boolean
+  // O valor por unidade que está no item agora: o vendedor que digitou o
+  // preço não o perde para o sugerido
+  currentUnitCents?: number
 }
 
 const COLORS = [
@@ -96,13 +100,16 @@ export function OffsetPlanPanel({
   onChange,
   onSuggestedPrice,
   keepSavedPrice,
+  currentUnitCents,
 }: Props) {
   const [front, setFront] = useState(initialSpec?.frontColors ?? 4)
   const [back, setBack] = useState(initialSpec?.backColors ?? 4)
   const [turn, setTurn] = useState<'AUTO' | 'NO'>(
     initialSpec?.workAndTurn ?? 'AUTO',
   )
-  const [touched, setTouched] = useState(false)
+  // O item novo grava as cores do cálculo já na abertura: o preço sai em
+  // 4x4 e a O.S. precisa saber disso. Na edição, vai o que o vendedor mudar
+  const [touched, setTouched] = useState(!initialSpec)
 
   // Só vai o que o vendedor mudou
   useEffect(() => {
@@ -130,18 +137,38 @@ export function OffsetPlanPanel({
   const { data: res, isPlaceholderData } = useQuery({
     enabled: !!productId && quantity > 0,
     placeholderData: keepPreviousData,
+    // Voltar à janela não troca o preço do item
+    refetchOnWindowFocus: false,
     queryKey: ['offset-plan', productId, body],
     queryFn: () => getOffsetPlan(productId as string, body),
   })
   const plan = res?.data
   const suggested = plan?.viable?.[0]?.suggestedCents
-  const firstPrice = useRef(true)
+  const paperMissing = plan?.paperCostMissing === true
+  // O preço entra sozinho até o vendedor digitar o dele; na edição, o
+  // gravado fica e o sugerido vira um botão
+  const [manual, setManual] = useState(!!keepSavedPrice)
+  const lastApplied = useRef<number | null>(null)
+  useEffect(() => {
+    if (
+      lastApplied.current !== null &&
+      typeof currentUnitCents === 'number' &&
+      Math.abs(currentUnitCents - lastApplied.current) > 0.5
+    ) {
+      setManual(true)
+    }
+  }, [currentUnitCents])
+  const apply = () => {
+    if (typeof suggested !== 'number' || !(body.quantity > 0)) return
+    onSuggestedPrice?.(suggested, body.quantity)
+    lastApplied.current = suggested / body.quantity
+  }
   useEffect(() => {
     if (isPlaceholderData || typeof suggested !== 'number' || suggested <= 0)
       return
-    const skip = firstPrice.current && keepSavedPrice
-    firstPrice.current = false
-    if (!skip) onSuggestedPrice?.(suggested, body.quantity)
+    // Sem o custo do papel, o sugerido sai baixo: só pelo botão
+    if (manual || paperMissing) return
+    apply()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [suggested, isPlaceholderData])
   // Sem a offset ligada ou sem o recurso no plano, o painel não aparece
@@ -164,8 +191,8 @@ export function OffsetPlanPanel({
             usam o mesmo jogo de chapas.
           </p>
           <p>
-            O preço sugerido entra sozinho no valor do item. Você pode alterar o
-            valor depois.
+            O preço sugerido entra sozinho no valor do item até você digitar
+            outro valor. Depois disso, use o botão para trazer o sugerido.
           </p>
         </InfoHint>
       </div>
@@ -225,6 +252,13 @@ export function OffsetPlanPanel({
               />
             ))}
           </ul>
+          {(manual || paperMissing) &&
+          typeof suggested === 'number' &&
+          suggested > 0 ? (
+            <Button type="button" variant="neutralOutline" onClick={apply}>
+              Usar o preço sugerido ({formatCurrencyToBrl(suggested)})
+            </Button>
+          ) : null}
         </>
       ) : null}
 

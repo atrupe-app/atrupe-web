@@ -105,16 +105,25 @@ const lineAction = async (
 }
 
 export const confirmLine = async (id: string) => lineAction(id, 'confirm')
-// Confirma de uma vez todas as sugestões da conta (AC-3)
-export const confirmAllLines = async (bankAccountId: string) => {
+// Confirma de uma vez as sugestões que estão na tela (AC-3)
+export const confirmAllLines = async (
+  bankAccountId: string,
+  lineIds: string[],
+) => {
+  if (!lineIds.length) {
+    return fail(
+      'Nenhuma sugestão na tela',
+      null as { confirmed: number } | null,
+    )
+  }
   const res: ApiResult = await createItemNew({
     route: '/financial/conciliation/confirm-all',
-    data: { bankAccountId },
+    data: { bankAccountId, lineIds: lineIds.slice(0, 500) },
   })
   if (!res.success) {
     return fail(res.message, null as { confirmed: number } | null)
   }
-  const failed = (res.data?.failed ?? []).length as number
+  const failed = Array.isArray(res.data?.failed) ? res.data.failed.length : 0
   return {
     success: true,
     data: { confirmed: res.data?.confirmed as number },
