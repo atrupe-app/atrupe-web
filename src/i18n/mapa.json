@@ -21053,26 +21053,6 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step5.tsx:75 (jsx)"
   ]
  },
- "configuracoes.empresaESistema.folhasDeAcertoPorChapa": {
-  "pt": "Folhas de acerto por chapa",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:86 (propriedade:label)",
-   "src/app/sandbox/offset/components/OffsetMachines.tsx:179 (atributo:label)"
-  ]
- },
- "configuracoes.empresaESistema.folhasPorHora": {
-  "pt": "Folhas por hora",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:88 (propriedade:label)",
-   "src/app/sandbox/offset/components/OffsetMachines.tsx:189 (atributo:label)"
-  ]
- },
  "configuracoes.empresaESistema.free": {
   "pt": "Livre · {valor}",
   "vars": [
@@ -21107,16 +21087,6 @@
   "pt": "GO – Goiás",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step2/index.tsx:35 (propriedade:label)"
-  ]
- },
- "configuracoes.empresaESistema.graficaOffset": {
-  "pt": "Gráfica offset",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/BusinessLinesDialog.tsx:63 (propriedade:title)",
-   "src/app/sandbox/offset/page.tsx:46 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.gripperMm": {
@@ -21400,6 +21370,16 @@
   "pt": "Folhas de acerto por trabalho",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/BusinessLinesDialog.tsx:218 (jsx)"
+  ]
+ },
+ "configuracoes.empresaESistema.makeReadySheetsPerPlate": {
+  "pt": "Folhas de acerto por chapa",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:86 (propriedade:label)",
+   "src/app/sandbox/offset/components/OffsetMachines.tsx:179 (atributo:label)"
   ]
  },
  "configuracoes.empresaESistema.manageIssuer": {
@@ -21855,6 +21835,16 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:160 (jsx)"
   ]
  },
+ "configuracoes.empresaESistema.offsetPrinting": {
+  "pt": "Gráfica offset",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/BusinessLinesDialog.tsx:63 (propriedade:title)",
+   "src/app/sandbox/offset/page.tsx:46 (jsx)"
+  ]
+ },
  "configuracoes.empresaESistema.offsetPrintingRunLengthColors": {
   "pt": "Impressão offset: tiragem, cores, chapas e tira e retira. Libera as máquinas offset e o cálculo do trabalho no orçamento, com a escolha da máquina de menor custo.",
   "usos": [
@@ -22129,16 +22119,6 @@
   "pt": "PR – Paraná",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step2/index.tsx:42 (propriedade:label)"
-  ]
- },
- "configuracoes.empresaESistema.preparoPorChapaMin": {
-  "pt": "Preparo por chapa (min)",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:87 (propriedade:label)",
-   "src/app/sandbox/offset/components/OffsetMachines.tsx:184 (atributo:label)"
   ]
  },
  "configuracoes.empresaESistema.pressCostPerHourR": {
@@ -22675,10 +22655,30 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step5.tsx:74 (jsx)"
   ]
  },
+ "configuracoes.empresaESistema.setupPerPlateMin": {
+  "pt": "Preparo por chapa (min)",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:87 (propriedade:label)",
+   "src/app/sandbox/offset/components/OffsetMachines.tsx:184 (atributo:label)"
+  ]
+ },
  "configuracoes.empresaESistema.sheetPrintingBusinessCardsFlyers": {
   "pt": "Impressão em folha: cartão de visita, panfleto, impressão A4. Libera o cadastro de Papéis e o tipo Gráfica no produto, com papel, sangria, folhas de acerto e a contagem de folhas.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/BusinessLinesDialog.tsx:57 (propriedade:description)"
+  ]
+ },
+ "configuracoes.empresaESistema.sheetsPerHour": {
+  "pt": "Folhas por hora",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/OffsetMachinesDialog.tsx:88 (propriedade:label)",
+   "src/app/sandbox/offset/components/OffsetMachines.tsx:189 (atributo:label)"
   ]
  },
  "configuracoes.empresaESistema.showInProductionSteps": {
@@ -31295,7 +31295,7 @@
  "configuracoes.produtos.costNotCharged": {
   "pt": "Custo sem cobrança:",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/ChargeCosts.tsx:123 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/ChargeCosts.tsx:125 (jsx)"
   ]
  },
  "configuracoes.produtos.costOf": {
@@ -31970,7 +31970,7 @@
  "configuracoes.produtos.from1StepThatIs": {
   "pt": ", de 1 etapa que não está ligada a nenhuma cobrança.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/ChargeCosts.tsx:126 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/ChargeCosts.tsx:128 (jsx)"
   ]
  },
  "configuracoes.produtos.fromQuantity": {
@@ -31985,7 +31985,7 @@
    "stages"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/ChargeCosts.tsx:127 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/ChargeCosts.tsx:129 (jsx)"
   ]
  },
  "configuracoes.produtos.fromTheList": {
@@ -32215,7 +32215,7 @@
  "configuracoes.produtos.itIsPartOfThe": {
   "pt": "Entra no custo do produto e não vai para o preço de nenhuma linha.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/ChargeCosts.tsx:128 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/ChargeCosts.tsx:130 (jsx)"
   ]
  },
  "configuracoes.produtos.itIsPartOfThe2": {
@@ -62142,6 +62142,16 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:309 (jsx)"
   ]
  },
+ "vendas.orcamentos.colorsFrontBack": {
+  "pt": "Cores (frente × verso)",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:176 (atributo:label)",
+   "src/app/sandbox/offset/components/OffsetItem.tsx:168 (jsx)"
+  ]
+ },
  "vendas.orcamentos.comEnderecoEm": {
   "pt": ", com endereço em {null}",
   "vars": [
@@ -62215,16 +62225,6 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:209 (frase)"
-  ]
- },
- "vendas.orcamentos.coresFrenteVerso": {
-  "pt": "Cores (frente × verso)",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:176 (atributo:label)",
-   "src/app/sandbox/offset/components/OffsetItem.tsx:168 (jsx)"
   ]
  },
  "vendas.orcamentos.costAndMargin": {
@@ -65080,16 +65080,6 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1008 (jsx)"
   ]
  },
- "vendas.orcamentos.tiraERetira": {
-  "pt": "· tira e retira",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:83 (jsx)",
-   "src/app/sandbox/offset/components/OffsetItem.tsx:480 (jsx)"
-  ]
- },
  "vendas.orcamentos.toBeDefined": {
   "pt": "A definir",
   "usos": [
@@ -65451,6 +65441,16 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Values/index.tsx:311 (jsx)"
+  ]
+ },
+ "vendas.orcamentos.workAndTurn": {
+  "pt": "· tira e retira",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:83 (jsx)",
+   "src/app/sandbox/offset/components/OffsetItem.tsx:480 (jsx)"
   ]
  },
  "vendas.orcamentos.writeTheTechnicalDescriptionOf": {

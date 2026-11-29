@@ -22518,5 +22518,29 @@
   "190f809b9a": {
     "es": "Entra en el costo del producto y no va al precio de ninguna línea.",
     "en": "It is part of the product cost and does not go into the price of any line."
+  },
+  "8b6bfa1db6": {
+    "es": "Imprenta offset",
+    "en": "Offset printing"
+  },
+  "bf35d8bea6": {
+    "es": "Hojas de arranque por plancha",
+    "en": "Make-ready sheets per plate"
+  },
+  "9a4f9056d9": {
+    "es": "Preparación por plancha (min)",
+    "en": "Setup per plate (min)"
+  },
+  "af39fe4244": {
+    "es": "Hojas por hora",
+    "en": "Sheets per hour"
+  },
+  "b7e0cea9b3": {
+    "es": "· tira y retira",
+    "en": "· work-and-turn"
+  },
+  "730dbbcc6d": {
+    "es": "Colores (frente × dorso)",
+    "en": "Colors (front × back)"
   }
 }
