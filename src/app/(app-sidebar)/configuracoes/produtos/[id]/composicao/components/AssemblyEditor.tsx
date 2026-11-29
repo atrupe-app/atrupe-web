@@ -422,6 +422,11 @@ function AssemblyEditorBody({
 
   // A medida da simulação é da tela; a medida padrão só muda ao salvar
   const [measure, setMeasure] = useState<AssemblyMeasure>()
+  // A quantidade simulada das cobranças que não são a principal (4 h de
+  // instalação): só simula, não grava
+  const [chargeAmounts, setChargeAmounts] = useState<{
+    [chargeId: string]: number
+  }>({})
   const [dialog, setDialog] = useState<Dialog>(null)
   // A etapa escolhida no fluxo: o detalhe dela (recursos, tempo) aparece
   // embaixo do desenho (FL-5, FL-8)
@@ -483,8 +488,16 @@ function AssemblyEditorBody({
   const { data, isLoading } = useQuery({
     // Espera o cadastro chegar, para a primeira composição já nascer dele
     enabled: !isCatalogId || catalogFetched,
-    queryKey: ['assembly', productId, measure, variationId, seed],
-    queryFn: () => getAssembly({ productId, measure, variationId, seed }),
+    queryKey: [
+      'assembly',
+      productId,
+      measure,
+      variationId,
+      seed,
+      chargeAmounts,
+    ],
+    queryFn: () =>
+      getAssembly({ productId, measure, variationId, seed, chargeAmounts }),
     placeholderData: keepPreviousData,
   })
   const { data: resourcesRes } = useQuery({
@@ -700,6 +713,16 @@ function AssemblyEditorBody({
   // etapa diz qual delas a paga, e o custo e o sugerido são de cada linha.
   // A variação segue com o preço único dela
   const manyCharges = !inVariation && assembly.charges.length > 1
+  // O preço do produto na medida simulada é a soma do que cada linha cobra
+  const chargesPrice = assembly.charges.reduce(
+    (sum, charge) => sum + (charge.priceForMeasure ?? 0),
+    0,
+  )
+  const chargesMargin =
+    chargesPrice && assembly.cost
+      ? Math.round(((chargesPrice - assembly.cost) / chargesPrice) * 1000) / 10
+      : null
+  const simulatedMargin = manyCharges ? chargesMargin : assembly.margin
   const adoptChargeSuggested = (charge: ChargeLine) =>
     run(
       adoptSuggestedPrice({ productId, chargeItemId: charge.id }),
@@ -2208,33 +2231,99 @@ function AssemblyEditorBody({
           description="Confira custo, preço e margem numa medida. Não grava nada: o padrão do produto só muda com “Salvar como padrão”."
           measure={measure}
           onMeasureChange={setMeasure}
+          measureLabel={
+            manyCharges
+              ? assembly.charges.find((charge) => charge.main)?.name
+              : undefined
+          }
+          afterMeasure={
+            manyCharges ? (
+              <>
+                <div className="grid grid-cols-3 gap-3">
+                  {assembly.charges
+                    .filter((charge) => !charge.main)
+                    .map((charge) => (
+                      <div key={charge.id} className="space-y-2">
+                        <Label htmlFor={`charge-${charge.id}`}>
+                          {charge.name} ({unitSymbol[charge.unitKind]})
+                        </Label>
+                        <Input
+                          id={`charge-${charge.id}`}
+                          type="number"
+                          min={0}
+                          step="0.01"
+                          value={chargeAmounts[charge.id] ?? charge.amount}
+                          onChange={(event) =>
+                            setChargeAmounts({
+                              ...chargeAmounts,
+                              [charge.id]: Number(event.target.value) || 0,
+                            })
+                          }
+                        />
+                      </div>
+                    ))}
+                </div>
+                {assembly.blocks.length > 0 && assembly.cost > 0 && (
+                  <PermissionGate permissions={['values:values:view']}>
+                    <ChargeCosts
+                      charges={assembly.charges}
+                      unassigned={assembly.unassigned}
+                      onAdopt={adoptChargeSuggested}
+                      canEdit={EDIT}
+                    />
+                  </PermissionGate>
+                )}
+              </>
+            ) : undefined
+          }
           emptyText="Os valores aparecem quando houver etapa com custo."
           results={
-            assembly.blocks.length > 0 && assembly.cost > 0
+            manyCharges && assembly.blocks.length > 0 && assembly.cost > 0
               ? [
+                  // Com mais de uma cobrança, o preço é a soma das linhas, e
+                  // o sugerido é o de cada uma, no quadro acima
                   { label: 'Custo', value: money(assembly.cost) },
                   {
                     label: 'Preço de venda',
-                    value: money(assembly.priceForMeasure),
-                  },
-                  {
-                    label: `Sugerido · por ${unitSymbol[assembly.unitKind]}`,
-                    value: money(assembly.suggestedUnitPrice),
-                    help: `${money(assembly.suggestedPrice)} nesta medida · soma do preço de venda de cada recurso`,
+                    value: money(chargesPrice),
                   },
                   {
                     label: 'Margem',
                     value:
-                      assembly.margin === null
+                      chargesMargin === null
                         ? '-'
-                        : `${num(assembly.margin, 1)}%`,
+                        : `${num(chargesMargin, 1)}%`,
                     tone:
-                      assembly.margin !== null && assembly.margin < 0
+                      chargesMargin !== null && chargesMargin < 0
                         ? 'error'
                         : 'default',
                   },
                 ]
-              : []
+              : assembly.blocks.length > 0 && assembly.cost > 0
+                ? [
+                    { label: 'Custo', value: money(assembly.cost) },
+                    {
+                      label: 'Preço de venda',
+                      value: money(assembly.priceForMeasure),
+                    },
+                    {
+                      label: `Sugerido · por ${unitSymbol[assembly.unitKind]}`,
+                      value: money(assembly.suggestedUnitPrice),
+                      help: `${money(assembly.suggestedPrice)} nesta medida · soma do preço de venda de cada recurso`,
+                    },
+                    {
+                      label: 'Margem',
+                      value:
+                        assembly.margin === null
+                          ? '-'
+                          : `${num(assembly.margin, 1)}%`,
+                      tone:
+                        assembly.margin !== null && assembly.margin < 0
+                          ? 'error'
+                          : 'default',
+                    },
+                  ]
+                : []
           }
           footer={
             measureChanged ||
@@ -2243,7 +2332,7 @@ function AssemblyEditorBody({
                 <p className="text-sm text-gray">
                   {measureChanged
                     ? `Simulando ${num(measure.quantity)} × ${num(measure.width)} × ${num(measure.height)} m. O padrão é ${num(saved.quantity)} × ${num(saved.width)} × ${num(saved.height)} m.`
-                    : assembly.margin !== null && assembly.margin < 0
+                    : simulatedMargin !== null && simulatedMargin < 0
                       ? 'Nesta medida, o produto está sendo vendido abaixo do custo.'
                       : 'Ter custo não muda o valor de venda: usar o sugerido é uma decisão sua.'}
                 </p>

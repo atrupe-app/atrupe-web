@@ -230,7 +230,10 @@ type ApiAssembly = {
   cost?: number
   // Sem a permissão de ver valores, as linhas chegam sem custo e sugerido
   charges?: (Partial<ChargeLine> &
-    Pick<ChargeLine, 'id' | 'name' | 'unitKind' | 'amount' | 'stages'>)[]
+    Pick<
+      ChargeLine,
+      'id' | 'name' | 'unitKind' | 'main' | 'amount' | 'stages'
+    >)[]
   unassigned?: { stages: number; cost?: number; sale?: number }
   suggestedPrice?: number
   saleAmount: number
@@ -435,9 +438,12 @@ const toAssembly = (hostId: string, api: ApiAssembly): ComputedAssembly => ({
 export const getAssembly = async ({
   productId,
   measure,
+  chargeAmounts,
 }: {
   productId: string
   measure?: AssemblyMeasure
+  // A quantidade simulada das outras cobranças, por id (4 h, 20 un)
+  chargeAmounts?: { [chargeId: string]: number }
   // A variação de preço (PV-2) e a semente do cadastro eram do exemplo: a
   // API lê o cadastro e a variação com composição vem pela aba
   variationId?: string | null
@@ -452,6 +458,10 @@ export const getAssembly = async ({
     params.width = String(toMm(measure.width))
     params.height = String(toMm(measure.height))
   }
+  const charges = Object.entries(chargeAmounts ?? {})
+    .filter(([, amount]) => amount > 0)
+    .map(([id, amount]) => `${id}:${amount}`)
+  if (charges.length) params.charges = charges.join(',')
   const res: ApiResult = await getItem({
     route: `${host.base}/assembly`,
     params,

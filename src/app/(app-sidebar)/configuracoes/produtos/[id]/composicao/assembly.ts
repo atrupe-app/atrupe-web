@@ -421,6 +421,8 @@ export type ChargeLine = {
   id: string
   name: string
   unitKind: UnitKind
+  // A principal: a medida da composição é a dela
+  main: boolean
   unitPrice: number | null
   amount: number
   stages: number

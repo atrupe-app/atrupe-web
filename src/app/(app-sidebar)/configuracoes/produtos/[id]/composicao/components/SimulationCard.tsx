@@ -52,6 +52,8 @@ interface Props {
   // Sem etapa com custo não há o que comparar: a frase que fica no lugar
   emptyText?: string
   children?: ReactNode
+  // O que vem logo abaixo da medida: a quantidade das outras cobranças
+  afterMeasure?: ReactNode
   footer?: ReactNode
   className?: string
   // Prefixo dos ids dos campos, para o produto e o processo coexistirem
@@ -76,6 +78,7 @@ export function SimulationCard({
   results,
   emptyText,
   children,
+  afterMeasure,
   footer,
   className,
   idPrefix = 'sim',
@@ -131,6 +134,7 @@ export function SimulationCard({
             ))}
           </div>
         </div>
+        {afterMeasure}
         <PermissionGate permissions={['values:values:view']}>
           {results.length ? (
             // Cada valor com largura mínima: na coluna estreita desce para a
