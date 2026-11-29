@@ -32,6 +32,7 @@ import {
   TextField,
   Toggle,
 } from './primitives'
+import { detalheDoAchado } from './estadoDaMeta'
 
 const api = supportApi()
 
@@ -83,7 +84,7 @@ function Achados({ itens }: { itens: WhatsappStatus['findings'] }) {
     <Stack gap={8}>
       {itens.map((item) => (
         <Text key={item.code}>
-          {item.detail} {item.fix}
+          {detalheDoAchado(item)} {item.fix}
         </Text>
       ))}
     </Stack>
