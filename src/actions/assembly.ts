@@ -401,7 +401,8 @@ const toAssembly = (hostId: string, api: ApiAssembly): ComputedAssembly => ({
     ...(processId ? { processId } : {}),
   })),
   cost: api.cost ?? 0,
-  charges: (api.charges ?? []).map((charge) => ({
+  // A API de mentira da fronteira responde objeto em toda rota
+  charges: (Array.isArray(api.charges) ? api.charges : []).map((charge) => ({
     ...charge,
     unitPrice: charge.unitPrice ?? null,
     cost: charge.cost ?? 0,
