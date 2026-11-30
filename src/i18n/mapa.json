@@ -16003,7 +16003,7 @@
  "comum.geral.delivery": {
   "pt": "Entrega",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:203 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:211 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:89 (propriedade:label)",
    "src/app/(app-sidebar)/producao/projetos/[id]/components/ProjectDetail.tsx:292 (jsx)",
    "src/app/(app-sidebar)/producao/projetos/components/Projects.tsx:165 (jsx)",
@@ -17574,7 +17574,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:174 (propriedade:label)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:214 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:222 (jsx)",
    "src/app/sandbox/icones/page.tsx:112 (jsx)"
   ]
  },
@@ -49028,7 +49028,7 @@
  "producao.agendaDeEntrega.noWorkInProgressTo": {
   "pt": "Nenhum trabalho em andamento para mostrar no quadro.",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:134 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:142 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.ofSteps": {
@@ -49038,13 +49038,13 @@
    "total"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:205 (frase)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:213 (frase)"
   ]
  },
  "producao.agendaDeEntrega.onHold": {
   "pt": "Com pendência",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:219 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:227 (jsx)",
    "src/consts/productionManager.ts:64 (propriedade:text)"
   ]
  },
@@ -49060,7 +49060,7 @@
  "producao.agendaDeEntrega.readyToDeliver": {
   "pt": "Pronto para entregar",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:150 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:158 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.removeFromTheOrder": {
@@ -49170,7 +49170,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:195 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:203 (atributo:tooltip)"
   ]
  },
  "producao.agendaDeEntrega.texto1OrderSelected": {

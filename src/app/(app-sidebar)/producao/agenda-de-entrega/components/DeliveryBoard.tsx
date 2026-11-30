@@ -67,8 +67,16 @@ export function DeliveryBoard({ searchParams }: SearchParamsType) {
   const canChangeStageStatus = hasFeature(
     FEATURES.PRODUCTS.DELIVERY_STAGE_STATUS_CHANGE,
   )
-  // O quadro mostra o que está em andamento, de uma vez (até 200 ordens)
-  const filters = { ...searchParams, status: '', page: '1', limit: '200' }
+  // O quadro mostra o que está em andamento, de uma vez (até 200 ordens).
+  // "ver" só escolhe entre lista e quadro na tela: vai vazio para não seguir
+  // à API, que recusa o parâmetro que não conhece e devolve a agenda vazia
+  const filters = {
+    ...searchParams,
+    ver: '',
+    status: '',
+    page: '1',
+    limit: '200',
+  }
   const { data, isLoading } = useQuery({
     // A mesma chave da lista: a troca de etapa atualiza os dois
     queryKey: ['delivery-schedule-list', 'board', searchParams],
