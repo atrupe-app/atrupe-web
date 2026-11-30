@@ -77,7 +77,10 @@ export function NewClientModal({
     queryKey: ['client', clientId],
     queryFn: () => handleGetClient(clientId ?? ''),
   })
-  const { data: paymentConditions } = useQuery({
+  // O limite de crédito padrão chega depois de a janela abrir. Enquanto não
+  // chega, a aba "Limite de crédito" fica sem os valores e a validação a
+  // recusa: por isso o "Cadastrar" espera por ele (30/11/2026)
+  const { data: paymentConditions, isLoading: loadingCreditLimit } = useQuery({
     staleTime: Infinity,
     queryKey: ['credit-limit'],
     queryFn: () =>
@@ -398,18 +401,11 @@ export function NewClientModal({
             <Button
               type="submit"
               form="new-client-form-abc"
-              disabled={isSubmitting}
+              disabled={
+                isSubmitting ||
+                (hasFinancialModule('credit_limit') && loadingCreditLimit)
+              }
               isLoading={isSubmitting}
-              onClick={() => {
-                // TODO : corrigir e remover este workaround para o erro de não submitar se não abrir tab limite de crédito
-                if (hasFinancialModule('credit_limit')) {
-                  form.trigger('creditLimit')
-                  const errors = form.formState.errors
-                  if (errors) {
-                    setActiveTab('creditLimit')
-                  }
-                }
-              }}
             >
               {editMode ? 'Salvar' : 'Cadastrar cliente'}
             </Button>
