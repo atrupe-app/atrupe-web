@@ -4,10 +4,12 @@
 // própria: o produto tem um período (dias) e o valor é o preço de venda dele.
 // Com variações, cada variação é um período (Diária, Bissemana, Mês), como P,
 // M e G, e os dias ficam em cada uma. O bem único não aluga o mesmo período
-// duas vezes. Os dados do ponto entram na proposta e no contrato. Grava por
-// ação (botão Salvar), depois que o produto existe.
+// duas vezes. Os dados do ponto entram na proposta e no contrato. No produto
+// que já existe, grava por ação (botão Salvar). No cadastro novo (Lista Lite
+// 30/11/2026, item 3), o bloco já aparece e o que foi preenchido é gravado
+// junto com o produto, como as variações.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
@@ -20,6 +22,7 @@ import { Switch } from '@/components/ui/switch'
 import {
   getRentalSettings,
   saveRentalSettings,
+  type RentalSettings,
   type RentalSpot,
 } from '@/actions/rental'
 
@@ -37,7 +40,29 @@ const daysOrNull = (value: string) => {
   return value.trim() === '' || !Number.isFinite(days) || days < 1 ? null : days
 }
 
-export function ProductRentalSettings({ productId }: { productId: string }) {
+// O que o cadastro novo guarda até o produto existir. Os dias de cada
+// variação vão pelo nome: a variação ainda não tem id
+export type PendingRental = {
+  days: number | null
+  single: boolean
+  spot: RentalSpot
+  variationDays: { name: string; days: number | null }[]
+}
+
+type Props = {
+  // Nulo no cadastro novo: fica na tela e é gravado depois que o produto
+  // existe
+  productId: string | null
+  // As variações digitadas no cadastro novo
+  pendingVariations?: { name: string }[]
+  onLocalChange?: (rental: PendingRental) => void
+}
+
+export function ProductRentalSettings({
+  productId,
+  pendingVariations,
+  onLocalChange,
+}: Props) {
   const queryClient = useQueryClient()
   // As variações são gravadas por outra ação: a lista daqui acompanha a delas
   const { data: variationsData } = useQuery<unknown>({
@@ -46,9 +71,33 @@ export function ProductRentalSettings({ productId }: { productId: string }) {
   })
   const { data, isLoading, refetch } = useQuery({
     queryKey: ['rental-settings', productId],
-    queryFn: () => getRentalSettings(productId),
+    queryFn: () => getRentalSettings(productId as string),
+    enabled: !!productId,
   })
-  const settings = data?.data
+  const pendingNames = Array.from(
+    new Set(
+      (pendingVariations ?? [])
+        .map((variation) => variation.name.trim())
+        .filter(Boolean),
+    ),
+  ).join('\n')
+  // No cadastro novo não há o que ler: o bloco começa vazio, com uma linha
+  // para cada variação digitada
+  const pendingSettings = useMemo<RentalSettings>(
+    () => ({
+      isRental: true,
+      days: null,
+      single: false,
+      spot: null,
+      variations: pendingNames
+        ? pendingNames
+            .split('\n')
+            .map((name) => ({ id: name, name, days: null }))
+        : [],
+    }),
+    [pendingNames],
+  )
+  const settings = productId ? data?.data : pendingSettings
 
   const [days, setDays] = useState('')
   const [single, setSingle] = useState(false)
@@ -62,7 +111,9 @@ export function ProductRentalSettings({ productId }: { productId: string }) {
   }, [variationsData])
 
   useEffect(() => {
-    if (!settings) return
+    // No cadastro novo o que a pessoa digitou fica: só o produto gravado
+    // traz valores para mostrar
+    if (!settings || !productId) return
     setDays(settings.days === null ? '' : String(settings.days))
     setSingle(settings.single)
     setSpot(settings.spot ?? EMPTY_SPOT)
@@ -74,13 +125,28 @@ export function ProductRentalSettings({ productId }: { productId: string }) {
         ]),
       ),
     )
-  }, [settings])
+  }, [settings, productId])
 
-  if (isLoading || !settings) return null
+  const hasVariations = !!settings && settings.variations.length > 0
 
-  const hasVariations = settings.variations.length > 0
+  useEffect(() => {
+    if (productId || !settings) return
+    onLocalChange?.({
+      days: hasVariations ? null : daysOrNull(days),
+      single,
+      spot,
+      variationDays: settings.variations.map((variation) => ({
+        name: variation.name,
+        days: daysOrNull(variationDays[variation.id] ?? ''),
+      })),
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productId, settings, days, single, spot, variationDays])
+
+  if ((productId && isLoading) || !settings) return null
 
   const handleSave = async () => {
+    if (!productId) return
     setSaving(true)
     const res = await saveRentalSettings(productId, {
       ...(hasVariations ? {} : { days: daysOrNull(days) }),
@@ -257,19 +323,26 @@ export function ProductRentalSettings({ productId }: { productId: string }) {
         </div>
       </div>
 
-      <PermissionGate permissions={EDIT}>
-        <div className="flex justify-end">
-          <Button
-            type="button"
-            size="sm"
-            onClick={handleSave}
-            isLoading={saving}
-            disabled={saving}
-          >
-            Salvar locação
-          </Button>
-        </div>
-      </PermissionGate>
+      {!productId && (
+        <p className="text-xs text-gray">
+          A locação é gravada junto com o produto.
+        </p>
+      )}
+      {productId && (
+        <PermissionGate permissions={EDIT}>
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleSave}
+              isLoading={saving}
+              disabled={saving}
+            >
+              Salvar locação
+            </Button>
+          </div>
+        </PermissionGate>
+      )}
     </div>
   )
 }

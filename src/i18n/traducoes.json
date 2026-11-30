@@ -22710,5 +22710,13 @@
   "497026165a": {
     "es": "Abrir Empresa y sistema",
     "en": "Open Company and system"
+  },
+  "e587e6f12c": {
+    "es": "Alquiler no guardado: {message}",
+    "en": "Rental not saved: {message}"
+  },
+  "297e2fe9a0": {
+    "es": "El alquiler se guarda junto con el producto.",
+    "en": "The rental is saved together with the product."
   }
 }

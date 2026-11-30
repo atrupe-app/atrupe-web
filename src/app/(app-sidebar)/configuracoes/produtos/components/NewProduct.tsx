@@ -29,7 +29,10 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 // Components
 import { ProductVariations } from './ProductVariations'
 import { ProductPrintSettings } from './ProductPrintSettings'
-import { ProductRentalSettings } from './ProductRentalSettings'
+import {
+  ProductRentalSettings,
+  type PendingRental,
+} from './ProductRentalSettings'
 import { AssemblyEditor } from '../[id]/composicao/components/AssemblyEditor'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { FormInput } from '@/components/common/form/FormInput'
@@ -62,6 +65,7 @@ import {
   saveProductVariations,
   setPriceTiers,
 } from '@/actions/product-variations'
+import { saveRentalSettings } from '@/actions/rental'
 import type { PriceTier, UnitKind } from '../[id]/composicao/assembly'
 import { unitSymbol } from '../[id]/composicao/assembly'
 
@@ -221,6 +225,11 @@ function NewProductModal({
     { name: string; unitPrice: number | null }[]
   >([])
   const [pendingTiers, setPendingTiers] = useState<PriceTier[]>([])
+  // A locação preenchida no cadastro novo, gravada depois que o produto
+  // existe (Lista Lite 30/11/2026, item 3)
+  const [pendingRental, setPendingRental] = useState<PendingRental | null>(null)
+  // Cada cadastro novo começa com o bloco da locação vazio
+  const [rentalRound, setRentalRound] = useState(0)
   // Com variações, os valores por quantidade passam para cada uma
   const [variationCount, setVariationCount] = useState(0)
   const [advancedSaleOpen, setAdvancedSaleOpen] = useState(false)
@@ -421,6 +430,8 @@ function NewProductModal({
     setOwnCode(false)
     setPendingVariations([])
     setPendingTiers([])
+    setPendingRental(null)
+    setRentalRound((round) => round + 1)
     items.replace(defaultItemFields)
     fiscalForm.reset(defaultFiscalDataValues)
   }
@@ -599,6 +610,9 @@ function NewProductModal({
       // Save fiscal data if fiscal tab is shown and productId is available
       const savedId = editMode ? productId : createdProduct?.id
       if (!editMode && savedId) {
+        // As variações gravadas, com o id: os dias da locação de cada uma
+        // foram digitados pelo nome
+        let savedVariations: { id: string; name: string }[] = []
         if (pendingVariations.length) {
           const res = await saveProductVariations({
             productId: savedId,
@@ -606,6 +620,22 @@ function NewProductModal({
           })
           if (!res.success)
             toast.error(`Variações não gravadas: ${res.message}`)
+          else savedVariations = res.data
+        }
+        if (showRental && pendingRental) {
+          const res = await saveRentalSettings(savedId, {
+            ...(savedVariations.length ? {} : { days: pendingRental.days }),
+            single: pendingRental.single,
+            spot: pendingRental.spot,
+            variations: savedVariations.map((variation) => ({
+              id: variation.id,
+              days:
+                pendingRental.variationDays.find(
+                  (row) => row.name === variation.name.trim(),
+                )?.days ?? null,
+            })),
+          })
+          if (!res.success) toast.error(`Locação não gravada: ${res.message}`)
         }
         if (pendingTiers.length) {
           const res = await setPriceTiers({
@@ -616,6 +646,8 @@ function NewProductModal({
         }
         setPendingVariations([])
         setPendingTiers([])
+        setPendingRental(null)
+        setRentalRound((round) => round + 1)
       }
       if (showFiscalTab && savedId) {
         const fiscalData = fiscalForm.getValues()
@@ -1045,15 +1077,20 @@ function NewProductModal({
                           produto é composto acima (dados e unidades de
                           venda); numa sanfona ficam o terceirizado e as
                           regras de venda dele */}
-                      {showRental &&
-                        (editMode && productId ? (
-                          <ProductRentalSettings productId={productId} />
-                        ) : (
-                          <p className="w-full text-xs text-gray">
-                            Salve o produto para configurar a locação: os dias
-                            do período, o bem único e os dados do ponto.
-                          </p>
-                        ))}
+                      {/* No cadastro novo o bloco já aparece e é gravado
+                          junto com o produto (Lista Lite 30/11/2026) */}
+                      {showRental && (
+                        <ProductRentalSettings
+                          key={
+                            editMode && productId
+                              ? productId
+                              : `novo-${rentalRound}`
+                          }
+                          productId={editMode ? (productId ?? null) : null}
+                          pendingVariations={pendingVariations}
+                          onLocalChange={setPendingRental}
+                        />
+                      )}
                       {showAdvancedSale && (
                         <ProductFormAccordion
                           title="Configurações avançadas de venda"
