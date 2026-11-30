@@ -224,6 +224,9 @@ function NewProductModal({
   // Com variações, os valores por quantidade passam para cada uma
   const [variationCount, setVariationCount] = useState(0)
   const [advancedSaleOpen, setAdvancedSaleOpen] = useState(false)
+  // No produto novo o código é uma sugestão (30/11/2026): acompanha o nome
+  // até a pessoa digitar o dela
+  const [ownCode, setOwnCode] = useState(false)
 
   const canAddComposition = canManageProducts()
   const canShowProductionStages = canManageProductionStages()
@@ -415,6 +418,7 @@ function NewProductModal({
 
   function handleCleanForm() {
     reset(defaultNewProductValues)
+    setOwnCode(false)
     setPendingVariations([])
     setPendingTiers([])
     items.replace(defaultItemFields)
@@ -439,8 +443,10 @@ function NewProductModal({
   }
 
   // O código nasce do nome no produto novo (18/11/2026): a pessoa não
-  // precisa inventar um; depois de criado, pode ser editado. Se já existir
-  // (inclusive em produto inativo), ganha um número no fim
+  // precisa inventar um, e pode trocar antes de salvar (30/11/2026). O
+  // sugerido que já existir (inclusive em produto inativo) ganha um número
+  // no fim; o que a pessoa digitou vai como está, e o repetido volta com o
+  // aviso de qual produto usa o código
   const uniqueCode = async (base: string) => {
     let candidate = base
     for (let n = 2; n < 50 && (await codeOwner(candidate)); n++) {
@@ -451,8 +457,9 @@ function NewProductModal({
 
   const onSubmit = async (data: NewProductsFormType) => {
     if (!editMode) {
-      const base = data.code || suggestProductCode(data.name)
-      const code = await uniqueCode(base)
+      const code = ownCode
+        ? data.code
+        : await uniqueCode(data.code || suggestProductCode(data.name))
       if (code !== data.code) form.setValue('code', code)
       data = { ...data, code }
     }
@@ -648,6 +655,7 @@ function NewProductModal({
       } else {
         onSuccess?.(createdProduct)
         reset()
+        setOwnCode(false)
       }
 
       await queryClient.invalidateQueries()
@@ -826,7 +834,7 @@ function NewProductModal({
                           if (items?.fields?.length === 1) {
                             form.setValue('items.0.name', String(value))
                           }
-                          if (!editMode) {
+                          if (!editMode && !ownCode) {
                             form.setValue(
                               'code',
                               suggestProductCode(String(value || '')),
@@ -842,25 +850,36 @@ function NewProductModal({
                           <span className="ml-1 inline-flex align-middle">
                             <InfoHint title="Código do produto">
                               <p>
-                                No produto novo, o código é criado sozinho a
-                                partir do nome: as primeiras letras das palavras
-                                principais, com 5 letras. Se já existir, ganha
-                                um número no fim.
+                                No produto novo, o código é sugerido a partir do
+                                nome: as primeiras letras das palavras
+                                principais, com 5 letras. Você pode trocar antes
+                                de salvar. Se o sugerido já existir, ganha um
+                                número no fim.
                               </p>
                               <p>
-                                Depois de salvar, o código pode ser editado. Ele
-                                é único na empresa e serve para achar o produto
-                                rápido na busca e na planilha.
+                                Depois de salvar, o código continua editável.
+                                Ele é único na empresa e serve para achar o
+                                produto rápido na busca e na planilha.
                               </p>
                             </InfoHint>
                           </span>
                         }
                         width="flex-[1_0_250px]"
-                        readOnly={!editMode}
-                        className={cn(!editMode && 'bg-gray-50 text-gray-600')}
-                        placeholder={editMode ? undefined : 'Criado pelo nome'}
+                        placeholder={
+                          editMode ? undefined : 'Sugerido pelo nome'
+                        }
                         additionalOnChange={(value) => {
-                          form.setValue('code', String(value).toUpperCase())
+                          const code = String(value ?? '').toUpperCase()
+                          form.setValue('code', code)
+                          if (!editMode) setOwnCode(!!code)
+                        }}
+                        onBlur={() => {
+                          // Campo apagado volta a acompanhar o nome
+                          if (editMode || form.getValues('code')) return
+                          form.setValue(
+                            'code',
+                            suggestProductCode(form.getValues('name') || ''),
+                          )
                         }}
                       />
                       {items?.fields?.length === 1 && (

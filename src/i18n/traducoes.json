@@ -22694,5 +22694,17 @@
   "1e07cf18bb": {
     "es": "Sugerencias",
     "en": "Suggestions"
+  },
+  "a5cab20d33": {
+    "es": "En el producto nuevo, el código se sugiere a partir del nombre: las primeras letras de las palabras principales, con 5 letras. Puede cambiarlo antes de guardar. Si el sugerido ya existe, recibe un número al final.",
+    "en": "On a new product, the code is suggested from the name: the first letters of the main words, 5 letters long. You can change it before saving. If the suggested code already exists, a number is added at the end."
+  },
+  "b03545f9e9": {
+    "es": "Después de guardar, el código sigue siendo editable. Es único en la empresa y sirve para encontrar el producto rápido en la búsqueda y en la planilla.",
+    "en": "After saving, the code can still be edited. It is unique in the company and helps find the product quickly in search and in the spreadsheet."
+  },
+  "ea2403717a": {
+    "es": "Sugerido a partir del nombre",
+    "en": "Suggested from the name"
   }
 }
