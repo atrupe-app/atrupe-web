@@ -4,6 +4,7 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 
 // Consts
 import { FEATURES } from '@/consts/features'
+import { RENTAL_SWITCH } from '@/lib/plans/companySwitches'
 
 export function metadata() {
   return { title: 'Contrato de locação' }
@@ -33,6 +34,7 @@ export default function ContractPage({
           description:
             'O contrato para imprimir e assinar, com as parcelas e as cláusulas da empresa.',
           pageTitle: true,
+          companySwitch: RENTAL_SWITCH,
         }}
       >
         <RentalContractPage quotationId={params.quotationId} />

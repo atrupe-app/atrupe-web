@@ -4,6 +4,7 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 
 // Consts
 import { FEATURES } from '@/consts/features'
+import { RENTAL_SWITCH } from '@/lib/plans/companySwitches'
 
 export function metadata() {
   return { title: 'Locações em andamento' }
@@ -27,6 +28,7 @@ export default function OngoingRentalsPage() {
           description:
             'O que está alugado, até quando, com o contrato e a renovação.',
           pageTitle: true,
+          companySwitch: RENTAL_SWITCH,
         }}
       >
         <OngoingRentals />

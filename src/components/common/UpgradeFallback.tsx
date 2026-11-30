@@ -9,6 +9,7 @@ import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SUBSCRIPTION_PAGE } from '@/config/routes'
 import { usePlanCatalog } from '@/hooks/usePlanCatalog'
+import { PLAN_SEQUENCE } from '@/lib/plans/methodTrail'
 import { ASK_PRINCIPAL_ADMIN } from '@/lib/plans/planAccess'
 import { cn } from '@/lib/utils'
 import type { PlanAvailableFrom } from '@/types/planError'
@@ -18,6 +19,23 @@ import type { PlanAvailableFrom } from '@/types/planError'
  * `module`: módulo contratado à parte, como a Nota Fiscal.
  */
 type WallKind = 'plan' | 'module'
+
+/**
+ * O recurso que, além do plano, depende de uma chave da empresa (Gráfica,
+ * Locação). Com o plano já incluindo o recurso, a parede diz onde ligar, no
+ * lugar de oferecer um upgrade que não resolve (30/11/2026).
+ */
+export interface CompanySwitch {
+  availability: string
+  href: string
+  label: string
+}
+
+/** Posição do plano na trilha; -1 fora dela (teste grátis, sem plano). */
+const sequenceIndex = (planType?: string | null) =>
+  PLAN_SEQUENCE.indexOf(
+    String(planType ?? '').toUpperCase() as (typeof PLAN_SEQUENCE)[number],
+  )
 
 export interface UpgradeFallbackProps {
   title?: string
@@ -33,6 +51,7 @@ export interface UpgradeFallbackProps {
    */
   pageTitle?: boolean
   className?: string
+  companySwitch?: CompanySwitch
 }
 
 /**
@@ -81,6 +100,8 @@ export interface UpgradeWallViewProps {
   kind?: WallKind
   pageTitle?: boolean
   className?: string
+  /** Um caminho no lugar do upgrade: onde ligar o recurso na empresa. */
+  action?: { href: string; label: string }
 }
 
 /**
@@ -98,6 +119,7 @@ export function UpgradeWallView({
   kind = 'plan',
   pageTitle = false,
   className = '',
+  action,
 }: UpgradeWallViewProps) {
   const Heading = pageTitle ? 'h1' : 'h2'
 
@@ -121,6 +143,11 @@ export function UpgradeWallView({
       )}
       {!loading && contractable && !isOwner ? (
         <p className="text-gray-600 max-w-md mt-2">{ASK_PRINCIPAL_ADMIN}</p>
+      ) : null}
+      {!loading && action ? (
+        <Button type="button" asChild className="mt-6">
+          <Link href={action.href}>{action.label}</Link>
+        </Button>
       ) : null}
       {!loading && contractable && isOwner ? (
         <Button type="button" asChild className="mt-6">
@@ -150,6 +177,7 @@ export function UpgradeFallback({
   kind = 'plan',
   pageTitle = false,
   className = '',
+  companySwitch,
 }: UpgradeFallbackProps) {
   const { data: session } = useSession()
   const isOwner = !!session?.company?.isOwner
@@ -160,10 +188,19 @@ export function UpgradeFallback({
     ? getAvailableFrom(feature, requireAll)
     : undefined
 
-  const { availability, contractable } = describeWallAvailability(
-    kind,
-    availableFrom,
-  )
+  const wall = describeWallAvailability(kind, availableFrom)
+
+  // O plano da empresa já inclui o recurso: o que falta é a chave dela
+  const currentPlan = sequenceIndex(session?.company?.plan?.name)
+  const switchedOff =
+    !!companySwitch &&
+    !!availableFrom &&
+    currentPlan >= 0 &&
+    currentPlan >= sequenceIndex(availableFrom.planType)
+  const availability = switchedOff
+    ? companySwitch.availability
+    : wall.availability
+  const contractable = switchedOff ? false : wall.contractable
 
   return (
     <UpgradeWallView
@@ -171,6 +208,11 @@ export function UpgradeFallback({
       description={description}
       availability={availability}
       contractable={contractable}
+      action={
+        switchedOff
+          ? { href: companySwitch.href, label: companySwitch.label }
+          : undefined
+      }
       isOwner={isOwner}
       loading={usesMap && isLoading}
       kind={kind}
