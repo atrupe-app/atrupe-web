@@ -433,8 +433,11 @@ export function QuotationItems({ data }: Props) {
                             )}
                             {/* A composição em montagem não entra no custo
                                 (IP-14 revisto em 29/10/2026): o item vende
-                                pelo cadastro e avisa */}
-                            {item.product?.hasComposition &&
+                                pelo cadastro e avisa. Só do PRO em diante:
+                                o LITE não tem a composição nem o custo
+                                (Lista Lite 30/11/2026, item 6) */}
+                            {hasFeature(FEATURES.COSTS.COST_BASE) &&
+                              item.product?.hasComposition &&
                               item.product?.compositionStatus === 'DRAFT' && (
                                 <Badge
                                   status

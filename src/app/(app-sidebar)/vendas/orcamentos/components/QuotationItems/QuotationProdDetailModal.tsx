@@ -1020,22 +1020,25 @@ export function QuotationProdDetailModal({
                   <div className="w-full empty:hidden">
                     {/* A composição em montagem não manda campos ao item
                         (IP-14 revisto): sem este aviso, os campos do
-                        orçamento sumiam sem explicação (20/11/2026) */}
-                    {product?.compositionStatus === 'DRAFT' && (
-                      <p className="rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-sm text-warning-700">
-                        A composição deste produto ainda não foi aprovada: os
-                        campos do orçamento e os opcionais aparecem aqui depois
-                        de aprovada.{' '}
-                        <a
-                          href={`/configuracoes/produtos/${product.id}/composicao`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="font-medium underline"
-                        >
-                          Abrir a composição
-                        </a>
-                      </p>
-                    )}
+                        orçamento sumiam sem explicação (20/11/2026). Só
+                        do PRO em diante: o LITE não tem a tela da
+                        composição (30/11/2026) */}
+                    {hasFeature(FEATURES.COSTS.COST_BASE) &&
+                      product?.compositionStatus === 'DRAFT' && (
+                        <p className="rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-sm text-warning-700">
+                          A composição deste produto ainda não foi aprovada: os
+                          campos do orçamento e os opcionais aparecem aqui
+                          depois de aprovada.{' '}
+                          <a
+                            href={`/configuracoes/produtos/${product.id}/composicao`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-medium underline"
+                          >
+                            Abrir a composição
+                          </a>
+                        </p>
+                      )}
                     <SaleCompositionFields
                       key={`${data?.id || product?.id}:${itemVariationId || ''}`}
                       productId={
