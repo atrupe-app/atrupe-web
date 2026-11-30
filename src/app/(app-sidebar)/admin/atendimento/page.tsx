@@ -1,4 +1,5 @@
 import { Topbar } from '@/components/common/Topbar'
+import { AcessoCelular } from './_components/AcessoCelular'
 import { AtendimentoBotao } from './_components/AtendimentoBotao'
 import { Card, Stack, Text } from './_components/primitives'
 
@@ -35,6 +36,9 @@ export default function AtendimentoPage() {
             <AtendimentoBotao rotulo="Abrir painel de atendimento" />
           </div>
         </Stack>
+      </Card>
+      <Card title="Atendimento no celular">
+        <AcessoCelular />
       </Card>
     </div>
   )

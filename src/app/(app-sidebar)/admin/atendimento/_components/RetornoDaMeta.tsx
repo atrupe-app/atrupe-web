@@ -31,7 +31,8 @@ async function gerarNovoToken(inboxId: number) {
   return body.metaWebhook
 }
 
-function Linha({ rotulo, valor }: { rotulo: string; valor: string }) {
+// Também usada no bloco do atendimento no celular (AcessoCelular)
+export function Linha({ rotulo, valor }: { rotulo: string; valor: string }) {
   const [copiado, setCopiado] = useState(false)
 
   async function copiar() {
