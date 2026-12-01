@@ -7,6 +7,10 @@
     "es": "Tiempo indicado, una vez",
     "en": "Time entered, once"
   },
+  "1537631009": {
+    "es": "Cuentas por pagar vencidas",
+    "en": "Overdue payables"
+  },
   "1894877499": {
     "es": "Tercerizado puntual",
     "en": "One-off outsourced"
@@ -22724,7 +22728,7 @@
     "en": "Open opportunities"
   },
   "5e7f67603c": {
-    "es": "Presupuestos vencidos",
+    "es": "Cotizaciones vencidas",
     "en": "Expired quotes"
   },
   "290684e39c": {
@@ -22834,5 +22838,309 @@
   "88e9fc39c2": {
     "es": "· sin meta",
     "en": "· no goal"
+  },
+  "37316a1567": {
+    "es": "Cuotas por cobrar vencidas",
+    "en": "Overdue receivable installments"
+  },
+  "e2a94259a3": {
+    "es": "Ventas canceladas con importe ya cobrado",
+    "en": "Canceled sales with money already received"
+  },
+  "48c8b0eab0": {
+    "es": "Ventas entregadas sin ningún cobro",
+    "en": "Delivered sales with nothing received"
+  },
+  "4a50314e6e": {
+    "es": "Entregas atrasadas",
+    "en": "Late deliveries"
+  },
+  "e99719375e": {
+    "es": "Cotizaciones con la validez vencida",
+    "en": "Quotes past their validity"
+  },
+  "5df12ad129": {
+    "es": "Requiere atención",
+    "en": "Needs attention"
+  },
+  "15f452f622": {
+    "es": "Nada fuera de lo normal por aquí.",
+    "en": "Nothing out of the ordinary here."
+  },
+  "4306ebebd2": {
+    "es": "Vendido acumulado",
+    "en": "Cumulative sales"
+  },
+  "d43c2c99c4": {
+    "es": "Ritmo de la meta",
+    "en": "Goal pace"
+  },
+  "dee1b2017f": {
+    "es": "Ritmo de la meta (días hábiles)",
+    "en": "Goal pace (business days)"
+  },
+  "414d274b57": {
+    "es": "Ticket medio {valor}",
+    "en": "Average ticket {valor}"
+  },
+  "03517cfaea": {
+    "es": "{valor} cotizaciones",
+    "en": "{valor} quotes"
+  },
+  "cd9fa1df81": {
+    "es": "{lostCount} cotizaciones",
+    "en": "{lostCount} quotes"
+  },
+  "dec9e679b8": {
+    "es": "Aprobación media {valor}",
+    "en": "Average approval {valor}"
+  },
+  "bada767f46": {
+    "es": "sin validez",
+    "en": "no validity date"
+  },
+  "1a87ef3e08": {
+    "es": "venció ayer",
+    "en": "expired yesterday"
+  },
+  "3f477f6eee": {
+    "es": "venció hace {daysLeft} días",
+    "en": "expired {daysLeft} days ago"
+  },
+  "3a29b0a372": {
+    "es": "vence hoy",
+    "en": "expires today"
+  },
+  "08deac2894": {
+    "es": "vence mañana",
+    "en": "expires tomorrow"
+  },
+  "fef30dd78a": {
+    "es": "en {daysLeft} días",
+    "en": "in {daysLeft} days"
+  },
+  "0d5eaa3901": {
+    "es": "Cotizaciones abiertas",
+    "en": "Open quotes"
+  },
+  "276f9efe78": {
+    "es": "Ninguna cotización esperando respuesta.",
+    "en": "No quotes awaiting a reply."
+  },
+  "42a33caeec": {
+    "es": "cotizaciones esperando",
+    "en": "quotes awaiting"
+  },
+  "be9fc59c03": {
+    "es": "{valor} de la meta de {goal}",
+    "en": "{valor} of the {goal} goal"
+  },
+  "7681638d7b": {
+    "es": "todavía sin meta",
+    "en": "no goal yet"
+  },
+  "5627e16de4": {
+    "es": "{elapsed} de {total} días hábiles",
+    "en": "{elapsed} of {total} business days"
+  },
+  "28b0eb6ca3": {
+    "es": "{neededPerDay} por día hábil",
+    "en": "{neededPerDay} per business day"
+  },
+  "47c1f11ed4": {
+    "es": "&nbsp;",
+    "en": "&nbsp;"
+  },
+  "3af61ad1a4": {
+    "es": "Meta por vendedor",
+    "en": "Goal by salesperson"
+  },
+  "3b1ded7d24": {
+    "es": "Ningún colaborador con perfil de vendedor.",
+    "en": "No employee with a salesperson profile."
+  },
+  "ec1625559d": {
+    "es": "La marca negra es donde la meta indicaba estar hoy.",
+    "en": "The black mark is where the goal says you should be today."
+  },
+  "de5543c551": {
+    "es": "Ver agenda",
+    "en": "View schedule"
+  },
+  "8786c04fc5": {
+    "es": "Entregas",
+    "en": "Deliveries"
+  },
+  "92ad88b4a2": {
+    "es": "En la semana",
+    "en": "This week"
+  },
+  "ca08508044": {
+    "es": "Atrasadas",
+    "en": "Late"
+  },
+  "e129eee18e": {
+    "es": "Entregas hoy",
+    "en": "Deliveries today"
+  },
+  "e405ab5f32": {
+    "es": "Ver la agenda",
+    "en": "View the schedule"
+  },
+  "9170fbd87c": {
+    "es": "Entregas en la semana",
+    "en": "Deliveries this week"
+  },
+  "f5323031dd": {
+    "es": "Entregadas en el mes",
+    "en": "Delivered this month"
+  },
+  "d82d935f3c": {
+    "es": "Entregas de los próximos días",
+    "en": "Deliveries in the coming days"
+  },
+  "12e61621e8": {
+    "es": "Atrasadas y de hoy",
+    "en": "Late and due today"
+  },
+  "7474e937b9": {
+    "es": "Ninguna entrega atrasada ni para hoy.",
+    "en": "No late deliveries and none due today."
+  },
+  "5281169df0": {
+    "es": "Atrasada 1 día",
+    "en": "1 day late"
+  },
+  "acd5c9a229": {
+    "es": "Atrasada {lateDays} días",
+    "en": "{lateDays} days late"
+  },
+  "2113d7305b": {
+    "es": "Entrega hoy",
+    "en": "Due today"
+  },
+  "1302322dd4": {
+    "es": "Por cobrar hoy",
+    "en": "Receivable today"
+  },
+  "495687912a": {
+    "es": "Por cobrar en el período",
+    "en": "Receivable in the period"
+  },
+  "10cc734cee": {
+    "es": "Vencidas por cobrar",
+    "en": "Overdue receivables"
+  },
+  "52d78295ad": {
+    "es": "Por pagar hoy",
+    "en": "Payable today"
+  },
+  "aa2c1e42c4": {
+    "es": "Por pagar en el período",
+    "en": "Payable in the period"
+  },
+  "fee7bdcc70": {
+    "es": "Vencidas por pagar",
+    "en": "Overdue payables"
+  },
+  "16e5870983": {
+    "es": "Saldo del período",
+    "en": "Period balance"
+  },
+  "f0aec66447": {
+    "es": "Ingresos {amount}",
+    "en": "Revenue {amount}"
+  },
+  "6101a6c7d0": {
+    "es": "Gastos {amount}",
+    "en": "Expenses {amount}"
+  },
+  "168d898678": {
+    "es": "Mayores deudores (solo lo vencido)",
+    "en": "Top debtors (overdue only)"
+  },
+  "108a3477fa": {
+    "es": "Ningún cliente con cuota vencida.",
+    "en": "No customers with overdue installments."
+  },
+  "5c2eb09453": {
+    "es": "Gastos pagados por el plan de cuentas",
+    "en": "Paid expenses by chart of accounts"
+  },
+  "5421685cfe": {
+    "es": "Ningún gasto pagado en el período.",
+    "en": "No expenses paid in the period."
+  },
+  "ccd8810f74": {
+    "es": "{valor} proveedores",
+    "en": "{valor} suppliers"
+  },
+  "78e791e206": {
+    "es": "{valor} clientes",
+    "en": "{valor} customers"
+  },
+  "472c32afbb": {
+    "es": "Pagos vencidos",
+    "en": "Overdue payments"
+  },
+  "89380f510b": {
+    "es": "Cobros vencidos",
+    "en": "Overdue receipts"
+  },
+  "9981cc506e": {
+    "es": "Por pagar en la semana",
+    "en": "Payable this week"
+  },
+  "bf501cab10": {
+    "es": "Ninguna cuenta vence hoy.",
+    "en": "No bills due today."
+  },
+  "183ac13ced": {
+    "es": "cuentas hoy",
+    "en": "bills today"
+  },
+  "61c2a4dcda": {
+    "es": "Por cobrar en la semana",
+    "en": "Receivable this week"
+  },
+  "3aa9adc8f7": {
+    "es": "Vencidas para cobrar",
+    "en": "Overdue to collect"
+  },
+  "533d897c94": {
+    "es": "Ninguna cuota vencida.",
+    "en": "No overdue installments."
+  },
+  "a6f8d6276b": {
+    "es": "· venció {overdueDays}",
+    "en": "· overdue {overdueDays}"
+  },
+  "14179ea824": {
+    "es": "cuotas vencidas",
+    "en": "overdue installments"
+  },
+  "a66efafd2b": {
+    "es": "Ver DFC",
+    "en": "View cash flow statement"
+  },
+  "1ea8724ea4": {
+    "es": "Ningún cobro ni pago en los últimos seis meses.",
+    "en": "No receipts or payments in the last six months."
+  },
+  "ddf8ef022e": {
+    "es": "Ningún producto vendido en el período.",
+    "en": "No products sold in the period."
+  },
+  "03d4b057e2": {
+    "es": "Ventas por sector",
+    "en": "Sales by department"
+  },
+  "e5133de494": {
+    "es": "Ninguna venta en el período.",
+    "en": "No sales in the period."
+  },
+  "095b0a5903": {
+    "es": "Otras",
+    "en": "Other"
   }
 }

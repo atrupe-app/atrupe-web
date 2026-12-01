@@ -17,6 +17,11 @@ export const permissionsData = [
         name: 'Resumo financeiro',
         key: 'financial',
       },
+      // As contas do dia e da semana, sem saldo nem totais (01/12/2026)
+      {
+        name: 'Contas do dia e da semana',
+        key: 'financial_tasks',
+      },
       {
         name: 'Resumo de vendas',
         key: 'sales',
@@ -28,6 +33,15 @@ export const permissionsData = [
       {
         name: 'Evolução e rankings',
         key: 'rankings',
+      },
+      // As entregas e o quadro do que foge do normal (01/12/2026)
+      {
+        name: 'Entregas',
+        key: 'production',
+      },
+      {
+        name: 'Pede atenção',
+        key: 'attention',
       },
     ],
   },

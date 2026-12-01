@@ -21,12 +21,31 @@ import {
 import { FollowUpToday } from './FollowUpToday'
 import { FiscalOnboardingBanner } from './FiscalOnboardingBanner'
 import { ProductionSectorsBanner } from './ProductionSectorsSetup'
-import { FinancialOverview } from './FinancialOverview'
-import { CommercialOverview } from './Commercial'
 import { DashboardPeriod, DashboardPeriodFilter } from './DashboardPeriodFilter'
 import { DashboardTopClients } from './TopClients'
+import {
+  CommercialCards,
+  OpenQuotations,
+  SalesGoalCard,
+  SellersGoalCard,
+} from './Commercial'
+import {
+  CompanyFinanceCards,
+  Debtors,
+  ExpensesByNature,
+  PayableCards,
+  ReceivableCards,
+  useDashboardFinance,
+} from './FinanceCards'
+import { FinanceWeek } from './FinanceWeek'
+import { Deliveries, DeliveriesSummary } from './Deliveries'
+import { Attention } from './Attention'
+import { RevenueExpenseChart } from './RevenueExpenseChart'
+import { DashboardSectorSales, DashboardTopProducts } from './SalesRankings'
+import { ApprovedRejectedChart } from '@/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart'
+import { QuotationsOriginChart } from '@/app/(app-sidebar)/relatorios/vendas/components/QuotationsOriginChart'
+import { CashFlowChart } from '@/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart'
 import { DashboardSalesBySeller } from './SalesBySeller'
-import { DashboardSalesEvolution } from './SalesEvolution'
 import { ReleaseNotesBell } from '@/components/common/ReleaseNotes/ReleaseNotesBell'
 import { ReleaseAnnouncement } from '@/components/common/ReleaseNotes/ReleaseAnnouncement'
 
@@ -78,9 +97,65 @@ function ToggleValuesButton() {
   )
 }
 
+// O bloco do financeiro com totais: as duas fileiras de cartões, a projeção
+// de caixa, os maiores devedores, receitas x despesas e a despesa por conta
+function FinanceBlocks({
+  filters,
+  company,
+}: {
+  filters: { startDate: string; endDate: string }
+  // No painel do administrador vai só a fileira resumida
+  company: boolean
+}) {
+  const { data, isLoading } = useDashboardFinance(filters)
+  const next30 = useMemo(() => {
+    const today = new Date()
+    today.setHours(12, 0, 0, 0)
+    const end = new Date(today)
+    end.setDate(end.getDate() + 30)
+    return { startDate: formatDateToISO(today), endDate: formatDateToISO(end) }
+  }, [])
+
+  // A API ainda sem a rota: o painel segue sem os cartões, em vez de zeros
+  const missing = !isLoading && !data
+
+  if (company) {
+    return missing ? null : (
+      <CompanyFinanceCards data={data} isLoading={isLoading} />
+    )
+  }
+
+  return (
+    <>
+      {!missing && (
+        <>
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-gray-700">A receber</p>
+            <ReceivableCards data={data} isLoading={isLoading} />
+          </div>
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-gray-700">A pagar</p>
+            <PayableCards data={data} isLoading={isLoading} />
+          </div>
+        </>
+      )}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <div className="xl:col-span-2">
+          <CashFlowChart searchParams={next30} />
+        </div>
+        {!missing && <Debtors data={data} isLoading={isLoading} />}
+      </div>
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <RevenueExpenseChart />
+        {!missing && <ExpensesByNature data={data} isLoading={isLoading} />}
+      </div>
+    </>
+  )
+}
+
 function DashboardContent() {
   const [period, setPeriod] = useState<DashboardPeriod>('current_month')
-  const { hasAnyPermission } = usePermissions()
+  const { hasPermission, hasAnyPermission } = usePermissions()
 
   const filters = useMemo(() => {
     const { startDate, endDate } = getDashboardDateRange(period)
@@ -90,12 +165,36 @@ function DashboardContent() {
     }
   }, [period])
 
-  const canSeeDashboard = hasAnyPermission([
-    'dashboard:financial:view',
+  // "Aprovadas x não aprovadas" compara os últimos quatro meses
+  const lastMonths = useMemo(() => {
+    const today = new Date()
+    return {
+      startDate: formatDateToISO(
+        new Date(today.getFullYear(), today.getMonth() - 3, 1),
+      ),
+      endDate: formatDateToISO(
+        new Date(today.getFullYear(), today.getMonth() + 1, 0),
+      ),
+    }
+  }, [])
+
+  // Cada bloco é de uma caixinha do grupo Dashboard (Maicol, 01/12/2026)
+  const canFinance = hasPermission('dashboard:financial:view')
+  const canTasks = hasPermission('dashboard:financial_tasks:view')
+  const canSales = hasAnyPermission([
     'dashboard:sales:view',
     'dashboard:quotations:view',
-    'dashboard:rankings:view',
   ])
+  const canRankings = hasPermission('dashboard:rankings:view')
+  const canProduction = hasPermission('dashboard:production:view')
+  const canAttention = hasPermission('dashboard:attention:view')
+  const canSeeOthers = hasPermission('sale:other_quotation:view')
+  const canSeeDashboard =
+    canFinance || canTasks || canSales || canRankings || canProduction
+
+  // Quem vê o financeiro, o comercial e as entregas vê a empresa inteira:
+  // o painel resume as três áreas numa tela só
+  const company = canFinance && canSales && canProduction
 
   return (
     <div className="space-y-4 mt-1 w-full">
@@ -126,17 +225,43 @@ function DashboardContent() {
         </Card>
       )}
 
-      <PermissionGate permissions={['dashboard:financial:view']}>
-        <FinancialOverview filters={filters} />
-      </PermissionGate>
+      {company ? (
+        <>
+          <FinanceBlocks filters={filters} company />
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+            <SalesGoalCard className="xl:col-span-2" />
+            {canAttention && <Attention />}
+          </div>
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+            <RevenueExpenseChart />
+            {canRankings && <DashboardSectorSales filters={filters} />}
+            <DeliveriesSummary />
+          </div>
+        </>
+      ) : (
+        <>
+          {canSales && (
+            <>
+              <CommercialCards filters={filters} />
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+                <SalesGoalCard className="xl:col-span-2" />
+                {canSeeOthers ? <SellersGoalCard /> : <OpenQuotations />}
+              </div>
+              {canSeeOthers && (
+                <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+                  <OpenQuotations />
+                  {canAttention && <Attention />}
+                </div>
+              )}
+            </>
+          )}
 
-      {/* O comercial num bloco só (Maicol, 01/12/2026): vale qualquer uma
-          das duas permissões que antes abriam o resumo e os orçamentos */}
-      <PermissionGate
-        permissions={['dashboard:sales:view', 'dashboard:quotations:view']}
-      >
-        <CommercialOverview filters={filters} />
-      </PermissionGate>
+          {canFinance && <FinanceBlocks filters={filters} company={false} />}
+          {canTasks && !canFinance && <FinanceWeek />}
+          {canProduction && <Deliveries />}
+          {canAttention && !canSales && <Attention />}
+        </>
+      )}
 
       {/* O acompanhamento comercial do dia (CRM-3) */}
       {/* O acompanhamento comercial é do LITE (CRM-7, 29/10/2026) */}
@@ -146,13 +271,20 @@ function DashboardContent() {
         </PermissionGate>
       </FeatureGate>
 
-      <PermissionGate permissions={['dashboard:rankings:view']}>
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <DashboardSalesEvolution filters={filters} />
-          <DashboardSalesBySeller filters={filters} />
-          <DashboardTopClients filters={filters} />
-        </div>
-      </PermissionGate>
+      {/* Os gráficos do relatório de vendas, resumidos */}
+      {canRankings && !company && (
+        <>
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+            <ApprovedRejectedChart searchParams={lastMonths} />
+            <QuotationsOriginChart searchParams={filters} />
+            <DashboardSalesBySeller filters={filters} />
+          </div>
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+            <DashboardTopClients filters={filters} />
+            <DashboardTopProducts filters={filters} />
+          </div>
+        </>
+      )}
     </div>
   )
 }

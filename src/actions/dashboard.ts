@@ -218,6 +218,9 @@ export type SalesGoalData = {
   month: string
   today: string
   businessDays: { total: number; elapsed: number; remaining: number }
+  // Em cada dia do mês: a fração da meta que já devia estar vendida e o
+  // vendido acumulado (nulo nos dias que ainda não chegaram)
+  pace?: { date: string; share: number; sold: number | null }[]
   scope: 'SELLER' | 'COMPANY'
   company: SalesGoalProgress & {
     sellersByResult: number
@@ -260,4 +263,132 @@ export async function updateSalesGoals(
         : message || 'Não foi possível salvar as metas',
     }
   }
+}
+
+// ── Os blocos do painel inicial (Maicol, 01/12/2026) ────────────────────────
+// Todos devolvem nulo quando a API ainda não tem a rota ou a pessoa não tem
+// a permissão: o painel segue sem o bloco.
+
+export type DashboardBucket = {
+  amount: number
+  count: number
+  parties: number
+  segments: { label: string; amount: number }[]
+  oldestDays: number | null
+}
+
+export type DashboardFinanceCards = {
+  paid: DashboardBucket
+  dueToday: DashboardBucket
+  open: DashboardBucket
+  overdue: DashboardBucket
+}
+
+export type DashboardFinance = {
+  today: string
+  period: { start: string; end: string }
+  receivables: DashboardFinanceCards
+  payables: DashboardFinanceCards
+  debtors: { name: string; amount: number; count: number; oldestDays: number }[]
+  expensesByNature: { name: string; amount: number }[]
+}
+
+type AgendaDay = { date: string; count: number; amount: number }
+type AgendaRow = {
+  description: string | null
+  party: string | null
+  dueDate: string
+  overdueDays: number
+  amount: number
+}
+
+export type DashboardFinanceWeek = {
+  today: string
+  days: string[]
+  payables: {
+    cards: DashboardFinanceCards
+    agenda: AgendaDay[]
+    today: { rows: AgendaRow[]; total: number }
+  }
+  receivables: {
+    cards: DashboardFinanceCards
+    agenda: AgendaDay[]
+    overdue: { rows: AgendaRow[]; total: number }
+  }
+}
+
+export type DashboardDeliveries = {
+  today: string
+  todayCount: number
+  weekCount: number
+  lateCount: number
+  oldestLateDays: number | null
+  deliveredMonth: number
+  deliveredPreviousMonth: number
+  days: { date: string; count: number }[]
+  attention: {
+    id: string
+    orderId: string | null
+    date: string
+    code: string
+    description: string | null
+    client: string | null
+    lateDays: number
+  }[]
+}
+
+export type DashboardAttention = {
+  today: string
+  items: {
+    key: string
+    count: number
+    detail: string | null
+    severity: 'high' | 'medium' | 'low'
+  }[]
+}
+
+export type DashboardOpenQuotations = {
+  today: string
+  total: number
+  rows: {
+    id: string
+    client: string | null
+    dueDate: string | null
+    daysLeft: number | null
+    value?: number | null
+  }[]
+}
+
+async function dashboardGet<T>(
+  path: string,
+  params?: Record<string, unknown>,
+): Promise<T | null> {
+  const api = await apiInstance()
+  try {
+    const res = await api.get(`/dashboard/${path}`, { params })
+    return res.data && typeof res.data === 'object' ? res.data : null
+  } catch (error) {
+    console.error(`Error fetching dashboard ${path}:`, error)
+    return null
+  }
+}
+
+export async function getDashboardFinance(filters?: DashboardFilters) {
+  return dashboardGet<DashboardFinance>('finance', cleanFilters(filters))
+}
+
+export async function getDashboardFinanceWeek() {
+  return dashboardGet<DashboardFinanceWeek>('finance-week')
+}
+
+export async function getDashboardDeliveries() {
+  return dashboardGet<DashboardDeliveries>('deliveries')
+}
+
+export async function getDashboardAttention() {
+  return dashboardGet<DashboardAttention>('attention')
+}
+
+export async function getDashboardOpenQuotations() {
+  return dashboardGet<DashboardOpenQuotations>('open-quotations')
 }
