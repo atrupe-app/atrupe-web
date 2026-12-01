@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from '@/hooks/useRouter'
+import { useRascunhoAvulso } from '@/components/common/fiscal/useRascunhoAvulso'
 import { useState, useEffect, useCallback, useRef } from 'react'
 
 // UI
@@ -67,6 +68,8 @@ interface PrepareStandaloneData {
   codigoServico?: string
   codigoMunicipio?: number
   ambiente?: string
+  /** cIndOp padrão do emissor; com ele a nota já sai com o indicador. */
+  indicadorOperacaoPadrao?: string | null
 }
 
 interface ClientAddressItem {
@@ -264,6 +267,69 @@ export function StandaloneNfseForm() {
 
   const router = useRouter()
 
+  /**
+   * Rascunho: a tela não gravava nada e sair dela perdia tudo. O retrato é do
+   * ESTADO, não do corpo da emissão — é ele que recompõe a tela.
+   */
+  const montarEstadoDaTela = useCallback(
+    () => ({
+      selectedClient,
+      tomadorOverride,
+      entrega,
+      selectedAddressId,
+      codigoServico,
+      discriminacao,
+      aliquotaIss,
+      issRetido,
+      valorServicos,
+      servicoEscolhidoId,
+      servicoEscolhido,
+      camposAdicionais,
+    }),
+    [
+      selectedClient,
+      tomadorOverride,
+      entrega,
+      selectedAddressId,
+      codigoServico,
+      discriminacao,
+      aliquotaIss,
+      issRetido,
+      valorServicos,
+      servicoEscolhidoId,
+      servicoEscolhido,
+      camposAdicionais,
+    ],
+  )
+
+  const { estadoRetomado, salvoEm, descartar } = useRascunhoAvulso({
+    docType: 'NFSE',
+    montarEstado: montarEstadoDaTela,
+    descricao: selectedClient?.name || undefined,
+    total: valorServicos,
+    // Sem tomador e sem valor é tela em branco, não rascunho.
+    temConteudo: !isLoading && (!!selectedClient || valorServicos > 0),
+  })
+
+  useEffect(() => {
+    if (!estadoRetomado) return
+    setSelectedClient(estadoRetomado.selectedClient ?? null)
+    setTomadorOverride(estadoRetomado.tomadorOverride ?? null)
+    setEntrega(estadoRetomado.entrega ?? null)
+    setSelectedAddressId(estadoRetomado.selectedAddressId ?? null)
+    setCodigoServico(estadoRetomado.codigoServico || '')
+    setDiscriminacao(estadoRetomado.discriminacao || '')
+    setAliquotaIss(estadoRetomado.aliquotaIss || 0)
+    setIssRetido(!!estadoRetomado.issRetido)
+    setValorServicos(estadoRetomado.valorServicos || 0)
+    setServicoEscolhidoId(estadoRetomado.servicoEscolhidoId ?? null)
+    setServicoEscolhido(estadoRetomado.servicoEscolhido ?? null)
+    setCamposAdicionais(estadoRetomado.camposAdicionais || {})
+    // Retomar já traz o serviço aplicado: o padrão do emissor não deve
+    // sobrescrever o que a pessoa tinha escolhido.
+    padraoAplicado.current = true
+  }, [estadoRetomado])
+
   const { data: addresses } = useClientAddresses({
     clientId: selectedClient?.id || '',
   })
@@ -425,10 +491,33 @@ export function StandaloneNfseForm() {
     setEntrega(updatedEntrega)
   }
 
+  // Declarado o grupo IBS/CBS (CST + classificação), a prefeitura passa a
+  // exigir o item da NBS (E0322) e o Indicador de Operação (E0860).
+  const declaraIbsCbs = Boolean(
+    servicoEscolhido?.cstIbsCbs && servicoEscolhido?.codClassificacao,
+  )
+  const cIndOpFaltando =
+    declaraIbsCbs &&
+    !camposAdicionais.cIndOp?.trim() &&
+    !prepareData?.indicadorOperacaoPadrao?.trim()
+  const nbsFaltando = declaraIbsCbs && !servicoEscolhido?.nbs?.trim()
+
   /** Pré-checagens comuns a emitir e pré-visualizar. */
   const validarAntesDeEnviar = (): boolean => {
     if (!selectedClient || !effectiveTomador) {
       toast.error('Selecione um cliente / tomador do serviço')
+      return false
+    }
+    if (cIndOpFaltando) {
+      toast.error(
+        'Informe o Indicador de Operação em Campos adicionais: ele é obrigatório porque o serviço tem CST IBS/CBS.',
+      )
+      return false
+    }
+    if (nbsFaltando) {
+      toast.error(
+        'O serviço escolhido tem CST IBS/CBS e está sem código NBS. Cadastre o NBS na Lista de Serviços antes de emitir.',
+      )
       return false
     }
     if (!codigoServico.trim()) {
@@ -534,6 +623,8 @@ export function StandaloneNfseForm() {
       }
 
       setPreviewOpen(false)
+      // O que virou nota não pode continuar aparecendo como em digitação.
+      await descartar()
       toast.success('NFS-e avulsa emitida')
       router.push('/nota-fiscal/emitir?tab=gestao')
     } catch (err) {
@@ -670,6 +761,21 @@ export function StandaloneNfseForm() {
           />
         </div>
 
+        {/* Sinal de que o rascunho está guardado: sem isso a gravação
+
+            automática é invisível e ninguém confia nela. */}
+
+        {salvoEm && (
+          <p className="text-xs text-gray-500 text-right">
+            Rascunho salvo às{' '}
+            {salvoEm.toLocaleTimeString('pt-BR', {
+              hour: '2-digit',
+
+              minute: '2-digit',
+            })}
+          </p>
+        )}
+
         {/* Homologação banner */}
         {isHomologacao && (
           <div className="bg-warning-50 border border-warning-200 rounded-lg p-3 text-center transition-all animate-in fade-in slide-in-from-top-2">
@@ -771,6 +877,7 @@ export function StandaloneNfseForm() {
           servicoSemIbsCbs={
             !servicoEscolhido?.cstIbsCbs || !servicoEscolhido?.codClassificacao
           }
+          cIndOpObrigatorio={cIndOpFaltando}
         />
 
         {/* Totals */}

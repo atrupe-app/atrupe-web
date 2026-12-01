@@ -50,6 +50,12 @@ import {
   IconReceiptTax,
   IconTicket,
   IconBuildingFactory2,
+  IconBrandWhatsapp,
+  IconHeadset,
+  IconRobot,
+  IconBulb,
+  IconMessageQuestion,
+  IconUsersGroup,
 } from '@tabler/icons-react'
 import { IconReceitaFederal } from '@/assets/icons/pictogramas'
 import type { SVGProps } from 'react'
@@ -645,6 +651,43 @@ export const adminMainNavigation: MainNavigationType[] = [
         title: 'Academy',
         path: '/admin/academy',
         permission: 'academy:academy:view',
+      },
+    ],
+  },
+  {
+    icon: IconBrandWhatsapp,
+    title: 'Atendimento',
+    path: '/admin/atendimento',
+    children: [
+      {
+        icon: IconHeadset,
+        title: 'Painel da equipe',
+        path: '/admin/atendimento',
+      },
+      {
+        icon: IconRobot,
+        title: 'Robô',
+        path: '/admin/atendimento/robo',
+      },
+      {
+        icon: IconBulb,
+        title: 'Sugestões',
+        path: '/admin/atendimento/sugestoes',
+      },
+      {
+        icon: IconMessageQuestion,
+        title: 'O que o robô não soube',
+        path: '/admin/atendimento/lacunas',
+      },
+      {
+        icon: IconUsersGroup,
+        title: 'Grupos da equipe',
+        path: '/admin/atendimento/grupos',
+      },
+      {
+        icon: IconBrandWhatsapp,
+        title: 'WhatsApp',
+        path: '/admin/atendimento/whatsapp',
       },
     ],
   },

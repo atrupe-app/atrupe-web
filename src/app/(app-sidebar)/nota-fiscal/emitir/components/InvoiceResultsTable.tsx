@@ -117,8 +117,29 @@ interface FiscalRecordWithRejection {
   invoicyConfigId?: string | null
 }
 
+interface ConsolidatedOrderRef {
+  id: string
+  reference: string
+  totalValue: number
+}
+
 interface UnifiedInvoiceItem {
-  type: 'ORDER' | 'NFE_AVULSA' | 'NFSE_AVULSA' | 'NFCE_AVULSA'
+  /**
+   * NFSE_CONSOLIDADA representa UMA nota que cobre varias O.S.. Antes cada
+   * ordem virava uma linha: so' a principal dizia "Emitida", as outras diziam
+   * "Nao emitida" e o valor mostrado era o da ordem, nao o da nota.
+   */
+  type:
+    | 'ORDER'
+    | 'NFE_AVULSA'
+    | 'NFSE_AVULSA'
+    | 'NFSE_CONSOLIDADA'
+    | 'NFCE_AVULSA'
+    | 'RASCUNHO_AVULSO'
+  /** Só em RASCUNHO_AVULSO: diz qual tela avulsa retomar. */
+  docType?: 'NFE' | 'NFSE' | 'NFCE'
+  consolidatedOrderCount?: number
+  consolidatedOrders?: ConsolidatedOrderRef[]
   id: string
   createdAt: string
   status: string
@@ -162,6 +183,14 @@ interface OrderGroupFromBackend {
 
 interface Props extends SearchParamsType {}
 
+/**
+ * A consolidada carrega a mesma nota que a avulsa, em `item.nfse`. O que muda
+ * e' a etiqueta e a lista de O.S. cobertas — status, rejeicao, ambiente e
+ * acoes seguem iguais.
+ */
+const isNfseItem = (item: UnifiedInvoiceItem) =>
+  item.type === 'NFSE_AVULSA' || item.type === 'NFSE_CONSOLIDADA'
+
 // Helper para traduzir o status real do item unificado
 const getInvoiceStatusProps = (item: UnifiedInvoiceItem) => {
   if (item.type === 'NFE_AVULSA') {
@@ -178,7 +207,11 @@ const getInvoiceStatusProps = (item: UnifiedInvoiceItem) => {
     return { label: item.status, variant: 'neutralLight' as const }
   }
 
-  if (item.type === 'NFSE_AVULSA') {
+  if (item.type === 'RASCUNHO_AVULSO') {
+    return { label: 'Em digitação', variant: 'blueLight' as const }
+  }
+
+  if (isNfseItem(item)) {
     if (item.status === 'AUTHORIZED')
       return { label: 'Emitida', variant: 'successLight' as const }
     if (item.status === 'DRAFT')
@@ -289,7 +322,7 @@ const getRejectionReason = (item: UnifiedInvoiceItem) => {
     )
   }
 
-  if (item.type === 'NFSE_AVULSA') {
+  if (isNfseItem(item)) {
     return item.nfse?.motivoRejeicao || item.originalData?.motivoRejeicao
   }
 
@@ -472,16 +505,15 @@ const isRejectedInvoiceInActiveEnvironment = (
  * homologação continuam valendo um chip.
  */
 const getItemEnvironments = (item: UnifiedInvoiceItem): number[] => {
-  const documents: { ambiente?: number }[] =
-    item.type === 'NFSE_AVULSA'
-      ? item.nfse
-        ? [item.nfse]
+  const documents: { ambiente?: number }[] = isNfseItem(item)
+    ? item.nfse
+      ? [item.nfse]
+      : []
+    : item.type === 'NFCE_AVULSA'
+      ? item.nfce
+        ? [item.nfce]
         : []
-      : item.type === 'NFCE_AVULSA'
-        ? item.nfce
-          ? [item.nfce]
-          : []
-        : [...(item.nfes || []), ...(item.nfses || [])]
+      : [...(item.nfes || []), ...(item.nfses || [])]
 
   // `ambiente` ausente é homologação, mesma leitura de isActiveEnvironmentDocument.
   const ambientes = new Set(documents.map((doc) => doc.ambiente ?? 2))
@@ -1075,6 +1107,14 @@ export function InvoiceResultsTable({ searchParams }: Props) {
                                       ? 'NF-e de Devolução'
                                       : 'NF-e Avulsa'}
                                 </Badge>
+                              ) : item.type === 'RASCUNHO_AVULSO' ? (
+                                <Badge variant="neutralLight" className="w-fit">
+                                  Rascunho
+                                </Badge>
+                              ) : item.type === 'NFSE_CONSOLIDADA' ? (
+                                <Badge variant="orangeLight" className="w-fit">
+                                  NFS-e Consolidada
+                                </Badge>
                               ) : item.type === 'NFSE_AVULSA' ? (
                                 <Badge variant="orangeLight" className="w-fit">
                                   NFS-e Avulsa
@@ -1090,16 +1130,37 @@ export function InvoiceResultsTable({ searchParams }: Props) {
                               {/* O ambiente saiu daqui para a coluna própria:
                                 repetido em toda linha, poluía a referência. */}
                               {(() => {
+                                if (item.type === 'NFSE_CONSOLIDADA') {
+                                  const ordens = item.consolidatedOrders ?? []
+                                  if (ordens.length === 0) return null
+                                  // Quais O.S. entraram na nota. A linha ocupa o
+                                  // lugar delas na lista; sem isto ninguem sabe
+                                  // o que foi faturado nesta nota.
+                                  const visiveis = ordens.slice(0, 4)
+                                  const restantes =
+                                    ordens.length - visiveis.length
+                                  return (
+                                    <span className="text-xs text-gray-500">
+                                      {visiveis
+                                        .map((o) => o.reference)
+                                        .join(' · ')}
+                                      {restantes > 0 ? ` · +${restantes}` : ''}
+                                    </span>
+                                  )
+                                }
+
                                 if (item.type === 'ORDER') {
+                                  /**
+                                   * Mesma ordem do selo de status, e pelos mesmos
+                                   * helpers: a O.S. faturada por NFS-e aparecia
+                                   * como "Emitida" sem número nenhum, porque só a
+                                   * NF-e era considerada aqui. Quem olhava a lista
+                                   * via o número do pedido e nada da nota.
+                                   */
                                   const authorizedNfe = findActiveNfe(
                                     item,
                                     activeEnvironment,
                                     ['AUTHORIZED', 'CORRECTION_SENT'],
-                                  )
-                                  const draftNfe = findActiveNfe(
-                                    item,
-                                    activeEnvironment,
-                                    ['DRAFT'],
                                   )
                                   if (authorizedNfe) {
                                     return (
@@ -1109,11 +1170,47 @@ export function InvoiceResultsTable({ searchParams }: Props) {
                                       </span>
                                     )
                                   }
+
+                                  const authorizedNfse = findActiveNfse(
+                                    item,
+                                    activeEnvironment,
+                                    ['AUTHORIZED'],
+                                  )
+                                  if (authorizedNfse?.numero) {
+                                    return (
+                                      <span className="text-xs text-success-700 font-medium">
+                                        NFS-e nº {authorizedNfse.numero} (Série{' '}
+                                        {authorizedNfse.serie})
+                                      </span>
+                                    )
+                                  }
+
+                                  const draftNfe = findActiveNfe(
+                                    item,
+                                    activeEnvironment,
+                                    ['DRAFT'],
+                                  )
                                   if (draftNfe) {
                                     return (
                                       <span className="text-xs text-blue-700 font-medium">
                                         Rascunho NF-e nº {draftNfe.numero}{' '}
                                         (Série {draftNfe.serie})
+                                      </span>
+                                    )
+                                  }
+
+                                  // Número só aparece depois de reservado: a NFS-e
+                                  // ainda em digitação pode não ter um.
+                                  const emAndamentoNfse = findActiveNfse(
+                                    item,
+                                    activeEnvironment,
+                                    ['DRAFT', 'PENDING', 'PROCESSING'],
+                                  )
+                                  if (emAndamentoNfse?.numero) {
+                                    return (
+                                      <span className="text-xs text-blue-700 font-medium">
+                                        NFS-e nº {emAndamentoNfse.numero} (Série{' '}
+                                        {emAndamentoNfse.serie})
                                       </span>
                                     )
                                   }
@@ -1169,7 +1266,30 @@ export function InvoiceResultsTable({ searchParams }: Props) {
                             <div className="flex justify-end gap-1">
                               <TooltipProvider>
                                 {(() => {
-                                  if (item.type === 'NFSE_AVULSA') {
+                                  if (item.type === 'RASCUNHO_AVULSO') {
+                                    // Retomar abre a mesma tela avulsa; o
+                                    // draftId diz de onde continuar.
+                                    const tela = {
+                                      NFE: 'nfe',
+                                      NFSE: 'nfse',
+                                      NFCE: 'nfce',
+                                    }[item.docType || 'NFE']
+                                    return (
+                                      <Button
+                                        variant="neutralOutline"
+                                        size="sm"
+                                        onClick={() =>
+                                          router.push(
+                                            `/nota-fiscal/emitir/avulsa/${tela}?draftId=${item.id}`,
+                                          )
+                                        }
+                                      >
+                                        Continuar
+                                      </Button>
+                                    )
+                                  }
+
+                                  if (isNfseItem(item)) {
                                     const nfse = item.nfse
 
                                     // O dropdown cobre todos os status: quando a

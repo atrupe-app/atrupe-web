@@ -2,6 +2,7 @@
 
 import { useRouter } from '@/hooks/useRouter'
 import { useState, useEffect, useCallback, useMemo } from 'react'
+import { useRascunhoAvulso } from '@/components/common/fiscal/useRascunhoAvulso'
 
 // UI
 import { toast } from 'sonner'
@@ -39,6 +40,7 @@ import { ICON_SIZE } from '@/components/ui/icon'
 import { getItem, createItemNew } from '@/actions/_cruds'
 import { NfcePreviewDialog } from '@/components/common/fiscal/preview/NfcePreviewDialog'
 import type { NfcePreview } from '@/types/fiscal/nfce-preview'
+import { arredondar, totaisDosItensNaNota } from '@/lib/nota-fiscal-valores'
 
 // Types
 import type {
@@ -55,17 +57,8 @@ interface PrepareNfceData {
   naturezaOperacao: string
   informacoesComplementares: string
   prazoCancelamentoMinutos: number
-}
-
-interface ProductFiscalResult {
-  ncm?: string
-  cean?: string
-  productCode?: string
-  commercialUnit?: string
-  icmsCst?: string
-  pisCst?: string
-  cofinsCst?: string
-  cfopInState?: string
+  /** Itens da O.S. quando a tela foi aberta a partir de uma. */
+  itens?: NfePrepareItem[]
 }
 
 export function StandaloneNfceForm({ orderId }: { orderId?: string }) {
@@ -95,13 +88,73 @@ export function StandaloneNfceForm({ orderId }: { orderId?: string }) {
 
   const router = useRouter()
 
+  /**
+   * Rascunho: a tela gravava nada e sair dela perdia tudo. O retrato é do
+   * ESTADO, não do corpo da emissão — é ele que recompõe a tela.
+   */
+  const montarEstadoDaTela = useCallback(
+    () => ({
+      cpfConsumidor,
+      consumidorNome,
+      selectedClient,
+      items,
+      pagamentos,
+      valorTroco,
+      informacoesComplementares,
+      naturezaOperacao,
+    }),
+    [
+      cpfConsumidor,
+      consumidorNome,
+      selectedClient,
+      items,
+      pagamentos,
+      valorTroco,
+      informacoesComplementares,
+      naturezaOperacao,
+    ],
+  )
+
+  const { estadoRetomado, salvoEm, descartar } = useRascunhoAvulso({
+    docType: 'NFCE',
+    montarEstado: montarEstadoDaTela,
+    descricao: consumidorNome || undefined,
+    total: items.reduce((soma, i) => soma + i.quantity * i.unitValue, 0),
+    // Uma nota sem item nenhum não é rascunho, é tela em branco.
+    temConteudo: !isLoading && items.length > 0,
+  })
+
+  // Volta ao ponto em que parou.
+  useEffect(() => {
+    if (!estadoRetomado) return
+    setCpfConsumidor(estadoRetomado.cpfConsumidor || '')
+    setConsumidorNome(estadoRetomado.consumidorNome || '')
+    setSelectedClient(estadoRetomado.selectedClient ?? null)
+    setItems(estadoRetomado.items || [])
+    setPagamentos(estadoRetomado.pagamentos || [])
+    setValorTroco(estadoRetomado.valorTroco || 0)
+    setInformacoesComplementares(estadoRetomado.informacoesComplementares || '')
+    if (estadoRetomado.naturezaOperacao) {
+      setNaturezaOperacao(estadoRetomado.naturezaOperacao)
+    }
+  }, [estadoRetomado])
+
   const fetchDefaults = useCallback(async () => {
     setIsLoading(true)
     setError(null)
 
     try {
       const [defaultsResult, orderResult] = await Promise.all([
-        getItem({ route: '/fiscal/nfce/prepare-standalone' }),
+        // Com a O.S. na URL, o preparo ja' devolve os itens calculados. A
+        // tela fazia essa conta sozinha e errava: os valores do orcamento
+        // estao em centavos (R$ 35,00 virava R$ 3.500,00) e a quantidade
+        // comercial nao e' a "Qtd. Item". Quantidade e valor de documento
+        // fiscal nao se calculam aqui.
+        getItem({
+          route: linkedOrderId
+            ? `/fiscal/nfce/prepare-standalone?orderId=${linkedOrderId}`
+            : '/fiscal/nfce/prepare-standalone',
+        }),
         linkedOrderId
           ? getItem({ route: `/sale/order/${linkedOrderId}` })
           : Promise.resolve(null),
@@ -119,71 +172,19 @@ export function StandaloneNfceForm({ orderId }: { orderId?: string }) {
           setNaturezaOperacao(data.naturezaOperacao)
         }
         setInformacoesComplementares(data.informacoesComplementares || '')
+        if (data.itens?.length) setItems(data.itens)
       }
 
       if (orderResult?.success && orderResult?.data) {
         const order = orderResult.data as OrderType
-        const { client, quotationItems } = order.quotation
+        // Da O.S. so' vem o consumidor: os itens chegam calculados do preparo.
+        const { client } = order.quotation
 
         if (client) {
           const cnpjCpf = client.cpf || client.cnpj || ''
           setConsumidorNome(client.name || '')
           setCpfConsumidor(cnpjCpf)
           setSelectedClient({ id: client.id, name: client.name, cnpjCpf })
-        }
-
-        if (quotationItems?.length > 0) {
-          const fiscalResults = await Promise.all(
-            quotationItems.map((qi) =>
-              qi.product.originalProductId
-                ? getItem({
-                    route: `/fiscal/product/${qi.product.originalProductId}`,
-                  }).catch(() => null)
-                : Promise.resolve(null),
-            ),
-          )
-
-          const mappedItems: NfePrepareItem[] = quotationItems.map(
-            (qi, idx) => {
-              const fiscalResult = fiscalResults[idx]
-              const fiscal =
-                fiscalResult?.success && fiscalResult?.data
-                  ? (fiscalResult.data as ProductFiscalResult)
-                  : null
-
-              return {
-                itemNumber: idx + 1,
-                productId: qi.product.originalProductId || '',
-                productCode: fiscal?.productCode || '',
-                description: qi.description || qi.product.name,
-                ncm: fiscal?.ncm || '',
-                cfop: fiscal?.cfopInState || '5102',
-                cstIcms: fiscal?.icmsCst || '',
-                cstIpi: '',
-                cstPis: fiscal?.pisCst || '',
-                cstCofins: fiscal?.cofinsCst || '',
-                unit: fiscal?.commercialUnit || 'UN',
-                uCom: fiscal?.commercialUnit || 'UN',
-                ean: fiscal?.cean || '',
-                ceantrib: '',
-                quantity: Number(qi.product.quantity) || 1,
-                unitValue: Number(qi.unitValue) || 0,
-                discount: Number(qi.discount) || 0,
-                freight: 0,
-                insurance: 0,
-                totalValue: Number(qi.finalValue) || 0,
-                isService: false,
-                needsConfiguration:
-                  !fiscal?.ncm ||
-                  !fiscal?.cfopInState ||
-                  !fiscal?.icmsCst ||
-                  !fiscal?.pisCst ||
-                  !fiscal?.cofinsCst,
-              }
-            },
-          )
-
-          setItems(mappedItems)
         }
       }
     } catch {
@@ -257,14 +258,16 @@ export function StandaloneNfceForm({ orderId }: { orderId?: string }) {
     [items],
   )
 
-  // Compute Totals
-  const subtotal = items.reduce(
-    (acc, item) => acc + item.quantity * item.unitValue,
-    0,
+  // Compute Totals — somando os itens já arredondados, como o vNF do XML. A
+  // soma crua podia ficar um centavo abaixo da nota e o pagamento informado
+  // aqui seria recusado.
+  const { valorProdutos: subtotal, valorDesconto: descontos } =
+    totaisDosItensNaNota(items)
+  const totalNota = Math.max(0, arredondar(subtotal - descontos, 2))
+  const totalPago = arredondar(
+    pagamentos.reduce((acc, p) => acc + p.valor, 0),
+    2,
   )
-  const descontos = items.reduce((acc, item) => acc + item.discount, 0)
-  const totalNota = Math.max(0, subtotal - descontos)
-  const totalPago = pagamentos.reduce((acc, p) => acc + p.valor, 0)
 
   /** Pré-checagens comuns a emitir e pré-visualizar. */
   const validarAntesDeEnviar = (): boolean => {
@@ -380,6 +383,8 @@ export function StandaloneNfceForm({ orderId }: { orderId?: string }) {
       }
 
       setPreviewOpen(false)
+      // O que virou nota não pode continuar aparecendo como em digitação.
+      await descartar()
       toast.success('NFC-e avulsa emitida')
       router.push(
         linkedOrderId
@@ -488,6 +493,18 @@ export function StandaloneNfceForm({ orderId }: { orderId?: string }) {
             onEmit={handleEmit}
           />
         </div>
+
+        {/* Sinal de que o rascunho está guardado: sem isso a gravação
+            automática é invisível e ninguém confia nela. */}
+        {salvoEm && (
+          <p className="text-xs text-gray-500 text-right">
+            Rascunho salvo às{' '}
+            {salvoEm.toLocaleTimeString('pt-BR', {
+              hour: '2-digit',
+              minute: '2-digit',
+            })}
+          </p>
+        )}
 
         {/* Homologação banner */}
         {isHomologacao && (

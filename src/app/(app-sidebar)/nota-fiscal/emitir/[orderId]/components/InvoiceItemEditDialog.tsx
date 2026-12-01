@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 
 // UI
@@ -43,11 +43,15 @@ import {
   productFiscalDataSchema,
   type ProductFiscalDataFormType,
   defaultFiscalDataValues,
+  fiscalDataToFormValues,
+  camposFiscaisForaDoFormulario,
 } from '@/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/schema'
 import { ProductFiscalTab } from '@/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/ProductFiscalTab'
 
 // Actions
-import { createItemNew, getItem, updateItemNew } from '@/actions/_cruds'
+import { createItemNew, getItem } from '@/actions/_cruds'
+import { arredondar, valoresDoItemNaNota } from '@/lib/nota-fiscal-valores'
+import { unitKindFromCommercialUnit } from '@/components/common/form/global-inputs/products/UnitCostInput'
 
 // Types
 import type { NfePrepareItem } from '@/types/fiscal/nfe-prepare'
@@ -89,6 +93,10 @@ function CurrencyInput({
   disabled,
 }: CurrencyInputProps) {
   const [display, setDisplay] = useState(() => formatBRL(value))
+  // Só grava o que o usuário digitou. O campo mostra 2 casas e o unitário da
+  // O.S. pode ter mais (R$ 100,00 em 3 peças = 33,3333…): gravar no blur o que
+  // estava na tela trocava o valor da nota só por clicar no campo.
+  const [digitado, setDigitado] = useState(false)
 
   // Sync display when value changes externally (e.g. total recalculation)
   useEffect(() => {
@@ -113,6 +121,7 @@ function CurrencyInput({
           }
           placeholder="0,00"
           onChange={(e) => {
+            setDigitado(true)
             const digits = e.target.value.replace(/\D/g, '')
             if (digits === '') {
               setDisplay('')
@@ -127,6 +136,11 @@ function CurrencyInput({
             )
           }}
           onBlur={() => {
+            if (!digitado) {
+              setDisplay(formatBRL(value))
+              return
+            }
+            setDigitado(false)
             const parsed = parseBRL(display || '0')
             onChange(parsed)
             setDisplay(formatBRL(parsed))
@@ -136,6 +150,108 @@ function CurrencyInput({
       </div>
     </div>
   )
+}
+
+// ─── Dados fiscais do item ─────────────────────────────────────────────────────
+
+type CampoDoCfop = 'cfopInState' | 'cfopOutState' | 'cfopExport'
+
+/**
+ * Campo da aba Dados Fiscais em que o CFOP do item aparece: 6xxx é
+ * interestadual, 7xxx exportação e o resto estadual. Antes o CFOP do item ia
+ * sempre no estadual, e "Salvar no produto" numa venda para fora do estado
+ * gravava o 6102 como CFOP estadual do produto.
+ */
+function campoDoCfop(cfop?: string | number | null): CampoDoCfop {
+  const digitos = String(cfop ?? '').replace(/\D/g, '')
+  if (digitos.startsWith('6')) return 'cfopOutState'
+  if (digitos.startsWith('7')) return 'cfopExport'
+  return 'cfopInState'
+}
+
+/**
+ * CFOP de venda (x101 a x129 e x401 a x405, de saída): é o que o cadastro
+ * guarda como padrão do produto. Devolução (1202, 2202, 5202…), remessa e
+ * transferência são da operação; gravá-los no cadastro faria a próxima venda
+ * sair com eles.
+ */
+function ehCfopDeVenda(cfop?: string | number | null): boolean {
+  return /^[567](1[0-2]\d|40[1-5])$/.test(String(cfop ?? '').replace(/\D/g, ''))
+}
+
+/**
+ * O que o item da nota usa, por cima do cadastro, na aba Dados Fiscais — só
+ * o que o item traz. Campo vazio no item (o GTIN, que o item da O.S. não
+ * carrega; o CST de IPI do item vindo do seletor) deixava o do cadastro em
+ * branco, e "Salvar no produto" apagava o cadastro.
+ */
+function valoresFiscaisDoItem(
+  item: NfePrepareItem,
+): Partial<ProductFiscalDataFormType> {
+  const valores: Partial<ProductFiscalDataFormType> = {}
+  if (item.productCode) valores.productCode = item.productCode
+  if (item.ncm) valores.ncm = item.ncm
+  if (item.ean) valores.cean = item.ean
+  if (item.cstIcms) valores.icmsCst = item.cstIcms
+  if (item.cstPis) valores.pisCst = item.cstPis
+  if (item.cstCofins) valores.cofinsCst = item.cstCofins
+  if (item.cstIpi) valores.ipiCst = item.cstIpi
+  const unidade = item.uCom || item.unit
+  if (unidade) valores.commercialUnit = unidade
+  if (item.cfop) valores[campoDoCfop(item.cfop)] = String(item.cfop)
+  return valores
+}
+
+/** Líquido do item como a nota soma (ver `valoresDoItemNaNota`). */
+function totalDoItem(item: NfePrepareItem): number {
+  const { valorProduto, desconto } = valoresDoItemNaNota(item)
+  return arredondar(
+    valorProduto - desconto + (item.freight || 0) + (item.insurance || 0),
+    2,
+  )
+}
+
+/**
+ * Item com a quantidade levada para a nova unidade, mantendo o valor bruto
+ * (quantidade x unitário). A conversão usa a razão entre a linha da O.S.
+ * contada em peças e medida (`pieceQuantity`/`measureQuantity`), então vale
+ * também para quantidade já editada. Sem essa razão (produto do seletor,
+ * unidade sem conversão) só o rótulo muda, e o usuário confere a quantidade.
+ * Antes trocar UN por M2 só trocava o rótulo: "1 UN x R$ 530" virava
+ * "1 M2 x R$ 530".
+ */
+function converterParaUnidade(
+  item: NfePrepareItem,
+  nova: string,
+): { item: NfePrepareItem; convertido: boolean } {
+  const rotulo = { ...item, unit: nova, uCom: nova }
+  const tipoAtual = unitKindFromCommercialUnit(item.uCom || item.unit)
+  const tipoNovo = unitKindFromCommercialUnit(nova)
+  if (tipoAtual === tipoNovo) return { item: rotulo, convertido: true }
+
+  const pecas = item.pieceQuantity
+  const medida = item.measureQuantity
+  const tipoDaMedida = unitKindFromCommercialUnit(item.measureUnit)
+  let fator: number | null = null
+  if (pecas && medida && tipoDaMedida !== 'UNITY') {
+    if (tipoAtual === 'UNITY' && tipoNovo === tipoDaMedida) {
+      fator = medida / pecas
+    } else if (tipoAtual === tipoDaMedida && tipoNovo === 'UNITY') {
+      fator = pecas / medida
+    }
+  }
+  const quantidade = fator ? arredondar(item.quantity * fator, 4) : 0
+  if (!(quantidade >= 0.001)) return { item: rotulo, convertido: false }
+
+  const convertido = {
+    ...rotulo,
+    quantity: quantidade,
+    unitValue: (item.quantity * item.unitValue) / quantidade,
+  }
+  return {
+    item: { ...convertido, totalValue: totalDoItem(convertido) },
+    convertido: true,
+  }
 }
 
 // ─── Props ─────────────────────────────────────────────────────────────────────
@@ -164,6 +280,19 @@ export function InvoiceItemEditDialog({
   const [formData, setFormData] = useState<NfePrepareItem>(item)
   const [isSavingToProduct, setIsSavingToProduct] = useState(false)
   const [activeTab, setActiveTab] = useState<'valores' | 'fiscal'>(initialTab)
+  /**
+   * Cadastro fiscal do produto: `undefined` enquanto carrega, `null` quando o
+   * produto não tem cadastro. "Salvar no produto" espera a carga — gravar sem
+   * ela substituiria o cadastro pelo padrão.
+   */
+  const [cadastroFiscal, setCadastroFiscal] = useState<
+    Record<string, unknown> | null | undefined
+  >(undefined)
+  const [falhaNoCadastro, setFalhaNoCadastro] = useState(false)
+  // Unidade já aplicada ao item (null com o diálogo fechado): a troca de
+  // unidade converte a quantidade uma vez, e não a cada render.
+  const unidadeDoItem = useRef<string | null>(null)
+  const [semConversao, setSemConversao] = useState(false)
 
   // Form fiscal — instância separada para os dados fiscais
   const fiscalForm = useForm<ProductFiscalDataFormType>({
@@ -171,41 +300,90 @@ export function InvoiceItemEditDialog({
     defaultValues: defaultFiscalDataValues,
   })
 
-  // Sincronizar quando o item mudar ou o dialog abrir
+  // Sincronizar quando o item mudar ou o dialog abrir. A aba Dados Fiscais
+  // parte do cadastro do produto, com o que o item da nota usa por cima.
   useEffect(() => {
-    if (open) {
-      setFormData(item)
-      setActiveTab(initialTab)
-      fiscalForm.reset({
-        ...defaultFiscalDataValues,
-        productCode: item.productCode || '',
-        ncm: item.ncm || '',
-        cean: item.ean || '',
-        icmsCst: item.cstIcms || '102',
-        pisCst: item.cstPis || '07',
-        cofinsCst: item.cstCofins || '07',
-        ipiCst: item.cstIpi || '',
-        cfopInState: item.cfop ? String(item.cfop) : '5102',
-        commercialUnit: item.uCom || 'UN',
-      })
+    if (!open) {
+      unidadeDoItem.current = null
+      return
     }
-  }, [item, open, initialTab, fiscalForm])
+
+    setFormData(item)
+    setActiveTab(initialTab)
+    setCadastroFiscal(undefined)
+    setFalhaNoCadastro(false)
+    setSemConversao(false)
+    // Até o cadastro chegar, o item com os padrões de antes no que faltar.
+    const iniciais = {
+      ...defaultFiscalDataValues,
+      productCode: '',
+      ncm: '',
+      cean: '',
+      ipiCst: '',
+      ...valoresFiscaisDoItem(item),
+    }
+    fiscalForm.reset(iniciais)
+    unidadeDoItem.current = iniciais.commercialUnit || 'UN'
+
+    if (!productId) return
+
+    let cancelado = false
+    getItem({ route: `/fiscal/product/${productId}` })
+      .then((resultado) => {
+        if (cancelado) return
+        if (!resultado.success) {
+          setFalhaNoCadastro(true)
+          return
+        }
+        const cadastro = (resultado.data as Record<string, unknown>) || null
+        setCadastroFiscal(cadastro)
+        // Sem cadastro, fica o item com os padrões. Com ele, o cadastro com o
+        // que o item traz por cima; o que o usuário já mexeu na aba fica.
+        if (!cadastro) return
+        fiscalForm.reset(
+          {
+            ...fiscalDataToFormValues(cadastro),
+            ...valoresFiscaisDoItem(item),
+          },
+          { keepDirtyValues: true },
+        )
+        unidadeDoItem.current = fiscalForm.getValues('commercialUnit') || 'UN'
+      })
+      .catch(() => {
+        if (!cancelado) setFalhaNoCadastro(true)
+      })
+
+    return () => {
+      cancelado = true
+    }
+  }, [item, open, initialTab, fiscalForm, productId])
 
   // A unidade vive no fiscalForm; o watch mantém o select de Valores em dia
   // quando ela é alterada pela aba Dados Fiscais.
   const unidadeComercial = fiscalForm.watch('commercialUnit') || 'UN'
+
+  // Trocar a unidade (em qualquer das abas) leva a quantidade junto.
+  useEffect(() => {
+    if (!open || unidadeDoItem.current === null) return
+    if (unidadeDoItem.current === unidadeComercial) return
+    // O valor do watch pode ser o de antes do reset que acabou de abrir o
+    // diálogo ('UN' do padrão): sem esta conferência, abrir um item em M2
+    // o convertia para UN e de volta, e a quantidade já mudava.
+    if ((fiscalForm.getValues('commercialUnit') || 'UN') !== unidadeComercial)
+      return
+    unidadeDoItem.current = unidadeComercial
+    const resultado = converterParaUnidade(formData, unidadeComercial)
+    setFormData(resultado.item)
+    setSemConversao(!resultado.convertido)
+  }, [open, unidadeComercial, formData, fiscalForm])
 
   /** Atualiza um campo numérico e recalcula o total */
   const updateField = useCallback(
     (field: keyof NfePrepareItem, value: number) => {
       setFormData((prev) => {
         const next = { ...prev, [field]: value }
-        const qty = field === 'quantity' ? value : prev.quantity
-        const unit = field === 'unitValue' ? value : prev.unitValue
-        const disc = field === 'discount' ? value : prev.discount
-        const frt = field === 'freight' ? value : prev.freight
-        const ins = field === 'insurance' ? value : prev.insurance
-        next.totalValue = Number((qty * unit - disc + frt + ins).toFixed(2))
+        // O total soma como a nota: vProd e vDesc arredondados no item.
+        next.totalValue = totalDoItem(next)
         return next
       })
     },
@@ -215,19 +393,27 @@ export function InvoiceItemEditDialog({
   /** Constrói o item final mesclando valores e dados fiscais */
   const buildUpdatedItem = (
     fiscal: ProductFiscalDataFormType,
-  ): NfePrepareItem => ({
-    ...formData,
-    productCode: fiscal.productCode || formData.productCode,
-    ncm: fiscal.ncm || formData.ncm,
-    ean: fiscal.cean || formData.ean,
-    cfop: fiscal.cfopInState || formData.cfop,
-    cstIcms: fiscal.icmsCst || formData.cstIcms,
-    cstPis: fiscal.pisCst || formData.cstPis,
-    cstCofins: fiscal.cofinsCst || formData.cstCofins,
-    cstIpi: fiscal.ipiCst || formData.cstIpi,
-    uCom: fiscal.commercialUnit || formData.uCom,
-    needsConfiguration: false,
-  })
+  ): NfePrepareItem => {
+    // A tabela mostra `unit` e a emissão lê `uCom`: os dois mudam juntos,
+    // senão a nota exibia uma unidade e transmitia outra.
+    const unidade = fiscal.commercialUnit || formData.uCom || formData.unit
+    return {
+      ...formData,
+      productCode: fiscal.productCode || formData.productCode,
+      ncm: fiscal.ncm || formData.ncm,
+      ean: fiscal.cean || formData.ean,
+      // O CFOP do item é o da operação dele (estadual, interestadual ou
+      // exportação), que é o campo onde a aba o mostrou.
+      cfop: fiscal[campoDoCfop(formData.cfop)] || formData.cfop,
+      cstIcms: fiscal.icmsCst || formData.cstIcms,
+      cstPis: fiscal.pisCst || formData.cstPis,
+      cstCofins: fiscal.cofinsCst || formData.cstCofins,
+      cstIpi: fiscal.ipiCst || formData.cstIpi,
+      unit: unidade,
+      uCom: unidade,
+      needsConfiguration: false,
+    }
+  }
 
   /** "Alterar somente para NF" */
   const handleSaveForNfOnly = async () => {
@@ -245,7 +431,21 @@ export function InvoiceItemEditDialog({
     toast.success('Item atualizado para esta NF')
   }
 
-  /** "Salvar no produto" */
+  /**
+   * "Salvar no produto": grava no cadastro fiscal do produto o que a aba Dados
+   * Fiscais mostra (NCM, CFOP, CSTs, unidade comercial…). Preço não vai para
+   * o cadastro (decisão de 15/11/2026): o valor da nota é o da venda, e o
+   * botão gravava o valor unitário em reais como taxa por mm² no item do
+   * produto — a próxima O.S. saía com o preço errado, e o valor "voltava".
+   * Os valores editados valem para esta nota.
+   *
+   * O upsert substitui o cadastro inteiro, por isso vai o formulário completo
+   * (que partiu do cadastro) e os campos que ele não mostra. Duas coisas são
+   * da nota e não do produto, e ficam como estão no cadastro:
+   * - a unidade, a não ser que o usuário a tenha trocado aqui: a do item
+   *   pode ter caído em peças (linha sem medida) e trocaria M2 por UN;
+   * - o CFOP que não é de venda (devolução, remessa…).
+   */
   const handleSaveToProduct = async () => {
     if (!productId) return
 
@@ -258,54 +458,35 @@ export function InvoiceItemEditDialog({
       return
     }
 
+    const doCadastro = cadastroFiscal
+      ? fiscalDataToFormValues(cadastroFiscal)
+      : defaultFiscalDataValues
+    const unidadeTrocada = fiscalForm.getFieldState('commercialUnit').isDirty
+
     setIsSavingToProduct(true)
     try {
-      // Busca o produto para obter id, name e unitKind dos itens existentes
-      // (necessário pois o DTO exige esses campos ao atualizar itens)
-      const productResult = await getItem({ route: `/product/${productId}` })
-      if (!productResult.success) {
-        throw new Error('Não foi possível carregar o produto para atualizar')
-      }
-
-      const existingItems: Array<{
-        id: string
-        name: string
-        unitKind: string
-      }> = productResult.data?.items ?? []
-
-      // Monta payload preservando id/name/unitKind dos itens existentes
-      const itemsPayload = existingItems.map((existingItem) => ({
-        id: existingItem.id,
-        name: existingItem.name,
-        unitKind: existingItem.unitKind,
-        unitCost: formData.unitValue,
-        salePrice: formData.unitValue,
-      }))
-
-      // Se o produto não tem itens ainda, cria um novo com os dados disponíveis
-      if (itemsPayload.length === 0) {
-        itemsPayload.push({
-          id: undefined as unknown as string,
-          name: formData.description,
-          unitKind: 'UNITY',
-          unitCost: formData.unitValue,
-          salePrice: formData.unitValue,
-        })
-      }
-
-      const valueResult = await updateItemNew({
-        route: `/product/${productId}`,
-        data: { items: itemsPayload },
-      })
-      if (!valueResult.success) {
-        throw new Error(
-          valueResult.message || 'Erro ao salvar valores no produto',
-        )
-      }
-
       const fiscalResult = await createItemNew({
         route: '/fiscal/product/upsert',
-        data: { ...fiscal, productId },
+        data: {
+          ...camposFiscaisForaDoFormulario(cadastroFiscal),
+          ...fiscal,
+          ...(cadastroFiscal && !unidadeTrocada
+            ? { commercialUnit: doCadastro.commercialUnit }
+            : {}),
+          // Campo a campo, pelo valor que vai ser gravado: CFOP que não é de
+          // venda (devolução, remessa…) fica o do cadastro; correção para um
+          // CFOP de venda é gravada.
+          cfopInState: ehCfopDeVenda(fiscal.cfopInState)
+            ? fiscal.cfopInState
+            : doCadastro.cfopInState,
+          cfopOutState: ehCfopDeVenda(fiscal.cfopOutState)
+            ? fiscal.cfopOutState
+            : doCadastro.cfopOutState,
+          cfopExport: ehCfopDeVenda(fiscal.cfopExport)
+            ? fiscal.cfopExport
+            : doCadastro.cfopExport,
+          productId,
+        },
       })
       if (!fiscalResult.success) {
         throw new Error(fiscalResult.message || 'Erro ao salvar dados fiscais')
@@ -313,7 +494,9 @@ export function InvoiceItemEditDialog({
 
       onSave(buildUpdatedItem(fiscal))
       onOpenChange(false)
-      toast.success('Valores e dados fiscais salvos no produto e na NF')
+      toast.success(
+        'Dados fiscais salvos no produto. Valores alterados valem só para esta NF.',
+      )
     } catch (err) {
       toast.error(
         err instanceof Error ? err.message : 'Erro ao salvar no produto',
@@ -426,6 +609,12 @@ export function InvoiceItemEditDialog({
                       </SelectContent>
                     </Select>
                   </div>
+                  {semConversao && (
+                    <p className="col-span-2 text-xs text-warning-700">
+                      A unidade mudou e não há como converter a quantidade
+                      automaticamente: confira a quantidade e o valor unitário.
+                    </p>
+                  )}
                 </div>
 
                 <CurrencyInput
@@ -506,10 +695,21 @@ export function InvoiceItemEditDialog({
               variant="default"
               LeftIcon={IconCloudUpload}
               onClick={handleSaveToProduct}
-              disabled={isSavingToProduct}
+              // Sem o cadastro carregado, gravar substituiria o cadastro
+              // inteiro pelo padrão.
+              disabled={
+                isSavingToProduct ||
+                cadastroFiscal === undefined ||
+                falhaNoCadastro
+              }
               isLoading={isSavingToProduct}
+              title={
+                falhaNoCadastro
+                  ? 'Não foi possível carregar o cadastro fiscal do produto'
+                  : 'Grava NCM, CFOP, CSTs e unidade no cadastro do produto. Preço não.'
+              }
             >
-              Salvar no produto
+              Salvar fiscal no produto
             </Button>
           )}
         </DialogFooter>

@@ -22570,5 +22570,129 @@
   "f2dadde589": {
     "es": "Sin tiempo previsto: la etapa no tiene tiempo en la composición del producto",
     "en": "No planned time: the step has no time in the product build-up"
+  },
+  "888f110113": {
+    "es": "{valor}. La mensualidad pasa a {newRecurringCents}.",
+    "en": "{valor}. The monthly payment becomes {newRecurringCents}."
+  },
+  "f40f0edc9c": {
+    "es": "Reducir usuarios adicionales",
+    "en": "Reduce additional users"
+  },
+  "e04bcd911d": {
+    "es": "Elija cuántos usuarios adicionales tendrá la suscripción.",
+    "en": "Choose how many additional users the subscription will have."
+  },
+  "011e9d16af": {
+    "es": "No fue posible cargar la suscripción. Cierre e intente de nuevo.",
+    "en": "Couldn't load the subscription. Close and try again."
+  },
+  "a38dd26d1b": {
+    "es": "En el plan anual, la reducción de usuarios todavía no se hace por aquí. Hable con Atrupe.",
+    "en": "On the annual plan, users can't be reduced here yet. Contact Atrupe."
+  },
+  "63a04681a4": {
+    "es": "Esta suscripción no se cobra por la pasarela de pago. Hable con Atrupe para reducir los usuarios.",
+    "en": "This subscription isn't billed through the payment gateway. Contact Atrupe to reduce users."
+  },
+  "39a187bef9": {
+    "es": "Hoy: {contracted} · {priceCents}/mes cada uno",
+    "en": "Today: {contracted} · {priceCents}/month each"
+  },
+  "6e6864bfc0": {
+    "es": "Disminuir",
+    "en": "Decrease"
+  },
+  "01edcdda3e": {
+    "es": "Usuarios adicionales que quedan",
+    "en": "Additional users to keep"
+  },
+  "df15046731": {
+    "es": "Aumentar",
+    "en": "Increase"
+  },
+  "38be593cff": {
+    "es": "El plan incluye",
+    "en": "The plan includes"
+  },
+  "d54ec488d8": {
+    "es": "y la empresa tiene",
+    "en": "and the company has"
+  },
+  "187c4a69da": {
+    "es": "Para quedarse con menos de",
+    "en": "To keep fewer than"
+  },
+  "d6a36c08a3": {
+    "es": ", desactive usuarios antes en",
+    "en": ", first deactivate users in"
+  },
+  "55c1384636": {
+    "es": "La mensualidad pasa de",
+    "en": "The monthly payment goes from"
+  },
+  "4761bc98ae": {
+    "es": "El nuevo valor vale para las mensualidades aún no pagadas, incluso la que ya fue generada y todavía no venció. Un cobro vencido o ya pagado no cambia.",
+    "en": "The new amount applies to unpaid monthly payments, including the one already issued that isn't due yet. Overdue or paid charges don't change."
+  },
+  "9bdab3c33d": {
+    "es": "Todos los usuarios adicionales están en uso. Desactive usuarios en",
+    "en": "All additional users are in use. Deactivate users in"
+  },
+  "54c7ba45a1": {
+    "es": "y vuelva aquí para reducir.",
+    "en": "and come back here to reduce."
+  },
+  "e8cf9f1d67": {
+    "es": "Reducir",
+    "en": "Reduce"
+  },
+  "2b447d3415": {
+    "es": "Usuario adicional ({additionalUsers})",
+    "en": "Additional user ({additionalUsers})"
+  },
+  "3ab19f8a60": {
+    "es": "Valen para las series de venta sin texto propio. Cada serie puede tener los suyos en Configuración › Ventas › Series de venta.",
+    "en": "They apply to sales series without their own text. Each series can have its own in Settings › Sales › Sales series."
+  },
+  "5e28e10aa0": {
+    "es": "Corregir tributación",
+    "en": "Fix taxation"
+  },
+  "ec47144241": {
+    "es": "Aparecen en la propuesta de las cotizaciones de esta serie. En blanco, valen los textos de Configuración de la empresa › Personalización.",
+    "en": "They appear on the proposal of this series' quotes. If blank, the texts in Company settings › Customization apply."
+  },
+  "8c123d5f04": {
+    "es": "En blanco, usa el texto de la empresa",
+    "en": "If blank, uses the company's text"
+  },
+  "ac99d35ac2": {
+    "es": "Hoy usted tiene {additionalUsers}. Para reducir, use Configuración › Suscripción.",
+    "en": "You have {additionalUsers} today. To reduce, go to Settings › Subscription."
+  },
+  "76d44857e1": {
+    "es": "La ruta de atención no existe.",
+    "en": "This support route doesn't exist."
+  },
+  "c12e827de7": {
+    "es": "No fue posible comunicarse con la atención ahora.",
+    "en": "Couldn't reach support right now."
+  },
+  "99a35e8433": {
+    "es": "Su sesión terminó. Ingrese de nuevo a Atrupe.",
+    "en": "Your session ended. Sign in to Atrupe again."
+  },
+  "541b3a68a2": {
+    "es": "Hablar con soporte por WhatsApp",
+    "en": "Chat with support on WhatsApp"
+  },
+  "3702bc7fe3": {
+    "es": "Robot",
+    "en": "Bot"
+  },
+  "1e07cf18bb": {
+    "es": "Sugerencias",
+    "en": "Suggestions"
   }
 }

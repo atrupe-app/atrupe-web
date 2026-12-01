@@ -10,6 +10,7 @@ import { NewProduct, NewProductTriggerButton } from '../NewProduct'
 import { DuplicateProductButton } from '../DuplicateProductButton'
 import { ProductFiscalDataDialog } from '../ProductFiscalData'
 import { BulkNcmDialog } from '../ProductFiscalData/BulkNcmDialog'
+import { BulkTributacaoDialog } from '../ProductFiscalData/BulkTributacaoDialog'
 import { BulkTypeDialog } from '../BulkTypeDialog'
 import { TablePagination } from '@/components/common/TablePagination'
 import { FilteredDataEmpty } from '@/components/common/TableEmptyState'
@@ -219,6 +220,17 @@ export function ProductsData({ searchParams, tabs }: Props) {
                   onClick={() => setOpenDialog('bulk-type')}
                 >
                   Definir tipo
+                </Button>
+              )}
+              {canConfigureFiscalData && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="neutralOutline"
+                  RightIcon={IconReceiptTax}
+                  onClick={() => setOpenDialog('bulk-tributacao')}
+                >
+                  Corrigir tributação
                 </Button>
               )}
               {canConfigureFiscalData && (
@@ -554,6 +566,20 @@ export function ProductsData({ searchParams, tabs }: Props) {
       />
       <BulkNcmDialog
         open={openDialog === 'bulk-ncm'}
+        scope={
+          selecionouTodos
+            ? { kind: 'all', filters: filtrosDaLista, total: totalDaLista }
+            : { kind: 'selected', productIds: selectedIds }
+        }
+        onOpenChange={(open) => {
+          if (!open) setOpenDialog('')
+        }}
+        onApplied={limparSelecao}
+      />
+      {/* Mesmo escopo da alteração de NCM: a seleção, ou a lista filtrada
+          inteira quando o usuário marca "selecionar todos". */}
+      <BulkTributacaoDialog
+        open={openDialog === 'bulk-tributacao'}
         scope={
           selecionouTodos
             ? { kind: 'all', filters: filtrosDaLista, total: totalDaLista }
