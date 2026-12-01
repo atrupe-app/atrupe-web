@@ -8,6 +8,7 @@ import { useMemo } from 'react'
 
 // Components
 import { SelectBasic } from '@/components/common/form/FormSelect'
+import { DateRangePickerBasic } from '@/components/common/form/DateRangePickerBasic'
 import { SelectSerieField } from '@/components/common/form/global-inputs/SeriesSelectField'
 import { SelectSellerField } from '@/components/common/form/global-inputs/SellersSelectField'
 
@@ -16,6 +17,16 @@ import { useSector } from '@/hooks/queries/useSector'
 
 // Types
 import type { SearchParamsType } from '@/types/coreTypes'
+import type { DateRange } from 'react-day-picker'
+
+// AAAA-MM-DD do dia escolhido, sem passar por UTC (o dia não muda à noite)
+const toKey = (date: Date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+
+const fromKey = (key: string) => {
+  const [year, month, day] = key.split('-').map(Number)
+  return new Date(year, month - 1, day)
+}
 
 export function DeliveryScheduleFilter({ searchParams }: SearchParamsType) {
   const router = useRouter()
@@ -45,6 +56,28 @@ export function DeliveryScheduleFilter({ searchParams }: SearchParamsType) {
 
     params.delete('page')
 
+    router.push(`?${params.toString()}`)
+  }
+
+  // O período da entrega marcada (Start atualizado 01/12/2026, item 2): um
+  // dia só é o mesmo dia nas duas pontas
+  const period: DateRange | undefined =
+    searchParams?.startDate && searchParams?.endDate
+      ? {
+          from: fromKey(String(searchParams.startDate)),
+          to: fromKey(String(searchParams.endDate)),
+        }
+      : undefined
+
+  const handlePeriod = (range: DateRange | undefined) => {
+    if (range?.from && range?.to) {
+      params.set('startDate', toKey(range.from))
+      params.set('endDate', toKey(range.to))
+    } else {
+      params.delete('startDate')
+      params.delete('endDate')
+    }
+    params.delete('page')
     router.push(`?${params.toString()}`)
   }
 
@@ -78,6 +111,14 @@ export function DeliveryScheduleFilter({ searchParams }: SearchParamsType) {
         options={sectorOptions}
         value={searchParams?.stageId || 'all'}
         onChange={(value) => handleFilter('stageId', String(value ?? 'all'))}
+      />
+      {/* Sem rótulo, como os outros filtros da linha */}
+      <DateRangePickerBasic
+        label=""
+        placeholder="Data da entrega"
+        className="w-[230px]"
+        value={period}
+        onChange={handlePeriod}
       />
     </>
   )
