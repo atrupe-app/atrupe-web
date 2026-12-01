@@ -527,6 +527,7 @@
     "eGCustomerBringsThe": "Ex.: cliente leva a arte em PDF",
     "draft": "Digitação",
     "onHold": "⚠️ Pendente",
+    "overdue": "Vencidos",
     "rejected2": "Rejeitados",
     "noQuotesAvailableForExport": "Nenhum orçamento disponível para exportação",
     "noQuotesWithStatus": "Nenhum orçamento para o status: {valor}",

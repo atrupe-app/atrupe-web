@@ -2415,7 +2415,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/avaliacao/contas-trial/components/EditTrialAccountDialog/index.tsx:103 (jsx)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/EditClientDialog/index.tsx:106 (jsx)",
-   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:345 (jsx)"
+   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:348 (jsx)"
   ]
  },
  "admin.avaliacao.efetivarCadastro": {
@@ -3680,7 +3680,7 @@
    "src/app/(app-sidebar)/configuracoes/financeiro/plano-de-contas/components/NewCategoryDialog/index.tsx:218 (jsx)",
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettingsDialogs.tsx:545 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/InactivateProductDialog.tsx:156 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1229 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1285 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/grupo-de-produtos/components/DangerActionProductGroupDialog.tsx:79 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/grupo-de-produtos/components/NewProductGroup.tsx:160 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/NewMaterial.tsx:802 (jsx)",
@@ -6548,6 +6548,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiUsageCard.tsx:67 (atributo:aria-label)",
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:150 (propriedade:label)",
    "src/app/(app-sidebar)/dashboard/components/Expenses.tsx:30 (jsx)",
    "src/app/(app-sidebar)/dashboard/components/Revenues.tsx:30 (jsx)"
   ]
@@ -10970,7 +10971,7 @@
  "cadastros.clientes.fillInAllRequiredFields": {
   "pt": "Preencha todos os campos obrigatórios",
   "usos": [
-   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:240 (aviso)",
+   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:243 (aviso)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/NewClientForm.tsx:63 (aviso)",
    "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSuppiler/NewSuppilerForm.tsx:66 (aviso)",
    "src/app/(app-sidebar)/configuracoes/financeiro/limite-de-credito/CreditLimit.tsx:207 (aviso)",
@@ -11062,10 +11063,10 @@
  "cadastros.clientes.insertAnotherAfterThisOne": {
   "pt": "Inserir outro depois deste",
   "usos": [
-   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:371 (atributo:label)",
+   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:374 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:145 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/NewEmployee/index.tsx:136 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1216 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1272 (atributo:label)"
   ]
  },
  "cadastros.clientes.lastPurchase": {
@@ -11367,23 +11368,6 @@
   ]
  },
  "cadastros.clientes.texto": {
-  "pt": "· {description}",
-  "vars": [
-   "description"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/cadastros/clientes/[id]/contatos/components/ClientContacts.tsx:129 (jsx)",
-   "src/app/(app-sidebar)/cadastros/clientes/[id]/contatos/components/ClientContacts.tsx:184 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/InactiveClientsTable.tsx:98 (jsx)"
-  ]
- },
- "cadastros.clientes.texto1PaymentMethod": {
-  "pt": "1 forma de pagamento",
-  "usos": [
-   "src/app/(app-sidebar)/cadastros/clientes/[id]/components/ActivateClientDialog.tsx:219 (jsx)"
-  ]
- },
- "cadastros.clientes.texto2": {
   "pt": "· {by}",
   "vars": [
    "by"
@@ -11391,6 +11375,12 @@
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/[id]/contatos/components/ClientContacts.tsx:206 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/FollowUp/QuotationTimeline.tsx:124 (jsx)"
+  ]
+ },
+ "cadastros.clientes.texto1PaymentMethod": {
+  "pt": "1 forma de pagamento",
+  "usos": [
+   "src/app/(app-sidebar)/cadastros/clientes/[id]/components/ActivateClientDialog.tsx:219 (jsx)"
   ]
  },
  "cadastros.clientes.theContactsTabGathersThe": {
@@ -12662,9 +12652,9 @@
  "comum.components.companyLogo": {
   "pt": "logo empresa",
   "usos": [
-   "src/components/layout/SidebarComponent.tsx:222 (atributo:alt)",
-   "src/components/layout/SidebarComponent.tsx:236 (atributo:alt)",
-   "src/components/layout/SidebarComponent.tsx:247 (atributo:alt)"
+   "src/components/layout/SidebarComponent.tsx:161 (atributo:alt)",
+   "src/components/layout/SidebarComponent.tsx:175 (atributo:alt)",
+   "src/components/layout/SidebarComponent.tsx:186 (atributo:alt)"
   ]
  },
  "comum.components.completarCadastro": {
@@ -14241,7 +14231,7 @@
    "name"
   ],
   "usos": [
-   "src/components/layout/SidebarComponent.tsx:583 (frase)"
+   "src/components/layout/SidebarComponent.tsx:522 (frase)"
   ]
  },
  "comum.components.preVisualizacao": {
@@ -14343,7 +14333,7 @@
  "comum.components.purchaseModule": {
   "pt": "Contratar módulo",
   "usos": [
-   "src/components/common/UpgradeFallback.tsx:128 (jsx)"
+   "src/components/common/UpgradeFallback.tsx:155 (jsx)"
   ]
  },
  "comum.components.quickContactPersonRegistration": {
@@ -14814,11 +14804,11 @@
    "src/components/layout/MobileSidebar.tsx:286 (validacao)",
    "src/components/layout/MobileSidebar.tsx:350 (validacao)",
    "src/components/layout/MobileSidebar.tsx:367 (validacao)",
-   "src/components/layout/SidebarComponent.tsx:339 (validacao)",
-   "src/components/layout/SidebarComponent.tsx:354 (validacao)",
-   "src/components/layout/SidebarComponent.tsx:362 (validacao)",
-   "src/components/layout/SidebarComponent.tsx:487 (validacao)",
-   "src/components/layout/SidebarComponent.tsx:506 (validacao)"
+   "src/components/layout/SidebarComponent.tsx:278 (validacao)",
+   "src/components/layout/SidebarComponent.tsx:293 (validacao)",
+   "src/components/layout/SidebarComponent.tsx:301 (validacao)",
+   "src/components/layout/SidebarComponent.tsx:426 (validacao)",
+   "src/components/layout/SidebarComponent.tsx:445 (validacao)"
   ]
  },
  "comum.components.texto14": {
@@ -15144,7 +15134,7 @@
  "comum.components.upgrade": {
   "pt": "Fazer upgrade",
   "usos": [
-   "src/components/common/UpgradeFallback.tsx:128 (jsx)"
+   "src/components/common/UpgradeFallback.tsx:155 (jsx)"
   ]
  },
  "comum.components.upgradeYourPlanToAccess": {
@@ -16029,6 +16019,12 @@
    "src/consts/cashAccounts.ts:18 (propriedade:text)"
   ]
  },
+ "comum.consts.reports": {
+  "pt": "Relatórios",
+  "usos": [
+   "src/consts/nav.ts:451 (propriedade:title)"
+  ]
+ },
  "comum.consts.restart": {
   "pt": "Reiniciar",
   "usos": [
@@ -16543,7 +16539,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/SalesEvolution/Chart.tsx:29 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:51 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:28 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:165 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesEvolutionChart.tsx:123 (propriedade:label)",
@@ -16585,7 +16581,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:236 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:302 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:253 (atributo:label)",
    "src/app/sandbox/locacao/components/RentalContract.tsx:320 (atributo:label)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:330 (jsx)"
@@ -16661,7 +16657,7 @@
    "src/app/(app-sidebar)/configuracoes/financeiro/plano-de-contas/components/Actions/EditSubcategoryDialog/index.tsx:218 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/plano-de-contas/components/NewCategoryDialog/index.tsx:218 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/InactivateProductDialog.tsx:156 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1229 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1285 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/grupo-de-produtos/components/DangerActionProductGroupDialog.tsx:79 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/grupo-de-produtos/components/NewProductGroup.tsx:160 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/DisableSerie.tsx:70 (jsx)",
@@ -16776,7 +16772,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Actions/Edit/index.tsx:313 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:764 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:804 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsFilter.tsx:102 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/NewProcess.tsx:283 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/components/ProcessEditor.tsx:797 (jsx)",
@@ -16787,7 +16783,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationComposeModal.tsx:396 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:373 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:628 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:861 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:864 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/resultado/components/QuotationResult.tsx:348 (jsx)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:365 (jsx)",
    "src/app/sandbox/locacao/page.tsx:120 (jsx)"
@@ -16812,7 +16808,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/avaliacao/cadastros-incompletos/components/CompleteRegistrationDialog/index.tsx:214 (jsx)",
-   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:414 (jsx)",
+   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:410 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/NewClientForm.tsx:139 (jsx)"
   ]
  },
@@ -16855,6 +16851,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Main.tsx:83 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:79 (propriedade:label)",
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:85 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:32 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:172 (jsx)",
@@ -16895,7 +16892,7 @@
    "src/app/(app-sidebar)/base-de-custos/mao-de-obra/components/WorkloadModal.tsx:181 (jsx)",
    "src/app/(app-sidebar)/cadastros/clientes/components/ClientsTable/ClientsData.tsx:106 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/cadastros/clientes/components/ImportClient/ImportClientModal.tsx:471 (jsx)",
-   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:394 (jsx)",
+   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:397 (jsx)",
    "src/app/(app-sidebar)/cadastros/clientes/components/SearchClient/ClientDetailsModal.tsx:148 (jsx)",
    "src/app/(app-sidebar)/cadastros/clientes/components/SearchClient/ClientDetailsModal.tsx:313 (jsx)",
    "src/app/(app-sidebar)/cadastros/clientes/[id]/components/ActivateClientDialog.tsx:293 (jsx)",
@@ -16957,7 +16954,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ImportProduct/ImportProductModal.tsx:468 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/InactivateProductDialog.tsx:146 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/NewGroupInline.tsx:118 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1240 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1296 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/BulkNcmDialog.tsx:272 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/BulkTributacaoDialog.tsx:657 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/index.tsx:217 (jsx)",
@@ -16998,6 +16995,7 @@
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/WipeTrainingData.tsx:83 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/Actions/Delete/index.tsx:90 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/NewItem/index.tsx:150 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:164 (jsx)",
    "src/app/(app-sidebar)/estoque/components/StockItemDialog.tsx:121 (jsx)",
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:437 (jsx)",
    "src/app/(app-sidebar)/estoque/entrada-de-nota/components/MatchItemModal.tsx:161 (jsx)",
@@ -17066,7 +17064,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationComposeModal.tsx:658 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:637 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationOutsourcedModal.tsx:250 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1226 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1229 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:177 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Delete/index.tsx:77 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Image/index.tsx:302 (jsx)",
@@ -17435,7 +17433,7 @@
    "src/app/(app-sidebar)/configuracoes/financeiro/plano-de-contas/components/Actions/NewSubcategoryDialog/index.tsx:114 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/financeiro/plano-de-contas/components/NewCategoryDialog/index.tsx:188 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/cfop/components/CfopListClient.tsx:232 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:840 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:880 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/ProductFiscalTab.tsx:38 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:214 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:148 (atributo:label)",
@@ -17458,6 +17456,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Actions/ConfigureProfile/index.tsx:116 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Main.tsx:117 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:89 (propriedade:label)",
    "src/app/(app-sidebar)/precificacao/components/EditPriceModal.tsx:202 (propriedade:label)",
    "src/app/(app-sidebar)/precificacao/resumo/components/PricingSummaryView.tsx:110 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/CommissionTable.tsx:166 (jsx)",
@@ -17582,8 +17581,8 @@
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/Main.tsx:174 (atributo:tooltip)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceItems.tsx:221 (jsx)",
    "src/components/layout/MobileSidebar.tsx:301 (jsx)",
-   "src/components/layout/SidebarComponent.tsx:383 (jsx)",
-   "src/components/layout/SidebarComponent.tsx:545 (jsx)"
+   "src/components/layout/SidebarComponent.tsx:322 (jsx)",
+   "src/components/layout/SidebarComponent.tsx:484 (jsx)"
   ]
  },
  "comum.geral.configurarDepois": {
@@ -17827,15 +17826,6 @@
    "src/consts/sectors.ts:67 (propriedade:text)"
   ]
  },
- "comum.geral.deliverySchedule": {
-  "pt": "Agenda de entrega",
-  "usos": [
-   "src/app/(app-sidebar)/dashboard/components/QuickAccess.tsx:29 (propriedade:label)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:136 (atributo:title)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/page.tsx:10 (propriedade:title)",
-   "src/consts/nav.ts:266 (propriedade:title)"
-  ]
- },
  "comum.geral.department": {
   "pt": "Setor",
   "marcas": [
@@ -17858,7 +17848,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:261 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/PayrollStructure.tsx:506 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettingsDialogs.tsx:181 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:800 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:840 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsData.tsx:303 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsFilter.tsx:53 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/grupo-de-produtos/components/NewProductGroup.tsx:142 (atributo:label)",
@@ -17872,7 +17862,7 @@
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:535 (atributo:label)",
    "src/app/(app-sidebar)/precificacao/components/EditPriceModal.tsx:364 (jsx)",
    "src/app/(app-sidebar)/precificacao/components/PricingList.tsx:237 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleFilter.tsx:75 (atributo:label)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleFilter.tsx:108 (atributo:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/OccupancyMap.tsx:220 (jsx)",
    "src/app/(app-sidebar)/producao/produtividade/components/Productivity.tsx:91 (jsx)",
    "src/app/(app-sidebar)/producao/setores/[id]/page.tsx:8 (propriedade:title)",
@@ -18021,7 +18011,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:91 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:104 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:771 (atributo:placeholder)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1154 (atributo:placeholder)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1157 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:112 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:121 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:128 (atributo:placeholder)",
@@ -18095,7 +18085,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Duplicate/index.tsx:191 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:832 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:835 (jsx)",
    "src/app/sandbox/icones/page.tsx:103 (jsx)",
    "src/app/sandbox/tema/page.tsx:435 (jsx)",
    "src/components/common/DuplicateQuotationButton.tsx:200 (jsx)"
@@ -18166,8 +18156,8 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollItems.tsx:263 (atributo:tooltip)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceItems.tsx:285 (atributo:aria-label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:515 (atributo:tooltip)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:914 (atributo:tooltip)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:518 (atributo:tooltip)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:917 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItemEdit.tsx:28 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:280 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:437 (atributo:tooltip)"
@@ -18698,6 +18688,30 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenChart.tsx:149 (atributo:label)"
   ]
  },
+ "comum.geral.income2": {
+  "pt": "Receitas",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:232 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:25 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:120 (jsx)",
+   "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:51 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:290 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:81 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:103 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:119 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialReport.tsx:52 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:132 (atributo:label)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:220 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/print/FinancialReportPdf.tsx:207 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:50 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:37 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:12 (propriedade:label)",
+   "src/app/sandbox/tipografia/page.tsx:156 (jsx)"
+  ]
+ },
  "comum.geral.informacoesComplementares": {
   "pt": "Informações Complementares",
   "marcas": [
@@ -18853,7 +18867,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:210 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:276 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:244 (atributo:label)",
    "src/app/sandbox/locacao/components/RentalContract.tsx:315 (atributo:label)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:310 (jsx)"
@@ -18908,7 +18922,7 @@
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:169 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/MaterialItemDialog.tsx:124 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:561 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:857 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:860 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:114 (jsx)"
   ]
  },
@@ -19128,8 +19142,8 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:345 (jsx)",
-   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:438 (jsx)",
+   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:348 (jsx)",
+   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:434 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient.tsx:28 (jsx)",
    "src/app/sandbox/nav-menu/page.tsx:295 (propriedade:label)"
   ]
@@ -19276,7 +19290,7 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:407 (atributo:tooltip)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:711 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Delivery/index.tsx:409 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:795 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:798 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:228 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:398 (atributo:tooltip)",
    "src/app/sandbox/tema/page.tsx:280 (atributo:placeholder)",
@@ -19387,8 +19401,8 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:391 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationOutsourcedModal.tsx:175 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:426 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:609 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:859 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:612 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:862 (jsx)",
    "src/consts/sectors.ts:107 (propriedade:text)"
   ]
  },
@@ -19491,9 +19505,26 @@
    "src/app/(blank-layout-pages)/(auth)/_components/schema.ts:16 (propriedade:message)"
   ]
  },
+ "comum.geral.pastDue": {
+  "pt": "Vencidas",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:78 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:50 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:291 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:16 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:22 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:36 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:176 (jsx)",
+   "src/app/sandbox/tema/page.tsx:178 (propriedade:label)"
+  ]
+ },
  "comum.geral.payable": {
   "pt": "A pagar",
   "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:138 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:125 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:136 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:286 (jsx)",
@@ -19560,15 +19591,15 @@
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/NfeAvulsaSection.tsx:150 (propriedade:label)",
    "src/app/sandbox/tema/page.tsx:350 (jsx)",
    "src/components/layout/MobileSidebar.tsx:301 (jsx)",
-   "src/components/layout/SidebarComponent.tsx:383 (jsx)",
-   "src/components/layout/SidebarComponent.tsx:544 (jsx)",
+   "src/components/layout/SidebarComponent.tsx:322 (jsx)",
+   "src/components/layout/SidebarComponent.tsx:483 (jsx)",
    "src/consts/financial.ts:8 (propriedade:text)"
   ]
  },
  "comum.geral.pending": {
   "pt": "Aguardando",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/Quotations.tsx:41 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:62 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:59 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/Quotations.tsx:309 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/Orders.tsx:209 (propriedade:label)",
@@ -19782,7 +19813,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/CompositionsWarning.tsx:21 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/InactivateProductDialog.tsx:127 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:755 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:795 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/index.tsx:197 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsData.tsx:302 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/InactivateMaterialDialog.tsx:131 (jsx)",
@@ -19837,6 +19868,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:1193 (atributo:aria-label)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:1362 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2643 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/DayColumns.tsx:9 (propriedade:label)",
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:314 (jsx)",
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:359 (jsx)",
    "src/app/(app-sidebar)/estoque/entrada-de-nota/components/InvoiceEntry.tsx:186 (jsx)",
@@ -19916,8 +19948,6 @@
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/[id]/layout.tsx:75 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/Main.tsx:99 (jsx)",
-   "src/app/(app-sidebar)/dashboard/components/QuickAccess.tsx:25 (propriedade:label)",
-   "src/app/(app-sidebar)/dashboard/components/Quotations.tsx:67 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/components/ConversionTables.tsx:46 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/Quotations.tsx:394 (atributo:title)",
    "src/app/(app-sidebar)/vendas/orcamentos/page.tsx:10 (propriedade:title)",
@@ -19955,8 +19985,8 @@
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/NewItem/index.tsx:134 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/limite-de-credito/CreditLimit.tsx:263 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/limite-de-credito/CreditLimit.tsx:270 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:897 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:965 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:948 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1016 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/OutsourcedProductFields.tsx:110 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductPriceTiers.tsx:223 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductVariations.tsx:221 (jsx)",
@@ -19966,6 +19996,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2064 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/PriceTiersCard.tsx:169 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Actions/ConfigureProfile/index.tsx:131 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:138 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:162 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/NewItem/index.tsx:165 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PaymentSplit.tsx:341 (jsx)",
@@ -19986,7 +20017,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationOutsourcedModal.tsx:207 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationOutsourcedModal.tsx:215 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:993 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1186 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1189 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/AddToItem.tsx:612 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/AddToItem.tsx:628 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Values/index.tsx:262 (jsx)",
@@ -20065,12 +20096,23 @@
  "comum.geral.receivable": {
   "pt": "A receber",
   "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:134 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:119 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:136 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:253 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:286 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:15 (propriedade:label)",
    "src/consts/nav.ts:152 (propriedade:title)"
+  ]
+ },
+ "comum.geral.received": {
+  "pt": "Recebidas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:80 (atributo:title)",
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:199 (atributo:title)",
+   "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:84 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:274 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:13 (propriedade:label)"
   ]
  },
  "comum.geral.referencia": {
@@ -20098,6 +20140,18 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:352 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersData.tsx:183 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:139 (jsx)"
+  ]
+ },
+ "comum.geral.rejected": {
+  "pt": "Rejeitadas",
+  "marcas": [
+   "vitrine"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:77 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:40 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:180 (jsx)",
+   "src/app/sandbox/tema/page.tsx:177 (propriedade:label)"
   ]
  },
  "comum.geral.rejeitada": {
@@ -20183,8 +20237,8 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/BusinessLinesDialog.tsx:70 (propriedade:title)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:106 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:107 (atributo:title)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:172 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:173 (atributo:title)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductStructureField.tsx:56 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/locacoes/components/OngoingRentals.tsx:106 (jsx)",
    "src/app/sandbox/locacao/page.tsx:87 (jsx)"
@@ -20199,8 +20253,8 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanySettingsClient.tsx:121 (propriedade:title)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/RentalContractModelsDialog.tsx:127 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/index.tsx:123 (atributo:title)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/page.tsx:9 (propriedade:title)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/page.tsx:32 (propriedade:title)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/page.tsx:10 (propriedade:title)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/page.tsx:33 (propriedade:title)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/RentalActions.tsx:56 (atributo:title)",
    "src/app/sandbox/locacao/components/RentalContract.tsx:228 (jsx)",
    "src/app/sandbox/locacao/page.tsx:182 (atributo:title)"
@@ -20390,7 +20444,7 @@
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Actions/AddSeller/index.tsx:99 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/vendas/venda-rapida/components/QuickSaleSettingsForm.tsx:253 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:447 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleFilter.tsx:66 (atributo:label)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleFilter.tsx:99 (atributo:label)",
    "src/app/(app-sidebar)/producao/projetos/[id]/components/ProjectDetail.tsx:274 (jsx)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/FiltersBar.tsx:93 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/config.ts:5 (propriedade:label)",
@@ -20420,7 +20474,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/EditClientDialog/index.tsx:216 (jsx)",
    "src/app/(app-sidebar)/admin/sistema/planos/components/EditLimitDialog.tsx:212 (jsx)",
    "src/app/(app-sidebar)/base-de-custos/comparativo/components/ComparisonSettingsDialog.tsx:131 (jsx)",
-   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:414 (jsx)",
+   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:410 (jsx)",
    "src/app/(app-sidebar)/cadastros/components/Categories/NewItem/index.tsx:155 (jsx)",
    "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:237 (jsx)",
    "src/app/(app-sidebar)/cadastros/papeis/components/PaperDialog.tsx:426 (jsx)",
@@ -20454,7 +20508,7 @@
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettingsDialogs.tsx:711 (jsx)",
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettingsDialogs.tsx:1010 (jsx)",
    "src/app/(app-sidebar)/configuracoes/producao/components/StorageCleanup.tsx:390 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1262 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1318 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/index.tsx:226 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/grupo-de-produtos/components/NewProductGroup.tsx:179 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/MaterialFiscalDialog.tsx:223 (jsx)",
@@ -20493,7 +20547,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:367 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/MaterialItemDialog.tsx:244 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationOutsourcedModal.tsx:258 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1236 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1239 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Image/index.tsx:311 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Notes/index.tsx:118 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Values/index.tsx:384 (jsx)",
@@ -20635,7 +20689,7 @@
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/tabs/DocumentosTabs.tsx:204 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/tabs/DocumentosTabs.tsx:273 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/vendas/venda-rapida/components/QuickSaleSettingsForm.tsx:238 (atributo:label)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleFilter.tsx:56 (atributo:label)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleFilter.tsx:89 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/FiltersBar.tsx:191 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:246 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:293 (atributo:label)",
@@ -20800,7 +20854,7 @@
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:240 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:32 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationOutsourcedModal.tsx:194 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1063 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1066 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/AddToItem.tsx:573 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Delivery/index.tsx:322 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/Commission.tsx:299 (atributo:label)"
@@ -20877,12 +20931,12 @@
  "comum.geral.test": {
   "pt": "Teste",
   "usos": [
-   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:388 (jsx)",
+   "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:391 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:271 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:529 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:368 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:348 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1204 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1207 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/index.tsx:446 (jsx)"
   ]
  },
@@ -20901,6 +20955,18 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:134 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:69 (propriedade:label)",
    "src/components/common/form/global-inputs/SeriesSelectField.tsx:45 (propriedade:label)"
+  ]
+ },
+ "comum.geral.texto2": {
+  "pt": "· {description}",
+  "vars": [
+   "description"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/cadastros/clientes/[id]/contatos/components/ClientContacts.tsx:129 (jsx)",
+   "src/app/(app-sidebar)/cadastros/clientes/[id]/contatos/components/ClientContacts.tsx:184 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:205 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/InactiveClientsTable.tsx:98 (jsx)"
   ]
  },
  "comum.geral.time": {
@@ -20941,7 +21007,10 @@
  "comum.geral.today": {
   "pt": "Hoje",
   "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:56 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:108 (propriedade:label)",
    "src/app/(app-sidebar)/dashboard/components/Expenses.tsx:20 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:123 (jsx)",
    "src/app/(app-sidebar)/dashboard/components/Revenues.tsx:20 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:498 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:606 (jsx)",
@@ -21178,8 +21247,8 @@
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/gestao/components/NfeListClient.tsx:248 (jsx)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/gestao/components/NfseListClient.tsx:244 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ImportProduct/ImportProductModal.tsx:417 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:896 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:964 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:947 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1015 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:273 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:434 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:308 (atributo:label)",
@@ -21351,7 +21420,7 @@
    "src/app/(app-sidebar)/nota-fiscal/emitir-nfse/consolidado/components/IssueConsolidatedNfseForm.tsx:34 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/MaterialItemDialog.tsx:231 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:615 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1218 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1221 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/AddToItem.tsx:479 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/AddToItem.tsx:516 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/RejectQuotation.tsx:189 (jsx)",
@@ -21716,6 +21785,12 @@
   "pt": "Entrada de materiais e composição detalhada dos trabalhos",
   "usos": [
    "src/lib/plans/methodTrail.ts:93 (propriedade:label)"
+  ]
+ },
+ "comum.lib.openCompanyAndSystem": {
+  "pt": "Abrir Empresa e sistema",
+  "usos": [
+   "src/lib/plans/companySwitches.ts:10 (propriedade:label)"
   ]
  },
  "comum.lib.pdfNaoDisponivel": {
@@ -25754,7 +25829,7 @@
   "pt": "Todos os setores",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/PayrollStructure.tsx:201 (propriedade:label)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleFilter.tsx:28 (propriedade:label)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleFilter.tsx:39 (propriedade:label)"
   ]
  },
  "configuracoes.financeiro.applyTheMaximumSaleAmount": {
@@ -32326,7 +32401,7 @@
  "configuracoes.produtos.aRentalProductIsSold": {
   "pt": "O produto de locação é vendido por período. O valor do período é o preço de venda do produto, e os dias dizem quando a locação termina: a bissemana que começa em 01/12 vai até 14/12.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:109 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:175 (jsx)"
   ]
  },
  "configuracoes.produtos.aboutConsumption": {
@@ -32395,7 +32470,7 @@
  "configuracoes.produtos.addAnotherSalesUnit": {
   "pt": "Adicionar outra unidade de venda",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:984 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1035 (jsx)"
   ]
  },
  "configuracoes.produtos.addAsNewMaterial": {
@@ -32509,7 +32584,7 @@
  "configuracoes.produtos.advancedSalesSettings": {
   "pt": "Configurações avançadas de venda",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1040 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1096 (atributo:title)"
   ]
  },
  "configuracoes.produtos.advancedSettings": {
@@ -32521,9 +32596,9 @@
   ]
  },
  "configuracoes.produtos.afterSavingTheCodeCan": {
-  "pt": "Depois de salvar, o código pode ser editado. Ele é único na empresa e serve para achar o produto rápido na busca e na planilha.",
+  "pt": "Depois de salvar, o código continua editável. Ele é único na empresa e serve para achar o produto rápido na busca e na planilha.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:851 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:892 (jsx)"
   ]
  },
  "configuracoes.produtos.afterTheBase": {
@@ -32649,14 +32724,14 @@
  "configuracoes.produtos.allowEditingTheDescription": {
   "pt": "Permitir editar descrição",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1020 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1071 (atributo:label)",
    "src/components/common/RiskHint.tsx:62 (atributo:title)"
   ]
  },
  "configuracoes.produtos.allowEditingTheValue": {
   "pt": "Permitir editar valor",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1013 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1064 (atributo:label)",
    "src/components/common/RiskHint.tsx:46 (atributo:title)"
   ]
  },
@@ -32825,37 +32900,37 @@
  "configuracoes.produtos.belowItTheItemIs": {
   "pt": "Abaixo dela, o item é cobrado pela quantidade mínima: a R$ 100,00 o m² com mínimo de 0,5 m², o item sai por R$ 50,00 mesmo com 0,2 m² de arte. A medida digitada permanece, e a área total aparece em vermelho apontando o mínimo.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1292 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1348 (jsx)"
   ]
  },
  "configuracoes.produtos.belowItTheItemIs2": {
   "pt": "Abaixo dela, o item é cobrado pela quantidade mínima: a R$ 20,00 o metro com mínimo de 0,5 m, o item sai por R$ 10,00 mesmo com 0,3 m. A medida digitada permanece, e o total aponta o mínimo em vermelho.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1301 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1357 (jsx)"
   ]
  },
  "configuracoes.produtos.belowItTheItemIs3": {
   "pt": "Abaixo dela, o item é cobrado pela quantidade mínima: a R$ 40,00 o quilo com mínimo de 0,5 kg, o item sai por R$ 20,00 mesmo com 0,2 kg. O peso digitado permanece, e o total aponta o mínimo em vermelho.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1309 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1365 (jsx)"
   ]
  },
  "configuracoes.produtos.belowItTheItemIs4": {
   "pt": "Abaixo dela, o item é cobrado pela quantidade mínima: a R$ 30,00 o litro com mínimo de 0,5 l, o item sai por R$ 15,00 mesmo com 0,2 l. A quantidade digitada permanece, e o total aponta o mínimo em vermelho.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1317 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1373 (jsx)"
   ]
  },
  "configuracoes.produtos.belowItTheItemIs5": {
   "pt": "Abaixo dela, o item é cobrado pela quantidade mínima: a R$ 5,00 o quilômetro com mínimo de 10 km, o item sai por R$ 50,00 mesmo com 4 km. A distância digitada permanece, e o total aponta o mínimo em vermelho.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1325 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1381 (jsx)"
   ]
  },
  "configuracoes.produtos.belowItTheItemIs6": {
   "pt": "Abaixo dela, o item é cobrado pela quantidade mínima: a R$ 80,00 a hora com mínimo de 1 h, o item sai por R$ 80,00 mesmo com 30 minutos. O tempo digitado permanece, e o total aponta o mínimo em vermelho.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1334 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1390 (jsx)"
   ]
  },
  "configuracoes.produtos.blankMeansTheLineS": {
@@ -33158,7 +33233,7 @@
  "configuracoes.produtos.checkTheProductSRequired": {
   "pt": "Verifique os campos obrigatórios do produto.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:680 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:720 (aviso)"
   ]
  },
  "configuracoes.produtos.checkTheUsageForA": {
@@ -33483,12 +33558,6 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/PriceTiersCard.tsx:280 (jsx)"
   ]
  },
- "configuracoes.produtos.createdFromTheName": {
-  "pt": "Criado pelo nome",
-  "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:861 (atributo:placeholder)"
-  ]
- },
  "configuracoes.produtos.crt": {
   "pt": "(CRT {emitCrt})",
   "vars": [
@@ -33634,7 +33703,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:774 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:814 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceItemEditDialog.tsx:539 (jsx)"
   ]
  },
@@ -33664,13 +33733,13 @@
  "configuracoes.produtos.daily1TwoWeeks14": {
   "pt": "Diária = 1, bissemana = 14, mês = 30. O preço de venda do produto é o valor deste período.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:176 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:242 (jsx)"
   ]
  },
  "configuracoes.produtos.daysInEachPeriod": {
   "pt": "Dias de cada período",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:128 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:194 (jsx)"
   ]
  },
  "configuracoes.produtos.daysInThePeriod": {
@@ -33679,7 +33748,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:163 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:229 (jsx)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:114 (jsx)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:193 (jsx)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:217 (atributo:aria-label)"
@@ -33828,7 +33897,7 @@
  "configuracoes.produtos.eachProductVariationIsA": {
   "pt": "Cada variação do produto é um período. Sem os dias, o período vale 1 dia.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:130 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:196 (jsx)"
   ]
  },
  "configuracoes.produtos.eachResourceOnceSummedAcross": {
@@ -33906,13 +33975,13 @@
  "configuracoes.produtos.enterAtLeastOneSupplier": {
   "pt": "Informe pelo menos um fornecedor do terceirizado",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:463 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:481 (aviso)"
   ]
  },
  "configuracoes.produtos.enterTheSupplierCost": {
   "pt": "Informe o custo do fornecedor",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:467 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:485 (aviso)"
   ]
  },
  "configuracoes.produtos.enterThemAsInThe": {
@@ -34025,7 +34094,7 @@
    "valor2"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:668 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:708 (aviso)"
   ]
  },
  "configuracoes.produtos.errorUpdatingTheVariant": {
@@ -34053,7 +34122,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:223 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:289 (jsx)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:320 (jsx)"
   ]
  },
@@ -34087,7 +34156,7 @@
  "configuracoes.produtos.fillInTheProductTab": {
   "pt": "Preencha a aba Produto e salve. O produto reabre nesta aba para você montar as etapas, com os processos, materiais e tempos de cada uma.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1186 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1242 (jsx)"
   ]
  },
  "configuracoes.produtos.fitInTheOtherOrientation": {
@@ -34325,7 +34394,7 @@
  "configuracoes.produtos.inTheQuoteTheQuantity": {
   "pt": "No orçamento, a quantidade é a comum: 1 outdoor, 14 peças, 2 anúncios. Para um tempo maior, o vendedor acrescenta outra linha ou escolhe um período maior.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:119 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:185 (jsx)"
   ]
  },
  "configuracoes.produtos.inTheQuoteTheSalesperson": {
@@ -34625,7 +34694,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:254 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:320 (jsx)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:345 (jsx)"
   ]
  },
@@ -34642,7 +34711,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:202 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:268 (jsx)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:301 (jsx)"
   ]
  },
@@ -34831,8 +34900,8 @@
  "configuracoes.produtos.minimumQuantity": {
   "pt": "Quantidade mínima",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1096 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1098 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1152 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1154 (atributo:title)"
   ]
  },
  "configuracoes.produtos.minimumQuantity2": {
@@ -34841,19 +34910,19 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1117 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1173 (atributo:label)"
   ]
  },
  "configuracoes.produtos.minimumQuantity3": {
   "pt": "Quantidade mínima.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1373 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1429 (jsx)"
   ]
  },
  "configuracoes.produtos.minimumQuantityAndSheetPrinting": {
   "pt": "Quantidade mínima e impressão em folha.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1372 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1428 (jsx)"
   ]
  },
  "configuracoes.produtos.minimumTime": {
@@ -35011,7 +35080,7 @@
  "configuracoes.produtos.newProduct": {
   "pt": "Novo produto",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1408 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1464 (jsx)"
   ]
  },
  "configuracoes.produtos.newProductFormula": {
@@ -35392,9 +35461,9 @@
   ]
  },
  "configuracoes.produtos.onANewProductThe": {
-  "pt": "No produto novo, o código é criado sozinho a partir do nome: as primeiras letras das palavras principais, com 5 letras. Se já existir, ganha um número no fim.",
+  "pt": "No produto novo, o código é sugerido a partir do nome: as primeiras letras das palavras principais, com 5 letras. Você pode trocar antes de salvar. Se o sugerido já existir, ganha um número no fim.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:845 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:885 (jsx)"
   ]
  },
  "configuracoes.produtos.onCost": {
@@ -35409,7 +35478,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:193 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:259 (jsx)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:288 (jsx)"
   ]
  },
@@ -35536,7 +35605,7 @@
  "configuracoes.produtos.optionalTheyGoIntoThe": {
   "pt": "Opcional. Entram na proposta e no contrato.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:204 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:270 (jsx)"
   ]
  },
  "configuracoes.produtos.options": {
@@ -35598,7 +35667,7 @@
  "configuracoes.produtos.outsourcedProduct": {
   "pt": "Produto terceirizado",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1396 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1452 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/OutsourcedProductFields.tsx:85 (atributo:title)"
   ]
  },
@@ -35902,19 +35971,19 @@
  "configuracoes.produtos.productCode": {
   "pt": "Código do produto",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:843 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:883 (atributo:title)"
   ]
  },
  "configuracoes.produtos.productCreated": {
   "pt": "Produto criado",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:589 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:607 (aviso)"
   ]
  },
  "configuracoes.produtos.productGroup": {
   "pt": "Grupo de produtos",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:806 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:846 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:451 (atributo:label)"
   ]
  },
@@ -35935,7 +36004,7 @@
  "configuracoes.produtos.productName": {
   "pt": "Nome do produto",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:823 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:863 (atributo:label)"
   ]
  },
  "configuracoes.produtos.productNotFound": {
@@ -35965,7 +36034,7 @@
  "configuracoes.produtos.productRentalSaved": {
   "pt": "Locação do produto salva",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:99 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:165 (aviso)"
   ]
  },
  "configuracoes.produtos.productSavedButThereWas": {
@@ -35974,7 +36043,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:632 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:671 (aviso)"
   ]
  },
  "configuracoes.produtos.productSettings": {
@@ -35986,8 +36055,8 @@
  "configuracoes.produtos.productSizeStandard": {
   "pt": "Padrão de medidas do produto",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:886 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:952 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:937 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1003 (jsx)"
   ]
  },
  "configuracoes.produtos.productTotal": {
@@ -36007,7 +36076,7 @@
  "configuracoes.produtos.productUpdated": {
   "pt": "Produto atualizado",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:586 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:604 (aviso)"
   ]
  },
  "configuracoes.produtos.productValue": {
@@ -36227,7 +36296,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/OutsourcedProductFields.tsx:121 (atributo:aria-label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:656 (atributo:tooltip)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:659 (atributo:tooltip)"
   ]
  },
  "configuracoes.produtos.remove2": {
@@ -36324,6 +36393,15 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:3143 (jsx)"
   ]
  },
+ "configuracoes.produtos.rentalNotSaved": {
+  "pt": "Locação não gravada: {message}",
+  "vars": [
+   "message"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:638 (aviso)"
+  ]
+ },
  "configuracoes.produtos.replaceOrRemoveTheItem": {
   "pt": ": troque ou retire o item antes de aprovar.",
   "usos": [
@@ -36397,7 +36475,7 @@
  "configuracoes.produtos.salesUnitName": {
   "pt": "Nome da unidade de venda",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:928 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:979 (atributo:label)"
   ]
  },
  "configuracoes.produtos.salespersonCanRename": {
@@ -36455,22 +36533,16 @@
  "configuracoes.produtos.saveRental": {
   "pt": "Salvar locação",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:269 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:341 (jsx)"
   ]
  },
  "configuracoes.produtos.saveTheProductToSet": {
-  "pt": "Salve o produto para configurar a locação: os dias do período, o bem único e os dados do ponto.",
+  "pt": "Salve o produto para configurar a impressão: sangria e folhas de acerto.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1034 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1140 (jsx)"
   ]
  },
  "configuracoes.produtos.saveTheProductToSet2": {
-  "pt": "Salve o produto para configurar a impressão: sangria e folhas de acerto.",
-  "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1084 (jsx)"
-  ]
- },
- "configuracoes.produtos.saveTheProductToSet3": {
   "pt": "Salve o produto para cadastrar os valores por quantidade desta variação.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductVariations.tsx:321 (jsx)"
@@ -36747,7 +36819,7 @@
  "configuracoes.produtos.sheetPrintingBleedAndMake": {
   "pt": "Impressão em folha: sangria e folhas de acerto.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1374 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1430 (jsx)"
   ]
  },
  "configuracoes.produtos.sheetYield": {
@@ -36818,7 +36890,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:190 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:256 (jsx)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:285 (jsx)"
   ]
  },
@@ -36977,6 +37049,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2093 (jsx)"
   ]
  },
+ "configuracoes.produtos.suggestedFromTheName": {
+  "pt": "Sugerido pelo nome",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:901 (atributo:placeholder)"
+  ]
+ },
  "configuracoes.produtos.suggestedPer": {
   "pt": "Sugerido · por {valor}",
   "vars": [
@@ -37044,10 +37122,10 @@
  "configuracoes.produtos.technicalDescription": {
   "pt": "Descritivo técnico",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:997 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1048 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:1849 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:1859 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1153 (atributo:label)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1156 (atributo:label)"
   ]
  },
  "configuracoes.produtos.technicalDescriptionNotSavedYet": {
@@ -37619,7 +37697,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:576 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:594 (aviso)"
   ]
  },
  "configuracoes.produtos.theBleedTheMakeReady": {
@@ -37697,7 +37775,7 @@
  "configuracoes.produtos.theItemStartsWithThat": {
   "pt": "O item já nasce com essa quantidade no orçamento e, abaixo dela, é cobrado pela quantidade mínima: a R$ 1,00 a unidade com mínimo de 100 un, o item sai por R$ 100,00 mesmo com 50 pedidas. A quantidade digitada permanece, e o total aponta o mínimo em vermelho.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1343 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1399 (jsx)"
   ]
  },
  "configuracoes.produtos.theLineS": {
@@ -37847,6 +37925,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/BulkTypeDialog.tsx:37 (propriedade:description)"
   ]
  },
+ "configuracoes.produtos.theRentalIsSavedTogether": {
+  "pt": "A locação é gravada junto com o produto.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:328 (jsx)"
+  ]
+ },
  "configuracoes.produtos.theSalePriceCanCome": {
   "pt": "O preço de venda pode vir do custo mais o acréscimo padrão da empresa (Configurações › Vendas).",
   "usos": [
@@ -37893,7 +37977,7 @@
  "configuracoes.produtos.theSmallestSizeTheCompany": {
   "pt": "O menor tamanho que a empresa cobra por este produto, mesmo que o pedido seja menor.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1100 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1156 (jsx)"
   ]
  },
  "configuracoes.produtos.theStepBelongsToThis": {
@@ -37905,7 +37989,7 @@
  "configuracoes.produtos.theStepFlowAppearsAfter": {
   "pt": "O fluxo de etapas vem depois de salvar",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1183 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1239 (jsx)"
   ]
  },
  "configuracoes.produtos.theStepNowAlsoDepends": {
@@ -38007,7 +38091,7 @@
    "message"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:608 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:645 (aviso)"
   ]
  },
  "configuracoes.produtos.time": {
@@ -38048,7 +38132,7 @@
  "configuracoes.produtos.toSellTheSameAsset": {
   "pt": "Para vender o mesmo bem por dia, por bissemana e por mês, cadastre uma variação para cada período, cada uma com o seu preço e os seus dias.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:114 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:180 (jsx)"
   ]
  },
  "configuracoes.produtos.totalArea": {
@@ -38061,7 +38145,7 @@
  "configuracoes.produtos.trigger": {
   "pt": "Trigger",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1252 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1308 (jsx)"
   ]
  },
  "configuracoes.produtos.tryAgain": {
@@ -38079,7 +38163,7 @@
  "configuracoes.produtos.typeHere": {
   "pt": "Digite aqui.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:998 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1049 (atributo:placeholder)"
   ]
  },
  "configuracoes.produtos.typeSetOnProducts": {
@@ -38363,13 +38447,13 @@
  "configuracoes.produtos.variantsMinimumQuantityAndQuantity": {
   "pt": "Variações, quantidade mínima e preço por quantidade.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1370 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1426 (jsx)"
   ]
  },
  "configuracoes.produtos.variantsMinimumQuantityQuantityPricing": {
   "pt": "Variações, quantidade mínima, preço por quantidade e impressão em folha.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1366 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1422 (jsx)"
   ]
  },
  "configuracoes.produtos.variationsNotSaved": {
@@ -38378,7 +38462,7 @@
    "message"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:601 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:622 (aviso)"
   ]
  },
  "configuracoes.produtos.verServicos": {
@@ -38615,14 +38699,14 @@
  "configuracoes.produtos.writeDescriptionWithAi": {
   "pt": "Escrever descritivo com IA",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1004 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1161 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1055 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1164 (atributo:label)"
   ]
  },
  "configuracoes.produtos.writeTheTechnicalDescriptionOf": {
   "pt": "Escreva o descritivo técnico deste produto.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1005 (atributo:message)"
+   "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1056 (atributo:message)"
   ]
  },
  "configuracoes.produtos.xAndYAreThe": {
@@ -40215,6 +40299,386 @@
    "src/app/(blank-layout-pages)/(auth)/convite-de-transferencia/components/TransferInvite.tsx:429 (atributo:label)"
   ]
  },
+ "dashboard.Commercial.aheadOfGoalToDate": {
+  "pt": "{ahead} acima da meta até hoje",
+  "vars": [
+   "ahead"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:72 (frase)"
+  ]
+ },
+ "dashboard.Commercial.approvedSales": {
+  "pt": "Vendas aprovadas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:46 (atributo:title)"
+  ]
+ },
+ "dashboard.Commercial.averageApproval": {
+  "pt": "Aprovação média {valor}",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:90 (propriedade:label)"
+  ]
+ },
+ "dashboard.Commercial.averageTicket": {
+  "pt": "Ticket médio {valor}",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:53 (propriedade:label)"
+  ]
+ },
+ "dashboard.Commercial.awaitingResponse": {
+  "pt": "Aguardando resposta",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:57 (atributo:title)"
+  ]
+ },
+ "dashboard.Commercial.baseFromResults": {
+  "pt": "Base pelo resultado:",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:126 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.behindGoalToDate": {
+  "pt": "{ahead} abaixo da meta até hoje",
+  "vars": [
+   "ahead"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:76 (frase)"
+  ]
+ },
+ "dashboard.Commercial.companyGoalFor": {
+  "pt": "Meta da empresa em {month}",
+  "vars": [
+   "month"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:116 (frase)"
+  ]
+ },
+ "dashboard.Commercial.companyGoalForTheMonth": {
+  "pt": "Meta da empresa no mês",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:152 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.cumulativeSales": {
+  "pt": "Vendido acumulado",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/GoalChart.tsx:24 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/Commercial/GoalChart.tsx:116 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.estimatedCommission": {
+  "pt": "Comissão estimada",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:84 (atributo:title)"
+  ]
+ },
+ "dashboard.Commercial.expectedToDate": {
+  "pt": "Esperado até hoje",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:152 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.expiredDaysAgo": {
+  "pt": "venceu há {daysLeft} dias",
+  "vars": [
+   "daysLeft"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/OpenQuotations.tsx:27 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.expiredYesterday": {
+  "pt": "venceu ontem",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/OpenQuotations.tsx:27 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.expiresToday": {
+  "pt": "vence hoje",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/OpenQuotations.tsx:34 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.expiresTomorrow": {
+  "pt": "vence amanhã",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/OpenQuotations.tsx:40 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.goalBySalesperson": {
+  "pt": "Meta por vendedor",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:243 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.goalPace": {
+  "pt": "Ritmo da meta",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/GoalChart.tsx:25 (propriedade:label)"
+  ]
+ },
+ "dashboard.Commercial.goalPaceBusinessDays": {
+  "pt": "Ritmo da meta (dias úteis)",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/GoalChart.tsx:121 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.goalPerBusinessDay": {
+  "pt": "Meta por dia útil",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:174 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.goalReached": {
+  "pt": "Meta batida",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:67 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.inDays": {
+  "pt": "em {daysLeft} dias",
+  "vars": [
+   "daysLeft"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/OpenQuotations.tsx:40 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.leftToReachTheGoal": {
+  "pt": "Falta para a meta",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:161 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.myGoalFor": {
+  "pt": "Minha meta em {month}",
+  "vars": [
+   "month"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:118 (frase)"
+  ]
+ },
+ "dashboard.Commercial.noEmployeeWithASalesperson": {
+  "pt": "Nenhum colaborador com perfil de vendedor.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:248 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.noGoal": {
+  "pt": "· sem meta",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:262 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.noGoalSet": {
+  "pt": "Sem meta definida",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:137 (atributo:placeholder)"
+  ]
+ },
+ "dashboard.Commercial.noGoalSetTheBase": {
+  "pt": "Sem meta definida: a base é o seu melhor mês",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:202 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.noGoalSetTheBase2": {
+  "pt": "Sem meta definida: a base é o seu resultado anterior",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:207 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.noGoalYet": {
+  "pt": "ainda sem meta",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:147 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.noPreviousResultToUse": {
+  "pt": "Sem resultado anterior para servir de base",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:123 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.noQuotesAwaitingAReply": {
+  "pt": "Nenhum orçamento aguardando resposta.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/OpenQuotations.tsx:73 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.noValidityDate": {
+  "pt": "sem validade",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/OpenQuotations.tsx:20 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.notApproved": {
+  "pt": "Não aprovadas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:71 (atributo:title)"
+  ]
+ },
+ "dashboard.Commercial.of": {
+  "pt": "de {goal}",
+  "vars": [
+   "goal"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:260 (frase)"
+  ]
+ },
+ "dashboard.Commercial.ofBusinessDays": {
+  "pt": "{elapsed} de {total} dias úteis",
+  "vars": [
+   "elapsed",
+   "total"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:156 (frase)"
+  ]
+ },
+ "dashboard.Commercial.ofTheGoal": {
+  "pt": "{valor} da meta de {goal}",
+  "vars": [
+   "valor",
+   "goal"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:142 (frase)"
+  ]
+ },
+ "dashboard.Commercial.openQuotes": {
+  "pt": "Orçamentos em aberto",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/OpenQuotations.tsx:61 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.perBusinessDay": {
+  "pt": "{neededPerDay} por dia útil",
+  "vars": [
+   "neededPerDay"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:167 (frase)"
+  ]
+ },
+ "dashboard.Commercial.quotes": {
+  "pt": "{valor} orçamentos",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:65 (propriedade:label)"
+  ]
+ },
+ "dashboard.Commercial.quotes2": {
+  "pt": "{lostCount} orçamentos",
+  "vars": [
+   "lostCount"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/index.tsx:81 (propriedade:label)"
+  ]
+ },
+ "dashboard.Commercial.quotesAwaiting": {
+  "pt": "orçamentos aguardando",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/OpenQuotations.tsx:101 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.salesGoals": {
+  "pt": "Metas de vendas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:103 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.salesGoalsSaved": {
+  "pt": "Metas de vendas salvas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:94 (aviso)"
+  ]
+ },
+ "dashboard.Commercial.salespersonSWithNoGoal": {
+  "pt": "{sellersByResult} vendedor(es) sem meta definida: a base é o resultado de cada um.",
+  "vars": [
+   "sellersByResult"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:196 (frase)"
+  ]
+ },
+ "dashboard.Commercial.saveGoals": {
+  "pt": "Salvar metas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:167 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.setGoals": {
+  "pt": "Definir metas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:130 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.sold": {
+  "pt": "Vendido",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:138 (jsx)",
+   "src/app/(app-sidebar)/producao/produtividade/components/Productivity.tsx:93 (jsx)",
+   "src/app/(app-sidebar)/producao/produtividade/components/Productivity.tsx:185 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.texto": {
+  "pt": "({baseMonth})",
+  "vars": [
+   "baseMonth"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:128 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:203 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:208 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.texto2": {
+  "pt": "&nbsp;",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:169 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:178 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.theBlackMarkIsWhere": {
+  "pt": "A marca preta é onde a meta mandava estar hoje.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:282 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.theGoalIsMonthlyPer": {
+  "pt": "A meta é por mês, de cada vendedor. Em branco, vale o resultado do próprio vendedor: o do mês anterior e, depois, o do melhor mês. A meta da empresa é a soma.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:105 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.thereIsNoGoalOr": {
+  "pt": "Ainda não há meta nem mês anterior para servir de base: o painel mostra a venda do mês. No mês que vem, a base passa a ser o resultado deste mês.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalPanel.tsx:188 (jsx)"
+  ]
+ },
+ "dashboard.Commercial.viewQuotes": {
+  "pt": "Ver orçamentos",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Commercial/OpenQuotations.tsx:64 (jsx)"
+  ]
+ },
  "dashboard.SalesBySeller.noSalesBySalespersonIn": {
   "pt": "Nenhuma venda por vendedor no período.",
   "usos": [
@@ -40225,18 +40689,6 @@
   "pt": "Vendas por vendedor",
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/SalesBySeller/index.tsx:20 (jsx)"
-  ]
- },
- "dashboard.SalesEvolution.noApprovedSalesInThe": {
-  "pt": "Nenhuma venda aprovada no período.",
-  "usos": [
-   "src/app/(app-sidebar)/dashboard/components/SalesEvolution/Chart.tsx:51 (jsx)"
-  ]
- },
- "dashboard.SalesEvolution.salesTrend": {
-  "pt": "Evolução de vendas",
-  "usos": [
-   "src/app/(app-sidebar)/dashboard/components/SalesEvolution/index.tsx:20 (jsx)"
   ]
  },
  "dashboard.TopClients.noCustomersWithAnApproved": {
@@ -40252,19 +40704,6 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/TopClientsChart.tsx:43 (atributo:title)"
   ]
  },
- "dashboard.inicio.approved": {
-  "pt": "Aprovados",
-  "usos": [
-   "src/app/(app-sidebar)/dashboard/components/Quotations.tsx:51 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/ConversionTables.tsx:47 (jsx)"
-  ]
- },
- "dashboard.inicio.approvedSales": {
-  "pt": "Vendas aprovadas",
-  "usos": [
-   "src/app/(app-sidebar)/dashboard/components/SalesOverview.tsx:52 (propriedade:label)"
-  ]
- },
  "dashboard.inicio.arrasteOPfxAquiOu": {
   "pt": "Arraste o .pfx aqui ou clique para selecionar",
   "marcas": [
@@ -40274,16 +40713,23 @@
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:653 (jsx)"
   ]
  },
- "dashboard.inicio.averageTicket": {
-  "pt": "Ticket médio",
+ "dashboard.inicio.bestSellingProducts": {
+  "pt": "Produtos mais vendidos",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/SalesOverview.tsx:70 (propriedade:label)"
+   "src/app/(app-sidebar)/dashboard/components/SalesRankings.tsx:27 (atributo:title)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/TopProductsChart.tsx:43 (atributo:title)"
   ]
  },
- "dashboard.inicio.awaitingResponse": {
-  "pt": "Aguardando resposta",
+ "dashboard.inicio.billsToday": {
+  "pt": "contas hoje",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/SalesOverview.tsx:58 (propriedade:label)"
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:148 (jsx)"
+  ]
+ },
+ "dashboard.inicio.canceledSalesWithMoneyAlready": {
+  "pt": "Vendas canceladas com valor já recebido",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Attention.tsx:42 (propriedade:label)"
   ]
  },
  "dashboard.inicio.certificadoCarregado": {
@@ -40293,6 +40739,12 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:145 (aviso)"
+  ]
+ },
+ "dashboard.inicio.chooseWhereToStart": {
+  "pt": "Escolha por onde começar.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Shortcuts.tsx:48 (jsx)"
   ]
  },
  "dashboard.inicio.completeAConfiguracaoDoModulo": {
@@ -40340,6 +40792,16 @@
    "src/app/(app-sidebar)/dashboard/components/FiscalOnboardingBanner.tsx:60 (jsx)"
   ]
  },
+ "dashboard.inicio.customers": {
+  "pt": "{valor} clientes",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:64 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:96 (propriedade:label)"
+  ]
+ },
  "dashboard.inicio.dadosDaEmpresaPreenchidos": {
   "pt": "Dados da empresa preenchidos",
   "marcas": [
@@ -40352,27 +40814,104 @@
  "dashboard.inicio.dashboard": {
   "pt": "Painel",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:110 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:209 (jsx)",
    "src/app/(app-sidebar)/dashboard/page.tsx:6 (propriedade:title)",
    "src/consts/sectors.ts:132 (propriedade:text)"
   ]
  },
- "dashboard.inicio.estimatedCommission": {
-  "pt": "Comissão estimada",
+ "dashboard.inicio.daysLate": {
+  "pt": "Atrasada {lateDays} dias",
+  "vars": [
+   "lateDays"
+  ],
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/SalesOverview.tsx:76 (propriedade:label)"
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:213 (jsx)"
   ]
  },
- "dashboard.inicio.financialSummary": {
-  "pt": "Resumo financeiro",
+ "dashboard.inicio.deliveredSalesWithNothingReceived": {
+  "pt": "Vendas entregues sem nenhum recebimento",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/FinancialOverview.tsx:112 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/Attention.tsx:48 (propriedade:label)"
+  ]
+ },
+ "dashboard.inicio.deliveredThisMonth": {
+  "pt": "Entregues no mês",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:139 (atributo:title)"
+  ]
+ },
+ "dashboard.inicio.deliveries": {
+  "pt": "Entregas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:46 (jsx)"
+  ]
+ },
+ "dashboard.inicio.deliveriesInTheComingDays": {
+  "pt": "Entregas dos próximos dias",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:157 (jsx)"
+  ]
+ },
+ "dashboard.inicio.deliveriesThisWeek": {
+  "pt": "Entregas na semana",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:112 (atributo:title)"
+  ]
+ },
+ "dashboard.inicio.deliveriesToday": {
+  "pt": "Entregas hoje",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:103 (atributo:title)"
+  ]
+ },
+ "dashboard.inicio.dueToday": {
+  "pt": "Entrega hoje",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:217 (jsx)"
+  ]
+ },
+ "dashboard.inicio.expenses": {
+  "pt": "Despesas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:233 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:26 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:124 (jsx)",
+   "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:55 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:294 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:81 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:103 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:119 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialReport.tsx:53 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:132 (atributo:label)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:220 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/print/FinancialReportPdf.tsx:207 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:51 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:41 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:13 (propriedade:label)"
+  ]
+ },
+ "dashboard.inicio.expenses2": {
+  "pt": "Despesas {amount}",
+  "vars": [
+   "amount"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:237 (propriedade:label)"
+  ]
+ },
+ "dashboard.inicio.hello": {
+  "pt": "Olá, {valor}",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Shortcuts.tsx:43 (frase)"
   ]
  },
  "dashboard.inicio.hideAmounts": {
   "pt": "Ocultar valores",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:72 (atributo:tooltip)",
+   "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:90 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollItems.tsx:181 (atributo:tooltip)"
   ]
  },
@@ -40410,6 +40949,13 @@
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:527 (atributo:placeholder)"
   ]
  },
+ "dashboard.inicio.incomeXExpenses": {
+  "pt": "Receitas x Despesas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:51 (jsx)",
+   "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:202 (jsx)"
+  ]
+ },
  "dashboard.inicio.iniciarConfiguracaoFiscal": {
   "pt": "Iniciar Configuração Fiscal",
   "marcas": [
@@ -40417,6 +40963,26 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:371 (jsx)"
+  ]
+ },
+ "dashboard.inicio.late": {
+  "pt": "Atrasadas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:64 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:124 (atributo:title)",
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:135 (propriedade:label)"
+  ]
+ },
+ "dashboard.inicio.lateAndDueToday": {
+  "pt": "Atrasadas e de hoje",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:175 (jsx)"
+  ]
+ },
+ "dashboard.inicio.lateDeliveries": {
+  "pt": "Entregas atrasadas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Attention.tsx:54 (propriedade:label)"
   ]
  },
  "dashboard.inicio.moduloFiscalAtivado": {
@@ -40437,6 +41003,36 @@
    "src/app/(app-sidebar)/dashboard/components/FiscalOnboardingBanner.tsx:39 (jsx)"
   ]
  },
+ "dashboard.inicio.needsAttention": {
+  "pt": "Pede atenção",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Attention.tsx:86 (jsx)"
+  ]
+ },
+ "dashboard.inicio.noBillsDueToday": {
+  "pt": "Nenhuma conta vence hoje.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:125 (jsx)"
+  ]
+ },
+ "dashboard.inicio.noCustomersWithOverdueInstallments": {
+  "pt": "Nenhum cliente com parcela vencida.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:265 (atributo:emptyText)"
+  ]
+ },
+ "dashboard.inicio.noExpensesPaidInThe": {
+  "pt": "Nenhuma despesa paga no período.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:290 (atributo:emptyText)"
+  ]
+ },
+ "dashboard.inicio.noLateDeliveriesAndNone": {
+  "pt": "Nenhuma entrega atrasada nem para hoje.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:182 (jsx)"
+  ]
+ },
  "dashboard.inicio.noNextContact": {
   "pt": "Sem próximo contato",
   "usos": [
@@ -40446,30 +41042,118 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:641 (jsx)"
   ]
  },
- "dashboard.inicio.notApproved": {
-  "pt": "Não aprovados",
+ "dashboard.inicio.noOverdueInstallments": {
+  "pt": "Nenhuma parcela vencida.",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/Quotations.tsx:56 (propriedade:label)"
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:177 (jsx)"
   ]
  },
- "dashboard.inicio.notApproved2": {
-  "pt": "Não aprovadas",
+ "dashboard.inicio.noProductsSoldInThe": {
+  "pt": "Nenhum produto vendido no período.",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/SalesOverview.tsx:64 (propriedade:label)"
+   "src/app/(app-sidebar)/dashboard/components/SalesRankings.tsx:34 (atributo:emptyText)"
+  ]
+ },
+ "dashboard.inicio.noReceiptsOrPaymentsIn": {
+  "pt": "Nenhum recebimento ou pagamento nos últimos seis meses.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:63 (jsx)"
+  ]
+ },
+ "dashboard.inicio.noSalesInThePeriod": {
+  "pt": "Nenhuma venda no período.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/SalesRankings.tsx:64 (atributo:emptyText)"
+  ]
+ },
+ "dashboard.inicio.nothingOutOfTheOrdinary": {
+  "pt": "Nada fora do normal por aqui.",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Attention.tsx:97 (jsx)"
+  ]
+ },
+ "dashboard.inicio.other": {
+  "pt": "Outras",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/StatCard.tsx:61 (propriedade:label)"
   ]
  },
  "dashboard.inicio.overdue": {
-  "pt": "Vencidos",
+  "pt": "· venceu {overdueDays}",
+  "vars": [
+   "overdueDays"
+  ],
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/FinancialOverview.tsx:102 (propriedade:label)",
-   "src/app/(app-sidebar)/dashboard/components/Quotations.tsx:46 (propriedade:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/components/Quotations.tsx:327 (propriedade:label)"
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:187 (frase)"
   ]
  },
  "dashboard.inicio.overdue2": {
   "pt": "Atrasados",
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/FollowUpToday.tsx:37 (propriedade:label)"
+  ]
+ },
+ "dashboard.inicio.overdueInstallments": {
+  "pt": "parcelas vencidas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:202 (jsx)"
+  ]
+ },
+ "dashboard.inicio.overduePayables": {
+  "pt": "Contas a pagar vencidas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Attention.tsx:36 (propriedade:label)"
+  ]
+ },
+ "dashboard.inicio.overduePayables2": {
+  "pt": "Vencidas a pagar",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:165 (atributo:title)"
+  ]
+ },
+ "dashboard.inicio.overduePayments": {
+  "pt": "Pagamentos vencidos",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:70 (atributo:title)"
+  ]
+ },
+ "dashboard.inicio.overdueReceipts": {
+  "pt": "Recebimentos vencidos",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:88 (atributo:title)"
+  ]
+ },
+ "dashboard.inicio.overdueReceivableInstallments": {
+  "pt": "Parcelas a receber vencidas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Attention.tsx:30 (propriedade:label)"
+  ]
+ },
+ "dashboard.inicio.overdueReceivables": {
+  "pt": "Vencidas a receber",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:107 (atributo:title)",
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:217 (atributo:title)"
+  ]
+ },
+ "dashboard.inicio.overdueToCollect": {
+  "pt": "Vencidas para cobrar",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:175 (jsx)"
+  ]
+ },
+ "dashboard.inicio.paid": {
+  "pt": "Pagas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:138 (atributo:title)",
+   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:274 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:20 (propriedade:label)"
+  ]
+ },
+ "dashboard.inicio.paidExpensesByChartOf": {
+  "pt": "Despesas pagas pelo plano de contas",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:280 (atributo:title)"
   ]
  },
  "dashboard.inicio.paraComecarAEmitirNotas": {
@@ -40479,6 +41163,31 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:356 (jsx)"
+  ]
+ },
+ "dashboard.inicio.payableInThePeriod": {
+  "pt": "A pagar no período",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:156 (atributo:title)"
+  ]
+ },
+ "dashboard.inicio.payableThisWeek": {
+  "pt": "A pagar na semana",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:106 (jsx)"
+  ]
+ },
+ "dashboard.inicio.payableToday": {
+  "pt": "A pagar hoje",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:147 (atributo:title)",
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:42 (atributo:title)"
+  ]
+ },
+ "dashboard.inicio.periodBalance": {
+  "pt": "Saldo do período",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:226 (atributo:title)"
   ]
  },
  "dashboard.inicio.preenchaOsDadosDoSeu": {
@@ -40506,71 +41215,45 @@
    "src/app/(app-sidebar)/dashboard/components/FollowUpToday.tsx:44 (propriedade:label)"
   ]
  },
- "dashboard.inicio.quickAccess": {
-  "pt": "Acesso rápido",
+ "dashboard.inicio.quotesPastTheirValidity": {
+  "pt": "Orçamentos com a validade vencida",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/QuickAccess.tsx:46 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/Attention.tsx:60 (propriedade:label)"
   ]
  },
- "dashboard.inicio.realizedBalance": {
-  "pt": "Saldo realizado",
+ "dashboard.inicio.receivableInThePeriod": {
+  "pt": "A receber no período",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/FinancialOverview.tsx:89 (propriedade:label)"
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:98 (atributo:title)",
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:208 (atributo:title)"
   ]
  },
- "dashboard.inicio.realizedExpense": {
-  "pt": "Despesa realizada",
+ "dashboard.inicio.receivableThisWeek": {
+  "pt": "A receber na semana",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/FinancialOverview.tsx:83 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:250 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:158 (jsx)"
   ]
  },
- "dashboard.inicio.realizedIncome": {
-  "pt": "Receita realizada",
+ "dashboard.inicio.receivableToday": {
+  "pt": "A receber hoje",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/FinancialOverview.tsx:77 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:220 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:89 (atributo:title)",
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:56 (atributo:title)"
   ]
  },
- "dashboard.inicio.reports": {
-  "pt": "Relatórios",
+ "dashboard.inicio.revenue": {
+  "pt": "Receitas {amount}",
+  "vars": [
+   "amount"
+  ],
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/QuickAccess.tsx:33 (propriedade:label)",
-   "src/consts/nav.ts:451 (propriedade:title)"
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:236 (propriedade:label)"
   ]
  },
- "dashboard.inicio.restrictedAccess": {
-  "pt": "Acesso restrito",
+ "dashboard.inicio.salesByDepartment": {
+  "pt": "Vendas por setor",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:121 (jsx)",
-   "src/app/(app-sidebar)/relatorios/comissoes/page.tsx:23 (jsx)",
-   "src/app/(app-sidebar)/relatorios/dfc/page.tsx:21 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/page.tsx:23 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/page.tsx:21 (jsx)",
-   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/page.tsx:18 (jsx)",
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/page.tsx:21 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/page.tsx:21 (jsx)"
-  ]
- },
- "dashboard.inicio.salesItemsDashboard": {
-  "pt": "Dashboard itens de venda",
-  "usos": [
-   "src/app/(app-sidebar)/dashboard/components/QuickAccess.tsx:21 (propriedade:label)"
-  ]
- },
- "dashboard.inicio.salesReport": {
-  "pt": "Relatório de vendas",
-  "usos": [
-   "src/app/(app-sidebar)/dashboard/components/QuickAccess.tsx:37 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/print/RankingReportPdf.tsx:117 (jsx)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/SalesReport.tsx:57 (atributo:title)",
-   "src/app/(app-sidebar)/relatorios/vendas/page.tsx:10 (propriedade:title)"
-  ]
- },
- "dashboard.inicio.salesSummary": {
-  "pt": "Resumo de vendas",
-  "usos": [
-   "src/app/(app-sidebar)/dashboard/components/SalesOverview.tsx:86 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/SalesRankings.tsx:57 (atributo:title)"
   ]
  },
  "dashboard.inicio.seeTodaySList": {
@@ -40588,13 +41271,29 @@
  "dashboard.inicio.show": {
   "pt": "Mostrar valores",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:72 (atributo:tooltip)"
+   "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:90 (atributo:tooltip)"
+  ]
+ },
+ "dashboard.inicio.suppliers": {
+  "pt": "{valor} fornecedores",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:50 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:82 (propriedade:label)"
   ]
  },
  "dashboard.inicio.tellUsWhichDepartmentsThe": {
   "pt": "Diga por quais setores os trabalhos passam até a entrega. É por eles que você acompanha a produção na Agenda de entrega.",
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:74 (jsx)"
+  ]
+ },
+ "dashboard.inicio.texto1DayLate": {
+  "pt": "Atrasada 1 dia",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:212 (jsx)"
   ]
  },
  "dashboard.inicio.texto1Year": {
@@ -40616,10 +41315,10 @@
    "src/consts/cost-base.ts:110 (propriedade:label)"
   ]
  },
- "dashboard.inicio.toBeRealized": {
-  "pt": "A realizar",
+ "dashboard.inicio.thisWeek": {
+  "pt": "Na semana",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/FinancialOverview.tsx:96 (propriedade:label)"
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:60 (jsx)"
   ]
  },
  "dashboard.inicio.toFollowUpToday": {
@@ -40634,6 +41333,12 @@
    "src/app/(app-sidebar)/dashboard/components/FollowUpToday.tsx:64 (jsx)"
   ]
  },
+ "dashboard.inicio.topDebtorsOverdueOnly": {
+  "pt": "Maiores devedores (só o vencido)",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:255 (atributo:title)"
+  ]
+ },
  "dashboard.inicio.turnOnTheDepartmentsYour": {
   "pt": "Ative os setores por onde os trabalhos da sua empresa passam até a entrega, como criação, impressão, acabamento e instalação, e crie os que faltarem. Cada setor ativo vira uma etapa na Agenda de entrega.",
   "usos": [
@@ -40643,19 +41348,28 @@
  "dashboard.inicio.viewCashFlow": {
   "pt": "Ver fluxo",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/FinancialOverview.tsx:122 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:109 (jsx)",
+   "src/app/(app-sidebar)/dashboard/components/FinanceWeek.tsx:161 (jsx)"
   ]
  },
- "dashboard.inicio.viewQuotes": {
-  "pt": "Ver orçamentos",
+ "dashboard.inicio.viewCashFlowStatement": {
+  "pt": "Ver DFC",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/Quotations.tsx:71 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:54 (jsx)"
   ]
  },
- "dashboard.inicio.viewReport": {
-  "pt": "Ver relatório",
+ "dashboard.inicio.viewSchedule": {
+  "pt": "Ver agenda",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/SalesOverview.tsx:95 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:32 (jsx)"
+  ]
+ },
+ "dashboard.inicio.viewTheSchedule": {
+  "pt": "Ver a agenda",
+  "usos": [
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:109 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:121 (propriedade:label)",
+   "src/app/(app-sidebar)/dashboard/components/Deliveries.tsx:136 (propriedade:label)"
   ]
  },
  "dashboard.inicio.voceReceberaUmEMail": {
@@ -40681,10 +41395,10 @@
    "src/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup.tsx:110 (jsx)"
   ]
  },
- "dashboard.inicio.youDonTHavePermission": {
-  "pt": "Você não tem permissão para visualizar informações gerais do painel.",
+ "dashboard.inicio.yourRoleDoesNotHave": {
+  "pt": "O seu cargo ainda não tem nenhuma tela liberada. Fale com o administrador da empresa.",
   "usos": [
-   "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:123 (jsx)"
+   "src/app/(app-sidebar)/dashboard/components/Shortcuts.tsx:51 (jsx)"
   ]
  },
  "esqueciMinhaSenha.emailEnviado.emailSentSuccessfully": {
@@ -42131,14 +42845,6 @@
   "usos": [
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:173 (jsx)",
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:500 (jsx)"
-  ]
- },
- "estoque.solicitacoes.received": {
-  "pt": "Recebidas",
-  "usos": [
-   "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:84 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:274 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:13 (propriedade:label)"
   ]
  },
  "estoque.solicitacoes.request": {
@@ -44360,6 +45066,18 @@
    "src/consts/receivables.ts:36 (propriedade:text)"
   ]
  },
+ "financeiro.fluxoFinanceiro.realizedExpense": {
+  "pt": "Despesa realizada",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:250 (jsx)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.realizedIncome": {
+  "pt": "Receita realizada",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:220 (jsx)"
+  ]
+ },
  "financeiro.fluxoFinanceiro.received": {
   "pt": "Recebido",
   "marcas": [
@@ -44517,7 +45235,7 @@
   "pt": "Adicionar item",
   "usos": [
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollItems.tsx:325 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:1020 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:1023 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:577 (jsx)"
   ]
  },
@@ -44589,8 +45307,8 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollItems.tsx:292 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Delete/index.tsx:70 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:546 (atributo:tooltip)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:963 (atributo:tooltip)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:549 (atributo:tooltip)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:966 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:312 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:455 (atributo:tooltip)"
   ]
@@ -51595,10 +52313,24 @@
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/ScheduleDate/index.tsx:118 (aviso)"
   ]
  },
+ "producao.agendaDeEntrega.deliveryDate": {
+  "pt": "Data da entrega",
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleFilter.tsx:118 (atributo:placeholder)"
+  ]
+ },
  "producao.agendaDeEntrega.deliveryNotFound": {
   "pt": "Entrega não encontrada",
   "usos": [
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:915 (atributo:title)"
+  ]
+ },
+ "producao.agendaDeEntrega.deliverySchedule": {
+  "pt": "Agenda de entrega",
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:136 (atributo:title)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/page.tsx:10 (propriedade:title)",
+   "src/consts/nav.ts:266 (propriedade:title)"
   ]
  },
  "producao.agendaDeEntrega.deliveryScheduleDate": {
@@ -53726,13 +54458,6 @@
    "src/app/(app-sidebar)/producao/produtividade/components/Productivity.tsx:237 (jsx)"
   ]
  },
- "producao.produtividade.sold": {
-  "pt": "Vendido",
-  "usos": [
-   "src/app/(app-sidebar)/producao/produtividade/components/Productivity.tsx:93 (jsx)",
-   "src/app/(app-sidebar)/producao/produtividade/components/Productivity.tsx:185 (jsx)"
-  ]
- },
  "producao.produtividade.tasks": {
   "pt": "Tarefas",
   "usos": [
@@ -54950,6 +55675,18 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/print/SalesReportPdf.tsx:226 (jsx)"
   ]
  },
+ "relatorios.comissoes.restrictedAccess": {
+  "pt": "Acesso restrito",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/comissoes/page.tsx:23 (jsx)",
+   "src/app/(app-sidebar)/relatorios/dfc/page.tsx:21 (jsx)",
+   "src/app/(app-sidebar)/relatorios/financeiro/page.tsx:23 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/page.tsx:21 (jsx)",
+   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/page.tsx:18 (jsx)",
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/page.tsx:21 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/page.tsx:21 (jsx)"
+  ]
+ },
  "relatorios.comissoes.saleAmount": {
   "pt": "Valor da venda",
   "usos": [
@@ -55066,55 +55803,11 @@
    "src/app/(app-sidebar)/relatorios/dfc/components/print/DfcReportPrintButton.tsx:61 (aviso)"
   ]
  },
- "relatorios.dfc.expenses": {
-  "pt": "Despesas",
-  "usos": [
-   "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:55 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:294 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:81 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:103 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:119 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialReport.tsx:53 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:132 (atributo:label)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:220 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/print/FinancialReportPdf.tsx:207 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:51 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:41 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:13 (propriedade:label)"
-  ]
- },
  "relatorios.dfc.finalCashFlow": {
   "pt": "Fluxo de Caixa Final",
   "usos": [
    "src/app/(app-sidebar)/relatorios/dfc/components/print/DfcReportPdf.tsx:204 (jsx)",
    "src/app/(app-sidebar)/relatorios/dfc/components/SummaryCards.tsx:53 (propriedade:label)"
-  ]
- },
- "relatorios.dfc.income": {
-  "pt": "Receitas",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:51 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:290 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:81 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:103 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:119 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialReport.tsx:52 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:132 (atributo:label)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:220 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/print/FinancialReportPdf.tsx:207 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:50 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:37 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:12 (propriedade:label)",
-   "src/app/sandbox/tipografia/page.tsx:156 (jsx)"
-  ]
- },
- "relatorios.dfc.incomeXExpenses": {
-  "pt": "Receitas x Despesas",
-  "usos": [
-   "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:202 (jsx)"
   ]
  },
  "relatorios.dfc.negative": {
@@ -55298,32 +55991,10 @@
   "pt": "Nenhum dado disponível para o período selecionado",
   "usos": [
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:108 (jsx)",
-   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:81 (jsx)"
-  ]
- },
- "relatorios.financeiro.paid": {
-  "pt": "Pagas",
-  "usos": [
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:274 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:20 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:86 (jsx)"
   ]
  },
  "relatorios.financeiro.pastDue": {
-  "pt": "Vencidas",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:50 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:291 (jsx)",
-   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:16 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/financeiro/config.ts:22 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:36 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:176 (jsx)",
-   "src/app/sandbox/tema/page.tsx:178 (propriedade:label)"
-  ]
- },
- "relatorios.financeiro.pastDue2": {
   "pt": "Vencidas ({valor})",
   "vars": [
    "valor"
@@ -55497,9 +56168,9 @@
  "relatorios.projecaoDeCaixa.cashProjection": {
   "pt": "Projeção de caixa",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:64 (jsx)",
-   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:77 (jsx)",
-   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:91 (jsx)",
+   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:69 (jsx)",
+   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:82 (jsx)",
+   "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:96 (jsx)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowReport.tsx:37 (atributo:title)",
    "src/consts/nav.ts:485 (propriedade:title)"
   ]
@@ -55676,12 +56347,18 @@
   ]
  },
  "relatorios.vendas.approved2": {
+  "pt": "Aprovados",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/ConversionTables.tsx:47 (jsx)"
+  ]
+ },
+ "relatorios.vendas.approved3": {
   "pt": "APROVADO",
   "usos": [
    "src/app/(app-sidebar)/relatorios/vendas/components/print/SalesReportPdf.tsx:241 (jsx)"
   ]
  },
- "relatorios.vendas.approved3": {
+ "relatorios.vendas.approved4": {
   "pt": "{count} Aprovadas ({name})",
   "vars": [
    "count",
@@ -55691,7 +56368,7 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesEvolutionChart.tsx:242 (frase)"
   ]
  },
- "relatorios.vendas.approved4": {
+ "relatorios.vendas.approved5": {
   "pt": "Aprovadas ({approvedCount})",
   "vars": [
    "approvedCount"
@@ -55716,12 +56393,6 @@
   "pt": "Ticket médio O.S",
   "usos": [
    "src/app/(app-sidebar)/relatorios/vendas/components/SummaryCards.tsx:100 (propriedade:label)"
-  ]
- },
- "relatorios.vendas.bestSellingProducts": {
-  "pt": "Produtos mais vendidos",
-  "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/TopProductsChart.tsx:43 (atributo:title)"
   ]
  },
  "relatorios.vendas.breakEvenPoint": {
@@ -55982,17 +56653,6 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/ConversionTables.tsx:48 (jsx)"
   ]
  },
- "relatorios.vendas.rejected": {
-  "pt": "Rejeitadas",
-  "marcas": [
-   "vitrine"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:40 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart.tsx:180 (jsx)",
-   "src/app/sandbox/tema/page.tsx:177 (propriedade:label)"
-  ]
- },
  "relatorios.vendas.rejectedQuotationsByReason": {
   "pt": "Orçamentos rejeitados por motivo",
   "usos": [
@@ -56012,6 +56672,14 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:299 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:245 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersData.tsx:188 (jsx)"
+  ]
+ },
+ "relatorios.vendas.salesReport": {
+  "pt": "Relatório de vendas",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/vendas/components/print/RankingReportPdf.tsx:117 (jsx)",
+   "src/app/(app-sidebar)/relatorios/vendas/components/SalesReport.tsx:57 (atributo:title)",
+   "src/app/(app-sidebar)/relatorios/vendas/page.tsx:10 (propriedade:title)"
   ]
  },
  "relatorios.vendas.salesTrendForThePeriod": {
@@ -64306,8 +64974,8 @@
   "pt": "Locações em andamento",
   "usos": [
    "src/app/(app-sidebar)/vendas/locacoes/components/OngoingRentals.tsx:87 (jsx)",
-   "src/app/(app-sidebar)/vendas/locacoes/page.tsx:9 (propriedade:title)",
-   "src/app/(app-sidebar)/vendas/locacoes/page.tsx:26 (propriedade:title)"
+   "src/app/(app-sidebar)/vendas/locacoes/page.tsx:10 (propriedade:title)",
+   "src/app/(app-sidebar)/vendas/locacoes/page.tsx:27 (propriedade:title)"
   ]
  },
  "vendas.locacoes.renew": {
@@ -64367,7 +65035,7 @@
  "vendas.locacoes.whatIsRentedUntilWhen": {
   "pt": "O que está alugado, até quando, com o contrato e a renovação.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/locacoes/page.tsx:27 (propriedade:description)"
+   "src/app/(app-sidebar)/vendas/locacoes/page.tsx:28 (propriedade:description)"
   ]
  },
  "vendas.locacoes.workOrder": {
@@ -64382,7 +65050,7 @@
  "vendas.locacoes.youDoNotHavePermission": {
   "pt": "Você não tem permissão para ver as locações.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/locacoes/page.tsx:20 (jsx)"
+   "src/app/(app-sidebar)/vendas/locacoes/page.tsx:21 (jsx)"
   ]
  },
  "vendas.orcamentos.a": {
@@ -64476,7 +65144,7 @@
  "vendas.orcamentos.addToThisItem2": {
   "pt": "Acrescentar a este item",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:776 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:779 (jsx)"
   ]
  },
  "vendas.orcamentos.addingTo": {
@@ -64580,7 +65248,7 @@
    "maxDiscount"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1174 (frase)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1177 (frase)"
   ]
  },
  "vendas.orcamentos.auxiliaryDescription": {
@@ -64919,7 +65587,7 @@
  "vendas.orcamentos.costNotVerified": {
   "pt": "Custo não conferido",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:444 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:447 (jsx)"
   ]
  },
  "vendas.orcamentos.costSummary": {
@@ -65440,7 +66108,7 @@
  "vendas.orcamentos.finalValue": {
   "pt": "Valor Final",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1189 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1192 (jsx)"
   ]
  },
  "vendas.orcamentos.finish": {
@@ -65504,7 +66172,7 @@
  "vendas.orcamentos.followsTheBase": {
   "pt": "acompanha a base",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:637 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:640 (jsx)"
   ]
  },
  "vendas.orcamentos.followsTheItemSize": {
@@ -65576,7 +66244,7 @@
  "vendas.orcamentos.hasNotes": {
   "pt": "Tem observações",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:451 (atributo:aria-label)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:454 (atributo:aria-label)"
   ]
  },
  "vendas.orcamentos.hhMm": {
@@ -65615,7 +66283,7 @@
  "vendas.orcamentos.image": {
   "pt": "Imagem",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:815 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:818 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:249 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:419 (atributo:tooltip)"
   ]
@@ -65644,7 +66312,7 @@
    "addedTotal"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:500 (frase)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:503 (frase)"
   ]
  },
  "vendas.orcamentos.invalidCpf": {
@@ -65928,7 +66596,7 @@
    "height"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:886 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:889 (jsx)"
   ]
  },
  "vendas.orcamentos.makeready": {
@@ -65940,7 +66608,7 @@
  "vendas.orcamentos.markupDifferenceAboveTheBase": {
   "pt": "Valor agregado: diferença para mais sobre o preço base",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:490 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:493 (atributo:title)"
   ]
  },
  "vendas.orcamentos.markupOnCost": {
@@ -66032,7 +66700,7 @@
   "pt": "Exige atenção",
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationComposeModal.tsx:399 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:865 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:868 (jsx)"
   ]
  },
  "vendas.orcamentos.newQuickSale": {
@@ -66152,7 +66820,7 @@
  "vendas.orcamentos.noStepsAtAllThe": {
   "pt": "Sem nenhuma etapa. O orçamento segue, mas monte as etapas depois para ter custo e produção.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:871 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:874 (jsx)"
   ]
  },
  "vendas.orcamentos.noTag": {
@@ -66192,7 +66860,7 @@
  "vendas.orcamentos.notes": {
   "pt": "Observações:",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:747 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:750 (jsx)"
   ]
  },
  "vendas.orcamentos.notesForProduction": {
@@ -66228,7 +66896,7 @@
    "juridico"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/page.tsx:33 (propriedade:description)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/page.tsx:34 (propriedade:description)"
   ]
  },
  "vendas.orcamentos.ofTheItems": {
@@ -66275,7 +66943,7 @@
  "vendas.orcamentos.openTheBuildUp": {
   "pt": "Abrir a composição",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1035 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1038 (jsx)"
   ]
  },
  "vendas.orcamentos.osDemaisItensDestaVenda": {
@@ -66302,13 +66970,19 @@
  "vendas.orcamentos.outsourcedItemSupplier": {
   "pt": "Fornecedor do terceirizado",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1065 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1068 (atributo:title)"
+  ]
+ },
+ "vendas.orcamentos.overdue": {
+  "pt": "Vencidos",
+  "usos": [
+   "src/app/(app-sidebar)/vendas/orcamentos/components/Quotations.tsx:327 (propriedade:label)"
   ]
  },
  "vendas.orcamentos.ownSize": {
   "pt": "medida própria",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:638 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:641 (jsx)"
   ]
  },
  "vendas.orcamentos.ownSizeStaysAsIs": {
@@ -66339,7 +67013,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:462 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:465 (jsx)"
   ]
  },
  "vendas.orcamentos.pasteTheCustomerRequestAs": {
@@ -66373,7 +67047,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:470 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:473 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:358 (jsx)"
   ]
  },
@@ -66666,7 +67340,7 @@
  "vendas.orcamentos.recalculatedWhenTheItemSize": {
   "pt": "Recalculada quando a medida do item muda",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:632 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:635 (atributo:title)"
   ]
  },
  "vendas.orcamentos.receivedSoFarOf": {
@@ -66765,7 +67439,7 @@
    "end"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:696 (frase)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:699 (frase)"
   ]
  },
  "vendas.orcamentos.rentalOnly": {
@@ -66792,7 +67466,7 @@
  "vendas.orcamentos.rentalWithoutAStartDate": {
   "pt": "Locação sem data de início: abra o item e informe o período.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:702 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:705 (jsx)"
   ]
  },
  "vendas.orcamentos.reopenQuote": {
@@ -67163,7 +67837,7 @@
  "vendas.orcamentos.staysAsIsWhenThe": {
   "pt": "Fica como está quando a medida do item muda",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:633 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:636 (atributo:title)"
   ]
  },
  "vendas.orcamentos.stepSale": {
@@ -67701,13 +68375,13 @@
  "vendas.orcamentos.thisProductSBuildUp": {
   "pt": "A composição deste produto ainda não foi aprovada: os campos do orçamento e os opcionais aparecem aqui depois de aprovada.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1026 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1029 (jsx)"
   ]
  },
  "vendas.orcamentos.thisProductSCompositionHas": {
   "pt": "A composição deste produto ainda não foi aprovada: o item usa o preço do cadastro, sem custo",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:442 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:445 (atributo:title)"
   ]
  },
  "vendas.orcamentos.thisQuantityIsMultipliedBy": {
@@ -67929,8 +68603,8 @@
  "vendas.orcamentos.valuesDiscountAndMarkup": {
   "pt": "Valores, desconto e acréscimo",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:532 (atributo:tooltip)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:944 (atributo:tooltip)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:535 (atributo:tooltip)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:947 (atributo:tooltip)"
   ]
  },
  "vendas.orcamentos.valuesUpdated": {
@@ -67968,7 +68642,7 @@
  "vendas.orcamentos.viewTheFullBuildUp": {
   "pt": "Ver a composição completa",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:738 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:741 (jsx)"
   ]
  },
  "vendas.orcamentos.viewTimeline": {
@@ -68066,7 +68740,7 @@
  "vendas.orcamentos.whenTheSaleIsApproved": {
   "pt": "Quando a venda é aprovada, a conta a pagar sai para este fornecedor. Depois disso ele não muda por aqui: a mudança é feita na conta a pagar.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1068 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1071 (jsx)"
   ]
  },
  "vendas.orcamentos.whenToResumeTheConversation": {
@@ -68085,7 +68759,7 @@
  "vendas.orcamentos.whoTheCompanyBuysThis": {
   "pt": "De quem a empresa compra este item.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1066 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1069 (jsx)"
   ]
  },
  "vendas.orcamentos.whyThisPrice": {
@@ -68141,7 +68815,7 @@
  "vendas.orcamentos.writeTheTechnicalDescriptionOf": {
   "pt": "Escreva o descritivo técnico deste item do orçamento.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1162 (atributo:message)"
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1165 (atributo:message)"
   ]
  },
  "vendas.orcamentos.x": {
@@ -68162,7 +68836,7 @@
  "vendas.orcamentos.youDoNotHavePermission": {
   "pt": "Você não tem permissão para ver o contrato deste orçamento.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/page.tsx:25 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/page.tsx:26 (jsx)"
   ]
  },
  "vendas.orcamentos.youDonTHavePermission": {

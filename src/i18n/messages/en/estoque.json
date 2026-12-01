@@ -157,7 +157,6 @@
   },
   "solicitacoes": {
     "open": "Open",
-    "received": "Received",
     "materialRequests": "Material requests",
     "newRequest": "New request",
     "materialOrRequester": "Material or requester",

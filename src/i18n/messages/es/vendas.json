@@ -488,6 +488,7 @@
     "eGCustomerBringsThe": "Ej.: el cliente trae el arte en PDF",
     "draft": "En elaboración",
     "onHold": "⚠️ Pendiente",
+    "overdue": "Vencidos",
     "rejected2": "Rechazadas",
     "noQuotesAvailableForExport": "Ninguna cotización disponible para exportar",
     "noQuotesWithStatus": "Ninguna cotización con el estado: {valor}",

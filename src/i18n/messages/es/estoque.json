@@ -157,7 +157,6 @@
   },
   "solicitacoes": {
     "open": "Abiertas",
-    "received": "Cobradas",
     "materialRequests": "Solicitudes de material",
     "newRequest": "Nueva solicitud",
     "materialOrRequester": "Material o quién pidió",

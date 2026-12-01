@@ -488,6 +488,7 @@
     "eGCustomerBringsThe": "E.g.: customer brings the artwork as a PDF",
     "draft": "Draft",
     "onHold": "⚠️ On hold",
+    "overdue": "Overdue",
     "rejected2": "Rejected",
     "noQuotesAvailableForExport": "No quotes available for export",
     "noQuotesWithStatus": "No quotes with status: {valor}",
