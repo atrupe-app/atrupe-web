@@ -10,6 +10,7 @@ import {
 } from 'react'
 
 import { formatCurrencyToBrl } from '@/lib/utils'
+import { useSession } from 'next-auth/react'
 import { usePermissions } from '@/hooks/usePermissions'
 
 const STORAGE_KEY = 'dashboard:show-values'
@@ -40,23 +41,29 @@ export function DashboardValuesProvider({
 }) {
   const [showValues, setShowValues] = useState(false)
   const { hasPermission } = usePermissions()
+  // A escolha é de cada usuário (Maicol, 01/12/2026): no mesmo computador,
+  // quem entra com outra conta não herda os valores à mostra do anterior
+  const { data: session } = useSession()
+  const userKey = session?.user?.id || session?.user?.email || ''
+  const storageKey = userKey ? `${STORAGE_KEY}:${userKey}` : null
 
   // A permissão manda: sem ela, não há o que alternar (EC-24)
   const canSeeValues = hasPermission('values:values:view')
   const visible = canSeeValues && showValues
 
   useEffect(() => {
-    if (window.localStorage.getItem(STORAGE_KEY) === 'true') {
-      setShowValues(true)
-    }
-  }, [])
+    if (!storageKey) return
+    setShowValues(window.localStorage.getItem(storageKey) === 'true')
+  }, [storageKey])
 
   const toggleValues = useCallback(() => {
     setShowValues((previous) => {
-      window.localStorage.setItem(STORAGE_KEY, String(!previous))
+      if (storageKey) {
+        window.localStorage.setItem(storageKey, String(!previous))
+      }
       return !previous
     })
-  }, [])
+  }, [storageKey])
 
   const value = useMemo<DashboardValuesContextValue>(
     () => ({

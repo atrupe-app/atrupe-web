@@ -47,7 +47,12 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function CashFlowChart({ searchParams }: SearchParamsType) {
+export function CashFlowChart({
+  searchParams,
+  // O painel inicial passa o formato dele, que esconde os valores quando a
+  // pessoa pediu (o olho do painel)
+  formatMoney = formatCurrencyToBrl,
+}: SearchParamsType & { formatMoney?: (value: number) => string }) {
   const { data, isLoading } = useQuery({
     queryKey: ['cash-flow-chart', searchParams],
     queryFn: () =>
@@ -111,14 +116,14 @@ export function CashFlowChart({ searchParams }: SearchParamsType) {
             <YAxis
               tickLine={false}
               axisLine={false}
-              tickFormatter={(value) => formatCurrencyToBrl(value)}
+              tickFormatter={(value) => formatMoney(value)}
               width={90}
               fontSize={11}
             />
             <ChartTooltip
               cursor={false}
               content={<ChartTooltipContent />}
-              formatter={(value) => formatCurrencyToBrl(value as number)}
+              formatter={(value) => formatMoney(value as number)}
             />
             <Legend
               verticalAlign="bottom"

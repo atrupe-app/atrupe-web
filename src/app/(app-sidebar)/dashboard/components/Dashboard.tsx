@@ -108,6 +108,7 @@ function FinanceBlocks({
   company: boolean
 }) {
   const { data, isLoading } = useDashboardFinance(filters)
+  const { formatValue } = useDashboardValues()
   const next30 = useMemo(() => {
     const today = new Date()
     today.setHours(12, 0, 0, 0)
@@ -141,7 +142,7 @@ function FinanceBlocks({
       )}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="xl:col-span-2">
-          <CashFlowChart searchParams={next30} />
+          <CashFlowChart searchParams={next30} formatMoney={formatValue} />
         </div>
         {!missing && <Debtors data={data} isLoading={isLoading} />}
       </div>

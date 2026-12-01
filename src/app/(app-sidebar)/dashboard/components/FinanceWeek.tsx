@@ -9,8 +9,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { PermissionGate } from '@/components/common/PermissionGate'
 
 import { getDashboardFinanceWeek } from '@/actions/dashboard'
-import { formatCurrencyToBrl } from '@/lib/utils'
 
+import { useDashboardValues } from './DashboardValuesContext'
 import { DayColumns } from './DayColumns'
 import { StatCard } from './StatCard'
 
@@ -24,6 +24,8 @@ const days = (count: number) => (count === 1 ? 'há 1 dia' : `há ${count} dias`
  * nem totais da empresa: é o painel do auxiliar financeiro.
  */
 export function FinanceWeek() {
+  // Os valores seguem o olho do painel: escondidos, sai a máscara
+  const { formatValue } = useDashboardValues()
   const { data, isLoading } = useQuery({
     queryKey: ['dashboard-finance-week'],
     queryFn: () => getDashboardFinanceWeek(),
@@ -41,7 +43,7 @@ export function FinanceWeek() {
           tone="info"
           isLoading={isLoading}
           value={`${pay?.cards.dueToday.count ?? 0} contas`}
-          detail={formatCurrencyToBrl(pay?.cards.dueToday.amount ?? 0)}
+          detail={formatValue(pay?.cards.dueToday.amount ?? 0)}
           segments={pay?.cards.dueToday.segments}
           links={[
             {
@@ -55,7 +57,7 @@ export function FinanceWeek() {
           tone="success"
           isLoading={isLoading}
           value={`${receive?.cards.dueToday.count ?? 0} parcelas`}
-          detail={formatCurrencyToBrl(receive?.cards.dueToday.amount ?? 0)}
+          detail={formatValue(receive?.cards.dueToday.amount ?? 0)}
           segments={receive?.cards.dueToday.segments}
           links={[
             {
@@ -135,7 +137,7 @@ export function FinanceWeek() {
                           )}
                         </span>
                         <span className="shrink-0 font-medium tabular-nums">
-                          {formatCurrencyToBrl(row.amount)}
+                          {formatValue(row.amount)}
                         </span>
                       </li>
                     ))}
@@ -188,7 +190,7 @@ export function FinanceWeek() {
                           </span>
                         </span>
                         <span className="shrink-0 font-medium tabular-nums">
-                          {formatCurrencyToBrl(row.amount)}
+                          {formatValue(row.amount)}
                         </span>
                       </li>
                     ))}
