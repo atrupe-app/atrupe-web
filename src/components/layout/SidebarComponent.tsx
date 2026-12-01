@@ -34,10 +34,8 @@ import logoLight from '@public/logo/logo-text-light.png'
 
 // Libs
 import { cn, getFirstAndLastName } from '@/lib/utils'
-import { planAllowsUsers } from '@/lib/plans/planAccess'
-import { DEMO_DATA } from '@/lib/demo'
-import { navPermissionAllowed, openNavGroupPath } from './navAccess'
-import { useQuickSaleEnabled } from '@/hooks/queries/useQuickSaleEnabled'
+import { openNavGroupPath } from './navAccess'
+import { useNavItemAccess } from './useNavItemAccess'
 
 // Consts
 import { HOME_PAGE, SYSTEM_HOME_PAGE } from '@/middleware'
@@ -53,7 +51,7 @@ import { ICON_SIZE } from '@/components/ui/icon'
 
 // Types
 import type { Session } from 'next-auth'
-import type { MainNavigationType, SecondaryNavigationType } from '@/consts/nav'
+import type { SecondaryNavigationType } from '@/consts/nav'
 import { usePermissions } from '@/hooks/usePermissions'
 import { useFollowUpSummary } from '@/hooks/queries/useFollowUp'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
@@ -94,73 +92,14 @@ export function SidebarComponent(props: Props) {
 
   const mainNavigation = getMainNavigation(user)
 
-  const { hasAnyPermission, hasAllPermissions } = usePermissions()
-  const { hasFeature, hasAnyFeature } = usePlanFeatures()
-  // "Usar venda rápida" desligado em Configurações › Vendas tira o item
-  const quickSaleEnabled = useQuickSaleEnabled()
+  const { hasAnyPermission } = usePermissions()
+  const { hasFeature } = usePlanFeatures()
   const { isPending: isFiscalPending, needsSetup: isFiscalNeedsSetup } =
     useFiscalOnboardingStatus()
 
-  // Checks if a subscription module (additional feature) is contracted by the company
-  const hasContractedModule = (requiredModule?: string): boolean => {
-    if (!requiredModule) return true
-    return hasFeature(requiredModule)
-  }
-
-  // A regra de permissão do item, a mesma do menu do celular (navAccess)
-  const checkPermission = (item: MainNavigationType) =>
-    navPermissionAllowed(item, {
-      isAdmin: session.user.isAdmin,
-      hasAnyPermission,
-      hasAllPermissions,
-    })
-
-  // Função que verifica se um item deve ser exibido baseado em permissões, features do plano e módulos contratados
-  const checkItemAccess = (item: MainNavigationType): boolean => {
-    // Tela de demonstração (dados de exemplo): só com a flag
-    if (item.demo && !DEMO_DATA) return false
-
-    if (item.path?.includes('novo=venda-rapida') && !quickSaleEnabled) {
-      return false
-    }
-
-    // Primeiro verifica permissões
-    if (!checkPermission(item)) {
-      return false
-    }
-
-    // Verifica se o módulo contratado está disponível
-    if (!hasContractedModule(item.requiredModule)) {
-      return false
-    }
-
-    // Recurso do plano que o item exige (declarado em consts/nav.ts)
-    if (
-      item.requiredFeature &&
-      !hasAnyFeature(
-        Array.isArray(item.requiredFeature)
-          ? item.requiredFeature
-          : [item.requiredFeature],
-      )
-    ) {
-      return false
-    }
-
-    // A tela foi para outro lugar neste plano (Papéis em Materiais no PRO)
-    if (item.hiddenWithFeature && hasFeature(item.hiddenWithFeature)) {
-      return false
-    }
-
-    // Controle de Colaboradores e Usuários - baseado no limite de usuários
-    // (-1 e a chave ausente são ilimitados; só o limite 0 esconde)
-    if (item.path?.includes('/colaboradores-e-usuarios')) {
-      return planAllowsUsers(session?.company?.plan?.limits)
-    }
-
-    // Outras verificações de features podem ser adicionadas aqui
-
-    return true
-  }
+  // Se o item aparece: permissão, recurso do plano e módulo contratado. A
+  // mesma regra dos atalhos do painel inicial (useNavItemAccess)
+  const checkItemAccess = useNavItemAccess()
 
   // O contador de "para retomar" no menu Orçamentos (CRM-3, 27/10/2026):
   // contato até hoje ou proposta vencendo, no escopo do vendedor

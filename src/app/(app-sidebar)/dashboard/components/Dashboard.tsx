@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react'
 
 import { IconEye, IconEyeOff } from '@tabler/icons-react'
 
-import { Card, CardContent } from '@/components/ui/card'
 import { Heading } from '@/components/ui/typography'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { ActionButton } from '@/components/common/ActionButton'
@@ -40,6 +39,7 @@ import {
 import { FinanceWeek } from './FinanceWeek'
 import { Deliveries, DeliveriesSummary } from './Deliveries'
 import { Attention } from './Attention'
+import { Shortcuts } from './Shortcuts'
 import { RevenueExpenseChart } from './RevenueExpenseChart'
 import { DashboardSectorSales, DashboardTopProducts } from './SalesRankings'
 import { ApprovedRejectedChart } from '@/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart'
@@ -208,23 +208,19 @@ function DashboardContent() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Heading as="h1">Painel</Heading>
         <div className="flex items-center gap-2">
-          <DashboardPeriodFilter value={period} onChange={setPeriod} />
+          {/* Sem bloco nenhum, não há o que filtrar por período */}
+          {canSeeDashboard && (
+            <DashboardPeriodFilter value={period} onChange={setPeriod} />
+          )}
           <ToggleValuesButton />
           <ReleaseNotesBell />
         </div>
       </div>
 
-      {!canSeeDashboard && (
-        <Card>
-          <CardContent className="p-8 text-center">
-            <h3 className="type-card-title mb-2">Acesso restrito</h3>
-            <p className="text-gray-600">
-              Você não tem permissão para visualizar informações gerais do
-              painel.
-            </p>
-          </CardContent>
-        </Card>
-      )}
+      {/* Sem nenhum bloco do painel marcado no cargo, a entrada são os
+          atalhos das telas que a pessoa pode abrir, em vez de uma tela vazia
+          (Maicol, 01/12/2026) */}
+      {!canSeeDashboard && !canAttention && <Shortcuts />}
 
       {company ? (
         <>

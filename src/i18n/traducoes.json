@@ -23142,5 +23142,17 @@
   "095b0a5903": {
     "es": "Otras",
     "en": "Other"
+  },
+  "db2d4207b4": {
+    "es": "Hola, {valor}",
+    "en": "Hello, {valor}"
+  },
+  "4b2ff922dc": {
+    "es": "Elige por dónde empezar.",
+    "en": "Choose where to start."
+  },
+  "3abc37e490": {
+    "es": "Tu cargo todavía no tiene ninguna pantalla habilitada. Habla con el administrador de la empresa.",
+    "en": "Your role does not have any screen enabled yet. Talk to your company administrator."
   }
 }
