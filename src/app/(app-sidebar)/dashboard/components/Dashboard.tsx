@@ -18,12 +18,11 @@ import {
   useDashboardValues,
 } from './DashboardValuesContext'
 
-import { DashboardQuotations } from './Quotations'
 import { FollowUpToday } from './FollowUpToday'
 import { FiscalOnboardingBanner } from './FiscalOnboardingBanner'
 import { ProductionSectorsBanner } from './ProductionSectorsSetup'
 import { FinancialOverview } from './FinancialOverview'
-import { SalesOverview } from './SalesOverview'
+import { CommercialOverview } from './Commercial'
 import { DashboardPeriod, DashboardPeriodFilter } from './DashboardPeriodFilter'
 import { DashboardTopClients } from './TopClients'
 import { DashboardSalesBySeller } from './SalesBySeller'
@@ -131,12 +130,12 @@ function DashboardContent() {
         <FinancialOverview filters={filters} />
       </PermissionGate>
 
-      <PermissionGate permissions={['dashboard:sales:view']}>
-        <SalesOverview filters={filters} />
-      </PermissionGate>
-
-      <PermissionGate permissions={['dashboard:quotations:view']}>
-        <DashboardQuotations filters={filters} />
+      {/* O comercial num bloco só (Maicol, 01/12/2026): vale qualquer uma
+          das duas permissões que antes abriam o resumo e os orçamentos */}
+      <PermissionGate
+        permissions={['dashboard:sales:view', 'dashboard:quotations:view']}
+      >
+        <CommercialOverview filters={filters} />
       </PermissionGate>
 
       {/* O acompanhamento comercial do dia (CRM-3) */}

@@ -22718,5 +22718,121 @@
   "297e2fe9a0": {
     "es": "El alquiler se guarda junto con el producto.",
     "en": "The rental is saved together with the product."
+  },
+  "d5681822fa": {
+    "es": "Oportunidades abiertas",
+    "en": "Open opportunities"
+  },
+  "5e7f67603c": {
+    "es": "Presupuestos vencidos",
+    "en": "Expired quotes"
+  },
+  "290684e39c": {
+    "es": "Metas de ventas guardadas",
+    "en": "Sales goals saved"
+  },
+  "94ff0b78df": {
+    "es": "Metas de ventas",
+    "en": "Sales goals"
+  },
+  "bdf9fc2f36": {
+    "es": "La meta es mensual, de cada vendedor. En blanco, vale el resultado del propio vendedor: el del mes anterior y, después, el del mejor mes. La meta de la empresa es la suma.",
+    "en": "The goal is monthly, per salesperson. If left blank, the salesperson’s own result applies: last month’s and, later, the best month’s. The company goal is the sum."
+  },
+  "a10594e33e": {
+    "es": "Sin resultado anterior que sirva de base",
+    "en": "No previous result to use as a base"
+  },
+  "29c2e5904d": {
+    "es": "Base por el resultado:",
+    "en": "Base from results:"
+  },
+  "aeef147699": {
+    "es": "({baseMonth})",
+    "en": "({baseMonth})"
+  },
+  "cde4b65a32": {
+    "es": "Sin meta definida",
+    "en": "No goal set"
+  },
+  "6f067ed681": {
+    "es": "Meta de la empresa en el mes",
+    "en": "Company goal for the month"
+  },
+  "5e7426036b": {
+    "es": "Guardar metas",
+    "en": "Save goals"
+  },
+  "c09acc51d5": {
+    "es": "Meta alcanzada",
+    "en": "Goal reached"
+  },
+  "dfdfc155fc": {
+    "es": "{ahead} por encima de la meta hasta hoy",
+    "en": "{ahead} ahead of goal to date"
+  },
+  "40c8373cb5": {
+    "es": "{ahead} por debajo de la meta hasta hoy",
+    "en": "{ahead} behind goal to date"
+  },
+  "004581cd32": {
+    "es": "Meta de la empresa en {month}",
+    "en": "Company goal for {month}"
+  },
+  "1a0c4610c0": {
+    "es": "Mi meta en {month}",
+    "en": "My goal for {month}"
+  },
+  "6eb081137b": {
+    "es": "Definir metas",
+    "en": "Set goals"
+  },
+  "48d90ec68f": {
+    "es": "Meta por día hábil",
+    "en": "Goal per business day"
+  },
+  "40c6b83ef5": {
+    "es": "Esperado hasta hoy",
+    "en": "Expected to date"
+  },
+  "9c7df8c0b5": {
+    "es": "Falta para la meta",
+    "en": "Left to reach the goal"
+  },
+  "db0871e27e": {
+    "es": "Días hábiles",
+    "en": "Business days"
+  },
+  "3b7668bc43": {
+    "es": "· {neededPerDay} por día para alcanzarla",
+    "en": "· {neededPerDay} per day to reach it"
+  },
+  "50743ccf38": {
+    "es": "Todavía no hay meta ni mes anterior que sirva de base: el panel muestra la venta del mes. El mes que viene, la base pasa a ser el resultado de este mes.",
+    "en": "There is no goal or previous month to use as a base yet: the dashboard shows this month’s sales. Next month, the base becomes this month’s result."
+  },
+  "d23f6a0399": {
+    "es": "{sellersByResult} vendedor(es) sin meta definida: la base es el resultado de cada uno.",
+    "en": "{sellersByResult} salesperson(s) with no goal set: the base is each one’s result."
+  },
+  "98078d2984": {
+    "es": "Sin meta definida: la base es tu mejor mes",
+    "en": "No goal set: the base is your best month"
+  },
+  "c51645e4f9": {
+    "es": "Sin meta definida: la base es tu resultado anterior",
+    "en": "No goal set: the base is your previous result"
+  },
+  "6b90886ef9": {
+    "es": "Por vendedor",
+    "en": "By salesperson"
+  },
+  "c8cd746220": {
+    "es": "de {goal}",
+    "en": "of {goal}"
+  },
+  "88e9fc39c2": {
+    "es": "· sin meta",
+    "en": "· no goal"
   }
 }

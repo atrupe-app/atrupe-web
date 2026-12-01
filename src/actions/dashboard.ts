@@ -188,3 +188,76 @@ export async function getDashboardSalesBySeller(
     return []
   }
 }
+
+// A meta de vendas do mês (Maicol, 01/12/2026): a de cada vendedor e a da
+// empresa, que é a soma. Quem não vê as vendas dos outros recebe só a dele
+export type SalesGoalSource = 'DEFINED' | 'LAST_RESULT' | 'BEST_MONTH' | 'NONE'
+
+export type SalesGoalProgress = {
+  source: SalesGoalSource
+  goal: number | null
+  // O mês (AAAA-MM) de onde a base saiu, quando ninguém definiu a meta
+  baseMonth: string | null
+  sold: number
+  dailyGoal: number | null
+  expected: number | null
+  // O vendido menos o esperado até hoje: positivo é acima da meta
+  ahead: number | null
+  missing: number | null
+  neededPerDay: number | null
+  reachedPercent: number | null
+}
+
+export type SalesGoalSeller = SalesGoalProgress & {
+  employeeId: string
+  name: string
+  definedGoal: number | null
+}
+
+export type SalesGoalData = {
+  month: string
+  today: string
+  businessDays: { total: number; elapsed: number; remaining: number }
+  scope: 'SELLER' | 'COMPANY'
+  company: SalesGoalProgress & {
+    sellersByResult: number
+    sellersWithoutGoal: number
+  }
+  sellers: SalesGoalSeller[]
+  canEdit: boolean
+}
+
+// Nulo quando a API ainda não tem a rota ou a pessoa não vê valores: o
+// painel segue sem o bloco da meta
+export async function getDashboardSalesGoal(): Promise<SalesGoalData | null> {
+  const api = await apiInstance()
+
+  try {
+    const res = await api.get('/report/sales/goal')
+    return res.data && Array.isArray(res.data.sellers) ? res.data : null
+  } catch (error) {
+    console.error('Error fetching dashboard sales goal:', error)
+    return null
+  }
+}
+
+export async function updateSalesGoals(
+  goals: { employeeId: string; value: number | null }[],
+): Promise<{ ok: boolean; message?: string }> {
+  const api = await apiInstance()
+
+  try {
+    await api.put('/report/sales/goal', { goals })
+    return { ok: true }
+  } catch (error) {
+    const message = (
+      error as { response?: { data?: { message?: string | string[] } } }
+    )?.response?.data?.message
+    return {
+      ok: false,
+      message: Array.isArray(message)
+        ? message.join(', ')
+        : message || 'Não foi possível salvar as metas',
+    }
+  }
+}
