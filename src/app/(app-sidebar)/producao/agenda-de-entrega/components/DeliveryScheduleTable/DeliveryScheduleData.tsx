@@ -18,6 +18,7 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 import { TablePagination } from '@/components/common/TablePagination'
 import { FilteredDataEmpty } from '@/components/common/TableEmptyState'
 import { EditInstallments } from '@/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments'
+import { PaymentDialog } from '@/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment'
 
 // UI
 import {
@@ -42,6 +43,10 @@ import type {
   ListDeliveryScheduleDataType,
 } from '@/types/production/deliverySchedule'
 import type { SearchParamsType } from '@/types/coreTypes'
+import type {
+  InstallmentType,
+  TransactionListType,
+} from '@/types/financial/financialFlow'
 import type { TabNavType } from '@/components/common/Topbar'
 
 // Actions
@@ -92,6 +97,32 @@ import { stageStatus, invoiceStatus } from '@/consts/deliverySchedule'
 
 // Entrega e Cliente Retira não são etapas de produção: não saem do pedido
 const DELIVERY_STAGE_NAMES = ['Entrega', 'Cliente Retira']
+
+// A primeira parcela ainda por receber da venda faturada, no formato que a
+// janela de baixa do financeiro espera. Nula quando tudo já foi recebido
+function openInstallment(
+  delivery?: DeliveryScheduleType,
+): InstallmentType | undefined {
+  // A agenda manda as parcelas junto do título
+  const installments =
+    (
+      delivery?.financial?.data as unknown as {
+        installments?: InstallmentType[]
+      }
+    )?.installments ?? []
+  const next = installments.find(
+    (installment) =>
+      installment.status !== 'PAID' &&
+      installment.status !== 'CANCELED' &&
+      installment.status !== 'PROVISIONED',
+  )
+  if (!next) return undefined
+  return {
+    ...next,
+    // O que falta receber da parcela: o valor mais o acréscimo
+    value: next.value ?? (next.amount ?? 0) + (next.additionalFee ?? 0),
+  }
+}
 
 interface Props extends SearchParamsType {
   tabs?: TabNavType[]
@@ -151,6 +182,38 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
   const alertDialog = useAlertDialog()
 
   const queryClient = useQueryClient()
+
+  const refreshSchedule = () => {
+    queryClient.invalidateQueries({ queryKey: ['delivery-schedule-list'] })
+    queryClient.invalidateQueries({ queryKey: ['delivery-schedule-totals'] })
+  }
+
+  // Ao fechar as parcelas ou a baixa, a agenda relê o financeiro da venda
+  const closeFinancialDialog = (value: string) => {
+    setOpenDialog(value)
+    if (!value) refreshSchedule()
+  }
+
+  // Faturar e ajustar são um passo só (Maicol, 01/12/2026): faturado, abrem
+  // as parcelas do título para conferir a forma de pagamento e as datas
+  const handleBilled = (receivableId: string | null) => {
+    if (!receivableId || !rowData) return
+    const quotation = rowData.order?.quotation
+    setRowData({
+      ...rowData,
+      financial: {
+        ...rowData.financial,
+        billed: true,
+        data: {
+          id: receivableId,
+          description: quotation?.description,
+          client: quotation?.client,
+          // Só o que a janela de parcelas usa: ela busca o resto pelo id
+        } as unknown as TransactionListType,
+      },
+    })
+    setOpenDialog('edit-installments')
+  }
 
   const status = (() => {
     const foundStatus =
@@ -653,7 +716,29 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                 // }
                                               />
                                             </PermissionGate>
-                                          ) : (
+                                          ) : null}
+                                          {deliverySchedule?.financial
+                                            ?.billed &&
+                                          openInstallment(deliverySchedule) ? (
+                                            <PermissionGate
+                                              permissions={[
+                                                'financial:receivable:edit',
+                                                'financial:flow:edit',
+                                              ]}
+                                            >
+                                              <ActionButton
+                                                variant="neutralLight"
+                                                gesto="receber"
+                                                tooltip="Receber"
+                                                onClick={() => {
+                                                  setRowData(deliverySchedule)
+                                                  setOpenDialog('payment')
+                                                }}
+                                              />
+                                            </PermissionGate>
+                                          ) : null}
+                                          {!deliverySchedule?.financial
+                                            ?.billed ? (
                                             <PermissionGate
                                               permissions={[
                                                 'production:delivery_schedule:edit',
@@ -670,7 +755,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                 }}
                                               />
                                             </PermissionGate>
-                                          )}
+                                          ) : null}
                                           <ActionButton
                                             Icon={IconReceitaFederal}
                                             tooltip={
@@ -900,13 +985,26 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                 setOpen={setOpenDialog}
                 rowData={rowData}
                 searchParams={searchParams}
+                onBilled={handleBilled}
               />
               {rowData?.financial?.data && (
                 <EditInstallments
                   open={openDialog === 'edit-installments'}
-                  setOpen={setOpenDialog}
+                  setOpen={closeFinancialDialog}
                   rowData={rowData.financial.data}
                   type="receivable"
+                />
+              )}
+              {/* Receber pela agenda: a mesma janela de baixa do Fluxo
+                  financeiro (Maicol, 01/12/2026) */}
+              {rowData?.financial?.data && openInstallment(rowData) && (
+                <PaymentDialog
+                  open={openDialog === 'payment'}
+                  setOpen={closeFinancialDialog}
+                  rowData={openInstallment(rowData)}
+                  transactionData={rowData.financial.data}
+                  type="receivable"
+                  triggerLoading={refreshSchedule}
                 />
               )}
             </>

@@ -23158,5 +23158,13 @@
   "176c0a177d": {
     "es": "Fecha de entrega",
     "en": "Delivery date"
+  },
+  "f05ff6d158": {
+    "es": "Las cuotas entran en el Flujo financiero con la forma de pago de la cotización y los vencimientos contados a partir de hoy. En la pantalla siguiente revisas y ajustas la forma de pago, las fechas y las cuotas.",
+    "en": "The installments go into the Cash flow with the quote’s payment method and due dates counted from today. On the next screen you review and adjust the payment method, the dates and the installments."
+  },
+  "0eccd41585": {
+    "es": "Cobrar",
+    "en": "Receive"
   }
 }
