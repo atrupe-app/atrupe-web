@@ -31,6 +31,7 @@
     "theSelectedAddOnsCarry": "The selected add-ons carry over with the upgrade. To include them in your current plan: they're unlocked right away and charged starting with the next monthly payment.",
     "addToCurrentPlan": "Add to current plan",
     "purchased": "Purchased",
+    "youHaveTodayToReduce": "You have {additionalUsers} today. To reduce, go to Settings › Subscription.",
     "youCurrentlyHave": "You currently have {additionalUsers}",
     "billingCycle": "Billing cycle",
     "texto1MonthFreeOnThe": "1 month free on the annual plan",

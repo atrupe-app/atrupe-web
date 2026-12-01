@@ -32,6 +32,8 @@ import {
   TextField,
   Toggle,
 } from './primitives'
+import { detalheDoAchado } from './estadoDaMeta'
+import { RetornoDaMeta, type MetaWebhook } from './RetornoDaMeta'
 
 const api = supportApi()
 
@@ -83,7 +85,7 @@ function Achados({ itens }: { itens: WhatsappStatus['findings'] }) {
     <Stack gap={8}>
       {itens.map((item) => (
         <Text key={item.code}>
-          {item.detail} {item.fix}
+          {detalheDoAchado(item)} {item.fix}
         </Text>
       ))}
     </Stack>
@@ -236,6 +238,15 @@ export function ConectarWhatsApp({
                   <Alert tone={!ok && parou ? 'danger' : 'warning'}>
                     <Achados itens={canal.findings} />
                   </Alert>
+                ) : null}
+                {canal.route === 'oficial' ? (
+                  <RetornoDaMeta
+                    inboxId={canal.inbox_id}
+                    inicial={
+                      (canal as { metaWebhook?: MetaWebhook | null })
+                        .metaWebhook
+                    }
+                  />
                 ) : null}
                 {ok && canal.route === 'nao_oficial' ? (
                   <Text tone="muted">

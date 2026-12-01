@@ -12,7 +12,15 @@ export const dynamic = 'force-dynamic'
  * As rotas do robô (/atendimento/robo) não passam: o robô fala direto com a
  * API, com assinatura.
  */
-const ROTAS = ['entrar', 'config', 'sugestoes', 'lacunas', 'whatsapp', 'grupos']
+const ROTAS = [
+  'entrar',
+  'celular',
+  'config',
+  'sugestoes',
+  'lacunas',
+  'whatsapp',
+  'grupos',
+]
 
 type Context = { params: { rota: string[] } }
 

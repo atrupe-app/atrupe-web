@@ -1,4 +1,9 @@
 {
+  "atendimento": {
+    "thisSupportRouteDoesnT": "Rota do atendimento não existe.",
+    "couldnTReachSupportRight": "Não deu para falar com o atendimento agora.",
+    "yourSessionEndedSignIn": "Sua sessão terminou. Entre de novo no Atrupe."
+  },
   "auditTests": {
     "missingId": "Missing id",
     "invalidRequestBody": "Invalid request body"

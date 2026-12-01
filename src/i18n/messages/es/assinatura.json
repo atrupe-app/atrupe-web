@@ -31,6 +31,7 @@
     "theSelectedAddOnsCarry": "Los complementos marcados se mantienen con la evolución. Para incluirlos en el plan actual: se liberan al instante y se cobran a partir de la próxima mensualidad.",
     "addToCurrentPlan": "Incluir en el plan actual",
     "purchased": "Contratado",
+    "youHaveTodayToReduce": "Hoy usted tiene {additionalUsers}. Para reducir, use Configuración › Suscripción.",
     "youCurrentlyHave": "Hoy tiene {additionalUsers}",
     "billingCycle": "Ciclo de facturación",
     "texto1MonthFreeOnThe": "1 mes gratis en el plan anual",

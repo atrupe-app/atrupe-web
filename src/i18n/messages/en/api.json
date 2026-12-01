@@ -1,4 +1,9 @@
 {
+  "atendimento": {
+    "thisSupportRouteDoesnT": "This support route doesn't exist.",
+    "couldnTReachSupportRight": "Couldn't reach support right now.",
+    "yourSessionEndedSignIn": "Your session ended. Sign in to Atrupe again."
+  },
   "auditTests": {
     "missingId": "Missing id",
     "invalidRequestBody": "Invalid request body"
