@@ -359,14 +359,23 @@ export type DashboardOpenQuotations = {
   }[]
 }
 
+type ResponseBody = Record<string, unknown>
+
+const isObject = (value: unknown): value is ResponseBody =>
+  !!value && typeof value === 'object' && !Array.isArray(value)
+
+// Só a resposta no formato da rota vale: outra coisa (uma API que responde
+// 200 sem ter a rota, a API de mentira da fronteira) tira o bloco do painel,
+// em vez de derrubar a página ao ler um campo que não veio
 async function dashboardGet<T>(
   path: string,
+  hasShape: (body: ResponseBody) => boolean,
   params?: Record<string, unknown>,
 ): Promise<T | null> {
   const api = await apiInstance()
   try {
     const res = await api.get(`/dashboard/${path}`, { params })
-    return res.data && typeof res.data === 'object' ? res.data : null
+    return isObject(res.data) && hasShape(res.data) ? (res.data as T) : null
   } catch (error) {
     console.error(`Error fetching dashboard ${path}:`, error)
     return null
@@ -374,21 +383,43 @@ async function dashboardGet<T>(
 }
 
 export async function getDashboardFinance(filters?: DashboardFilters) {
-  return dashboardGet<DashboardFinance>('finance', cleanFilters(filters))
+  return dashboardGet<DashboardFinance>(
+    'finance',
+    (body) =>
+      isObject(body.receivables) &&
+      isObject(body.payables) &&
+      Array.isArray(body.debtors) &&
+      Array.isArray(body.expensesByNature),
+    cleanFilters(filters),
+  )
 }
 
 export async function getDashboardFinanceWeek() {
-  return dashboardGet<DashboardFinanceWeek>('finance-week')
+  return dashboardGet<DashboardFinanceWeek>(
+    'finance-week',
+    (body) =>
+      Array.isArray(body.days) &&
+      isObject(body.payables) &&
+      isObject(body.receivables),
+  )
 }
 
 export async function getDashboardDeliveries() {
-  return dashboardGet<DashboardDeliveries>('deliveries')
+  return dashboardGet<DashboardDeliveries>(
+    'deliveries',
+    (body) => Array.isArray(body.days) && Array.isArray(body.attention),
+  )
 }
 
 export async function getDashboardAttention() {
-  return dashboardGet<DashboardAttention>('attention')
+  return dashboardGet<DashboardAttention>('attention', (body) =>
+    Array.isArray(body.items),
+  )
 }
 
 export async function getDashboardOpenQuotations() {
-  return dashboardGet<DashboardOpenQuotations>('open-quotations')
+  return dashboardGet<DashboardOpenQuotations>(
+    'open-quotations',
+    (body) => Array.isArray(body.rows) && typeof body.total === 'number',
+  )
 }
