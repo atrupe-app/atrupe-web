@@ -32,7 +32,8 @@ import { updateItemNew } from '@/actions/_cruds'
 import { useSerie } from '@/hooks/queries/useSerie'
 
 // As séries que geram o título em A receber, onde entra o boleto
-const STANDARD_BILLING = ['ON_ORDER', 'ON_DELIVERY']
+// SELLER_CHOICE: a série em que o vendedor define na venda (01/12/2026)
+const STANDARD_BILLING = ['ON_ORDER', 'ON_DELIVERY', 'SELLER_CHOICE']
 
 const schema = z.object({
   client: z

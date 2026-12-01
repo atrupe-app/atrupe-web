@@ -19,11 +19,18 @@ interface Props {
 export function TypeAndBilling({ quotationData }: Props) {
   const { canBillOnDeliveryAndCheckout } = usePlanFeatures()
 
-  // Filtrar billingOptions para mostrar apenas a opção atual
+  // O faturamento é da série. Só na série em que o vendedor define (LITE em
+  // diante; Maicol, 01/12/2026) ele escolhe aqui, entre faturar no pedido e
+  // faturar na entrega. Nas outras, o campo mostra o da série, travado
   const currentBillingValue =
     quotationData.paymentConditions?.billing || 'ON_ORDER'
-  const filteredBillingOptions = billingOptions.filter(
-    (option) => option.value === currentBillingValue,
+  const sellerDefines =
+    quotationData.serie?.billing === 'SELLER_CHOICE' &&
+    canBillOnDeliveryAndCheckout()
+  const filteredBillingOptions = billingOptions.filter((option) =>
+    sellerDefines
+      ? option.value === 'ON_ORDER' || option.value === 'ON_DELIVERY'
+      : option.value === currentBillingValue,
   )
 
   return (
@@ -40,7 +47,7 @@ export function TypeAndBilling({ quotationData }: Props) {
         label="Faturamento"
         options={filteredBillingOptions}
         width="flex-[1_0_200px]"
-        disabled={!canBillOnDeliveryAndCheckout()}
+        disabled={!sellerDefines}
       />
     </>
   )

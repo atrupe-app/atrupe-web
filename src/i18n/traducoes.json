@@ -23166,5 +23166,9 @@
   "0eccd41585": {
     "es": "Cobrar",
     "en": "Receive"
+  },
+  "cc86946916": {
+    "es": "El vendedor define en la venta (en el pedido o en la entrega)",
+    "en": "The salesperson decides at the sale (on order or on delivery)"
   }
 }

@@ -55,6 +55,12 @@ export const billingOptions = [
     value: 'ON_DELIVERY',
     label: 'Faturar na entrega (Após produção)',
   },
+  // Do LITE em diante (Maicol, 01/12/2026): em cada venda, o vendedor escolhe
+  // entre faturar no pedido e faturar na entrega
+  {
+    value: 'SELLER_CHOICE',
+    label: 'O vendedor define na venda (no pedido ou na entrega)',
+  },
   {
     value: 'ON_CHECKOUT',
     label: 'Faturar na frente de caixa (o caixa recebe)',
@@ -175,7 +181,9 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
       option.value === rowData?.billing?.value ||
       (option.value === 'ON_CHECKOUT'
         ? canBillOnCheckout()
-        : option.value === 'ON_DELIVERY' || option.value === 'ON_SALE'
+        : option.value === 'ON_DELIVERY' ||
+            option.value === 'SELLER_CHOICE' ||
+            option.value === 'ON_SALE'
           ? canBillOnDeliveryAndCheckout()
           : true),
   )

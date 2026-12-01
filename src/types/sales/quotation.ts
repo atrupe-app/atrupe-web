@@ -265,6 +265,8 @@ export type QuotationType = {
     name: string
     code: string
     quotation: number
+    // Como a série fatura; SELLER_CHOICE: o vendedor define na venda
+    billing?: string | null
   }
   seller: {
     id: string
