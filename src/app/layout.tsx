@@ -1,7 +1,6 @@
 // Lib
 import { auth } from '@/lib/auth'
-import { parseThemeCookie, themeCookieName, themeCss } from '@/lib/theme'
-import { cookies } from 'next/headers'
+import { themeCss } from '@/lib/theme'
 import { TitleInsetFilter } from '@/components/common/TitleInsetFilter'
 import type { Metadata } from 'next'
 import { Archivo } from 'next/font/google'
@@ -62,14 +61,7 @@ export default async function RootLayout({
   const session = await auth()
   // Tema de marca da empresa (whitelabel). Sem tema, nada é escrito e vale o
   // laranja da Atrupe. Escrito no servidor, com a página: sem piscar o laranja
-  // Sem cor no backend, vale a salva neste navegador (cookie provisório,
-  // src/lib/theme/saved.ts)
-  const companyId = session?.company?.id
-  const tema =
-    session?.company?.theme ??
-    (companyId
-      ? parseThemeCookie(cookies().get(themeCookieName(companyId))?.value)
-      : null)
+  const tema = session?.company?.theme ?? null
 
   return (
     // suppressHydrationWarning: o next-themes põe a classe do tema no <html>

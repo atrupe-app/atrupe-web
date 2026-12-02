@@ -13,7 +13,6 @@ export {
 } from './types'
 export type { CompanyTheme, ThemeBackground } from './types'
 export { colorsFromImageUrl, colorsFromPixels } from './extract'
-export { parseThemeCookie, themeCookieName } from './saved'
 export { findBackground, suggestBackgrounds } from './suggest'
 export type { BackgroundOption } from './suggest'
 export { STATIC_GRAYS, brandGray } from './grays'

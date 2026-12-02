@@ -10,8 +10,6 @@ import {
   brandGray,
   findBackground,
   suggestBackgrounds,
-  parseThemeCookie,
-  themeCookieName,
   buildPalette,
   contrast,
   distance,
@@ -253,25 +251,6 @@ test.describe('Extração de cor do logo', () => {
   test('pixel transparente não conta; imagem vazia não dá cor', () => {
     expect(colorsFromPixels(new Uint8ClampedArray(40 * 40 * 4))).toEqual([])
     expect(colorsFromPixels(new Uint8ClampedArray(0))).toEqual([])
-  })
-})
-
-test.describe('Cor salva no navegador (cookie provisório)', () => {
-  test('lê o tema gravado e recusa qualquer coisa fora do formato', () => {
-    const t = { engine: 1, brand: '#1D3F9E', accent: null, background: 'marca' }
-    expect(parseThemeCookie(encodeURIComponent(JSON.stringify(t)))).toEqual(t)
-    expect(parseThemeCookie(undefined)).toBeNull()
-    expect(parseThemeCookie('lixo')).toBeNull()
-    expect(
-      parseThemeCookie(
-        encodeURIComponent(JSON.stringify({ brand: 'red;}</style><script>' })),
-      ),
-    ).toBeNull()
-  })
-
-  test('o nome do cookie só leva letras, números, - e _', () => {
-    expect(themeCookieName('abc-123_X')).toBe('atrupe-cor-abc-123_X')
-    expect(themeCookieName('a;b=c d')).toBe('atrupe-cor-abcd')
   })
 })
 

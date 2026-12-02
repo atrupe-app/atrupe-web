@@ -56,7 +56,6 @@ import {
   holdThemePreview,
   showThemePreview,
 } from '@/lib/theme/preview'
-import { readThemeCookie, writeThemeCookie } from '@/lib/theme/saved'
 
 // Hooks
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
@@ -120,34 +119,15 @@ export function NewCompany({
     delete data.fiscal.certificateLastUpload
     const chosenTheme = data.personalization.theme ?? null
     // Sem cor escolhida (laranja da Atrupe) o campo só vai, como null, se a
-    // empresa já tinha uma cor salva (para apagá-la). Do contrário nem vai: um
-    // servidor que ainda não conhece `theme` não recusa quem não mexeu na cor
+    // empresa já tinha uma cor salva (para apagá-la). Do contrário nem vai
     if (!data.personalization.theme) {
       if (companyData?.personalization?.theme) data.personalization.theme = null
       else delete data.personalization.theme
     }
 
-    const save = () =>
-      editMode
-        ? updateItemNew({ route: `/company/${companyData?.id}`, data })
-        : createItemNew({ route: '/company', data })
-    let result = await save()
-
-    // Servidor que ainda não aceita `personalization.theme` recusa o salvar
-    // inteiro (400 "property theme should not exist"). Salva o resto sem a
-    // cor e avisa, em vez de travar a empresa por causa dela. Sai quando o
-    // backend declarar o campo (docs/backend/pendencias.md)
-    let themeRejected = false
-    if (
-      !result.success &&
-      'theme' in data.personalization &&
-      result.code === 400 &&
-      /\btheme should not exist/.test(String(result.message ?? ''))
-    ) {
-      delete data.personalization.theme
-      themeRejected = true
-      result = await save()
-    }
+    const result = editMode
+      ? await updateItemNew({ route: `/company/${companyData?.id}`, data })
+      : await createItemNew({ route: '/company', data })
 
     if (!result.success) {
       // O aviso de carregando ficava na tela para sempre.
@@ -159,12 +139,6 @@ export function NewCompany({
 
     // O modal vai fechar: segura a cor nova até o servidor entregar a página
     if (previewOn) holdThemePreview()
-    // A cor fica salva neste navegador também (a do backend, quando houver,
-    // tem precedência): é o que a faz valer enquanto o servidor recusa o campo.
-    // Vale para toda empresa: a principal pinta o sistema; as outras, os
-    // documentos que emitem (src/lib/theme/document.ts)
-    if (editMode && companyData?.id)
-      writeThemeCookie(companyData.id, chosenTheme)
 
     // Primeiro invalidar as queries específicas para garantir que os dados sejam atualizados
     await queryClient.invalidateQueries({ queryKey: ['companies-data'] })
@@ -189,14 +163,9 @@ export function NewCompany({
         router.refresh()
       }
 
-      if (themeRejected)
-        toast.warning(
-          `Empresa ${editMode ? 'atualizada' : 'criada'}. Por enquanto, a cor da marca vale só neste navegador.`,
-        )
-      else
-        toast.success(
-          `Empresa ${editMode ? 'atualizada' : 'criada'} com sucesso!`,
-        )
+      toast.success(
+        `Empresa ${editMode ? 'atualizada' : 'criada'} com sucesso!`,
+      )
     } catch (error) {
       console.error('Erro ao processar dados da empresa:', error)
       toast.error(`Erro ao ${editMode ? 'atualizar' : 'criar'} empresa`)
@@ -236,13 +205,9 @@ export function NewCompany({
         favIconUrl: company?.personalization?.favIconUrl ?? '',
         textsBeforeItems: company?.personalization?.textsBeforeItems ?? '',
         textsAfterItems: company?.personalization?.textsAfterItems ?? '',
-        // Sem cor no backend, a salva neste navegador, de toda empresa: a
-        // principal pinta o sistema, e as outras, os documentos. Lida só na
-        // principal, a outra empresa abria "Cor padrão", e salvar qualquer
-        // campo dela apagava a cor gravada (02/12/2026)
-        theme:
-          parseCompanyTheme(company?.personalization?.theme) ??
-          (company?.id ? readThemeCookie(company.id) : null),
+        // A cor salva da empresa, de toda empresa: a principal pinta o
+        // sistema, e as outras, os documentos que emitem
+        theme: parseCompanyTheme(company?.personalization?.theme),
       },
       socialNetworks: {
         instagram: company?.socialNetworks?.instagram ?? '',

@@ -1,11 +1,10 @@
 // A cor da marca nos documentos (01/12/2026). Com mais de um CNPJ, o sistema
 // usa a cor da empresa principal (a da sessão); cada empresa pode ter a sua,
 // e ela aparece nos documentos que essa empresa emite, como a proposta em
-// PDF, numa faixa no cabeçalho, ao lado do logo. Roda no navegador: enquanto
-// o servidor não grava a cor, ela vem do cookie por empresa (./saved).
+// PDF, numa faixa no cabeçalho, ao lado do logo. A cor vem nos dados do
+// documento (o servidor grava a cor desde 02/12/2026).
 
 import { ATRUPE_BRAND } from './presets'
-import { readThemeCookie } from './saved'
 import { parseCompanyTheme, type CompanyTheme } from './types'
 
 /** A empresa que emite o documento: a escolhida no orçamento, ou a dona. */
@@ -18,8 +17,8 @@ export function documentCompanyId(
 /**
  * A cor da empresa para o documento, ou null (sem cor escolhida, ou a cor
  * padrão da Atrupe: o documento fica como sempre foi). Ordem: a cor que vier
- * nos dados do documento (quando o servidor mandar), a da sessão (empresa
- * principal) e a salva neste navegador.
+ * nos dados do documento e a da sessão (empresa principal), para os dados
+ * que não trazem a cor.
  */
 export function documentBrand(
   companyId: string | undefined,
@@ -33,8 +32,7 @@ export function documentBrand(
     parseCompanyTheme(options.fromDocument) ??
     (companyId && companyId === options.sessionCompanyId
       ? options.sessionTheme
-      : null) ??
-    (companyId ? readThemeCookie(companyId) : null)
+      : null)
   if (!theme || theme.brand === ATRUPE_BRAND) return null
   return theme.brand
 }
