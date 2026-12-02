@@ -16485,8 +16485,8 @@
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/Actions/OpenCashAction.tsx:52 (propriedade:error)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:185 (aviso)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Notes/index.tsx:68 (aviso)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:189 (aviso)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:245 (aviso)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:252 (aviso)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:308 (aviso)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationTagDropdown.tsx:78 (propriedade:error)",
    "src/store/useAlertDialog.ts:12 (propriedade:error)"
   ]
@@ -16991,7 +16991,7 @@
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Actions/DeleteSeller.tsx:83 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/NewItem/index.tsx:107 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/DisableSerie.tsx:87 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:215 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:217 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/WipeTrainingData.tsx:83 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/Actions/Delete/index.tsx:90 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/NewItem/index.tsx:150 (jsx)",
@@ -17036,7 +17036,7 @@
    "src/app/(app-sidebar)/precificacao/components/ApplySuggestedDialog.tsx:176 (jsx)",
    "src/app/(app-sidebar)/precificacao/components/EditPriceModal.tsx:540 (jsx)",
    "src/app/(app-sidebar)/precificacao/resumo/components/EditParametersModal.tsx:219 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:93 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:100 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/Notes/index.tsx:109 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/ScheduleDate/index.tsx:186 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/Stages/StagePendingDialog.tsx:135 (jsx)",
@@ -17085,7 +17085,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/SetClient.tsx:90 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:231 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:252 (propriedade:cancelLabel)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:158 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:159 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/ImportOrder/ImportOrderModal.tsx:473 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/EmitNfeDialog.tsx:277 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/EmitNfseButton.tsx:300 (jsx)",
@@ -17309,7 +17309,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:278 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Duplicate/index.tsx:151 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/SetClient.tsx:80 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:131 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:132 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/resultado/components/QuotationResult.tsx:203 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/EditOrderInfo/index.tsx:240 (atributo:label)",
    "src/app/sandbox/locacao/components/RentalFinance.tsx:61 (jsx)",
@@ -17435,8 +17435,8 @@
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/cfop/components/CfopListClient.tsx:232 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:880 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/ProductFiscalTab.tsx:38 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:214 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:148 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:222 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:150 (atributo:label)",
    "src/app/(app-sidebar)/producao/projetos/[id]/components/ProjectDetail.tsx:367 (jsx)"
   ]
  },
@@ -17799,7 +17799,7 @@
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:271 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:432 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollPdf.tsx:361 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:730 (atributo:tooltip)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:815 (atributo:tooltip)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:18 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:22 (propriedade:label)",
    "src/app/sandbox/forms/page.tsx:307 (atributo:label)",
@@ -17923,8 +17923,8 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/[companyId]/components/AccountDetails.tsx:423 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:213 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/cfop/components/CfopListClient.tsx:234 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:219 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:154 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:227 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:156 (atributo:label)",
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:340 (atributo:aria-label)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:272 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:171 (jsx)",
@@ -18060,7 +18060,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:463 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:526 (jsx)",
    "src/app/(app-sidebar)/producao/setores/components/SectorWork.tsx:290 (jsx)",
    "src/app/sandbox/table-cells/page.tsx:318 (atributo:label)",
    "src/components/ui/file-uploader.tsx:413 (jsx)",
@@ -18238,7 +18238,7 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollActions.tsx:119 (aviso)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollItems.tsx:109 (aviso)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:305 (aviso)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:368 (aviso)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/print/CommissionReportPrintButton.tsx:94 (aviso)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/FinancialReportPrintButton.tsx:83 (aviso)",
    "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPrintButton.tsx:81 (aviso)",
@@ -18437,7 +18437,7 @@
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/[id]/layout.tsx:92 (propriedade:label)",
    "src/app/(app-sidebar)/cadastros/fornecedores/[id]/layout.tsx:67 (propriedade:label)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:350 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:413 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialReport.tsx:44 (atributo:title)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:64 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:86 (jsx)",
@@ -18452,7 +18452,7 @@
  "comum.geral.finish": {
   "pt": "Finalizar",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:196 (propriedade:confirmLabel)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:259 (propriedade:confirmLabel)",
    "src/app/(blank-layout-pages)/(auth)/_components/NewPasswordForm.tsx:81 (jsx)",
    "src/consts/deliverySchedule.ts:213 (propriedade:text)"
   ]
@@ -19193,7 +19193,7 @@
  "comum.geral.noEntry": {
   "pt": "Sem lançamento",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:69 (propriedade:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:75 (propriedade:label)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/FixedExpenses.tsx:427 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/components/Payroll.tsx:258 (jsx)",
    "src/consts/payroll.ts:9 (propriedade:text)"
@@ -19253,7 +19253,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/NewCompanyInfo.tsx:231 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:454 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:259 (propriedade:title)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:322 (propriedade:title)",
    "src/app/sandbox/estados-de-plano/page.tsx:117 (propriedade:title)",
    "src/app/sandbox/estados-de-plano/page.tsx:125 (propriedade:title)",
    "src/app/sandbox/nav-menu/page.tsx:311 (propriedade:label)",
@@ -19288,7 +19288,7 @@
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/ResponsibilitiesTab.tsx:100 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:470 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:407 (atributo:tooltip)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:711 (atributo:tooltip)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:796 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Delivery/index.tsx:409 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:798 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:228 (atributo:tooltip)",
@@ -19758,7 +19758,7 @@
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollItems.tsx:250 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/BulkPrintReceiptButton.tsx:128 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:145 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:739 (atributo:tooltip)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:824 (atributo:tooltip)",
    "src/app/(app-sidebar)/producao/projetos/[id]/ficha/components/ProductionSheet.tsx:71 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:500 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:287 (jsx)",
@@ -19796,7 +19796,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/MaterialsFilter.tsx:97 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:935 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:83 (propriedade:label)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:349 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:412 (jsx)",
    "src/app/sandbox/locacao/page.tsx:121 (jsx)",
    "src/components/common/fiscal/FiscalEnvironmentBadge.tsx:74 (jsx)",
    "src/consts/nav.ts:250 (propriedade:title)",
@@ -20135,7 +20135,7 @@
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:72 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:162 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceItems.tsx:146 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:348 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:411 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:241 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:352 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersData.tsx:183 (jsx)",
@@ -20525,7 +20525,7 @@
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Actions/AddSeller/index.tsx:119 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Actions/ConfigureProfile/index.tsx:172 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/NewItem/index.tsx:115 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:342 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:350 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/NewItem/index.tsx:159 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/terceirizados/components/OutsourcedSettingsForm.tsx:146 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/venda-rapida/components/QuickSaleSettingsForm.tsx:280 (jsx)",
@@ -20694,7 +20694,7 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:246 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:293 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:119 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:134 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:135 (atributo:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/OrdersFilter.tsx:63 (atributo:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/EditOrderInfo/index.tsx:264 (atributo:label)"
   ]
@@ -20953,7 +20953,7 @@
    "src/actions/quick-sale.ts:114 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/cfop/components/NaturezaFormModal.tsx:101 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/AdvancedReportDialog/index.tsx:134 (propriedade:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:69 (propriedade:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:70 (propriedade:label)",
    "src/components/common/form/global-inputs/SeriesSelectField.tsx:45 (propriedade:label)"
   ]
  },
@@ -21408,7 +21408,7 @@
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/gestao/components/CancelNfeDialog.tsx:189 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Actions/AddSeller/index.tsx:110 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Actions/ConfigureProfile/index.tsx:163 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:333 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:341 (jsx)",
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:749 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:675 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:782 (jsx)",
@@ -28471,7 +28471,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/invoicy/components/InvoicyConfigForm.tsx:184 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:210 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:218 (jsx)"
   ]
  },
  "configuracoes.notaFiscal.configuracoesPadrao": {
@@ -38864,8 +38864,8 @@
  "configuracoes.vendas.approvalFlow": {
   "pt": "Flow de aprovação",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:254 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:178 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:262 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:180 (jsx)"
   ]
  },
  "configuracoes.vendas.approvesPreRegistration": {
@@ -38877,7 +38877,7 @@
  "configuracoes.vendas.billAtTheCashRegister": {
   "pt": "Faturar na frente de caixa (o caixa recebe)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:60 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:66 (propriedade:label)"
   ]
  },
  "configuracoes.vendas.billOnDeliveryAfterProduction": {
@@ -38895,9 +38895,9 @@
  "configuracoes.vendas.billing": {
   "pt": "Faturamento",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:258 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:182 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/TypeAndBilling.tsx:40 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:266 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:184 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/TypeAndBilling.tsx:47 (atributo:label)"
   ]
  },
  "configuracoes.vendas.cancelsSale": {
@@ -38909,13 +38909,13 @@
  "configuracoes.vendas.chargeAtSaleTheSeller": {
   "pt": "Cobrar na venda (o vendedor recebe à vista)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:65 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:71 (propriedade:label)"
   ]
  },
  "configuracoes.vendas.configureSalesSeries": {
   "pt": "Configurar série de venda",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:196 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:204 (jsx)"
   ]
  },
  "configuracoes.vendas.configureSalespersonRole": {
@@ -38934,7 +38934,7 @@
  "configuracoes.vendas.createSeries": {
   "pt": "Criar série",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:223 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:225 (jsx)"
   ]
  },
  "configuracoes.vendas.createTheFirstRole": {
@@ -38952,7 +38952,7 @@
  "configuracoes.vendas.currentQuoteNumber": {
   "pt": "Número orçamento atual",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:230 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:238 (atributo:label)"
   ]
  },
  "configuracoes.vendas.custom": {
@@ -39013,7 +39013,7 @@
  "configuracoes.vendas.defaultSeries": {
   "pt": "Série padrão",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:249 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:257 (atributo:label)"
   ]
  },
  "configuracoes.vendas.deleteRole": {
@@ -39055,8 +39055,8 @@
  "configuracoes.vendas.deliveryTimeDays": {
   "pt": "Prazo de entrega (dias)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:244 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:173 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:252 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:175 (atributo:label)"
   ]
  },
  "configuracoes.vendas.depositAtPickup": {
@@ -39075,19 +39075,19 @@
  "configuracoes.vendas.eGQuote": {
   "pt": "Ex: Orçamento",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:161 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:163 (atributo:placeholder)"
   ]
  },
  "configuracoes.vendas.eGStandardSales": {
   "pt": "Ex: Vendas padrão",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:155 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:157 (atributo:placeholder)"
   ]
  },
  "configuracoes.vendas.eGV1": {
   "pt": "Ex: V1",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:149 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:151 (atributo:placeholder)"
   ]
  },
  "configuracoes.vendas.eMailReminder": {
@@ -39365,8 +39365,8 @@
  "configuracoes.vendas.manageProduction": {
   "pt": "Gerenciar produção",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:74 (propriedade:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:122 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:80 (propriedade:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:124 (propriedade:label)"
   ]
  },
  "configuracoes.vendas.manageSalespeopleTheirCommissionsAnd": {
@@ -39423,8 +39423,8 @@
  "configuracoes.vendas.naming": {
   "pt": "Nomenclatura",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:224 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:160 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:232 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:162 (atributo:label)"
   ]
  },
  "configuracoes.vendas.newReason": {
@@ -39443,7 +39443,7 @@
  "configuracoes.vendas.newSalesSeries": {
   "pt": "Nova série de venda",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:133 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:135 (jsx)"
   ]
  },
  "configuracoes.vendas.newSeries": {
@@ -39467,7 +39467,7 @@
  "configuracoes.vendas.noQuotesInThisSeries": {
   "pt": "Nenhum orçamento nesta série",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:231 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:239 (atributo:placeholder)"
   ]
  },
  "configuracoes.vendas.noReasons": {
@@ -39497,7 +39497,7 @@
  "configuracoes.vendas.noSalespersonRolesYet": {
   "pt": "Nenhum perfil de vendedor cadastrado.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:301 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:309 (jsx)"
   ]
  },
  "configuracoes.vendas.noSourcesYet": {
@@ -39531,16 +39531,16 @@
  "configuracoes.vendas.productionDone": {
   "pt": "Produção concluída",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:77 (propriedade:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:120 (propriedade:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:123 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:83 (propriedade:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:122 (propriedade:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:125 (propriedade:label)"
   ]
  },
  "configuracoes.vendas.productionStatus": {
   "pt": "Status de produção",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:274 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:198 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:282 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:200 (atributo:label)"
   ]
  },
  "configuracoes.vendas.proposalSent": {
@@ -39558,8 +39558,8 @@
  "configuracoes.vendas.proposalValidityDays": {
   "pt": "Validade da proposta (dias)",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:238 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:167 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:246 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:169 (atributo:label)"
   ]
  },
  "configuracoes.vendas.quickSaleUpdated": {
@@ -39656,8 +39656,8 @@
  "configuracoes.vendas.restrictionBySalespersonRole": {
   "pt": "Restrição por perfil de vendedor",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:284 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:286 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:292 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:294 (atributo:title)"
   ]
  },
  "configuracoes.vendas.roleConfigured": {
@@ -39736,14 +39736,14 @@
  "configuracoes.vendas.selectTheRolesThatCan": {
   "pt": "Selecione os perfis que podem usar esta série. Se nenhum for selecionado, todos os vendedores terão acesso.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:288 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:296 (jsx)"
   ]
  },
  "configuracoes.vendas.sendDirectly": {
   "pt": "Enviar diretamente",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:269 (propriedade:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:193 (propriedade:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:277 (propriedade:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:195 (propriedade:label)"
   ]
  },
  "configuracoes.vendas.sendTheDailyEMail": {
@@ -39762,8 +39762,8 @@
  "configuracoes.vendas.sendToProduction": {
   "pt": "Envio para produção",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:266 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:190 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:274 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:192 (atributo:label)"
   ]
  },
  "configuracoes.vendas.sendToRegisterOnly": {
@@ -39879,6 +39879,12 @@
   "pt": "O número do orçamento deve ser maior ou igual a zero",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/schema.ts:10 (validacao)"
+  ]
+ },
+ "configuracoes.vendas.theSalespersonDecidesAtThe": {
+  "pt": "O vendedor define na venda (no pedido ou na entrega)",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:62 (propriedade:label)"
   ]
  },
  "configuracoes.vendas.theSalespersonSkipsTheQuote": {
@@ -41605,7 +41611,7 @@
   "usos": [
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:56 (propriedade:text)",
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:63 (propriedade:text)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:464 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:527 (jsx)"
   ]
  },
  "estoque.compras.everyDays": {
@@ -44715,7 +44721,7 @@
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:452 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:196 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:385 (atributo:tooltip)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:644 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:707 (atributo:tooltip)"
   ]
  },
  "financeiro.despesasFixas.entryPosted": {
@@ -52230,7 +52236,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:251 (propriedade:description)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:314 (propriedade:description)"
   ]
  },
  "producao.agendaDeEntrega.alsoGoesThrough": {
@@ -52247,26 +52253,26 @@
    "count"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:523 (propriedade:message)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:586 (propriedade:message)"
   ]
  },
  "producao.agendaDeEntrega.areYouSureYouWant": {
   "pt": "Tem certeza que deseja finalizar o serviço?",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:195 (propriedade:description)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:258 (propriedade:description)"
   ]
  },
  "producao.agendaDeEntrega.bill": {
   "pt": "Faturar",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:99 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:666 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:106 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:751 (atributo:tooltip)"
   ]
  },
  "producao.agendaDeEntrega.billThisService": {
   "pt": "Realizar faturamento deste serviço?",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:84 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:91 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.changingTheStepStatusIsn": {
@@ -52284,27 +52290,21 @@
  "producao.agendaDeEntrega.clearSelection": {
   "pt": "Desmarcar",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:331 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:394 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.collapseItems": {
   "pt": "Recolher os itens",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:431 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:494 (atributo:tooltip)"
   ]
  },
  "producao.agendaDeEntrega.completeTheStages": {
   "pt": "Concluir as etapas",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:250 (propriedade:title)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:252 (propriedade:confirmLabel)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:340 (jsx)"
-  ]
- },
- "producao.agendaDeEntrega.confirmWhetherYouWantTo": {
-  "pt": "Confirme se deseja realizar faturamento deste serviço.",
-  "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:89 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:313 (propriedade:title)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:315 (propriedade:confirmLabel)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:403 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.dateSaved": {
@@ -52322,7 +52322,7 @@
  "producao.agendaDeEntrega.deliveryNotFound": {
   "pt": "Entrega não encontrada",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:915 (atributo:title)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1013 (atributo:title)"
   ]
  },
  "producao.agendaDeEntrega.deliverySchedule": {
@@ -52348,14 +52348,14 @@
  "producao.agendaDeEntrega.featureNotAvailableAtThe": {
   "pt": "Recurso indisponível no momento.",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:260 (propriedade:description)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:323 (propriedade:description)"
   ]
  },
  "producao.agendaDeEntrega.finishService": {
   "pt": "Finalizar serviço",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:194 (propriedade:title)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:624 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:257 (propriedade:title)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:687 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.hideOccupancy": {
@@ -52445,13 +52445,19 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:323 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:386 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.readyToDeliver": {
   "pt": "Pronto para entregar",
   "usos": [
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:166 (jsx)"
+  ]
+ },
+ "producao.agendaDeEntrega.receive": {
+  "pt": "Receber",
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:732 (atributo:tooltip)"
   ]
  },
  "producao.agendaDeEntrega.removeFromTheOrder": {
@@ -52482,19 +52488,19 @@
  "producao.agendaDeEntrega.selectTheOrderToComplete": {
   "pt": "Marcar o pedido para concluir as etapas",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:410 (atributo:aria-label)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:473 (atributo:aria-label)"
   ]
  },
  "producao.agendaDeEntrega.serviceBilled": {
   "pt": "Serviço faturado",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:62 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:65 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.serviceFinished": {
   "pt": "Serviço finalizado",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:185 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:248 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.serviceNote": {
@@ -52509,7 +52515,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:432 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:495 (atributo:tooltip)"
   ]
  },
  "producao.agendaDeEntrega.stagesFinishedInOrders": {
@@ -52518,7 +52524,7 @@
    "finished"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:239 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:302 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.stagesFinishedInOrdersFollow": {
@@ -52528,7 +52534,7 @@
    "skipped"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:235 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:298 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.stagesFinishedInOrdersWere": {
@@ -52538,7 +52544,7 @@
    "closed"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:231 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:294 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.statusChanged": {
@@ -52567,7 +52573,7 @@
  "producao.agendaDeEntrega.texto1OrderSelected": {
   "pt": "1 pedido marcado",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:322 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:385 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.texto2": {
@@ -52578,25 +52584,31 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:797 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:882 (atributo:tooltip)"
+  ]
+ },
+ "producao.agendaDeEntrega.theInstallmentsGoIntoThe": {
+  "pt": "As parcelas entram no Fluxo financeiro com a forma de pagamento do orçamento e os vencimentos contados a partir de hoje. Na tela seguinte você confere e ajusta a forma de pagamento, as datas e as parcelas.",
+  "usos": [
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:96 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.thisCustomerIsBlockedIn": {
   "pt": "Este cliente está bloqueado no cadastro: não gera cobrança",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:49 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:52 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.thisCustomerIsBlockedIn2": {
   "pt": "Este cliente está bloqueado no cadastro: o serviço não pode ser faturado até o desbloqueio, na aba Limite de crédito do cliente.",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:88 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:95 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.thisItemSStepsFollow": {
   "pt": "As etapas deste item seguem as da ordem.",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:870 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:955 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.thisStepFollowsTheTasks": {
@@ -52626,7 +52638,7 @@
  "producao.agendaDeEntrega.viewWorkOrder": {
   "pt": "Ver ordem de serviço",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:752 (atributo:tooltip)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:837 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuickSaleQuotation.tsx:66 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/Quotation.tsx:156 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/Quotation.tsx:192 (jsx)"
@@ -52647,7 +52659,7 @@
  "producao.agendaDeEntrega.yourSearchFoundNoResults": {
   "pt": "Sua busca não encontrou nenhum resultado. Tente novamente.",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:916 (atributo:description)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1014 (atributo:description)"
   ]
  },
  "producao.gerenciador.aNoteForWhoeverPicks": {
@@ -65392,7 +65404,7 @@
  "vendas.orcamentos.chooseTheCustomerRecordNot": {
   "pt": "Escolha o cadastro do cliente, não o consumidor da venda rápida",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:91 (propriedade:message)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:92 (propriedade:message)"
   ]
  },
  "vendas.orcamentos.chooseTheDepartment": {
@@ -65410,13 +65422,13 @@
  "vendas.orcamentos.chooseTheRegisteredCustomer": {
   "pt": "Escolha o cliente cadastrado",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:41 (validacao)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:42 (validacao)"
   ]
  },
  "vendas.orcamentos.chooseTheSeries": {
   "pt": "Escolha a série",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:42 (validacao)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:43 (validacao)"
   ]
  },
  "vendas.orcamentos.chooseTheVariantForThe": {
@@ -66187,7 +66199,7 @@
    "pais-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:123 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:124 (jsx)"
   ]
  },
  "vendas.orcamentos.forWhenTheProductDoesn": {
@@ -66327,13 +66339,13 @@
  "vendas.orcamentos.invoice": {
   "pt": "Nota",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/TypeAndBilling.tsx:33 (atributo:label)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/TypeAndBilling.tsx:40 (atributo:label)"
   ]
  },
  "vendas.orcamentos.itIsNowAStandard": {
   "pt": "Agora é uma venda padrão: preencha as condições de pagamento e aprove.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:108 (aviso)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:109 (aviso)"
   ]
  },
  "vendas.orcamentos.itIsWhatExceedsThe": {
@@ -66751,7 +66763,7 @@
  "vendas.orcamentos.noActiveSeriesBillsOn": {
   "pt": "Nenhuma série ativa fatura no pedido ou na entrega. Cadastre uma em Configurações › Vendas › Séries de venda.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:141 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:142 (jsx)"
   ]
  },
  "vendas.orcamentos.noBuildUp": {
@@ -67709,7 +67721,7 @@
  "vendas.orcamentos.seriesThatBillsOnThe": {
   "pt": "Série que fatura no pedido ou na entrega",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:135 (atributo:placeholder)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:136 (atributo:placeholder)"
   ]
  },
  "vendas.orcamentos.service": {
@@ -67890,8 +67902,8 @@
   "pt": "Passar para venda padrão",
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuickSaleCheckout.tsx:462 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:121 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:166 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:122 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:167 (jsx)"
   ]
  },
  "vendas.orcamentos.tellUsWhyTheCustomer": {
@@ -68257,7 +68269,7 @@
  "vendas.orcamentos.theSaleIsNoLonger": {
   "pt": "A venda deixa de ser venda rápida e ganha o número da nova série.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:146 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ToStandardSaleDialog.tsx:147 (jsx)"
   ]
  },
  "vendas.orcamentos.theSaleItemsWereDuplicated": {

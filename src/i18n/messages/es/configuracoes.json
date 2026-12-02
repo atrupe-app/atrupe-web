@@ -1724,6 +1724,7 @@
     "thisSeries": "esta serie?",
     "billOnOrderWhenThe": "Facturar en el pedido (al aprobar la venta)",
     "billOnDeliveryAfterProduction": "Facturar en la entrega (después de la producción)",
+    "theSalespersonDecidesAtThe": "El vendedor define en la venta (en el pedido o en la entrega)",
     "billAtTheCashRegister": "Facturar en el punto de venta (cobra la caja)",
     "chargeAtSaleTheSeller": "Cobrar en la venta (el vendedor cobra al contado)",
     "manageProduction": "Gestionar producción",

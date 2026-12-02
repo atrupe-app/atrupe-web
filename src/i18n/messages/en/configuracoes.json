@@ -1724,6 +1724,7 @@
     "thisSeries": "this series?",
     "billOnOrderWhenThe": "Bill on order (when the sale is approved)",
     "billOnDeliveryAfterProduction": "Bill on delivery (after production)",
+    "theSalespersonDecidesAtThe": "The salesperson decides at the sale (on order or on delivery)",
     "billAtTheCashRegister": "Bill at the cash register (the cashier collects)",
     "chargeAtSaleTheSeller": "Charge at sale (the seller collects upfront)",
     "manageProduction": "Manage production",
