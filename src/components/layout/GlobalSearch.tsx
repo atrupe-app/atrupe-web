@@ -63,7 +63,11 @@ export function GlobalSearch({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
+      // O preenchimento automático do Chrome dispara o keydown sem `key`
+      if (
+        event.key?.toLowerCase() === 'k' &&
+        (event.metaKey || event.ctrlKey)
+      ) {
         event.preventDefault()
         setOpen((current) => !current)
       }
