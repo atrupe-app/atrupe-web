@@ -50,6 +50,7 @@ import {
   IconDeviceDesktopDollar,
   IconReceiptTax,
   IconTicket,
+  IconPhoto,
   IconBuildingFactory2,
   IconBrandWhatsapp,
   IconHeadset,
@@ -713,6 +714,12 @@ export const adminMainNavigation: MainNavigationType[] = [
         icon: IconReceiptTax,
         title: 'Parâmetros fiscais',
         path: '/admin/sistema/fiscal',
+      },
+      // A imagem e os avisos ao lado do login (02/12/2026)
+      {
+        icon: IconPhoto,
+        title: 'Tela de entrada',
+        path: '/admin/sistema/tela-de-entrada',
       },
       {
         icon: IconTicket,

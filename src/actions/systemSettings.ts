@@ -1,6 +1,8 @@
 'use server'
 
+import { revalidateTag } from 'next/cache'
 import apiInstance from '@/lib/api'
+import { LOGIN_PANEL_TAG, type LoginPanel } from '@/lib/login-panel'
 
 export interface SystemSettingsData {
   environment: 'sandbox' | 'production'
@@ -138,6 +140,40 @@ export async function updateIcmsAliquotas(
         userMessage?.message ||
         err?.response?.data?.message ||
         'Erro ao atualizar as alíquotas internas de ICMS.',
+    }
+  }
+}
+
+/**
+ * A imagem e os avisos ao lado do login (Super Admin › Sistema › Tela de
+ * entrada). Salvo, limpa o cache da tela de login: o quadro novo aparece na
+ * hora para todo mundo.
+ */
+export async function updateLoginPanel(payload: LoginPanel) {
+  const api = await apiInstance()
+
+  try {
+    const res = await api.put('/login-panel', payload)
+    revalidateTag(LOGIN_PANEL_TAG)
+    return { success: true as const, data: res.data as LoginPanel }
+  } catch (error: unknown) {
+    const err = error as {
+      response?: {
+        data?: {
+          message?: string | string[]
+          userMessage?: { message?: string | string[] } | string
+        }
+      }
+    }
+    const userMessage = err?.response?.data?.userMessage
+    const raw =
+      (typeof userMessage === 'string' ? userMessage : userMessage?.message) ||
+      err?.response?.data?.message
+    return {
+      success: false as const,
+      message:
+        (Array.isArray(raw) ? raw[0] : raw) ||
+        'Não foi possível salvar a tela de entrada.',
     }
   }
 }
