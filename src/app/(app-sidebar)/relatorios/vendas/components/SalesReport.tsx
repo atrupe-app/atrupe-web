@@ -85,8 +85,17 @@ export function SalesReport({ searchParams }: SearchParamsType) {
         <TopClientsChart searchParams={effectiveSearchParams} />
       </div>
 
-      {/* Perdas por motivo (CRM fase 1) */}
-      <LossesByReasonCharts searchParams={effectiveSearchParams} />
+      {/* Perdas por motivo (CRM fase 1). Sem os motivos no plano (START),
+          rejeitar e cancelar não pedem motivo e os gráficos ficariam vazios
+          (decisão 5 da atualização do Start, 02/12/2026) */}
+      <FeatureGate
+        features={[
+          FEATURES.SALES.QUOTATION_REJECTION_REASONS,
+          FEATURES.SALES.SERVICE_ORDER_CANCELLATION_REASON,
+        ]}
+      >
+        <LossesByReasonCharts searchParams={effectiveSearchParams} />
+      </FeatureGate>
 
       {/* Acompanhamento comercial (CRM-6, CRM-4): conversão e recompra */}
       <ConversionTables searchParams={effectiveSearchParams} />

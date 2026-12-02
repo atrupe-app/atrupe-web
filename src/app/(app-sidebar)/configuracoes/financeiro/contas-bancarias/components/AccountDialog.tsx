@@ -56,6 +56,8 @@ import { IconBuildingBank, IconCash, IconCreditCard } from '@tabler/icons-react'
 // Hooks
 import { useMoney } from '@/hooks/useMoney'
 import { useBank } from '@/hooks/queries/useBank'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 
 // Utils
 import { cn } from '@/lib/utils'
@@ -180,6 +182,20 @@ export function AccountDialog({
     .sort((a, b) => Number(a.code) - Number(b.code))
     .map((bank) => ({ value: bank.code, label: `${bank.code} · ${bank.name}` }))
   const [saving, setSaving] = useState(false)
+  // O que o plano não tem não aparece (START; decisão 6 da atualização do
+  // Start, 02/12/2026): sem o recurso, o servidor ignora a troca do controle
+  // de caixa e recusa o "Provisionar na baixa"
+  const { hasFeature, canProvision } = usePlanFeatures()
+  const canSwitchCashControl = hasFeature(
+    FEATURES.FINANCIAL.BANK_ACCOUNT_CASH_CONTROL_SWITCH,
+  )
+  // A regra que já provisiona continua com a opção
+  const settleOptionsFor = (current: SettleMode) =>
+    canProvision()
+      ? settleOptions
+      : settleOptions.filter(
+          (option) => option.value !== 'PROVISION' || option.value === current,
+        )
 
   useEffect(() => {
     if (open) setDraft(account ? { ...account } : empty(methods))
@@ -412,7 +428,7 @@ export function AccountDialog({
                 </InfoHint>
               </div>
             </section>
-          ) : (
+          ) : !canSwitchCashControl ? null : (
             <section className="space-y-4 rounded-xl border border-gray-200 bg-gray-50 p-4">
               <div className="flex items-start justify-between gap-6">
                 <div>
@@ -555,7 +571,7 @@ export function AccountDialog({
                             <SelectBasic
                               name={`income-${rule.methodId}`}
                               label=""
-                              options={settleOptions}
+                              options={settleOptionsFor(rule.incomeType)}
                               value={rule.incomeType}
                               onChange={(value) =>
                                 setRule(rule.methodId, {
@@ -581,7 +597,7 @@ export function AccountDialog({
                             <SelectBasic
                               name={`payment-${rule.methodId}`}
                               label=""
-                              options={settleOptions}
+                              options={settleOptionsFor(rule.paymentType)}
                               value={rule.paymentType}
                               onChange={(value) =>
                                 setRule(rule.methodId, {

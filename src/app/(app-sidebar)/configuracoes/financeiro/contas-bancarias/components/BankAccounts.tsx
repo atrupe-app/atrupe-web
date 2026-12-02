@@ -56,6 +56,8 @@ import { bankAccountStatusObj } from '@/consts/cashAccounts'
 
 // Hooks
 import { useMoney } from '@/hooks/useMoney'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 
 // Utils
 import { cn } from '@/lib/utils'
@@ -65,6 +67,11 @@ export function BankAccounts({ searchParams }: SearchParamsType) {
   const money = useMoney()
   const queryClient = useQueryClient()
   const alertDialog = useAlertDialog()
+  // O que o plano não tem não aparece: o servidor recusava só depois de tudo
+  // preenchido (START; decisão 6 da atualização do Start, 02/12/2026)
+  const { canCreateBankAccount, canDeleteBankAccount, hasFeature } =
+    usePlanFeatures()
+  const hasCashControl = hasFeature(FEATURES.FINANCIAL.CASH_CONTROL)
 
   const [editing, setEditing] = useState<BankAccount>()
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -235,18 +242,20 @@ export function BankAccounts({ searchParams }: SearchParamsType) {
                     onClick={() => openDialog(account)}
                   />
                 </PermissionGate>
-                <PermissionGate
-                  permissions={['financial_settings:bank_accounts:delete']}
-                >
-                  <ActionButton
-                    gesto={account.hasHistory ? 'inativar' : 'excluir'}
-                    variant="errorGhost"
-                    tooltip={
-                      account.hasHistory ? 'Inativar conta' : 'Excluir conta'
-                    }
-                    onClick={() => remove(account)}
-                  />
-                </PermissionGate>
+                {canDeleteBankAccount() && (
+                  <PermissionGate
+                    permissions={['financial_settings:bank_accounts:delete']}
+                  >
+                    <ActionButton
+                      gesto={account.hasHistory ? 'inativar' : 'excluir'}
+                      variant="errorGhost"
+                      tooltip={
+                        account.hasHistory ? 'Inativar conta' : 'Excluir conta'
+                      }
+                      onClick={() => remove(account)}
+                    />
+                  </PermissionGate>
+                )}
               </>
             ) : (
               <PermissionGate
@@ -279,13 +288,15 @@ export function BankAccounts({ searchParams }: SearchParamsType) {
             paramName="status"
             countsLoading={isLoading}
             primaryCta={
-              <PermissionGate
-                permissions={['financial_settings:bank_accounts:create']}
-              >
-                <Button type="button" onClick={() => openDialog()}>
-                  Nova conta
-                </Button>
-              </PermissionGate>
+              canCreateBankAccount() ? (
+                <PermissionGate
+                  permissions={['financial_settings:bank_accounts:create']}
+                >
+                  <Button type="button" onClick={() => openDialog()}>
+                    Nova conta
+                  </Button>
+                </PermissionGate>
+              ) : undefined
             }
             secondaryCta={
               <PermissionGate permissions={['values:values:view']}>
@@ -326,36 +337,41 @@ export function BankAccounts({ searchParams }: SearchParamsType) {
             </>
           ) : (
             <>
-              <Card>
-                <CardContent className="flex flex-col gap-4 px-6 py-5 md:flex-row md:items-center md:justify-between">
-                  {/* Sem totais grandes à vista: o saldo aparece compacto,
+              {(showTotals || hasCashControl) && (
+                <Card>
+                  <CardContent className="flex flex-col gap-4 px-6 py-5 md:flex-row md:items-center md:justify-between">
+                    {/* Sem totais grandes à vista: o saldo aparece compacto,
                       atrás do "Mostrar totais" (padrão de 30/09/2026) */}
-                  {showTotals && (
-                    <p className="text-sm">
-                      <span className="text-gray">
-                        Saldo em todas as contas{' '}
-                      </span>
-                      <span className="font-semibold text-gray-900">
-                        {money(total)}
-                      </span>
-                    </p>
-                  )}
-                  {/* O princípio da tela em uma frase (CX-0) */}
-                  <p className="max-w-xl text-sm text-gray">
-                    Contas <strong>com controle de caixa</strong> abrem e fecham
-                    todo dia. Contas <strong>livres</strong> recebem e pagam sem
-                    abrir nem fechar — o saldo e o histórico são registrados do
-                    mesmo jeito.{' '}
-                    <Link
-                      href="/financeiro/controle-de-caixa"
-                      className="inline-flex items-center gap-1 font-medium text-brand-700 hover:underline"
-                    >
-                      Controle de caixa{' '}
-                      <IconArrowRight aria-hidden size={ICON_SIZE.sm} />
-                    </Link>
-                  </p>
-                </CardContent>
-              </Card>
+                    {showTotals && (
+                      <p className="text-sm">
+                        <span className="text-gray">
+                          Saldo em todas as contas{' '}
+                        </span>
+                        <span className="font-semibold text-gray-900">
+                          {money(total)}
+                        </span>
+                      </p>
+                    )}
+                    {/* O princípio da tela em uma frase (CX-0). Sem o controle
+                      de caixa no plano, toda conta é livre */}
+                    {hasCashControl && (
+                      <p className="max-w-xl text-sm text-gray">
+                        Contas <strong>com controle de caixa</strong> abrem e
+                        fecham todo dia. Contas <strong>livres</strong> recebem
+                        e pagam sem abrir nem fechar — o saldo e o histórico são
+                        registrados do mesmo jeito.{' '}
+                        <Link
+                          href="/financeiro/controle-de-caixa"
+                          className="inline-flex items-center gap-1 font-medium text-brand-700 hover:underline"
+                        >
+                          Controle de caixa{' '}
+                          <IconArrowRight aria-hidden size={ICON_SIZE.sm} />
+                        </Link>
+                      </p>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
 
               {showInactive ? (
                 <Card>

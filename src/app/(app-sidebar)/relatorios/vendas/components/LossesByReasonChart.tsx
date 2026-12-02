@@ -9,6 +9,8 @@ import { useQuery } from '@tanstack/react-query'
 
 // Components
 import { RankingBarChart } from './RankingBarChart'
+import { FeatureGate } from '@/components/common/FeatureGate'
+import { FEATURES } from '@/consts/features'
 
 // Actions
 import { getLossesByReason } from '@/actions/sales-report'
@@ -53,18 +55,25 @@ export function LossesByReasonCharts({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <RankingBarChart
-        title="Orçamentos rejeitados por motivo"
-        nameLabel="Motivo (quantidade)"
-        items={toRanking(data?.rejections || [])}
-        isLoading={isLoading}
-      />
-      <RankingBarChart
-        title="Vendas canceladas por motivo"
-        nameLabel="Motivo (quantidade)"
-        items={toRanking(data?.cancellations || [])}
-        isLoading={isLoading}
-      />
+      {/* Cada gráfico só com o motivo dele no plano */}
+      <FeatureGate features={[FEATURES.SALES.QUOTATION_REJECTION_REASONS]}>
+        <RankingBarChart
+          title="Orçamentos rejeitados por motivo"
+          nameLabel="Motivo (quantidade)"
+          items={toRanking(data?.rejections || [])}
+          isLoading={isLoading}
+        />
+      </FeatureGate>
+      <FeatureGate
+        features={[FEATURES.SALES.SERVICE_ORDER_CANCELLATION_REASON]}
+      >
+        <RankingBarChart
+          title="Vendas canceladas por motivo"
+          nameLabel="Motivo (quantidade)"
+          items={toRanking(data?.cancellations || [])}
+          isLoading={isLoading}
+        />
+      </FeatureGate>
     </div>
   )
 }
