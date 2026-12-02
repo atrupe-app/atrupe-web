@@ -10,6 +10,7 @@ import { usePermissions } from '@/hooks/usePermissions'
 
 import { useDashboardValues } from './DashboardValuesContext'
 import { StatCard } from './StatCard'
+import { countLabel } from './count-label'
 
 type DashboardFilters = { startDate?: string; endDate?: string }
 
@@ -37,15 +38,15 @@ function useBucketLinks(who: 'clientes' | 'fornecedores') {
     {
       label:
         who === 'clientes'
-          ? `${bucket.parties} clientes`
-          : `${bucket.parties} fornecedores`,
+          ? countLabel(bucket.parties, 'cliente', 'clientes')
+          : countLabel(bucket.parties, 'fornecedor', 'fornecedores'),
       href,
     },
     {
       label:
         what === 'parcelas'
-          ? `${bucket.count} parcelas`
-          : `${bucket.count} contas`,
+          ? countLabel(bucket.count, 'parcela', 'parcelas')
+          : countLabel(bucket.count, 'conta', 'contas'),
       href,
     },
   ]

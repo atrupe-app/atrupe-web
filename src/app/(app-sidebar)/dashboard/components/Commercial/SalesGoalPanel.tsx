@@ -20,8 +20,9 @@ import { GoalChart } from './GoalChart'
 import { SalesGoalDialog } from './SalesGoalDialog'
 import { monthLabel } from './month-label'
 
-const percentOf = (value: number) =>
-  formatPercent(value / 100, DEFAULT_LOCALE, 1)
+// O servidor manda a porcentagem já em pontos (25 é 25%), como o
+// formatPercent espera
+const percentOf = (value: number) => formatPercent(value, DEFAULT_LOCALE, 1)
 
 // A barra vai até a meta; passou da meta, a barra fica cheia
 const widthOf = (value: number, goal: number) =>
@@ -133,7 +134,8 @@ export function SalesGoalCard({ className }: { className?: string }) {
         </div>
       </CardHeader>
       <CardContent className="space-y-4 p-6">
-        <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        {/* Quatro números lado a lado quando cabem; valor grande (R$ 101.155,26) desce para a linha de baixo em vez de encostar no vizinho */}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-4">
           <div>
             <p className="type-kpi-label">Vendido</p>
             <p className="type-kpi-value">{formatValue(own.sold)}</p>

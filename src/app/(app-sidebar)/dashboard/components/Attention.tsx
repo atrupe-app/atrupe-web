@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils'
 
 import { getDashboardAttention } from '@/actions/dashboard'
 import type { DashboardAttention } from '@/actions/dashboard'
+import { countLabel } from './count-label'
 
 type Item = DashboardAttention['items'][number]
 
@@ -28,13 +29,17 @@ function describe(item: Item): {
     case 'receivables_overdue':
       return {
         label: 'Parcelas a receber vencidas',
-        detail: item.detail ? `${item.detail} clientes` : null,
+        detail: item.detail
+          ? countLabel(Number(item.detail), 'cliente', 'clientes')
+          : null,
         href: '/financeiro/fluxo-financeiro',
       }
     case 'payables_overdue':
       return {
         label: 'Contas a pagar vencidas',
-        detail: item.detail ? `a mais antiga há ${item.detail} dias` : null,
+        detail: item.detail
+          ? `a mais antiga há ${countLabel(Number(item.detail), 'dia', 'dias')}`
+          : null,
         href: '/financeiro/fluxo-financeiro',
       }
     case 'canceled_sale_received':

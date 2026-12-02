@@ -14,6 +14,7 @@ import { useDashboardValues } from './DashboardValuesContext'
 import { DayColumns } from './DayColumns'
 import { StatCard } from './StatCard'
 import { KpiGroupHeader } from './KpiCard'
+import { countLabel } from './count-label'
 
 const FLOW = '/financeiro/fluxo-financeiro'
 
@@ -44,12 +45,16 @@ export function FinanceWeek() {
           title="A pagar hoje"
           tone="info"
           isLoading={isLoading}
-          value={`${pay?.cards.dueToday.count ?? 0} contas`}
+          value={countLabel(pay?.cards.dueToday.count ?? 0, 'conta', 'contas')}
           detail={formatValue(pay?.cards.dueToday.amount ?? 0)}
           segments={pay?.cards.dueToday.segments}
           links={[
             {
-              label: `${pay?.cards.dueToday.parties ?? 0} fornecedores`,
+              label: countLabel(
+                pay?.cards.dueToday.parties ?? 0,
+                'fornecedor',
+                'fornecedores',
+              ),
               href: FLOW,
             },
           ]}
@@ -58,12 +63,20 @@ export function FinanceWeek() {
           title="A receber hoje"
           tone="success"
           isLoading={isLoading}
-          value={`${receive?.cards.dueToday.count ?? 0} parcelas`}
+          value={countLabel(
+            receive?.cards.dueToday.count ?? 0,
+            'parcela',
+            'parcelas',
+          )}
           detail={formatValue(receive?.cards.dueToday.amount ?? 0)}
           segments={receive?.cards.dueToday.segments}
           links={[
             {
-              label: `${receive?.cards.dueToday.parties ?? 0} clientes`,
+              label: countLabel(
+                receive?.cards.dueToday.parties ?? 0,
+                'cliente',
+                'clientes',
+              ),
               href: FLOW,
             },
           ]}
@@ -72,7 +85,7 @@ export function FinanceWeek() {
           title="Pagamentos vencidos"
           tone="danger"
           isLoading={isLoading}
-          value={`${pay?.cards.overdue.count ?? 0} contas`}
+          value={countLabel(pay?.cards.overdue.count ?? 0, 'conta', 'contas')}
           detail={
             pay?.cards.overdue.oldestDays != null
               ? `a mais antiga ${days(pay.cards.overdue.oldestDays)}`
@@ -81,7 +94,11 @@ export function FinanceWeek() {
           segments={pay?.cards.overdue.segments}
           links={[
             {
-              label: `${pay?.cards.overdue.parties ?? 0} fornecedores`,
+              label: countLabel(
+                pay?.cards.overdue.parties ?? 0,
+                'fornecedor',
+                'fornecedores',
+              ),
               href: FLOW,
             },
           ]}
@@ -90,12 +107,20 @@ export function FinanceWeek() {
           title="Recebimentos vencidos"
           tone="warning"
           isLoading={isLoading}
-          value={`${receive?.cards.overdue.count ?? 0} parcelas`}
+          value={countLabel(
+            receive?.cards.overdue.count ?? 0,
+            'parcela',
+            'parcelas',
+          )}
           detail="para cobrar"
           segments={receive?.cards.overdue.segments}
           links={[
             {
-              label: `${receive?.cards.overdue.parties ?? 0} clientes`,
+              label: countLabel(
+                receive?.cards.overdue.parties ?? 0,
+                'cliente',
+                'clientes',
+              ),
               href: FLOW,
             },
           ]}
