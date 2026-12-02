@@ -6,6 +6,7 @@ import { UAParser } from 'ua-parser-js'
 import { parseCompanyTheme, type CompanyTheme } from '@/lib/theme/types'
 import type { BillingSituation } from '@/types/checkout'
 import { type Channel, channelFromCode } from '@/config/channels'
+import { clientSignatureHeaders } from '@/lib/client-signature'
 
 /**
  * Login de quem transferiu o ambiente. O código chega à tela de login no
@@ -24,6 +25,11 @@ class WrongChannel extends CredentialsSignin {
     super()
     this.code = `wrong_channel_${channel}`
   }
+}
+
+/** Bloqueado por atividade suspeita (seguranca.md, SEG-4). */
+class SuspiciousActivity extends CredentialsSignin {
+  code = 'suspicious_activity'
 }
 
 /** Folga para o relógio da Vercel e o do backend não baterem ao segundo. */
@@ -236,6 +242,11 @@ export const {
             throw new WrongChannel(channel)
           }
 
+          // Bloqueado por atividade suspeita: só o Super Admin desbloqueia
+          if (status === 423) {
+            throw new SuspiciousActivity()
+          }
+
           // Credenciais inválidas: retorna null imediatamente
           if (status === 401 || status === 403) {
             return null
@@ -299,6 +310,7 @@ export const {
           headers: {
             Authorization: String(token.accessToken),
             'x-session-id': String(token.sessionId),
+            ...(await clientSignatureHeaders(String(token.accessToken))),
           },
           timeout: 5000,
         })

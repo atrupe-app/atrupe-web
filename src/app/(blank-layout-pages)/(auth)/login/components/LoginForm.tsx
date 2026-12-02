@@ -34,6 +34,9 @@ import {
 // Icons
 import { IconArrowRight } from '@tabler/icons-react'
 
+const BLOCKED_MESSAGE =
+  'Acesso bloqueado por atividade suspeita. Fale com o administrador da sua conta.'
+
 const noSubscription = () => () => {}
 
 export function LoginForm() {
@@ -53,6 +56,8 @@ export function LoginForm() {
   // Só destinos internos: um ?to=https://… levaria a pessoa para fora logo
   // depois de ela digitar a senha.
   const redirectUrl = safeRedirectPath(searchParams.get('to'))
+  // A sessão caiu por bloqueio (SEG-4): o motivo aparece já na entrada
+  const blockedOnArrival = searchParams.has('bloqueado')
 
   // Na hidratação vale o valor do servidor (false); quando a tela monta numa
   // navegação do cliente, já vem true
@@ -110,7 +115,9 @@ export function LoginForm() {
       setErrorState(
         res.code === 'access_transferred'
           ? 'O ambiente desta conta foi transferido para outra empresa, e ela não tem mais acesso a ele. Seu histórico continua lá, no seu nome.'
-          : 'Dados de acesso inválidos',
+          : res.code === 'suspicious_activity'
+            ? BLOCKED_MESSAGE
+            : 'Dados de acesso inválidos',
       )
       return
     }
@@ -173,6 +180,11 @@ export function LoginForm() {
           width="w-full"
           placeholder="Digite"
         />
+        {!errorState && blockedOnArrival && (
+          <span className="text-sm font-medium text-error text-center">
+            {BLOCKED_MESSAGE}
+          </span>
+        )}
         {errorState && (
           <span className="text-sm font-medium text-error text-center">
             {errorState}

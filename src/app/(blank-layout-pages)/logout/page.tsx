@@ -18,10 +18,14 @@ import { channelFromParam } from '@/config/channels'
  */
 export default function Logout() {
   useEffect(() => {
-    const channel = channelFromParam(
-      new URLSearchParams(window.location.search).get('versao'),
-    )
-    const target = channel ? `/login?versao=${channel}` : '/login'
+    const params = new URLSearchParams(window.location.search)
+    const channel = channelFromParam(params.get('versao'))
+    // Bloqueado por atividade suspeita (SEG-4): o login diz o motivo
+    const target = params.has('bloqueado')
+      ? '/login?bloqueado=1'
+      : channel
+        ? `/login?versao=${channel}`
+        : '/login'
 
     signOut({ redirect: false })
       .catch(() => null)

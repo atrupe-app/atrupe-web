@@ -12,6 +12,7 @@ import {
 } from '@/components/common/TableEmptyState'
 import { NewEmployeeDialog } from './NewEmployee'
 import { UsersQuotaNotice } from './UsersQuotaNotice'
+import { AccessBlocksNotice } from './AccessBlocksNotice'
 import { TabNavType, Topbar } from '@/components/common/Topbar'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { TableFiltersHeader } from '@/components/common/TableHeader'
@@ -121,6 +122,7 @@ export function Main({ searchParams }: SearchParamsType) {
             </PermissionGate>
           }
         />
+        {session?.user?.isAdmin ? <AccessBlocksNotice /> : null}
         {usersQuota ? <UsersQuotaNotice quota={usersQuota} /> : null}
         <div>
           <Card>

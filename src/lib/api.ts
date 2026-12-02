@@ -5,6 +5,7 @@ import axios, { AxiosError } from 'axios'
 import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { channelFromCode } from '@/config/channels'
+import { clientSignatureHeaders } from '@/lib/client-signature'
 
 const apiUrl = process.env.API_URL
 
@@ -65,6 +66,14 @@ const shouldEndSession = (error: AxiosError | Error): boolean => {
   return false
 }
 
+/** A API respondeu que o acesso está bloqueado por atividade suspeita. */
+const isSuspiciousActivity = (error: AxiosError | Error): boolean => {
+  if (!('response' in error) || error.response?.status !== 423) return false
+  const data = error.response?.data as Record<string, unknown> | undefined
+  const userMessage = data?.userMessage as Record<string, unknown> | undefined
+  return (userMessage?.code ?? data?.code) === 'SUSPICIOUS_ACTIVITY'
+}
+
 export default async function apiInstance() {
   const session = await auth()
   const token = session?.accessToken || null
@@ -84,8 +93,15 @@ export default async function apiInstance() {
     },
   })
 
+  // A assinatura do sistema (lib/client-signature.ts): sem ela a API vê a
+  // chamada como automação
+  const signature = await clientSignatureHeaders(token)
+
   api.interceptors.request.use((request) => {
     const { method, baseURL, url, params, data } = request
+    for (const [name, value] of Object.entries(signature)) {
+      request.headers.set(name, value)
+    }
 
     if (devEnv && process.env.SHOW_API_REQUEST_LOG === 'true') {
       console.log('🛑 Requisição:', {
@@ -133,6 +149,12 @@ export default async function apiInstance() {
           : null
       if (channel) {
         redirect(`/logout?versao=${channel}`)
+      }
+
+      // Bloqueado por atividade suspeita (SEG-4): a sessão cai, e o login
+      // diz o motivo
+      if (isSuspiciousActivity(error)) {
+        redirect('/logout?bloqueado=1')
       }
 
       // Verificar se deve encerrar a sessão

@@ -23622,5 +23622,17 @@
   "da9243460d": {
     "es": "Cuentas del día y de la semana",
     "en": "Today’s and this week’s bills"
+  },
+  "ce3256a313": {
+    "es": "Acceso bloqueado por actividad sospechosa",
+    "en": "Access blocked due to suspicious activity"
+  },
+  "b2d9eaa3b8": {
+    "es": ", el",
+    "en": ", on"
+  },
+  "f63c2e26d4": {
+    "es": "Solo el soporte de Atrupe desbloquea. Escríbenos por el WhatsApp de soporte.",
+    "en": "Only Atrupe support can unblock it. Contact us through the support WhatsApp."
   }
 }

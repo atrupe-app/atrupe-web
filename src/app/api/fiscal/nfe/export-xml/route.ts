@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 import { auth } from '@/lib/auth'
+import { clientSignatureHeaders } from '@/lib/client-signature'
 
 /**
  * Proxy da exportação de XMLs de NF-e.
@@ -43,6 +44,7 @@ export async function GET(request: NextRequest) {
     {
       headers: {
         Authorization: token,
+        ...(await clientSignatureHeaders(token)),
         'x-session-id': session?.sessionId || '',
         'ngrok-skip-browser-warning': 'any',
       },

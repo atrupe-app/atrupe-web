@@ -51,6 +51,7 @@ import {
   IconReceiptTax,
   IconTicket,
   IconPhoto,
+  IconShieldLock,
   IconBuildingFactory2,
   IconBrandWhatsapp,
   IconHeadset,
@@ -714,6 +715,12 @@ export const adminMainNavigation: MainNavigationType[] = [
         icon: IconReceiptTax,
         title: 'Parâmetros fiscais',
         path: '/admin/sistema/fiscal',
+      },
+      // Bloqueio por acesso automatizado (SEG-4, 02/12/2026)
+      {
+        icon: IconShieldLock,
+        title: 'Acessos bloqueados',
+        path: '/admin/sistema/acessos-bloqueados',
       },
       // A imagem e os avisos ao lado do login (02/12/2026)
       {

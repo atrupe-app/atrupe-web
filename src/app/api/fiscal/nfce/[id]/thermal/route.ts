@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 
 import { auth } from '@/lib/auth'
+import { clientSignatureHeaders } from '@/lib/client-signature'
 
 export async function GET(
   _request: NextRequest,
@@ -18,6 +19,7 @@ export async function GET(
   const response = await fetch(`${apiUrl}/fiscal/nfce/${params.id}/thermal`, {
     headers: {
       Authorization: token,
+      ...(await clientSignatureHeaders(token)),
       'x-session-id': sessionId || '',
       'ngrok-skip-browser-warning': 'any',
     },
