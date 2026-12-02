@@ -365,7 +365,10 @@
     --gray-100: rgba(20, 20, 20, 1);
     --gray-200: rgba(61, 61, 61, 1);
     --gray-300: rgba(82, 82, 82, 1);
-    --gray-400: rgba(92, 92, 92, 1);
+    /* Texto de apoio (placeholder, exemplo) com 3:1 sobre a camada
+       sobreposta, o mínimo do e2e/theme/tema.spec.ts. O 92 do redesenho dava
+       2,2:1 sobre o cartão (02/12/2026) */
+    --gray-400: rgba(124, 124, 124, 1);
     --gray-500: rgba(153, 153, 153, 1);
     --gray-600: rgba(173, 173, 173, 1);
     --gray-700: rgba(214, 214, 214, 1);
