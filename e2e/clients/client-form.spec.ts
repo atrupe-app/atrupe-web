@@ -100,8 +100,11 @@ test.describe('Validação E2E: Formulário de Cadastro de Cliente', () => {
     // O modal deve ser fechado após sucesso
     await expect(dialog).not.toBeVisible({ timeout: 5000 })
 
-    // Busca na tabela para confirmar
-    const searchInput = page.getByPlaceholder(/buscar|pesquisar/i).first()
+    // Busca na tabela para confirmar, dentro da área de trabalho: desde o
+    // redesenho (02/12/2026) a barra lateral tem o botão "Buscar telas (⌘K)",
+    // que vinha primeiro e abria a busca de telas por cima da lista
+    const main = page.getByRole('main')
+    const searchInput = main.getByPlaceholder(/buscar|pesquisar/i).first()
     if (await searchInput.isVisible()) {
       // Como cadastramos apenas o Nome (PROSPECT), ele vai para a aba de Pré-cadastros
       const preCadastrosTab = page.getByRole('tab', { name: /pré-cadastros/i })
@@ -112,9 +115,9 @@ test.describe('Validação E2E: Formulário de Cadastro de Cliente', () => {
 
       await searchInput.fill(uniqueName)
 
-      const searchBtn = page
+      const searchBtn = main
         .getByRole('button', { name: /buscar|pesquisar/i })
-        .or(page.getByLabel(/botão de busca/i))
+        .or(main.getByLabel(/botão de busca/i))
         .first()
       if (await searchBtn.isVisible()) {
         await searchBtn.click()
