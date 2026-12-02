@@ -172,6 +172,7 @@ export function PDV() {
   const [nfceSale, setNfceSale] = useState<{
     saleId: string
     description: string
+    clientId?: string | null
   }>()
   // O ícone vai só no último recebimento de cada venda (o sinal e o resto
   // são dois recebimentos da mesma venda)
@@ -764,6 +765,7 @@ export function PDV() {
                                       ? setNfceSale({
                                           saleId: movement.saleId as string,
                                           description: movement.description,
+                                          clientId: movement.clientId,
                                         })
                                       : toast.info(
                                           'Receba a venda inteira para emitir a NFC-e',

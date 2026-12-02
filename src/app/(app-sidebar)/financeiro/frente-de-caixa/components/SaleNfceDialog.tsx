@@ -25,6 +25,7 @@ import { Button } from '@/components/ui/button'
 
 // Actions
 import { emitSaleNfce } from '@/actions/cash-front'
+import { getItem } from '@/actions/_cruds'
 
 // Third-party
 import { toast } from 'sonner'
@@ -46,15 +47,33 @@ export function SaleNfceDialog({
   onDone,
   onOpenChange,
 }: {
-  sale?: { saleId: string; description: string }
+  sale?: { saleId: string; description: string; clientId?: string | null }
   onDone: () => void
   onOpenChange: (open: boolean) => void
 }) {
   const [cpf, setCpf] = useState('')
+  const [fromClient, setFromClient] = useState(false)
   const [saving, setSaving] = useState(false)
 
+  // A venda com cliente identificado já traz o CPF dele na nota (levantamento
+  // de 02/12/2026: a NFC-e não puxava o documento do cliente). Pessoa jurídica
+  // não entra: a NFC-e leva CPF, e a nota com CNPJ é a NF-e pelo financeiro
   useEffect(() => {
-    if (sale) setCpf('')
+    if (!sale) return
+    setCpf('')
+    setFromClient(false)
+    if (!sale.clientId) return
+    let alive = true
+    getItem({ route: `/client/${sale.clientId}` }).then((res) => {
+      const digits = String(res?.data?.general?.cpf ?? '').replace(/\D/g, '')
+      if (alive && res?.success && digits.length === 11) {
+        setCpf(maskCpf(digits))
+        setFromClient(true)
+      }
+    })
+    return () => {
+      alive = false
+    }
   }, [sale])
 
   const digits = cpf.replace(/\D/g, '')
@@ -109,10 +128,17 @@ export function SaleNfceDialog({
             inputMode="numeric"
             placeholder="000.000.000-00"
             value={cpf}
-            onChange={(event) => setCpf(maskCpf(event.target.value))}
+            onChange={(event) => {
+              setCpf(maskCpf(event.target.value))
+              setFromClient(false)
+            }}
           />
           {invalid ? (
             <p className="text-xs text-error">O CPF tem 11 números.</p>
+          ) : fromClient ? (
+            <p className="text-xs text-gray">
+              CPF do cliente da venda. Apague para emitir sem CPF.
+            </p>
           ) : (
             <p className="text-xs text-gray">
               Para nota com CNPJ (NF-e) ou de serviço (NFS-e), fature a venda

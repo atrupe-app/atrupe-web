@@ -64,6 +64,8 @@ export type CashMovement = {
   quotationId?: string
   // NFC-e (20/11/2026): a venda já foi recebida inteira, e a nota dela
   saleId?: string
+  // O cliente da venda, para a NFC-e sair com o CPF dele (02/12/2026)
+  clientId?: string | null
   paidInFull?: boolean
   nfce?: { id: string; status: string; numero: number | null } | null
   parts: PaymentPart[]

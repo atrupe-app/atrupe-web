@@ -2,8 +2,9 @@
 
 // A conciliação com o extrato (CX-6, LITE): o extrato em OFX que todo banco
 // exporta casa com os lançamentos da conta pelo valor e pela data. Até 3
-// dias úteis o casamento é sozinho; acima disso, sugestão a confirmar. O que
-// casou vira realizado; o que sobra fica em duas listas: no extrato e não no
+// dias úteis e com par único o sistema reconhece (✅); acima disso, sugere.
+// Nada é baixado sozinho: a parcela vira realizada quando a pessoa confirma
+// (revisão de 17/11/2026). O que sobra fica em duas listas: no extrato e não no
 // sistema (vira lançamento aqui), e no sistema e não no extrato (o que não
 // caiu). O depósito da operadora liquida o cartão, com a diferença na taxa.
 
@@ -154,7 +155,7 @@ export function Conciliation() {
     if (!res.success || !res.data) return toast.error(res.message)
     const { imported, duplicates, matched, suggested, unmatched } = res.data
     toast.success(
-      `${imported} linha(s) importada(s): ${matched} casada(s), ${suggested} sugestão(ões), ${unmatched} sobrando${duplicates ? ` · ${duplicates} já importada(s)` : ''}`,
+      `${imported} linha(s) importada(s): ${matched} casada(s), ${suggested} a confirmar, ${unmatched} sobrando${duplicates ? ` · ${duplicates} já importada(s)` : ''}`,
     )
     await refresh()
   }
@@ -287,6 +288,13 @@ export function Conciliation() {
                                 ? 'Sugestão: '
                                 : 'Casou com: '}
                               {line.matchedWith}
+                              {line.reason === 'AUTO' && (
+                                <span>
+                                  {' '}
+                                  · reconhecida pelo valor e pela data; confirme
+                                  para dar baixa
+                                </span>
+                              )}
                               {line.reason === 'MEMORY' && (
                                 <span> · reconhecida pelo histórico</span>
                               )}

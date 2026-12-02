@@ -15355,10 +15355,6 @@
     "es": "De dónde viene la depreciación que entra en el costo de los sectores. La edición se hace en el registro del activo.",
     "en": "Where the depreciation that goes into the departments' cost comes from. Editing is done in the asset's record."
   },
-  "fa20c5de2d": {
-    "es": "{imported} línea(s) importada(s): {matched} emparejada(s), {suggested} sugerencia(s), {unmatched} sin emparejar{valor}",
-    "en": "{imported} line(s) imported: {matched} matched, {suggested} suggestion(s), {unmatched} unmatched{valor}"
-  },
   "fa57f78d8a": {
     "es": "Usted no tiene permiso para ver las cuentas bancarias.",
     "en": "You don't have permission to view bank accounts."
@@ -23646,5 +23642,13 @@
   "b455f9216a": {
     "es": "Cuando un ingreso o gasto quede sin categoría, aparecerá aquí con la categoría que indican los movimientos similares de la empresa. Usted revisa los marcados y los aplica todos de una vez.",
     "en": "When an income or expense has no category, it shows up here with the category suggested by the company’s similar entries. You review the checked ones and apply them all at once."
+  },
+  "a008a1dc9f": {
+    "es": "{imported} línea(s) importada(s): {matched} emparejada(s), {suggested} por confirmar, {unmatched} sin emparejar{valor}",
+    "en": "{imported} line(s) imported: {matched} matched, {suggested} to confirm, {unmatched} unmatched{valor}"
+  },
+  "9b1cc0eb9e": {
+    "es": "· reconocida por el valor y la fecha; confirme para dar de baja",
+    "en": "· recognized by amount and date; confirm to settle"
   }
 }

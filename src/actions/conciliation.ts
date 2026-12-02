@@ -34,7 +34,9 @@ export type StatementLine = {
   matchedWith: string | null
   matchedBy: string | null
   // Reconhecida pelo histórico (MEMORY) ou pelo nome do extrato (NAME)
-  reason?: 'MEMORY' | 'NAME' | null
+  // AUTO: reconhecida pelo valor e pela data (par único, até 3 dias úteis),
+  // à espera da confirmação para a baixa
+  reason?: 'AUTO' | 'MEMORY' | 'NAME' | null
 }
 
 export type SystemEntry = {
