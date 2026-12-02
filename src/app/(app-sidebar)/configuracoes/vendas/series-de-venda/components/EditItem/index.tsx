@@ -65,6 +65,22 @@ export const billingOptions = [
   },
 ]
 
+/**
+ * Faturamentos da versão beta (plano de 02/12/2026), que esta versão não
+ * oferece: aparecem só quando a série ou o orçamento já vêm com eles, para o
+ * campo não ficar vazio quando a empresa volta da versão beta.
+ */
+export const billingShownOnlyOptions = [
+  {
+    value: 'SELLER_CHOICE',
+    label: 'O vendedor define na venda (no pedido ou na entrega)',
+  },
+  {
+    value: 'ON_SALE',
+    label: 'Cobrar na venda (o vendedor recebe à vista)',
+  },
+]
+
 const productionStatusOptions = [
   { value: 'MANAGE_PRODUCTION', label: 'Gerenciar produção' },
   {
@@ -155,12 +171,17 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
     )
   }
 
-  const filteredBillingOptions = !canBillOnDeliveryAndCheckout()
-    ? billingOptions.filter(
-        (option) =>
-          option.value === 'ON_ORDER' || option.value === 'NO_INVOICE',
-      )
-    : billingOptions
+  const filteredBillingOptions = [
+    ...(!canBillOnDeliveryAndCheckout()
+      ? billingOptions.filter(
+          (option) =>
+            option.value === 'ON_ORDER' || option.value === 'NO_INVOICE',
+        )
+      : billingOptions),
+    ...billingShownOnlyOptions.filter(
+      (option) => option.value === rowData?.billing?.value,
+    ),
+  ]
 
   const filterProductionStatusOptions = !canManageDeliverySchedule()
     ? productionStatusOptions.filter(

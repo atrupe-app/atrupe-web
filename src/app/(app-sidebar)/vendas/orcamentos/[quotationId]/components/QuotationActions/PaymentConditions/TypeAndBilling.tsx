@@ -1,7 +1,10 @@
 // Components
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FormSelect } from '@/components/common/form/FormSelect'
-import { billingOptions } from '@/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem'
+import {
+  billingOptions,
+  billingShownOnlyOptions,
+} from '@/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem'
 
 import { QuotationPaymentConditionsType } from './schema'
 import type { QuotationType } from '@/types/sales/quotation'
@@ -22,9 +25,10 @@ export function TypeAndBilling({ quotationData }: Props) {
   // Filtrar billingOptions para mostrar apenas a opção atual
   const currentBillingValue =
     quotationData.paymentConditions?.billing || 'ON_ORDER'
-  const filteredBillingOptions = billingOptions.filter(
-    (option) => option.value === currentBillingValue,
-  )
+  const filteredBillingOptions = [
+    ...billingOptions,
+    ...billingShownOnlyOptions,
+  ].filter((option) => option.value === currentBillingValue)
 
   return (
     <>

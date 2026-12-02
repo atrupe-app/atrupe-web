@@ -21,6 +21,13 @@ import { zodResolver } from '@hookform/resolvers/zod'
 // Types
 import { type LoginType, loginSchema } from './schema'
 import { safeRedirectPath } from '@/lib/safeRedirect'
+import {
+  type Channel,
+  CHANNEL_BUTTON,
+  CHANNEL_MESSAGE,
+  channelFromParam,
+  channelUrl,
+} from '@/config/channels'
 
 // Icons
 import { IconArrowRight } from '@tabler/icons-react'
@@ -32,6 +39,12 @@ export function LoginForm() {
   const router = useRouter()
 
   const searchParams = useSearchParams()
+
+  // A empresa está na outra versão do Atrupe: vem do login recusado ou da
+  // sessão encerrada por isso (/logout?versao=…).
+  const [channel, setChannel] = useState<Channel | null>(() =>
+    channelFromParam(searchParams.get('versao')),
+  )
 
   // Só destinos internos: um ?to=https://… levaria a pessoa para fora logo
   // depois de ela digitar a senha.
@@ -57,12 +70,21 @@ export function LoginForm() {
 
   const onSubmit = async (formValues: LoginType) => {
     setErrorState(null)
+    setChannel(null)
 
     const res = await signIn('credentials', {
       username: formValues.username,
       password: formValues.password,
       redirect: false,
     })
+
+    const wrongChannel = res?.code?.startsWith('wrong_channel_')
+      ? channelFromParam(res.code.slice('wrong_channel_'.length))
+      : null
+    if (wrongChannel) {
+      setChannel(wrongChannel)
+      return
+    }
 
     if (res?.error) {
       setErrorState(
@@ -134,6 +156,21 @@ export function LoginForm() {
           <span className="text-sm font-medium text-error text-center">
             {errorState}
           </span>
+        )}
+        {channel && (
+          <div className="flex flex-col items-center gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4 text-center">
+            <span className="text-sm font-medium text-gray-700">
+              {CHANNEL_MESSAGE[channel]}
+            </span>
+            <Button
+              type="button"
+              variant="default"
+              className="w-full"
+              onClick={() => window.location.assign(channelUrl(channel))}
+            >
+              {CHANNEL_BUTTON[channel]}
+            </Button>
+          </div>
         )}
         <div className="flex justify-between items-center w-full">
           <FormCheckbox name="remember" label="Continuar conectado" />

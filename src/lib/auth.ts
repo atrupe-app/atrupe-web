@@ -4,6 +4,7 @@ import NextAuth, { CredentialsSignin, type User } from 'next-auth'
 import Credentials from 'next-auth/providers/credentials'
 import { UAParser } from 'ua-parser-js'
 import type { BillingSituation } from '@/types/checkout'
+import { type Channel, channelFromCode } from '@/config/channels'
 
 /**
  * Login de quem transferiu o ambiente. O código chega à tela de login no
@@ -11,6 +12,17 @@ import type { BillingSituation } from '@/types/checkout'
  */
 class AccessTransferred extends CredentialsSignin {
   code = 'access_transferred'
+}
+
+/**
+ * A empresa está na outra versão do Atrupe (a beta ou a de sempre). A tela de
+ * login mostra o motivo e o botão para a versão certa (ver config/channels).
+ */
+class WrongChannel extends CredentialsSignin {
+  constructor(channel: Channel) {
+    super()
+    this.code = `wrong_channel_${channel}`
+  }
 }
 
 /** Folga para o relógio da Vercel e o do backend não baterem ao segundo. */
@@ -198,6 +210,15 @@ export const {
               'ACCESS_TRANSFERRED'
           ) {
             throw new AccessTransferred()
+          }
+
+          // A empresa está na outra versão: a API só diz isso com a senha
+          // certa, e o login leva a pessoa para lá.
+          const channel = channelFromCode(
+            axiosError?.response?.data?.userMessage?.code,
+          )
+          if (status === 409 && channel) {
+            throw new WrongChannel(channel)
           }
 
           // Credenciais inválidas: retorna null imediatamente

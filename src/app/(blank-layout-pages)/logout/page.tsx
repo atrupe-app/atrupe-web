@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { signOut } from 'next-auth/react'
 
 import Loading from '@/app/loading'
+import { channelFromParam } from '@/config/channels'
 
 /**
  * Sai pela rota do NextAuth (/api/auth/signout), num fetch comum. Com server
@@ -11,12 +12,20 @@ import Loading from '@/app/loading'
  * que voltasse 401 recarregava esta página antes de ele rodar, e o cookie
  * nunca era apagado. A navegação de página inteira para /login descarta o
  * estado do cliente.
+ *
+ * Com `?versao=beta|estavel` (a empresa passou para a outra versão do
+ * Atrupe), o login mostra o motivo e o botão para a versão certa.
  */
 export default function Logout() {
   useEffect(() => {
+    const channel = channelFromParam(
+      new URLSearchParams(window.location.search).get('versao'),
+    )
+    const target = channel ? `/login?versao=${channel}` : '/login'
+
     signOut({ redirect: false })
       .catch(() => null)
-      .finally(() => window.location.replace('/login'))
+      .finally(() => window.location.replace(target))
   }, [])
 
   return <Loading />
