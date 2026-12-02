@@ -186,6 +186,11 @@ export function NewClientModal({
         requirePrepayment: false,
       },
     },
+    // O limite de crédito padrão chega depois de a janela abrir, e o
+    // `values` novo refazia o formulário inteiro: o nome digitado antes
+    // sumia ("Nome é obrigatório" ao cadastrar). Guarda o que já foi
+    // digitado (02/12/2026)
+    resetOptions: { keepDirtyValues: true },
     mode: 'onChange',
   })
   const type = form.watch('type')
