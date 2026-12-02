@@ -44,8 +44,6 @@
     "paidExpensesByChartOf": "Paid expenses by chart of accounts",
     "noExpensesPaidInThe": "No expenses paid in the period.",
     "todaySAndThisWeek": "Today’s and this week’s bills",
-    "suppliers": "{valor} suppliers",
-    "customers": "{valor} customers",
     "overduePayments": "Overdue payments",
     "overdueReceipts": "Overdue receipts",
     "payableThisWeek": "Payable this week",

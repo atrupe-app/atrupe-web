@@ -44,8 +44,6 @@
     "paidExpensesByChartOf": "Despesas pagas pelo plano de contas",
     "noExpensesPaidInThe": "Nenhuma despesa paga no período.",
     "todaySAndThisWeek": "Contas do dia e da semana",
-    "suppliers": "{valor} fornecedores",
-    "customers": "{valor} clientes",
     "overduePayments": "Pagamentos vencidos",
     "overdueReceipts": "Recebimentos vencidos",
     "payableThisWeek": "A pagar na semana",
