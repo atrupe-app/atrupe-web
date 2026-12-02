@@ -236,13 +236,13 @@ export function NewCompany({
         favIconUrl: company?.personalization?.favIconUrl ?? '',
         textsBeforeItems: company?.personalization?.textsBeforeItems ?? '',
         textsAfterItems: company?.personalization?.textsAfterItems ?? '',
-        // Sem cor no backend, a salva neste navegador (só a da principal,
-        // que é a que o sistema mostra)
+        // Sem cor no backend, a salva neste navegador, de toda empresa: a
+        // principal pinta o sistema, e as outras, os documentos. Lida só na
+        // principal, a outra empresa abria "Cor padrão", e salvar qualquer
+        // campo dela apagava a cor gravada (02/12/2026)
         theme:
           parseCompanyTheme(company?.personalization?.theme) ??
-          (company?.principal && company.id
-            ? readThemeCookie(company.id)
-            : null),
+          (company?.id ? readThemeCookie(company.id) : null),
       },
       socialNetworks: {
         instagram: company?.socialNetworks?.instagram ?? '',
