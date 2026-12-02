@@ -709,8 +709,13 @@ export function QuotationItems({ data }: Props) {
                               {/* Uma linha por etapa da composição, como no
                                   legado (rodada de 24/11/2026, item 5) */}
                               {/* Sem composição, o relatório volta vazio
-                                  e nada aparece */}
-                              {item.product?.originalProductId ? (
+                                  e nada aparece. A rota é do recurso de
+                                  composição (LITE em diante): sem ele, cada
+                                  item aberto voltava 403 (02/12/2026) */}
+                              {item.product?.originalProductId &&
+                              hasFeature(
+                                FEATURES.PRODUCTS.PRODUCT_COMPOSITION,
+                              ) ? (
                                 <ItemStageLines
                                   target={reportTarget(item)}
                                   price={
