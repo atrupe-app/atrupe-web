@@ -42,6 +42,7 @@ export interface SelectOption {
 async function fetchRecentEntities<T extends EntityBase>(
   route: string,
   mapFunction?: (entity: T) => SelectOption,
+  extraFilters?: Record<string, string>,
 ): Promise<SelectOption[]> {
   const data = await getData({
     route,
@@ -49,6 +50,7 @@ async function fetchRecentEntities<T extends EntityBase>(
       orderBy: 'updatedAt',
       orderDirection: 'desc',
       limit: '5',
+      ...extraFilters,
     },
   })
 
@@ -72,12 +74,13 @@ async function fetchEntities<T extends EntityBase>(
   filterField: string = 'search',
   minChars: number,
   mapFunction?: (entity: T) => SelectOption,
+  extraFilters?: Record<string, string>,
 ): Promise<SelectOption[]> {
   if (query.length < minChars) return []
 
   const data = await getData({
     route,
-    filters: { [filterField]: query },
+    filters: { ...extraFilters, [filterField]: query },
     perPage: '9999',
   })
 
@@ -133,6 +136,8 @@ interface Props<T extends EntityBase = EntityBase> {
   minChars?: number // Mínimo de caracteres para iniciar a busca
   mapFunction?: (entity: T) => SelectOption // Função para mapear entidades para opções
   additionalOnChange?: (value: string) => void
+  // Filtros fixos da busca (ex.: só os ativos)
+  filters?: Record<string, string>
   emptyMessage?: string // Mensagem quando não há resultados
   loadingMessage?: string // Mensagem durante o carregamento
 }
@@ -150,16 +155,18 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
   emptyMessage = 'Vazio',
   loadingMessage = 'Buscando...',
   additionalOnChange,
+  filters,
 }: Props<T>) {
   const form = useFormContext()
   const { control } = form
 
   // Função de carregamento específica para esta instância
   const loadOptions = (query: string) =>
-    fetchEntities<T>(query, route, filterField, minChars, mapFunction)
+    fetchEntities<T>(query, route, filterField, minChars, mapFunction, filters)
 
   // Função para carregar opções padrão (últimos itens modificados)
-  const loadDefaultOptions = () => fetchRecentEntities<T>(route, mapFunction)
+  const loadDefaultOptions = () =>
+    fetchRecentEntities<T>(route, mapFunction, filters)
 
   // Handler para processar mudanças no select
   const handleChange = (selectedOption: SelectOption | null) => {

@@ -34,7 +34,7 @@ import type {
 import { SearchParamsType } from '@/types/coreTypes'
 
 // Actions
-import { deleteItemNew, getData } from '@/actions/_cruds'
+import { deleteItemNew, getData, updateItemNew } from '@/actions/_cruds'
 
 // Third-party
 import {
@@ -45,6 +45,7 @@ import {
 } from '@tanstack/react-query'
 
 // Icon
+import { toast } from 'sonner'
 import { IconCircleX, IconPencil } from '@tabler/icons-react'
 
 interface Props extends SearchParamsType {}
@@ -78,6 +79,25 @@ export function PaymentConditionsData({ searchParams }: Props) {
       queryClient.invalidateQueries()
     },
   })
+
+  // Reativar a condição inativada (relatório do START, 02/12/2026), no lugar
+  // de cadastrar outra igual. Os vínculos com as contas bancárias saíram ao
+  // inativar: a condição volta à venda quando uma conta a recebe de novo
+  const handleReactivatePaymentCondition = async (id: string) => {
+    const res = await updateItemNew({
+      route: `/payment-condition/${id}/reactivate`,
+      data: {},
+    })
+    if (!res.success) {
+      toast.error(res.message || 'Erro ao reativar condição de pagamento')
+      return
+    }
+    toast.success('Condição de pagamento reativada.', {
+      description:
+        'Para ela voltar às vendas, marque-a na conta bancária que recebe por ela, em Contas bancárias.',
+    })
+    queryClient.invalidateQueries()
+  }
 
   const handleDisablePaymentCondition = async (id: string) => {
     await alertDialog.open({
@@ -165,15 +185,27 @@ export function PaymentConditionsData({ searchParams }: Props) {
                                             setOpenDialog('edit')
                                           }}
                                         />
-                                        <ActionButton
-                                          Icon={IconCircleX}
-                                          tooltip="Desativar"
-                                          onClick={() => {
-                                            handleDisablePaymentCondition(
-                                              condition?.id || '',
-                                            )
-                                          }}
-                                        />
+                                        {condition?.isActive ? (
+                                          <ActionButton
+                                            Icon={IconCircleX}
+                                            tooltip="Desativar"
+                                            onClick={() => {
+                                              handleDisablePaymentCondition(
+                                                condition?.id || '',
+                                              )
+                                            }}
+                                          />
+                                        ) : (
+                                          <ActionButton
+                                            gesto="reativar"
+                                            tooltip="Reativar"
+                                            onClick={() => {
+                                              handleReactivatePaymentCondition(
+                                                condition?.id || '',
+                                              )
+                                            }}
+                                          />
+                                        )}
                                       </PermissionGate>
                                     </TooltipProvider>
                                   </div>

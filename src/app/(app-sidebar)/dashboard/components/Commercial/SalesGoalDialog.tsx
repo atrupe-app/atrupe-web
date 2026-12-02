@@ -22,22 +22,22 @@ import { formatCurrencyToBrl } from '@/lib/utils'
 
 import { monthLabel } from './month-label'
 
-const toText = (value: number | null) =>
-  value
-    ? value.toLocaleString('pt-BR', {
+// Os valores vão e voltam em centavos, como no resto do sistema (o
+// formatMoney divide por 100). Antes, o digitado ia em reais e se somava à
+// base em centavos: R$ 500.000 + R$ 150.000 apareciam como R$ 6.500
+// (relatório do START, 02/12/2026)
+const toText = (cents: number | null) =>
+  cents
+    ? (cents / 100).toLocaleString('pt-BR', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       })
     : ''
 
 // Digita-se só número: os dois últimos são os centavos
-const mask = (text: string) => {
-  const digits = text.replace(/[^0-9]/g, '')
-  return digits ? toText(Number(digits) / 100) : ''
-}
+const toCents = (text: string) => Number(text.replace(/[^0-9]/g, '') || 0)
 
-const toNumber = (text: string) =>
-  Number(text.replace(/[^0-9]/g, '') || 0) / 100
+const mask = (text: string) => toText(toCents(text))
 
 interface SalesGoalDialogProps {
   open: boolean
@@ -73,7 +73,7 @@ export function SalesGoalDialog({
   const total = sellers.reduce(
     (sum, seller) =>
       sum +
-      (toNumber(values[seller.employeeId] ?? '') ||
+      (toCents(values[seller.employeeId] ?? '') ||
         (seller.source !== 'DEFINED' ? (seller.goal ?? 0) : 0)),
     0,
   )
@@ -83,7 +83,7 @@ export function SalesGoalDialog({
     const res = await updateSalesGoals(
       sellers.map((seller) => ({
         employeeId: seller.employeeId,
-        value: toNumber(values[seller.employeeId] ?? '') || null,
+        value: toCents(values[seller.employeeId] ?? '') || null,
       })),
     )
     setSaving(false)

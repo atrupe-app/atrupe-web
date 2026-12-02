@@ -23634,5 +23634,17 @@
   "f63c2e26d4": {
     "es": "Solo el soporte de Atrupe desbloquea. Escríbenos por el WhatsApp de soporte.",
     "en": "Only Atrupe support can unblock it. Contact us through the support WhatsApp."
+  },
+  "555bb9d277": {
+    "es": "Condición de pago reactivada.",
+    "en": "Payment term reactivated."
+  },
+  "1961a08fd8": {
+    "es": "Para que vuelva a las ventas, márquela en la cuenta bancaria que la recibe, en Cuentas bancarias.",
+    "en": "To use it in sales again, select it on the bank account that receives it, under Bank accounts."
+  },
+  "b455f9216a": {
+    "es": "Cuando un ingreso o gasto quede sin categoría, aparecerá aquí con la categoría que indican los movimientos similares de la empresa. Usted revisa los marcados y los aplica todos de una vez.",
+    "en": "When an income or expense has no category, it shows up here with the category suggested by the company’s similar entries. You review the checked ones and apply them all at once."
   }
 }

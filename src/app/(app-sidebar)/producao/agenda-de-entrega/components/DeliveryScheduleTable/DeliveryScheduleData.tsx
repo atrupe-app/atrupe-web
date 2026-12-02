@@ -737,8 +737,15 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                               />
                                             </PermissionGate>
                                           ) : null}
+                                          {/* Faturar na entrega é do LITE em
+                                              diante: no START a venda fatura
+                                              no pedido (relatório do START,
+                                              02/12/2026) */}
                                           {!deliverySchedule?.financial
-                                            ?.billed ? (
+                                            ?.billed &&
+                                          hasFeature(
+                                            'can_bill_on_delivery_and_checkout',
+                                          ) ? (
                                             <PermissionGate
                                               permissions={[
                                                 'production:delivery_schedule:edit',

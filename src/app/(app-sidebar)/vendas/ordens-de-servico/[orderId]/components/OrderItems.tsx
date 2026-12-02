@@ -59,8 +59,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 // Libs
 import { actionDisabled } from '@/lib/quotation'
-import { usePlanFeatures } from '@/hooks/usePlanFeatures'
-import { OrderItemEdit } from './OrderItemEdit'
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
 import {
   calculateTotalQuantity,
@@ -86,10 +84,10 @@ export function OrderItems({ data }: Props) {
   const [accordionValue, setAccordionValue] = useState<string[]>()
 
   const status = data?.status
-  // Sem estoque, o item da O.S. aprovada muda a composição e o servidor
-  // refaz o retrato (PO, 14/10/2026); com estoque, fica como foi vendido
-  const { hasFeature } = usePlanFeatures()
-  const canEditItem = status !== 'CANCELED' && !hasFeature('stock_control')
+  // A O.S. aprovada não se altera (GP-51, 23/11/2026): os botões de mudar o
+  // item ficam apagados, e para mudar usa-se "Refazer a O.S.". Antes, sem
+  // estoque, um segundo lápis editava o item e o Fluxo financeiro ficava
+  // com o valor antigo (relatório do START, 02/12/2026)
 
   const queryClient = useQueryClient()
 
@@ -212,14 +210,6 @@ export function OrderItems({ data }: Props) {
                               <TableCell className="py-4">
                                 <div className="flex justify-end gap-1">
                                   <TooltipProvider>
-                                    {canEditItem &&
-                                    item?.product?.originalProductId ? (
-                                      <PermissionGate
-                                        permissions={['sale:order:edit']}
-                                      >
-                                        <OrderItemEdit item={item} />
-                                      </PermissionGate>
-                                    ) : null}
                                     <PermissionGate
                                       permissions={['sale:order:edit']}
                                     >
@@ -382,14 +372,6 @@ export function OrderItems({ data }: Props) {
                               <TableCell>
                                 <div className="flex justify-end gap-1">
                                   <TooltipProvider>
-                                    {canEditItem &&
-                                    item?.product?.originalProductId ? (
-                                      <PermissionGate
-                                        permissions={['sale:order:edit']}
-                                      >
-                                        <OrderItemEdit item={item} />
-                                      </PermissionGate>
-                                    ) : null}
                                     <PermissionGate
                                       permissions={['sale:order:edit']}
                                     >

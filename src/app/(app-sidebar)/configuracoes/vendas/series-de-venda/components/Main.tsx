@@ -3,7 +3,8 @@
 import { useState } from 'react'
 
 // Components
-import { EditItemDialog } from './EditItem'
+import { EditItemDialog, effectiveBilling } from './EditItem'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { NewSerieDialog } from './NewSerie'
 import { Topbar } from '@/components/common/Topbar'
 import { ActionButton } from '@/components/common/ActionButton'
@@ -39,6 +40,16 @@ export function Main() {
   const [togglingId, setTogglingId] = useState<string>()
 
   const queryClient = useQueryClient()
+
+  // O faturamento que vale no plano: no START, a série que guardou "faturar
+  // na entrega" fatura no pedido (relatório do START, 02/12/2026)
+  const { canBillOnDeliveryAndCheckout } = usePlanFeatures()
+  const billingLabel = (billing?: SaleSeriesType['billing']) =>
+    billing?.value &&
+    effectiveBilling(billing.value, canBillOnDeliveryAndCheckout()) !==
+      billing.value
+      ? 'Faturar no pedido'
+      : billing?.label
 
   const { data, isLoading } = useQuery({
     staleTime: Infinity,
@@ -205,7 +216,7 @@ export function Main() {
                   <DetailCardRowItem showSeparator={false} className="pb-4">
                     <TextSupportingText
                       supporting="Faturamento"
-                      text={item?.billing?.label || '-'}
+                      text={billingLabel(item?.billing) || '-'}
                     />
                     <TextSupportingText
                       supporting="Envio para produção"

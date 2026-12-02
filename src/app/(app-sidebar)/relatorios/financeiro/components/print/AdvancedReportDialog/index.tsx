@@ -236,6 +236,7 @@ export function AdvancedReportDialog({ activeTab }: Props) {
                 />
               ) : (
                 <SupplierSelector
+                  includeInactive
                   name="clientId"
                   label="Fornecedor"
                   placeholder="Todos os fornecedores"

@@ -112,9 +112,18 @@ export function UncategorizedDialog({
           {isLoading ? (
             <Skeleton className="h-40 w-full" />
           ) : !entries.length ? (
-            <p className="text-sm text-gray">
-              Nenhum lançamento sem categoria.
-            </p>
+            // O vazio diz para que a janela serve (relatório do START,
+            // 02/12/2026: não estava claro)
+            <div className="space-y-1 text-sm text-gray">
+              <p className="font-medium text-gray-900">
+                Nenhum lançamento sem categoria.
+              </p>
+              <p>
+                Quando uma receita ou despesa ficar sem categoria, ela aparece
+                aqui com a categoria que os lançamentos parecidos da empresa
+                indicam. Você confere as marcadas e aplica todas de uma vez.
+              </p>
+            </div>
           ) : (
             <ul className="divide-y divide-gray-100">
               {entries.map((entry) => {

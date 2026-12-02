@@ -3,6 +3,8 @@
 import { IconUser as User } from '@tabler/icons-react'
 import { FormAsyncSelect } from '@/components/common/form/FormAsyncSelect'
 
+const ACTIVE_ONLY = { status: 'ACTIVE' }
+
 interface Props {
   name: string
   label: string
@@ -10,6 +12,8 @@ interface Props {
   width?: string
   value?: string
   additionalOnChange?: (value: string) => void
+  // Os inativos só entram onde se consulta o que passou (filtro de relatório)
+  includeInactive?: boolean
 }
 
 /**
@@ -22,6 +26,7 @@ export function SupplierSelector({
   width,
   placeholder = 'Selecione um fornecedor',
   additionalOnChange,
+  includeInactive = false,
 }: Props) {
   return (
     <FormAsyncSelect
@@ -35,6 +40,9 @@ export function SupplierSelector({
       emptyMessage="Nenhum fornecedor encontrado"
       loadingMessage="Buscando fornecedores..."
       additionalOnChange={additionalOnChange}
+      // Fornecedor inativo não entra em lançamento novo (relatório do START,
+      // 02/12/2026)
+      filters={includeInactive ? undefined : ACTIVE_ONLY}
     />
   )
 }

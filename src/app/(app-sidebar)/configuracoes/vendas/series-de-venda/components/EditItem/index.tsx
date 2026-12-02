@@ -46,6 +46,17 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { useState, useEffect } from 'react'
 
+// O que a série fatura sem o recurso do plano (START): faturar na entrega e
+// "o vendedor define" valem como faturar no pedido, como o servidor faz
+// (series-billing.ts). A série que guardou uma dessas no LITE mostra o que
+// vale, e não a opção que o plano não tem (relatório do START, 02/12/2026)
+export const PLAN_BILLING = ['ON_DELIVERY', 'SELLER_CHOICE']
+
+export const effectiveBilling = (
+  value: string | undefined,
+  hasFeature: boolean,
+) => (!hasFeature && value && PLAN_BILLING.includes(value) ? 'ON_ORDER' : value)
+
 export const billingOptions = [
   {
     value: 'ON_ORDER',
@@ -123,7 +134,11 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
     currentBudgetNumber: rowData?.currentBudgetNumber || 0,
     proposalValidity: rowData?.proposalValidity || 0,
     deliveryDeadline: rowData?.deliveryDeadline || 0,
-    billing: rowData?.billing?.value || '',
+    billing:
+      effectiveBilling(
+        rowData?.billing?.value,
+        canBillOnDeliveryAndCheckout(),
+      ) || '',
     sendToProduction: rowData?.sendToProduction?.value || '',
     productionStatus: rowData?.productionStatus?.value || '',
     isDefault: rowData?.isDefault || false,
@@ -175,10 +190,14 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
     )
   }
 
-  // A série que já fatura de um jeito o mantém na lista
+  // A série que já fatura de um jeito o mantém na lista, se o plano tem
+  const currentBilling = effectiveBilling(
+    rowData?.billing?.value,
+    canBillOnDeliveryAndCheckout(),
+  )
   const filteredBillingOptions = billingOptions.filter(
     (option) =>
-      option.value === rowData?.billing?.value ||
+      option.value === currentBilling ||
       (option.value === 'ON_CHECKOUT'
         ? canBillOnCheckout()
         : option.value === 'ON_DELIVERY' ||
