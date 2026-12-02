@@ -1,0 +1,106 @@
+name: Deploy Beta to Vercel
+
+# A versão beta (plano de 02/12/2026, docs/planos/publicacao-start/
+# plano-beta-start-2026-12-02.md, na pasta de trabalho): o dev num SHA fixo,
+# para as empresas escolhidas no Super Admin, em beta.atrupe.com.br. Projeto
+# próprio na Vercel (atrupe-beta), publicado como a produção: build --prod,
+# sem as telas de demonstração.
+#
+# Precisa, criados pelo dono do repositório e da Vercel:
+#   - o projeto atrupe-beta na Vercel, com o domínio beta.atrupe.com.br e o
+#     ambiente Production (API_URL da API do beta, AUTH_SECRET próprio);
+#   - o segredo VERCEL_BETA_PROJECT_ID (o VERCEL_TOKEN e o VERCEL_ORG_ID são
+#     os de sempre, se o projeto ficar no mesmo time).
+
+on:
+  push:
+    branches:
+      - beta
+
+concurrency:
+  group: deploy-beta
+  cancel-in-progress: true
+
+jobs:
+  fronteira:
+    uses: ./.github/workflows/fronteira.yml
+
+  deploy:
+    needs: fronteira
+    runs-on: ubuntu-latest
+    environment:
+      name: beta
+      url: https://beta.atrupe.com.br
+    env:
+      BETA_API_URL: ${{ vars.BETA_API_URL || 'https://api-beta.atrupe.com.br' }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: O projeto do beta e a ponte
+        run: |
+          if [ -z "$VERCEL_BETA_PROJECT_ID" ]; then
+            echo "::error::Falta o segredo VERCEL_BETA_PROJECT_ID (o Project ID do atrupe-beta na Vercel). Sem ele, o deploy iria para o projeto errado."
+            exit 1
+          fi
+          # Sem a ponte, o login não leva quem é do outro canal à versão certa.
+          if [ ! -f src/config/channels.ts ]; then
+            echo "::error::src/config/channels.ts não existe: a ponte (main) ainda não entrou nesta branch. Faça a junção main → dev antes de avançar o beta."
+            exit 1
+          fi
+        env:
+          VERCEL_BETA_PROJECT_ID: ${{ secrets.VERCEL_BETA_PROJECT_ID }}
+
+      # A mesma versão da produção (deploy.yml)
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@63.1.0
+
+      - name: Pull Vercel Project Info
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_BETA_PROJECT_ID }}
+
+      # Apontado para a API da produção, o front do beta mandaria a empresa do
+      # beta de volta ao beta a cada login (a API de sempre a recusa).
+      - name: O front do beta fala com a API do beta
+        run: |
+          API=$(sed -n 's/^API_URL=//p' .vercel/.env.production.local | tail -1 | tr -d '"[:space:]' | sed 's:/*$::')
+          if [ "$API" != "${BETA_API_URL%/}" ]; then
+            echo "::error::A API_URL do ambiente Production do projeto atrupe-beta na Vercel é '$API', e não $BETA_API_URL."
+            exit 1
+          fi
+
+      - name: Recusar a flag de demonstração no beta
+        run: |
+          if [ "${NEXT_PUBLIC_DEMO_DATA:-}" = "on" ] || [ "${NEXT_PUBLIC_REVIEW_MARKS:-}" = "on" ] ||
+            grep -Eqs '^NEXT_PUBLIC_(DEMO_DATA|REVIEW_MARKS)="?on"?[[:space:]]*$' .vercel/.env.production.local; then
+            echo "::error::NEXT_PUBLIC_DEMO_DATA e NEXT_PUBLIC_REVIEW_MARKS não podem estar ligadas no beta. Apague as duas do ambiente Production do projeto atrupe-beta."
+            exit 1
+          fi
+
+      - name: Build Project Artifacts
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_BETA_PROJECT_ID }}
+          NEXT_PUBLIC_DEMO_DATA: 'off'
+          NEXT_PUBLIC_REVIEW_MARKS: 'off'
+
+      - name: A flag ficou embutida no build
+        run: |
+          if grep -rlF --exclude='*.map' "process.env.NEXT_PUBLIC_DEMO_DATA" .vercel/output; then
+            echo "::error::O build ainda lê NEXT_PUBLIC_DEMO_DATA em tempo de execução nos arquivos acima."
+            exit 1
+          fi
+
+      - name: Deploy Project Artifacts to Vercel
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_BETA_PROJECT_ID }}
