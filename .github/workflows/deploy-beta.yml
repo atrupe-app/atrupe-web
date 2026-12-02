@@ -2,15 +2,24 @@ name: Deploy Beta to Vercel
 
 # A versão beta (plano de 02/12/2026, docs/planos/publicacao-start/
 # plano-beta-start-2026-12-02.md, na pasta de trabalho): o dev num SHA fixo,
-# para as empresas escolhidas no Super Admin, em beta.atrupe.com.br. Projeto
-# próprio na Vercel (atrupe-beta), publicado como a produção: build --prod,
-# sem as telas de demonstração.
+# para as empresas escolhidas no Super Admin, em beta.atrupe.com.br.
 #
-# Precisa, criados pelo dono do repositório e da Vercel:
-#   - o projeto atrupe-beta na Vercel, com o domínio beta.atrupe.com.br e o
-#     ambiente Production (API_URL da API do beta, AUTH_SECRET próprio);
-#   - o segredo VERCEL_BETA_PROJECT_ID (o VERCEL_TOKEN e o VERCEL_ORG_ID são
-#     os de sempre, se o projeto ficar no mesmo time).
+# Como o homolog: o mesmo projeto da produção na Vercel, no ambiente Preview,
+# com o domínio beta.atrupe.com.br ligado ao branch beta (decisão do usuário
+# em 02/12/2026). Os deploys automáticos da Vercel ficam desligados
+# (vercel.json): o build e o deploy são daqui, e o --meta githubCommitRef diz
+# à Vercel que o deploy é do branch beta, o que leva o domínio a ele.
+#
+# O ambiente Preview é o do homolog. Por isso o build troca o que muda do
+# homolog para o beta, que roda com clientes reais no banco da produção:
+#   - API_URL: a API do beta, no build e na execução (--env);
+#   - NEXT_PUBLIC_ENV=production: fora dele, o sistema mostra a faixa
+#     "Homologação: as alterações feitas aqui não vão para a produção" e o
+#     código de verificação do e-mail na própria tela;
+#   - NEXT_PUBLIC_APP_URL: o endereço do beta;
+#   - NEXT_PUBLIC_NOINDEX=on: o robots.txt recusa os buscadores, porque as
+#     mesmas páginas estão em app.atrupe.com.br;
+#   - sem as telas de demonstração.
 
 on:
   push:
@@ -33,25 +42,20 @@ jobs:
       url: https://beta.atrupe.com.br
     env:
       BETA_API_URL: ${{ vars.BETA_API_URL || 'https://api-beta.atrupe.com.br' }}
+      BETA_APP_URL: https://beta.atrupe.com.br
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: O projeto do beta e a ponte
+      # Sem a ponte, o login não leva quem é do outro canal à versão certa.
+      - name: A ponte no código
         run: |
-          if [ -z "$VERCEL_BETA_PROJECT_ID" ]; then
-            echo "::error::Falta o segredo VERCEL_BETA_PROJECT_ID (o Project ID do atrupe-beta na Vercel). Sem ele, o deploy iria para o projeto errado."
-            exit 1
-          fi
-          # Sem a ponte, o login não leva quem é do outro canal à versão certa.
           if [ ! -f src/config/channels.ts ]; then
             echo "::error::src/config/channels.ts não existe: a ponte (main) ainda não entrou nesta branch. Faça a junção main → dev antes de avançar o beta."
             exit 1
           fi
-        env:
-          VERCEL_BETA_PROJECT_ID: ${{ secrets.VERCEL_BETA_PROJECT_ID }}
 
-      # A mesma versão da produção (deploy.yml)
+      # A mesma versão da produção e do homolog
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -61,34 +65,36 @@ jobs:
         run: npm install --global vercel@63.1.0
 
       - name: Pull Vercel Project Info
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_BETA_PROJECT_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
-      # Apontado para a API da produção, o front do beta mandaria a empresa do
-      # beta de volta ao beta a cada login (a API de sempre a recusa).
-      - name: O front do beta fala com a API do beta
+      # Troca no arquivo que o 'vercel pull' baixou, como o homolog faz com a
+      # API_URL: assim vale o valor do beta, seja qual for a precedência entre
+      # o arquivo e o ambiente do build.
+      - name: As variáveis do beta
         run: |
-          API=$(sed -n 's/^API_URL=//p' .vercel/.env.production.local | tail -1 | tr -d '"[:space:]' | sed 's:/*$::')
-          if [ "$API" != "${BETA_API_URL%/}" ]; then
-            echo "::error::A API_URL do ambiente Production do projeto atrupe-beta na Vercel é '$API', e não $BETA_API_URL."
-            exit 1
-          fi
-
-      - name: Recusar a flag de demonstração no beta
-        run: |
-          if [ "${NEXT_PUBLIC_DEMO_DATA:-}" = "on" ] || [ "${NEXT_PUBLIC_REVIEW_MARKS:-}" = "on" ] ||
-            grep -Eqs '^NEXT_PUBLIC_(DEMO_DATA|REVIEW_MARKS)="?on"?[[:space:]]*$' .vercel/.env.production.local; then
-            echo "::error::NEXT_PUBLIC_DEMO_DATA e NEXT_PUBLIC_REVIEW_MARKS não podem estar ligadas no beta. Apague as duas do ambiente Production do projeto atrupe-beta."
-            exit 1
-          fi
+          F=.vercel/.env.preview.local
+          sed -i -E '/^(API_URL|NEXT_PUBLIC_ENV|NEXT_PUBLIC_APP_URL|NEXT_PUBLIC_NOINDEX|NEXT_PUBLIC_DEMO_DATA|NEXT_PUBLIC_REVIEW_MARKS)=/d' "$F"
+          {
+            echo "API_URL=\"$BETA_API_URL\""
+            echo 'NEXT_PUBLIC_ENV="production"'
+            echo "NEXT_PUBLIC_APP_URL=\"$BETA_APP_URL\""
+            echo 'NEXT_PUBLIC_NOINDEX="on"'
+            echo 'NEXT_PUBLIC_DEMO_DATA="off"'
+            echo 'NEXT_PUBLIC_REVIEW_MARKS="off"'
+          } >> "$F"
 
       - name: Build Project Artifacts
-        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_BETA_PROJECT_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          API_URL: ${{ env.BETA_API_URL }}
+          NEXT_PUBLIC_ENV: production
+          NEXT_PUBLIC_APP_URL: ${{ env.BETA_APP_URL }}
+          NEXT_PUBLIC_NOINDEX: 'on'
           NEXT_PUBLIC_DEMO_DATA: 'off'
           NEXT_PUBLIC_REVIEW_MARKS: 'off'
 
@@ -99,8 +105,14 @@ jobs:
             exit 1
           fi
 
+      # O --meta marca o deploy como do branch beta: é o que leva a ele o
+      # domínio beta.atrupe.com.br, ligado ao branch no ambiente Preview.
+      # Cada deploy também tem a URL própria, registrada no resumo.
       - name: Deploy Project Artifacts to Vercel
-        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: |
+          URL=$(vercel deploy --prebuilt --env API_URL="$BETA_API_URL" --meta githubDeployment=1 --meta githubCommitRef="$GITHUB_REF_NAME" --token=${{ secrets.VERCEL_TOKEN }})
+          echo "Deployment: $URL"
+          echo "### Beta deste commit: $URL (domínio: $BETA_APP_URL)" >> "$GITHUB_STEP_SUMMARY"
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_BETA_PROJECT_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
