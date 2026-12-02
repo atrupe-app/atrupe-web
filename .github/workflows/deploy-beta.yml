@@ -17,9 +17,9 @@ name: Deploy Beta to Vercel
 #     "Homologação: as alterações feitas aqui não vão para a produção" e o
 #     código de verificação do e-mail na própria tela;
 #   - NEXT_PUBLIC_APP_URL: o endereço do beta;
-#   - NEXT_PUBLIC_NOINDEX=on: o robots.txt recusa os buscadores, porque as
-#     mesmas páginas estão em app.atrupe.com.br;
 #   - sem as telas de demonstração.
+# Os buscadores ficam de fora pelo X-Robots-Tag do next.config.mjs, que vale
+# para todas as respostas do projeto.
 
 on:
   push:
@@ -76,12 +76,11 @@ jobs:
       - name: As variáveis do beta
         run: |
           F=.vercel/.env.preview.local
-          sed -i -E '/^(API_URL|NEXT_PUBLIC_ENV|NEXT_PUBLIC_APP_URL|NEXT_PUBLIC_NOINDEX|NEXT_PUBLIC_DEMO_DATA|NEXT_PUBLIC_REVIEW_MARKS)=/d' "$F"
+          sed -i -E '/^(API_URL|NEXT_PUBLIC_ENV|NEXT_PUBLIC_APP_URL|NEXT_PUBLIC_DEMO_DATA|NEXT_PUBLIC_REVIEW_MARKS)=/d' "$F"
           {
             echo "API_URL=\"$BETA_API_URL\""
             echo 'NEXT_PUBLIC_ENV="production"'
             echo "NEXT_PUBLIC_APP_URL=\"$BETA_APP_URL\""
-            echo 'NEXT_PUBLIC_NOINDEX="on"'
             echo 'NEXT_PUBLIC_DEMO_DATA="off"'
             echo 'NEXT_PUBLIC_REVIEW_MARKS="off"'
           } >> "$F"
@@ -94,7 +93,6 @@ jobs:
           API_URL: ${{ env.BETA_API_URL }}
           NEXT_PUBLIC_ENV: production
           NEXT_PUBLIC_APP_URL: ${{ env.BETA_APP_URL }}
-          NEXT_PUBLIC_NOINDEX: 'on'
           NEXT_PUBLIC_DEMO_DATA: 'off'
           NEXT_PUBLIC_REVIEW_MARKS: 'off'
 
