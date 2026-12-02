@@ -34,8 +34,9 @@ export default async function AppLayout({ children }: PropsWithChildren) {
         <div className="app-ground flex flex-1 overflow-hidden">
           <Sidebar />
           {/* Margens da área de trabalho com respiro (26/11/2026): 32 px à
-              esquerda, 24 px no topo e à direita */}
-          <main className="flex-1 pl-8 pr-6 pt-6 overflow-y-auto pb-20 max-lg:px-4">
+              esquerda, 24 px no topo e à direita. Embaixo, o pb-36 de 25/11:
+              o fim da tela sobe acima dos dois botões flutuantes */}
+          <main className="flex-1 pl-8 pr-6 pt-6 overflow-y-auto pb-36 max-lg:px-4">
             {children}
           </main>
           {/* Os botões flutuantes, um sobre o outro: o suporte no WhatsApp e
