@@ -271,7 +271,7 @@ test.describe.skip(
       // 1. Login
       await page.goto('/login')
       await page.getByLabel(/e-?mail/i).fill(userEmail)
-      await page.getByLabel(/senha/i).fill(userPassword)
+      await page.getByLabel('Senha', { exact: true }).fill(userPassword)
 
       // Intercepta a resposta de login para debug
       page.on('response', async (response) => {
@@ -378,7 +378,7 @@ test.describe.skip(
 
       await adminPage.goto('/login')
       await adminPage.getByLabel(/e-?mail/i).fill(admin.email)
-      await adminPage.getByLabel(/senha/i).fill(admin.password)
+      await adminPage.getByLabel('Senha', { exact: true }).fill(admin.password)
       await adminPage
         .getByRole('button', { name: /entrar|login|acessar/i })
         .click()

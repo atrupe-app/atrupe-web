@@ -37,7 +37,7 @@ test.describe.skip(
       // Login com o novo usuário
       await page.goto('/login')
       await page.getByLabel(/e-?mail/i).fill(userEmail)
-      await page.getByLabel(/senha/i).fill(userPassword)
+      await page.getByLabel('Senha', { exact: true }).fill(userPassword)
       await page.getByRole('button', { name: /entrar|login|acessar/i }).click()
 
       // Aguarda sair da tela de login (evita timeout do evento 'load')

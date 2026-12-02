@@ -11,9 +11,11 @@ export async function loginAs(
 ): Promise<void> {
   await page.goto('/login')
 
-  // Fill in credentials
+  // Fill in credentials. A senha pelo rótulo exato: o olho do campo se
+  // chama "Mostrar senha" desde o redesenho (02/12/2026), e o /senha/i
+  // achava os dois
   await page.getByLabel(/e-?mail/i).fill(email)
-  await page.getByLabel(/senha/i).fill(password)
+  await page.getByLabel('Senha', { exact: true }).fill(password)
 
   // Submit
   await page.getByRole('button', { name: /entrar|login|acessar/i }).click()

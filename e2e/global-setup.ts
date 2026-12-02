@@ -47,7 +47,8 @@ async function login(
     await expect(async () => {
       if (!onLogin()) return
       await page.getByLabel(/e-?mail/i).fill(email)
-      await page.getByLabel(/senha/i).fill(password)
+      // Exato: o olho do campo se chama "Mostrar senha" (redesenho, 02/12)
+      await page.getByLabel('Senha', { exact: true }).fill(password)
       await page.getByRole('button', { name: /entrar|login|acessar/i }).click()
       await page.waitForURL((url) => !url.pathname.startsWith('/login'), {
         timeout: 10_000,
