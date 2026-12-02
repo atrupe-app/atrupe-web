@@ -54,7 +54,7 @@ export default function BankCardsSandboxPage() {
                         hasLines={false}
                         name="OLIVIA RHYE"
                         number="1234 1234 1234 1234"
-                        className="group-hover:scale-105 transition-transform duration-300"
+                        className="group-hover:scale-105 transition-transform duration-slow"
                       />
                       <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wider">
                         {intent} - Plain
@@ -69,7 +69,7 @@ export default function BankCardsSandboxPage() {
                         hasLines={true}
                         name="OLIVIA RHYE"
                         number="1234 1234 1234 1234"
-                        className="group-hover:scale-105 transition-transform duration-300"
+                        className="group-hover:scale-105 transition-transform duration-slow"
                       />
                       <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wider">
                         {intent} - Topography

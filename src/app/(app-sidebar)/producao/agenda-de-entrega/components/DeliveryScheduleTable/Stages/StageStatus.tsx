@@ -170,7 +170,7 @@ export function StageStatusDropdown({
     if (!res?.success) {
       // Trocar o status da etapa é recurso de plano: o servidor recusa sem
       // ele.
-      notifyActionError(res, 'Ocorreu um erro')
+      notifyActionError(res, 'Algo deu errado. Tente de novo.')
       return
     }
 

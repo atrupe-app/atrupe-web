@@ -1,10 +1,9 @@
 {
   "inicio": {
-    "atrupeBanner": "Atrupe Banner",
+    "loading": "Loading",
     "somethingWentWrong": "Something went wrong!",
     "backToHome": "Back to home",
     "managementSystemForVisualCommunication": "Management system for visual communication",
-    "loading": "Loading",
     "pageNotFound": "Page not found"
   }
 }

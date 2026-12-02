@@ -68,7 +68,7 @@ const ProgressCircle = React.forwardRef<HTMLDivElement, ProgressCircleProps>(
               />
               {/* Indicator */}
               <circle
-                className="transition-all duration-300 ease-in-out"
+                className="transition-all duration-slow ease-easy-ease"
                 strokeWidth={strokeWidth}
                 strokeDasharray={`${circumference / 2} ${circumference / 2}`}
                 strokeDashoffset={
@@ -94,7 +94,7 @@ const ProgressCircle = React.forwardRef<HTMLDivElement, ProgressCircleProps>(
                 cy={size / 2}
               />
               <circle
-                className="transition-all duration-300 ease-in-out"
+                className="transition-all duration-slow ease-easy-ease"
                 strokeWidth={strokeWidth}
                 strokeDasharray={circumference}
                 strokeDashoffset={offset}

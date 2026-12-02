@@ -49,13 +49,17 @@ export function UnpayInstallment({
     })
 
     if (!res?.success) {
-      toast.error(res?.message || `Erro ao desfazer ${typeText}`)
+      toast.error(
+        res?.message || `Não deu para desfazer o ${typeText}. Tente de novo.`,
+      )
       return
     }
 
     triggerLoading?.()
 
-    toast.success(`${typeText} desfeito`)
+    toast.success(
+      type === 'payable' ? 'Pagamento desfeito' : 'Recebimento desfeito',
+    )
     queryClient.invalidateQueries()
 
     queryClient.invalidateQueries()

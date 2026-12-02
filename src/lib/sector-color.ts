@@ -34,3 +34,7 @@ export const sectorTint = (color: string) => `${color}1A`
 
 // Borda suave (40 % de opacidade)
 export const sectorEdge = (color: string) => `${color}66`
+
+// Véu da cor (6 % de opacidade), para superfícies grandes como o cabeçalho da
+// etapa: dá a cor do setor sem pesar sobre o texto
+export const sectorWash = (color: string) => `${color}0F`

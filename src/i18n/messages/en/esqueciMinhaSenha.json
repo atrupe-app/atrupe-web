@@ -6,6 +6,7 @@
     "enterYourRegisteredEmailTo": "Enter your registered email to reset your password."
   },
   "emailEnviado": {
+    "emailSent": "Email sent",
     "emailSentSuccessfully": "Email sent successfully",
     "inAFewMomentsYou": "In a few moments you'll receive the instructions to change your password in your email.",
     "ifYouDonTReceive": "If you don't receive it within 10 minutes, check your trash and spam folders. If the problem persists, please contact",

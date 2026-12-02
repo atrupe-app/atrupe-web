@@ -9,7 +9,14 @@ import Image from 'next/image'
 // custa este produto na medida em que ele é vendido, e se o preço cobre.
 
 // React
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/hooks/useRouter'
 import { useTaskTypeOptions } from '@/hooks/useTaskTypeOptions'
@@ -42,7 +49,12 @@ import {
 } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
-import { TooltipProvider } from '@/components/ui/tooltip'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import {
   Dialog,
   DialogBody,
@@ -149,6 +161,9 @@ import { useSector } from '@/hooks/queries/useSector'
 import { usePending } from '@/hooks/usePending'
 import { usePermissions } from '@/hooks/usePermissions'
 import { SectorIcon } from '@/components/common/SectorIcon'
+import { SectorBadge } from '@/components/common/SectorBadge'
+import { useSectorColor } from '@/hooks/useSectorColor'
+import { sectorEdge, sectorWash } from '@/lib/sector-color'
 import {
   assemblyStatusObj,
   assemblyOverrideObj,
@@ -158,7 +173,10 @@ import {
   resourceKindObj,
   dimensionRuleOptions,
 } from '@/consts/processes'
-import { ResourceKindLabel } from '@/components/common/ResourceKindIcon'
+import {
+  ResourceKindLabel,
+  ResourceKindTile,
+} from '@/components/common/ResourceKindIcon'
 import type { ResourceKind, DimensionRule } from '../../../processos/types'
 import { ResourceKindButtons } from './ResourceKindButtons'
 import { ProductFields } from './ProductFields'
@@ -192,6 +210,8 @@ import {
   IconChevronDown,
   IconArrowBackUp,
   IconListDetails,
+  IconAdjustmentsHorizontal,
+  IconPinned,
 } from '@tabler/icons-react'
 import { Icon, ICON_SIZE } from '@/components/ui/icon'
 
@@ -404,6 +424,86 @@ const flowOf = (product: unknown) => {
     : 0
 }
 
+// Uma marca da linha da composição como ícone pequeno, com o texto no tooltip
+// e para leitor de tela (rodada de layout de 24/11/2026, item 1)
+// O custo do produto por setor, na cor de cada um: uma barra empilhada e a
+// legenda com a fatia de cada setor (redesenho de 25/11/2026)
+function SectorCostBar({
+  blocks,
+  colorOf,
+}: {
+  blocks: ComputedBlock[]
+  colorOf: ReturnType<typeof useSectorColor>
+}) {
+  const bySector = new Map<string, number>()
+  for (const block of blocks) {
+    bySector.set(block.sector, (bySector.get(block.sector) || 0) + block.cost)
+  }
+  const parts = Array.from(bySector.entries())
+    .filter(([, value]) => value > 0)
+    .sort((a, b) => b[1] - a[1])
+  const total = parts.reduce((sum, [, value]) => sum + value, 0)
+  if (total <= 0) return null
+  const percent = (value: number) => Math.round((value / total) * 100)
+
+  return (
+    <div className="space-y-1.5">
+      <div
+        role="img"
+        aria-label={`Custo por setor: ${parts
+          .map(([name, value]) => `${name} ${percent(value)}%`)
+          .join(', ')}`}
+        className="flex h-2 gap-0.5 overflow-hidden rounded-full"
+      >
+        {parts.map(([name, value]) => (
+          <span
+            key={name}
+            className="h-full first:rounded-l-full last:rounded-r-full"
+            style={{
+              width: `${(value / total) * 100}%`,
+              backgroundColor: colorOf(name),
+            }}
+          />
+        ))}
+      </div>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-600">
+        {parts.map(([name, value]) => (
+          <li key={name} className="inline-flex items-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className="size-2 rounded-full"
+              style={{ backgroundColor: colorOf(name) }}
+            />
+            {name}
+            <span className="tabular-nums text-gray-500">
+              {percent(value)}%
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function LineMark({ Icon, text }: { Icon: typeof IconPinned; text: string }) {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <span
+            role="img"
+            aria-label={text}
+            className="inline-flex cursor-default text-gray-400"
+          >
+            <Icon size={ICON_SIZE.sm} aria-hidden="true" />
+          </span>
+        </TooltipTrigger>
+        <TooltipContent>{text}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  )
+}
+
 function AssemblyEditorBody({
   productId,
   embedded = false,
@@ -484,6 +584,8 @@ function AssemblyEditorBody({
   // Para nomear a etapa única do produto simples pelo setor do cadastro
   const { data: companySectors } = useSector()
   const { sectors: registerSectors } = useCompanySectors()
+  // A cor do setor marca a etapa inteira (rodada de layout de 24/11/2026)
+  const colorOf = useSectorColor()
 
   const { data, isLoading } = useQuery({
     // Espera o cadastro chegar, para a primeira composição já nascer dele
@@ -993,23 +1095,46 @@ function AssemblyEditorBody({
           .map((line) => line.fieldName as string),
       ),
     )
+    // A etapa é um trecho da rota de produção, na cor do setor: a borda e o
+    // cabeçalho levemente tingidos e o chip do setor. O ícone do setor é o
+    // marco da rota, à esquerda (redesenho de 25/11/2026: a faixa de um lado
+    // só saiu, e o custo e a venda ficam numa coluna fixa que não quebra)
+    const color = colorOf(item.sector)
+    const selected = item.id === selectedBlock?.id
     return (
       <Card
         key={item.id}
-        className={cn(
-          'border-brand-200',
-          item.id === selectedBlock?.id && 'ring-2 ring-brand-100',
-        )}
+        className={cn('overflow-hidden', selected && 'ring-2')}
+        style={
+          {
+            borderColor: sectorEdge(color),
+            '--tw-ring-color': sectorEdge(color),
+          } as CSSProperties
+        }
       >
-        <CardHeader className="flex-row flex-wrap items-start justify-between gap-4 space-y-0">
+        <CardHeader
+          className="grid grid-cols-1 items-start gap-x-6 gap-y-3 space-y-0 border-b px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto]"
+          style={{
+            backgroundColor: sectorWash(color),
+            borderColor: sectorEdge(color),
+          }}
+        >
           <div className="flex min-w-0 items-start gap-3">
-            {/* O setor em destaque, na cor dele: é ele que diz onde a etapa
-                é produzida (área 9 §4.14) */}
-            <SectorIcon name={item.sector} size="lg" />
-            <div className="min-w-0 space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="neutralLight">{item.sector}</Badge>
-                <Badge variant="blueLight">{dependsText(item)}</Badge>
+            {/* No celular a rota some: o ícone do setor volta para o card */}
+            <SectorIcon
+              name={item.sector}
+              size="md"
+              className="sm:hidden"
+              aria-hidden="true"
+            />
+            <div className="min-w-0 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <SectorBadge name={item.sector} />
+                {/* A dependência é um texto da rota, não um chip azul que
+                    competia com as cores dos setores */}
+                <span className="text-xs text-gray-500">
+                  {dependsText(item)}
+                </span>
                 {/* O tipo de tarefa que a etapa gera na produção (IP-23),
                     junto do setor */}
                 {!inVariation && (
@@ -1034,7 +1159,7 @@ function AssemblyEditorBody({
                     >
                       <SelectTrigger
                         aria-label="Tipo de tarefa na produção"
-                        className="h-6 w-auto gap-1 rounded-full border-gray-200 bg-gray-50 px-2 text-xs"
+                        className="h-6 w-auto gap-1 rounded-full border-gray-200 bg-white/70 px-2 text-xs"
                       >
                         <span className="text-gray">tarefa:</span>
                         <SelectValue />
@@ -1111,7 +1236,7 @@ function AssemblyEditorBody({
                 {item.processInactive && (
                   <Badge variant="warningLight">Processo inativo</Badge>
                 )}
-                {item.part && <Badge variant="blueLight">Parte</Badge>}
+                {item.part && <Badge variant="neutralLight">Parte</Badge>}
                 {item.partInactive && (
                   <Badge variant="warningLight">Produto inativo</Badge>
                 )}
@@ -1257,86 +1382,82 @@ function AssemblyEditorBody({
                           ))}
                       </SelectContent>
                     </Select>
-                    <span className="text-xs">
-                      = {measureText(item)}
-                      {blockFields.length
-                        ? ` · ${blockFields.length === 1 ? 'campo' : 'campos'}: ${blockFields.join(', ')}`
-                        : ''}
-                    </span>
+                    {/* A medida calculada e os campos do orçamento saíram da
+                        linha e ficam no (i) (rodada de 24/11/2026, item 1) */}
+                    <InfoHint title="Medida da etapa">
+                      <p>{measureText(item)}</p>
+                      {blockFields.length > 0 && (
+                        <p>
+                          {blockFields.length === 1
+                            ? 'Campo do orçamento usado: '
+                            : 'Campos do orçamento usados: '}
+                          {blockFields.join(', ')}
+                        </p>
+                      )}
+                    </InfoHint>
                   </div>
                 )}
               </PermissionGate>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          {/* O dinheiro da etapa numa coluna fixa, alinhada em todas as
+              etapas; a lixeira é neutra (o vermelho fica na confirmação) */}
+          <div className="flex items-start justify-between gap-2 sm:justify-end">
             <PermissionGate permissions={['values:values:view']}>
-              <p className="text-right">
-                <span className="block text-xs text-gray">
-                  Custo · venda da etapa
-                </span>
-                <span className="text-base font-semibold text-gray-900">
+              <dl className="grid grid-cols-[auto_auto] gap-x-3 text-right text-sm tabular-nums">
+                <dt className="text-gray-500">Custo</dt>
+                <dd className="font-semibold text-gray-900">
                   {money(item.cost)}
-                  <span className="font-normal text-gray"> · </span>
-                  <span className="text-success-700">{money(item.sale)}</span>
-                </span>
-              </p>
+                </dd>
+                <dt className="text-gray-500">Venda</dt>
+                <dd className="font-semibold text-gray-900">
+                  {money(item.sale)}
+                </dd>
+              </dl>
             </PermissionGate>
-            <ActionButton
-              Icon={closedStages.has(item.id) ? IconChevronDown : IconChevronUp}
-              variant="neutralGhost"
-              tooltip={
-                closedStages.has(item.id) ? 'Abrir a etapa' : 'Recolher a etapa'
-              }
-              onClick={() => toggleStage(item.id)}
-            />
-            {/* A estrutura é da base: a variação só muda linhas (PV-2) */}
-            {!inVariation && (
-              <PermissionGate permissions={EDIT}>
-                <div className="flex gap-1">
-                  {/* A etapa seguinte entra pela linha "Nova etapa depois
-                      de…" embaixo do card; o "+" daqui repetia a função */}
+            <div className="flex items-center gap-1">
+              <ActionButton
+                Icon={
+                  closedStages.has(item.id) ? IconChevronDown : IconChevronUp
+                }
+                variant="neutralGhost"
+                tooltip={
+                  closedStages.has(item.id)
+                    ? 'Abrir a etapa'
+                    : 'Recolher a etapa'
+                }
+                onClick={() => toggleStage(item.id)}
+              />
+              {/* A estrutura é da base: a variação só muda linhas (PV-2) */}
+              {!inVariation && (
+                <PermissionGate permissions={EDIT}>
                   <ActionButton
                     Icon={IconTrash}
-                    variant="errorGhost"
+                    variant="neutralGhost"
                     tooltip="Remover etapa"
                     onClick={() => removeBlock(item)}
                   />
-                </div>
-              </PermissionGate>
-            )}
+                </PermissionGate>
+              )}
+            </div>
           </div>
         </CardHeader>
         {!closedStages.has(item.id) && (
-          <CardContent>
-            {/* Os botões de acrescentar ficam no topo da caixa, antes da
-              tabela (pedido do time, 03/10/2026) */}
-            {!inVariation && !item.part && (
-              <PermissionGate permissions={EDIT}>
-                <div className="px-6 pb-4">
-                  <ResourceKindButtons
-                    disabled={
-                      sellsByEquipment(resources?.sectorSales, item.sector)
-                        ? {
-                            LABOR: `${item.sector} vende por ${resources?.sectorSales[item.sector]}: quem trabalha nele já está dentro do custo do equipamento. Não há linha de mão de obra deste setor; o acabamento feito por outro setor entra pela mão de obra dele.`,
-                          }
-                        : {}
-                    }
-                    onPick={(lineKind) =>
-                      setDialog({ kind: 'newLine', block: item, lineKind })
-                    }
-                  />
-                </div>
-              </PermissionGate>
-            )}
+          // A etapa reaberta revela as linhas de perto, sem empurrar a rota
+          <CardContent className="animate-reveal">
             {item.part ? (
               <div className="mx-6 mb-2 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-blue-200 bg-blue-25 px-4 py-3">
-                <p className="text-sm text-gray-700">
-                  Outro produto usado aqui, com a composição dele (
-                  {item.part.stages}{' '}
-                  {item.part.stages === 1 ? 'etapa' : 'etapas'}) calculada na
-                  medida desta etapa. Para mudar o que ele leva, abra a
-                  composição dele.
-                </p>
+                {/* A explicação foi para o (i) (rodada de 24/11/2026, item 1) */}
+                <div className="flex items-center gap-1.5 text-sm text-gray-700">
+                  Outro produto, com a composição dele ({item.part.stages}{' '}
+                  {item.part.stages === 1 ? 'etapa' : 'etapas'})
+                  <InfoHint title="Parte">
+                    <p>
+                      A composição deste produto é calculada na medida desta
+                      etapa. Para mudar o que ele leva, abra a composição dele.
+                    </p>
+                  </InfoHint>
+                </div>
                 <Button
                   size="sm"
                   variant="neutralOutline"
@@ -1351,17 +1472,22 @@ function AssemblyEditorBody({
                 </Button>
               </div>
             ) : (
-              <Table className="min-w-[760px]">
+              // No celular, as células ficam mais justas para o recurso, a
+              // venda e as ações caberem no cartão sem cortar a lixeira
+              <Table className="md:min-w-[760px] max-md:[&_td:first-child]:pl-4 max-md:[&_td:last-child]:pr-3 max-md:[&_td]:px-2 max-md:[&_th:first-child]:pl-4 max-md:[&_th:last-child]:pr-3 max-md:[&_th]:px-2">
                 <TableHeader>
                   <TableRow className="bg-gray-50">
-                    <TableHead className="w-[16%]">Recurso</TableHead>
-                    <TableHead className="w-[24%]">Item</TableHead>
-                    <TableHead className="w-[10%]">Consumo</TableHead>
-                    <TableHead className="w-[20%]">Cálculo</TableHead>
-                    <TableHead numeric className="w-[10%]">
+                    <TableHead className="md:w-[32%]">Recurso</TableHead>
+                    <TableHead className="hidden w-[15%] md:table-cell">
+                      Consumo
+                    </TableHead>
+                    <TableHead className="hidden w-[19%] md:table-cell">
+                      Cálculo
+                    </TableHead>
+                    <TableHead numeric className="hidden w-[10%] md:table-cell">
                       Quantidade
                     </TableHead>
-                    <TableHead numeric className="w-[8%]">
+                    <TableHead numeric className="hidden w-[8%] md:table-cell">
                       Custo
                     </TableHead>
                     <TableHead className="w-[8%] text-right">Venda</TableHead>
@@ -1375,81 +1501,126 @@ function AssemblyEditorBody({
 
                     return (
                       <TableRow key={line.id}>
-                        <TableCell>
-                          <p className="font-medium text-gray-800">
-                            {line.name}
-                          </p>
-                          <p className="text-xs text-gray">
-                            <ResourceKindLabel
+                        <TableCell className="min-w-[11rem]">
+                          {/* O tipo pela cor, no quadrado sólido (o setor é véu e
+                              contorno), sem o texto repetido em toda linha;
+                              os avisos como selos, alinhados ao nome (item 2,
+                              adaptado no redesenho de 25/11/2026) */}
+                          <div className="flex items-start gap-2">
+                            <ResourceKindTile
                               kind={line.kind}
                               label={resourceKindObj[line.kind]}
                             />
-                            {line.overridden ? ' · ajustada neste produto' : ''}
-                            {line.addedHere ? ' · só neste produto' : ''}
-                          </p>
-                          {line.optional && (
-                            <Badge className="mt-1" variant="neutralLight">
-                              {line.optionalDefault
-                                ? 'Opcional · incluído por padrão'
-                                : 'Opcional · fora por padrão'}
-                            </Badge>
-                          )}
-                          {!line.options.length && (
-                            <Badge className="mt-1" variant="errorLight">
-                              Sem recurso: complete ou remova
-                            </Badge>
-                          )}
-                          {line.variationOverride && (
-                            <Badge
-                              className="mt-1"
-                              variant={
-                                assemblyOverrideObj.VARIATION_CHANGED.variant
-                              }
-                            >
-                              {assemblyOverrideObj.VARIATION_CHANGED.text}
-                            </Badge>
-                          )}
-                        </TableCell>
-                        <TableCell>
-                          {line.mode === 'CHOOSE' ? (
-                            <SelectBasic
-                              name={`choose-${line.id}`}
-                              label=""
-                              className="w-full"
-                              options={line.options.map((option) => ({
-                                value: option.id,
-                                label: option.name,
-                              }))}
-                              value={line.selectedId}
-                              onChange={(value) =>
-                                run(
-                                  updateAssemblyLine({
-                                    productId,
-                                    blockId: item.id,
-                                    lineId: line.id,
-                                    values: { selectedId: value },
-                                  }),
+                            <div className="min-w-0 space-y-1">
+                              <p className="pt-0.5 font-medium leading-5 text-gray-800">
+                                {line.name}
+                                {/* "ajustada neste produto" e "só neste
+                                    produto" são ícones com a explicação ao
+                                    passar o mouse (item 1) */}
+                                {line.overridden && (
+                                  <span className="ml-1.5 inline-flex align-[-2px]">
+                                    <LineMark
+                                      Icon={IconAdjustmentsHorizontal}
+                                      text="Ajustada neste produto"
+                                    />
+                                  </span>
+                                )}
+                                {line.addedHere && (
+                                  <span className="ml-1.5 inline-flex align-[-2px]">
+                                    <LineMark
+                                      Icon={IconPinned}
+                                      text="Só neste produto"
+                                    />
+                                  </span>
+                                )}
+                              </p>
+                              {/* O item escolhido entra embaixo do recurso,
+                                  e só quando diz algo a mais: a coluna Item
+                                  repetia o nome em quase toda linha
+                                  (redesenho de 25/11/2026) */}
+                              {line.mode === 'CHOOSE' ? (
+                                <SelectBasic
+                                  name={`choose-${line.id}`}
+                                  label=""
+                                  className="w-full max-w-xs"
+                                  options={line.options.map((option) => ({
+                                    value: option.id,
+                                    label: option.name,
+                                  }))}
+                                  value={line.selectedId}
+                                  onChange={(value) =>
+                                    run(
+                                      updateAssemblyLine({
+                                        productId,
+                                        blockId: item.id,
+                                        lineId: line.id,
+                                        values: { selectedId: value },
+                                      }),
+                                    )
+                                  }
+                                />
+                              ) : line.mode === 'LIST' ? (
+                                <p className="text-xs text-gray-500">
+                                  {line.options
+                                    .map((option) => option.name)
+                                    .join(' · ')}
+                                </p>
+                              ) : (
+                                line.selected?.name &&
+                                line.selected.name !== line.name && (
+                                  <p className="text-xs text-gray-500">
+                                    {line.selected.name}
+                                  </p>
                                 )
-                              }
-                            />
-                          ) : line.mode === 'LIST' ? (
-                            <div>
-                              <p className="text-sm text-gray-800">
-                                {line.options
-                                  .map((option) => option.name)
-                                  .join(' · ')}
-                              </p>
-                              <p className="text-xs text-gray">
-                                O vendedor preenche o que usou
-                              </p>
+                              )}
+                              {/* No celular a tabela fica com Recurso e
+                                  Venda: a quantidade vem aqui embaixo */}
+                              {line.quantity !== null && (
+                                <p className="text-xs tabular-nums text-gray-500 md:hidden">
+                                  {amount(
+                                    line.quantity,
+                                    line.selected?.unit ||
+                                      line.options[0]?.unit ||
+                                      '',
+                                    line.timePrecision,
+                                  )}
+                                </p>
+                              )}
+                              {(line.optional ||
+                                !line.options.length ||
+                                line.variationOverride) && (
+                                <div className="flex flex-wrap gap-1">
+                                  {line.optional && (
+                                    <Badge variant="neutralLight">
+                                      {line.optionalDefault
+                                        ? 'Opcional · incluído por padrão'
+                                        : 'Opcional · fora por padrão'}
+                                    </Badge>
+                                  )}
+                                  {!line.options.length && (
+                                    <Badge variant="errorLight">
+                                      Sem recurso: complete ou remova
+                                    </Badge>
+                                  )}
+                                  {line.variationOverride && (
+                                    <Badge
+                                      variant={
+                                        assemblyOverrideObj.VARIATION_CHANGED
+                                          .variant
+                                      }
+                                    >
+                                      {
+                                        assemblyOverrideObj.VARIATION_CHANGED
+                                          .text
+                                      }
+                                    </Badge>
+                                  )}
+                                </div>
+                              )}
                             </div>
-                          ) : (
-                            <p className="text-sm text-gray-800">
-                              {line.selected?.name}
-                            </p>
-                          )}
+                          </div>
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="hidden md:table-cell">
                           {line.mode === 'LIST' ? (
                             '-'
                           ) : (
@@ -1498,14 +1669,27 @@ function AssemblyEditorBody({
                             </>
                           )}
                         </TableCell>
-                        <TableCell className="text-sm text-gray">
+                        <TableCell className="hidden text-sm text-gray md:table-cell">
+                          {/* Duas linhas em toda etapa (26/11/2026): o tipo
+                              de cálculo em cima e as entradas embaixo, menores.
+                              Quando o cálculo é só o campo ("Perímetro
+                              Linear"), o nome do campo vai para as entradas e
+                              o tipo diz "Por campo", em vez de mudar de
+                              tamanho de uma linha para a outra */}
                           {line.mode === 'LIST'
                             ? 'Informado na venda'
                             : line.formula === 'CUSTOM'
                               ? `Fórmula · ${line.formulaName || '?'}`
-                              : formulaLabel(line.formula, line.fieldName)}
+                              : formulaLabel(line.formula, line.fieldName) ===
+                                  (line.fieldName || 'campo')
+                                ? 'Por campo'
+                                : formulaLabel(line.formula, line.fieldName)}
                           {/* As entradas da fórmula numa linha só (18/11/2026):
-                            "área × quantidade"; a zerada fica em vermelho */}
+                            "área × quantidade"; a zerada fica em vermelho,
+                            sublinhada, sem fundo nem preenchimento: o texto
+                            alinha pelas palavras com as outras linhas e não
+                            sobra um pedaço de fundo quando quebra (rodada de
+                            layout de 24/11/2026, item 3) */}
                           {line.mode !== 'LIST' &&
                             formulaInputs[line.formula]?.length > 0 && (
                               <span className="mt-0.5 block text-xs text-gray-500">
@@ -1526,7 +1710,7 @@ function AssemblyEditorBody({
                                         }
                                         className={cn(
                                           zero &&
-                                            'rounded bg-error-50 px-1 text-error-700',
+                                            'text-error-700 underline decoration-error-300 decoration-dotted underline-offset-2',
                                         )}
                                       >
                                         {index > 0 && ' × '}
@@ -1559,7 +1743,7 @@ function AssemblyEditorBody({
                         </TableCell>
                         <TableCell
                           numeric
-                          className="whitespace-nowrap text-sm"
+                          className="hidden whitespace-nowrap text-sm md:table-cell"
                         >
                           {line.quantity === null
                             ? '-'
@@ -1572,7 +1756,7 @@ function AssemblyEditorBody({
                         </TableCell>
                         <TableCell
                           numeric
-                          className="whitespace-nowrap text-sm font-medium"
+                          className="hidden whitespace-nowrap text-sm font-medium md:table-cell"
                         >
                           <PermissionGate
                             permissions={['values:values:view']}
@@ -1583,7 +1767,7 @@ function AssemblyEditorBody({
                         </TableCell>
                         <TableCell
                           numeric
-                          className="whitespace-nowrap text-sm font-medium text-success-700"
+                          className="whitespace-nowrap text-sm font-medium text-gray-900"
                         >
                           <PermissionGate
                             permissions={['values:values:view']}
@@ -1594,7 +1778,9 @@ function AssemblyEditorBody({
                         </TableCell>
                         <TableCell>
                           <PermissionGate permissions={EDIT}>
-                            <div className="flex justify-end gap-1">
+                            {/* No celular, até dois botões por linha: o
+                                terceiro desce, em vez de empurrar a tabela */}
+                            <div className="ml-auto flex flex-wrap justify-end gap-0 max-md:w-16 md:gap-1">
                               {line.mode !== 'LIST' && (
                                 <ActionButton
                                   Icon={IconPencil}
@@ -1626,7 +1812,7 @@ function AssemblyEditorBody({
                               {!inVariation && (
                                 <ActionButton
                                   Icon={IconTrash}
-                                  variant="errorGhost"
+                                  variant="neutralGhost"
                                   tooltip={`Remover ${line.name.toLowerCase()}`}
                                   onClick={() => removeLine(item, line)}
                                 />
@@ -1657,10 +1843,10 @@ function AssemblyEditorBody({
                   {item.lines.length === 0 && (
                     <TableRow>
                       <TableCell
-                        colSpan={8}
+                        colSpan={7}
                         className="py-6 text-center text-sm text-gray"
                       >
-                        Esta etapa ainda não tem recursos. Acrescente acima a
+                        Esta etapa ainda não tem recursos. Acrescente abaixo a
                         máquina, o material e a mão de obra que o setor de{' '}
                         {item.sector.toLowerCase()} usa nela, cada um com o seu
                         tipo de cálculo. O custo da etapa é a soma deles.
@@ -1693,6 +1879,27 @@ function AssemblyEditorBody({
                   </Button>
                 </PermissionGate>
               </div>
+            )}
+            {/* Acrescentar fica no pé da etapa, depois do que ela já leva: um
+                botão por tipo (pedido do time, 03/10/2026), discreto, para
+                não competir com os recursos (redesenho de 25/11/2026) */}
+            {!inVariation && !item.part && (
+              <PermissionGate permissions={EDIT}>
+                <div className="border-t border-gray-100 px-5 py-2.5">
+                  <ResourceKindButtons
+                    disabled={
+                      sellsByEquipment(resources?.sectorSales, item.sector)
+                        ? {
+                            LABOR: `${item.sector} vende por ${resources?.sectorSales[item.sector]}: quem trabalha nele já está dentro do custo do equipamento. Não há linha de mão de obra deste setor; o acabamento feito por outro setor entra pela mão de obra dele.`,
+                          }
+                        : {}
+                    }
+                    onPick={(lineKind) =>
+                      setDialog({ kind: 'newLine', block: item, lineKind })
+                    }
+                  />
+                </div>
+              </PermissionGate>
             )}
           </CardContent>
         )}
@@ -1776,7 +1983,7 @@ function AssemblyEditorBody({
                     <SelectTrigger
                       aria-label="Status"
                       title={status.help}
-                      className="h-10 w-[220px]"
+                      className="w-[220px]"
                     >
                       <SelectValue />
                     </SelectTrigger>
@@ -1891,32 +2098,41 @@ function AssemblyEditorBody({
       {/* O total do produto fica à vista enquanto a composição é montada
           (18/11/2026): na medida padrão, a soma das etapas */}
       {!embedded && pageTab === 'composition' && assembly.blocks.length > 0 && (
-        <div className="sticky top-0 z-10 flex flex-wrap items-center gap-x-6 gap-y-1 rounded-xl border border-gray-200 bg-white px-6 py-3 text-sm shadow-sm">
-          <span className="font-medium text-gray-900">Total do produto</span>
-          <PermissionGate
-            permissions={['values:values:view']}
-            fallback={<span className="text-gray">•••</span>}
-          >
+        <div className="sticky top-0 z-10 space-y-2.5 rounded-xl border border-gray-200 bg-white px-6 py-3 text-sm shadow-sm">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            <span className="font-medium text-gray-900">Total do produto</span>
+            <PermissionGate
+              permissions={['values:values:view']}
+              fallback={<span className="text-gray">•••</span>}
+            >
+              <span className="text-gray">
+                Custo{' '}
+                <strong className="tabular-nums text-gray-900">
+                  {money(assembly.cost)}
+                </strong>
+              </span>
+              <span className="text-gray">
+                Venda dos recursos{' '}
+                <strong className="tabular-nums text-gray-900">
+                  {money(assembly.suggestedPrice)}
+                </strong>
+              </span>
+            </PermissionGate>
             <span className="text-gray">
-              Custo{' '}
-              <strong className="text-gray-900">{money(assembly.cost)}</strong>
+              {assembly.blocks.length}{' '}
+              {assembly.blocks.length === 1 ? 'etapa' : 'etapas'} ·{' '}
+              {num(measure.quantity)} × {num(measure.width)} ×{' '}
+              {num(measure.height)} m
             </span>
-            <span className="text-gray">
-              Venda dos recursos{' '}
-              <strong className="text-success-700">
-                {money(assembly.suggestedPrice)}
-              </strong>
-            </span>
+          </div>
+          {/* De onde vem o custo: uma barra por setor, na cor dele. É aqui
+              que a cor do setor vira dado, e o preço se lê como a soma da
+              rota (redesenho de 25/11/2026) */}
+          <PermissionGate permissions={['values:values:view']}>
+            <SectorCostBar blocks={assembly.blocks} colorOf={colorOf} />
           </PermissionGate>
-          <span className="text-gray">
-            {assembly.blocks.length}{' '}
-            {assembly.blocks.length === 1 ? 'etapa' : 'etapas'} ·{' '}
-            {num(measure.quantity)} × {num(measure.width)} ×{' '}
-            {num(measure.height)} m
-          </span>
         </div>
       )}
-
       {!embedded && pageTab === 'sale' && (
         <Card>
           <button
@@ -2399,11 +2615,21 @@ function AssemblyEditorBody({
           entra depois da anterior, numa linha contínua; o fluxo acima é onde
           essa linha se altera */}
       {(embedded || pageTab === 'composition') && (
-        <Card className={cn(embedded && 'order-first')}>
-          <CardHeader className="flex-row flex-wrap items-start justify-between gap-4 space-y-0">
+        // A composição não é mais um card com cards dentro (redesenho de
+        // 25/11/2026): as etapas ficam direto na página, como a rota
+        <section
+          aria-labelledby="composicao-titulo"
+          className={cn('space-y-4', embedded && 'order-first')}
+        >
+          <div className="flex flex-row flex-wrap items-start justify-between gap-4">
             <div className="min-w-0 flex-1 basis-80">
               <div className="flex items-center gap-1.5">
-                <CardTitle>Composição</CardTitle>
+                <h2
+                  id="composicao-titulo"
+                  className="text-lg font-semibold text-gray-900"
+                >
+                  Composição
+                </h2>
                 <InfoHint title="Composição">
                   <p>
                     Cada etapa é o trabalho de um setor: a máquina, o material e
@@ -2440,8 +2666,8 @@ function AssemblyEditorBody({
                   : 'Recolher todas as etapas'}
               </Button>
             )}
-          </CardHeader>
-          <CardContent className="space-y-3 px-6 pb-6">
+          </div>
+          <div className="space-y-3">
             {/* No diálogo do produto não há o bloco Produto: os campos do
               orçamento abrem a composição */}
             {embedded && (
@@ -2458,29 +2684,62 @@ function AssemblyEditorBody({
                 {ownStageEmpty}
               </PermissionGate>
             ) : (
-              assembly.blocks.map((item) => (
-                <div key={item.id} className="space-y-3">
-                  <div
-                    ref={item.id === selectedBlock?.id ? detailRef : undefined}
-                    className="scroll-mt-24"
-                  >
-                    {stageDetail(item)}
-                  </div>
-                  {!inVariation && (
-                    <PermissionGate permissions={EDIT}>
-                      <Button
-                        type="button"
-                        variant="neutralOutline"
-                        className="w-full border-dashed"
-                        LeftIcon={IconPlus}
-                        onClick={() => addStageAfter(item)}
+              // A rota de produção (redesenho de 25/11/2026): cada etapa é um
+              // marco na cor do setor, ligado ao seguinte por uma linha; a
+              // dependência se lê na rota, e "Nova etapa depois de…" entra
+              // nela, entre um marco e outro. No celular a rota some e o
+              // ícone do setor volta para o card
+              <ol className="space-y-0">
+                {assembly.blocks.map((item, index) => {
+                  const last = index === assembly.blocks.length - 1
+                  return (
+                    <li
+                      key={item.id}
+                      className="grid grid-cols-1 gap-x-4 sm:grid-cols-[2.5rem_minmax(0,1fr)]"
+                    >
+                      <div
+                        aria-hidden="true"
+                        className="relative hidden flex-col items-center sm:flex"
                       >
-                        Nova etapa depois de {item.name}
-                      </Button>
-                    </PermissionGate>
-                  )}
-                </div>
-              ))
+                        <SectorIcon
+                          name={item.sector}
+                          size="lg"
+                          className="mt-3"
+                        />
+                        {!last && (
+                          <span className="absolute bottom-0 top-14 w-0.5 rounded-full bg-gray-300" />
+                        )}
+                      </div>
+                      <div className="min-w-0 pb-3">
+                        <div
+                          ref={
+                            item.id === selectedBlock?.id
+                              ? detailRef
+                              : undefined
+                          }
+                          className="scroll-mt-24"
+                        >
+                          {stageDetail(item)}
+                        </div>
+                        {!inVariation && (
+                          <PermissionGate permissions={EDIT}>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="neutralGhost"
+                              className="mt-2 text-gray-500"
+                              LeftIcon={IconPlus}
+                              onClick={() => addStageAfter(item)}
+                            >
+                              Nova etapa depois de {item.name}
+                            </Button>
+                          </PermissionGate>
+                        )}
+                      </div>
+                    </li>
+                  )
+                })}
+              </ol>
             )}
             {/* Fórmulas do produto: recurso avançado. A porta de entrada é
               "Nova fórmula…" no tipo de cálculo da linha; a lista só aparece
@@ -2495,8 +2754,8 @@ function AssemblyEditorBody({
                 testVars={{ ...testVars, ...allRefs }}
               />
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       )}
 
       {/* 5. O fluxo de produção (FL-1 a FL-5): cada caixa é a etapa de um
@@ -2686,7 +2945,7 @@ function AssemblyEditorBody({
                         </TableCell>
                         <TableCell
                           numeric
-                          className="whitespace-nowrap text-sm font-medium text-success-700"
+                          className="whitespace-nowrap text-sm font-medium text-gray-900"
                         >
                           <PermissionGate
                             permissions={['values:values:view']}

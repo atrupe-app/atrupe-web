@@ -276,7 +276,12 @@ EMPRESA,Loja Central Modas,compras@centralmodas.com.br,(11) 5678-9012,(11) 96543
         onOpenChange={handleOpenChange}
       >
         <DialogTrigger asChild>
-          <Button type="button" RightIcon={IconArrowRight} className="w-full">
+          <Button
+            type="button"
+            variant="neutralOutline"
+            RightIcon={IconArrowRight}
+            className="w-full"
+          >
             Importar
           </Button>
         </DialogTrigger>

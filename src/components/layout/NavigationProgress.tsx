@@ -145,7 +145,7 @@ function NavigationProgressBar() {
     <div
       aria-hidden="true"
       className={cn(
-        'pointer-events-none fixed inset-x-0 top-0 z-[100] h-0.5 transition-opacity duration-base',
+        'pointer-events-none fixed inset-x-0 top-0 z-[100] h-0.5 transition-opacity duration-fast',
         visible ? 'opacity-100' : 'opacity-0',
       )}
       // Escondida, volta ao zero sem animar
@@ -153,8 +153,8 @@ function NavigationProgressBar() {
     >
       <div
         className={cn(
-          'h-full origin-left bg-brand-600 ease-out',
-          visible && 'transition-transform duration-base',
+          'h-full origin-left bg-brand-600 ease-decelerate-mid',
+          visible && 'transition-transform duration-fast',
         )}
         style={{ transform: `scaleX(${progress})` }}
       />

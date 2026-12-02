@@ -80,7 +80,7 @@ export function PayrollActions({ data }: Props) {
       },
       toastMsg: {
         loading: `${action === 'fechar' ? 'Fechando' : 'Abrindo'} folha...`,
-        success: `Folha ${actionPast} com sucesso!`,
+        success: `Folha ${actionPast}`,
         error: `Erro ao ${action} folha`,
       },
     })
@@ -116,7 +116,7 @@ export function PayrollActions({ data }: Props) {
 
       window.open(url, '_blank')
     } catch (error) {
-      toast.error('Erro ao gerar PDF')
+      toast.error('Não deu para gerar o PDF. Tente de novo.')
       console.error('Erro ao gerar PDF:', error)
     } finally {
       setIsLoadingPDF(false)

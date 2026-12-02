@@ -192,3 +192,23 @@ Construído no front com dados em memória (`src/actions/sector-allocation.ts` e
 | **Folhas da venda no modal (AP-5)** | `POST /product/:id/sheet-usage` (ou a composição da venda) com `{ quantity, width, height, choices }` devolvendo, por linha de folha ou chapa, `perSheet`, `firstFit`, `secondFit`, `sheets`, `leftover`, `charged` e a unidade do material (SEG-1: a conta é do servidor) |
 | **Resumo do item e relatório** | o item do orçamento guarda a composição escolhida (já pedido em 06/10) e a API devolve o aproveitamento no relatório da composição do item |
 | **Preço do item** | o preço calculado pela API precisa considerar as folhas cobradas (inteiras ou fração, AP-4), para o orçamento real acompanhar a composição |
+
+## Cor da marca da empresa (29/11/2026)
+
+A aba Personalização de `Configuração da empresa` ganhou o campo **Cor da marca**. A cor só fica salva se o backend aceitar um campo novo em `personalization`:
+
+| Rota | O que muda |
+|---|---|
+| `PATCH /company/:id` e `POST /company` | Aceitar `personalization.theme`, opcional e anulável |
+| `GET /company` (lista, detalhe) e a sessão da empresa (`/auth/*`) | Devolver `personalization.theme` e `company.theme` na sessão, como já faz com `logoUrl` |
+
+Formato (o front só grava as entradas; os tons saem delas e da versão do motor):
+
+```json
+{ "engine": 1, "brand": "#1D3F9E", "accent": null, "background": "marca" }
+```
+
+- `brand`: hex `^#[0-9A-F]{6}$`, maiúsculo. `accent`: o mesmo ou `null`. `background`: um de `marca`, `solido`, `malha`, `padrao` ou um cinza: `cz-marca`, `cz-neutro`, `cz-agrupado`, `cz-papel`, `cz-ardosia` (`src/lib/theme/grays.ts`). Por ora o front envia `marca` ou um `cz-`. `engine`: inteiro ≥ 1.
+- **Sem cor escolhida (a cor padrão do sistema) o front não envia o campo.** Se a empresa já tinha cor e o usuário volta à cor padrão ou usa "Redefinir", envia `"theme": null`: o backend deve apagar a cor salva.
+- **Hoje o backend de homologação recusa o campo** (testado em 30/11/2026): `400 personalization.property theme should not exist`, Enquanto isso, o front repete o salvar sem a cor e guarda a cor num cookie do navegador, por empresa (`src/lib/theme/saved.ts`): ela vale só naquele navegador. Os dois desvios saem quando o campo for aceito. Se o DTO for estrito, declarar o campo antes de liberar a tela.
+- Qualquer valor fora do formato é ignorado pelo front (`parseCompanyTheme`); a validação no servidor evita gravar lixo.

@@ -48,7 +48,7 @@ export function DeleteAlertDialog({ open, setOpen, rowData }: Props) {
     toast.promise(mutation.mutateAsync(), {
       loading: 'Aguarde...',
       success: () => 'Sucesso!',
-      error: (err) => err?.message || 'Ocorreu um erro',
+      error: (err) => err?.message || 'Algo deu errado. Tente de novo.',
     })
   }
 

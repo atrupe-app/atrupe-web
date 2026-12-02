@@ -37,7 +37,10 @@ import { getProcessList } from '@/actions/processes'
 
 // Hooks / Store / Consts
 import { resourceKindObj } from '@/consts/processes'
-import { ResourceKindLabel } from '@/components/common/ResourceKindIcon'
+import {
+  RESOURCE_KIND_ORDER,
+  ResourceKindLabel,
+} from '@/components/common/ResourceKindIcon'
 import { quantityModeObj } from '../../[id]/composicao/assembly'
 
 // Third-party
@@ -175,7 +178,11 @@ export function Processes({ searchParams }: SearchParamsType) {
                                 <TableCell>
                                   {process.kinds.length ? (
                                     <div className="flex flex-wrap gap-1">
-                                      {process.kinds.map((kind) => (
+                                      {/* Na ordem fixa dos tipos, igual em
+                                          toda linha (crítica de 25/11/2026) */}
+                                      {RESOURCE_KIND_ORDER.filter((kind) =>
+                                        process.kinds.includes(kind),
+                                      ).map((kind) => (
                                         <Badge
                                           key={kind}
                                           variant="neutralLight"

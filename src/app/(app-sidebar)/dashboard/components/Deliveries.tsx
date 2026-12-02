@@ -14,6 +14,7 @@ import { truncateString } from '@/lib/utils'
 
 import { DayColumns } from './DayColumns'
 import { StatCard } from './StatCard'
+import { KpiGroupHeader } from './KpiCard'
 import { shortDate } from './day-label'
 
 const AGENDA = '/producao/agenda-de-entrega'
@@ -97,7 +98,8 @@ export function Deliveries() {
       : null
 
   return (
-    <div className="space-y-4">
+    <section aria-label="Entregas" className="space-y-4">
+      <KpiGroupHeader title="Entregas" />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title="Entregas hoje"
@@ -224,6 +226,6 @@ export function Deliveries() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </section>
   )
 }

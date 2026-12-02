@@ -23,7 +23,7 @@
   },
   "verificarEmail": {
     "couldnTResendTheCode": "Couldn't resend the code. Please sign up again.",
-    "codeResentSuccessfully": "Code resent successfully",
+    "codeResent": "Code resent",
     "resendIn": "Resend in {countdown}",
     "resendCode": "Resend code",
     "devHomologOnly": "Dev / Homolog only",

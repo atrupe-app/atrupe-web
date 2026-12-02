@@ -3,6 +3,7 @@ import axios from 'axios'
 import NextAuth, { CredentialsSignin, type User } from 'next-auth'
 import Credentials from 'next-auth/providers/credentials'
 import { UAParser } from 'ua-parser-js'
+import { parseCompanyTheme, type CompanyTheme } from '@/lib/theme/types'
 import type { BillingSituation } from '@/types/checkout'
 
 /**
@@ -60,6 +61,8 @@ interface LoginResponse {
     logo: string
     logoDark?: string | null
     favicon: string
+    /** Tema de marca (whitelabel); o backend ainda pode não enviar */
+    theme?: unknown
     subscription: string
     subscriptionActive: boolean
     trialEndsAt: string
@@ -90,6 +93,8 @@ declare module 'next-auth' {
       /** Logo da empresa para o tema escuro (letras claras); vazio sem ela */
       logoDark: string
       favicon: string
+      /** Tema de marca da empresa (whitelabel); null = o laranja da Atrupe */
+      theme: CompanyTheme | null
       features: string[]
       blockLevel: 'NONE' | 'PARTIAL' | 'FULL'
       plan: {
@@ -163,6 +168,7 @@ export const {
             companyLogo: company?.logo ?? null,
             companyLogoDark: company?.logoDark ?? null,
             companyFavicon: company?.favicon ?? null,
+            companyTheme: parseCompanyTheme(company?.theme),
             companyName: company?.name ?? null,
             companyLegalName: company?.legalName ?? null,
             accessToken: token,
@@ -313,6 +319,9 @@ export const {
             if (typeof session.company.favicon !== 'undefined') {
               token.companyFavicon = session.company.favicon
             }
+            if (typeof session.company.theme !== 'undefined') {
+              token.companyTheme = parseCompanyTheme(session.company.theme)
+            }
             // Verificar se plan existe antes de acessar suas propriedades
             if (session.company.plan) {
               if (typeof session.company.plan.name !== 'undefined') {
@@ -382,6 +391,7 @@ export const {
           logo: token.companyLogo || '',
           logoDark: token.companyLogoDark || '',
           favicon: token.companyFavicon || '',
+          theme: parseCompanyTheme(token.companyTheme),
           blockLevel:
             (token.blockLevel as 'NONE' | 'PARTIAL' | 'FULL') || 'NONE',
           plan: {

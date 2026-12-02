@@ -49,7 +49,7 @@ export function HideAlertDialog({ open, setOpen, rowData }: Props) {
     toast.promise(mutation.mutateAsync(), {
       loading: 'Aguarde...',
       success: () => `"${rowData.name}" ocultada com sucesso`,
-      error: (err) => err?.message || 'Ocorreu um erro',
+      error: (err) => err?.message || 'Algo deu errado. Tente de novo.',
     })
   }
 

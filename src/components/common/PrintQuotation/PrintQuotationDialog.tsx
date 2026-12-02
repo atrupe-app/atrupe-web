@@ -54,6 +54,9 @@ import { IconCircleCheck, IconAlertTriangle } from '@tabler/icons-react'
 
 // Store
 import { getItem } from '@/actions/_cruds'
+import { useSession } from 'next-auth/react'
+import { companyIdByCnpj, documentBrand } from '@/lib/theme/document'
+import { useCompany } from '@/hooks/queries/useCompany'
 
 // O nível de detalhe da proposta (IP-12, decisão de 05/10/2026): o padrão é
 // "detalhado com valores"; sem valores é a ficha de produção. Quem imprime
@@ -101,6 +104,9 @@ export type PrintOptionsType = {
 interface Props {
   type: 'quotation' | 'order' | 'production'
   quotationId: string
+  /** Empresa que emite o documento (documentCompanyId): a cor dela vai na
+   * faixa do cabeçalho do PDF */
+  companyId?: string
   open?: boolean
   onOpenChange?: (open: boolean) => void
 }
@@ -120,8 +126,12 @@ export function PrintQuotationDialog({
   type,
   open,
   quotationId,
+  companyId,
   onOpenChange,
 }: Props) {
+  const { data: session } = useSession()
+  // Para achar a empresa do documento pelo CNPJ quando ela não vem
+  const { data: companies } = useCompany()
   const [isLoading, setIsLoading] = useState(false)
   const [showInconsistencyAlert, setShowInconsistencyAlert] = useState(false)
   const [inconsistencyData, setInconsistencyData] =
@@ -172,11 +182,25 @@ export function PrintQuotationDialog({
       import('./GeneratePdf'),
     ])
 
+    const accent = documentBrand(
+      companyId ??
+        companyIdByCnpj(
+          companies as { id: string; general?: { cnpj?: string } }[],
+          quotationData.company?.cnpj,
+        ),
+      {
+        fromDocument: quotationData.company?.theme,
+        sessionCompanyId: session?.company?.id,
+        sessionTheme: session?.company?.theme,
+      },
+    )
+
     const blob = await pdf(
       <GeneratePdf
         data={quotationData as any}
         printOptions={formData}
         type={type}
+        accent={accent}
       />,
     ).toBlob()
 

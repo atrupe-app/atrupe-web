@@ -73,7 +73,7 @@ export default function ResetingPasswordPage() {
         }, 500)
       } else {
         setProgress(100)
-        toast.success('Senha redefinida com sucesso!')
+        toast.success('Senha redefinida')
         setHasRedirected(true)
         router.push('/login')
         setTimeout(() => {

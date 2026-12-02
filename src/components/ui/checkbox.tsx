@@ -8,12 +8,12 @@ import { cn } from '@/lib/utils'
 
 const checkboxVariants = cva(
   // No celular a área de toque passa de 16 para 40 px sem mudar o desenho
-  'relative max-sm:after:absolute max-sm:after:-inset-3 max-sm:after:content-[""] group peer shrink-0 bg-white transition-[color,background-color,border-color,box-shadow,opacity] text-brand-500 duration-200 ease-in-out disabled:cursor-not-allowed disabled:border-gray-300 disabled:bg-gray-100 disabled:data-[state=checked]:bg-gray-100 disabled:data-[state=checked]:text-gray-300 disabled:data-[state=checked]:border-gray-300 outline-none hover:ring-4 hover:ring-brand-50 focus-visible:ring-4 focus-visible:ring-brand-50 data-[state=checked]:bg-brand-50 data-[state=checked]:border-brand-500 data-[state=indeterminate]:bg-brand-50 data-[state=indeterminate]:border-brand-500',
+  'relative max-sm:after:absolute max-sm:after:-inset-3 max-sm:after:content-[""] group peer shrink-0 bg-white transition-[color,background-color,border-color,box-shadow,opacity] text-white duration-fast ease-easy-ease disabled:cursor-not-allowed disabled:border-gray-300 disabled:bg-gray-100 disabled:data-[state=checked]:bg-gray-100 disabled:data-[state=checked]:text-gray-300 disabled:data-[state=checked]:border-gray-300 outline-none hover:border-gray-600 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1 data-[state=checked]:bg-brand-500 data-[state=checked]:border-brand-500 data-[state=indeterminate]:bg-brand-500 data-[state=indeterminate]:border-brand-500',
   {
     variants: {
       size: {
-        default: 'h-4 w-4 rounded border border-gray-300',
-        sm: 'h-4 w-4 rounded border border-gray-300',
+        default: 'h-4 w-4 rounded-sm border border-gray-300',
+        sm: 'h-4 w-4 rounded-sm border border-gray-300',
         md: 'h-5 w-5 rounded-md border border-gray-300',
       },
     },

@@ -111,7 +111,7 @@ export function FinancialFlowDatePicker({
           </span>
           <DateInput slot="end" unstyled />
         </Group>
-        <Button className="text-gray hover:text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-600 focus-visible:ring-offset-2 z-10 -ms-9 -me-px flex w-9 items-center justify-center rounded-e-md outline-none data-focus-visible:ring-[3px] transition-all duration-200 ease-in-out disabled:pointer-events-none disabled:bg-gray-100 disabled:text-gray-300 disabled:border-gray-200">
+        <Button className="text-gray hover:text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-600 focus-visible:ring-offset-2 z-10 -ms-9 -me-px flex w-9 items-center justify-center rounded-e-md outline-none data-focus-visible:ring-[3px] transition-all duration-normal ease-easy-ease disabled:pointer-events-none disabled:bg-gray-100 disabled:text-gray-300 disabled:border-gray-200">
           <Icon icon={IconCalendarWeek} size="md" />
         </Button>
       </div>

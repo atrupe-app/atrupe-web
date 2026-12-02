@@ -16,6 +16,8 @@ import { Input } from '@/components/ui/input'
 
 // Components
 import { SelectBasic } from '@/components/common/form/FormSelect'
+import { InfoHint } from '@/components/common/InfoHint'
+import { useSectorColor } from '@/hooks/useSectorColor'
 
 // Types
 import type { ItemComposition } from '../../[quotationId]/composicao/types'
@@ -233,134 +235,150 @@ export function SaleCompositionFields({
 
   if (!saleForm) return null
 
+  // A etapa de cada campo, na cor do setor dela: o vendedor vê de onde vem
+  // o que está preenchendo (redesenho de 25/11/2026)
+  const stageSector = (blockId: string) =>
+    saleForm.stages.find((stage) => stage.blockId === blockId)?.sector
+  const stageByName = (name: string) =>
+    saleForm.stages.find((stage) => stage.name === name)?.sector
+  const usedExtras = saleForm.extras.filter(isUsed)
+  const unusedExtras = saleForm.extras.filter((extra) => !isUsed(extra))
+
   return (
-    <div className="space-y-4">
-      <p className="text-sm font-semibold text-gray-700">Escolhas do produto</p>
-      {saleForm &&
-        saleForm.extras.length +
-          saleForm.choices.length +
-          saleForm.times.length >
-          0 && (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
-            {saleForm.times.map((time) => (
-              <div key={time.blockId} className="space-y-1.5">
-                <label
-                  htmlFor={`time-${time.blockId}`}
-                  className="text-sm font-medium"
-                >
-                  {time.name} (hh:mm)
-                </label>
-                <DurationInput
-                  id={`time-${time.blockId}`}
-                  value={
-                    times.find((item) => item.blockId === time.blockId)
-                      ?.minutes ?? time.defaultMinutes
-                  }
-                  onChange={(minutes) =>
-                    setTimes((current) => [
-                      ...current.filter(
-                        (item) => item.blockId !== time.blockId,
-                      ),
-                      { blockId: time.blockId, minutes: minutes ?? 0 },
-                    ])
-                  }
-                />
-              </div>
-            ))}
-            {saleForm.extras.map((extra) => (
-              <div
-                key={extra.fieldId}
-                className="space-y-1.5"
-                title={
-                  isUsed(extra) ? undefined : 'Nenhuma etapa usa este campo'
-                }
+    // As escolhas do produto num painel próprio, separado das medidas e do
+    // preço: são elas que a produção vai usar (rodada de 24/11/2026, item 4,
+    // e redesenho de 25/11/2026)
+    <section
+      aria-labelledby="escolhas-do-produto"
+      className="space-y-4 rounded-xl border border-gray-200 bg-gray-50 p-4"
+    >
+      <div className="flex items-center gap-1.5">
+        <h3
+          id="escolhas-do-produto"
+          className="text-sm font-semibold text-gray-900"
+        >
+          Escolhas do produto
+        </h3>
+        <InfoHint title="Escolhas do produto">
+          <p>
+            O que a produção vai usar neste item, vindo da composição do
+            produto. Muda o custo.
+          </p>
+        </InfoHint>
+      </div>
+      {usedExtras.length + saleForm.choices.length + saleForm.times.length >
+        0 && (
+        // No celular (390 px), uma coluna só (PDF de 24/11, item 4)
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
+          {saleForm.times.map((time) => (
+            <div key={time.blockId} className="space-y-1.5">
+              <label
+                htmlFor={`time-${time.blockId}`}
+                className="flex items-center gap-1.5 text-sm font-medium"
               >
-                <label
-                  htmlFor={`extra-${extra.fieldId}`}
-                  className={
-                    isUsed(extra)
-                      ? 'text-sm font-medium'
-                      : 'text-sm font-medium text-gray-400'
-                  }
-                >
-                  {extra.name}
-                </label>
-                <Input
-                  id={`extra-${extra.fieldId}`}
-                  disabled={!isUsed(extra)}
-                  type="number"
-                  min={0}
-                  step={extra.kind === 'INTEGER' ? '1' : '0.01'}
-                  inputMode={extra.kind === 'INTEGER' ? 'numeric' : 'decimal'}
-                  value={String(
-                    isUsed(extra)
-                      ? extraValue(extra.fieldId)
-                      : extra.defaultValue,
-                  )}
-                  onChange={(event) => {
-                    const value = Number(event.target.value || 0)
-                    // Campo inteiro recusa decimal (IP-19): o valor não entra
-                    if (extra.kind === 'INTEGER' && !Number.isInteger(value)) {
-                      setFieldErrors((current) => ({
-                        ...current,
-                        [extra.fieldId]: 'Só número inteiro',
-                      }))
-                      return
-                    }
-                    setFieldErrors((current) => {
-                      const next = { ...current }
-                      delete next[extra.fieldId]
-                      return next
-                    })
-                    setExtras((current) => [
-                      ...current.filter(
-                        (item) => item.fieldId !== extra.fieldId,
-                      ),
-                      { fieldId: extra.fieldId, value },
-                    ])
-                  }}
-                />
-                {fieldErrors[extra.fieldId] && (
-                  <p className="text-xs text-error-700">
-                    {fieldErrors[extra.fieldId]}
-                  </p>
-                )}
-              </div>
-            ))}
-            {saleForm.choices.map((choice) => (
-              <SelectBasic
-                key={choice.lineId}
-                name={`choice-${choice.lineId}`}
-                label={choice.name}
-                options={choice.options.map((item) => ({
-                  value: item.id,
-                  label: item.name,
-                }))}
-                value={choiceValue(choice.lineId)}
-                onChange={(value) =>
-                  // Dentro de um <form>, o select recebe vazio quando o
-                  // formulário é reiniciado; a escolha sempre tem uma opção
-                  value &&
-                  setChoices((current) => [
-                    ...current.filter((item) => item.lineId !== choice.lineId),
-                    {
-                      blockId: choice.blockId,
-                      lineId: choice.lineId,
-                      optionId: String(value),
-                    },
+                <SectorDot sector={stageSector(time.blockId)} />
+                {time.name}
+              </label>
+              <DurationInput
+                id={`time-${time.blockId}`}
+                value={
+                  times.find((item) => item.blockId === time.blockId)
+                    ?.minutes ?? time.defaultMinutes
+                }
+                onChange={(minutes) =>
+                  setTimes((current) => [
+                    ...current.filter((item) => item.blockId !== time.blockId),
+                    { blockId: time.blockId, minutes: minutes ?? 0 },
                   ])
                 }
               />
-            ))}
-          </div>
-        )}
+            </div>
+          ))}
+          {usedExtras.map((extra) => (
+            <div key={extra.fieldId} className="space-y-1.5">
+              <label
+                htmlFor={`extra-${extra.fieldId}`}
+                className="text-sm font-medium"
+              >
+                {extra.name}
+              </label>
+              <Input
+                id={`extra-${extra.fieldId}`}
+                type="number"
+                min={0}
+                step={extra.kind === 'INTEGER' ? '1' : '0.01'}
+                inputMode={extra.kind === 'INTEGER' ? 'numeric' : 'decimal'}
+                value={String(extraValue(extra.fieldId))}
+                onChange={(event) => {
+                  const value = Number(event.target.value || 0)
+                  // Campo inteiro recusa decimal (IP-19): o valor não entra
+                  if (extra.kind === 'INTEGER' && !Number.isInteger(value)) {
+                    setFieldErrors((current) => ({
+                      ...current,
+                      [extra.fieldId]: 'Só número inteiro',
+                    }))
+                    return
+                  }
+                  setFieldErrors((current) => {
+                    const next = { ...current }
+                    delete next[extra.fieldId]
+                    return next
+                  })
+                  setExtras((current) => [
+                    ...current.filter((item) => item.fieldId !== extra.fieldId),
+                    { fieldId: extra.fieldId, value },
+                  ])
+                }}
+              />
+              {fieldErrors[extra.fieldId] && (
+                <p className="text-xs text-error-700">
+                  {fieldErrors[extra.fieldId]}
+                </p>
+              )}
+            </div>
+          ))}
+          {saleForm.choices.map((choice) => (
+            <SelectBasic
+              key={choice.lineId}
+              name={`choice-${choice.lineId}`}
+              label={choice.name}
+              options={choice.options.map((item) => ({
+                value: item.id,
+                label: item.name,
+              }))}
+              value={choiceValue(choice.lineId)}
+              onChange={(value) =>
+                // Dentro de um <form>, o select recebe vazio quando o
+                // formulário é reiniciado; a escolha sempre tem uma opção
+                value &&
+                setChoices((current) => [
+                  ...current.filter((item) => item.lineId !== choice.lineId),
+                  {
+                    blockId: choice.blockId,
+                    lineId: choice.lineId,
+                    optionId: String(value),
+                  },
+                ])
+              }
+            />
+          ))}
+        </div>
+      )}
+      {/* O campo que nenhuma etapa usa saiu do meio dos ativos: fica o nome,
+          numa linha discreta */}
+      {unusedExtras.length > 0 && (
+        <p className="text-xs text-gray-500">
+          Sem uso nesta composição:{' '}
+          {unusedExtras.map((extra) => extra.name).join(', ')}
+        </p>
+      )}
 
       {!!saleForm?.optionals.length && (
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <div className="flex flex-wrap gap-2">
           {saleForm.optionals.map((optional) => (
             <label
               key={optional.lineId}
-              className="flex cursor-pointer items-center gap-2 text-sm"
+              className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm"
             >
               <input
                 type="checkbox"
@@ -380,7 +398,10 @@ export function SaleCompositionFields({
                 }
               />
               <span className="font-medium text-gray-800">{optional.name}</span>
-              <span className="text-gray">· {optional.stage}</span>
+              <span className="inline-flex items-center gap-1 text-gray">
+                <SectorDot sector={stageByName(optional.stage)} />
+                {optional.stage}
+              </span>
             </label>
           ))}
         </div>
@@ -486,7 +507,10 @@ export function SaleCompositionFields({
                   htmlFor={`note-${stage.blockId}`}
                   className="text-sm text-gray-700"
                 >
-                  {stage.name}
+                  <span className="inline-flex items-center gap-1.5">
+                    <SectorDot sector={stage.sector} />
+                    {stage.name}
+                  </span>
                   <span className="text-gray"> · {stage.sector}</span>
                 </label>
                 <Input
@@ -510,6 +534,19 @@ export function SaleCompositionFields({
           </div>
         )}
       </div>
-    </div>
+    </section>
+  )
+}
+
+// O ponto na cor do setor da etapa, ao lado do campo que ela usa
+function SectorDot({ sector }: { sector?: string | null }) {
+  const colorOf = useSectorColor()
+  if (!sector) return null
+  return (
+    <span
+      aria-hidden="true"
+      className="size-2 shrink-0 rounded-full"
+      style={{ backgroundColor: colorOf(sector) }}
+    />
   )
 }

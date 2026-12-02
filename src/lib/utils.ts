@@ -301,11 +301,15 @@ export function getRandomValue([min, max]: [number, number]) {
 export function getInitials(name?: string) {
   if (!name) return ''
 
+  // Só palavras que começam por letra, em maiúsculas: "Administrador
+  // (teste)" vira "AT", não "A(" (crítica de layout de 25/11/2026)
   return name
     ?.split(' ')
+    .map((word) => word.replace(/^[^A-Za-zÀ-ÿ]+/, ''))
     .filter(Boolean)
     .map((n, i, arr) => (i === 0 || i === arr.length - 1 ? n.charAt(0) : ''))
     .join('')
+    .toUpperCase()
 }
 
 export function getFirstAndLastName(name?: string) {

@@ -62,9 +62,7 @@
     "couldnTConfirmRightNow": "Não foi possível confirmar agora"
   },
   "configurarFiscal": {
-    "certificadoCarregadoComSucesso": "Certificado carregado com sucesso!",
     "dadosDaEmpresaPreenchidos": "Dados da empresa preenchidos!",
-    "moduloFiscalAtivadoComSucesso": "Módulo fiscal ativado com sucesso!",
     "estamosCadastrandoSuaEmpresaNo": "Estamos cadastrando sua empresa no sistema de emissão de notas fiscais. Isso pode levar alguns segundos.",
     "redirecionandoParaOPainel": "Redirecionando para o painel...",
     "razaoSocialCompleta": "Razão Social completa",

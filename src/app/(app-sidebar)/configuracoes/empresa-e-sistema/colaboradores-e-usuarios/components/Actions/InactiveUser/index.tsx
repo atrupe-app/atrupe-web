@@ -48,12 +48,12 @@ export function InactiveUserAlertDialog(props: Props) {
       if (!res.success) {
         // Reativar acima da cota do plano: o servidor recusa com
         // PLAN_LIMIT_REACHED, e o diálogo da cota substitui o do usuário.
-        // Antes, o helper antigo perdia a mensagem ("Ocorreu um erro.").
+        // Antes, o helper antigo perdia a mensagem ("Algo deu errado. Tente de novo.").
         if (res.planError?.code === 'PLAN_LIMIT_REACHED') {
           onChange(false)
           queryClient.invalidateQueries({ queryKey: ['employees-totals'] })
         }
-        notifyActionError(res, 'Ocorreu um erro.')
+        notifyActionError(res, 'Algo deu errado. Tente de novo.')
         return
       }
       queryClient.invalidateQueries()
@@ -61,7 +61,7 @@ export function InactiveUserAlertDialog(props: Props) {
       onChange(false)
     },
     onError: () => {
-      toast.error('Ocorreu um erro.')
+      toast.error('Algo deu errado. Tente de novo.')
     },
   })
 

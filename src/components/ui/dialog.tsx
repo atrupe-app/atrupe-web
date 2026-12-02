@@ -22,7 +22,8 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      'fixed inset-0 z-50 bg-gray-900/80 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
+      // O véu atrás do modal (o Smoke do Fluent 2): preto translúcido, mais leve
+      'fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-gentle data-[state=open]:ease-decelerate-mid data-[state=closed]:duration-normal data-[state=closed]:ease-accelerate-min',
       className,
     )}
     {...props}
@@ -41,7 +42,7 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg grid-cols-[minmax(0,1fr)] max-sm:max-h-[100dvh] max-sm:overflow-y-auto translate-x-[-50%] translate-y-[-50%] bg-white dark:bg-surface-raised shadow-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-1/2 data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-1/2 ease-out data-[state=open]:duration-base data-[state=closed]:duration-fast sm:rounded-xl',
+        'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg grid-cols-[minmax(0,1fr)] max-sm:max-h-[100dvh] max-sm:overflow-y-auto translate-x-[-50%] translate-y-[-50%] bg-white dark:bg-surface-raised shadow-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-1/2 data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-1/2 data-[state=open]:duration-gentle data-[state=open]:ease-decelerate-mid data-[state=closed]:duration-normal data-[state=closed]:ease-accelerate-min sm:rounded-xl',
         className,
       )}
       {...props}

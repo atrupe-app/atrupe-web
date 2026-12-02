@@ -1,7 +1,8 @@
 'use client'
 
 // React
-import { useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 
 // UI
 import {
@@ -48,6 +49,15 @@ import { createItemNew, updateItemNew } from '@/actions/_cruds'
 import { useForm } from 'react-hook-form'
 import { useSession } from 'next-auth/react'
 
+// Tema de marca (whitelabel)
+import { parseCompanyTheme } from '@/lib/theme'
+import {
+  clearThemePreview,
+  holdThemePreview,
+  showThemePreview,
+} from '@/lib/theme/preview'
+import { readThemeCookie, writeThemeCookie } from '@/lib/theme/saved'
+
 // Hooks
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { usePlanErrorToast } from '@/hooks/usePlanErrorToast'
@@ -71,6 +81,7 @@ export function NewCompany({
 
   const queryClient = useQueryClient()
   const { update } = useSession()
+  const router = useRouter()
   const { notifyActionError } = usePlanErrorToast()
 
   const form = useForm<CompanyFormType>({
@@ -88,6 +99,16 @@ export function NewCompany({
   const hasCustomizeErrors = Boolean(errors?.personalization)
   const hasSocialNetworksErrors = Boolean(errors?.socialNetworks)
 
+  // Pré-visualização da cor: só vale para a empresa principal, que é a que o
+  // sistema mostra. Ao fechar o modal ou trocar de empresa, desfaz.
+  const previewTheme = form.watch('personalization.theme') ?? null
+  const previewOn = open && Boolean(editMode && companyData?.principal)
+  useEffect(() => {
+    if (!previewOn) return
+    showThemePreview(previewTheme)
+    return clearThemePreview
+  }, [previewOn, previewTheme])
+
   const handleToggleModal = () => {
     form.reset()
     form.clearErrors()
@@ -97,10 +118,36 @@ export function NewCompany({
   const onSubmit = async (data: CompanyFormType) => {
     const loadingToast = toast.loading('Aguarde...')
     delete data.fiscal.certificateLastUpload
+    const chosenTheme = data.personalization.theme ?? null
+    // Sem cor escolhida (laranja da Atrupe) o campo só vai, como null, se a
+    // empresa já tinha uma cor salva (para apagá-la). Do contrário nem vai: um
+    // servidor que ainda não conhece `theme` não recusa quem não mexeu na cor
+    if (!data.personalization.theme) {
+      if (companyData?.personalization?.theme) data.personalization.theme = null
+      else delete data.personalization.theme
+    }
 
-    const result = editMode
-      ? await updateItemNew({ route: `/company/${companyData?.id}`, data })
-      : await createItemNew({ route: '/company', data })
+    const save = () =>
+      editMode
+        ? updateItemNew({ route: `/company/${companyData?.id}`, data })
+        : createItemNew({ route: '/company', data })
+    let result = await save()
+
+    // Servidor que ainda não aceita `personalization.theme` recusa o salvar
+    // inteiro (400 "property theme should not exist"). Salva o resto sem a
+    // cor e avisa, em vez de travar a empresa por causa dela. Sai quando o
+    // backend declarar o campo (docs/backend/pendencias.md)
+    let themeRejected = false
+    if (
+      !result.success &&
+      'theme' in data.personalization &&
+      result.code === 400 &&
+      /\btheme should not exist/.test(String(result.message ?? ''))
+    ) {
+      delete data.personalization.theme
+      themeRejected = true
+      result = await save()
+    }
 
     if (!result.success) {
       // O aviso de carregando ficava na tela para sempre.
@@ -109,6 +156,15 @@ export function NewCompany({
       notifyActionError(result)
       return
     }
+
+    // O modal vai fechar: segura a cor nova até o servidor entregar a página
+    if (previewOn) holdThemePreview()
+    // A cor fica salva neste navegador também (a do backend, quando houver,
+    // tem precedência): é o que a faz valer enquanto o servidor recusa o campo.
+    // Vale para toda empresa: a principal pinta o sistema; as outras, os
+    // documentos que emitem (src/lib/theme/document.ts)
+    if (editMode && companyData?.id)
+      writeThemeCookie(companyData.id, chosenTheme)
 
     // Primeiro invalidar as queries específicas para garantir que os dados sejam atualizados
     await queryClient.invalidateQueries({ queryKey: ['companies-data'] })
@@ -126,13 +182,21 @@ export function NewCompany({
             logo: data.personalization.logoUrl,
             logoDark: data.personalization.logoDarkUrl,
             favicon: data.personalization.favIconUrl,
+            theme: chosenTheme,
           },
         })
+        // O layout raiz escreve o tema no servidor: refaz a página com o novo
+        router.refresh()
       }
 
-      toast.success(
-        `Empresa ${editMode ? 'atualizada' : 'criada'} com sucesso!`,
-      )
+      if (themeRejected)
+        toast.warning(
+          `Empresa ${editMode ? 'atualizada' : 'criada'}. Por enquanto, a cor da marca vale só neste navegador.`,
+        )
+      else
+        toast.success(
+          `Empresa ${editMode ? 'atualizada' : 'criada'} com sucesso!`,
+        )
     } catch (error) {
       console.error('Erro ao processar dados da empresa:', error)
       toast.error(`Erro ao ${editMode ? 'atualizar' : 'criar'} empresa`)
@@ -172,6 +236,13 @@ export function NewCompany({
         favIconUrl: company?.personalization?.favIconUrl ?? '',
         textsBeforeItems: company?.personalization?.textsBeforeItems ?? '',
         textsAfterItems: company?.personalization?.textsAfterItems ?? '',
+        // Sem cor no backend, a salva neste navegador (só a da principal,
+        // que é a que o sistema mostra)
+        theme:
+          parseCompanyTheme(company?.personalization?.theme) ??
+          (company?.principal && company.id
+            ? readThemeCookie(company.id)
+            : null),
       },
       socialNetworks: {
         instagram: company?.socialNetworks?.instagram ?? '',
@@ -257,7 +328,7 @@ export function NewCompany({
                     <Step2 />
                   </TabsContent>
                   <TabsContent value="customize">
-                    <Step3 />
+                    <Step3 principal={Boolean(companyData?.principal)} />
                   </TabsContent>
                   <TabsContent value="social">
                     <Step4 />

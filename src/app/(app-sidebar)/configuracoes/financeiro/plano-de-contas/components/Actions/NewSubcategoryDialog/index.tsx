@@ -72,7 +72,7 @@ export function NewSubcategoryDialog({
       handleOpenChange(false)
     },
     onError: () => {
-      toast.error('Ocorreu um erro.')
+      toast.error('Algo deu errado. Tente de novo.')
     },
   })
 

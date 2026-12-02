@@ -28,6 +28,7 @@ import type { QuotationType } from '@/types/sales/quotation'
 
 // Utils
 import { formatCurrencyToBrl } from '@/lib/utils'
+import { StackMeter } from '@/components/common/charts/micro'
 
 // Icons
 import { IconAlertTriangle, IconCash } from '@tabler/icons-react'
@@ -50,6 +51,37 @@ export function CreditBanner({ data }: { data: QuotationType }) {
   )
 
   if (!credit?.applies) return null
+
+  // O limite em forma (26/11/2026): o que o cliente já usa, esta venda e o
+  // traço do limite. Mostra de relance quanto passa
+  const limit = credit.limit ?? 0
+  const used = credit.used ?? 0
+  const requested = credit.requested ?? 0
+  const creditShape =
+    limit > 0 ? (
+      <div className="mt-3 max-w-md space-y-1.5">
+        <StackMeter
+          segments={[
+            {
+              value: used,
+              tone: 'neutral',
+              label: `Já usado: ${formatCurrencyToBrl(used)}`,
+            },
+            {
+              value: requested,
+              tone: used + requested > limit ? 'error' : 'brand',
+              label: `Esta venda: ${formatCurrencyToBrl(requested)}`,
+            },
+          ]}
+          marker={limit}
+          label={`Crédito: ${formatCurrencyToBrl(used)} já usados e ${formatCurrencyToBrl(requested)} desta venda, num limite de ${formatCurrencyToBrl(limit)}`}
+        />
+        <p className="text-xs tabular-nums text-gray-700">
+          Já usado {formatCurrencyToBrl(used)} · esta venda{' '}
+          {formatCurrencyToBrl(requested)} · limite {formatCurrencyToBrl(limit)}
+        </p>
+      </div>
+    ) : null
 
   const limitIssue = credit.issues?.find(
     (issue) => issue.code === 'CREDIT_LIMIT_EXCEEDED',
@@ -78,11 +110,14 @@ export function CreditBanner({ data }: { data: QuotationType }) {
             : 'Este cliente exige pagamento antecipado'
         }
         description={
-          hold?.reason === 'CREDIT_LIMIT'
-            ? `É o que passa do limite de crédito do cliente: o que vence hoje (a entrada ou o pagamento à vista) só conta como pago depois de recebido. Ao aprovar, a venda fica na aba ⚠️ Pendente até ${amount} serem recebidos no financeiro; depois, vira ordem de serviço.`
-            : hold
-              ? `Ao aprovar, a venda fica na aba ⚠️ Pendente e o financeiro recebe ${amount} num título marcado ⚠️ Pendência. Quando ele for baixado, a venda vira ordem de serviço.`
-              : 'A venda só vira ordem de serviço depois de paga: ao aprovar, ela fica na aba ⚠️ Pendente até o financeiro baixar o pagamento.'
+          <>
+            {hold?.reason === 'CREDIT_LIMIT'
+              ? `É o que passa do limite de crédito do cliente: o que vence hoje (a entrada ou o pagamento à vista) só conta como pago depois de recebido. Ao aprovar, a venda fica na aba ⚠️ Pendente até ${amount} serem recebidos no financeiro; depois, vira ordem de serviço.`
+              : hold
+                ? `Ao aprovar, a venda fica na aba ⚠️ Pendente e o financeiro recebe ${amount} num título marcado ⚠️ Pendência. Quando ele for baixado, a venda vira ordem de serviço.`
+                : 'A venda só vira ordem de serviço depois de paga: ao aprovar, ela fica na aba ⚠️ Pendente até o financeiro baixar o pagamento.'}
+            {hold?.reason === 'CREDIT_LIMIT' && creditShape}
+          </>
         }
       />
     )
@@ -112,6 +147,7 @@ export function CreditBanner({ data }: { data: QuotationType }) {
                 cadastro do cliente.
               </p>
             ) : null}
+            {limitIssue && creditShape}
           </div>
         }
         action={

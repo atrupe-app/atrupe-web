@@ -204,7 +204,7 @@ export function CellAvatarGroup({
     >
       {visibleUsers.map((u, i) => (
         <Avatar key={i} className={cn('border-2 border-white', szClass)}>
-          <AvatarImage src={u.src} />
+          {u.src ? <AvatarImage src={u.src} /> : null}
           <AvatarFallback className="bg-[#bea887] text-white">
             {u.fallback}
           </AvatarFallback>

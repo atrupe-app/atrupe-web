@@ -182,7 +182,7 @@ export function EditInstallments({ open, rowData, setOpen, type }: Props) {
       toast.success('Parcelas salvas')
       handleOpenChange(false)
     } else {
-      toast.error('Ocorreu um erro')
+      toast.error('Algo deu errado. Tente de novo.')
     }
   }
 

@@ -106,7 +106,7 @@ export function PayrollItems({ data }: Props) {
 
       window.open(url, '_blank')
     } catch (error) {
-      toast.error('Erro ao gerar PDF')
+      toast.error('Não deu para gerar o PDF. Tente de novo.')
       console.error('Erro ao gerar PDF:', error)
     } finally {
       setIsLoadingPDF(false)
@@ -133,7 +133,7 @@ export function PayrollItems({ data }: Props) {
       },
       toastMsg: {
         loading: 'Excluindo item...',
-        success: 'Item excluído com sucesso!',
+        success: 'Item excluído',
         error: 'Erro ao excluir item',
       },
     })
@@ -159,7 +159,7 @@ export function PayrollItems({ data }: Props) {
       },
       toastMsg: {
         loading: 'Cancelando adiantamento...',
-        success: 'Adiantamento cancelado e estornado com sucesso!',
+        success: 'Adiantamento cancelado e estornado',
         error: 'Erro ao cancelar adiantamento',
       },
     })

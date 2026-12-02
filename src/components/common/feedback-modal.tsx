@@ -207,7 +207,7 @@ export function FeedbackModal({
       aria-modal="true"
     >
       <div
-        className={`bg-white rounded-xl shadow-[0px_20px_24px_-4px_rgba(16,24,40,0.08),_0px_8px_8px_-4px_rgba(16,24,40,0.03)] overflow-hidden relative flex animate-in fade-in zoom-in-95 duration-200 ${
+        className={`bg-white rounded-xl shadow-[0px_20px_24px_-4px_rgba(16,24,40,0.08),_0px_8px_8px_-4px_rgba(16,24,40,0.03)] overflow-hidden relative flex animate-in fade-in zoom-in-95 duration-normal ${
           layout === 'vertical'
             ? 'w-full max-w-[400px] flex-col items-center p-4 pt-5 sm:p-6 gap-6 sm:gap-8'
             : 'w-full max-w-[544px] flex-col sm:flex-row items-start p-4 pt-5 sm:p-6 gap-6'

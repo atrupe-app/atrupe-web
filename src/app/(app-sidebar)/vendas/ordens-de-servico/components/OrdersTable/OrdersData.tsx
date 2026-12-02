@@ -63,6 +63,7 @@ import {
   resolveFiscalEnvironment,
   useFiscalEnvironmentConfig,
 } from '@/components/common/fiscal/FiscalEnvironmentBadge'
+import { documentCompanyId } from '@/lib/theme/document'
 
 interface Props extends SearchParamsType {
   tabs?: TabNavType[]
@@ -488,6 +489,7 @@ export function OrdersData({ searchParams, tabs, searchDescription }: Props) {
                   <PrintQuotationDialog
                     type="order"
                     quotationId={rowData?.quotation?.id}
+                    companyId={documentCompanyId(rowData?.quotation)}
                     open={openPrintDialog}
                     onOpenChange={setOpenPrintDialog}
                   />

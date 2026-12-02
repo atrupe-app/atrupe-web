@@ -210,7 +210,7 @@ export default function AcademyPage() {
           </div>
           <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
             <div
-              className="h-full bg-brand-600 rounded-full transition-all duration-500 ease-out"
+              className="h-full bg-brand-600 rounded-full transition-all duration-ultra-slow ease-decelerate-mid"
               style={{ width: `${overallPercent}%` }}
             />
           </div>

@@ -55,7 +55,7 @@ export function DeleteAlertDialog(props: Props) {
     toast.dismiss(loadingToast)
 
     if (!res?.success) {
-      notifyActionError(res, 'Ocorreu um erro')
+      notifyActionError(res, 'Algo deu errado. Tente de novo.')
       return
     }
 

@@ -19,6 +19,8 @@ const nextConfig = {
     // páginas que importam algum botão de PDF. Declarada como externa, a
     // biblioteca deixa de ser processada no servidor.
     serverComponentsExternalPackages: ['@react-pdf/renderer'],
+    // Ícones duotone: importa só os ícones usados
+    optimizePackageImports: ['@phosphor-icons/react'],
   },
   images: {
     remotePatterns: [

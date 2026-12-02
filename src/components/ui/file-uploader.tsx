@@ -344,7 +344,7 @@ function ProgressFileCard({
       </div>
       <div
         className={cn(
-          'flex-grow-0 flex-shrink-0 h-[3px] rounded-[10px] transition-all duration-300',
+          'flex-grow-0 flex-shrink-0 h-[3px] rounded-[10px] transition-all duration-slow',
           isError ? 'bg-error-600' : 'bg-[#46b43c]',
         )}
         style={{ width: `${progress}%` }}

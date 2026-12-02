@@ -28,6 +28,7 @@ import { PrintQuotationDialog } from '@/components/common/PrintQuotation/PrintQu
 import { getItem } from '@/actions/_cruds'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
+import { documentCompanyId } from '@/lib/theme/document'
 
 interface Props {
   data: OrderType
@@ -91,7 +92,7 @@ export function OrderActions({ data }: Props) {
       document.body.removeChild(a)
       URL.revokeObjectURL(url)
     } catch (error) {
-      toast.error('Erro ao gerar PDF')
+      toast.error('Não deu para gerar o PDF. Tente de novo.')
       console.error('Erro ao gerar PDF:', error)
     } finally {
       setIsLoadingPDF(false)
@@ -161,6 +162,7 @@ export function OrderActions({ data }: Props) {
       <PrintQuotationDialog
         type={type}
         quotationId={data?.quotation?.id}
+        companyId={documentCompanyId(data?.quotation)}
         open={openPrint}
         onOpenChange={setOpenPrint}
       />

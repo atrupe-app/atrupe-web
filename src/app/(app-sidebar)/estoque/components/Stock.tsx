@@ -39,6 +39,7 @@ import { getStockItems, getStockMovements } from '@/actions/stock'
 
 // Hooks / Store / Consts
 import { cn } from '@/lib/utils'
+import { MeterBar } from '@/components/common/charts/micro'
 import { stockMovementObj } from '@/consts/stock'
 
 // Hooks
@@ -194,6 +195,27 @@ export function Stock({ searchParams }: SearchParamsType) {
                                 )}
                               >
                                 {item.quantity} {item.unit}
+                                {/* Saldo contra o mínimo: a barra vai até o
+                                    dobro do mínimo e o traço marca o mínimo */}
+                                {item.minimum > 0 && (
+                                  <MeterBar
+                                    value={item.quantity}
+                                    max={Math.max(
+                                      item.minimum * 2,
+                                      item.quantity,
+                                    )}
+                                    marker={item.minimum}
+                                    tone={
+                                      below
+                                        ? 'error'
+                                        : item.quantity < item.minimum * 1.5
+                                          ? 'warning'
+                                          : 'neutral'
+                                    }
+                                    label={`${item.quantity} ${item.unit} em estoque; mínimo ${item.minimum} ${item.unit}`}
+                                    className="ml-auto mt-2 w-20"
+                                  />
+                                )}
                               </TableCell>
                               {/* Saldo menos o reservado para as vendas
                                   aprovadas em andamento (item 23) */}

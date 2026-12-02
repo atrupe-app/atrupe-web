@@ -27,6 +27,7 @@ import {
   IconFileDescription,
   IconPrinter,
 } from '@tabler/icons-react'
+import { documentCompanyId } from '@/lib/theme/document'
 
 interface Props {
   data: QuotationType
@@ -163,6 +164,7 @@ export function QuotationActions({ data, primaryAction, hidePrint }: Props) {
       <PrintQuotationDialog
         type="quotation"
         quotationId={data?.id}
+        companyId={documentCompanyId(data)}
         open={openPrint}
         onOpenChange={setOpenPrint}
       />

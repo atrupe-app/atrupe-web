@@ -200,7 +200,7 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
       if (!res.success) {
         // Setores e etapas de produção são recursos de plano: o servidor
         // recusa sem eles.
-        notifyActionError(res, 'Ocorreu um erro.')
+        notifyActionError(res, 'Algo deu errado. Tente de novo.')
         return
       }
       queryClient.invalidateQueries()
@@ -209,7 +209,7 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
       handleOpenChange(false)
     },
     onError: () => {
-      toast.error('Ocorreu um erro.')
+      toast.error('Algo deu errado. Tente de novo.')
     },
   })
 

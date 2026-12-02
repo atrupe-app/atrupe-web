@@ -116,19 +116,34 @@ const config = {
         white: 'var(--surface)',
         // Camada sobreposta (menu, modal, aviso): no escuro, mais clara que o cartão
         'surface-raised': 'var(--surface-raised)',
+        // Véus do Fluent (hover e seleção) que funcionam sobre qualquer fundo
+        'fill-hover': 'var(--fill-hover)',
+        'fill-selected': 'var(--fill-selected)',
         // gray-200/300 como fundo (trilho, base de aba) é recuado: no escuro fica
         // abaixo da página; como borda segue a escala comum
         'gray-200': 'var(--gray-200-bg, var(--gray-200))',
         'gray-300': 'var(--gray-300-bg, var(--gray-300))',
         ...solidFills,
       },
+      // Linhas e contornos em cinza claro têm cor própria no escuro
+      // (--line-*): lá, o cinza da escala fica colado no fundo do cartão e a
+      // linha some. No claro, valem os mesmos tons da escala
       borderColor: {
         DEFAULT: 'var(--gray-500)',
         white: 'var(--surface)',
+        'gray-50': 'var(--line-50, var(--gray-50))',
+        'gray-60': 'var(--line-60, var(--gray-60))',
+        'gray-100': 'var(--line-100, var(--gray-100))',
+        'gray-200': 'var(--line-200, var(--gray-200))',
+        'gray-300': 'var(--line-300, var(--gray-300))',
+      },
+      divideColor: {
+        white: 'var(--surface)',
+        'gray-100': 'var(--line-100, var(--gray-100))',
+        'gray-200': 'var(--line-200, var(--gray-200))',
       },
       ringColor: { white: 'var(--surface)' },
       ringOffsetColor: { white: 'var(--surface)' },
-      divideColor: { white: 'var(--surface)' },
       // Gradiente segue a regra do fundo: tons 600–900 mantêm a cor do claro
       gradientColorStops: { white: 'var(--surface)', ...solidFills },
       colors: {
@@ -379,30 +394,49 @@ const config = {
         // Os demais raios do Figma (4/6/8/12/16) já existem: rounded, -md, -lg, -xl, -2xl.
         '10': '10px',
       },
+      // Escala de tipos do Fluent 2 (fluent2.microsoft.design/typography),
+      // com a Archivo: 12/16, 14/20, 16/22, 20/26, 24/32, 28/36, 32/40,
+      // 40/52 e 68/92. Os nomes antigos continuam e apontam para o degrau mais
+      // próximo; o 18, o 30, o 36, o 48 e o 60 deixam de existir (fundação do
+      // redesenho, 26/11/2026)
       fontSize: {
         'display-2xl': [
-          '72px',
-          { lineHeight: '90px', letterSpacing: '-0.02em' },
+          '68px',
+          { lineHeight: '92px', letterSpacing: '-0.02em' },
         ],
         'display-xl': [
-          '60px',
-          { lineHeight: '72px', letterSpacing: '-0.02em' },
+          '68px',
+          { lineHeight: '92px', letterSpacing: '-0.02em' },
         ],
+        // Título de página (27/11/2026): 32 px com linha de 32 px, a altura
+        // dos botões da direita (h-8). A faixa do título não passa da altura
+        // dos botões e não rouba altura da tela. Antes: 40/52
         'display-lg': [
-          '48px',
-          { lineHeight: '60px', letterSpacing: '-0.02em' },
+          '32px',
+          { lineHeight: '32px', letterSpacing: '-0.015em' },
         ],
         'display-md': [
-          '36px',
-          { lineHeight: '44px', letterSpacing: '-0.02em' },
+          '32px',
+          { lineHeight: '40px', letterSpacing: '-0.01em' },
         ],
-        'display-sm': ['30px', { lineHeight: '38px' }],
-        'display-xs': ['24px', { lineHeight: '32px' }],
-        xl: ['20px', { lineHeight: '30px' }],
-        lg: ['18px', { lineHeight: '28px' }],
-        md: ['16px', { lineHeight: '24px' }],
+        'display-sm': [
+          '28px',
+          { lineHeight: '36px', letterSpacing: '-0.01em' },
+        ],
+        'display-xs': [
+          '24px',
+          { lineHeight: '32px', letterSpacing: '-0.005em' },
+        ],
+        '5xl': ['40px', { lineHeight: '52px' }],
+        '4xl': ['32px', { lineHeight: '40px' }],
+        '3xl': ['28px', { lineHeight: '36px' }],
+        '2xl': ['24px', { lineHeight: '32px' }],
+        xl: ['20px', { lineHeight: '26px' }],
+        lg: ['20px', { lineHeight: '26px' }],
+        base: ['16px', { lineHeight: '22px' }],
+        md: ['16px', { lineHeight: '22px' }],
         sm: ['14px', { lineHeight: '20px' }],
-        xs: ['12px', { lineHeight: '18px' }],
+        xs: ['12px', { lineHeight: '16px' }],
       },
       backdropBlur: {
         sm: '8px',
@@ -427,6 +461,22 @@ const config = {
           from: { opacity: '0' },
           to: { opacity: '1' },
         },
+        // Conteúdo que aparece dentro da tela (o item aberto, a etapa nova):
+        // entra de perto, 4 px, sem empurrar a vista
+        reveal: {
+          from: { opacity: '0', transform: 'translateY(-4px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        // As barras dos micrográficos crescem do zero até o valor
+        'grow-x': {
+          from: { transform: 'scaleX(0)' },
+          to: { transform: 'scaleX(1)' },
+        },
+        // A linha do micrográfico se traça da esquerda para a direita
+        'draw-line': {
+          from: { strokeDashoffset: '1' },
+          to: { strokeDashoffset: '0' },
+        },
         'skeleton-pulse': {
           '0%,100%': { opacity: '1' },
           '50%': { opacity: '0.55' },
@@ -436,28 +486,53 @@ const config = {
           to: { transform: 'translateX(400%)' },
         },
       },
+      // Movimento do Fluent 2 (27/11/2026): os tokens de globals.css. Abrir
+      // desacelera, fechar acelera e é mais curto
       animation: {
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
-        'caret-blink': 'caret-blink 1.25s ease-out infinite',
+        'accordion-down':
+          'accordion-down var(--duration-gentle) var(--curve-decelerate-mid)',
+        'accordion-up':
+          'accordion-up var(--duration-normal) var(--curve-accelerate-min)',
+        // Troca de tela é "top level": um fade rápido, sem deslizar a página
+        'page-in': 'fade-in var(--duration-normal) var(--curve-easy-ease) both',
+        reveal:
+          'reveal var(--duration-normal) var(--curve-decelerate-mid) both',
+        'grow-x':
+          'grow-x var(--duration-slower) var(--curve-decelerate-max) both',
+        'draw-line':
+          'draw-line var(--duration-ultra-slow) var(--curve-decelerate-mid) both',
+        'caret-blink': 'caret-blink 1.25s var(--curve-easy-ease) infinite',
         // Esqueleto: aparece após 150 ms (carga rápida não pisca) e pulsa
         skeleton:
-          'fade-in 300ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both, skeleton-pulse 1.8s ease-in-out 450ms infinite',
+          'fade-in var(--duration-slow) var(--curve-decelerate-mid) 150ms both, skeleton-pulse 1.8s var(--curve-easy-ease) 450ms infinite',
         'progress-indeterminate':
-          'progress-indeterminate 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite',
+          'progress-indeterminate 1.2s var(--curve-easy-ease-max) infinite',
       },
-      // Movimento — design/openspec/changes/archive/2026-10-07-microinteracoes (Decisão 1),
-      // com as durações do sistema visual (sistema-visual.md: 100/150/250 ms).
-      // O tailwindcss-animate lê transitionDuration, então `duration-fast`
-      // vale para transições e animações
+      // A escala do Fluent com os nomes dele: `duration-normal`,
+      // `ease-decelerate-mid`. O tailwindcss-animate lê as mesmas chaves, então
+      // valem para transições e para animate-in/animate-out. Sem classe, a
+      // transição usa fast + easy-ease (mudança de estado)
       transitionDuration: {
-        fast: '100ms',
-        base: '150ms',
-        slow: '250ms',
+        DEFAULT: 'var(--duration-fast)',
+        'ultra-fast': 'var(--duration-ultra-fast)',
+        faster: 'var(--duration-faster)',
+        fast: 'var(--duration-fast)',
+        normal: 'var(--duration-normal)',
+        gentle: 'var(--duration-gentle)',
+        slow: 'var(--duration-slow)',
+        slower: 'var(--duration-slower)',
+        'ultra-slow': 'var(--duration-ultra-slow)',
       },
       transitionTimingFunction: {
-        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
-        'in-out': 'cubic-bezier(0.65, 0, 0.35, 1)',
+        DEFAULT: 'var(--curve-easy-ease)',
+        'accelerate-max': 'var(--curve-accelerate-max)',
+        'accelerate-mid': 'var(--curve-accelerate-mid)',
+        'accelerate-min': 'var(--curve-accelerate-min)',
+        'decelerate-max': 'var(--curve-decelerate-max)',
+        'decelerate-mid': 'var(--curve-decelerate-mid)',
+        'decelerate-min': 'var(--curve-decelerate-min)',
+        'easy-ease-max': 'var(--curve-easy-ease-max)',
+        'easy-ease': 'var(--curve-easy-ease)',
       },
     },
   },

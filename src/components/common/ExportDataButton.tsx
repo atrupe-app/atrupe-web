@@ -62,7 +62,7 @@ export function ExportDataButton<T>({
   disabled,
   label = 'Exportar',
   emptyMessage = 'Nenhum dado disponivel para exportacao',
-  successMessage = 'Exportacao gerada com sucesso',
+  successMessage = 'Exportacao gerada',
   errorMessage = 'Erro ao exportar dados',
   size = 'md',
   variant = 'neutralOutline',
@@ -80,7 +80,7 @@ export function ExportDataButton<T>({
         return
       }
 
-      exportData(format, {
+      await exportData(format, {
         columns,
         data,
         fileName,

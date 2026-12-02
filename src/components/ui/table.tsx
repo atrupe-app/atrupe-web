@@ -73,7 +73,9 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      '[&_tr]:border-b [&_tr]:bg-gray-50 [&_tr]:hover:bg-gray-50',
+      // Cabeçalho do DataGrid do Fluent: mesma superfície, só o contorno
+      // embaixo. O `!` vence o bg-gray-50 que cada tela ainda passa na linha
+      '[&_tr]:border-b [&_tr]:!bg-transparent',
       className,
     )}
     {...props}
@@ -115,7 +117,8 @@ const TableRow = React.forwardRef<
   <tr
     ref={ref}
     className={cn(
-      'border-b border-gray-100 transition-colors hover:bg-gray-50 data-[state=selected]:bg-gray-100',
+      // Linha do DataGrid do Fluent 2: contorno Stroke2, hover Background1Hover
+      'border-b border-gray-200 transition-colors hover:bg-fill-hover data-[state=selected]:bg-fill-selected',
       className,
     )}
     {...props}
@@ -135,7 +138,10 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      'type-table-header h-11 px-6 text-left align-middle [&:has([role=checkbox])]:pr-0',
+      // Respiro do DataGrid (26/11/2026): 48 px de cabeçalho e 16 px
+      // entre colunas; a primeira e a última com 24 px, alinhadas ao
+      // conteúdo do cartão
+      'type-table-header h-12 px-4 first:pl-6 last:pr-6 text-left align-middle [&:has([role=checkbox])]:pr-0',
       numeric && 'text-right',
       className,
     )}
@@ -147,17 +153,26 @@ TableHead.displayName = 'TableHead'
 const TableCell = React.forwardRef<
   HTMLTableCellElement,
   React.TdHTMLAttributes<HTMLTableCellElement> & NumericProps
->(({ className, numeric, ...props }, ref) => (
-  <td
-    ref={ref}
-    className={cn(
-      'type-body py-4 px-6 align-middle [&:has([role=checkbox])]:pr-0',
-      numeric && 'text-right',
-      className,
-    )}
-    {...props}
-  />
-))
+>(({ className, numeric, ...props }, ref) => {
+  // Um pl-*/pr-* passado pela tela vence o recuo da primeira e da última
+  // coluna: o `first:`/`last:` pesa mais no CSS e engolia o recuo das linhas
+  // filhas dos accordions (30/11/2026)
+  const ownLeft = /(^|\s)pl-/.test(className ?? '')
+  const ownRight = /(^|\s)pr-/.test(className ?? '')
+  return (
+    <td
+      ref={ref}
+      className={cn(
+        'type-body py-4 px-4 align-middle [&:has([role=checkbox])]:pr-0',
+        !ownLeft && 'first:pl-6',
+        !ownRight && 'last:pr-6',
+        numeric && 'text-right',
+        className,
+      )}
+      {...props}
+    />
+  )
+})
 TableCell.displayName = 'TableCell'
 
 // Linha que separa grupos (setor, mês, categoria). Ocupa todas as colunas.

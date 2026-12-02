@@ -87,7 +87,7 @@ export function MyProfileDialog() {
         },
       })
 
-      toast.success('Perfil atualizado com sucesso!')
+      toast.success('Perfil atualizado')
     },
     onError: (error) => {
       console.error(error)

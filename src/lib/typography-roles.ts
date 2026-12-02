@@ -20,22 +20,27 @@ const PRIMARY = 'gray-900'
 const SECONDARY = 'gray-700'
 const TERTIARY = 'gray-600'
 
+// Títulos de página e números de destaque em 700, como os títulos do site
+// atrupe.com.br; os tamanhos seguem a escala do Fluent 2 (26/11/2026):
+// página em 32/32, a altura dos botões do topo (27/11/2026; era Large Title
+// 40/52), objeto em Title 1 (32/40), seção em Title 3 (24/32), como os
+// títulos grandes do site do Fluent
 export const TYPOGRAPHY_ROLES = {
-  'page-title': { size: 'display-xs', weight: 600, color: PRIMARY },
+  'page-title': { size: 'display-lg', weight: 700, color: PRIMARY },
   'page-subtitle': { size: 'sm', weight: 400, color: TERTIARY },
-  'section-title': { size: 'lg', weight: 600, color: PRIMARY },
+  'section-title': { size: 'display-xs', weight: 600, color: PRIMARY },
   'card-title': { size: 'md', weight: 600, color: PRIMARY },
   'dialog-title': { size: 'lg', weight: 600, color: PRIMARY },
-  'object-title': { size: 'display-xs', weight: 600, color: PRIMARY },
+  'object-title': { size: 'display-md', weight: 700, color: PRIMARY },
   'kpi-value': {
     size: 'display-xs',
-    weight: 600,
+    weight: 700,
     color: PRIMARY,
     tabular: true,
   },
   'kpi-hero': {
     size: 'display-sm',
-    weight: 600,
+    weight: 700,
     color: PRIMARY,
     tabular: true,
   },
@@ -47,7 +52,8 @@ export const TYPOGRAPHY_ROLES = {
   label: { size: 'sm', weight: 500, color: SECONDARY },
   helper: { size: 'sm', weight: 400, color: TERTIARY },
   eyebrow: { size: 'xs', weight: 600, color: TERTIARY, eyebrow: true },
-  'table-header': { size: 'xs', weight: 500, color: TERTIARY },
+  // Cabeçalho do DataGrid do Fluent 2: 14 semibold, texto principal
+  'table-header': { size: 'sm', weight: 600, color: SECONDARY },
   'nav-item': { size: 'sm', weight: 500, color: SECONDARY },
   'nav-group': { size: 'xs', weight: 600, color: TERTIARY, eyebrow: true },
 } as const satisfies Record<string, TypographyRoleSpec>

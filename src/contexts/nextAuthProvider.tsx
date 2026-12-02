@@ -16,6 +16,8 @@ import {
   useRef,
 } from 'react'
 import type { CompanySessionBlock } from '@/types/checkout'
+// Só o validador (sem a culori): este arquivo vai para o navegador
+import { parseCompanyTheme } from '@/lib/theme/types'
 
 interface Props {
   basePath?: string
@@ -205,6 +207,16 @@ function SessionActivityHandler({ children }: PropsWithChildren) {
           updatePayload.company = {
             ...updatePayload.company,
             logoDark: companyLogoDark,
+          }
+        }
+        const companyTheme = parseCompanyTheme(company.theme)
+        if (
+          JSON.stringify(companyTheme) !==
+          JSON.stringify(session?.company?.theme ?? null)
+        ) {
+          updatePayload.company = {
+            ...updatePayload.company,
+            theme: companyTheme,
           }
         }
         const companyFavicon = company.favIconUrl || ''

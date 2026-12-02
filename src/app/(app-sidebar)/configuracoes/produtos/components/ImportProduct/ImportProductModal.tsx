@@ -217,7 +217,7 @@ export function ImportProductModal() {
       // Sucesso! Importação completa
       const successMsg =
         processResult.data.successRows > 0
-          ? `${processResult.data.successRows} produto(s) importado(s) com sucesso!`
+          ? `${processResult.data.successRows} produto(s) importado(s)`
           : 'Nenhum produto foi importado'
 
       if (processResult.data.successRows > 0) {
@@ -264,7 +264,12 @@ export function ImportProductModal() {
     <>
       <Dialog open={open && !showErrors} onOpenChange={handleOpenChange}>
         <DialogTrigger asChild>
-          <Button type="button" RightIcon={IconArrowRight} className="w-full">
+          <Button
+            type="button"
+            variant="neutralOutline"
+            RightIcon={IconArrowRight}
+            className="w-full"
+          >
             Importar
           </Button>
         </DialogTrigger>

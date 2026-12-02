@@ -13,11 +13,9 @@ import {
   IconMessageOff,
 } from '@tabler/icons-react'
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import { useFollowUpSummary } from '@/hooks/queries/useFollowUp'
+import { KpiCard, KpiGroupHeader } from './KpiCard'
 import { cn } from '@/lib/utils'
 
 const base = '/vendas/orcamentos?status=concluido'
@@ -56,54 +54,34 @@ export function FollowUpToday() {
     },
   ] as const
 
+  // Um cartão por lista do dia, cada um levando à lista; o ícone acende
+  // quando há atraso ou proposta vencendo (bento, 26/11/2026)
   return (
-    <Card>
-      <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-3 items-center">
-          <Icon icon={IconCalendarEvent} size="md" className="text-gray-600" />
-          <CardTitle>Acompanhamento de hoje</CardTitle>
-        </div>
-        <Button asChild type="button" size="sm" variant="neutralOutline">
-          <Link href={`${base}&foco=retomar`}>Ver a lista do dia</Link>
-        </Button>
-      </CardHeader>
-      <CardContent className="p-6">
-        <div className="flex flex-wrap items-center gap-8">
-          {isLoading
-            ? Array.from({ length: 4 }, (_, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <Skeleton className="h-5 w-5 rounded" />
-                  <Skeleton className="h-5 w-32" />
-                </div>
-              ))
-            : items.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="flex items-center gap-2 hover:opacity-80"
-                >
-                  <Icon
-                    icon={item.icon}
-                    size="md"
-                    className={cn(
-                      item.value > 0 &&
-                        item.tone === 'error' &&
-                        'text-error-600',
-                      item.value > 0 &&
-                        item.tone === 'warning' &&
-                        'text-warning-600',
-                      (item.value === 0 || item.tone === 'brand') &&
-                        'text-gray-600',
-                    )}
-                  />
-                  <span className="text-2xl font-semibold text-gray-900">
-                    {item.value}
-                  </span>
-                  <span className="text-sm text-gray">{item.label}</span>
-                </Link>
-              ))}
-        </div>
-      </CardContent>
-    </Card>
+    <section aria-label="Acompanhamento de hoje" className="space-y-4">
+      <KpiGroupHeader
+        title="Acompanhamento de hoje"
+        action={
+          <Button asChild type="button" size="sm" variant="neutralOutline">
+            <Link href={`${base}&foco=retomar`}>Ver a lista do dia</Link>
+          </Button>
+        }
+      />
+      <div className="grid grid-cols-2 gap-4">
+        {items.map((item) => (
+          <KpiCard
+            key={item.label}
+            label={item.label}
+            value={String(item.value)}
+            icon={item.icon}
+            href={item.href}
+            loading={isLoading}
+            iconClassName={cn(
+              item.value > 0 && item.tone === 'error' && 'text-error-600',
+              item.value > 0 && item.tone === 'warning' && 'text-warning-600',
+            )}
+          />
+        ))}
+      </div>
+    </section>
   )
 }

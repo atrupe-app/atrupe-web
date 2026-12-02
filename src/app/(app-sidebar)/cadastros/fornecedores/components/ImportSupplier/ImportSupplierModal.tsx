@@ -278,7 +278,12 @@ PESSOA,Carlos Transportes,carlos.transportador@gmail.com,(11) 6666-7777,(11) 966
         onOpenChange={handleOpenChange}
       >
         <DialogTrigger asChild>
-          <Button type="button" RightIcon={IconArrowRight} className="w-full">
+          <Button
+            type="button"
+            variant="neutralOutline"
+            RightIcon={IconArrowRight}
+            className="w-full"
+          >
             Importar
           </Button>
         </DialogTrigger>

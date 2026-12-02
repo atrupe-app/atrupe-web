@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label'
 export const selectClassNames = {
   control: ({ isFocused }: { isFocused: boolean }) =>
     cn(
-      'flex h-10 items-center w-full text-left rounded-lg border border-gray-300 bg-white shadow-xs px-3.5 py-2 text-sm',
+      'flex h-8 items-center w-full text-left rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 py-1 text-sm',
       'focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
       isFocused ? 'ring-1 ring-brand border-brand' : '',
     ),

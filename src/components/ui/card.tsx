@@ -9,7 +9,11 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'rounded-xl border border-gray-200 bg-white text-gray-900',
+      // Cartão do Fluent 2: superfície sólida, canto de 8 px, contorno fino e
+      // a sombra baixa (nível 4), por cima do gradiente
+      // Elevação do Fluent: cartão com contorno fica na sombra 2 (a 4 é do
+      // cartão sem contorno); quem é clicável sobe para a 8 no hover
+      'rounded-lg border border-gray-200 bg-white text-gray-900 shadow-xs',
       className,
     )}
     {...props}

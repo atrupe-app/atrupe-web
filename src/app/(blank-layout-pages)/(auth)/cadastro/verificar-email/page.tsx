@@ -21,8 +21,10 @@ export const metadata: Metadata = {
 export default function VerifyEmailPage() {
   return (
     <>
-      <CardHeader className="p-0 mb-8 text-center">
-        <CardTitle>Verificação de e-mail</CardTitle>
+      <CardHeader className="p-0 mb-6">
+        <CardTitle className="type-section-title">
+          Verificação de e-mail
+        </CardTitle>
         <CardDescription>
           Enviamos um código de verificação para o e-mail <StoredEmail />
         </CardDescription>

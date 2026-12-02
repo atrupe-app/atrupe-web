@@ -420,6 +420,26 @@
     "onlineAgora": "Online agora",
     "buscarMembro": "Buscar membro"
   },
+  "micrograficos": {
+    "micrograficos": "Micrográficos",
+    "numerosQueGanhamFormaSem": "Números que ganham forma sem virar um gráfico inteiro.",
+    "sparkline": "Sparkline",
+    "vendasPorMes": "Vendas por mês",
+    "saldoDoCaixa": "Saldo do caixa",
+    "saldoPorDia": "Saldo por dia",
+    "contaNoVermelho": "Conta no vermelho",
+    "medidor": "Medidor",
+    "m": "m²",
+    "mEmEstoqueMinimoM": "{qty} m² em estoque; mínimo {min} m²",
+    "estoqueContraOMinimoO": "Estoque contra o mínimo (o traço)",
+    "jaUsado": "Já usado",
+    "estaVenda": "Esta venda",
+    "credito3500UsadosE": "Crédito: 3.500 usados e 2.400 desta venda, limite 5.000",
+    "jaUsadoR3500": "Já usado R$ 3.500,00 · esta venda R$ 2.400,00 · limite R$ 5.000,00",
+    "texto64Recebido": "64% recebido",
+    "creditoDoClienteERecebido": "Crédito do cliente e recebido do previsto",
+    "iconesDuotone": "Ícones duotone"
+  },
   "microinteracoes": {
     "microinteracoes": "Microinterações",
     "movimentoECarregamentoParaConferir": "Movimento e carregamento. Para conferir o movimento reduzido, ative a opção de acessibilidade do sistema operacional.",

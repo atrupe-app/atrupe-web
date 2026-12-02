@@ -135,9 +135,7 @@ export function InvoicyConfigForm() {
       }
 
       toast.success(
-        configData
-          ? 'Configuração atualizada com sucesso!'
-          : 'Configuração criada com sucesso!',
+        configData ? 'Configuração atualizada' : 'Configuração criada',
       )
 
       queryClient.invalidateQueries({ queryKey: ['invoicy-config'] })

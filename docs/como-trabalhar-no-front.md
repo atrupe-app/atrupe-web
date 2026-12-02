@@ -1,28 +1,21 @@
 # Como trabalhar no front do Atrupe
 
-Guia de entrada para quem vai mexer no código das telas. Escrito em 28/10/2026, quando começou a revisão do PRO e do ELITE.
+Guia de entrada para quem vai mexer no código das telas. Escrito em 28/10/2026, quando começou a revisão do PRO e do ELITE; atualizado em 25/11/2026 para a rodada de ajustes de layout com o Maycon.
 
-## 1. Os dois repositórios
+## 1. O repositório
 
-| Repositório                     | O que tem                                                                          | Onde fica no seu computador              |
-| ------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------- |
-| `Atrupe-Sistemas/atrupe-front`  | O código do front (Next.js 14, React Query, React Hook Form, Zod, Tailwind, Radix) | a pasta do projeto                       |
-| `Atrupe-Sistemas/atrupe-regras` | As regras de negócio e os padrões de tela (OpenSpec)                               | a pasta `openspec/`, **dentro** do front |
-
-As regras ficam num repositório separado, mas o front espera encontrá-las em `openspec/`. Cada um tem os seus commits.
+O código do front está em `Atrupe-Sistemas/atrupe-front` (Next.js 14, React Query, React Hook Form, Zod, Tailwind, Radix). As regras de negócio ficam num repositório interno (`atrupe-regras`); **você não precisa dele**. O que serve para a rodada de layout está copiado em **`docs/maycon/`**: a lista da rodada (`maycon-2026-11-24.md`), os padrões de tela (`design.md`), as telas prontas para o visual (`telas-para-o-visual.md`) e a base da conta e2e-pro (`revisao-pro-2026-10-28.md`).
 
 Existe também o repositório do Bruno (`BrunoSantanaDeveloper/atrupe-web`), que é o que vai para o homolog e a produção. **Nunca envie nada para lá.** O Bruno traz o nosso trabalho por merge. No clone, ele aparece como o remoto `upstream`, com o envio desligado.
 
 ## 2. Instalar e rodar
 
-Precisa de Node 20 ou mais novo e do acesso aos dois repositórios (o Maicol convida pelo GitHub).
+Precisa do Node 22 (o `package.json` pede 22.x) e do acesso ao repositório (o Maicol convida pelo GitHub).
 
 ```bash
 git clone https://github.com/Atrupe-Sistemas/atrupe-front.git
 cd atrupe-front
-git checkout correcoes-homolog-2026-10-22
-git clone https://github.com/Atrupe-Sistemas/atrupe-regras.git openspec
-echo "openspec/" >> .git/info/exclude
+git checkout maycon-2026-11-25
 
 npm install
 cp .env.example .env.local
@@ -46,47 +39,43 @@ A primeira abertura de cada tela demora uns 15 segundos no modo de desenvolvimen
 
 O Maicol manda o e-mail e a senha por um canal privado.
 
-- **`admin.e2e-pro@teste.atrupe.com.br`** tem a base que o Maicol montou para a revisão do PRO: colaboradores, despesas, patrimônios, processos, cinco produtos compostos e o orçamento #1-T1 da Clínica Sorriso. O que tem lá está descrito em `openspec/revisao-pro-2026-10-28.md`. **Não apague nem altere essa base.** Se precisar criar um dado para testar, ponha `[Maycon]` no começo do nome.
+- **`admin.e2e-pro@teste.atrupe.com.br`** tem a base que o Maicol montou para a revisão do PRO: colaboradores, despesas, patrimônios, processos, cinco produtos compostos e o orçamento #1-T1 da Clínica Sorriso. O que tem lá está descrito em `docs/maycon/revisao-pro-2026-10-28.md`. **Use essa conta.** A e2e-full não tem o #1-T1 nem a Letra Caixa com custo. **Não apague nem altere essa base.** Se precisar criar um dado para testar, ponha `[Maycon]` no começo do nome.
 - **Nunca use "gerar senha"** do painel numa conta `e2e`: ela é dos testes automáticos, e a senha nova derruba a CI.
 
 ## 4. Como o trabalho se divide
 
 O Maicol revisa **tela a tela**: primeiro a lógica e a organização, depois o visual. Para não mexer os dois na mesma tela ao mesmo tempo:
 
-1. O Maicol revisa a organização da tela (o que vem antes, o que é aba, o que é consulta) e a põe em `openspec/telas-para-o-visual.md`.
+1. O Maicol revisa a organização da tela (o que vem antes, o que é aba, o que é consulta) e a põe em `docs/maycon/telas-para-o-visual.md`.
 2. Você trabalha o visual dessa tela.
-3. Se no visual aparecer algo de organização ou de regra, anote na tabela de dúvidas desse arquivo. Não mude a regra pelo visual.
+3. Se no visual aparecer algo de organização ou de regra, escreva a dúvida como comentário no pull request ou mande ao Maicol. Não mude a regra pelo visual.
 
 **Componentes compartilhados** (`src/components/ui/`, `src/components/common/`) aparecem no sistema inteiro. Uma mudança ali muda todas as telas. Combine antes e teste em mais de uma tela.
 
 ## 5. Branch, commit e pull request
 
-**De 30/10 a 10/11/2026 (viagem do Maicol), o trabalho vai para a branch `visual-2026-11`.** O Bruno traz para o homolog o que está em `correcoes-homolog-2026-10-22`. Por isso, o visual que o Maicol ainda não viu fica separado até ele revisar, na volta.
+**Rodada de 24/11/2026: ajustes de layout.** O ponto de partida é a branch **`maycon-2026-11-25`** (a `maycon-2026-11-24` ficou para trás). Ela tem o sistema como o Bruno vai ter depois dos próximos pacotes: o `dev` dele de 24/11, mais o pacote de 25/11 (front 109 a 122): os gerenciadores em lista, o coletivo com a coluna "Na tarefa" e a Lista Lite 24/11. A lista do que fazer está em **`docs/maycon/maycon-2026-11-24.md`**.
 
 ```bash
 git fetch origin
-git checkout visual-2026-11
+git checkout maycon-2026-11-25
 git pull
-git checkout -b visual-<tela>     # ex.: visual-processos
+git checkout -b maycon-<item>     # ex.: maycon-cores-por-setor
 ```
 
-- Um pull request por tela, **para `visual-2026-11`**. Nunca para `correcoes-homolog-2026-10-22`, `main` ou o repositório do Bruno.
-- Durante a viagem, você mesmo junta os seus pull requests em `visual-2026-11`. Na volta, o Maicol revisa a branch inteira e a junta à de trabalho.
-- **O que você faz é uma proposta de layout.** Ela vai ter ajustes na revisão do Maicol antes de qualquer coisa ir para o Bruno. Por isso a branch separada: nada da `visual-2026-11` chega ao homolog sem essa revisão.
-- **Uma vez por semana, traga a branch de trabalho para a sua:** `git checkout visual-2026-11 && git merge origin/correcoes-homolog-2026-10-22`. As correções continuam entrando lá durante a viagem; sem isso, o merge na volta conflita nas telas em que vocês dois mexeram.
-- **O homolog está atrás do código.** O front local chama rotas que o servidor de desenvolvimento só ganha com os próximos patches do backend: hoje, editar o terceirizado avulso no orçamento, o preço sugerido em lote nos materiais e o acompanhamento comercial do LITE (que some da tela até o servidor ter a chave `sales_follow_up`). Não são erros de visual; não tente corrigir.
-- As telas que podem receber o visual estão em `openspec/telas-para-o-visual.md`. Dúvidas de regra vão para a tabela no fim desse arquivo.
-- Commits no padrão `tipo(área): o que mudou`, em português. Exemplos: `fix(processos): …`, `feat(orçamentos): …`, `style(precificação): …`.
+- **Um pull request por item da lista, para `maycon-2026-11-25`.** Nunca para outra branch nem para o repositório do Bruno.
+- O Maicol revisa cada pull request. O que ele aprovar entra no próximo pacote do Bruno, que leva ao homolog.
+- **Ajustes leves, só de tela.** Se o ajuste pedir mudança no back (rota nova, campo novo), pare e anote como comentário no pull request.
+- **O homolog está atrás do código.** A branch já tem telas cujo back o Bruno ainda vai publicar: compras, solicitações e lotes; armazenamento; a frente de caixa com NFC-e e quem opera; os blocos novos do gerenciador. Nelas o homolog pode dar erro ou vir vazio. **Não é erro de visual: não tente corrigir.** Para os itens desta rodada (composição, orçamento, cores por setor), o homolog já responde.
+- Commits no padrão `tipo(área): o que mudou`, em português. Exemplos: `style(composição): …`, `fix(orçamentos): …`.
 - O commit roda o `eslint --fix` nos arquivos alterados (husky e lint-staged).
-
-Depois de 10/11, o padrão volta a ser um pull request por tela para `correcoes-homolog-2026-10-22`.
 
 ## 6. Regras que a tela precisa seguir
 
 Leia antes de começar:
 
 - **`design.md`** (na raiz do front): o visual, com tokens, componentes e layout, extraído do Figma.
-- **`openspec/design.md`**: os padrões de código e de tela. As seções 17, 18 e 19 são as decisões mais recentes:
+- **`docs/maycon/design.md`**: os padrões de código e de tela. As seções 17, 18 e 19 são as decisões mais recentes:
   - **§18:** medidas dos componentes, um ícone por ação (Tabler) e termos únicos;
   - **§19:** cadastro, montagem e complementos separados. É o princípio da revisão do PRO e do ELITE.
 - **`CLAUDE.md`**: a regra das traduções, explicada abaixo.
@@ -122,3 +111,9 @@ Abra a tela no navegador, com a conta de teste, e confira:
 - os quatro estados: carregando, vazio, com dados e sem permissão;
 - a largura de 390 px;
 - o tema escuro.
+
+**Todo ajuste visual (espaçamento, cor, layout, texto) só está pronto depois de conferido na tela real**, com um print do navegador da tela alterada, na conta de teste. Editar o código e não olhar o resultado não conta. Quem ajusta confere; quem revisa também confere. Se o servidor for o de produção (`npm run build` + `npm start`), refaça o build antes de olhar, senão a tela mostra a versão antiga.
+
+## Link para conferir
+
+Por enquanto os pull requests não geram link próprio na Vercel. Confira rodando local (`npm run dev`), que usa a mesma API do homolog. O link do homolog do Bruno mostra o último pacote dele, não a sua branch.

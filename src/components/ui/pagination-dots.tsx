@@ -104,7 +104,7 @@ const PaginationDots = React.forwardRef<HTMLDivElement, PaginationDotsProps>(
               aria-current={isActive ? 'true' : 'false'}
               onClick={() => onIndexChange?.(index)}
               className={cn(
-                'transition-all duration-300 ease-in-out border',
+                'transition-all duration-slow ease-easy-ease border',
                 isActive ? baseColorClass.active : baseColorClass.inactive,
                 isActive && pillOnActive
                   ? size === 'md'

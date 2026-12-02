@@ -146,7 +146,7 @@ export function EditEmployeeDialog({
     },
     onError: (error) => {
       console.error(error)
-      toast.error('Ocorreu um erro')
+      toast.error('Algo deu errado. Tente de novo.')
     },
   })
 

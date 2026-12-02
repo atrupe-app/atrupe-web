@@ -142,7 +142,7 @@ export function VerifyEmailForm() {
 
     setValue('otp', '')
 
-    toast.success('Código reenviado com sucesso')
+    toast.success('Código reenviado')
   }
 
   // Função para formatar o tempo restante

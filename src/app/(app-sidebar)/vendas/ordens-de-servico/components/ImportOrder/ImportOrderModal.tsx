@@ -244,7 +244,7 @@ export function ImportOrderModal() {
       // Sucesso! Importação completa
       const successMsg =
         processResult.data.successRows > 0
-          ? `${processResult.data.successRows} ordem(ns) de serviço importada(s) com sucesso!`
+          ? `${processResult.data.successRows} ordem(ns) de serviço importada(s)`
           : 'Nenhuma ordem de serviço foi importada'
 
       if (processResult.data.successRows > 0) {
@@ -286,7 +286,12 @@ export function ImportOrderModal() {
     <>
       <Dialog open={open && !showErrors} onOpenChange={handleOpenChange}>
         <DialogTrigger asChild>
-          <Button type="button" RightIcon={IconArrowRight} className="w-full">
+          <Button
+            type="button"
+            variant="neutralOutline"
+            RightIcon={IconArrowRight}
+            className="w-full"
+          >
             Importar
           </Button>
         </DialogTrigger>

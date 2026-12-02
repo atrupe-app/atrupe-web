@@ -37,6 +37,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 // Components
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { SectorBadge } from '@/components/common/SectorBadge'
 import { convertRawToUnitCost } from '@/components/common/form/global-inputs/products/UnitCostInput'
 
 // Actions
@@ -68,16 +69,20 @@ import {
 import { IconX, IconSearch, IconArrowLeft } from '@tabler/icons-react'
 import { Icon } from '@/components/ui/icon'
 
+export type Mode = 'process' | 'catalog' | 'loose'
+
 interface Props {
   quotationId: string
   itemId: string
   itemName: string
   // A medida do item, em metros, para o processo nascer acompanhando a base
   measure: { quantity: number; width: number; height: number }
+  // De onde veio o clique na barra de setores (item 5): o modo e o setor já
+  // escolhidos. Com um processo só no setor, ele já vem escolhido
+  initialMode?: Mode
+  initialSector?: string
   onClose: () => void
 }
-
-type Mode = 'process' | 'catalog' | 'loose'
 
 // O produto do catálogo como o painel o vê: preço por unidade de venda, em
 // centavos, e se é vendido por medida
@@ -102,6 +107,8 @@ export function AddToItem({
   itemId,
   itemName,
   measure,
+  initialMode,
+  initialSector,
   onClose,
 }: Props) {
   const queryClient = useQueryClient()
@@ -110,9 +117,11 @@ export function AddToItem({
   // Sem a composição só existe o terceirizado avulso (START)
   const { hasFeature } = usePlanFeatures()
   const hasComposition = hasFeature(FEATURES.PRODUCTS.PRODUCT_COMPOSITION)
-  const [mode, setMode] = useState<Mode>(hasComposition ? 'process' : 'loose')
+  const [mode, setMode] = useState<Mode>(
+    hasComposition ? initialMode || 'process' : 'loose',
+  )
   const [search, setSearch] = useState('')
-  const [sector, setSector] = useState('todos')
+  const [sector, setSector] = useState(initialSector || 'todos')
   const [picked, setPicked] = useState<{
     id: string
     name: string
@@ -147,6 +156,19 @@ export function AddToItem({
       ),
     [listRes],
   )
+
+  // Um clique (item 5): o setor com um processo só já abre nele
+  const [autoPicked, setAutoPicked] = useState(false)
+  useEffect(() => {
+    if (autoPicked || mode !== 'process' || !initialSector) return
+    if (loadingProcesses) return
+    const inSector = processes.filter(
+      (process) => process.sector === initialSector,
+    )
+    setAutoPicked(true)
+    if (inSector.length === 1) pickProcess(inSector[0])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [processes, loadingProcesses, initialSector, mode, autoPicked])
 
   /* ------------------------- produtos do catálogo ---------------------- */
 
@@ -434,7 +456,8 @@ export function AddToItem({
   )
 
   return (
-    <div className="space-y-4 rounded-lg border border-brand-200 bg-brand-25 p-4">
+    // Painel neutro: o verde da marca é de ação (redesenho de 25/11/2026)
+    <div className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm text-gray">Acrescentando a</p>
@@ -479,9 +502,7 @@ export function AddToItem({
               Voltar
             </Button>
             <p className="font-medium text-gray-900">{picked.name}</p>
-            {picked.sector && (
-              <Badge variant="blueLight">{picked.sector}</Badge>
-            )}
+            {picked.sector && <SectorBadge name={picked.sector} />}
           </div>
           {instructionsBox}
           {measureFields}
@@ -715,8 +736,8 @@ export function AddToItem({
                 )}
               >
                 <p className="font-medium text-gray-900">{option.name}</p>
-                <p className="text-sm text-gray">
-                  {option.sector}
+                <p className="mt-1 flex flex-wrap items-center gap-1 text-sm text-gray">
+                  <SectorBadge name={option.sector} />
                   {option.kind === 'product' && (
                     <PermissionGate permissions={['values:values:view']}>
                       <span>

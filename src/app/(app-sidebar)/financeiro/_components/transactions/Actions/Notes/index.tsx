@@ -65,7 +65,7 @@ export function TransacionNotesDialog({ open, type, rowData, setOpen }: Props) {
       toast.success('Observações salvas')
       setOpen('')
     } else {
-      toast.error('Ocorreu um erro')
+      toast.error('Algo deu errado. Tente de novo.')
     }
   }
 

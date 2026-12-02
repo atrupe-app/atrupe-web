@@ -46,7 +46,10 @@ import { setCookie } from 'cookies-next'
 
 // Icons
 import { IconComponent } from '../common/Icon'
+import { GlobalSearch } from './GlobalSearch'
 import { IconChevronLeft } from '@tabler/icons-react'
+import { DuoIcon } from '@/components/ui/duo-icon'
+import { NAV_DUO_ICONS } from './nav-duo-icons'
 import { ICON_SIZE } from '@/components/ui/icon'
 
 // Types
@@ -65,6 +68,17 @@ interface Props {
   session: Session
   secondaryNavigation?: SecondaryNavigationType
 }
+
+// O subitem ativo é o de caminho mais específico que bate com a página: com
+// "contém", /configuracoes/produtos/processos acendia Processos e Produtos ao
+// mesmo tempo (crítica do sistema, 26/11/2026)
+const pathMatches = (current: string, path?: string) =>
+  !!path && (current === path || current.startsWith(`${path}/`))
+
+const activeChildPath = (current: string, children?: { path?: string }[]) =>
+  (children || [])
+    .filter((child) => pathMatches(current, child.path))
+    .sort((a, b) => (b.path?.length || 0) - (a.path?.length || 0))[0]?.path
 
 export function SidebarComponent(props: Props) {
   const { defaultCollapsed, secondaryNavigation } = props
@@ -143,15 +157,17 @@ export function SidebarComponent(props: Props) {
   return (
     <aside
       className={cn(
-        'bg-white border-r border-gray-200 hidden lg:block transition-[min-width,max-width] ease-out duration-slow text-nowrap overflow-hidden space-y-4',
-        collapsed ? 'max-w-24 min-w-24' : 'max-w-[296px] min-w-[296px]',
+        // O menu é uma camada à frente do gradiente: clara e translúcida, com
+        // a diferença controlada por --menu-opacidade (globals.css)
+        'app-glass relative z-[1] hidden lg:block transition-[min-width,max-width] ease-decelerate-mid duration-gentle text-nowrap overflow-hidden space-y-4',
+        collapsed ? 'max-w-24 min-w-24' : 'max-w-[264px] min-w-[264px]',
       )}
     >
       <TooltipProvider>
         <div className="flex flex-col h-full">
           {/* header */}
           <div className="border-b border-gray-200">
-            <div className="flex items-center justify-between h-28 transition-all ease-out duration-slow px-6 relative">
+            <div className="group/header flex items-center justify-between h-16 transition-all ease-decelerate-mid duration-gentle px-5 relative">
               <Link
                 href={userIsSystemAdmin ? SYSTEM_HOME_PAGE : HOME_PAGE}
                 className="flex items-center"
@@ -159,10 +175,10 @@ export function SidebarComponent(props: Props) {
                 <Image
                   src={companyLogo || logo}
                   alt="logo empresa"
-                  width={145}
-                  height={35}
+                  width={124}
+                  height={30}
                   className={cn(
-                    'min-w-[145px] max-h-28 h-full transition-all ease-out duration-slow object-contain',
+                    'min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
                     collapsed ? '-ml-44 opacity-0' : 'ml-0',
                     // No tema escuro troca para a versão de letras claras
                     // (da empresa ou da Atrupe), quando ela existe
@@ -173,10 +189,10 @@ export function SidebarComponent(props: Props) {
                   <Image
                     src={darkLogo}
                     alt="logo empresa"
-                    width={145}
-                    height={35}
+                    width={124}
+                    height={30}
                     className={cn(
-                      'hidden dark:block min-w-[145px] max-h-28 h-full transition-all ease-out duration-slow object-contain',
+                      'hidden dark:block min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
                       collapsed ? '-ml-44 opacity-0' : 'ml-0',
                     )}
                   />
@@ -184,76 +200,66 @@ export function SidebarComponent(props: Props) {
                 <Image
                   src={companyFavicon || favicon}
                   alt="logo empresa"
-                  width={38}
-                  height={38}
+                  width={32}
+                  height={32}
                   className={cn(
-                    'min-w-[38px] max-h-28 h-full transition-all ease-out duration-slow object-contain',
-                    collapsed ? 'ml-9' : 'ml-44 opacity-0',
+                    // Recolhido: o logo fica sozinho no centro da faixa e dá
+                    // lugar ao botão de expandir quando o mouse passa
+                    'absolute top-1/2 -translate-y-1/2 min-w-[32px] max-h-9 h-8 transition-all ease-decelerate-mid duration-gentle object-contain',
+                    collapsed
+                      ? 'left-1/2 -translate-x-1/2 group-hover/header:opacity-0 group-has-[:focus-visible]/header:opacity-0'
+                      : 'left-[200px] opacity-0 pointer-events-none',
                   )}
                 />
               </Link>
-              <Button
-                type="button"
-                size="iconXs"
-                variant="neutralGhost"
-                className={cn(
-                  'rounded-full absolute right-2',
-                  collapsed
-                    ? 'shadow-lg outline outline-1 outline-gray-200 bg-white'
-                    : '',
-                )}
-                onClick={handleCollapse}
-              >
-                <IconChevronLeft
-                  aria-hidden
-                  size={ICON_SIZE.sm}
-                  className={cn(
-                    'text-gray transition-transform ease-out duration-slow',
-                    collapsed && 'rotate-180',
-                  )}
-                />
-              </Button>
+              <Tooltip delayDuration={300}>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    size="iconXs"
+                    variant="neutralGhost"
+                    aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
+                    aria-expanded={!collapsed}
+                    className={cn(
+                      'rounded-full absolute',
+                      // Recolhido: aparece no lugar do logo, ao passar o mouse
+                      // ou ao focar com o teclado
+                      collapsed
+                        ? 'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 bg-white shadow-sm outline outline-1 outline-gray-200 group-hover/header:opacity-100 focus-visible:opacity-100'
+                        : 'right-2',
+                    )}
+                    onClick={handleCollapse}
+                  >
+                    <IconChevronLeft
+                      aria-hidden
+                      size={ICON_SIZE.sm}
+                      className={cn(
+                        'text-gray transition-transform ease-decelerate-mid duration-gentle',
+                        collapsed && 'rotate-180',
+                      )}
+                    />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="right">
+                  {collapsed ? 'Expandir menu' : 'Recolher menu'}
+                </TooltipContent>
+              </Tooltip>
             </div>
           </div>
 
-          <div>
-            {/* User info */}
-            <div className="border-b border-gray-200 mb-3">
-              <div
-                className={cn(
-                  'flex justify-between items-center gap-3 h-28 transition-all ease-out duration-slow px-6 relative',
-                  secondaryNav && 'hidden',
-                )}
-              >
-                <div className="flex items-center gap-3">
-                  <Avatar
-                    url={session?.user?.avatar || ''}
-                    name={session?.user?.name || ''}
-                    size="sm"
-                  />
-                  <div
-                    className={cn(
-                      'transition-all ease-out duration-slow',
-                      collapsed ? 'ml-4 opacity-0' : 'ml-0',
-                    )}
-                  >
-                    <p className="text-sm font-semibold text-gray-700">
-                      {getFirstAndLastName(session?.user?.name || '')}
-                    </p>
-                    <p className="text-xs font-medium text-gray">
-                      {userRoleObj[userRole] || userRole}
-                    </p>
-                  </div>
-                </div>
-                <UserDropdown collapsed={collapsed} />
-              </div>
-            </div>
+          {/* Busca global (⌘K) logo abaixo do logo (26/11/2026) */}
+          <div className={cn('pt-3', collapsed ? 'px-3' : 'px-4')}>
+            <GlobalSearch items={filteredNavigation} collapsed={collapsed} />
           </div>
 
           {/* Main navigation */}
-          <ScrollArea className="flex-1">
+          {/* O Radix põe o conteúdo numa tabela que cresce até a linha mais
+              larga. Recolhido, o texto invisível das linhas (opacity-0) ainda
+              ocupa espaço, e os tooltips se ancoravam na borda da linha, a
+              170 px do ícone. Em bloco, o conteúdo tem a largura do menu */}
+          <ScrollArea className="flex-1 [&_[data-radix-scroll-area-viewport]>div]:!block">
             <nav
-              className="overflow-hidden text-nowrap"
+              className="overflow-hidden pt-3 text-nowrap"
               hidden={!!secondaryNav}
             >
               <Accordion
@@ -267,39 +273,35 @@ export function SidebarComponent(props: Props) {
 
                   if (!hasChildren) {
                     return (
-                      <div key={index} className="border-b border-gray-60 py-2">
+                      <div
+                        key={index}
+                        className={cn(
+                          'py-1',
+                          !collapsed && 'border-b border-gray-200',
+                        )}
+                      >
                         <Tooltip delayDuration={300}>
                           <TooltipTrigger asChild>
                             <Link
                               href={`${item?.path}${item?.query || ''}` || '#'}
+                              data-selected={currentPath.includes(
+                                `${item?.path}`,
+                              )}
                               onClick={markPending(item?.path)}
                               className={cn(
-                                'flex flex-1 mr-2 h-11 items-center justify-between font-medium transition-all hover:no-underline rounded-lg',
-                                currentPath.includes(`${item?.path}`)
-                                  ? 'bg-brand-25 text-brand-600 font-semibold'
-                                  : 'text-gray-600 hover:bg-gray-50 hover:text-gray-700',
+                                'nav-item flex flex-1 h-11 items-center justify-between font-semibold hover:no-underline',
                               )}
                             >
                               <div
                                 className={cn(
-                                  'flex items-center transition-all ease-out duration-slow min-w-52',
-                                  collapsed ? 'gap-10 px-5' : 'gap-4 px-2',
+                                  'flex items-center transition-all ease-decelerate-mid duration-gentle',
+                                  collapsed ? 'gap-10 px-5' : 'gap-3 px-2',
                                 )}
                               >
-                                <IconComponent
-                                  icon={item?.icon}
-                                  size="md"
-                                  className={cn(
-                                    currentPath.includes(`${item?.path}`)
-                                      ? 'text-brand'
-                                      : 'text-gray-600',
-                                  )}
-                                />
+                                <ModuleIcon item={item} />
                                 <span
                                   className={cn(
-                                    'text-gray-700 text-sm font-semibold transition-all ease-out duration-slow',
-                                    currentPath.includes(`${item?.path}`) &&
-                                      'text-brand',
+                                    'text-sm text-gray-900 transition-all ease-decelerate-mid duration-gentle',
                                     collapsed && 'opacity-0',
                                   )}
                                 >
@@ -315,7 +317,7 @@ export function SidebarComponent(props: Props) {
                                       : 'neutralLight'
                                   }
                                   className={cn(
-                                    'text-xs px-1.5 py-0.5 transition-all ease-out duration-slow mr-2',
+                                    'text-xs px-1.5 py-0.5 transition-all ease-decelerate-mid duration-gentle mr-2',
                                     collapsed && 'opacity-0',
                                   )}
                                 >
@@ -325,7 +327,7 @@ export function SidebarComponent(props: Props) {
                                 <Badge
                                   variant="light"
                                   className={cn(
-                                    'transition-all ease-out duration-slow mr-2',
+                                    'transition-all ease-decelerate-mid duration-gentle mr-2',
                                     collapsed && 'opacity-0',
                                   )}
                                 >
@@ -336,8 +338,8 @@ export function SidebarComponent(props: Props) {
                           </TooltipTrigger>
                           <TooltipContent
                             side="right"
+                            sideOffset={12}
                             hidden={!collapsed}
-                            className="-ml-40"
                           >
                             <p>{item?.title}</p>
                           </TooltipContent>
@@ -358,29 +360,32 @@ export function SidebarComponent(props: Props) {
                     <Tooltip key={index} delayDuration={300}>
                       <AccordionItem
                         value={`${item?.path}`}
-                        className="border-gray-60 py-2"
+                        className={cn(
+                          'mt-0 py-1',
+                          collapsed ? 'border-0' : 'border-b border-gray-200',
+                        )}
                       >
-                        {/* Grupo aberto vira pílula Brand/25 (Figma §3.12,
-                            05/10/2026), para separar o módulo dos subitens */}
+                        {/* Módulo como o Nav do Fluent 2: ícone duotone,
+                            texto em semibold, chevron cinza à direita e uma
+                            linha fina entre os módulos (26/11/2026) */}
                         <AccordionTrigger
                           asHeading={false}
-                          className="h-11 rounded-lg py-0 pr-3 hover:bg-gray-50 data-[state=open]:bg-brand-25 data-[state=open]:text-brand-600 [&[data-state=open]_svg]:text-brand-600 [&[data-state=open]_span]:text-brand-600"
+                          className={cn(
+                            'nav-item h-11 py-0 mr-0 [&>svg]:text-gray-500',
+                            collapsed ? 'min-w-0 overflow-hidden' : 'px-2',
+                          )}
                         >
                           <TooltipTrigger asChild>
                             <div
                               className={cn(
-                                'flex items-center transition-all ease-out duration-slow min-w-52',
-                                collapsed ? 'gap-10 px-5' : 'gap-4 px-2',
+                                'flex items-center transition-all ease-decelerate-mid duration-gentle',
+                                collapsed ? 'w-full gap-10 px-5' : 'gap-3',
                               )}
                             >
-                              <IconComponent
-                                icon={item?.icon}
-                                size="md"
-                                className="text-gray-600"
-                              />
+                              <ModuleIcon item={item} />
                               <span
                                 className={cn(
-                                  'text-gray-700 text-sm font-semibold transition-all ease-out duration-slow',
+                                  'text-gray-900 text-sm font-semibold transition-all ease-decelerate-mid duration-gentle',
                                   collapsed && 'opacity-0',
                                 )}
                               >
@@ -391,21 +396,23 @@ export function SidebarComponent(props: Props) {
                         </AccordionTrigger>
                         <TooltipContent
                           side="right"
+                          sideOffset={12}
                           hidden={!collapsed}
-                          className="-ml-40"
                         >
                           <p>{item?.title}</p>
                         </TooltipContent>
-                        <AccordionContent className="pt-2">
-                          {/* Subitens recuados, com linha-guia à esquerda e
-                              respiro entre eles, para o módulo e os subitens
-                              não parecerem a mesma coisa (05/10/2026) */}
+                        <AccordionContent className="pt-1">
+                          {/* Aberto: subitens recuados até o texto do módulo
+                              (ícone de 20 px + 12 px), sem ícone. Recolhido:
+                              os ícones dos subitens ficam na mesma coluna do
+                              módulo, com uma linha fina à esquerda marcando
+                              que são filhos dele */}
                           <ul
                             className={cn(
-                              'space-y-1 transition-all ease-out duration-slow',
+                              'space-y-0.5 transition-all ease-decelerate-mid duration-gentle',
                               collapsed
-                                ? ''
-                                : 'ml-5 border-l border-gray-200 pl-3',
+                                ? 'relative before:absolute before:left-2 before:top-1 before:bottom-1 before:border-l before:border-gray-200'
+                                : 'pl-8',
                             )}
                           >
                             {item?.children?.map((navChild, childIndex) => (
@@ -420,16 +427,20 @@ export function SidebarComponent(props: Props) {
                                       type="button"
                                       variant="none"
                                       className={cn(
-                                        'h-10 w-full justify-between rounded-lg transition-all ease-out duration-slow',
+                                        // Item do menu no padrão do Fluent 2: pílula da
+                                        // marca no selecionado, véu neutro no hover
+                                        'nav-item nav-child h-9 w-full justify-between font-normal',
                                         collapsed ? 'px-5' : 'px-2',
-                                        currentPath.includes(
-                                          `${navChild?.path}`,
-                                        )
-                                          ? 'text-brand-600 bg-brand-25 hover:bg-brand-50 font-semibold'
-                                          : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700',
                                       )}
                                     >
                                       <Link
+                                        data-selected={
+                                          navChild?.path ===
+                                          activeChildPath(
+                                            currentPath,
+                                            item?.children,
+                                          )
+                                        }
                                         href={
                                           `${navChild?.path}${navChild?.query || ''}` ||
                                           '#'
@@ -437,23 +448,27 @@ export function SidebarComponent(props: Props) {
                                         onClick={markPending(navChild?.path)}
                                       >
                                         <div className="flex items-center gap-4">
-                                          <IconComponent
-                                            icon={navChild?.icon}
-                                            size="md"
-                                            className={cn(
-                                              currentPath.includes(
-                                                `${navChild?.path}`,
-                                              )
-                                                ? 'text-brand'
-                                                : 'text-gray-500',
-                                              navChild?.action
-                                                ? 'text-brand'
-                                                : '',
-                                            )}
-                                          />
+                                          {collapsed && (
+                                            <IconComponent
+                                              icon={navChild?.icon}
+                                              size="md"
+                                              className={cn(
+                                                navChild?.path ===
+                                                  activeChildPath(
+                                                    currentPath,
+                                                    item?.children,
+                                                  )
+                                                  ? 'text-brand'
+                                                  : 'text-gray-500',
+                                                navChild?.action
+                                                  ? 'text-brand'
+                                                  : '',
+                                              )}
+                                            />
+                                          )}
                                           <span
                                             className={cn(
-                                              'text-sm font-medium transition-all ease-out duration-slow',
+                                              'text-sm transition-all ease-decelerate-mid duration-gentle',
                                               collapsed
                                                 ? 'ml-4 opacity-0'
                                                 : 'mr-0',
@@ -475,7 +490,7 @@ export function SidebarComponent(props: Props) {
                                                 : 'neutralLight'
                                             }
                                             className={cn(
-                                              'text-xs px-1.5 py-0.5 transition-all ease-out duration-slow',
+                                              'text-xs px-1.5 py-0.5 transition-all ease-decelerate-mid duration-gentle',
                                               collapsed && 'opacity-0',
                                             )}
                                           >
@@ -487,7 +502,7 @@ export function SidebarComponent(props: Props) {
                                           <Badge
                                             variant="light"
                                             className={cn(
-                                              'transition-all ease-out duration-slow',
+                                              'transition-all ease-decelerate-mid duration-gentle',
                                               collapsed && 'opacity-0',
                                             )}
                                           >
@@ -499,6 +514,7 @@ export function SidebarComponent(props: Props) {
                                   </TooltipTrigger>
                                   <TooltipContent
                                     side="right"
+                                    sideOffset={12}
                                     hidden={!collapsed}
                                   >
                                     <p>{navChild?.title}</p>
@@ -516,15 +532,53 @@ export function SidebarComponent(props: Props) {
             </nav>
           </ScrollArea>
 
-          {process.env.NODE_ENV === 'development' && (
-            <div className="border-t border-gray-200 p-4">
-              {process.env.NODE_ENV === 'development' && (
-                <p className="text-xs text-gray-500">
-                  Plano: {session.company.plan?.name}
-                </p>
-              )}
+          <div>
+            {/* User info */}
+            {/* O usuário fica no rodapé do menu, como no Fluent 2: o alto do
+                menu é da navegação (26/11/2026) */}
+            <div className="border-t border-gray-200">
+              <div
+                className={cn(
+                  'flex justify-between items-center gap-3 h-16 transition-all ease-decelerate-mid duration-gentle px-5 relative',
+                  secondaryNav && 'hidden',
+                )}
+              >
+                <div className="flex items-center gap-3">
+                  <Avatar
+                    url={session?.user?.avatar || ''}
+                    name={session?.user?.name || ''}
+                    size="sm"
+                  />
+                  <div
+                    className={cn(
+                      'transition-all ease-decelerate-mid duration-gentle',
+                      collapsed ? 'ml-4 opacity-0' : 'ml-0',
+                    )}
+                  >
+                    <p className="text-sm font-semibold text-gray-700">
+                      {getFirstAndLastName(session?.user?.name || '')}
+                    </p>
+                    <p className="flex items-center gap-1.5 text-xs font-medium text-gray">
+                      {userRoleObj[userRole] || userRole}
+                      {/* O plano ao lado do cargo, como selo (antes numa
+                          linha própria embaixo); só em desenvolvimento,
+                          como antes */}
+                      {process.env.NODE_ENV === 'development' &&
+                        session.company.plan?.name && (
+                          <span
+                            title="Plano"
+                            className="rounded-sm bg-fill-selected px-1.5 py-px text-xs font-semibold text-gray-700"
+                          >
+                            {session.company.plan?.name}
+                          </span>
+                        )}
+                    </p>
+                  </div>
+                </div>
+                <UserDropdown collapsed={collapsed} />
+              </div>
             </div>
-          )}
+          </div>
 
           {/* WhatsApp Link: desligado; o suporte fica no botão flutuante do
               layout. Para religar, o link é o do número configurado no
@@ -536,7 +590,7 @@ export function SidebarComponent(props: Props) {
               type="button"
               variant="ghost"
               className={cn(
-                'w-full h-12 justify-start transition-all ease-out duration-slow hover:bg-green-50 hover:text-green-600',
+                'w-full h-12 justify-start transition-all ease-decelerate-mid duration-gentle hover:bg-green-50 hover:text-green-600',
                 collapsed ? 'px-5' : 'px-2',
               )}
             >
@@ -552,7 +606,7 @@ export function SidebarComponent(props: Props) {
                 />
                 <span
                   className={cn(
-                    'text-sm font-medium transition-all ease-out duration-slow',
+                    'text-sm font-medium transition-all ease-decelerate-mid duration-gentle',
                     collapsed ? 'ml-4 opacity-0' : 'mr-0',
                   )}
                 >
@@ -590,7 +644,7 @@ export function SidebarComponent(props: Props) {
                       asChild
                       type="button"
                       className={cn(
-                        'justify-between transition-all ease-out duration-slow',
+                        'justify-between transition-all ease-decelerate-mid duration-gentle',
                         collapsed ? 'px-5' : 'mx-4',
                         spn[spn.length - 1] === sip[sip.length - 1] ||
                           spn[spn.length - 2] === sip[sip.length - 1]
@@ -625,5 +679,19 @@ export function SidebarComponent(props: Props) {
         </nav> */}
       </TooltipProvider>
     </aside>
+  )
+}
+
+// Ícone do módulo: o duotone da categoria de navegação (nav-duo-icons.ts) e,
+// para um módulo sem par no mapa, o ícone de traço do nav.ts
+function ModuleIcon({ item }: { item: { path?: string; icon: unknown } }) {
+  const duo = item.path ? NAV_DUO_ICONS[item.path] : undefined
+  if (duo) return <DuoIcon icon={duo} size="md" />
+  return (
+    <IconComponent
+      icon={item.icon as React.ComponentProps<typeof IconComponent>['icon']}
+      size="md"
+      className="text-gray-600"
+    />
   )
 }

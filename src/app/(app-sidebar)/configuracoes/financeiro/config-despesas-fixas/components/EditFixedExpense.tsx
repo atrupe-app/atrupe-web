@@ -305,7 +305,7 @@ export function NewFixedExpenseTriggerButton({
   return (
     <Button
       type="button"
-      variant={editMode ? 'neutralGhost' : 'error'}
+      variant={editMode ? 'neutralGhost' : 'default'}
       size={editMode ? 'icon' : 'default'}
       LeftIcon={editMode ? IconPencil : IconPlus}
       onClick={() => onOpenChange(true)}

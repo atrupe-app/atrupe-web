@@ -9,7 +9,7 @@ import { IconLoader2 } from '@tabler/icons-react'
 import { ICON_SIZE, ICON_STROKE, type IconSize } from './icon'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap [&_svg]:shrink-0 font-semibold ring-offset-white transition-[color,background-color,border-color,box-shadow,opacity] duration-base ease-out focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gray-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled-idle:bg-gray-100 disabled-idle:text-gray-300 disabled-idle:border-gray-200',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap [&_svg]:shrink-0 font-semibold ring-offset-white transition-[color,background-color,border-color,box-shadow,opacity] duration-fast ease-decelerate-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1 disabled:pointer-events-none disabled-idle:bg-gray-100 disabled-idle:text-gray-300 disabled-idle:border-gray-200',
   {
     variants: {
       variant: {
@@ -17,7 +17,7 @@ const buttonVariants = cva(
         default:
           'bg-brand text-white hover:bg-brand-700 active:bg-brand-600 border border-brand dark:border-transparent',
         outline:
-          'border-2 border-brand-300 bg-white text-brand hover:border-brand-400 hover:bg-brand-100 hover:text-brand-600 active:border-brand-300 active:bg-brand-50 active:text-brand',
+          'border border-brand-300 bg-white text-brand hover:border-brand-400 hover:bg-brand-100 hover:text-brand-600 active:border-brand-300 active:bg-brand-50 active:text-brand',
         light:
           'bg-brand-100 text-brand-600 hover:bg-brand-300 active:bg-brand-200',
         ghost:
@@ -26,7 +26,7 @@ const buttonVariants = cva(
         success:
           'bg-success text-white hover:bg-success-700 active:bg-success-600',
         successOutline:
-          'border-2 border-success-300 bg-white text-success hover:border-success-400 hover:bg-success-100 hover:text-success-600 active:border-success-300 active:bg-success-50 active:text-success',
+          'border border-success-300 bg-white text-success hover:border-success-400 hover:bg-success-100 hover:text-success-600 active:border-success-300 active:bg-success-50 active:text-success',
         successLight:
           'bg-success-100 text-success-600 hover:bg-success-300 active:bg-success-200',
         successGhost:
@@ -35,7 +35,7 @@ const buttonVariants = cva(
         warning:
           'bg-warning text-white hover:bg-warning-700 active:bg-warning-600',
         warningOutline:
-          'border-2 border-warning-300 bg-white text-warning hover:border-warning-400 hover:bg-warning-100 hover:text-warning-600 active:border-warning-300 active:bg-warning-50 active:text-warning',
+          'border border-warning-300 bg-white text-warning hover:border-warning-400 hover:bg-warning-100 hover:text-warning-600 active:border-warning-300 active:bg-warning-50 active:text-warning',
         warningLight:
           'bg-warning-100 text-warning-600 hover:bg-warning-300 active:bg-warning-200',
         warningGhost:
@@ -43,7 +43,7 @@ const buttonVariants = cva(
 
         error: 'bg-error text-white hover:bg-error-700 active:bg-error-600',
         errorOutline:
-          'border-2 border-error-300 bg-white text-error hover:border-error-400 hover:bg-error-100 hover:text-error-600 active:border-error-300 active:bg-error-50 active:text-error',
+          'border border-error-300 bg-white text-error hover:border-error-400 hover:bg-error-100 hover:text-error-600 active:border-error-300 active:bg-error-50 active:text-error',
         errorLight:
           'bg-error-100 text-error-600 hover:bg-error-300 active:bg-error-200',
         errorGhost:
@@ -51,16 +51,16 @@ const buttonVariants = cva(
 
         neutral: 'bg-gray text-white hover:bg-gray-700 active:bg-gray-600',
         neutralOutline:
-          'border-2 border-gray-300 bg-white text-gray hover:border-gray-400 hover:bg-gray-100 hover:text-gray-600 active:border-gray-300 active:bg-gray-50 active:text-gray',
+          'border border-gray-300 bg-white text-gray hover:border-gray-400 hover:bg-gray-100 hover:text-gray-600 active:border-gray-300 active:bg-gray-50 active:text-gray',
         neutralLight:
           'bg-gray-100 text-gray-600 hover:bg-gray-300 active:bg-gray-200',
         neutralGhost:
           'text-gray hover:bg-gray-100 hover:text-gray-600 active:bg-gray-50 active:text-gray',
 
         input:
-          'justify-start text-left font-normal border border-gray-300 bg-white shadow-xs text-gray-900 focus-visible:ring-offset-0 focus-visible:ring-4 focus-visible:ring-brand-50 focus-visible:border-brand-300 cursor-text transition-[color,background-color,border-color,box-shadow] duration-base ease-out',
+          'justify-start text-left font-normal border border-gray-300 border-b-gray-600 bg-white text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-b-brand-500 focus-visible:shadow-[inset_0_-1px_0_0_var(--brand-500)] cursor-text transition-[color,background-color,border-color,box-shadow] duration-fast ease-decelerate-mid',
         inputError:
-          'justify-start text-left font-normal border border-error-300 bg-white shadow-xs text-gray-900 focus-visible:ring-offset-0 focus-visible:ring-4 focus-visible:ring-error-100 focus-visible:border-error-300 cursor-text transition-[color,background-color,border-color,box-shadow] duration-base ease-out',
+          'justify-start text-left font-normal border border-error-300 bg-white shadow-xs text-gray-900 focus-visible:ring-offset-0 focus-visible:ring-4 focus-visible:ring-error-100 focus-visible:border-error-300 cursor-text transition-[color,background-color,border-color,box-shadow] duration-fast ease-decelerate-mid',
 
         link: 'text-gray-900 underline-offset-4 hover:underline',
 
@@ -71,19 +71,19 @@ const buttonVariants = cva(
         primary:
           'bg-brand-600 text-white border border-brand-600 hover:bg-brand-700 hover:border-brand-700 active:bg-brand-800 active:border-brand-800 dark:border-transparent',
         primaryOutline:
-          'bg-brand-200 border-2 border-brand-800 text-brand-800 hover:bg-brand-100 hover:border-brand-700 hover:text-brand-700 active:bg-brand-50 active:border-brand-600 active:text-brand-600',
+          'bg-brand-200 border border-brand-800 text-brand-800 hover:bg-brand-100 hover:border-brand-700 hover:text-brand-700 active:bg-brand-50 active:border-brand-600 active:text-brand-600',
 
         secondary:
           'bg-gray-100 border border-gray-100 text-gray-500 hover:bg-gray-300 hover:border-gray-300 hover:text-gray-700 active:bg-gray-200 active:border-gray-200 active:text-gray-600',
         secondaryOutline:
-          'bg-white border-2 border-gray-300 text-gray-500 hover:bg-gray-100 hover:border-gray-400 hover:text-gray-700 active:bg-gray-50 active:border-gray-300 active:text-gray-600',
+          'bg-white border border-gray-300 text-gray-500 hover:bg-gray-100 hover:border-gray-400 hover:text-gray-700 active:bg-gray-50 active:border-gray-300 active:text-gray-600',
         secondaryGhost:
           'bg-transparent text-gray-500 hover:bg-gray-100 hover:text-gray-700 active:bg-gray-50 active:text-gray-600',
 
         destructive:
           'bg-error-600 border border-error-600 text-white hover:bg-error-700 hover:border-error-700 active:bg-error-800 active:border-error-800',
         destructiveOutline:
-          'bg-white border-2 border-error-300 text-error-600 hover:bg-error-100 hover:border-error-400 hover:text-error-700 active:bg-error-50 active:border-error-300 active:text-error-600',
+          'bg-white border border-error-300 text-error-600 hover:bg-error-100 hover:border-error-400 hover:text-error-700 active:bg-error-50 active:border-error-300 active:text-error-600',
         destructiveGhost:
           'bg-transparent text-error-600 hover:bg-error-100 hover:text-error-700 active:bg-error-50 active:text-error-600',
 
@@ -96,20 +96,23 @@ const buttonVariants = cva(
       size: {
         // O ícone acompanha o tamanho do botão (16 no pequeno, 20 nos demais),
         // inclusive quando vem como filho: `[&_svg]` vence h-*/w-* da tela
-        default: 'h-10 px-4 text-sm [&_svg]:size-icon-md',
-        md: 'h-10 px-3 text-sm [&_svg]:size-icon-md',
-        sm: 'h-8 px-2 text-sm [&_svg]:size-icon-sm',
-        lg: 'h-14 px-6 text-sm [&_svg]:size-icon-md',
-        icon: 'h-10 w-10 p-2 [&_svg]:size-icon-md',
-        iconMd: 'h-10 w-10 p-2 [&_svg]:size-icon-md',
-        iconSm: 'h-8 min-w-8 max-w-8 p-2 [&_svg]:size-icon-sm',
+        // Tamanhos do Fluent 2: medium 32 px (padrão), small 28, large 40;
+        // o foco é o contorno duplo do Fluent (26/11/2026)
+        default: 'h-8 px-3 text-sm [&_svg]:size-icon-md',
+        md: 'h-8 px-3 text-sm [&_svg]:size-icon-md',
+        sm: 'h-7 px-2 text-sm [&_svg]:size-icon-sm',
+        lg: 'h-10 px-4 text-sm [&_svg]:size-icon-md',
+        icon: 'h-8 w-8 p-1.5 [&_svg]:size-icon-md',
+        iconMd: 'h-8 w-8 p-1.5 [&_svg]:size-icon-md',
+        iconSm: 'h-7 min-w-7 max-w-7 p-1.5 [&_svg]:size-icon-sm',
         iconXs: 'h-6 min-w-6 max-w-6 p-1 [&_svg]:size-icon-sm',
         iconXxs: 'h-4 min-w-4 max-w-4 p-0 [&_svg]:size-icon-sm',
         iconLg: 'h-14 min-w-14 [&_svg]:size-icon-lg',
         none: 'p-0',
       },
       rounded: {
-        default: 'rounded-lg',
+        // Controles com canto de 4 px (Medium do Fluent 2, 26/11/2026)
+        default: 'rounded',
         full: 'rounded-full',
       },
     },

@@ -108,15 +108,24 @@ type CompanyInfo = {
 
 interface Props {
   company?: CompanyInfo
+  /** Cor da marca da empresa que emite o documento: uma faixa no pé do
+   * cabeçalho (src/lib/theme/document.ts). Sem ela, o cabeçalho de sempre. */
+  accent?: string | null
 }
 
 function hasPrintableValue(value?: string | number | null) {
   return String(value ?? '').trim().length > 0
 }
 
-export function PdfHeader({ company }: Props) {
+export function PdfHeader({ company, accent }: Props) {
   return (
-    <View style={styles.header}>
+    <View
+      style={
+        accent
+          ? [styles.header, { borderBottomWidth: 4, borderBottomColor: accent }]
+          : styles.header
+      }
+    >
       <View style={styles.companyLogoContainer}>
         <PDFImage
           src={getPdfImageSrc(company?.logo || company?.logoUrl)}

@@ -1,5 +1,6 @@
 // lib/schema.ts
 import { z } from 'zod'
+import { THEME_BACKGROUNDS, type ThemeBackground } from '@/lib/theme/types'
 
 export const companySchema = z.object({
   general: z.object({
@@ -29,6 +30,23 @@ export const companySchema = z.object({
     favIconUrl: z.string().optional().nullable(),
     textsBeforeItems: z.string().optional(),
     textsAfterItems: z.string().optional(),
+    // Cor da marca (whitelabel); sem tema vale o laranja da Atrupe
+    theme: z
+      .object({
+        engine: z.number(),
+        brand: z.string(),
+        accent: z.string().nullable(),
+        // Fundo do motor ou um cinza (`cz-`); o valor final passa por
+        // parseCompanyTheme antes de virar CSS
+        background: z.custom<ThemeBackground>(
+          (v) =>
+            typeof v === 'string' &&
+            ((THEME_BACKGROUNDS as readonly string[]).includes(v) ||
+              /^cz-[a-z]+$/.test(v)),
+        ),
+      })
+      .nullable()
+      .optional(),
   }),
   socialNetworks: z.object({
     instagram: z.string().optional(),
@@ -80,6 +98,7 @@ export const defaultValues: CompanyFormType = {
     favIconUrl: '',
     textsBeforeItems: '',
     textsAfterItems: '',
+    theme: null,
   },
   socialNetworks: {
     instagram: '',
@@ -114,6 +133,8 @@ interface Personalization {
   favIconUrl: string | null
   textsBeforeItems: string | null
   textsAfterItems: string | null
+  /** Tema de marca gravado; o backend pode devolver outra forma, valida-se ao ler */
+  theme?: unknown
 }
 
 // Definição de tipos para redes sociais

@@ -12,7 +12,8 @@ const bankCardVariants = cva(
         mint: 'bg-brand-100',
         dark: 'bg-gradient-to-tr from-gray-900 to-gray-600',
         light: 'bg-gray-100',
-        vibrant: 'bg-gradient-to-tr from-[#011e69] to-[#ef4123]',
+        vibrant:
+          'bg-gradient-to-tr from-[#011e69] to-[color:var(--brand-vivid)]',
       },
       layout: {
         full: '',

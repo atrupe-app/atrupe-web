@@ -41,9 +41,7 @@ export function DangerActionProductGroupDialog(props: Props) {
       return
     }
 
-    toast.success(
-      `Grupo ${type === 'inactive' ? 'inativado com sucesso' : 'ativado com sucesso'}`,
-    )
+    toast.success(`Grupo ${type === 'inactive' ? 'inativado' : 'ativado'}`)
 
     queryClient.invalidateQueries({
       queryKey: ['productGroup', groupId],

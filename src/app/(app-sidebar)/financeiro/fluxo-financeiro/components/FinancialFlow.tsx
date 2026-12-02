@@ -311,7 +311,7 @@ export function FinancialFlow({ searchParams }: Props) {
           {/* Totals */}
           <CardContent
             className={cn(
-              'transition-all duration-300 pb-0',
+              'transition-all duration-slow pb-0',
               showTotals
                 ? 'opacity-100 max-h-[300px] mb-4'
                 : 'opacity-0 max-h-0 overflow-hidden',

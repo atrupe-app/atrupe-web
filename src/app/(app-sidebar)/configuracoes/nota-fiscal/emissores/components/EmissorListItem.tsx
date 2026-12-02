@@ -524,7 +524,7 @@ export function EmissorListItem({
   return (
     <div
       className={cn(
-        'bg-white rounded-xl border border-gray-200 overflow-hidden transition-all duration-200 hover:shadow-sm',
+        'bg-white rounded-xl border border-gray-200 overflow-hidden transition-all duration-normal hover:shadow-sm',
         !hasEmissor && 'opacity-80',
       )}
     >
@@ -642,7 +642,7 @@ export function EmissorListItem({
 
           <div
             className={cn(
-              'transition-transform duration-200',
+              'transition-transform duration-normal',
               isExpanded ? 'rotate-180' : '',
             )}
           >
@@ -661,7 +661,7 @@ export function EmissorListItem({
 
       {/* Expanded Content */}
       {isExpanded && (
-        <div className="border-t border-gray-100 p-6 bg-gray-50/50 space-y-6 animate-in slide-in-from-top-2 duration-200">
+        <div className="border-t border-gray-100 p-6 bg-gray-50/50 space-y-6 animate-in slide-in-from-top-2 duration-normal">
           {/* Details Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div>

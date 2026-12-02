@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 export default function SignupPage() {
   return (
     <>
-      <CardHeader className="p-0 mb-8 text-center">
-        <CardTitle>Recuperar senha</CardTitle>
+      <CardHeader className="p-0 mb-6">
+        <CardTitle className="type-section-title">Recuperar senha</CardTitle>
         <CardDescription>
           Digite o e-mail cadastrado para redefinir sua senha.
         </CardDescription>

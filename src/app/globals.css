@@ -129,7 +129,14 @@
     --violet-900: 76 29 149;
     --violet-950: 46 16 101;
 
-    --chart-brand: #38cf8f;
+    /* Série da marca nos gráficos: o laranja do site desde 26/11/2026 (era o verde) */
+    --chart-brand: #ef4123;
+    /* Peças que o whitelabel troca por empresa (valores de hoje são o padrão) */
+    --brand-vivid: #ef4123; /* o laranja exato do site, nos cartões vibrantes */
+    --shadow-tint: 2, 26, 42; /* canais RGB do tom das sombras (marinho da Atrupe); com vírgula, para o rgba() ficar igual ao de antes */
+    --ground-1: rgba(239, 65, 35, 0.12); /* fundo da área de trabalho: brilho da marca */
+    --ground-2: rgba(250, 200, 73, 0.16); /* … e o âmbar do canto oposto */
+    --ground-3: rgba(2, 26, 42, 0.05); /* … e o véu marinho */
     --chart-blue: #2e90fa;
     --chart-rose: #fd6f8e;
     --chart-orange: #feb273;
@@ -174,46 +181,79 @@
     --blue-light700: rgba(2, 106, 162, 1);
     --blue-light800: rgba(6, 89, 134, 1);
     --blue-light900: rgba(11, 74, 111, 1);
-    --brand-100: rgba(169, 241, 204, 1);
-    --brand-200: rgba(113, 228, 175, 1);
-    --brand-25: rgba(236, 253, 244, 1);
-    --brand-300: rgba(56, 207, 143, 1);
-    --brand-400: rgba(20, 179, 117, 1);
-    --brand-50: rgba(210, 249, 227, 1);
-    --brand-500: rgba(9, 146, 96, 1);
-    --brand-600: rgba(7, 117, 80, 1);
-    --brand-700: rgba(8, 93, 64, 1);
-    --brand-800: rgba(8, 76, 54, 1);
-    --brand-900: rgba(3, 43, 31, 1);
-    --error-100: rgba(254, 228, 226, 1);
-    --error-200: rgba(254, 205, 202, 1);
-    --error-25: rgba(255, 251, 250, 1);
-    --error-300: rgba(253, 162, 155, 1);
-    --error-400: rgba(249, 112, 102, 1);
-    --error-50: rgba(254, 243, 242, 1);
-    --error-500: rgba(240, 68, 56, 1);
-    --error-600: rgba(217, 45, 32, 1);
-    --error-700: rgba(180, 35, 24, 1);
-    --error-800: rgba(145, 32, 24, 1);
-    --error-900: rgba(122, 39, 26, 1);
+  /* Marca: o laranja do site atrupe.com.br (aprovado pelo Maicol). O 400 é o
+     #EF4123 exato, para acentos e áreas grandes; o 500, dos botões, escurece só
+     até 4,6:1 com o branco. O erro passou a carmim, longe do laranja: uma cor,
+     um significado (fundação do redesenho, 26/11/2026) */
+    --brand-100: rgba(253, 225, 218, 1);
+    --brand-200: rgba(254, 196, 183, 1);
+    --brand-25: rgba(253, 249, 248, 1);
+    --brand-300: rgba(254, 157, 135, 1);
+    --brand-400: rgba(239, 65, 35, 1);
+    --brand-50: rgba(253, 240, 237, 1);
+    --brand-500: rgba(220, 52, 10, 1);
+    --brand-600: rgba(192, 45, 7, 1);
+    --brand-700: rgba(164, 36, 5, 1);
+    --brand-800: rgba(131, 27, 3, 1);
+    --brand-900: rgba(96, 17, 1, 1);
+    --error-100: rgba(253, 223, 227, 1);
+    --error-200: rgba(253, 194, 203, 1);
+    --error-25: rgba(254, 248, 249, 1);
+    --error-300: rgba(255, 151, 171, 1);
+    --error-400: rgba(246, 95, 133, 1);
+    --error-50: rgba(254, 239, 241, 1);
+    --error-500: rgba(213, 52, 101, 1);
+    --error-600: rgba(187, 44, 88, 1);
+    --error-700: rgba(159, 36, 73, 1);
+    --error-800: rgba(127, 26, 57, 1);
+    --error-900: rgba(93, 16, 40, 1);
     --focus-ring: rgba(102, 112, 133, 1);
     --focus-ring-4px-error-100: 0px 0px 0px 4px rgba(254, 228, 226, 1);
     --focus-ring-4px-gray-100: 0px 0px 0px 4px rgba(242, 244, 247, 1);
     --focus-ring-4px-gray-600: 0px 0px 0px 4px rgba(71, 84, 103, 1), 0px 0px 0px 2px rgba(255, 255, 255, 1);
     --focus-ring-4px-primary-100: 0px 0px 0px 4px rgba(244, 235, 255, 1);
     --focus-ring-4px-primary-600: 0px 0px 0px 4px rgba(127, 86, 217, 1);
-    --gray-100: rgba(242, 244, 247, 1);
-    --gray-200: rgba(234, 236, 240, 1);
-    --gray-25: rgba(252, 252, 253, 1);
-    --gray-300: rgba(208, 213, 221, 1);
-    --gray-400: rgba(152, 162, 179, 1);
-    --gray-50: rgba(249, 250, 251, 1);
-    --gray-60: rgba(233, 235, 240, 1); /* divisórias da sidebar (design.md §2.1) */
-    --gray-500: rgba(102, 112, 133, 1);
-    --gray-600: rgba(71, 84, 103, 1);
-    --gray-700: rgba(52, 64, 84, 1);
-    --gray-800: rgba(29, 41, 57, 1);
-    --gray-900: rgba(16, 24, 40, 1);
+    /* Neutros do Fluent 2 (cinzas puros, sem o azulado do kit Untitled):
+       Background1–3 #FFFFFF/#FAFAFA/#F5F5F5, Stroke2 #E0E0E0, Stroke1 #D1D1D1,
+       Foreground1–4 #242424/#424242/#616161/#707070 (26/11/2026) */
+    --gray-100: rgba(245, 245, 245, 1);
+    --gray-200: rgba(224, 224, 224, 1);
+    --gray-25: rgba(252, 252, 252, 1);
+    --gray-300: rgba(209, 209, 209, 1);
+    --gray-400: rgba(189, 189, 189, 1);
+    --gray-50: rgba(250, 250, 250, 1);
+    --gray-60: rgba(235, 235, 235, 1); /* divisórias da sidebar (design.md §2.1) */
+    --gray-500: rgba(112, 112, 112, 1);
+    --gray-600: rgba(97, 97, 97, 1);
+    --gray-700: rgba(66, 66, 66, 1);
+    --gray-800: rgba(48, 48, 48, 1);
+    --gray-900: rgba(36, 36, 36, 1);
+    /* Véus do Fluent 2 (Subtle hover/pressed): a tinta do texto sobre o que estiver
+       atrás, por isso valem nos dois temas sem valor próprio no escuro */
+    --fill-hover: color-mix(in srgb, var(--gray-900) 4%, transparent);
+    --fill-selected: color-mix(in srgb, var(--gray-900) 7%, transparent);
+    /* Movimento do Fluent 2 (fluent2.microsoft.design/motion), a escala
+       inteira (27/11/2026). Entrar desacelera, sair acelera e é mais curto,
+       mudar de estado é easy-ease; linear só para rotação. Quanto maior o
+       elemento e a distância, mais tempo. As classes do Tailwind usam os
+       mesmos nomes (duration-normal, ease-decelerate-mid…) */
+    --duration-ultra-fast: 50ms;
+    --duration-faster: 100ms;
+    --duration-fast: 150ms;
+    --duration-normal: 200ms;
+    --duration-gentle: 250ms;
+    --duration-slow: 300ms;
+    --duration-slower: 400ms;
+    --duration-ultra-slow: 500ms;
+    --curve-accelerate-max: cubic-bezier(0.9, 0.1, 1, 0.2);
+    --curve-accelerate-mid: cubic-bezier(1, 0, 1, 1);
+    --curve-accelerate-min: cubic-bezier(0.8, 0, 0.78, 1);
+    --curve-decelerate-max: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --curve-decelerate-mid: cubic-bezier(0, 0, 0, 1);
+    --curve-decelerate-min: cubic-bezier(0.33, 0, 0.1, 1);
+    --curve-easy-ease-max: cubic-bezier(0.8, 0, 0.2, 1);
+    --curve-easy-ease: cubic-bezier(0.33, 0, 0.67, 1);
+    --curve-linear: cubic-bezier(0, 0, 1, 1);
     --indigo-100: rgba(224, 234, 255, 1);
     --indigo-200: rgba(199, 215, 254, 1);
     --indigo-25: rgba(245, 248, 255, 1);
@@ -291,13 +331,17 @@
     --warning-700: rgba(181, 71, 8, 1);
     --warning-800: rgba(147, 55, 13, 1);
     --warning-900: rgba(122, 46, 14, 1);
-    --shadow-2xl: 0px 24px 48px -12px rgba(16, 24, 40, 0.18);
-    --shadow-3xl: 0px 32px 64px -12px rgba(16, 24, 40, 0.14);
-    --shadow-lg: 0px 4px 6px -2px rgba(16, 24, 40, 0.03), 0px 12px 16px -4px rgba(16, 24, 40, 0.08);
-    --shadow-md: 0px 2px 4px -2px rgba(16, 24, 40, 0.06), 0px 4px 8px -2px rgba(16, 24, 40, 0.1);
-    --shadow-sm: 0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.1);
-    --shadow-xl: 0px 8px 8px -4px rgba(16, 24, 40, 0.03), 0px 20px 24px -4px rgba(16, 24, 40, 0.08);
-    --shadow-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    /* Elevação no modelo do Fluent 2: cada nível soma uma sombra ambiente
+       (difusa, sem deslocamento) e uma chave (deslocada para baixo, metade do
+       desfoque). xs=2, sm=4, md=8, lg=16, xl=28, 2xl/3xl=64; tingidas do
+       marinho da marca no claro (fundação do redesenho, 26/11/2026) */
+    --shadow-2xl: 0 0 8px rgba(var(--shadow-tint), 0.20), 0 32px 64px rgba(var(--shadow-tint), 0.24);
+    --shadow-3xl: 0 0 8px rgba(var(--shadow-tint), 0.10), 0 32px 64px rgba(var(--shadow-tint), 0.14);
+    --shadow-lg: 0 0 2px rgba(var(--shadow-tint), 0.12), 0 8px 16px rgba(var(--shadow-tint), 0.14);
+    --shadow-md: 0 0 2px rgba(var(--shadow-tint), 0.12), 0 4px 8px rgba(var(--shadow-tint), 0.14);
+    --shadow-sm: 0 0 2px rgba(var(--shadow-tint), 0.12), 0 2px 4px rgba(var(--shadow-tint), 0.14);
+    --shadow-xl: 0 0 8px rgba(var(--shadow-tint), 0.20), 0 14px 28px rgba(var(--shadow-tint), 0.24);
+    --shadow-xs: 0 0 2px rgba(var(--shadow-tint), 0.12), 0 1px 2px rgba(var(--shadow-tint), 0.14);
     --shadow-sm-strong: 0px 1px 3px 0px rgba(16, 24, 40, 0.1), 0px 1px 2px -1px rgba(0, 0, 0, 0.1); /* aba segmentada ativa (design.md §2.5) */
     --shadow-xs-focused-4px-error-100: 0px 0px 0px 4px rgba(254, 228, 226, 1), 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
     --shadow-xs-focused-4px-gray-100: 0px 0px 0px 4px rgba(242, 244, 247, 1), 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
@@ -312,58 +356,71 @@
     color-scheme: dark;
 
     /* Níveis de luz: página (gray-100) < gray-50 < gray-25 < cartão (white) < camada sobreposta */
-    --surface: rgba(27, 32, 44, 1);
-    --surface-raised: rgba(35, 41, 55, 1);
+    --surface: rgba(41, 41, 41, 1);
+    --surface-raised: rgba(48, 48, 48, 1);
     --scrollbar-thumb: rgba(58, 65, 82, 1);
-    --gray-25: rgba(23, 28, 40, 1);
-    --gray-50: rgba(18, 23, 31, 1);
-    --gray-60: rgba(38, 44, 56, 1);
-    --gray-100: rgba(12, 17, 29, 1);
-    --gray-200: rgba(43, 49, 64, 1);
-    --gray-300: rgba(58, 65, 82, 1);
-    --gray-400: rgba(125, 130, 140, 1);
-    --gray-500: rgba(148, 154, 164, 1);
-    --gray-600: rgba(167, 172, 181, 1);
-    --gray-700: rgba(207, 210, 215, 1);
-    --gray-800: rgba(228, 230, 234, 1);
-    --gray-900: rgba(245, 246, 248, 1);
+    --gray-25: rgba(31, 31, 31, 1);
+    --gray-50: rgba(26, 26, 26, 1);
+    --gray-60: rgba(51, 51, 51, 1);
+    --gray-100: rgba(20, 20, 20, 1);
+    --gray-200: rgba(61, 61, 61, 1);
+    --gray-300: rgba(82, 82, 82, 1);
+    --gray-400: rgba(92, 92, 92, 1);
+    --gray-500: rgba(153, 153, 153, 1);
+    --gray-600: rgba(173, 173, 173, 1);
+    --gray-700: rgba(214, 214, 214, 1);
+    --gray-800: rgba(235, 235, 235, 1);
+    --gray-900: rgba(255, 255, 255, 1);
     /* gray-200/300 como fundo (trilho, base da aba segmentada, divisória em bg) ficam abaixo
        da página, como no claro ficam abaixo do cartão; como borda seguem mais claros */
-    --gray-200-bg: rgba(8, 12, 21, 1);
-    --gray-300-bg: rgba(5, 8, 15, 1);
+    --gray-200-bg: rgba(15, 15, 15, 1);
+    --gray-300-bg: rgba(10, 10, 10, 1);
+    /* Linhas no escuro, mais claras que o cartão (#292929) com a mesma
+       diferença visível do claro: o cinza 100 é o divisor sutil, o 200 o
+       contorno e a linha da tabela, o 300 o contorno do campo */
+    --line-50: rgba(56, 56, 56, 1);
+    --line-60: rgba(66, 66, 66, 1);
+    --line-100: rgba(62, 62, 62, 1);
+    --line-200: rgba(82, 82, 82, 1);
+    --line-300: rgba(102, 102, 102, 1);
     --focus-ring: rgba(148, 154, 164, 1);
     /* Grade dos gráficos: mesmo contraste com o cartão que o #ccc tem no claro */
     --chart-grid: var(--gray-300);
+    --chart-brand: #fd6141;
+    --brand-vivid: #ef4123;
+    --ground-1: rgba(239, 65, 35, 0.16);
+    --ground-2: rgba(128, 62, 112, 0.22);
+    --ground-3: rgba(2, 26, 42, 0.55);
 
     /* Primária iluminada: mais clara que o cartão, tinta escura; o mouse acrescenta luz */
-    --brand-primary: rgba(42, 168, 122, 1); /* #2AA87A */
-    --brand-primary-hover: rgba(46, 183, 133, 1); /* #2EB785 */
-    --brand-primary-active: rgba(39, 155, 112, 1); /* #279B70 */
+    --brand-primary: rgba(253, 97, 65, 1); /* #FD6141, o laranja da marca iluminado */
+    --brand-primary-hover: rgba(254, 122, 95, 1); /* #FE7A5F */
+    --brand-primary-active: rgba(240, 82, 52, 1); /* #F05234 */
     --on-primary: rgba(12, 17, 29, 1);
 
     /* Escalas coloridas: 25–200 são luz colorida sobre o cartão; 600–900 viram texto claro */
-    --brand-25: rgba(26, 41, 48, 1);
-    --brand-50: rgba(24, 49, 52, 1);
-    --brand-100: rgba(23, 61, 57, 1);
-    --brand-200: rgba(20, 78, 65, 1);
-    --brand-300: rgba(56, 207, 143, 1);
-    --brand-400: rgba(20, 179, 117, 1);
-    --brand-500: rgba(9, 146, 96, 1);
-    --brand-600: rgba(20, 179, 117, 1);
-    --brand-700: rgba(56, 207, 143, 1);
-    --brand-800: rgba(113, 228, 175, 1);
-    --brand-900: rgba(169, 241, 204, 1);
-    --error-25: rgba(44, 35, 45, 1);
-    --error-50: rgba(59, 37, 46, 1);
-    --error-100: rgba(80, 41, 47, 1);
-    --error-200: rgba(112, 46, 49, 1);
-    --error-300: rgba(253, 162, 155, 1);
-    --error-400: rgba(249, 112, 102, 1);
-    --error-500: rgba(240, 68, 56, 1);
-    --error-600: rgba(249, 112, 102, 1);
-    --error-700: rgba(253, 162, 155, 1);
-    --error-800: rgba(254, 205, 202, 1);
-    --error-900: rgba(254, 228, 226, 1);
+    --brand-25: rgba(43, 33, 32, 1);
+    --brand-50: rgba(54, 36, 31, 1);
+    --brand-100: rgba(70, 39, 31, 1);
+    --brand-200: rgba(94, 44, 31, 1);
+    --brand-300: rgba(254, 157, 135, 1);
+    --brand-400: rgba(253, 97, 65, 1);
+    --brand-500: rgba(253, 97, 65, 1);
+    --brand-600: rgba(254, 157, 135, 1);
+    --brand-700: rgba(254, 196, 183, 1);
+    --brand-800: rgba(253, 225, 218, 1);
+    --brand-900: rgba(253, 240, 237, 1);
+    --error-25: rgba(44, 35, 41, 1);
+    --error-50: rgba(58, 37, 48, 1);
+    --error-100: rgba(76, 40, 54, 1);
+    --error-200: rgba(104, 44, 64, 1);
+    --error-300: rgba(255, 151, 171, 1);
+    --error-400: rgba(246, 95, 133, 1);
+    --error-500: rgba(213, 52, 101, 1);
+    --error-600: rgba(246, 95, 133, 1);
+    --error-700: rgba(255, 151, 171, 1);
+    --error-800: rgba(253, 194, 203, 1);
+    --error-900: rgba(253, 223, 227, 1);
     --warning-25: rgba(45, 41, 41, 1);
     --warning-50: rgba(60, 49, 39, 1);
     --warning-100: rgba(82, 60, 35, 1);
@@ -568,7 +625,7 @@
     --brand-600-fill: var(--brand-primary);
     --brand-700-fill: var(--brand-primary-hover);
     --brand-800-fill: var(--brand-primary-active);
-    --brand-900-fill: rgba(3, 43, 31, 1);
+    --brand-900-fill: rgba(96, 17, 1, 1);
     --gray-500-fill: rgba(102, 112, 133, 1);
     --gray-600-fill: rgba(71, 84, 103, 1);
     --gray-700-fill: rgba(52, 64, 84, 1);
@@ -660,13 +717,13 @@
     --violet-950-fill: 46 16 101;
 
     /* Sombras e anéis de foco */
-    --shadow-2xl: 0px 24px 48px -12px rgba(0, 0, 0, 0.45);
-    --shadow-3xl: 0px 32px 64px -12px rgba(0, 0, 0, 0.35);
-    --shadow-lg: 0px 4px 6px -2px rgba(0, 0, 0, 0.07), 0px 12px 16px -4px rgba(0, 0, 0, 0.2);
-    --shadow-md: 0px 2px 4px -2px rgba(0, 0, 0, 0.15), 0px 4px 8px -2px rgba(0, 0, 0, 0.25);
-    --shadow-sm: 0px 1px 2px 0px rgba(0, 0, 0, 0.15), 0px 1px 3px 0px rgba(0, 0, 0, 0.25);
-    --shadow-xl: 0px 8px 8px -4px rgba(0, 0, 0, 0.07), 0px 20px 24px -4px rgba(0, 0, 0, 0.2);
-    --shadow-xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.13);
+    --shadow-2xl: 0 0 2px rgba(0, 0, 0, 0.20), 0 32px 64px rgba(0, 0, 0, 0.28);
+    --shadow-3xl: 0 0 8px rgba(0, 0, 0, 0.24), 0 32px 64px rgba(0, 0, 0, 0.32);
+    --shadow-lg: 0 0 2px rgba(0, 0, 0, 0.24), 0 8px 16px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
+    --shadow-sm: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
+    --shadow-xl: 0 0 2px rgba(0, 0, 0, 0.20), 0 14px 28px rgba(0, 0, 0, 0.28);
+    --shadow-xs: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
     --shadow-sm-strong: 0px 1px 3px 0px rgba(0, 0, 0, 0.25), 0px 1px 2px -1px rgba(0, 0, 0, 0.25);
     --shadow-xs-focused-4px-error-100: 0px 0px 0px 4px rgba(80, 41, 47, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.13);
     --shadow-xs-focused-4px-gray-100: 0px 0px 0px 4px rgba(12, 17, 29, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.13);
@@ -678,6 +735,13 @@
     --focus-ring-4px-gray-600: 0px 0px 0px 4px rgba(167, 172, 181, 1), 0px 0px 0px 2px var(--surface);
     --focus-ring-4px-primary-100: 0px 0px 0px 4px rgba(51, 47, 95, 1);
     --focus-ring-4px-primary-600: 0px 0px 0px 4px rgba(155, 138, 251, 1);
+  }
+
+  /* No claro o texto sobre a marca também lê --on-primary (hoje branco, igual ao
+     text-white): é por aqui que o whitelabel troca para tinta escura em marcas claras */
+  :is(.bg-brand, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-brand-800).text-white,
+  :is(.bg-brand, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-brand-800) .text-white {
+    color: var(--on-primary);
   }
 
   /* Sobre a primária iluminada do escuro, a tinta é escura: vale para o texto branco
@@ -725,5 +789,168 @@
     left: 0;
     top: 0;
     width: 100%;
+  }
+}
+
+@layer components {
+  /* O fundo da área de trabalho com o gradiente do site atrupe.com.br, mais
+     suave: brilho laranja da marca num canto, âmbar no oposto e um véu
+     marinho; no escuro, ameixa e laranja sobre o marinho. Os cartões ficam
+     sólidos por cima, e o gradiente não rola com o conteúdo (fundação do
+     redesenho, 26/11/2026) */
+  .app-ground {
+    background-color: var(--gray-100);
+    background-image:
+      radial-gradient(1200px 700px at 100% 0%, var(--ground-1), transparent 70%),
+      radial-gradient(1050px 700px at 0% 100%, var(--ground-2), transparent 70%),
+      radial-gradient(900px 560px at 0% 0%, var(--ground-3), transparent 70%);
+  }
+  .dark .app-ground {
+    background-image:
+      radial-gradient(1200px 720px at 100% 0%, var(--ground-1), transparent 70%),
+      radial-gradient(1150px 780px at 0% 100%, var(--ground-2), transparent 70%),
+      linear-gradient(160deg, var(--ground-3), transparent 60%);
+  }
+}
+
+@layer components {
+  /* O menu à frente do gradiente: a superfície com opacidade, um desfoque
+     leve do que está atrás, borda clara e sombra suave para o lado. Ajuste a
+     diferença entre menu e fundo só por --menu-opacidade (26/11/2026) */
+  .app-glass {
+    /* 50%: mais claro que o fundo, mas deixando a cor do tema aparecer
+       (com 66% o menu parecia sólido sobre os fundos lisos, 30/11/2026) */
+    --menu-opacidade: 50%;
+    background-color: color-mix(in srgb, var(--surface) var(--menu-opacidade), transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 6px 0 28px -14px rgba(var(--shadow-tint), 0.22);
+  }
+  .dark .app-glass {
+    --menu-opacidade: 48%;
+    border-right-color: rgba(255, 255, 255, 0.07);
+    box-shadow: 6px 0 28px -14px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@layer components {
+  /* Vidro fosco (o Acrylic do Fluent 2) para superfícies passageiras: menus,
+     popovers, listas de seleção e tooltips. O fundo transparece de leve */
+  .app-acrylic {
+    background-color: color-mix(in srgb, var(--surface) 84%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(1.3);
+    backdrop-filter: blur(24px) saturate(1.3);
+  }
+  .dark .app-acrylic {
+    background-color: color-mix(in srgb, var(--surface-raised, var(--surface)) 86%, transparent);
+  }
+}
+
+@layer components {
+  /* Item do menu no padrão do Fluent 2 (NavDrawer): canto de 4 px, véu
+     neutro no hover, e no selecionado o fundo neutro mais firme, texto em
+     negrito e a pílula vertical de 3 px na cor da marca (26/11/2026) */
+  .nav-item {
+    position: relative;
+    border-radius: 4px;
+    color: var(--gray-700);
+    transition: background-color var(--duration-faster) var(--curve-easy-ease),
+      color var(--duration-faster) var(--curve-easy-ease);
+  }
+  .nav-item:hover {
+    background-color: var(--fill-hover);
+    color: var(--gray-900);
+  }
+  /* Selecionado como no menu do site do Fluent 2: fundo claro da marca e o
+     texto na cor da marca, sem traço; o módulo aberto só ganha peso */
+  .nav-item[data-selected='true'] {
+    background-color: var(--brand-50);
+    color: var(--brand-700);
+    font-weight: 500;
+  }
+  .nav-item[data-selected='true'] svg {
+    color: var(--brand-500);
+  }
+  /* Sombra interna dos títulos grandes, com a luz do canto superior
+     esquerdo (filtro em components/common/TitleInsetFilter.tsx). Só no
+     claro: o título fica um tom acima do preto para a sombra aparecer. No
+     escuro, o título fica sem efeito (26/11/2026) */
+  .type-page-title,
+  .type-object-title {
+    color: var(--gray-800);
+    filter: url(#title-inset);
+  }
+  .dark .type-page-title,
+  .dark .type-object-title {
+    color: var(--gray-900);
+    filter: none;
+  }
+  /* No desktop o título nunca quebra de linha: sem espaço, termina em
+     reticências (27/11/2026). O respiro vertical de 4 px, desfeito pela
+     margem negativa, evita que o overflow corte as pernas das letras (p, ç,
+     j) e a sombra interna. Com overflow diferente de visible o item flex
+     passa a poder encolher, então a faixa do topo não precisa de min-w-0 */
+  @media (min-width: 1024px) {
+    .type-page-title,
+    .type-object-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-block: 4px;
+      margin-block: -4px;
+    }
+  }
+  /* Ícones duotone (Phosphor): o traço na cor do texto do papel e a camada
+     de fundo (o path com opacity) numa cor própria, opaca */
+  .duo-icon {
+    color: var(--duo-line);
+  }
+  .duo-icon path[opacity] {
+    fill: var(--duo-fill);
+    opacity: 1;
+  }
+  .duo-neutral { --duo-line: var(--gray-700); --duo-fill: var(--gray-200); }
+  .duo-brand { --duo-line: var(--brand-600); --duo-fill: var(--brand-100); }
+  .duo-money { --duo-line: var(--success-700); --duo-fill: var(--success-100); }
+  .duo-warning { --duo-line: var(--warning-700); --duo-fill: var(--warning-100); }
+  .duo-error { --duo-line: var(--error-600); --duo-fill: var(--error-100); }
+  /* No menu, o módulo aberto ou com a tela atual acende na cor da marca */
+  .nav-item[data-state='open'] .duo-icon,
+  .nav-item[data-selected='true'] .duo-icon {
+    --duo-line: var(--brand-600);
+    --duo-fill: var(--brand-100);
+  }
+  .nav-chevron {
+    transition: transform var(--duration-normal) var(--curve-easy-ease-max);
+  }
+  .nav-item[data-state='open'] {
+    color: var(--gray-900);
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Indicador da aba ativa no padrão do Fluent 2: barra de 3 px, cantos
+     redondos, recuada do texto; cinza no hover, cor da marca na ativa */
+  .fluent-tab {
+    position: relative;
+  }
+  .fluent-tab::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 9999px;
+    background-color: transparent;
+    transition: background-color var(--duration-fast) var(--curve-easy-ease);
+  }
+  .fluent-tab:hover::after {
+    background-color: var(--gray-300);
+  }
+  .fluent-tab[data-state='active']::after {
+    background-color: var(--brand-500);
   }
 }

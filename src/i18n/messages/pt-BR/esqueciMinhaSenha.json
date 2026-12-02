@@ -6,6 +6,7 @@
     "enterYourRegisteredEmailTo": "Digite o e-mail cadastrado para redefinir sua senha."
   },
   "emailEnviado": {
+    "emailSent": "E-mail enviado",
     "emailSentSuccessfully": "E-mail enviado com sucesso",
     "inAFewMomentsYou": "Dentro de alguns instantes você receberá em seu e-mail as instruções para a troca de senha.",
     "ifYouDonTReceive": "Se não receber em 10 minutos, verifique a lixeira e o spam. Se o problema persistir, favor entrar em contato com o",

@@ -41,7 +41,9 @@ interface Props {
   avisos: string[]
   resumo: ResumoPrevia[]
   /** Só é montado quando o usuário pede o PDF. */
-  documentoPdf: () => ReactElement<DocumentProps>
+  // Assíncrono: quem chama importa o componente do PDF só na hora de gerar,
+  // e o @react-pdf/renderer não entra no pacote da tela de emissão
+  documentoPdf: () => Promise<ReactElement<DocumentProps>>
   isEmitting?: boolean
   onEmit: () => void
 }
@@ -73,7 +75,7 @@ export function FiscalPreviewDialog({
     setGerandoPdf(true)
     try {
       const { pdf } = await import('@react-pdf/renderer')
-      const blob = await pdf(documentoPdf()).toBlob()
+      const blob = await pdf(await documentoPdf()).toBlob()
       const url = URL.createObjectURL(blob)
       if (!window.open(url, '_blank')) {
         toast.error('Permita a abertura de pop-ups para ver a pré-visualização')

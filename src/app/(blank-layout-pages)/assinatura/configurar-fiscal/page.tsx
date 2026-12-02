@@ -124,7 +124,7 @@ export default function ConfigurarFiscalPage() {
   const onDrop = useCallback((acceptedFiles: File[]) => {
     if (acceptedFiles.length > 0) {
       setCertificateFile(acceptedFiles[0])
-      toast.success('Certificado carregado com sucesso!')
+      toast.success('Certificado carregado')
     }
   }, [])
 
@@ -214,7 +214,7 @@ export default function ConfigurarFiscalPage() {
         if (responseData.status === 'ACTIVE') {
           setStatus('success')
           setResultMessage(responseData.message)
-          toast.success('Módulo fiscal ativado com sucesso!')
+          toast.success('Módulo fiscal ativado')
           setTimeout(() => router.replace('/dashboard'), 4000)
         } else {
           setStatus('pending_review')

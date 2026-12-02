@@ -24,9 +24,9 @@ Abreviações dos arquivos usadas nas fontes:
 - **Base:** kit Untitled UI adaptado para a Atrupe. As páginas de fundação (Colors, Typography, Shadows, Grids) mantêm a estrutura do kit, com a paleta **Brand** trocada para verde. Fonte: Allan › Colors, Typography.
 - **Componentes próprios da Atrupe** convivem com os do kit: conjunto de botões com cores Brand/Neutral/Danger/Success, input de formulário, datepicker, badge de status com ponto e alertas de assinatura. Quando existir versão Atrupe de um componente, ela tem prioridade sobre a do kit. Fonte: Allan › Buttons, Inputs, Datepicker, Badges, Alert.
 - **Aparência geral:** sidebar branca fixa à esquerda, área de conteúdo cinza-clara e conteúdo em cards brancos com borda Gray/200 e cantos arredondados. Fonte: Allan › Base de Custos; Jul/26 › Orçamentos.
-- **Cor de ação:** verde Brand para ações principais e item ativo da navegação. Vermelho só para ações destrutivas ou despesas. Fonte: Allan › Buttons; Jul/26 › Fluxo financeiro.
-- **Tipografia única:** Inter em todos os textos. Fonte: Allan › Typography.
-- **Ícones:** Tabler Icons, estilo contorno. Fonte: Allan › Icons.
+- **Cor de ação:** desde 26/11/2026, o **laranja da marca** do site atrupe.com.br (`#EF4123`; botão em `#DC340A`) para ações principais e item ativo da navegação. O verde ficou só para dinheiro e positivo; o erro e as ações destrutivas usam carmim (`#D53465`). Antes: verde Brand (Fonte: Allan › Buttons; Jul/26 › Fluxo financeiro). Papéis de cor completos em `docs/maycon/design.md` §6.11.
+- **Tipografia única:** **Archivo** em todos os textos desde 26/11/2026, a mesma do site atrupe.com.br (aprovado pelo Maicol). Antes era Inter (Fonte: Allan › Typography).
+- **Ícones:** Tabler Icons, estilo contorno, nas ações; Phosphor duotone na navegação e na ilustração, desde 26/11/2026 (§2.6). Fonte: Allan › Icons.
 - **Densidade:** média. Tabelas com linhas de cerca de 50 px, textos de 12 a 14 px e muito uso de ícones de ação por linha. Fonte: Jul/26 › Orçamentos, A receber.
 - **Status do design no Figma:** frames marcados com o kit "Status Tags" (Rascunho, Em Progresso, Em Revisão, Aguardando Aprovação, Rejeitada, Bloqueada, Concluída, Pronto para Dev). As páginas com ✅ no nome estão aprovadas. Fonte: Allan › Status Tag; Jul/26 (nomes das páginas).
 
@@ -99,7 +99,7 @@ Base: **White #FFFFFF**, **Black #000000**. A página Colors também tem um fram
 
 ### 2.2 Tipografia
 
-Família **Inter**. Fonte: Allan › Typography.
+Família **Archivo** desde 26/11/2026 (site atrupe.com.br); a escala de tamanhos abaixo continua valendo. Antes: Inter, Fonte: Allan › Typography.
 
 | Estilo      | Tamanho / altura de linha | Pesos disponíveis                                     | Letter-spacing |
 | ----------- | ------------------------- | ----------------------------------------------------- | -------------- |
@@ -231,11 +231,15 @@ A página também tem um frame "Blurs" do kit, sem uso identificado.
 
 ### 2.6 Ícones
 
-- **Biblioteca:** Tabler Icons, contorno, e só ela: `lucide-react` saiu do projeto e o lint recusa a importação. A página Icons do Figma organiza os ícones pelas categorias do Tabler (Animals, Arrows, Badges, Brand, Buildings, Charts, Communication, Currencies, Database, Document, E-commerce e outras). Fonte: Allan › Icons.
+- **Biblioteca:** Tabler Icons, contorno, para ações, campos e tabelas, e só ela nesses lugares: `lucide-react` saiu do projeto e o lint recusa a importação. A página Icons do Figma organiza os ícones pelas categorias do Tabler (Animals, Arrows, Badges, Brand, Buildings, Charts, Communication, Currencies, Database, Document, E-commerce e outras). Fonte: Allan › Icons.
 - **Tamanhos:** três, escolhidos pelo contexto e nunca por número na tela. `sm` 16 px para texto em linha, botão pequeno, chip e badge; `md` 20 px para botão médio e grande, ação de linha, campo, item de menu e barra lateral; `lg` 24 px para cabeçalho, estado vazio e spinner de página. Traço 2 até 20 px e 1,5 em 24 px. No código: `<Icon icon={…} size="sm|md|lg">` (`src/components/ui/icon.tsx`), `ICON_SIZE` e as classes `size-icon-sm|md|lg`. O botão aplica o tamanho do próprio `size` ao ícone. O lint recusa `size={N}` e classes `h-N`/`w-N`/`size-N` em ícone. Fonte do Figma: Allan › Base de Custos; Jul/26 › Orçamentos.
 - **Dicionário de glifos:** um gesto, um ícone, em `src/consts/icones.ts` (`ICONE`); o `ActionButton` aceita `gesto="ver"`. Ver é olho, nunca lupa; a lupa é só busca. Impressora só imprime; ficha e documento usam `IconFileText` com chevron. Lixeira só exclui; inativar e cancelar usam `IconBan`. Receber e pagar usam `IconCash` e `IconCashBanknoteOff`, nunca polegares. Tabela completa em `design/openspec/design/sistema-visual.md` §4.5.
 - **Acessibilidade:** ícone ao lado de texto é decorativo (`aria-hidden`); botão só com ícone leva o nome no botão (`aria-label` ou tooltip do `ActionButton`), nunca no SVG.
 - **Ícone de destaque (`FeaturedIcon`):** círculo claro com o ícone no tom, em três tamanhos (32, 40 e 48 px, com ícone de 16, 20 e 24) e seis tons (brand, neutral, success, warning, error, info). Só em estado vazio, confirmação (`AlertDialog`) e onboarding. Cabeçalho de diálogo comum fica só com título e descrição, e card de KPI usa o ícone em 20 px e cinza, sem círculo. O Figma desenha o destaque como quadrado de raio 10 com borda Gray/200 nos modais; o sistema adotou o círculo único. Fonte do Figma: Allan › Base de Custos; Jul/26 › Clientes (modal).
+- **Ícones duotone (categoria nova, 26/11/2026):** Phosphor Icons (MIT), peso `duotone`, cerca de 1.500 ícones. Ficam para **navegação** (os módulos do menu lateral) e **ilustração** (estado vazio, hub, destaque). Nunca entram em ação, campo ou tabela, que seguem no Tabler.
+  - No código: `<DuoIcon icon={…} size="md" tone="neutral" />` (`src/components/ui/duo-icon.tsx`). Tamanhos: `sm` 16, `md` 20, `lg` 24, `xl` 32, `2xl` 48, `3xl` 64 e `4xl` 96 px.
+  - A camada de fundo ganha cor própria: o traço segue o papel e o fundo é um tom claro da mesma família (`.duo-icon` em `globals.css`). Tons: `neutral` (traço `gray-700`, fundo `gray-200`), `brand`, `money`, `warning` e `error`.
+  - No menu, o módulo aberto ou com a tela atual passa para `brand`. Os ícones dos módulos ficam em `src/components/layout/nav-duo-icons.ts`, pelo caminho do módulo.
 - **Ícones de setores e serviços** (conjunto próprio, `src/assets/icons/pictogramas`): Serralheria, CNC, Impressão, Acabamento, Criação, Instalação, Tempo, Pintura, Marcenaria, Entrega, Cliente retira, Frota, Confecção, Administração, Almoxarifado, Produção, Terceirizados, Comercial, Locação, Gráfica rápida, Patrimônio, Serigrafia, além da Receita Federal. Seguem o contrato do Tabler (`size`, cor pelo `currentColor`). Fonte: Jul/26 › Orçamentos (seção "Ícones de setores / serviços").
 - **Logos** (`src/assets/logos`): bancos, meios de pagamento e o próprio Atrupe. Não são ícones: mantêm as cores da marca e têm nome para leitor de tela.
 - **Outros conjuntos do kit:** ícones de país, redes sociais e integrações. Integrações inclui um grupo "Fiscal" próprio. Fonte: Allan › Icons.

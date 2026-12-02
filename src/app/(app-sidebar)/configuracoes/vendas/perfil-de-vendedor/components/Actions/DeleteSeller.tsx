@@ -54,7 +54,7 @@ export function DeleteSellerDialog(props: Props) {
       success: () => {
         return 'Sucesso!'
       },
-      error: 'Ocorreu um erro',
+      error: 'Algo deu errado. Tente de novo.',
     })
   }
 

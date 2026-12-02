@@ -358,7 +358,7 @@ export function PDV() {
         {/* Os avisos chegam com os dados, depois da Topbar: entram com fade
             em vez de saltar (microinteracoes) */}
         {canOperate && nearWorkdayEnd(data?.data?.workdayEnd) && (
-          <Card className="border-blue-200 bg-blue-50 p-4 text-sm text-blue-800 animate-in fade-in-0 duration-base">
+          <Card className="border-blue-200 bg-blue-50 p-4 text-sm text-blue-800 animate-in fade-in-0 duration-fast">
             O expediente termina às {data?.data?.workdayEnd}: feche o caixa
             antes de sair. Aberto, amanhã ele não recebe nem lança nada.
           </Card>
@@ -368,7 +368,7 @@ export function PDV() {
             do topo passava despercebido e quem via o aviso não achava como
             fechar o caixa anterior */}
         {stale && session && (
-          <Card className="flex flex-col gap-3 border-warning-300 bg-warning-50 p-4 text-sm text-warning-800 sm:flex-row sm:items-center sm:justify-between animate-in fade-in-0 duration-base">
+          <Card className="flex flex-col gap-3 border-warning-300 bg-warning-50 p-4 text-sm text-warning-800 sm:flex-row sm:items-center sm:justify-between animate-in fade-in-0 duration-fast">
             <p>
               <strong>
                 O caixa nº {session.number} foi aberto em{' '}
@@ -393,7 +393,7 @@ export function PDV() {
 
         {forgotten.length > 0 && (
           <PermissionGate permissions={['financial:pdv:edit']}>
-            <Card className="p-4 animate-in fade-in-0 duration-base">
+            <Card className="p-4 animate-in fade-in-0 duration-fast">
               <p className="mb-2 text-sm font-medium">
                 Caixas esquecidos abertos
               </p>

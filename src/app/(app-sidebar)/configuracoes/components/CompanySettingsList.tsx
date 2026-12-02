@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { DEMO_DATA } from '@/lib/demo'
+import type { SettingStatus } from './useSettingStatus'
 
 export type CompanySettingsType = {
   category?: string
@@ -29,6 +30,10 @@ export type CompanySettingsType = {
     showPrimaryElement?: boolean
     isInactive?: boolean
     permission?: string | string[]
+    // O estado do item: quanto já está cadastrado ou se falta configurar
+    status?: SettingStatus
+    // Um micrográfico do que o item guarda (uso da cota, cores dos setores)
+    visual?: React.ReactNode
     // Marcação temporária da revisão (src/consts/revisao.ts)
     // Leva a uma tela de demonstração (dados de exemplo): o cartão só
     // aparece com a flag (src/lib/demo.ts)
@@ -47,6 +52,9 @@ export function CompanySettingsList({
     items: setting.items.filter((item) => DEMO_DATA || !item.demo),
   }))
 
+  // Modelo de página "hub": uma lista de linhas, na ordem em que as telas se
+  // configuram (cada passo depende do anterior), com o ícone, o nome, o estado
+  // e o que se configura ali, e o botão à direita
   return (
     <div className="space-y-8">
       {visibleSettings.map((setting, index) => (
@@ -54,76 +62,94 @@ export function CompanySettingsList({
           {setting.category ? (
             <h1 className="type-page-title">{setting.category}</h1>
           ) : null}
-          {setting.items.map((item, itemIndex) => (
-            <PermissionGate
-              key={itemIndex}
-              requireAll
-              permissions={
-                item.permission
-                  ? Array.isArray(item.permission)
-                    ? item.permission
-                    : [item.permission]
-                  : []
-              }
-            >
-              <div
-                className={cn(
-                  'flex flex-col sm:flex-row justify-between items-start sm:items-center rounded-lg bg-white py-4 px-4 sm:px-6 gap-4',
-                  item.isInactive && '!bg-gray-200',
-                )}
+          <div className="space-y-4">
+            {setting.items.map((item, itemIndex) => (
+              <PermissionGate
+                key={itemIndex}
+                requireAll
+                permissions={
+                  item.permission
+                    ? Array.isArray(item.permission)
+                      ? item.permission
+                      : [item.permission]
+                    : []
+                }
               >
                 <div
                   className={cn(
-                    'flex items-start sm:items-center gap-3 sm:gap-4 w-full sm:w-auto',
-                    item?.isInactive && 'opacity-50',
+                    'flex flex-col items-start justify-between gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:px-6',
+                    item.isInactive && '!bg-gray-200',
                   )}
                 >
-                  {item?.iconImage || null}
-                  {item?.icon && (
-                    <FeaturedIcon tone="neutral" Icon={item.icon} />
-                  )}
-                  <div className="w-full sm:w-auto">
-                    <p
-                      className={cn(
-                        'font-semibold mb-2 relative pr-20 sm:pr-0',
-                      )}
-                    >
-                      {item.title}
-                    </p>
-                    <p className="text-sm text-gray">{item.description}</p>
+                  <div
+                    className={cn(
+                      'flex w-full items-start gap-3 sm:w-auto sm:items-center sm:gap-4',
+                      item?.isInactive && 'opacity-50',
+                    )}
+                  >
+                    {item?.iconImage || null}
+                    {item?.icon && (
+                      <FeaturedIcon tone="neutral" Icon={item.icon} />
+                    )}
+                    <div className="w-full space-y-1 sm:w-auto">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="type-card-title">{item.title}</p>
+                        {item.status && (
+                          <Badge
+                            status
+                            variant={
+                              item.status.tone === 'ok'
+                                ? 'successLight'
+                                : 'warningLight'
+                            }
+                          >
+                            {item.status.label}
+                          </Badge>
+                        )}
+                        {item.showPrimaryElement && (
+                          <Badge variant="light">Principal</Badge>
+                        )}
+                        {item.isInactive && (
+                          <Badge variant="neutral">Inativo</Badge>
+                        )}
+                      </div>
+                      <p className="text-sm text-gray">{item.description}</p>
+                      {item.visual ? (
+                        <div className="pt-2">{item.visual}</div>
+                      ) : null}
+                    </div>
                   </div>
-                  {item.showPrimaryElement && (
-                    <Badge variant="light">Principal</Badge>
-                  )}
-                  {item.isInactive && <Badge variant="neutral">Inativo</Badge>}
-                </div>
-                <div className="self-end sm:self-center w-full sm:w-auto">
-                  {item.link ? (
-                    <Button
-                      asChild
-                      type="button"
-                      RightIcon={IconArrowRight}
-                      className="w-full sm:w-auto"
-                    >
-                      {/* O link costuma ser relativo a /configuracoes, mas
-                          alguns itens apontam para telas fora dela (Base de
-                          custos, Precificação): aí vem com a barra na frente */}
-                      <Link
-                        href={
-                          item.link.startsWith('/')
-                            ? item.link
-                            : `/configuracoes/${item.link}`
-                        }
+                  <div className="w-full shrink-0 sm:w-auto [&_button]:w-full sm:[&_button]:w-auto">
+                    {item.link ? (
+                      // Botão secundário: o hub leva a uma tela, e a ação de
+                      // destaque fica dentro dela
+                      <Button
+                        asChild
+                        type="button"
+                        variant="neutralOutline"
+                        RightIcon={IconArrowRight}
+                        className="w-full sm:w-auto"
                       >
-                        Configurar
-                      </Link>
-                    </Button>
-                  ) : null}
-                  {item.cta || null}
+                        {/* O link costuma ser relativo a /configuracoes, mas
+                            alguns itens apontam para telas fora dela (Base de
+                            custos, Precificação): aí vem com a barra na frente */}
+                        <Link
+                          href={
+                            item.link.startsWith('/')
+                              ? item.link
+                              : `/configuracoes/${item.link}`
+                          }
+                        >
+                          Configurar
+                        </Link>
+                      </Button>
+                    ) : null}
+                    {item.cta || null}
+                  </div>
                 </div>
-              </div>
-            </PermissionGate>
-          ))}
+              </PermissionGate>
+            ))}
+          </div>
         </div>
       ))}
     </div>

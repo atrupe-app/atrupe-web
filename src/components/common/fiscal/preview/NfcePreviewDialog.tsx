@@ -1,7 +1,6 @@
 'use client'
 
 import type { NfcePreview } from '@/types/fiscal/nfce-preview'
-import { CupomPreviewPdf } from './CupomPreviewPdf'
 import { FiscalPreviewDialog, formatarReais } from './FiscalPreviewDialog'
 import type { ResumoPrevia } from './FiscalPreviewDialog'
 
@@ -59,7 +58,10 @@ export function NfcePreviewDialog({
       bloqueios={previa?.bloqueios ?? []}
       avisos={previa?.avisos ?? []}
       resumo={resumo}
-      documentoPdf={() => <CupomPreviewPdf previa={previa as NfcePreview} />}
+      documentoPdf={async () => {
+        const { CupomPreviewPdf } = await import('./CupomPreviewPdf')
+        return <CupomPreviewPdf previa={previa as NfcePreview} />
+      }}
       isEmitting={isEmitting}
       onEmit={onEmit}
     />

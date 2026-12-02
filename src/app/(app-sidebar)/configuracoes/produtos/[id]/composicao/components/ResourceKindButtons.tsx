@@ -19,9 +19,12 @@ import type { ResourceKind } from '../../../processos/types'
 import { resourceKindObj } from '@/consts/processes'
 
 // Icons: o vocabulário único dos tipos de recurso (design.md §6.10)
-import { resourceKindIcon } from '@/components/common/ResourceKindIcon'
+import {
+  RESOURCE_KIND_ORDER,
+  resourceKindIcon,
+} from '@/components/common/ResourceKindIcon'
 
-const kinds: ResourceKind[] = ['MACHINE', 'MATERIAL', 'LABOR', 'OUTSOURCED']
+const kinds = RESOURCE_KIND_ORDER
 
 export function ResourceKindButtons({
   onPick,
@@ -35,7 +38,7 @@ export function ResourceKindButtons({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-sm text-gray">Acrescentar:</span>
+      <span className="text-sm text-gray-500">Acrescentar</span>
       {kinds.map((kind) => {
         const reason = disabled[kind]
         const button = (
@@ -43,7 +46,7 @@ export function ResourceKindButtons({
             key={kind}
             type="button"
             size="sm"
-            variant="neutralOutline"
+            variant="neutralGhost"
             LeftIcon={resourceKindIcon[kind]}
             disabled={!!reason}
             aria-describedby={reason ? `kind-${kind}-reason` : undefined}

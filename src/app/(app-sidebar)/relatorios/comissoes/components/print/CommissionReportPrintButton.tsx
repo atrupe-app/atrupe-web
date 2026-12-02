@@ -91,7 +91,7 @@ export function CommissionReportPrintButton() {
       window.open(url, '_blank')
     } catch (error) {
       console.error('Erro ao gerar PDF:', error)
-      toast.error('Erro ao gerar PDF')
+      toast.error('Não deu para gerar o PDF. Tente de novo.')
     } finally {
       setIsLoading(false)
     }
@@ -103,13 +103,13 @@ export function CommissionReportPrintButton() {
       const data = await getCommissionPdfData(getFilters())
 
       if (!data) {
-        throw new Error('Erro ao buscar dados')
+        throw new Error('Não deu para carregar. Tente de novo.')
       }
 
       generateCommissionExcel(data, mode)
     } catch (error) {
       console.error('Erro ao gerar Excel:', error)
-      toast.error('Erro ao gerar Excel')
+      toast.error('Não deu para gerar o Excel. Tente de novo.')
     } finally {
       setIsLoading(false)
     }

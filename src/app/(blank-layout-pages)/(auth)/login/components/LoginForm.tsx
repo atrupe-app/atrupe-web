@@ -22,6 +22,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 // Types
 import { type LoginType, loginSchema } from './schema'
 import { safeRedirectPath } from '@/lib/safeRedirect'
+import { SsoButtons } from '@/components/auth/SsoButtons'
 
 // Icons
 import { IconArrowRight } from '@tabler/icons-react'
@@ -129,6 +130,7 @@ export function LoginForm() {
 
   return (
     <Form {...form}>
+      <SsoButtons divider="ou entre com e-mail" />
       <form
         onSubmit={handleSubmit(onSubmit)}
         method="post"
@@ -158,7 +160,7 @@ export function LoginForm() {
           <FormCheckbox name="remember" label="Continuar conectado" />
           <Link
             href="/esqueci-minha-senha"
-            className="text-sm font-semibold text-success hover:underline"
+            className="text-sm font-semibold text-brand-700 hover:underline"
           >
             Esqueci minha senha
           </Link>
@@ -183,7 +185,7 @@ export function LoginForm() {
               ? `/cadastro/inicio?to=${encodeURIComponent(redirectUrl)}`
               : '/cadastro/inicio'
           }
-          className="text-sm font-semibold text-success hover:underline"
+          className="text-sm font-semibold text-brand-700 hover:underline"
         >
           Experimente grátis!
         </Link>

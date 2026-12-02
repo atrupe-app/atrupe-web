@@ -92,7 +92,7 @@ export function UserDropdown({ collapsed }: { collapsed: boolean }) {
             {THEME_SWITCHER && (
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
-                  <currentTheme.icon size={ICON_SIZE.sm} className="mr-2" />
+                  <currentTheme.icon size={ICON_SIZE.md} className="mr-2" />
                   <span>Tema</span>
                 </DropdownMenuSubTrigger>
                 <DropdownMenuPortal>

@@ -41,7 +41,7 @@ export const CheckboxCard = React.forwardRef<
       <Label
         htmlFor={checkboxId}
         className={cn(
-          'group/card relative flex cursor-pointer rounded-lg border p-4 shadow-sm transition-all duration-200',
+          'group/card relative flex cursor-pointer rounded-lg border p-4 shadow-sm transition-all duration-normal',
           // Default styling
           'border-gray-200 bg-white hover:bg-gray-50',
           // Selected styling using arbitrary group selection on Radix's state attributes

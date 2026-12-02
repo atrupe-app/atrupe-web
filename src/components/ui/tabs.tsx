@@ -86,11 +86,13 @@ const TabsList = React.forwardRef<
       className={cn(
         // Variant Underline
         variant === 'underline' &&
-          'flex w-full items-center justify-start border-b border-gray-200 overflow-x-auto overflow-y-hidden',
+          'flex w-full items-center justify-start gap-1 overflow-x-auto overflow-y-hidden',
 
         // Variant Pill (Segmented Control)
         variant === 'pill' &&
-          'inline-flex items-center justify-center gap-1 rounded-lg bg-gray-200 p-1 text-gray',
+          // O Fluent 2 não tem controle segmentado: a "pílula" vira a TabList
+          // de aparência sutil, com o mesmo indicador (26/11/2026)
+          'inline-flex items-center justify-center gap-1 text-gray-700',
         variant === 'pill' &&
           isVertical &&
           'flex-col items-stretch h-auto w-auto min-w-[153px]',
@@ -123,46 +125,18 @@ const TabsTrigger = React.forwardRef<
     <TabsPrimitive.Trigger
       ref={ref}
       className={cn(
-        // === VARIANT: UNDERLINE ===
-        variant === 'underline' && [
-          'group inline-flex items-center justify-center relative px-5 py-4 gap-2 border-b-[3px] border-transparent',
-          'text-sm font-semibold text-gray bg-transparent whitespace-nowrap',
-          'hover:text-gray-700',
-          'focus-visible:outline-none transition-colors disabled:pointer-events-none disabled:opacity-50',
-
-          // data-[state=active] bg
-          'data-[state=active]:bg-gray-25',
-
-          // Intent: Gray (Default Untitled UI)
-          intent === 'gray' &&
-            'data-[state=active]:border-gray-300 data-[state=active]:text-gray-900',
-          // Intent: Success (Figma sample 38cf8f)
-          intent === 'success' &&
-            'data-[state=active]:border-brand-400 data-[state=active]:text-brand-300',
-          // Intent: Brand/Dark (Figma sample 084C36)
-          intent === 'dark' &&
-            'data-[state=active]:border-brand-400 data-[state=active]:text-brand-800',
-          // Intent: Brand
-          intent === 'brand' &&
-            'data-[state=active]:border-brand data-[state=active]:text-brand-700',
-        ],
-
-        // === VARIANT: PILL ===
-        variant === 'pill' && [
-          'group inline-flex items-center justify-center whitespace-nowrap rounded px-3 transition-[color,background-color,border-color,box-shadow,opacity]',
-          'text-sm font-medium text-gray',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-1',
-          'disabled:pointer-events-none disabled:opacity-50 hover:text-gray-700',
-
-          // Sizing
-          sizing === 'default' && 'h-[34px] py-1.5',
-          sizing === 'sm' && 'h-7 py-1',
-
-          // data-[state=active] styling
-          'data-[state=active]:bg-white data-[state=active]:text-gray-700',
-          'data-[state=active]:shadow-sm-strong',
-        ],
-
+        // TabList do Fluent 2: texto neutro, a ativa em negrito com o
+        // indicador de 3 px na cor da marca sob o texto; o hover mostra o
+        // indicador em cinza (26/11/2026). As intenções antigas convergem
+        'fluent-tab group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded bg-transparent text-sm font-normal text-gray-700',
+        'hover:bg-[color-mix(in_srgb,var(--gray-900)_4%,transparent)] hover:text-gray-900',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1',
+        'disabled:pointer-events-none disabled:opacity-50',
+        'data-[state=active]:font-semibold data-[state=active]:text-gray-900',
+        variant === 'underline' && 'h-11 px-3',
+        variant === 'pill' && sizing === 'sm'
+          ? 'h-7 px-2.5'
+          : variant === 'pill' && 'h-9 px-3',
         className,
       )}
       {...props}
@@ -234,7 +208,7 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      'mt-4 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:duration-base',
+      'mt-4 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:duration-fast',
       className,
     )}
     {...props}

@@ -215,7 +215,11 @@ export function CreditLimit() {
 
   return (
     <>
-      <Button RightIcon={IconArrowRight} onClick={() => setOpen(true)}>
+      <Button
+        variant="neutralOutline"
+        RightIcon={IconArrowRight}
+        onClick={() => setOpen(true)}
+      >
         Configurar
       </Button>
 

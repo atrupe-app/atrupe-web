@@ -185,14 +185,14 @@ export function FinancialFlowData({ searchParams, showTotals }: Props) {
                     transactionData.map((group) => (
                       <Fragment key={group.date}>
                         <TableRow className="bg-gray-100 max-h-11">
-                          <TableCell colSpan={7} className="py-1 pr-1">
+                          <TableCell colSpan={7} className="py-1">
                             <div className="flex justify-between items-center">
                               <p className="font-medium text-gray text-xs">
                                 {formatToWeekDate(group?.date)}
                               </p>
                               <div
                                 className={cn(
-                                  'flex gap-1 transition-all duration-500',
+                                  'flex gap-1 transition-all duration-ultra-slow',
                                   showTotals
                                     ? 'opacity-100 max-h-14'
                                     : 'opacity-0 max-h-9',

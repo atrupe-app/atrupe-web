@@ -8,11 +8,33 @@ import {
   IconCircleXFilled,
   IconInfoCircleFilled,
   IconAlertTriangleFilled,
-  IconCircleCheckFilled,
 } from '@tabler/icons-react'
 import { Icon } from '@/components/ui/icon'
 
 type ToasterProps = React.ComponentProps<typeof Sonner>
+
+function SuccessMark() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="size-icon-sm animate-in text-success duration-normal ease-decelerate-max zoom-in-50 fade-in-0"
+    >
+      <circle cx="12" cy="12" r="10" fill="currentColor" />
+      <path
+        d="M7.5 12.5l3 3 6-6.5"
+        fill="none"
+        stroke="white"
+        strokeWidth={2.25}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        pathLength={1}
+        strokeDasharray={1}
+        className="animate-draw-line [animation-delay:var(--duration-fast)] [animation-duration:var(--duration-slow)]"
+      />
+    </svg>
+  )
+}
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = 'system' } = useTheme()
@@ -24,7 +46,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       toastOptions={{
         classNames: {
           toast:
-            'group toast group-[.toaster]:bg-white dark:group-[.toaster]:bg-surface-raised group-[.toaster]:text-gray-900 group-[.toaster]:border-gray-200 group-[.toaster]:shadow-lg',
+            'group toast group-[.toaster]:bg-white dark:group-[.toaster]:bg-surface-raised group-[.toaster]:text-gray-900 group-[.toaster]:border-gray-200 group-[.toaster]:shadow-md',
           title: 'group-[.toast]:text-gray-900',
           description: 'group-[.toast]:text-gray-500',
           actionButton:
@@ -36,13 +58,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
       {...props}
       icons={{
         loading: <Icon icon={IconLoader} size="sm" className="animate-spin" />,
-        success: (
-          <Icon
-            icon={IconCircleCheckFilled}
-            size="sm"
-            className="text-success"
-          />
-        ),
+        // O que deu certo comemora de leve (Fluent: "celebrate what they've
+        // accomplished"): o círculo aparece e o ✓ se desenha
+        success: <SuccessMark />,
         warning: (
           <Icon
             icon={IconAlertTriangleFilled}

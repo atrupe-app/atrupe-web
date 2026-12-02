@@ -64,7 +64,7 @@ export function AddSellerDialog({ open, setOpen, rowData }: Props) {
     },
     onError: (err) => {
       console.error(err)
-      toast.error('Ocorreu um erro.')
+      toast.error('Algo deu errado. Tente de novo.')
     },
   })
 

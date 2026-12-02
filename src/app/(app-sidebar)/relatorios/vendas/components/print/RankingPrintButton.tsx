@@ -98,20 +98,20 @@ export function RankingPrintButton({
       window.open(URL.createObjectURL(blob), '_blank')
     } catch (error) {
       console.error('Erro ao gerar PDF:', error)
-      toast.error('Erro ao gerar PDF')
+      toast.error('Não deu para gerar o PDF. Tente de novo.')
     } finally {
       setIsLoading(false)
     }
   }
 
-  const handleGenerateExcel = () => {
+  const handleGenerateExcel = async () => {
     if (!items.length) {
       toast.error('Nenhum dado disponível para exportar')
       return
     }
 
     try {
-      exportToXlsx({
+      await exportToXlsx({
         fileName: title,
         sheetName: title.slice(0, 31),
         data: items,
@@ -127,7 +127,7 @@ export function RankingPrintButton({
       })
     } catch (error) {
       console.error('Erro ao gerar Excel:', error)
-      toast.error('Erro ao gerar Excel')
+      toast.error('Não deu para gerar o Excel. Tente de novo.')
     }
   }
 

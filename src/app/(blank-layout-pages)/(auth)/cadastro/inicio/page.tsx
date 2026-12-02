@@ -24,8 +24,8 @@ export default function SignupPage({
 }) {
   return (
     <>
-      <CardHeader className="p-0 mb-8 text-center">
-        <CardTitle>Vamos começar!</CardTitle>
+      <CardHeader className="p-0 mb-6">
+        <CardTitle className="type-section-title">Vamos começar!</CardTitle>
         <CardDescription>
           Crie sua conta e experimente grátis por 7 dias!
         </CardDescription>

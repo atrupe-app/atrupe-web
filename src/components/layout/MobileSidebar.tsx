@@ -1,7 +1,7 @@
 'use client'
 
 // React
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
@@ -78,6 +78,10 @@ interface MobileSidebarProps {
 export function MobileSidebar({ className }: MobileSidebarProps) {
   const [open, setOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+  // O menu começa onde o cabeçalho termina de verdade: acima dele pode haver
+  // a faixa de homologação, que empurra o cabeçalho para baixo
+  const headerRef = useRef<HTMLElement>(null)
+  const [menuTop, setMenuTop] = useState(73)
   const { data: session } = useSession()
   const pathname = usePathname()
   const router = useRouter()
@@ -88,6 +92,21 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
   const quickSaleEnabled = useQuickSaleEnabled()
   const { isPending: isFiscalPending, needsSetup: isFiscalNeedsSetup } =
     useFiscalOnboardingStatus()
+
+  useEffect(() => {
+    if (!open) return
+    const medir = () => {
+      const bottom = headerRef.current?.getBoundingClientRect().bottom
+      if (bottom !== undefined) setMenuTop(Math.max(0, Math.round(bottom)))
+    }
+    medir()
+    window.addEventListener('resize', medir)
+    window.addEventListener('scroll', medir, { passive: true })
+    return () => {
+      window.removeEventListener('resize', medir)
+      window.removeEventListener('scroll', medir)
+    }
+  }, [open])
 
   if (!session) return null
 
@@ -186,7 +205,10 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
   return (
     <>
       {/* Header with logo and toggle button - z-index higher to stay on top */}
-      <header className="flex items-center justify-between px-4 py-3 bg-white border-b lg:hidden relative z-50">
+      <header
+        ref={headerRef}
+        className="flex items-center justify-between px-4 py-3 bg-white border-b lg:hidden relative z-50"
+      >
         <Link href={userIsSystemAdmin ? SYSTEM_HOME_PAGE : HOME_PAGE}>
           <Image
             src={companyFavicon || favicon}
@@ -220,10 +242,15 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
 
       {/* Full screen menu - slides behind header with clip animation */}
       <div
-        className={cn(
-          'fixed inset-x-0 top-[73px] bottom-0 bg-white z-40 lg:hidden flex flex-col transition-all duration-300 ease-in-out',
+        style={
           open
-            ? 'opacity-100 max-h-[calc(100vh-73px)]'
+            ? { top: menuTop, maxHeight: `calc(100vh - ${menuTop}px)` }
+            : { top: menuTop }
+        }
+        className={cn(
+          'fixed inset-x-0 bottom-0 bg-white z-40 lg:hidden flex flex-col transition-opacity duration-slow ease-easy-ease',
+          open
+            ? 'opacity-100'
             : 'opacity-0 max-h-0 overflow-hidden pointer-events-none',
         )}
       >

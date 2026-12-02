@@ -188,7 +188,7 @@ RECEITA,2 Milheiros Cartão Visita,OS-00148,2024-01-18,400.00,1,012.345.678-90,,
     // Sucesso! Importação completa
     const successMsg =
       processResult.data.successRows > 0
-        ? `${processResult.data.successRows} lançamento(s) financeiro(s) importado(s) com sucesso!`
+        ? `${processResult.data.successRows} lançamento(s) financeiro(s) importado(s)`
         : 'Nenhum lançamento foi importado'
 
     if (processResult.data.successRows > 0) {
@@ -317,7 +317,12 @@ RECEITA,2 Milheiros Cartão Visita,OS-00148,2024-01-18,400.00,1,012.345.678-90,,
         onOpenChange={handleOpenChange}
       >
         <DialogTrigger asChild>
-          <Button type="button" RightIcon={IconArrowRight} className="w-full">
+          <Button
+            type="button"
+            variant="neutralOutline"
+            RightIcon={IconArrowRight}
+            className="w-full"
+          >
             Importar
           </Button>
         </DialogTrigger>

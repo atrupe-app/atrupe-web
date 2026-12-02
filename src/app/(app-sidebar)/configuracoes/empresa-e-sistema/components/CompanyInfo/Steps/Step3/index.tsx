@@ -7,8 +7,9 @@ import { CompanyFormType } from '../../schema'
 import { Path, useFormContext } from 'react-hook-form'
 import { ProductImageUpload } from '@/components/common/form/global-inputs/ProductImageUpload'
 import Image from 'next/image'
-import { IconExternalLink, IconTrash } from '@tabler/icons-react'
+import { IconExternalLink, IconRefresh, IconTrash } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
+import { LOADING_OVERLAY, LoadingMessage } from '@/components/ui/spinner'
 import { FeaturedIcon } from '@/components/ui/featured-icon'
 // EC-3: o @react-pdf/renderer não entra no topo do arquivo. Os componentes
 // dele chegam como undefined na renderização do servidor e derrubam a página
@@ -17,10 +18,43 @@ import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { useState } from 'react'
 import { formData, quotationExampleData } from './previewData'
 import { cn, maskCnpj } from '@/lib/utils'
+import { BrandColorField } from './BrandColorField'
+import { useAlertDialog } from '@/store/useAlertDialog'
 
-export function Step3() {
-  const { watch } = useFormContext<CompanyFormType>()
+// `principal`: a cor desta empresa muda o sistema (só a principal) ou só os
+// documentos que ela emite (as outras), conforme src/lib/theme/document.ts
+export function Step3({ principal = true }: { principal?: boolean }) {
+  const { watch, setValue } = useFormContext<CompanyFormType>()
   const [isLoading, setIsLoading] = useState(false)
+  const alertDialog = useAlertDialog()
+
+  // Redefinir: tira a cor, os logotipos e o favicon da empresa; o sistema volta
+  // a mostrar a identidade do Atrupe. Os textos da proposta ficam. Como o resto
+  // do modal, só vale depois de Salvar (Cancelar desfaz)
+  const handleReset = () => {
+    alertDialog
+      .open({
+        title: 'Redefinir a aparência da empresa?',
+        description:
+          'A cor da marca, o logotipo, o logotipo do tema escuro e o favicon serão removidos, e o sistema volta a usar a identidade do Atrupe. Os textos da proposta comercial não mudam. Para concluir, clique em Salvar.',
+        Icon: IconRefresh,
+        iconTone: 'warning',
+        confirmLabel: 'Redefinir',
+        cancelLabel: 'Voltar',
+        confirmVariant: 'error',
+        // Ação local (só mexe no formulário): sem aviso de carregando/sucesso
+        toastMsg: undefined,
+        onConfirm: () => {
+          const opts = { shouldDirty: true }
+          setValue('personalization.theme', null, opts)
+          setValue('personalization.logoUrl', '', opts)
+          setValue('personalization.logoDarkUrl', '', opts)
+          setValue('personalization.favIconUrl', '', opts)
+        },
+      })
+      // O diálogo tem tempo-limite; esgotado, só fecha
+      .catch(() => {})
+  }
 
   const logoUrl = watch('personalization.logoUrl')
   const logoDarkUrl = watch('personalization.logoDarkUrl')
@@ -78,7 +112,12 @@ export function Step3() {
 
   return (
     <div className="flex flex-wrap gap-4">
-      <div className="grid w-full min-h-52 gap-4 md:grid-cols-3">
+      <BrandColorField principal={principal} />
+      <div className="border border-gray-300 w-full my-3" />
+      {/* No desktop, cada coluna ocupa três linhas da grade (título,
+          descrição e caixa) por subgrid: as caixas começam na mesma altura
+          mesmo quando uma descrição tem mais linhas que as outras */}
+      <div className="grid w-full min-h-52 gap-4 md:grid-cols-3 md:gap-y-0">
         <LogoUpload
           title="Logotipo"
           description="Será aplicado no menu lateral da plataforma, orçamentos e relatórios."
@@ -104,6 +143,20 @@ export function Step3() {
           imageUrl={favIconUrl ?? undefined}
           customHelpText="PNG com fundo transparente até 50KB e 40x40px"
         />
+      </div>
+      <div className="w-full flex flex-wrap items-center justify-between gap-3 mt-2">
+        <span className="text-sm text-gray-500">
+          Redefinir remove a cor, os logotipos e o favicon da empresa.
+        </span>
+        <Button
+          type="button"
+          variant="neutralOutline"
+          size="sm"
+          LeftIcon={IconRefresh}
+          onClick={handleReset}
+        >
+          Redefinir
+        </Button>
       </div>
       <div className="border border-gray-300 w-full my-7" />
       <div className="w-full mb-4">
@@ -162,9 +215,11 @@ function LogoUpload({
   darkPreview,
 }: LogoUploadProps) {
   const { control, setValue } = useFormContext<CompanyFormType>()
+  // Até a imagem baixar, o aviso de carregando
+  const [loadedUrl, setLoadedUrl] = useState<string>()
 
   return (
-    <div className="w-full flex flex-col items-stretch justify-stretch relative">
+    <div className="w-full flex flex-col items-stretch justify-stretch relative md:row-span-3 md:grid md:grid-rows-subgrid">
       <p className="text-md font-semibold text-gray-700 pb-1">{title}</p>
       <span className="text-sm text-gray-500 pb-5">{description}</span>
       {!imageUrl && (
@@ -190,7 +245,14 @@ function LogoUpload({
             fill
             objectFit="contain"
             className="my-auto"
+            onLoad={() => setLoadedUrl(imageUrl)}
+            onError={() => setLoadedUrl(imageUrl)}
           />
+          {loadedUrl !== imageUrl && (
+            <LoadingMessage className={LOADING_OVERLAY}>
+              Carregando a imagem…
+            </LoadingMessage>
+          )}
           <Button
             size={'icon'}
             variant={'none'}

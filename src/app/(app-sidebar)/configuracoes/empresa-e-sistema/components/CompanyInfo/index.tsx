@@ -91,7 +91,12 @@ export function CompanyInfo() {
     <>
       <Dialog>
         <DialogTrigger asChild>
-          <Button type="button" RightIcon={IconArrowRight} className="w-full">
+          <Button
+            type="button"
+            variant="neutralOutline"
+            RightIcon={IconArrowRight}
+            className="w-full"
+          >
             Configurar
           </Button>
         </DialogTrigger>

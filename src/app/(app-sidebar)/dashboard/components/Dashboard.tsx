@@ -40,6 +40,7 @@ import { FinanceWeek } from './FinanceWeek'
 import { Deliveries, DeliveriesSummary } from './Deliveries'
 import { Attention } from './Attention'
 import { Shortcuts } from './Shortcuts'
+import { KpiGroupHeader } from './KpiCard'
 import { RevenueExpenseChart } from './RevenueExpenseChart'
 import { DashboardSectorSales, DashboardTopProducts } from './SalesRankings'
 import { ApprovedRejectedChart } from '@/app/(app-sidebar)/relatorios/vendas/components/ApprovedRejectedChart'
@@ -122,7 +123,10 @@ function FinanceBlocks({
 
   if (company) {
     return missing ? null : (
-      <CompanyFinanceCards data={data} isLoading={isLoading} />
+      <section aria-label="Financeiro" className="space-y-4">
+        <KpiGroupHeader title="Financeiro" />
+        <CompanyFinanceCards data={data} isLoading={isLoading} />
+      </section>
     )
   }
 
@@ -130,26 +134,29 @@ function FinanceBlocks({
     <>
       {!missing && (
         <>
-          <div className="space-y-2">
-            <p className="text-sm font-medium text-gray-700">A receber</p>
+          <section aria-label="A receber" className="space-y-4">
+            <KpiGroupHeader title="A receber" />
             <ReceivableCards data={data} isLoading={isLoading} />
-          </div>
-          <div className="space-y-2">
-            <p className="text-sm font-medium text-gray-700">A pagar</p>
+          </section>
+          <section aria-label="A pagar" className="space-y-4">
+            <KpiGroupHeader title="A pagar" />
             <PayableCards data={data} isLoading={isLoading} />
-          </div>
+          </section>
         </>
       )}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div className="xl:col-span-2">
-          <CashFlowChart searchParams={next30} formatMoney={formatValue} />
+      <section aria-label="Caixa" className="space-y-4">
+        <KpiGroupHeader title="Caixa" />
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+          <div className="xl:col-span-2 [&>*]:h-full">
+            <CashFlowChart searchParams={next30} formatMoney={formatValue} />
+          </div>
+          {!missing && <Debtors data={data} isLoading={isLoading} />}
         </div>
-        {!missing && <Debtors data={data} isLoading={isLoading} />}
-      </div>
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <RevenueExpenseChart />
-        {!missing && <ExpensesByNature data={data} isLoading={isLoading} />}
-      </div>
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+          <RevenueExpenseChart />
+          {!missing && <ExpensesByNature data={data} isLoading={isLoading} />}
+        </div>
+      </section>
     </>
   )
 }
@@ -198,7 +205,7 @@ function DashboardContent() {
   const company = canFinance && canSales && canProduction
 
   return (
-    <div className="space-y-4 mt-1 w-full">
+    <div className="mt-1 w-full space-y-8">
       <FiscalOnboardingBanner />
       {/* A conta que entra no LITE diz os setores de produção (§4.16) */}
       <ProductionSectorsBanner />
@@ -225,20 +232,27 @@ function DashboardContent() {
       {company ? (
         <>
           <FinanceBlocks filters={filters} company />
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-            <SalesGoalCard className="xl:col-span-2" />
-            {canAttention && <Attention />}
-          </div>
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-            <RevenueExpenseChart />
-            {canRankings && <DashboardSectorSales filters={filters} />}
-            <DeliveriesSummary />
-          </div>
+          <section aria-label="Comercial" className="space-y-4">
+            <KpiGroupHeader title="Comercial" />
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+              <SalesGoalCard className="xl:col-span-2" />
+              {canAttention && <Attention />}
+            </div>
+          </section>
+          <section aria-label="Desempenho" className="space-y-4">
+            <KpiGroupHeader title="Desempenho" />
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+              <RevenueExpenseChart />
+              {canRankings && <DashboardSectorSales filters={filters} />}
+              <DeliveriesSummary />
+            </div>
+          </section>
         </>
       ) : (
         <>
           {canSales && (
-            <>
+            <section aria-label="Comercial" className="space-y-4">
+              <KpiGroupHeader title="Comercial" />
               <CommercialCards filters={filters} />
               <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
                 <SalesGoalCard className="xl:col-span-2" />
@@ -250,7 +264,7 @@ function DashboardContent() {
                   {canAttention && <Attention />}
                 </div>
               )}
-            </>
+            </section>
           )}
 
           {canFinance && <FinanceBlocks filters={filters} company={false} />}
@@ -270,7 +284,8 @@ function DashboardContent() {
 
       {/* Os gráficos do relatório de vendas, resumidos */}
       {canRankings && !company && (
-        <>
+        <section aria-label="Desempenho" className="space-y-4">
+          <KpiGroupHeader title="Desempenho" />
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
             <ApprovedRejectedChart searchParams={lastMonths} />
             <QuotationsOriginChart searchParams={filters} />
@@ -280,7 +295,7 @@ function DashboardContent() {
             <DashboardTopClients filters={filters} />
             <DashboardTopProducts filters={filters} />
           </div>
-        </>
+        </section>
       )}
     </div>
   )

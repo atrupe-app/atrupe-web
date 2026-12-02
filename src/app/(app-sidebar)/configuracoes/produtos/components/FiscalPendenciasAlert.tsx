@@ -93,8 +93,8 @@ export function FiscalPendenciasAlert() {
       <div
         className={
           severo
-            ? 'flex items-center gap-3 rounded-lg border border-error-200 bg-error-50 p-3 animate-in fade-in-0 duration-base'
-            : 'flex items-center gap-3 rounded-lg border border-warning-200 bg-warning-50 p-3 animate-in fade-in-0 duration-base'
+            ? 'flex items-center gap-3 rounded-lg border border-error-200 bg-error-50 p-3 animate-in fade-in-0 duration-fast'
+            : 'flex items-center gap-3 rounded-lg border border-warning-200 bg-warning-50 p-3 animate-in fade-in-0 duration-fast'
         }
       >
         <FeaturedIcon

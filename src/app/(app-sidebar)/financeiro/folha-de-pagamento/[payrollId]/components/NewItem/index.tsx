@@ -97,7 +97,7 @@ export function NewItemDialog({
 
     if (res.success) {
       queryClient.invalidateQueries()
-      toast.success(res.message || 'Item salvo com sucesso!')
+      toast.success(res.message || 'Item salvo')
       handleOpenChange(false)
     } else {
       toast.error(res.message || 'Ocorreu um erro. Tente novamente.')

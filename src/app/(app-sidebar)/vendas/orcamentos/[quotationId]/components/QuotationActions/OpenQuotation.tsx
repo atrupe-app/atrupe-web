@@ -72,7 +72,8 @@ export function OpenQuotation({ data }: Props) {
       success: () => {
         return pending ? 'Venda voltou para digitação' : 'Orçamento reaberto'
       },
-      error: (error: Error) => error.message || 'Ocorreu um erro',
+      error: (error: Error) =>
+        error.message || 'Algo deu errado. Tente de novo.',
     })
   }
 

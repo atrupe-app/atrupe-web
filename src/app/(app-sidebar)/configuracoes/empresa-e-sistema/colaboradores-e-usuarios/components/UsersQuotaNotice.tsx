@@ -12,6 +12,7 @@ import { Icon } from '@/components/ui/icon'
 import { SUBSCRIPTION_PAGE } from '@/config/routes'
 import { ASK_PRINCIPAL_ADMIN, isUsersQuotaFull } from '@/lib/plans/planAccess'
 import { cn } from '@/lib/utils'
+import { MeterBar } from '@/components/common/charts/micro'
 
 // Types
 import type { UsersQuotaType } from '@/types/settings/employee'
@@ -53,6 +54,7 @@ export function UsersQuotaNotice({ quota }: { quota: UsersQuotaType }) {
           {limitLabel}
         </span>
       </span>
+      <Seats quota={quota} full={full} />
       {full ? (
         <span className="text-warning-700">
           Limite do plano atingido.{isOwner ? '' : ` ${ASK_PRINCIPAL_ADMIN}`}
@@ -67,5 +69,42 @@ export function UsersQuotaNotice({ quota }: { quota: UsersQuotaType }) {
         </Link>
       ) : null}
     </div>
+  )
+}
+
+// As vagas do plano em forma (26/11/2026): um quadrado por vaga, cheio para
+// cada usuário com acesso, até 30 vagas; acima disso, a barra. Sem limite,
+// nada (o número já diz tudo)
+function Seats({ quota, full }: { quota: UsersQuotaType; full: boolean }) {
+  const limit = quota.limit
+  if (limit === null || limit === -1 || limit <= 0) return null
+  const label = `${quota.used} de ${limit} vagas do plano em uso`
+  if (limit > 30) {
+    return (
+      <MeterBar
+        value={quota.used}
+        max={limit}
+        tone={full ? 'warning' : 'brand'}
+        label={label}
+        className="w-32"
+      />
+    )
+  }
+  return (
+    <span role="img" aria-label={label} className="flex flex-wrap gap-1">
+      {Array.from({ length: limit }, (_, index) => (
+        <span
+          key={index}
+          className={cn(
+            'size-2.5 rounded-sm',
+            index < quota.used
+              ? full
+                ? 'bg-warning-500'
+                : 'bg-brand-500'
+              : 'border border-gray-300 bg-transparent',
+          )}
+        />
+      ))}
+    </span>
   )
 }

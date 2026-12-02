@@ -53,14 +53,17 @@ export function DatePicker({
           <button
             type="button"
             className={cn(
-              'flex justify-between items-center w-full h-10 px-3.5 py-2.5 gap-2',
-              'rounded-lg border outline-none transition-all duration-200',
+              'flex justify-between items-center w-full h-8 px-2.5 py-1 gap-2',
+              'rounded border outline-none transition-all duration-normal',
               // Normal state
-              'bg-white border-gray-300 shadow-xs',
+              'bg-white border-gray-300 border-b-gray-600',
               // Foco igual ao input: borda Brand/300 e anel Brand/50 (design.md §3.4)
-              'focus-visible:border-brand-300 focus-visible:ring-4 focus-visible:ring-brand-50',
+              // Foco do Fluent 2: sublinhado de 2 px na cor da marca
+              'focus-visible:border-b-brand-500 focus-visible:shadow-[inset_0_-1px_0_0_var(--brand-500)]',
               // Open State acts like focus if focus is lost but popover is open
-              open && !disabled && 'border-brand-300 ring-4 ring-brand-50',
+              open &&
+                !disabled &&
+                'border-b-brand-500 shadow-[inset_0_-1px_0_0_var(--brand-500)]',
               // Text Color formatting
               value ? 'text-gray-900' : 'text-gray-400',
               // Disabled state overrides

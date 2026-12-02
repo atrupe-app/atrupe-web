@@ -249,7 +249,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
       queryClient.invalidateQueries({ queryKey: ['delivery-schedule-list'] })
       queryClient.invalidateQueries({ queryKey: ['delivery-schedule-totals'] })
     },
-    onError: () => toast.error('Ocorreu um erro'),
+    onError: () => toast.error('Algo deu errado. Tente de novo.'),
   })
 
   const handleFinishService = (id: string) => {
@@ -276,7 +276,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
       }),
     onSuccess: (res) => {
       if (!res?.success) {
-        toast.error(res?.message || 'Ocorreu um erro')
+        toast.error(res?.message || 'Algo deu errado. Tente de novo.')
         return
       }
       const {
@@ -305,7 +305,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
       queryClient.invalidateQueries({ queryKey: ['delivery-schedule-list'] })
       queryClient.invalidateQueries({ queryKey: ['delivery-schedule-totals'] })
     },
-    onError: () => toast.error('Ocorreu um erro'),
+    onError: () => toast.error('Algo deu errado. Tente de novo.'),
   })
 
   const handleFinishAll = () => {
@@ -365,7 +365,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
 
       window.open(url, '_blank')
     } catch (error) {
-      toast.error('Erro ao gerar PDF')
+      toast.error('Não deu para gerar o PDF. Tente de novo.')
       console.error('Erro ao gerar PDF:', error)
     } finally {
       setIsLoadingPDF((prev) => prev.filter((id) => id !== data?.id))
@@ -651,7 +651,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                           )}
                                           <div
                                             className={cn(
-                                              'overflow-hidden transition-[width] duration-300 ease-in-out',
+                                              'overflow-hidden transition-[width] duration-slow ease-easy-ease',
                                               // Sem etapas na tela (ou sem poder trocá-las), sempre mostrar o botão
                                               // Com elas, mostrar apenas quando etapas estão concluídas
                                               !showProductionStages ||

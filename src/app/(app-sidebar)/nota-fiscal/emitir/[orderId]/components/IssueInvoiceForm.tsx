@@ -205,7 +205,9 @@ export function IssueInvoiceForm({ id, orderIds }: Props) {
       rascunhoFechado.current = false
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : 'Erro ao carregar dados'
+        err instanceof Error
+          ? err.message
+          : 'Não deu para carregar. Tente de novo.'
       setError(message)
       toast.error(message)
     } finally {

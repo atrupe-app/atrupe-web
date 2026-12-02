@@ -70,7 +70,7 @@ const ProgressBar = React.forwardRef<
           />
           {showTooltip && (
             <div
-              className="absolute top-[-42px] z-10 flex flex-col items-center justify-start rounded-lg transition-all duration-300 pointer-events-none"
+              className="absolute top-[-42px] z-10 flex flex-col items-center justify-start rounded-lg transition-all duration-slow pointer-events-none"
               style={{
                 left: `calc(${value}% - 16px)`,
                 filter:

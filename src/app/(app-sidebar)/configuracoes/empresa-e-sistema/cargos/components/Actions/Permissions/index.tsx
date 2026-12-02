@@ -306,7 +306,7 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
       handleOpenChange(false)
     },
     onError: () => {
-      toast.error('Ocorreu um erro.')
+      toast.error('Algo deu errado. Tente de novo.')
     },
   })
 

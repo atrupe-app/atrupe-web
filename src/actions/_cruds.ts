@@ -116,7 +116,7 @@ export const getData = async ({
 
     return {
       success: true,
-      message: 'Dados carregados com sucesso!',
+      message: 'Dados carregados',
       page: res.data.page,
       lastPage: res.data.lastPage || res.data.totalPages,
       total: res.data.total,
@@ -194,7 +194,7 @@ export const getItem = async ({
 
     return {
       success: true,
-      message: 'Item encontrado com sucesso!',
+      message: 'Item encontrado',
       data: res.data,
     }
   } catch (error: any) {
@@ -274,7 +274,7 @@ export const createItemNew = async ({
 
     return {
       success: true,
-      message: 'Item criado com sucesso!',
+      message: 'Item criado',
       data: res.data,
     }
   } catch (error: any) {
@@ -346,7 +346,7 @@ export const putItemNew = async ({
 
     return {
       success: true,
-      message: 'Item salvo com sucesso!',
+      message: 'Item salvo',
       data: res.data,
     }
   } catch (error: any) {
@@ -381,7 +381,7 @@ export const updateItemNew = async ({
 
     return {
       success: true,
-      message: 'Item atualizado com sucesso!',
+      message: 'Item atualizado',
       data: res.data,
     }
   } catch (error: any) {
@@ -428,7 +428,7 @@ export const deleteItemNew = async ({
 
     return {
       success: true,
-      message: 'Item excluído com sucesso!',
+      message: 'Item excluído',
       data: res.data,
     }
   } catch (error: any) {
@@ -466,7 +466,7 @@ export const deleteWithBody = async ({
 
     return {
       success: true,
-      message: 'Item excluído com sucesso!',
+      message: 'Item excluído',
       data: res.data,
     }
   } catch (error: any) {

@@ -66,7 +66,7 @@ export function OutsourcedSettingsForm() {
       toast.success('Acréscimo do terceirizado atualizado')
       queryClient.invalidateQueries({ queryKey: ['sales-settings'] })
     },
-    onError: () => toast.error('Erro ao salvar'),
+    onError: () => toast.error('Não deu para salvar. Tente de novo.'),
   })
 
   if (isLoading) return <Skeleton className="h-[calc(100vh-150px)]" />

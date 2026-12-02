@@ -104,7 +104,7 @@ export function QuickSaleSettingsForm() {
       toast.success('Venda rápida atualizada')
       queryClient.invalidateQueries({ queryKey: ['quick-sale-settings'] })
     },
-    onError: () => toast.error('Erro ao salvar'),
+    onError: () => toast.error('Não deu para salvar. Tente de novo.'),
   })
 
   const topbar = (

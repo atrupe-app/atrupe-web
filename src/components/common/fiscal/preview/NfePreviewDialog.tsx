@@ -1,7 +1,6 @@
 'use client'
 
 import type { NfePreview } from '@/types/fiscal/nfe-preview'
-import { DanfePreviewPdf } from './DanfePreviewPdf'
 import { FiscalPreviewDialog, formatarReais } from './FiscalPreviewDialog'
 import type { ResumoPrevia } from './FiscalPreviewDialog'
 
@@ -55,7 +54,10 @@ export function NfePreviewDialog({
       bloqueios={previa?.bloqueios ?? []}
       avisos={previa?.avisos ?? []}
       resumo={resumo}
-      documentoPdf={() => <DanfePreviewPdf previa={previa as NfePreview} />}
+      documentoPdf={async () => {
+        const { DanfePreviewPdf } = await import('./DanfePreviewPdf')
+        return <DanfePreviewPdf previa={previa as NfePreview} />
+      }}
       isEmitting={isEmitting}
       onEmit={onEmit}
     />

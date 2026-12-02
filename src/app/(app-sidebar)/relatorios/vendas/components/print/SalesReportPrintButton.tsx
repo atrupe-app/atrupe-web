@@ -93,7 +93,7 @@ export function SalesReportPrintButton() {
       window.open(url, '_blank')
     } catch (error) {
       console.error('Erro ao gerar PDF:', error)
-      toast.error('Erro ao gerar PDF')
+      toast.error('Não deu para gerar o PDF. Tente de novo.')
     } finally {
       setIsLoading(false)
     }
@@ -106,13 +106,13 @@ export function SalesReportPrintButton() {
       const data = await getSalesReportPdfData(filters)
 
       if (!data) {
-        throw new Error('Erro ao buscar dados')
+        throw new Error('Não deu para carregar. Tente de novo.')
       }
 
       generateSalesExcel(data, filters.groupBy)
     } catch (error) {
       console.error('Erro ao gerar Excel:', error)
-      toast.error('Erro ao gerar Excel')
+      toast.error('Não deu para gerar o Excel. Tente de novo.')
     } finally {
       setIsLoading(false)
     }

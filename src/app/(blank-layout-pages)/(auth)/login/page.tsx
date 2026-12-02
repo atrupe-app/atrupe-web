@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <>
-      <CardHeader className="p-0 mb-8 text-center">
-        <CardTitle>Login</CardTitle>
+      <CardHeader className="p-0 mb-6">
+        <CardTitle className="type-section-title">Login</CardTitle>
       </CardHeader>
       <CardContent>
         <LoginForm />

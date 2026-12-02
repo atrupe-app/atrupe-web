@@ -832,7 +832,7 @@ export function QuotationProdDetailModal({
                       label="Quantidade do item"
                       type="number"
                       min={1}
-                      width="flex-[1_0_160px]"
+                      width="max-sm:basis-full flex-[1_0_160px]"
                     />
                     <div className="border-b border-1 border-gray-300 h-0 w-full" />
                   </>
@@ -847,7 +847,7 @@ export function QuotationProdDetailModal({
                     items.fields.length === 1 ? null : (
                       <UnitOfMeasureField
                         name={`items.${index}.unitKind`}
-                        width="flex-[1_0_200px]"
+                        width="max-sm:basis-full flex-[1_0_200px]"
                         disabled
                       />
                     )
@@ -870,6 +870,9 @@ export function QuotationProdDetailModal({
                             <TooltipTrigger
                               type="button"
                               aria-label="Ajuda sobre a quantidade"
+                              // Alvo de 24 px, o mínimo para toque (axe,
+                              // crítica de 25/11/2026)
+                              className="-m-1 inline-flex rounded p-1"
                             >
                               <IconHelpCircle
                                 aria-hidden
@@ -888,7 +891,7 @@ export function QuotationProdDetailModal({
                       }
                       // 100 px no celular: quantidade, largura e altura
                       // cabem na mesma linha em 390 px
-                      width="flex-[1_0_100px] sm:flex-[1_0_130px]"
+                      width="max-sm:basis-full flex-[1_0_100px] sm:flex-[1_0_130px]"
                       additionalOnChange={() => {
                         const { total, measurementValue } =
                           calculateSalesValue(index)
@@ -970,7 +973,7 @@ export function QuotationProdDetailModal({
                         <UnitCostInput
                           name={`items.${index}.unitCost`}
                           placeholder="0,00"
-                          width="flex-[1_0_130px]"
+                          width="max-sm:basis-full flex-[1_0_130px]"
                           index={index}
                           disabled={!canEditValue}
                           onHasChanged={() => {
@@ -991,7 +994,7 @@ export function QuotationProdDetailModal({
                           label="Preço de venda"
                           placeholder="0,00"
                           startAdornment={<>R$</>}
-                          width="flex-[1_0_130px]"
+                          width="max-sm:basis-full flex-[1_0_130px]"
                         />
                       </PermissionGate>
                       {belowMinimum(index) && (

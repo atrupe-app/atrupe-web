@@ -20,8 +20,8 @@ import { linkDoSuporte } from '@/lib/suporte-whatsapp'
 import { buscarNumeroDoSuporte } from '@/lib/suporte-whatsapp.server'
 
 export const metadata: Metadata = {
-  title: 'E-mail enviado com sucesso',
-  description: 'E-mail enviado com sucesso',
+  title: 'E-mail enviado',
+  description: 'E-mail enviado',
 }
 
 export default async function SignupPage() {

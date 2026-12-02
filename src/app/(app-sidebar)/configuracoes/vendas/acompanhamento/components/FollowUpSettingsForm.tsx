@@ -98,7 +98,7 @@ export function FollowUpSettingsForm() {
       toast.success('Acompanhamento atualizado')
       queryClient.invalidateQueries({ queryKey: [FOLLOW_UP_SETTINGS_KEY] })
     },
-    onError: () => toast.error('Erro ao salvar'),
+    onError: () => toast.error('Não deu para salvar. Tente de novo.'),
   })
 
   const topbar = (

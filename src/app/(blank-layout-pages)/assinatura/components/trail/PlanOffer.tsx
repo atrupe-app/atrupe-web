@@ -102,7 +102,7 @@ export function CycleSwitch({
         <span
           aria-hidden="true"
           className={cn(
-            'absolute left-0.5 top-0.5 z-0 h-[calc(100%-4px)] w-[calc(50%-2px)] rounded-lg bg-white shadow-[0_3px_8px_rgba(16,24,40,.12),0_1px_2px_rgba(16,24,40,.06)] transition-transform duration-300 motion-reduce:transition-none',
+            'absolute left-0.5 top-0.5 z-0 h-[calc(100%-4px)] w-[calc(50%-2px)] rounded-lg bg-white shadow-[0_3px_8px_rgba(16,24,40,.12),0_1px_2px_rgba(16,24,40,.06)] transition-transform duration-slow motion-reduce:transition-none',
             value === 'YEARLY' && 'translate-x-full',
           )}
         />
@@ -238,7 +238,7 @@ export function PlanOfferCard({
   )
 
   return (
-    <div className="relative flex h-full flex-col gap-3 rounded-xl border border-gray-200 bg-white px-5 py-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-gray-300 hover:shadow-[2px_24px_40px_-16px_rgba(16,24,40,.22),1px_8px_14px_-10px_rgba(16,24,40,.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <div className="relative flex h-full flex-col gap-3 rounded-xl border border-gray-200 bg-white px-5 py-6 transition-[transform,box-shadow,border-color] duration-slow hover:-translate-y-1.5 hover:border-gray-300 hover:shadow-[2px_24px_40px_-16px_rgba(16,24,40,.22),1px_8px_14px_-10px_rgba(16,24,40,.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="flex flex-wrap items-center gap-2">
         <PlanLogo planType={planType} name={name} />
       </div>

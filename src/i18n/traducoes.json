@@ -23170,5 +23170,457 @@
   "cc86946916": {
     "es": "El vendedor define en la venta (en el pedido o en la entrega)",
     "en": "The salesperson decides at the sale (on order or on delivery)"
+  },
+  "669d4abd37": {
+    "es": "Medida de la etapa",
+    "en": "Step size"
+  },
+  "0acfa4584f": {
+    "es": "Campo de la cotización usado:",
+    "en": "Quote field used:"
+  },
+  "7e1efdf41a": {
+    "es": "Campos de la cotización usados:",
+    "en": "Quote fields used:"
+  },
+  "72f75cd80f": {
+    "es": "Otro producto, con su composición (",
+    "en": "Another product, with its own build-up ("
+  },
+  "ef88ecacd5": {
+    "es": "La composición de este producto se calcula con la medida de esta etapa. Para cambiar lo que lleva, abra su composición.",
+    "en": "This product’s build-up is calculated at this step’s size. To change what it uses, open its build-up."
+  },
+  "7c97f69dd0": {
+    "es": "Ajustada en este producto",
+    "en": "Adjusted in this product"
+  },
+  "624643129c": {
+    "es": "Solo en este producto",
+    "en": "Only in this product"
+  },
+  "66851281c7": {
+    "es": "Costo por sector: {valor}",
+    "en": "Cost by department: {valor}"
+  },
+  "ad5792c311": {
+    "es": "Esta etapa aún no tiene recursos. Agregue abajo la máquina, el material y la mano de obra que usa en ella el sector de {valor}, cada uno con su tipo de cálculo. El costo de la etapa es la suma de ellos.",
+    "en": "This step has no resources yet. Add below the machine, material and labor the {valor} department uses in it, each with its own calculation type. The step's cost is their sum."
+  },
+  "70f5275426": {
+    "es": "Lo que la producción va a usar en este ítem, a partir de la composición del producto. Cambia el costo.",
+    "en": "What production will use in this item, from the product's build-up. It changes the cost."
+  },
+  "0d1e39cee1": {
+    "es": "Sin uso en esta composición: {valor}",
+    "en": "Not used in this build-up: {valor}"
+  },
+  "415c23a84f": {
+    "es": "Agregar etapa de {sector}",
+    "en": "Add {sector} step"
+  },
+  "6e3768a110": {
+    "es": "Entorno de homologación",
+    "en": "Staging environment"
+  },
+  "43a4b297bd": {
+    "es": "Los cambios hechos aquí no llegan a producción.",
+    "en": "Changes made here do not reach production."
+  },
+  "1536ffcfeb": {
+    "es": "Cerrar aviso de homologación",
+    "en": "Close staging notice"
+  },
+  "9cfc20f298": {
+    "es": "Buscar pantallas (⌘K)",
+    "en": "Search screens (⌘K)"
+  },
+  "64d86f339a": {
+    "es": "⌘K",
+    "en": "⌘K"
+  },
+  "8ce161ac95": {
+    "es": "Buscar pantallas",
+    "en": "Search screens"
+  },
+  "dbf7ae2713": {
+    "es": "Buscar pantallas y acciones…",
+    "en": "Search screens and actions…"
+  },
+  "5c11f18414": {
+    "es": "Nada encontrado.",
+    "en": "Nothing found."
+  },
+  "c7f81ce863": {
+    "es": "Atajos",
+    "en": "Shortcuts"
+  },
+  "7d6d860607": {
+    "es": "{path}/",
+    "en": "{path}/"
+  },
+  "dd5e4ec737": {
+    "es": "{receivedShare}% de lo que vence en el período ya cobrado",
+    "en": "{receivedShare}% of what is due in the period already received"
+  },
+  "2e0e9c8e1a": {
+    "es": "{paidShare}% de lo que vence en el período ya pagado",
+    "en": "{paidShare}% of what is due in the period already paid"
+  },
+  "ee1d8191d8": {
+    "es": "{overdueShare}% de lo previsto en el período está vencido",
+    "en": "{overdueShare}% of the period's forecast is overdue"
+  },
+  "81d7f7f76a": {
+    "es": "Ventas aprobadas en el período",
+    "en": "Approved sales in the period"
+  },
+  "fae8e8895d": {
+    "es": "{quantity} {unit} en stock; mínimo {minimum} {unit2}",
+    "en": "{quantity} {unit} in stock; minimum {minimum} {unit2}"
+  },
+  "5f99cce570": {
+    "es": "Saldo de {name} por día",
+    "en": "{name} balance per day"
+  },
+  "6fd9f19217": {
+    "es": "Tendencia",
+    "en": "Trend"
+  },
+  "e2bfbc23e0": {
+    "es": "{name} por mes",
+    "en": "{name} per month"
+  },
+  "ac8b7f6ee0": {
+    "es": "Ya usado: {used}",
+    "en": "Already used: {used}"
+  },
+  "a1004b9b75": {
+    "es": "Esta venta: {requested}",
+    "en": "This sale: {requested}"
+  },
+  "af55867f3a": {
+    "es": "Crédito: {used} ya usados y {requested} de esta venta, con un límite de {limit}",
+    "en": "Credit: {used} already used and {requested} from this sale, against a limit of {limit}"
+  },
+  "cbbfb86d90": {
+    "es": "Ya usado {used} · esta venta {requested} · límite {limit}",
+    "en": "Already used {used} · this sale {requested} · limit {limit}"
+  },
+  "6b6650e812": {
+    "es": "Sistema de gestión para imprentas y empresas de comunicación visual",
+    "en": "Management system for print shops and visual communication companies"
+  },
+  "7951c6f847": {
+    "es": "Organizar tu empresa no tiene por qué ser complicado.",
+    "en": "Organizing your company doesn't have to be complicated."
+  },
+  "9925416a1b": {
+    "es": "{label} realizada en el período",
+    "en": "{label} realized in the period"
+  },
+  "fe22d91274": {
+    "es": "Desempeño",
+    "en": "Performance"
+  },
+  "c5649a5430": {
+    "es": "Etapas del ítem",
+    "en": "Item stages"
+  },
+  "75c80db4ef": {
+    "es": "{count} {many}",
+    "en": "{count} {many}"
+  },
+  "30173be73a": {
+    "es": "Datos cargados",
+    "en": "Data loaded"
+  },
+  "60e106b5b0": {
+    "es": "Ítem encontrado",
+    "en": "Item found"
+  },
+  "c1990c7584": {
+    "es": "Ítem creado",
+    "en": "Item created"
+  },
+  "db08e3959c": {
+    "es": "Ítem guardado",
+    "en": "Item saved"
+  },
+  "b3f65797c4": {
+    "es": "Configuración actualizada",
+    "en": "Settings updated"
+  },
+  "df969dc4f5": {
+    "es": "Acceso al Asistente IA actualizado",
+    "en": "AI Assistant access updated"
+  },
+  "93e6d8984d": {
+    "es": "Alícuotas actualizadas",
+    "en": "Rates updated"
+  },
+  "e3fabfad82": {
+    "es": "Algo salió mal. Inténtalo de nuevo.",
+    "en": "Something went wrong. Try again."
+  },
+  "6d6c8c3a84": {
+    "es": "No se pudo guardar. Inténtalo de nuevo.",
+    "en": "Couldn't save. Try again."
+  },
+  "b245983cec": {
+    "es": "Nómina {actionPast}",
+    "en": "Payroll {actionPast}"
+  },
+  "5e9987ee3a": {
+    "es": "No se pudo generar el PDF. Inténtalo de nuevo.",
+    "en": "Couldn't generate the PDF. Try again."
+  },
+  "7de9d6a0aa": {
+    "es": "Anticipo cancelado y revertido",
+    "en": "Advance canceled and reversed"
+  },
+  "833a73e7f3": {
+    "es": "No se pudo cargar. Inténtalo de nuevo.",
+    "en": "Couldn't load. Try again."
+  },
+  "0d3ea82dbc": {
+    "es": "No se pudo generar el Excel. Inténtalo de nuevo.",
+    "en": "Couldn't generate the Excel file. Try again."
+  },
+  "fbcc6906ad": {
+    "es": "Ningún registro encontrado",
+    "en": "No records found"
+  },
+  "cd8407ba71": {
+    "es": "Código reenviado",
+    "en": "Code resent"
+  },
+  "1cf91742f7": {
+    "es": "Correo enviado",
+    "en": "Email sent"
+  },
+  "126f950f4b": {
+    "es": "Contraseña restablecida",
+    "en": "Password reset"
+  },
+  "bf4ebee832": {
+    "es": "Perfil actualizado",
+    "en": "Profile updated"
+  },
+  "b6a4ca204d": {
+    "es": "{used} de {limit} usuarios del plan",
+    "en": "{used} of {limit} plan users"
+  },
+  "935279427b": {
+    "es": "{usedBytes} de {quotaBytes} usados",
+    "en": "{usedBytes} of {quotaBytes} used"
+  },
+  "5fffcb94cc": {
+    "es": "{quotaBytes} libres",
+    "en": "{quotaBytes} free"
+  },
+  "886759084b": {
+    "es": "Colores de los sectores: {valor}",
+    "en": "Sector colors: {valor}"
+  },
+  "39b234a1b7": {
+    "es": "Por cobrar {pendingRevenue}",
+    "en": "To receive {pendingRevenue}"
+  },
+  "b1b345e812": {
+    "es": "Por pagar {pendingExpense}",
+    "en": "To pay {pendingExpense}"
+  },
+  "1edc37f679": {
+    "es": "Por cobrar {pendingRevenue}, por pagar {pendingExpense}",
+    "en": "To receive {pendingRevenue}, to pay {pendingExpense}"
+  },
+  "d641236410": {
+    "es": "de los presupuestos del período",
+    "en": "of the period's quotes"
+  },
+  "3bd935c051": {
+    "es": "Aprobado {approvedTotal}",
+    "en": "Approved {approvedTotal}"
+  },
+  "f106c6af55": {
+    "es": "Esperando {waitingTotal}",
+    "en": "Waiting {waitingTotal}"
+  },
+  "cb31b3f742": {
+    "es": "No aprobado {lostTotal}",
+    "en": "Not approved {lostTotal}"
+  },
+  "63d064df37": {
+    "es": "Del valor presupuestado: aprobado {approvedTotal}, esperando {waitingTotal}, no aprobado {lostTotal}",
+    "en": "Of the quoted value: approved {approvedTotal}, waiting {waitingTotal}, not approved {lostTotal}"
+  },
+  "20147d3650": {
+    "es": "Conversión del {conversion}% de lo decidido",
+    "en": "{conversion}% conversion of what was decided"
+  },
+  "a74632062e": {
+    "es": "Nada decidido en el período",
+    "en": "Nothing decided in the period"
+  },
+  "327cfe2964": {
+    "es": "del valor presupuestado",
+    "en": "of the quoted value"
+  },
+  "f9eaf6e5eb": {
+    "es": "Ticket promedio por día",
+    "en": "Average ticket per day"
+  },
+  "1989984b00": {
+    "es": "Presupuestado",
+    "en": "Quoted"
+  },
+  "4dfda6cec8": {
+    "es": "Decidido",
+    "en": "Decided"
+  },
+  "d502ba3725": {
+    "es": "De lo presupuestado a lo aprobado en el período",
+    "en": "From quoted to approved in the period"
+  },
+  "69d363ed2a": {
+    "es": "Expandir menú",
+    "en": "Expand menu"
+  },
+  "a6ade97ef3": {
+    "es": "Contraer menú",
+    "en": "Collapse menu"
+  },
+  "48661fa913": {
+    "es": "Parecido al rojo de error. Las alertas de error pueden confundirse con su marca.",
+    "en": "Similar to the error red. Error alerts may be confused with your brand."
+  },
+  "38276d102d": {
+    "es": "Parecido al verde de éxito. Las confirmaciones pueden confundirse con su marca.",
+    "en": "Similar to the success green. Confirmations may be confused with your brand."
+  },
+  "6a9d42cf47": {
+    "es": "Color de la marca",
+    "en": "Brand color"
+  },
+  "9b9328617b": {
+    "es": "Se aplica en los botones, el menú y los destacados de la plataforma. El fondo, los textos y los colores de aviso siguen iguales.",
+    "en": "Applied to buttons, the menu and highlights across the platform. Background, text and alert colors stay the same."
+  },
+  "64a7840ade": {
+    "es": "Colores predefinidos",
+    "en": "Preset colors"
+  },
+  "0abdb53fa7": {
+    "es": "Color en hexadecimal",
+    "en": "Color in hexadecimal"
+  },
+  "afcff42322": {
+    "es": "Su logotipo no tiene color (es negro, blanco o gris). Elija uno de los colores predefinidos o escriba el hex.",
+    "en": "Your logo has no color (it is black, white or gray). Pick one of the preset colors or type the hex."
+  },
+  "6b8f359607": {
+    "es": "Colores sugeridos a partir de su logotipo",
+    "en": "Colors suggested from your logo"
+  },
+  "c1acf8d50a": {
+    "es": "Usar el color {c} del logotipo",
+    "en": "Use the logo color {c}"
+  },
+  "b19092473d": {
+    "es": "¿Restablecer la apariencia de la empresa?",
+    "en": "Reset the company's appearance?"
+  },
+  "9933b4f9eb": {
+    "es": "El color de la marca, el logotipo, el logotipo del tema oscuro y el favicon se quitarán, y el sistema vuelve a usar la identidad de Atrupe. Los textos de la propuesta comercial no cambian. Para terminar, haga clic en Guardar.",
+    "en": "The brand color, the logo, the dark theme logo and the favicon will be removed, and the system goes back to the Atrupe identity. The sales proposal texts do not change. To finish, click Save."
+  },
+  "ccdfb7e8e0": {
+    "es": "Restablecer",
+    "en": "Reset"
+  },
+  "abf70d5ed1": {
+    "es": "Restablecer quita el color, los logotipos y el favicon de la empresa.",
+    "en": "Reset removes the company's color, logos and favicon."
+  },
+  "e9c8b6cd39": {
+    "es": "Otros colores",
+    "en": "Other colors"
+  },
+  "0761127fef": {
+    "es": "Tomar un color de la pantalla",
+    "en": "Pick a color from the screen"
+  },
+  "36a724118d": {
+    "es": "Empresa {valor}. Por ahora, el color de la marca vale solo en este navegador.",
+    "en": "Company {valor}. For now, the brand color applies only in this browser."
+  },
+  "159a83451e": {
+    "es": "Fondo",
+    "en": "Background"
+  },
+  "f3c4854d28": {
+    "es": "Fondo predeterminado",
+    "en": "Default background"
+  },
+  "d47477d7dc": {
+    "es": "Fondo {name}",
+    "en": "Background {name}"
+  },
+  "ae716091c4": {
+    "es": "Un fondo de color a partir del color elegido y grises neutros, cálidos y fríos. Los textos siguen legibles en los temas claro y oscuro.",
+    "en": "A colored background based on the chosen color, plus neutral, warm and cool grays. Text stays readable in light and dark themes."
+  },
+  "6cacf88335": {
+    "es": "Leyendo los colores de tu logotipo…",
+    "en": "Reading the colors in your logo…"
+  },
+  "f3e3c3a51e": {
+    "es": "No pudimos leer los colores del logotipo. Elige uno de los colores listos o escribe el hex.",
+    "en": "We couldn't read the colors in the logo. Pick one of the ready-made colors or type the hex."
+  },
+  "05dceecb3d": {
+    "es": "Cargando la imagen…",
+    "en": "Loading the image…"
+  },
+  "2e08c2a0b3": {
+    "es": "Subiendo la imagen…",
+    "en": "Uploading the image…"
+  },
+  "640ed3ef9f": {
+    "es": "Ocultar contraseña",
+    "en": "Hide password"
+  },
+  "eb352ce613": {
+    "es": "Mostrar contraseña",
+    "en": "Show password"
+  },
+  "41768f239b": {
+    "es": "Continuar con Google",
+    "en": "Continue with Google"
+  },
+  "bc6d21cf64": {
+    "es": "Continuar con Microsoft",
+    "en": "Continue with Microsoft"
+  },
+  "f5dc7710a3": {
+    "es": "Iniciar sesión con Google o Microsoft aún no está disponible.",
+    "en": "Signing in with Google or Microsoft is not available yet."
+  },
+  "902de8c64c": {
+    "es": "Se aplica a los botones, al menú y a los destaques de la plataforma, y a la franja del encabezado de las propuestas de esta empresa. Fondo, textos y colores de aviso se mantienen.",
+    "en": "Applied to the platform buttons, menu and highlights, and to the header band of this company's proposals. Background, text and alert colors stay the same."
+  },
+  "1d456c4eb5": {
+    "es": "Aparece en la franja del encabezado de las propuestas de esta empresa, junto al logo. El color del sistema es el de la empresa principal.",
+    "en": "Shows on the header band of this company's proposals, next to the logo. The system color is the main company's."
+  },
+  "36757c92f9": {
+    "es": "Caja",
+    "en": "Cash"
+  },
+  "da9243460d": {
+    "es": "Cuentas del día y de la semana",
+    "en": "Today’s and this week’s bills"
   }
 }

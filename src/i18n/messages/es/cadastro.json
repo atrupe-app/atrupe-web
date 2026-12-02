@@ -23,7 +23,7 @@
   },
   "verificarEmail": {
     "couldnTResendTheCode": "No fue posible reenviar el código. Por favor, regístrese nuevamente.",
-    "codeResentSuccessfully": "Código reenviado con éxito",
+    "codeResent": "Código reenviado",
     "resendIn": "Reenviar en {countdown}",
     "resendCode": "Reenviar código",
     "devHomologOnly": "Dev / Homolog only",

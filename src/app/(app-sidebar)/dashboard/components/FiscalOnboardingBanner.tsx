@@ -26,7 +26,7 @@ export function FiscalOnboardingBanner() {
 
   if (isPending) {
     return (
-      <div className="rounded-lg border border-warning-200 bg-warning-50 p-4 flex items-center gap-3 animate-in fade-in-0 duration-base">
+      <div className="rounded-lg border border-warning-200 bg-warning-50 p-4 flex items-center gap-3 animate-in fade-in-0 duration-fast">
         <div className="flex-shrink-0 h-10 w-10 rounded-full bg-warning-100 flex items-center justify-center">
           <Icon
             icon={IconLoader2}
@@ -50,7 +50,7 @@ export function FiscalOnboardingBanner() {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="w-full rounded-lg border border-brand-200 bg-brand-50 p-4 flex items-center gap-3 hover:bg-brand-100 transition-colors group text-left animate-in fade-in-0 duration-base"
+          className="w-full rounded-lg border border-brand-200 bg-brand-50 p-4 flex items-center gap-3 hover:bg-brand-100 transition-colors group text-left animate-in fade-in-0 duration-fast"
         >
           <div className="flex-shrink-0 h-10 w-10 rounded-full bg-brand-100 flex items-center justify-center">
             <Icon icon={IconFileSymlink} size="md" className="text-brand-600" />

@@ -26,7 +26,7 @@ export async function updateSystemSettings(
     const res = await api.put('/system-settings/asaas', payload)
     return {
       success: true,
-      message: 'Configurações atualizadas com sucesso!',
+      message: 'Configurações atualizadas',
       data: res.data,
     }
   } catch (error: unknown) {
@@ -63,7 +63,7 @@ export async function updateAiAccessSettings(payload: AiAccessSettingsData) {
     const res = await api.put('/system-settings/ai-access', payload)
     return {
       success: true,
-      message: 'Acesso ao Assistente IA atualizado com sucesso!',
+      message: 'Acesso ao Assistente IA atualizado',
       data: res.data as AiAccessSettingsData,
     }
   } catch (error: unknown) {
@@ -117,7 +117,7 @@ export async function updateIcmsAliquotas(
     })
     return {
       success: true,
-      message: 'Alíquotas atualizadas com sucesso!',
+      message: 'Alíquotas atualizadas',
       data: res.data as IcmsAliquotaInterna[],
     }
   } catch (error: unknown) {

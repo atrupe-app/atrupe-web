@@ -653,7 +653,7 @@ function NewProductModal({
         const fiscalData = fiscalForm.getValues()
         try {
           // createItemNew sinaliza falha pelo retorno, não por exceção — sem
-          // este check um erro no upsert passaria como "salvo com sucesso"
+          // este check um erro no upsert passaria como "salvo"
           const fiscalResult = await createItemNew({
             route: '/fiscal/product/upsert',
             data: { ...fiscalData, productId: savedId },

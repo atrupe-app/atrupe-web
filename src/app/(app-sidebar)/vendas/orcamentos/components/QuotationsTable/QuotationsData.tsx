@@ -84,6 +84,7 @@ import { useQuotationTag } from '@/hooks/queries/useQuotationTag'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { useNotifyPlanErrorOnce } from '@/hooks/usePlanErrorToast'
 import { usePermissions } from '@/hooks/usePermissions'
+import { documentCompanyId } from '@/lib/theme/document'
 
 interface Props extends SearchParamsType {
   tabs?: TabNavType[]
@@ -587,6 +588,7 @@ export function QuotationsData({
                   <PrintQuotationDialog
                     type="quotation"
                     quotationId={rowData?.id}
+                    companyId={documentCompanyId(rowData)}
                     open={openPrintDialog}
                     onOpenChange={setOpenPrintDialog}
                   />

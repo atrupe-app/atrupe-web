@@ -24,7 +24,7 @@ export function FiscalModulePendingBanner() {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="w-full rounded-lg border border-brand-200 bg-brand-50 p-4 flex items-center gap-3 hover:bg-brand-100 transition-colors group text-left animate-in fade-in-0 duration-base"
+          className="w-full rounded-lg border border-brand-200 bg-brand-50 p-4 flex items-center gap-3 hover:bg-brand-100 transition-colors group text-left animate-in fade-in-0 duration-fast"
         >
           <Icon
             icon={IconSettings}
@@ -53,7 +53,7 @@ export function FiscalModulePendingBanner() {
 
   if (isPending) {
     return (
-      <div className="rounded-lg border border-warning-200 bg-warning-50 p-4 flex items-center gap-3 animate-in fade-in-0 duration-base">
+      <div className="rounded-lg border border-warning-200 bg-warning-50 p-4 flex items-center gap-3 animate-in fade-in-0 duration-fast">
         <Icon
           icon={IconAlertTriangle}
           size="md"

@@ -304,7 +304,7 @@ export function ClientSelect({
                 icon={IconChevronDown}
                 size="md"
                 className={cn(
-                  'text-gray-400 transition-transform duration-200',
+                  'text-gray-400 transition-transform duration-normal',
                   open && 'rotate-180',
                 )}
               />

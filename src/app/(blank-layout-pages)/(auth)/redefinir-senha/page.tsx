@@ -22,8 +22,10 @@ export default function NewPasswordPage({
 
   return (
     <>
-      <CardHeader className="p-0 mb-8 text-center">
-        <CardTitle>Criação de nova senha</CardTitle>
+      <CardHeader className="p-0 mb-6">
+        <CardTitle className="type-section-title">
+          Criação de nova senha
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <NewPassword token={searchParams.token} />

@@ -69,7 +69,12 @@ import {
 } from '@/consts/processes'
 
 // Icons
-import { IconPlus, IconTrash, IconSearch } from '@tabler/icons-react'
+import {
+  IconPlus,
+  IconTrash,
+  IconSearch,
+  IconChevronDown,
+} from '@tabler/icons-react'
 import {
   Tooltip,
   TooltipContent,
@@ -431,18 +436,27 @@ function TimePrecisionPicker({
   value?: TimePrecision
   onChange: (value: TimePrecision) => void
 }) {
+  // Revisão visual (rodada de 24/11/2026, item 1): um chip cinza com a seta,
+  // para se ler como seletor; antes era só o texto claro, sem borda
   return (
-    <select
-      aria-label="Formato do tempo"
-      title="Formato do tempo"
-      className="cursor-pointer rounded bg-transparent text-xs text-gray-400 hover:text-gray-700 focus:text-gray-700 focus:outline-none"
-      value={value ?? 'hms'}
-      onChange={(event) => onChange(event.target.value as TimePrecision)}
-    >
-      <option value="hms">hh:mm:ss</option>
-      <option value="hm">hh:mm</option>
-      <option value="h">hh</option>
-    </select>
+    <span className="relative inline-flex items-center">
+      <select
+        aria-label="Formato do tempo"
+        title="Formato do tempo"
+        className="h-6 cursor-pointer appearance-none rounded-md border border-gray-200 bg-gray-50 py-0 pl-2 pr-6 text-xs tabular-nums text-gray-600 transition-colors hover:border-gray-300 hover:text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
+        value={value ?? 'hms'}
+        onChange={(event) => onChange(event.target.value as TimePrecision)}
+      >
+        <option value="hms">hh:mm:ss</option>
+        <option value="hm">hh:mm</option>
+        <option value="h">hh</option>
+      </select>
+      <IconChevronDown
+        size={ICON_SIZE.sm}
+        aria-hidden="true"
+        className="pointer-events-none absolute right-1.5 text-gray-400"
+      />
+    </span>
   )
 }
 

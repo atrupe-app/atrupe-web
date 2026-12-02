@@ -54,6 +54,7 @@ import {
   calculatePaymentTotals,
   calculateScheduledTotal,
 } from './PaymentConditions/utils'
+import { documentCompanyId } from '@/lib/theme/document'
 
 const alertDefaultValues = {
   title: '',
@@ -292,6 +293,7 @@ export function FinishQuotation({ data, canFinish }: Props) {
       <PrintQuotationDialog
         type="quotation"
         quotationId={data?.id}
+        companyId={documentCompanyId(data)}
         open={openPrint}
         onOpenChange={setOpenPrint}
       />

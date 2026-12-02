@@ -4,7 +4,7 @@ import { MobileHeader } from '@/components/layout/MobileHeader'
 import { TrialExpiredAlert } from '@/components/TrialExpiredAlert'
 import { PartialBlockAlert } from '@/components/PartialBlockAlert'
 import { BillingPendingAlert } from '@/components/BillingPendingAlert'
-import { AiChatWidget } from '@/components/ai/AiChatWidget'
+import { AiChatWidgetLazy } from '@/components/ai/AiChatWidgetLazy'
 import {
   SuporteWhatsAppBotao,
   SuporteWhatsAppProvider,
@@ -29,16 +29,21 @@ export default async function AppLayout({ children }: PropsWithChildren) {
         <PartialBlockAlert />
         <BillingPendingAlert />
         <MobileHeader />
-        <div className="flex flex-1 overflow-hidden">
+        {/* O gradiente cobre o menu e a área de trabalho; o menu fica à
+            frente, translúcido, e deixa o fundo passar (26/11/2026) */}
+        <div className="app-ground flex flex-1 overflow-hidden">
           <Sidebar />
-          <main className="flex-1 bg-gray-100 pl-6 pr-2 pt-5 overflow-y-auto pb-36 lg:pl-6 max-lg:px-4">
+          {/* Margens da área de trabalho com respiro (26/11/2026): 32 px à
+              esquerda, 24 px no topo e à direita */}
+          <main className="flex-1 pl-8 pr-6 pt-6 overflow-y-auto pb-20 max-lg:px-4">
             {children}
           </main>
-          {/* Os botões flutuantes, um sobre o outro: o suporte no WhatsApp e o
-              assistente de IA (este só com acesso à IA). */}
+          {/* Os botões flutuantes, um sobre o outro: o suporte no WhatsApp e
+              o assistente de IA (este só com acesso à IA, carregado depois da
+              tela) */}
           <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
             <SuporteWhatsAppBotao />
-            <AiChatWidget />
+            <AiChatWidgetLazy />
           </div>
         </div>
       </div>

@@ -75,7 +75,7 @@ function QuotationTag({ quotation, tagsList }: Props) {
       success: () => {
         return 'Status alterado'
       },
-      error: 'Ocorreu um erro',
+      error: 'Algo deu errado. Tente de novo.',
     })
   }
 

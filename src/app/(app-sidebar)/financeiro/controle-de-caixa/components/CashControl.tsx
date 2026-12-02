@@ -84,6 +84,7 @@ import { nearWorkdayEnd } from '@/lib/workday'
 // Utils
 import { updateFilterParam } from '@/lib/filter-utils'
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
+import { Sparkline } from '@/components/common/charts/micro'
 
 const money = (value: number) => formatCurrencyToBrl(value)
 const brDate = (iso: string) => iso.split('-').reverse().join('/')
@@ -211,6 +212,16 @@ export function CashControl(_: SearchParamsType) {
     )
     const blockedBy = stuck.find((item) => item.accountId === account.id)
     const totals = day ? cashDayTotals(day) : undefined
+    // Saldo de fechamento dos últimos dias da conta, do mais antigo ao de
+    // hoje: a sparkline mostra para onde o caixa está indo
+    const balanceTrend = days
+      .filter((item) => item.accountId === account.id)
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(-14)
+      .map((item) => ({
+        label: brDate(item.date),
+        value: cashDayTotals(item).balance,
+      }))
 
     return (
       <TableRow
@@ -293,6 +304,15 @@ export function CashControl(_: SearchParamsType) {
                   + {money(totals.pending)} previstos
                 </p>
               )}
+              <Sparkline
+                points={balanceTrend}
+                label={`Saldo de ${account.name} por dia`}
+                format={money}
+                tone={account.balance < 0 ? 'error' : 'money'}
+                width={96}
+                height={24}
+                className="mt-1"
+              />
             </TableCell>
           </>
         )}
@@ -446,7 +466,7 @@ export function CashControl(_: SearchParamsType) {
               da Topbar e das tabelas: entra com fade */}
           {nearWorkdayEnd(data?.data?.workdayEnd) &&
             days.some((day) => day.date === today && day.status === 'OPEN') && (
-              <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800 animate-in fade-in-0 duration-base">
+              <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800 animate-in fade-in-0 duration-fast">
                 O expediente termina às {data?.data?.workdayEnd}: confira e
                 feche os caixas abertos de hoje. Aberto, o caixa trava o dia
                 seguinte da conta.
@@ -458,7 +478,7 @@ export function CashControl(_: SearchParamsType) {
           {stuck.map((day) => (
             <div
               key={day.id}
-              className="flex flex-col gap-3 rounded-xl border border-warning-300 bg-warning-50 p-4 sm:flex-row sm:items-center sm:justify-between animate-in fade-in-0 duration-base"
+              className="flex flex-col gap-3 rounded-xl border border-warning-300 bg-warning-50 p-4 sm:flex-row sm:items-center sm:justify-between animate-in fade-in-0 duration-fast"
             >
               <div className="flex items-start gap-3">
                 <IconAlertTriangle

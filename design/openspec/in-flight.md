@@ -91,6 +91,11 @@ Regras de manutenção:
   exportar, KPIs, gráficos por token, tabelas numéricas), filtros na URL,
   estados vazio/erro; toca `dashboard/**`, `relatorios/**`, `common/charts/**`.
   Design: `design/sistema-visual.md`.
+- `whitelabel-cores-e-logo` — marca · `in progress`. Cada empresa com a sua cor
+  e o seu logo: fundação (fundo, sombras e texto sobre a marca viram variáveis),
+  motor de paleta com três travas de contraste, `<style>` no layout raiz e campo
+  "Cor da marca" (só a cor, com o tema atual); toca `globals.css`, `bank-card.tsx`, `src/lib/theme/**`,
+  `app/layout.tsx`, `lib/auth.ts` e `CompanyInfo/Steps/Step3`.
 
 ## Dependências
 
@@ -116,6 +121,11 @@ Arestas duras (A não termina antes de B):
 
 Arestas suaves (preferência de ordem, não bloqueio):
 
+- `whitelabel-cores-e-logo` depois de `cores-e-contraste`: as duas reescrevem
+  variáveis de `globals.css`, e o motor emite os tons no formato de token
+  vigente (canais `r g b` depois de `cores-e-contraste`); a saída é uma função
+  só, então a fundação e o motor andam antes sem retrabalho grande.
+
 - `telas-vendas` antes de `telas-nota-fiscal`: `TotalsBlock` nasce em vendas
   e a nota o reutiliza.
 - `telas-cadastros-producao-custos` antes de `telas-dashboard-e-relatorios`:
@@ -132,6 +142,8 @@ Arestas suaves (preferência de ordem, não bloqueio):
    a camada semântica de cor existir, só aquela tabela muda.
    - `cores-e-contraste` — espera `tema-claro-escuro` arquivar; contende
      `globals.css`/`tailwind.config.ts`.
+   - `whitelabel-cores-e-logo` — as fases que não mudam o visual (fundação,
+     motor, aplicação) andam já; contende `globals.css` com `cores-e-contraste`.
 3. Componentes — cria o que a onda seguinte usa. `botoes-e-acoes` e
    `espacamento-e-layout` primeiro (os outros três dependem deles).
    - `botoes-e-acoes` — espera cores.

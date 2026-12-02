@@ -9,7 +9,7 @@ const DEFAULT_TIMEOUT = 30000
 const DEFAULT_MESSAGES = {
   loading: 'Aguarde...',
   success: 'Sucesso!',
-  error: 'Ocorreu um erro',
+  error: 'Algo deu errado. Tente de novo.',
 } as const
 
 type LoadingConfig = {

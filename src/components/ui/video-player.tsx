@@ -10,7 +10,7 @@ import {
 import { Icon } from '@/components/ui/icon'
 
 const videoPlayerVariants = cva(
-  'relative overflow-hidden rounded-lg bg-black group transition-all duration-300 isolate',
+  'relative overflow-hidden rounded-lg bg-black group transition-all duration-slow isolate',
   {
     variants: {
       size: {
@@ -133,13 +133,13 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
         {/* OVERLAYS FOR PAUSED STATE */}
         <div
           className={cn(
-            'absolute inset-0 bg-black/10 transition-opacity duration-300',
+            'absolute inset-0 bg-black/10 transition-opacity duration-slow',
             isPlaying ? 'opacity-0' : 'opacity-100',
           )}
         />
         <div
           className={cn(
-            'absolute bottom-0 left-0 right-0 h-2/3 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-500',
+            'absolute bottom-0 left-0 right-0 h-2/3 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-ultra-slow',
             isPlaying ? 'opacity-0' : 'opacity-100',
           )}
         />
@@ -164,7 +164,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
         {!isPlaying && (
           <div
             className={cn(
-              'absolute flex flex-col justify-start items-start gap-1 z-10 transition-all duration-300',
+              'absolute flex flex-col justify-start items-start gap-1 z-10 transition-all duration-slow',
               size === 'xs'
                 ? 'left-3 bottom-[32px]'
                 : size === 'sm'
@@ -188,7 +188,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
         {/* PROGRESS BAR CONTROLS */}
         <div
           className={cn(
-            'absolute z-20 flex items-center transition-all duration-300',
+            'absolute z-20 flex items-center transition-all duration-slow',
             isPlaying ? 'opacity-100' : 'opacity-70 group-hover:opacity-100',
             size === 'xs' || size === 'sm'
               ? 'left-3 right-3 bottom-2 h-1'
@@ -212,12 +212,12 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
           <div className="relative w-full h-full bg-white/30 rounded-full overflow-hidden cursor-pointer group/track">
             {/* Buffer bar */}
             <div
-              className="absolute top-0 bottom-0 left-0 bg-white/50 transition-all duration-300"
+              className="absolute top-0 bottom-0 left-0 bg-white/50 transition-all duration-slow"
               style={{ width: `${buffer}%` }}
             />
             {/* Progress bar */}
             <div
-              className="absolute top-0 bottom-0 left-0 bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all duration-100"
+              className="absolute top-0 bottom-0 left-0 bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all duration-faster"
               style={{ width: `${progress}%` }}
             />
             {/* Handle/Thumb - only shows on larger sizes or hover */}

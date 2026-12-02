@@ -1,6 +1,6 @@
 {
   "inicio": {
-    "passwordResetSuccessfully": "Password reset successfully!",
+    "passwordReset": "Password reset",
     "weReResettingYourPassword": "We're resetting your password."
   }
 }

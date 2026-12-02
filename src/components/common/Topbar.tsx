@@ -84,17 +84,22 @@ export function Topbar({
   }, [activeTab])
 
   return (
-    <div className="space-y-3">
+    // pb-2: um respiro antes do conteúdo
+    <div className="space-y-3 pb-2">
       <div
         className={cn(
-          'flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg min-h-12',
+          // A faixa tem a altura dos botões da direita (32 px): o título não
+          // empurra o conteúdo para baixo. Só a faixa com rótulo (bg-brand-200)
+          // mantém os 48 px
+          'flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg lg:flex-nowrap',
+          label ? 'min-h-12' : 'min-h-8',
           label && 'bg-brand-200 px-6',
           classNames?.label,
         )}
       >
         {/* A seta acompanha a primeira linha: no celular o título, o status
             e o cliente quebram em linhas e a seta ficava no meio do bloco */}
-        <div className="flex min-w-0 items-center gap-2 max-sm:items-start">
+        <div className="flex min-w-0 items-center gap-2 max-sm:items-start lg:flex-1">
           {previousPage ? (
             <Button
               asChild
@@ -108,17 +113,24 @@ export function Topbar({
               </Link>
             </Button>
           ) : null}
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="min-w-0 lg:flex-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 lg:flex-nowrap">
               {title ? (
-                <h1 className={cn('type-page-title', classNames?.title)}>
+                <h1
+                  className={cn('type-page-title', classNames?.title)}
+                  title={typeof title === 'string' ? title : undefined}
+                >
                   {title}
                 </h1>
               ) : (
                 <Skeleton className="h-8 w-56" />
               )}
               {badge ? (
-                <Badge status variant={badge.variant || 'default'}>
+                <Badge
+                  status
+                  variant={badge.variant || 'default'}
+                  className="shrink-0"
+                >
                   {badge.text || '-'}
                 </Badge>
               ) : null}
@@ -174,7 +186,7 @@ export function Topbar({
                       variant={
                         selectedTab === tab.tab ? 'light' : 'neutralLight'
                       }
-                      className="ml-2 font-semibold animate-in fade-in-0 duration-base"
+                      className="ml-2 font-semibold animate-in fade-in-0 duration-fast"
                     >
                       {tab.count}
                     </Badge>

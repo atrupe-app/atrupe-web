@@ -179,7 +179,7 @@ export function SupplierSelect({
             icon={IconChevronDown}
             size="sm"
             className={cn(
-              'transition-transform duration-200',
+              'transition-transform duration-normal',
               open && 'rotate-180',
             )}
           />

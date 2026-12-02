@@ -1,5 +1,3 @@
-import * as XLSX from 'xlsx'
-
 export type ExportFormat = 'xlsx' | 'csv'
 
 export type ExportCellValue =
@@ -231,7 +229,10 @@ export function buildExportRows<T>({
   return [headers, ...rows, ...buildSignatureRows(signature)]
 }
 
-export function exportToXlsx<T>(config: ExportSheetConfig<T>) {
+// A biblioteca de planilhas (xlsx, ~270 KB) é carregada só na hora de exportar:
+// quem abre a tela e não exporta não baixa esse peso
+export async function exportToXlsx<T>(config: ExportSheetConfig<T>) {
+  const XLSX = await import('xlsx')
   const rows = buildExportRows(config)
   const worksheet = XLSX.utils.aoa_to_sheet(rows)
 
@@ -288,7 +289,7 @@ export function exportToCsv<T>(config: ExportSheetConfig<T>) {
   document.body.removeChild(link)
 }
 
-export function exportData<T>(
+export async function exportData<T>(
   format: ExportFormat,
   config: ExportSheetConfig<T>,
 ) {
@@ -297,5 +298,5 @@ export function exportData<T>(
     return
   }
 
-  exportToXlsx(config)
+  await exportToXlsx(config)
 }

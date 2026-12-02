@@ -6,6 +6,7 @@
     "enterYourRegisteredEmailTo": "Ingrese el correo electrónico registrado para restablecer su contraseña."
   },
   "emailEnviado": {
+    "emailSent": "Correo enviado",
     "emailSentSuccessfully": "Correo electrónico enviado con éxito",
     "inAFewMomentsYou": "En unos instantes recibirá en su correo electrónico las instrucciones para cambiar la contraseña.",
     "ifYouDonTReceive": "Si no lo recibe en 10 minutos, revise la papelera y el spam. Si el problema persiste, comuníquese con",

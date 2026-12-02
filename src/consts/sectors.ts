@@ -27,10 +27,17 @@ import {
 import type { PictogramaProps } from '@/assets/icons/pictogramas'
 
 // Cada setor tem uma cor (regra de 05/10/2026, área 9 §4.14): um padrão
-// inicial por setor conhecido, legível sobre fundo branco, que o cadastro de
-// setores pode trocar. A cor acompanha o setor em todo lugar: gerenciador,
-// ficha de produção, Agenda de entrega, composição e lista de processos. O
-// tipo de tarefa não tem cor própria: usa a do setor
+// inicial por setor conhecido, que o cadastro de setores pode trocar. A cor
+// acompanha o setor em todo lugar: gerenciador, ficha de produção, Agenda de
+// entrega, composição e lista de processos. O tipo de tarefa não tem cor
+// própria: usa a do setor.
+// Paleta refeita em 25/11/2026 (crítica de layout): os setores que viram
+// etapa de produção têm matizes espaçados em OKLCH, com contraste de texto
+// ≥ 4,5:1 sobre branco e diferença perceptível entre si (ΔE OKLab ≥ 0,05);
+// nenhum é laranja (a marca, desde 26/11/2026), carmim (erro) nem verde
+// (dinheiro): a Serralheria virou azul-aço e a Confecção, ameixa. Os
+// setores administrativos ficam numa família neutra, de ardósia, porque
+// raramente viram etapa.
 const sectors: {
   [key: string]: {
     text: string
@@ -41,87 +48,87 @@ const sectors: {
   'device-desktop-analytics': {
     text: 'Administração',
     icon: IconAdministration,
-    color: '#6B7280',
+    color: '#64748B',
   },
   shirt: {
     text: 'Confecção',
     icon: IconClothing,
-    color: '#BE185D',
+    color: '#7D4E6E',
   },
   cnc: {
     text: 'CNC',
     icon: IconCnc,
-    color: '#4F46E5',
+    color: '#0D7CB6',
   },
   'heart-handshake': {
     text: 'Comercial',
     icon: IconCommercial,
-    color: '#0369A1',
+    color: '#5B6B82',
   },
   bulb: {
     text: 'Criação',
     icon: IconCreation,
-    color: '#7C3AED',
+    color: '#6D47B8',
   },
   'package-export': {
     text: 'Entrega',
     icon: IconDelivery,
-    color: '#EA580C',
+    color: '#107C73',
   },
   'user-up': {
     text: 'Retirada Cliente',
     icon: IconClientPickup,
-    color: '#65A30D',
+    color: '#6B7468',
   },
   printer: {
     text: 'Impressão Rápida',
     icon: IconFastPrinting,
-    color: '#0891B2',
+    color: '#0B7F94',
   },
   slice: {
     text: 'Acabamento',
     icon: IconFinishing,
-    color: '#D97706',
+    color: '#966A00',
   },
   truck: {
     text: 'Frota',
     icon: IconFleet,
-    color: '#0D9488',
+    color: '#59656F',
   },
   track: {
     text: 'Instalação',
     icon: IconInstallation,
-    color: '#DC2626',
+    color: '#04585C',
   },
   hacksaw: {
     text: 'Marcenaria',
     icon: IconWoodwork,
-    color: '#92400E',
+    color: '#7A4306',
   },
   metalwork: {
     text: 'Serralheria',
     icon: IconMetalwork,
-    color: '#475569',
+    color: '#45607F',
   },
   'users-group': {
     text: 'Terceirizado',
     icon: IconOutsourced,
-    color: '#B45309',
+    color: '#5A5D04',
   },
   painting: {
     text: 'Pintura',
     icon: IconPainting,
-    color: '#DB2777',
+    color: '#B53C7F',
   },
   print: {
     text: 'Impressão',
     icon: IconPrint,
-    color: '#2563EB',
+    color: '#2E49B2',
   },
   'settings-cog': {
     text: 'Produção',
     icon: IconProduction,
-    color: '#059669',
+    color: '#475569',
   },
   'devices-2': {
     text: 'Patrimônio',
@@ -131,34 +138,29 @@ const sectors: {
   'presentation-analytics': {
     text: 'Painel',
     icon: IconRental,
-    color: '#1D4ED8',
+    color: '#5F6475',
   },
   'screen-printing': {
     text: 'Serigrafia',
     icon: IconSerigraphy,
-    color: '#9333EA',
+    color: '#8C399E',
   },
   'clock-hour-8': {
     text: 'Controle',
     icon: IconTime,
-    color: '#0F766E',
+    color: '#57606B',
   },
   wallpaper: {
     text: 'Estoque',
     icon: IconWarehouse,
-    color: '#A16207',
+    color: '#7A6E5D',
   },
 }
 
 // A paleta oferecida no cadastro de setores: as cores padrão, sem repetição,
-// mais algumas neutras. Todas legíveis sobre branco
+// mais uma neutra. Todas legíveis sobre branco; nenhuma verde nem vermelha
 export const SECTOR_PALETTE = Array.from(
-  new Set([
-    ...Object.values(sectors).map((item) => item.color),
-    '#0E7490',
-    '#15803D',
-    '#4B5563',
-  ]),
+  new Set([...Object.values(sectors).map((item) => item.color), '#4B5563']),
 )
 
 // Cor de reserva para setor desconhecido

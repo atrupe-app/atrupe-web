@@ -45,7 +45,7 @@ export function DisableSerieAlertDialog(props: Props) {
       onChange(false)
     },
     onError: () => {
-      toast.error('Ocorreu um erro.')
+      toast.error('Algo deu errado. Tente de novo.')
     },
   })
 

@@ -27,6 +27,7 @@ import { getDfcTable } from '@/actions/dfc-report'
 
 // Utils
 import { formatCurrencyToBrl, cn } from '@/lib/utils'
+import { Sparkline } from '@/components/common/charts/micro'
 
 // Types
 import type { SearchParamsType } from '@/types/coreTypes'
@@ -124,6 +125,9 @@ export function DfcTable({ searchParams }: SearchParamsType) {
   if (!data) return null
 
   const visibleRows = data.rows.filter(isRowVisible)
+  // Cada linha do demonstrativo ganha a linha dos meses ao lado do nome: a
+  // tendência se lê antes dos números (26/11/2026)
+  const showTrend = data.headers.length >= 2
 
   return (
     <Card>
@@ -132,9 +136,12 @@ export function DfcTable({ searchParams }: SearchParamsType) {
           <Table>
             <TableHeader>
               <TableRow className="bg-gray-50">
-                <TableHead className="sticky left-0 bg-gray-50 min-w-[250px]">
+                <TableHead className="sticky left-0 bg-white min-w-[250px]">
                   Categoria
                 </TableHead>
+                {showTrend && (
+                  <TableHead className="min-w-[112px]">Tendência</TableHead>
+                )}
                 {data.headers.map((header) => (
                   <TableHead key={header} className="text-right min-w-[120px]">
                     {header}
@@ -197,6 +204,21 @@ export function DfcTable({ searchParams }: SearchParamsType) {
                         <span>{row.name}</span>
                       </div>
                     </TableCell>
+                    {showTrend && (
+                      <TableCell className="py-2">
+                        <Sparkline
+                          points={data.headers.map((header) => ({
+                            label: header,
+                            value: row.values[header] || 0,
+                          }))}
+                          label={`${row.name} por mês`}
+                          format={formatCurrencyToBrl}
+                          tone={isNegative ? 'neutral' : 'money'}
+                          width={96}
+                          height={24}
+                        />
+                      </TableCell>
+                    )}
                     {data.headers.map((header) => {
                       const value = row.values[header] || 0
                       const isValueNegative = value < 0

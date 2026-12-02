@@ -965,7 +965,7 @@ export function InvoiceResultsTable({ searchParams }: Props) {
               <p className="font-semibold text-lg text-gray-900">
                 {loadError
                   ? 'Não foi possível carregar os documentos'
-                  : 'Nenhum registro encontrado'}
+                  : 'Nada encontrado'}
               </p>
               <p className="text-sm text-gray-500">
                 {loadError ||

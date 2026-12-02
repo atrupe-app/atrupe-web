@@ -13,10 +13,16 @@ import { getItem } from '@/actions/_cruds'
 // Hooks / Consts
 import { FEATURES } from '@/consts/features'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import {
+  useSettingPayload,
+  useSettingStatus,
+} from '../../components/useSettingStatus'
+import { StorageUsage, UsersUsage } from './SettingVisuals'
 import { CompanySettingsList } from '../../components/CompanySettingsList'
 
 // Types
 import type { CompanySettingsType } from '../../components/CompanySettingsList'
+import type { UsersQuotaType } from '@/types/settings/employee'
 
 // Icons
 import {
@@ -37,6 +43,18 @@ const defaultPath = 'empresa-e-sistema'
 
 export function CompanySettingsClient() {
   const { canManageSectors, hasFeature } = usePlanFeatures()
+  // O estado de cada item, das mesmas rotas que as telas usam
+  const sectors = useSettingStatus(
+    'sectorRoute',
+    { one: 'setor', many: 'setores' },
+    canManageSectors(),
+  )
+  const people = useSettingStatus('employeeTotalsRoute', {
+    one: 'colaborador ativo',
+    many: 'colaboradores ativos',
+  })
+  // Os mesmos dados do estado, para o micrográfico do cartão
+  const peopleTotals = useSettingPayload('employeeTotalsRoute')
   const { data: session } = useSession()
   const isAdmin = !!session?.user?.isAdmin
   // O que a empresa faz: a offset liga as máquinas offset
@@ -82,6 +100,7 @@ export function CompanySettingsClient() {
                 icon: IconDatabase,
                 description:
                   'O espaço dos arquivos da empresa: o que ocupa, as O.S. que mais ocupam e a limpeza.',
+                visual: <StorageUsage />,
                 link: `${defaultPath}/armazenamento`,
               },
             ]
@@ -132,6 +151,7 @@ export function CompanySettingsClient() {
           ? [
               {
                 title: 'Setores',
+                status: sectors,
                 icon: IconSettingsCog,
                 description:
                   'Defina os setores da sua empresa que serão utilizados em cadastros e etapas de produção.',
@@ -166,6 +186,12 @@ export function CompanySettingsClient() {
         },
         {
           title: 'Colaboradores e usuários',
+          status: people,
+          visual: (
+            <UsersUsage
+              quota={peopleTotals?.USERS as UsersQuotaType | undefined}
+            />
+          ),
           icon: IconUserShield,
           description: 'Gerencie os usuários e suas permissões',
           link: `${defaultPath}/colaboradores-e-usuarios`,

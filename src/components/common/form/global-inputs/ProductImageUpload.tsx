@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 // UI component Imports
 import {
@@ -19,6 +19,7 @@ import type { Path, Control, FieldValues } from 'react-hook-form'
 import { IconTrash } from '@tabler/icons-react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
+import { LOADING_OVERLAY, LoadingMessage } from '@/components/ui/spinner'
 
 interface Props<T extends FieldValues> {
   control: Control<T>
@@ -40,6 +41,8 @@ export function ProductImageUpload<T extends FieldValues>({
   const { handleUpload, isUploading, setUploadedFiles, uploadedFiles } =
     useUploadFile()
   const { _formValues } = control
+  // A imagem enviada aparece só depois de baixar: até lá, o aviso de carregando
+  const [loadedSrc, setLoadedSrc] = useState<string>()
 
   useEffect(() => {
     const imageUrl = _formValues.imageUrl || _formValues.avatarUrl
@@ -83,6 +86,11 @@ export function ProductImageUpload<T extends FieldValues>({
           )}
         />
       )}
+      {!uploadedFiles && isUploading && (
+        <LoadingMessage className={LOADING_OVERLAY}>
+          Enviando a imagem…
+        </LoadingMessage>
+      )}
       {uploadedFiles && uploadedFiles?.length > 0 && (
         <div className="w-full h-full">
           <div className="w-full h-full flex justify-between px-2 absolute top-3 mx-auto z-10">
@@ -104,7 +112,14 @@ export function ProductImageUpload<T extends FieldValues>({
             alt="Product"
             fill
             className="rounded-lg object-contain"
+            onLoad={() => setLoadedSrc(uploadedFiles)}
+            onError={() => setLoadedSrc(uploadedFiles)}
           />
+          {loadedSrc !== uploadedFiles && (
+            <LoadingMessage className={LOADING_OVERLAY}>
+              Carregando a imagem…
+            </LoadingMessage>
+          )}
         </div>
       )}
     </div>

@@ -126,9 +126,11 @@ export function TableFiltersHeader({
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
+            {/* Secundário: a ação de destaque da tela é a do cabeçalho */}
             <Button
               type="submit"
               size="icon"
+              variant="neutralOutline"
               title="Buscar"
               aria-label="Buscar"
               LeftIcon={IconSearch}

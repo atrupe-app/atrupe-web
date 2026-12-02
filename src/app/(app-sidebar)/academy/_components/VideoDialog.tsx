@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Hls from 'hls.js'
+import type Hls from 'hls.js'
 import {
   Dialog,
   DialogTitle,
@@ -71,27 +71,38 @@ export function HlsPlayer({
     if (!video) return
 
     let hls: Hls | null = null
+    let cancelado = false
 
-    if (Hls.isSupported()) {
-      hls = new Hls()
-      hls.loadSource(src)
-      hls.attachMedia(video)
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+    // A biblioteca de vídeo (~500 kB) só baixa quando um vídeo HLS abre;
+    // importá-la no topo pesava em toda tela com o botão de ajuda
+    const iniciar = async () => {
+      const { default: HlsLib } = await import('hls.js')
+      if (cancelado) return
+      if (HlsLib.isSupported()) {
+        hls = new HlsLib()
+        hls.loadSource(src)
+        hls.attachMedia(video)
+        hls.on(HlsLib.Events.MANIFEST_PARSED, () => {
+          if (autoPlay) {
+            video.play().catch(() => {
+              // Autoplay pode falhar devido a políticas do navegador
+            })
+          }
+        })
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        // Safari suporta HLS nativamente
+        video.src = src
         if (autoPlay) {
-          video.play().catch(() => {
-            // Autoplay pode falhar devido a políticas do navegador
-          })
+          video.play().catch(() => {})
         }
-      })
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      // Safari suporta HLS nativamente
-      video.src = src
-      if (autoPlay) {
-        video.play().catch(() => {})
       }
     }
+    iniciar().catch(() => {
+      // Sem a biblioteca o vídeo não toca, mas a tela segue funcionando
+    })
 
     return () => {
+      cancelado = true
       if (hls) {
         hls.destroy()
       }

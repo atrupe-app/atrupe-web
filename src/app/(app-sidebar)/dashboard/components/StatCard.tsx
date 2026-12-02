@@ -78,8 +78,8 @@ export function StatCard({
 
   return (
     <Card className="flex flex-col p-5">
-      <p className="text-sm font-medium text-gray-900">{title}</p>
-      <p className={cn('mt-2 text-2xl font-semibold', colors.text)}>{value}</p>
+      <p className="type-kpi-label truncate">{title}</p>
+      <p className={cn('type-kpi-value mt-2 truncate', colors.text)}>{value}</p>
       <p className="mt-1 min-h-4 text-xs text-gray">{detail}</p>
 
       <div

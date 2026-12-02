@@ -133,7 +133,12 @@ export function MeasureDefaultsDialog() {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button type="button" RightIcon={IconArrowRight} className="w-full">
+        <Button
+          type="button"
+          variant="neutralOutline"
+          RightIcon={IconArrowRight}
+          className="w-full"
+        >
           Configurar
         </Button>
       </DialogTrigger>

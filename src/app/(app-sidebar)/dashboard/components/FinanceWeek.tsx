@@ -13,6 +13,7 @@ import { getDashboardFinanceWeek } from '@/actions/dashboard'
 import { useDashboardValues } from './DashboardValuesContext'
 import { DayColumns } from './DayColumns'
 import { StatCard } from './StatCard'
+import { KpiGroupHeader } from './KpiCard'
 
 const FLOW = '/financeiro/fluxo-financeiro'
 
@@ -36,7 +37,8 @@ export function FinanceWeek() {
   const receive = data?.receivables
 
   return (
-    <div className="space-y-4">
+    <section aria-label="Contas do dia e da semana" className="space-y-4">
+      <KpiGroupHeader title="Contas do dia e da semana" />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title="A pagar hoje"
@@ -207,6 +209,6 @@ export function FinanceWeek() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </section>
   )
 }

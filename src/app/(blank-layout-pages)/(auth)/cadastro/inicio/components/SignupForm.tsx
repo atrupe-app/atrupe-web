@@ -31,6 +31,7 @@ import { useSignupStore } from '@/store/signupStore'
 // import recaptcha from '@public/temp/recaptcha-v2.jpg'
 import { MaskPhoneNumber } from '@/lib/utils'
 import { safeRedirectPath } from '@/lib/safeRedirect'
+import { SsoButtons } from '@/components/auth/SsoButtons'
 
 export function SignupForm({ redirectTo }: { redirectTo?: string }) {
   const router = useRouter()
@@ -101,6 +102,7 @@ export function SignupForm({ redirectTo }: { redirectTo?: string }) {
 
   return (
     <Form {...form}>
+      <SsoButtons divider="ou cadastre-se com e-mail" />
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-6"

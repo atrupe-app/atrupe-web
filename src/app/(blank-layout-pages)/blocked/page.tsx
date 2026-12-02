@@ -56,7 +56,7 @@ export default async function BlockedPage() {
     <div className="min-h-screen w-full flex items-center justify-center bg-gray-100 py-8 overflow-y-auto">
       <div className="w-full max-w-[1248px] flex items-center gap-10 flex-col-reverse lg:flex-row mx-auto px-4 my-auto">
         {/* Coluna da esquerda - Imagem */}
-        <div className="w-full max-w-[744px] aspect-square rounded-3xl bg-[url('/img/auth-start.png')] bg-cover relative"></div>
+        <div className="w-full max-w-[744px] aspect-square rounded-3xl bg-[url('/img/auth-hero.jpg')] bg-cover bg-[position:72%_center] relative"></div>
 
         {/* Coluna do formulário */}
         <div className="flex flex-col items-center justify-center w-full max-w-[464px] gap-10 py-4">

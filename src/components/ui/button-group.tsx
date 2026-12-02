@@ -54,7 +54,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
 ButtonGroup.displayName = 'ButtonGroup'
 
 const buttonGroupItemVariants = cva(
-  'inline-flex items-center justify-center gap-2 px-4 py-3 bg-white text-sm font-semibold transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gray-600 focus-visible:ring-offset-2 ring-offset-white focus-visible:z-10 relative disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 px-4 py-3 bg-white text-sm font-semibold transition-colors duration-normal ease-easy-ease focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gray-600 focus-visible:ring-offset-2 ring-offset-white focus-visible:z-10 relative disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {

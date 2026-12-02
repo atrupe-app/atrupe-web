@@ -409,6 +409,8 @@ interface Props {
   data: PrintQuotationType
   printOptions: PrintOptionsType
   type: 'quotation' | 'order' | 'production'
+  /** Cor da empresa que emite o documento, na faixa do cabeçalho */
+  accent?: string | null
 }
 
 // Tipo para adaptação da composição
@@ -629,7 +631,7 @@ function adaptCompositionForDisplayUtils(comp: CompositionItemType) {
   }
 }
 
-export function GeneratePdf({ data, printOptions, type }: Props) {
+export function GeneratePdf({ data, printOptions, type, accent }: Props) {
   // Adaptar itens da nova API para o formato antigo e calcular totais
   const adaptedItems = adaptNewItemsToOldFormat(data.quotationItems)
   const totals = calculateQuotationTotals(adaptedItems)
@@ -775,7 +777,7 @@ export function GeneratePdf({ data, printOptions, type }: Props) {
       <Page size="A4" style={styles.page}>
         {/* Cabeçalho - marginTop negativo cancela paddingTop da Page para colar ao topo */}
         <View style={{ marginTop: -30 }}>
-          <PdfHeader company={data.company} />
+          <PdfHeader company={data.company} accent={accent} />
         </View>
 
         <View style={styles.infoContainer}>

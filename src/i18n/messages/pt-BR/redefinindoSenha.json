@@ -1,6 +1,6 @@
 {
   "inicio": {
-    "passwordResetSuccessfully": "Senha redefinida com sucesso!",
+    "passwordReset": "Senha redefinida",
     "weReResettingYourPassword": "Estamos redefinindo sua senha."
   }
 }

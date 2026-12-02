@@ -81,7 +81,7 @@ export function NewItemDialog({ open, setOpen, rowData, editMode }: Props) {
     },
     onError: (error) => {
       console.error(error)
-      toast.error('Ocorreu um erro')
+      toast.error('Algo deu errado. Tente de novo.')
     },
   })
 

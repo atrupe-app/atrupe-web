@@ -7,6 +7,7 @@ import { CompanySettingsList } from '../components/CompanySettingsList'
 
 // Hooks
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { useSettingStatus } from '../components/useSettingStatus'
 
 // Types
 import type { CompanySettingsType } from '../components/CompanySettingsList'
@@ -26,6 +27,19 @@ const defaultPath = 'financeiro'
 
 export function FinanceSettingsClient() {
   const { hasFinancialModule, hasFeature } = usePlanFeatures()
+  // O estado de cada item, das mesmas rotas que as telas usam
+  const banks = useSettingStatus('bankAccountRoute', {
+    one: 'conta',
+    many: 'contas',
+  })
+  const chart = useSettingStatus('accountsPlanTotalsRoute', {
+    one: 'conta ativa',
+    many: 'contas ativas',
+  })
+  const fixed = useSettingStatus('fixedExpensesConfigTotalsRoute', {
+    one: 'despesa ativa',
+    many: 'despesas ativas',
+  })
 
   const settings: CompanySettingsType[] = [
     {
@@ -42,6 +56,7 @@ export function FinanceSettingsClient() {
         },
         {
           title: 'Bancos e contas',
+          status: banks,
           icon: IconBuildingBank,
           description: 'Cadastre as contas bancárias da sua empresa',
           link: `${defaultPath}/contas-bancarias`,
@@ -49,6 +64,7 @@ export function FinanceSettingsClient() {
         },
         {
           title: 'Plano de contas',
+          status: chart,
           icon: IconCoins,
           description:
             'Defina a relação de códigos e classificações para registrar as movimentações financeiras da empresa',
@@ -57,6 +73,7 @@ export function FinanceSettingsClient() {
         },
         {
           title: 'Despesas fixas',
+          status: fixed,
           icon: IconCalendarDollar,
           description:
             'Cadastre as despesas regulares de acordo com a sua recorrência',

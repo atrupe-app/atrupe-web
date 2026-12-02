@@ -12,7 +12,6 @@ import {
 import { Input } from '@/components/ui/input'
 
 // UI
-import { Button } from '@/components/ui/button'
 
 // Form
 import { useFormContext } from 'react-hook-form'
@@ -25,6 +24,7 @@ import type { Path, FieldValues } from 'react-hook-form'
 
 // Icons
 import { IconEye, IconEyeOff } from '@tabler/icons-react'
+import { ICON_SIZE } from '@/lib/icon-sizes'
 
 interface Props<T extends FieldValues>
   extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -77,7 +77,29 @@ export function FormInput<T extends FieldValues>({
               <Input
                 type={type === 'password' && showPassword ? 'text' : type}
                 startAdornment={startAdornment}
-                endAdornment={endAdornment}
+                // O olho da senha fica dentro da borda do campo, como adorno;
+                // solto por cima, com fundo branco, ele cobria a linha de baixo
+                endAdornment={
+                  type === 'password' && showPasswordToggle ? (
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label={
+                        showPassword ? 'Esconder senha' : 'Mostrar senha'
+                      }
+                      className="-mr-2 grid size-6 place-items-center rounded text-gray-500 hover:text-gray-800"
+                      tabIndex={-1}
+                    >
+                      {showPassword ? (
+                        <IconEyeOff size={ICON_SIZE.sm} aria-hidden />
+                      ) : (
+                        <IconEye size={ICON_SIZE.sm} aria-hidden />
+                      )}
+                    </button>
+                  ) : (
+                    endAdornment
+                  )
+                }
                 placeholder={label}
                 autoComplete="off"
                 {...field}
@@ -127,17 +149,6 @@ export function FormInput<T extends FieldValues>({
                 }}
               />
             </FormControl>
-            {type === 'password' && showPasswordToggle && (
-              <Button
-                type="button"
-                variant="neutralGhost"
-                size="iconSm"
-                onClick={() => setShowPassword(!showPassword)}
-                RightIcon={showPassword ? IconEyeOff : IconEye}
-                className="absolute right-2 top-5 bg-white hover:bg-white active:bg-white"
-                tabIndex={-1}
-              />
-            )}
             <FormMessage />
           </FormItem>
         )

@@ -78,7 +78,9 @@ import {
 import { createItem, deleteItemNew } from '@/actions/_cruds'
 import { removeItemLine } from '@/actions/quotation-lines'
 import { AddToItem } from './AddToItem'
+import { SectorAddBar, type AddPick } from './SectorAddBar'
 import { QuotationOutsourcedModal } from '../../components/QuotationItems/QuotationOutsourcedModal'
+import { ItemStageLines } from './ItemStageLines'
 import { CompositionReport, type ReportTarget } from './CompositionReport'
 import type { ComposedItemSummary } from '../composicao/types'
 import { draftHostOf } from '@/lib/composed-draft'
@@ -222,7 +224,12 @@ export function QuotationItems({ data }: Props) {
   // O que foi acrescentado dentro de cada item (ORC-5): vem no item, do
   // detalhe do orçamento, sem custo (ORC-7)
   const linesOf = (item: QuotationItemType) => item.lines ?? []
-  const [addingTo, setAddingTo] = useState<string | null>(null)
+  // O que está sendo acrescentado e em qual item: o clique na barra de
+  // setores (item 5) diz o modo e o setor
+  const [addingTo, setAddingTo] = useState<{
+    itemId: string
+    pick: AddPick
+  } | null>(null)
   const removeLine = (item: QuotationItemType, lineId: string, name: string) =>
     alertDialog.open({
       title: `Retirar ${name}?`,
@@ -349,14 +356,23 @@ export function QuotationItems({ data }: Props) {
               <Table>
                 <TableHeader>
                   <TableRow className="bg-gray-50">
-                    <TableHead className="min-w-[300px]">Referência</TableHead>
-                    <TableHead>Qtd. Item</TableHead>
-                    <TableHead>Detalhamento</TableHead>
-                    <TableHead>Qtd. Total</TableHead>
+                    {/* No celular (390 px) ficam a referência, com a medida e
+                        o valor embaixo, e as ações; as outras colunas voltam
+                        a partir de 640 px */}
+                    <TableHead className="sm:min-w-[300px]">
+                      Referência
+                    </TableHead>
+                    <TableHead className="max-sm:hidden">Qtd. Item</TableHead>
+                    <TableHead className="max-sm:hidden">
+                      Detalhamento
+                    </TableHead>
+                    <TableHead className="max-sm:hidden">Qtd. Total</TableHead>
                     <PermissionGate permissions={['values:values:view']}>
-                      <TableHead>Valor un.</TableHead>
-                      <TableHead>Desconto</TableHead>
-                      <TableHead>Valor final</TableHead>
+                      <TableHead className="max-sm:hidden">Valor un.</TableHead>
+                      <TableHead className="max-sm:hidden">Desconto</TableHead>
+                      <TableHead className="max-sm:hidden">
+                        Valor final
+                      </TableHead>
                     </PermissionGate>
                     <TableHead></TableHead>
                   </TableRow>
@@ -412,7 +428,7 @@ export function QuotationItems({ data }: Props) {
                             <IconChevronRight
                               size={ICON_SIZE.md}
                               className={cn(
-                                'shrink-0 text-gray transition-transform',
+                                'shrink-0 text-gray transition-transform duration-normal ease-easy-ease-max',
                                 open && 'rotate-90',
                               )}
                               aria-hidden="true"
@@ -455,16 +471,29 @@ export function QuotationItems({ data }: Props) {
                               />
                             ) : null}
                           </button>
+                          {/* No celular, o que as colunas escondidas diziam */}
+                          <p className="mt-1 pl-8 text-xs font-normal text-gray sm:hidden">
+                            {single
+                              ? generateFormattedQuantityDetails(single)
+                              : `${parts.length} partes`}
+                            <PermissionGate
+                              permissions={['values:values:view']}
+                            >
+                              <span className="block font-medium text-gray-800">
+                                {formatCurrencyToBrl(item?.finalValue)}
+                              </span>
+                            </PermissionGate>
+                          </p>
                         </TableCell>
-                        <TableCell className="py-4 text-sm text-gray">
+                        <TableCell className="py-4 text-sm text-gray max-sm:hidden">
                           {item.product?.quantity || 1}
                         </TableCell>
-                        <TableCell className="py-4 text-sm text-gray">
+                        <TableCell className="py-4 text-sm text-gray max-sm:hidden">
                           {single
                             ? generateFormattedQuantityDetails(single)
                             : `${parts.length} partes`}
                         </TableCell>
-                        <TableCell className="py-4 text-sm text-gray text-nowrap">
+                        <TableCell className="py-4 text-sm text-gray text-nowrap max-sm:hidden">
                           {single
                             ? calculateTotalQuantity(
                                 item.product.quantity,
@@ -473,7 +502,7 @@ export function QuotationItems({ data }: Props) {
                             : `${item?.product?.quantity || 1} un`}
                         </TableCell>
                         <PermissionGate permissions={['values:values:view']}>
-                          <TableCell className="py-4 text-sm text-gray">
+                          <TableCell className="py-4 text-sm text-gray max-sm:hidden">
                             {formatCurrencyToBrl(
                               single
                                 ? calculateItemDisplayUnitValue(item, single)
@@ -481,7 +510,7 @@ export function QuotationItems({ data }: Props) {
                                     (item?.product?.quantity || 1),
                             )}
                           </TableCell>
-                          <TableCell className="py-4 text-warning-600 text-nowrap">
+                          <TableCell className="py-4 text-warning-600 text-nowrap max-sm:hidden">
                             {discount > 0 && (
                               <span className="block">
                                 -{formatCurrencyToBrl(discount)}
@@ -497,7 +526,7 @@ export function QuotationItems({ data }: Props) {
                             )}
                             {!discount && !surcharge && '-'}
                           </TableCell>
-                          <TableCell className="py-4 text-sm text-gray">
+                          <TableCell className="py-4 text-sm text-gray max-sm:hidden">
                             {formatCurrencyToBrl(item?.finalValue)}
                             {addedTotal > 0 && (
                               <span className="block text-xs text-brand-700">
@@ -561,8 +590,14 @@ export function QuotationItems({ data }: Props) {
 
                       {open && (
                         <TableRow className="bg-gray-50 hover:bg-gray-50">
-                          <TableCell colSpan={8} className="px-6 pb-5 pt-0">
-                            <div className="ml-2 space-y-3 border-l-2 border-gray-200 pl-5">
+                          <TableCell
+                            colSpan={8}
+                            className="px-3 pb-5 pt-3 sm:px-6"
+                          >
+                            {/* O item abre revelando o que tem dentro, com
+                                12 px de respiro da linha do item e entre os
+                                blocos */}
+                            <div className="ml-2 animate-reveal space-y-4 border-l-2 border-gray-200 pl-5">
                               {/* As partes do item, no formato do legado:
                                     nome · dados informados · valor */}
                               <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
@@ -671,8 +706,30 @@ export function QuotationItems({ data }: Props) {
                                 ))}
                               </ul>
 
-                              {addingTo === item.id && (
+                              {/* Uma linha por etapa da composição, como no
+                                  legado (rodada de 24/11/2026, item 5) */}
+                              {/* Sem composição, o relatório volta vazio
+                                  e nada aparece */}
+                              {item.product?.originalProductId ? (
+                                <ItemStageLines
+                                  target={reportTarget(item)}
+                                  price={
+                                    (item.finalValue || 0) -
+                                    (item.linesTotal || 0)
+                                  }
+                                />
+                              ) : null}
+
+                              {addingTo?.itemId === item.id && (
                                 <AddToItem
+                                  // Outro botão da barra recomeça o acréscimo
+                                  key={JSON.stringify(addingTo.pick)}
+                                  initialMode={addingTo.pick.mode}
+                                  initialSector={
+                                    addingTo.pick.mode === 'process'
+                                      ? addingTo.pick.sector
+                                      : undefined
+                                  }
                                   quotationId={String(data?.id)}
                                   itemId={item.id}
                                   itemName={item.description}
@@ -753,34 +810,33 @@ export function QuotationItems({ data }: Props) {
                                 </p>
                               ) : null}
 
+                              {/* Acrescentar processo, item pronto ou
+                                  terceirizado dentro do item (ORC-5), com um
+                                  clique por setor, sempre à vista, como no
+                                  legado (rodada de 24/11/2026, item 5) */}
+                              <FeatureGate
+                                features={[
+                                  FEATURES.PRODUCTS.PRODUCT_COMPOSITION,
+                                ]}
+                              >
+                                <PermissionGate
+                                  permissions={['sale:quotation:edit']}
+                                >
+                                  <SectorAddBar
+                                    active={
+                                      addingTo?.itemId === item.id
+                                        ? addingTo.pick
+                                        : null
+                                    }
+                                    disabled={actionDisabled('edit', status)}
+                                    onPick={(pick) =>
+                                      setAddingTo({ itemId: item.id, pick })
+                                    }
+                                  />
+                                </PermissionGate>
+                              </FeatureGate>
+
                               <div className="flex flex-wrap gap-2">
-                                {/* Acrescentar processo, item pronto ou
-                                    terceirizado dentro do item (ORC-5) */}
-                                {addingTo !== item.id && (
-                                  <FeatureGate
-                                    features={[
-                                      FEATURES.PRODUCTS.PRODUCT_COMPOSITION,
-                                    ]}
-                                  >
-                                    <PermissionGate
-                                      permissions={['sale:quotation:edit']}
-                                    >
-                                      <Button
-                                        type="button"
-                                        size="sm"
-                                        variant="light"
-                                        LeftIcon={IconPlus}
-                                        onClick={() => setAddingTo(item.id)}
-                                        disabled={actionDisabled(
-                                          'edit',
-                                          status,
-                                        )}
-                                      >
-                                        Acrescentar a este item
-                                      </Button>
-                                    </PermissionGate>
-                                  </FeatureGate>
-                                )}
                                 <PermissionGate
                                   permissions={['sale:quotation:edit']}
                                 >
@@ -853,7 +909,7 @@ export function QuotationItems({ data }: Props) {
                     className="[&_tr:last-child]:border-b"
                   >
                     <TableRow className="border-b">
-                      <TableCell className="pl-14 py-6 text-sm font-medium">
+                      <TableCell className="py-6 text-sm font-medium sm:pl-14">
                         <div className="flex flex-wrap items-center gap-2">
                           <span>{item.name}</span>
                           {item.origin === 'MATERIAL' ? (
@@ -880,29 +936,40 @@ export function QuotationItems({ data }: Props) {
                                 .filter(Boolean)
                                 .join(' · ')}
                         </p>
+                        <p className="mt-1 text-xs font-normal text-gray sm:hidden">
+                          {item.quantity} {item.unit || 'un'}
+                          {item.width && item.height
+                            ? ` · ${formatMeasureNumber(item.width)} × ${formatMeasureNumber(item.height)} m`
+                            : ''}
+                          <PermissionGate permissions={['values:values:view']}>
+                            <span className="block font-medium text-gray-800">
+                              {formatCurrencyToBrl(item.price)}
+                            </span>
+                          </PermissionGate>
+                        </p>
                       </TableCell>
-                      <TableCell className="py-4 text-sm text-gray">
+                      <TableCell className="py-4 text-sm text-gray max-sm:hidden">
                         {item.quantity}
                       </TableCell>
-                      <TableCell className="py-4 text-sm text-gray">
+                      <TableCell className="py-4 text-sm text-gray max-sm:hidden">
                         {item.width && item.height
                           ? `${formatMeasureNumber(item.width)} × ${formatMeasureNumber(item.height)} m`
                           : '-'}
                       </TableCell>
-                      <TableCell className="py-4 text-sm text-gray text-nowrap">
+                      <TableCell className="py-4 text-sm text-gray text-nowrap max-sm:hidden">
                         {item.quantity} {item.unit || 'un'}
                       </TableCell>
                       <PermissionGate permissions={['values:values:view']}>
-                        <TableCell className="py-4 text-sm text-gray">
+                        <TableCell className="py-4 text-sm text-gray max-sm:hidden">
                           {formatCurrencyToBrl(
                             item.unitPrice ??
                               Math.round(item.price / (item.quantity || 1)),
                           )}
                         </TableCell>
-                        <TableCell className="text-warning-600 text-nowrap py-4">
+                        <TableCell className="text-warning-600 text-nowrap py-4 max-sm:hidden">
                           -
                         </TableCell>
-                        <TableCell className="py-4 text-sm text-gray">
+                        <TableCell className="py-4 text-sm text-gray max-sm:hidden">
                           {formatCurrencyToBrl(item.price)}
                         </TableCell>
                       </PermissionGate>

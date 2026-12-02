@@ -135,7 +135,7 @@ export function FiscalOnboardingModal({
     const file = e.target.files?.[0]
     if (file) {
       setCertificateFile(file)
-      toast.success('Certificado carregado com sucesso!')
+      toast.success('Certificado carregado')
     }
   }
 
@@ -214,7 +214,7 @@ export function FiscalOnboardingModal({
         if (responseData.status === 'ACTIVE') {
           setStatus('success')
           setResultMessage(responseData.message)
-          toast.success('Módulo fiscal ativado com sucesso!')
+          toast.success('Módulo fiscal ativado')
           queryClient.invalidateQueries({
             queryKey: ['fiscal-onboarding-status'],
           })

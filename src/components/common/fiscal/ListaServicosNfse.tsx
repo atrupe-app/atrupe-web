@@ -224,7 +224,7 @@ export function CodigoServicoCombobox({
             aria-hidden
             size={ICON_SIZE.md}
             className={cn(
-              'shrink-0 text-gray-400 transition-transform duration-200',
+              'shrink-0 text-gray-400 transition-transform duration-normal',
               open && 'rotate-180',
             )}
           />

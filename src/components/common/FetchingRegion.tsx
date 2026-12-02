@@ -27,7 +27,7 @@ export function FetchingRegion({
       <div
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 overflow-hidden opacity-0 transition-opacity duration-base',
+          'pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 overflow-hidden opacity-0 transition-opacity duration-fast',
           isFetching && 'opacity-100 delay-150',
         )}
       >
@@ -37,7 +37,7 @@ export function FetchingRegion({
       </div>
       <div
         className={cn(
-          'transition-opacity duration-base ease-out',
+          'transition-opacity duration-fast ease-decelerate-mid',
           isFetching && 'pointer-events-none opacity-60 delay-150',
         )}
       >
