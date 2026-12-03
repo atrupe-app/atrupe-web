@@ -8,7 +8,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 // Components
-import { ActionButton } from '@/components/common/ActionButton'
 import { TableSkeleton } from '@/components/common/TableSkeleton'
 import { TablePagination } from '@/components/common/TablePagination'
 import { FilteredDataEmpty } from '@/components/common/TableEmptyState'
@@ -32,8 +31,15 @@ import {
   TableHeader,
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
-import { TooltipProvider } from '@/components/ui/tooltip'
+import { Button } from '@/components/ui/button'
 import { CardFooter, CardContent } from '@/components/ui/card'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 
 // Types
 import { SearchParamsType } from '@/types/coreTypes'
@@ -70,6 +76,8 @@ import {
   IconKey,
   IconMapPin,
   IconArrowsExchange,
+  IconDotsVertical,
+  IconEye,
 } from '@tabler/icons-react'
 
 export type { AccountItem } from '../types'
@@ -114,6 +122,13 @@ export function Data({ searchParams, searchDescription }: Props) {
 
   const accounts: AccountItem[] = data?.data || []
   const hasData = accounts.length
+
+  // Abre o diálogo da ação escolhida no menu com a conta da linha.
+  const openWith =
+    (item: AccountItem, setOpen: (value: boolean) => void) => () => {
+      setRowData(item)
+      setOpen(true)
+    }
 
   return (
     <>
@@ -265,87 +280,96 @@ export function Data({ searchParams, searchDescription }: Props) {
                       </Badge>
                     ) : null}
                   </TableCell>
-                  {/* Ações */}
-                  <TableCell>
-                    <div className="flex justify-end gap-1">
-                      <TooltipProvider>
-                        <ActionButton
-                          Icon={IconPencil}
-                          tooltip="Editar"
-                          onClick={() => {
-                            setRowData(item)
-                            setIsEditDialogOpen(true)
-                          }}
-                        />
-                        <ActionButton
-                          Icon={IconSettings}
-                          tooltip="Configurações"
-                          onClick={() => {
-                            setRowData(item)
-                            setIsChangeStatusDialogOpen(true)
-                          }}
-                        />
-                        <ActionButton
-                          Icon={IconStack2}
-                          tooltip="Recursos da conta"
-                          onClick={() => {
-                            setRowData(item)
-                            setIsModulesDialogOpen(true)
-                          }}
-                        />
-                        <ActionButton
-                          Icon={IconArrowsExchange}
-                          tooltip="Trocar plano"
-                          onClick={() => {
-                            setRowData(item)
-                            setIsChangePlanDialogOpen(true)
-                          }}
-                        />
-                        <ActionButton
-                          Icon={IconRefresh}
-                          tooltip="Verificar Asaas"
-                          onClick={() => {
-                            setRowData(item)
-                            setIsSyncDialogOpen(true)
-                          }}
-                        />
-                        <ActionButton
-                          Icon={IconMapPin}
-                          tooltip="Endereço Asaas"
-                          onClick={() => {
-                            setRowData(item)
-                            setIsSyncAddressDialogOpen(true)
-                          }}
-                        />
-                        <ActionButton
-                          Icon={IconKey}
-                          tooltip="Redefinir senha"
-                          onClick={() => {
-                            setRowData(item)
-                            setIsResetPasswordDialogOpen(true)
-                          }}
-                          disabled={!item.userId}
-                        />
-                        <ActionButton
-                          Icon={IconHistory}
-                          tooltip="Histórico"
-                          onClick={() => {
-                            setRowData(item)
-                            setIsHistoryDialogOpen(true)
-                          }}
-                        />
-                        {currentStatus !== 'ativas' && (
-                          <ActionButton
-                            Icon={IconTrash}
-                            tooltip="Excluir conta"
-                            onClick={() => {
-                              setRowData(item)
-                              setIsDeleteDialogOpen(true)
-                            }}
+                  {/* Ações: num menu, para a linha não carregar nove ícones */}
+                  <TableCell className="text-right">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="iconSm"
+                          aria-label={`Ações da conta ${item.companyName}`}
+                        >
+                          <IconDotsVertical
+                            size={18}
+                            className="text-gray-500"
                           />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-56">
+                        <DropdownMenuItem asChild>
+                          <Link
+                            href={`/admin/clientes/gerenciar-contas/${item.id}`}
+                          >
+                            <IconEye className="h-4 w-4" />
+                            <span>Ver detalhes</span>
+                          </Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          onClick={openWith(item, setIsEditDialogOpen)}
+                        >
+                          <IconPencil className="h-4 w-4" />
+                          <span>Editar</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={openWith(item, setIsChangeStatusDialogOpen)}
+                        >
+                          <IconSettings className="h-4 w-4" />
+                          <span>Configurações</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={openWith(item, setIsModulesDialogOpen)}
+                        >
+                          <IconStack2 className="h-4 w-4" />
+                          <span>Recursos da conta</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={openWith(item, setIsChangePlanDialogOpen)}
+                        >
+                          <IconArrowsExchange className="h-4 w-4" />
+                          <span>Trocar plano</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          onClick={openWith(item, setIsSyncDialogOpen)}
+                        >
+                          <IconRefresh className="h-4 w-4" />
+                          <span>Verificar Asaas</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={openWith(item, setIsSyncAddressDialogOpen)}
+                        >
+                          <IconMapPin className="h-4 w-4" />
+                          <span>Endereço Asaas</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          disabled={!item.userId}
+                          onClick={openWith(item, setIsResetPasswordDialogOpen)}
+                        >
+                          <IconKey className="h-4 w-4" />
+                          <span>Redefinir senha</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={openWith(item, setIsHistoryDialogOpen)}
+                        >
+                          <IconHistory className="h-4 w-4" />
+                          <span>Histórico</span>
+                        </DropdownMenuItem>
+                        {currentStatus !== 'ativas' && (
+                          <>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                              className="text-error-600 focus:bg-error-50 focus:text-error-600"
+                              onClick={openWith(item, setIsDeleteDialogOpen)}
+                            >
+                              <IconTrash className="h-4 w-4" />
+                              <span>Excluir conta</span>
+                            </DropdownMenuItem>
+                          </>
                         )}
-                      </TooltipProvider>
-                    </div>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </TableCell>
                 </TableRow>
               ))}
