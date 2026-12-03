@@ -1,7 +1,9 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
+import { useSession } from 'next-auth/react'
 import { getItem } from '@/actions/_cruds'
+import { guardarNaAba, useGuardadoNaAba } from '@/lib/guardado-na-aba'
 
 interface FiscalOnboardingStatus {
   status:
@@ -16,15 +18,27 @@ interface FiscalOnboardingStatus {
   errorMessage?: string
 }
 
+const PRAZO = 1000 * 60 * 5 // 5 minutos
+const QUERY_KEY = ['fiscal-onboarding-status']
+
 export function useFiscalOnboardingStatus() {
+  const { data: session } = useSession()
+  const dono =
+    session?.user?.employeeId &&
+    `${session.user.employeeId}:${session.company?.id}`
+  // Guardado na aba (B2): a página carregada de novo não pede outra vez
+  const pronto = useGuardadoNaAba(QUERY_KEY, 'situacao-fiscal', dono, PRAZO)
+
   const { data: queryData, isLoading } = useQuery({
-    queryKey: ['fiscal-onboarding-status'],
+    queryKey: QUERY_KEY,
     queryFn: async () => {
       const result = await getItem({ route: '/fiscal/onboarding/status' })
       if (!result.success) throw new Error('Failed to fetch status')
+      if (dono) guardarNaAba('situacao-fiscal', dono, result.data)
       return result.data as FiscalOnboardingStatus
     },
-    staleTime: 1000 * 60 * 5, // 5 minutes
+    enabled: pronto,
+    staleTime: PRAZO,
     retry: false, // Don't retry if it fails
     refetchOnWindowFocus: false,
   })

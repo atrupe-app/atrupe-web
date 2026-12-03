@@ -5,6 +5,7 @@ import { signOut } from 'next-auth/react'
 
 import Loading from '@/app/loading'
 import { channelFromParam } from '@/config/channels'
+import { limparGuardadosDaAba } from '@/lib/guardado-na-aba'
 
 /**
  * Sai pela rota do NextAuth (/api/auth/signout), num fetch comum. Com server
@@ -27,6 +28,8 @@ export default function Logout() {
         ? `/login?versao=${channel}`
         : '/login'
 
+    // O que a aba guardou da conta (funcionário, novidades) sai com ela
+    limparGuardadosDaAba()
     signOut({ redirect: false })
       .catch(() => null)
       .finally(() => window.location.replace(target))

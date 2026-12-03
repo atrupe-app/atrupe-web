@@ -4,8 +4,10 @@
 // do painel e a página Novidades. Rotas /release-notes da API.
 
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useSession } from 'next-auth/react'
 
 import { createItemNew, getItem } from '@/actions/_cruds'
+import { guardarNaAba, useGuardadoNaAba } from '@/lib/guardado-na-aba'
 
 export type ReleaseItemKind = 'NEW' | 'IMPROVEMENT' | 'FIX'
 
@@ -31,17 +33,34 @@ export type ReleaseSummary = {
 export const RELEASE_SUMMARY_KEY = ['release-notes', 'summary']
 export const RELEASE_LIST_KEY = ['release-notes', 'list']
 
+const PRAZO_DO_RESUMO = 10 * 60 * 1000
+
 /** Quantas não vistas e a atualização a anunciar no painel. */
 export function useReleaseSummary() {
+  const { data: session } = useSession()
+  const dono =
+    session?.user?.employeeId &&
+    `${session.user.employeeId}:${session.company?.id}`
+  // Guardado na aba (B2): a página carregada de novo não pede outra vez
+  const pronto = useGuardadoNaAba(
+    RELEASE_SUMMARY_KEY,
+    'novidades',
+    dono,
+    PRAZO_DO_RESUMO,
+  )
+
   return useQuery({
     queryKey: RELEASE_SUMMARY_KEY,
     queryFn: async () => {
       const res = await getItem({ route: '/release-notes/summary' })
-      return res.success ? (res.data as ReleaseSummary) : null
+      const summary = res.success ? (res.data as ReleaseSummary) : null
+      if (summary && dono) guardarNaAba('novidades', dono, summary)
+      return summary
     },
+    enabled: pronto,
     // A novidade sai quando o Super Admin publica: confere a cada 10 min
-    staleTime: 10 * 60 * 1000,
-    refetchInterval: 10 * 60 * 1000,
+    staleTime: PRAZO_DO_RESUMO,
+    refetchInterval: PRAZO_DO_RESUMO,
   })
 }
 

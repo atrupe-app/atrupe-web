@@ -1,6 +1,7 @@
 import { getDataOld } from '@/actions/_cruds'
 import { useQuery } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
+import { guardarNaAba, useGuardadoNaAba } from '@/lib/guardado-na-aba'
 import type {
   EmployeeType,
   ListEmployeeDataType,
@@ -35,15 +36,25 @@ async function fetchCurrentEmployee(
   }
 }
 
+const PRAZO = 5 * 60 * 1000 // 5 minutos
+
 export function useCurrentEmployee() {
   const { data: session } = useSession()
   const employeeId = session?.user?.employeeId
+  const dono = employeeId && `${employeeId}:${session?.company?.id}`
+  const queryKey = ['current-employee', employeeId]
+  // Guardado na aba (B2): a página carregada de novo não pede outra vez
+  const pronto = useGuardadoNaAba(queryKey, 'funcionario', dono, PRAZO)
 
   const { data, isError, isLoading } = useQuery({
-    queryKey: ['current-employee', employeeId],
-    queryFn: () => fetchCurrentEmployee(employeeId || ''),
-    enabled: !!employeeId,
-    staleTime: 5 * 60 * 1000, // 5 minutos
+    queryKey,
+    queryFn: async () => {
+      const employee = await fetchCurrentEmployee(employeeId || '')
+      if (employee && dono) guardarNaAba('funcionario', dono, employee)
+      return employee
+    },
+    enabled: !!employeeId && pronto,
+    staleTime: PRAZO,
   })
 
   return { data, isError, isLoading }
