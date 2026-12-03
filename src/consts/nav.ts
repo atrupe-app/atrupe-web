@@ -29,6 +29,7 @@ import {
   IconTargetArrow,
   IconListSearch,
   IconDatabaseImport,
+  IconHistory,
   IconSparkles,
   IconLayoutGrid,
   IconUserDollar,
@@ -727,6 +728,12 @@ export const adminMainNavigation: MainNavigationType[] = [
         icon: IconPhoto,
         title: 'Tela de entrada',
         path: '/admin/sistema/tela-de-entrada',
+      },
+      // O registro do que cada Super Admin faz (§B, 03/12/2026)
+      {
+        icon: IconHistory,
+        title: 'Registro do Super Admin',
+        path: '/admin/sistema/registro',
       },
       {
         icon: IconTicket,

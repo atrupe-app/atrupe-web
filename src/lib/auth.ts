@@ -69,6 +69,8 @@ interface LoginResponse {
   employeeId: string
   isAdmin: boolean
   isSystemAdmin: boolean
+  /** O nível do Super Admin: Dono ou Equipe (03/12/2026) */
+  systemRole?: 'OWNER' | 'STAFF'
   access_token: string
   sessionId: string
   permissions: string[]
@@ -102,6 +104,7 @@ declare module 'next-auth' {
       employeeId: string
       isAdmin: boolean | undefined
       isSystemAdmin: boolean | undefined
+      systemRole?: 'OWNER' | 'STAFF' | null
     }
     company: {
       id: string
@@ -182,6 +185,7 @@ export const {
             employeeId: authData.employeeId,
             isAdmin: authData.isAdmin,
             isSystemAdmin: authData.isSystemAdmin,
+            systemRole: authData.systemRole ?? null,
             companyId: company?.id ?? null,
             companyLogo: company?.logo ?? null,
             companyLogoDark: company?.logoDark ?? null,
@@ -415,6 +419,7 @@ export const {
           employeeId: token.employeeId || '',
           isAdmin: token.isAdmin,
           isSystemAdmin: token.isSystemAdmin,
+          systemRole: token.systemRole ?? null,
           permissions: token.permissions || [],
         },
         company: {
