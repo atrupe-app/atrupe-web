@@ -211,16 +211,22 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
         ref={headerRef}
         className="flex items-center justify-between px-4 py-3 bg-white border-b lg:hidden relative z-50"
       >
+        {/* O logo leva à página inicial e, com o menu aberto, também o fecha
+            (antes a página mudava por trás do menu aberto). Fica na margem
+            da página, alinhado ao título e aos cartões, com 44 px de toque */}
         <Link
           href={userIsSystemAdmin ? SYSTEM_HOME_PAGE : HOME_PAGE}
-          className="relative"
+          aria-label={userIsSystemAdmin ? 'Dashboard' : 'Painel'}
+          onClick={() => setOpen(false)}
+          className="relative flex min-h-11 min-w-11 items-center rounded ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1"
         >
           <Image
             src={companyFavicon || favicon}
             alt="Logo da empresa"
+            aria-hidden
             width={38}
             height={38}
-            className="object-contain ml-8"
+            className="object-contain"
           />
           {/* No beta, a etiqueta flutua no canto do ícone */}
           {IS_BETA_APP && <BetaTag />}
@@ -240,6 +246,8 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
             variant="neutralGhost"
             size="iconMd"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={open}
+            aria-controls="menu-celular"
             className={cn(className, 'bg-transparent')}
             onClick={() => setOpen(!open)}
             RightIcon={open ? IconX : IconMenu2}
@@ -249,6 +257,7 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
 
       {/* Full screen menu - slides behind header with clip animation */}
       <div
+        id="menu-celular"
         style={
           open
             ? { top: menuTop, maxHeight: `calc(100vh - ${menuTop}px)` }
