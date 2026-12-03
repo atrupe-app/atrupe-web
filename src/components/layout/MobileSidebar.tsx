@@ -20,6 +20,7 @@ import { Dialog } from '@/components/ui/dialog'
 
 // Components
 import { Avatar } from '../AvatarComponent'
+import { BetaTag } from '@/components/common/BetaTag'
 import { MyProfileDialog } from './MyProfile'
 import { ThemeToggleGroup } from './ThemeToggleGroup'
 import { THEME_SWITCHER } from './theme-options'
@@ -29,6 +30,7 @@ import favicon from '@public/logo/logo.png'
 
 // Consts
 import { HOME_PAGE, SYSTEM_HOME_PAGE } from '@/middleware'
+import { IS_BETA_APP } from '@/config/channels'
 import { getMainNavigation, userRoleObj } from '@/consts/nav'
 
 // Icons
@@ -209,7 +211,10 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
         ref={headerRef}
         className="flex items-center justify-between px-4 py-3 bg-white border-b lg:hidden relative z-50"
       >
-        <Link href={userIsSystemAdmin ? SYSTEM_HOME_PAGE : HOME_PAGE}>
+        <Link
+          href={userIsSystemAdmin ? SYSTEM_HOME_PAGE : HOME_PAGE}
+          className="relative"
+        >
           <Image
             src={companyFavicon || favicon}
             alt="Logo da empresa"
@@ -217,6 +222,8 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
             height={38}
             className="object-contain ml-8"
           />
+          {/* No beta, a etiqueta flutua no canto do ícone */}
+          {IS_BETA_APP && <BetaTag />}
         </Link>
         <div className="flex gap-1">
           {/* <Button

@@ -1,8 +1,12 @@
 // Next
 import Image from 'next/image'
 
+// Components
+import { BetaTag } from '@/components/common/BetaTag'
+
 // Lib
 import { cn } from '@/lib/utils'
+import { IS_BETA_APP } from '@/config/channels'
 
 // Logos
 import logo from '@public/logo/logo.png'
@@ -19,6 +23,19 @@ interface Props {
 }
 
 export function Logo(props: Props) {
+  // Nas telas do beta, a etiqueta "beta" flutua sobre o logo (plano de
+  // 02/12/2026). Fora dele, o logo sai como sempre, sem o invólucro.
+  if (!IS_BETA_APP || props.hidden) return <LogoImage {...props} />
+
+  return (
+    <span className="relative inline-flex">
+      <LogoImage {...props} />
+      <BetaTag />
+    </span>
+  )
+}
+
+function LogoImage(props: Props) {
   const { text, light, width = 154, hidden, className } = props
 
   // Sem `light` informado, o logo acompanha o tema: versão de letras escuras no

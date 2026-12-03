@@ -22,6 +22,8 @@ import { ClientHistoryDialog } from '../ClientHistoryDialog'
 import { SyncAsaasDialog } from '../SyncAsaasDialog'
 import { SyncAddressDialog } from '../SyncAddressDialog'
 import { ResetPasswordDialog } from '../ResetPasswordDialog'
+import { BetaDialog } from '../BetaDialog'
+import { BetaTag } from '@/components/common/BetaTag'
 
 // UI
 import {
@@ -50,10 +52,11 @@ import type { AccountItem } from '../types'
 
 // Actions
 import { getData } from '@/actions/_cruds'
+import { fetchBetaCompanies } from '@/actions/betaChannel'
 
 // Libs
 import { cn, formatCurrencyToBrl, maskCpfCnpj } from '@/lib/utils'
-import { formatToCalendarDate } from '@/lib/formatDate'
+import { formatToCalendarDate, formatToLocaleDateTime } from '@/lib/formatDate'
 import {
   additionalUsersLabel,
   billingLabel,
@@ -75,6 +78,7 @@ import {
   IconMapPin,
   IconArrowsExchange,
   IconGift,
+  IconFlask,
 } from '@tabler/icons-react'
 import { Icon, ICON_SIZE, ICON_STROKE } from '@/components/ui/icon'
 import { ICONE } from '@/consts/icones'
@@ -109,6 +113,10 @@ export function Data({ searchParams, searchDescription }: Props) {
   const [isSyncAddressDialogOpen, setIsSyncAddressDialogOpen] = useState(false)
   const [isResetPasswordDialogOpen, setIsResetPasswordDialogOpen] =
     useState(false)
+  const [isBetaDialogOpen, setIsBetaDialogOpen] = useState(false)
+  // O sentido fica guardado ao abrir: a lista relida depois de salvar não
+  // troca o texto do diálogo enquanto ele fecha.
+  const [betaTurningOn, setBetaTurningOn] = useState(true)
 
   // Lista corrida: o agrupamento por data desfazia a ordenação escolhida.
   const filters = { ...searchParams, groupBy: 'none' }
@@ -124,6 +132,23 @@ export function Data({ searchParams, searchDescription }: Props) {
 
   const accounts: AccountItem[] = data?.data || []
   const hasData = accounts.length
+
+  // As empresas no beta (plano de 02/12/2026): a etiqueta sobre o logo e o
+  // item do menu. Sem a lista, o item fica desligado.
+  const { data: betaData } = useQuery({
+    queryKey: ['beta-channel', 'list'],
+    queryFn: () => fetchBetaCompanies(),
+  })
+  const beta = betaData?.success ? betaData.data : null
+  const betaSince = new Map(
+    (beta?.companies ?? []).map((entry) => [entry.companyId, entry.since]),
+  )
+
+  const openBetaDialog = (item: AccountItem) => () => {
+    setRowData(item)
+    setBetaTurningOn(!betaSince.has(item.id))
+    setIsBetaDialogOpen(true)
+  }
 
   // Abre o diálogo da ação escolhida no menu com a conta da linha.
   const openWith =
@@ -159,24 +184,32 @@ export function Data({ searchParams, searchDescription }: Props) {
                       {/* Conta */}
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <div className="relative w-12 h-12 rounded-md overflow-hidden flex-shrink-0 bg-gray-100">
-                            {item.avatar ? (
-                              <Image
-                                src={item.avatar}
-                                alt={item.companyName || 'Avatar'}
-                                fill
-                                className="object-cover p-1"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center bg-gray-200">
-                                <IconBuildingStore
-                                  aria-hidden
-                                  size={ICON_SIZE.lg}
-                                  stroke={ICON_STROKE.lg}
-                                  className="text-gray-400"
+                          {/* A etiqueta fica fora da caixa do logo, que corta o que passa da borda */}
+                          <div className="relative flex-shrink-0">
+                            <div className="relative w-12 h-12 rounded-md overflow-hidden bg-gray-100">
+                              {item.avatar ? (
+                                <Image
+                                  src={item.avatar}
+                                  alt={item.companyName || 'Avatar'}
+                                  fill
+                                  className="object-cover p-1"
                                 />
-                              </div>
-                            )}
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center bg-gray-200">
+                                  <IconBuildingStore
+                                    aria-hidden
+                                    size={ICON_SIZE.lg}
+                                    stroke={ICON_STROKE.lg}
+                                    className="text-gray-400"
+                                  />
+                                </div>
+                              )}
+                            </div>
+                            {betaSince.has(item.id) ? (
+                              <BetaTag
+                                title={`No beta desde ${formatToLocaleDateTime(betaSince.get(item.id) ?? '')}`}
+                              />
+                            ) : null}
                           </div>
                           <div>
                             <Link
@@ -356,6 +389,20 @@ export function Data({ searchParams, searchDescription }: Props) {
                               <Icon icon={IconGift} size="md" />
                               <span>Plano manual, sem cobrança</span>
                             </DropdownMenuItem>
+                            <DropdownMenuItem
+                              disabled={
+                                !beta ||
+                                (!betaSince.has(item.id) && !beta.betaOpen)
+                              }
+                              onClick={openBetaDialog(item)}
+                            >
+                              <Icon icon={IconFlask} size="md" />
+                              <span>
+                                {betaSince.has(item.id)
+                                  ? 'Desligar o beta'
+                                  : 'Ligar o beta'}
+                              </span>
+                            </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
                               onClick={openWith(item, setIsSyncDialogOpen)}
@@ -492,6 +539,14 @@ export function Data({ searchParams, searchDescription }: Props) {
         open={isResetPasswordDialogOpen}
         setOpen={setIsResetPasswordDialogOpen}
         rowData={rowData}
+      />
+
+      <BetaDialog
+        open={isBetaDialogOpen}
+        setOpen={setIsBetaDialogOpen}
+        companyId={rowData?.id ?? null}
+        companyName={rowData?.companyName}
+        turningOn={betaTurningOn}
       />
     </>
   )

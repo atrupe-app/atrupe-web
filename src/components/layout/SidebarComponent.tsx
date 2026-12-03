@@ -26,6 +26,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 // Components
 import { Avatar } from '../AvatarComponent'
 import { UserDropdown } from './UserDropdown'
+import { BetaTag } from '@/components/common/BetaTag'
 
 // Assets
 import favicon from '@public/logo/logo.png'
@@ -34,6 +35,7 @@ import logoLight from '@public/logo/logo-text-light.png'
 
 // Libs
 import { cn, getFirstAndLastName } from '@/lib/utils'
+import { IS_BETA_APP } from '@/config/channels'
 import { openNavGroupPath } from './navAccess'
 import { useNavItemAccess } from './useNavItemAccess'
 
@@ -172,31 +174,42 @@ export function SidebarComponent(props: Props) {
                 href={userIsSystemAdmin ? SYSTEM_HOME_PAGE : HOME_PAGE}
                 className="flex items-center"
               >
-                <Image
-                  src={companyLogo || logo}
-                  alt="logo empresa"
-                  width={124}
-                  height={30}
-                  className={cn(
-                    'min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
-                    collapsed ? '-ml-44 opacity-0' : 'ml-0',
-                    // No tema escuro troca para a versão de letras claras
-                    // (da empresa ou da Atrupe), quando ela existe
-                    !!darkLogo && 'dark:hidden',
-                  )}
-                />
-                {!!darkLogo && (
+                {/* O invólucro só ancora a etiqueta do beta no canto do logo */}
+                <span className="relative flex items-center">
                   <Image
-                    src={darkLogo}
+                    src={companyLogo || logo}
                     alt="logo empresa"
                     width={124}
                     height={30}
                     className={cn(
-                      'hidden dark:block min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
+                      'min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
                       collapsed ? '-ml-44 opacity-0' : 'ml-0',
+                      // No tema escuro troca para a versão de letras claras
+                      // (da empresa ou da Atrupe), quando ela existe
+                      !!darkLogo && 'dark:hidden',
                     )}
                   />
-                )}
+                  {!!darkLogo && (
+                    <Image
+                      src={darkLogo}
+                      alt="logo empresa"
+                      width={124}
+                      height={30}
+                      className={cn(
+                        'hidden dark:block min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
+                        collapsed ? '-ml-44 opacity-0' : 'ml-0',
+                      )}
+                    />
+                  )}
+                  {IS_BETA_APP && (
+                    <BetaTag
+                      className={cn(
+                        'transition-opacity ease-decelerate-mid duration-gentle',
+                        collapsed && 'opacity-0',
+                      )}
+                    />
+                  )}
+                </span>
                 <Image
                   src={companyFavicon || favicon}
                   alt="logo empresa"
@@ -212,6 +225,18 @@ export function SidebarComponent(props: Props) {
                   )}
                 />
               </Link>
+              {/* Recolhido: a etiqueta do beta no canto do ícone, que some
+                  com ele quando o mouse passa */}
+              {IS_BETA_APP && (
+                <BetaTag
+                  className={cn(
+                    'left-1/2 right-auto top-1/2 ml-1.5 -mt-6 transition-opacity ease-decelerate-mid duration-gentle',
+                    collapsed
+                      ? 'group-hover/header:opacity-0 group-has-[:focus-visible]/header:opacity-0'
+                      : 'opacity-0',
+                  )}
+                />
+              )}
               <Tooltip delayDuration={300}>
                 <TooltipTrigger asChild>
                   <Button
