@@ -1,8 +1,9 @@
 /**
- * As duas versões do Atrupe (plano de 02/12/2026): a de sempre e a beta, que
- * é a versão nova liberada a empresas escolhidas, sobre o mesmo banco da
- * produção. A API recusa a empresa que está na versão errada com 409 e um
- * código que diz para onde ela vai; o front a leva para lá.
+ * Os dois endereços do Atrupe (plano de 02/12/2026): o de sempre e o do beta,
+ * onde empresas escolhidas experimentam os novos recursos e melhorias antes da
+ * publicação para todos, sobre o mesmo banco da produção. A API recusa a
+ * empresa que entrou pelo endereço errado com 409 e um código que diz para
+ * onde ela vai; o front a leva para lá.
  *
  * Os endereços vêm daqui, e não da resposta da API, para o front nunca seguir
  * um endereço que chegou de fora.
@@ -15,6 +16,19 @@ export const BETA_APP_URL =
 
 export const STABLE_APP_URL =
   process.env.NEXT_PUBLIC_STABLE_APP_URL || 'https://app.atrupe.com.br'
+
+/** O endereço sem o protocolo e sem a barra final, como o usuário o lê. */
+export function hostOf(url: string): string {
+  return url.replace(/^https?:\/\//, '').replace(/\/+$/, '')
+}
+
+/**
+ * Este build é o do beta: o deploy-beta.yml põe o endereço do beta em
+ * NEXT_PUBLIC_APP_URL. Mostra a etiqueta "beta" sobre o logo.
+ */
+export const IS_BETA_APP =
+  !!process.env.NEXT_PUBLIC_APP_URL &&
+  hostOf(process.env.NEXT_PUBLIC_APP_URL) === hostOf(BETA_APP_URL)
 
 /** O destino pelo código da API (`WRONG_CHANNEL_*`), ou null. */
 export function channelFromCode(code: unknown): Channel | null {
@@ -33,12 +47,12 @@ export function channelUrl(channel: Channel): string {
 }
 
 export const CHANNEL_MESSAGE: Record<Channel, string> = {
-  beta: 'Sua empresa está usando a versão beta do Atrupe. Entre por ela para continuar.',
+  beta: 'Sua empresa está no beta do Atrupe e experimenta os novos recursos antes da publicação para todos. Para continuar, entre pelo endereço do beta.',
   estavel:
-    'Sua empresa usa a versão de sempre do Atrupe. Entre por ela para continuar.',
+    'Sua empresa não está no beta. Para continuar, entre pelo endereço de sempre do Atrupe.',
 }
 
 export const CHANNEL_BUTTON: Record<Channel, string> = {
-  beta: 'Entrar na versão beta',
-  estavel: 'Entrar na versão de sempre',
+  beta: 'Entrar no beta',
+  estavel: 'Entrar pelo endereço de sempre',
 }
