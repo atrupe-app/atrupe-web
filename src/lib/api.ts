@@ -4,6 +4,7 @@ import axios, { AxiosError } from 'axios'
 // Libs
 import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
+import { channelFromCode } from '@/config/channels'
 
 const apiUrl = process.env.API_URL
 
@@ -122,6 +123,16 @@ export default async function apiInstance() {
           status: error.response?.status + ' - ' + error.response?.statusText,
           message,
         })
+      }
+
+      // A empresa passou para a outra versão do Atrupe (a beta ou a de
+      // sempre): a sessão acaba aqui e o login aponta a versão certa.
+      const channel =
+        error.response?.status === 409
+          ? channelFromCode(error.response?.data?.userMessage?.code)
+          : null
+      if (channel) {
+        redirect(`/logout?versao=${channel}`)
       }
 
       // Verificar se deve encerrar a sessão

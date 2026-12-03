@@ -11,6 +11,7 @@ import { ClientHistoryDialog } from '../../components/ClientHistoryDialog'
 import { SyncAsaasDialog } from '../../components/SyncAsaasDialog'
 import { ResetDataDialog } from '../../components/ResetDataDialog'
 import { DataResets } from './DataResets'
+import { BetaVersion } from './BetaVersion'
 
 // UI
 import { Badge } from '@/components/ui/badge'
@@ -515,6 +516,8 @@ export function AccountDetails({ companyId }: { companyId: string }) {
               </p>
             )}
           </Section>
+
+          <BetaVersion companyId={companyId} />
 
           <DataResets companyId={companyId} />
         </>

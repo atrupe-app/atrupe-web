@@ -195,7 +195,14 @@ export function PayrollStructure() {
     })
 
   const sectors = useMemo(() => {
-    const names = Array.from(new Set(employees.map((item) => item.sectorName)))
+    // Colaborador sem setor vem com o nome vazio e não vira opção do filtro
+    const names = Array.from(
+      new Set(
+        employees
+          .map((item) => item.sectorName)
+          .filter((name): name is string => Boolean(name)),
+      ),
+    )
 
     return [
       { value: TODOS, label: 'Todos os setores' },
