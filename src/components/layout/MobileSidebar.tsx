@@ -265,9 +265,11 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
         }
         className={cn(
           'fixed inset-x-0 bottom-0 bg-white z-40 lg:hidden flex flex-col transition-opacity duration-slow ease-easy-ease',
+          // Fechado, o menu sai também do Tab e do leitor de tela (invisible):
+          // só transparente, o teclado ainda passava pelos itens escondidos
           open
             ? 'opacity-100'
-            : 'opacity-0 max-h-0 overflow-hidden pointer-events-none',
+            : 'invisible opacity-0 max-h-0 overflow-hidden pointer-events-none',
         )}
       >
         {/* User info */}
