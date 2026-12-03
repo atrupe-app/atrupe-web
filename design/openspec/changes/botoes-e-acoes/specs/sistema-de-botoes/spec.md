@@ -67,10 +67,13 @@ sistema; o pressionado SHALL ser mais escuro que o hover.
 Todo botão só-ícone SHALL ter `aria-label` e uma dica (tooltip) com o mesmo
 texto; `title` nativo SHALL NOT ser usado em botões.
 
-#### Scenario: Botão de recolher a barra lateral
+#### Scenario: Botão de expandir a barra recolhida
 
-- **WHEN** o usuário foca o botão de recolher a barra lateral
-- **THEN** o leitor de tela lê "Recolher menu" e uma dica aparece
+- **WHEN** a barra lateral está recolhida e o usuário foca o botão de
+  expandir, que mostra só o ícone
+- **THEN** o leitor de tela lê "Expandir menu" e uma dica com o mesmo texto
+  aparece; com a barra aberta o botão mostra o texto "Recolher menu" e não
+  repete a dica
 
 #### Scenario: Auditoria por rota
 
