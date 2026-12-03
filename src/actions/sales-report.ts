@@ -1,247 +1,72 @@
-'use server'
+// As leituras do Relatório de vendas vão pela rota GET /api/leitura no
+// navegador, para saírem juntas (B1, 03/12/2026, ver lib/leitura-pela-rota.ts).
 
-import apiInstance from '@/lib/api'
-import type {
-  SalesSummary,
-  SalesBreakEven,
-  SalesEvolutionResponse,
-  ApprovedRejectedData,
-  OriginChartData,
-  TopProductData,
-  TopClientData,
-  SalesTableData,
-  SalesOrderBy,
-  SalesPeriodBy,
-  LossesByReasonData,
-  ConversionData,
-  InactiveClientsData,
-} from '@/app/(app-sidebar)/relatorios/vendas/types'
+import { pelaRota } from '@/lib/leitura-pela-rota'
+import * as servidor from './sales-report-servidor'
 
-interface SalesReportFilters {
-  sellerId?: string
-  originId?: string
-  clientId?: string
-  serieId?: string
-  // A empresa (CNPJ) da conta (LL-1)
-  subCompanyId?: string
-  startDate?: string
-  endDate?: string
-  groupBy?: 'none' | 'client' | 'seller'
-  orderBy?: SalesOrderBy
-  periodBy?: SalesPeriodBy
-  page?: number
-  limit?: number
-}
+export const getSalesReportSummary = pelaRota(
+  'vendas.getSalesReportSummary',
+  servidor.getSalesReportSummary,
+)
 
-const BASE_ROUTE = '/report/sales'
+export const getSalesBreakEven = pelaRota(
+  'vendas.getSalesBreakEven',
+  servidor.getSalesBreakEven,
+)
 
-export async function getSalesReportSummary(
-  filters?: SalesReportFilters,
-): Promise<SalesSummary | null> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/summary`, { params: filters })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching sales summary:', error)
-    return null
-  }
-}
+export const getSalesEvolution = pelaRota(
+  'vendas.getSalesEvolution',
+  servidor.getSalesEvolution,
+)
 
-/** O ponto de equilíbrio da empresa: só o período vale (PRO). */
-export async function getSalesBreakEven(filters: {
-  startDate?: string
-  endDate?: string
-}): Promise<SalesBreakEven | null> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/break-even`, { params: filters })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching sales break-even:', error)
-    return null
-  }
-}
+export const getApprovedRejected = pelaRota(
+  'vendas.getApprovedRejected',
+  servidor.getApprovedRejected,
+)
 
-export async function getSalesEvolution(
-  filters?: SalesReportFilters,
-): Promise<SalesEvolutionResponse> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/evolution`, { params: filters })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching sales evolution:', error)
-    return { mode: 'daily', data: [], yearlyData: [] }
-  }
-}
+export const getQuotationsOrigin = pelaRota(
+  'vendas.getQuotationsOrigin',
+  servidor.getQuotationsOrigin,
+)
 
-export async function getApprovedRejected(
-  filters?: SalesReportFilters,
-): Promise<ApprovedRejectedData[]> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/approved-rejected`, {
-      params: filters,
-    })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching approved/rejected:', error)
-    return []
-  }
-}
+export const getLossesByReason = pelaRota(
+  'vendas.getLossesByReason',
+  servidor.getLossesByReason,
+)
 
-export async function getQuotationsOrigin(
-  filters?: SalesReportFilters,
-): Promise<OriginChartData[]> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/quotations-origin`, {
-      params: filters,
-    })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching quotations origin:', error)
-    return []
-  }
-}
+export const getConversion = pelaRota(
+  'vendas.getConversion',
+  servidor.getConversion,
+)
 
-// Perdas por motivo (CRM fase 1): rejeições e cancelamentos do período
-export async function getLossesByReason(
-  filters?: SalesReportFilters,
-): Promise<LossesByReasonData> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/losses-by-reason`, {
-      params: filters,
-    })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching losses by reason:', error)
-    return { rejections: [], cancellations: [] }
-  }
-}
+export const getInactiveClients = pelaRota(
+  'vendas.getInactiveClients',
+  servidor.getInactiveClients,
+)
 
-// Conversão por origem e por vendedor (CRM-6)
-export async function getConversion(
-  filters?: SalesReportFilters,
-): Promise<ConversionData> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/conversion`, { params: filters })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching conversion:', error)
-    return { byOrigin: [], bySeller: [] }
-  }
-}
+export const getOrdersOrigin = pelaRota(
+  'vendas.getOrdersOrigin',
+  servidor.getOrdersOrigin,
+)
 
-// Clientes sem compra há N dias (CRM-4)
-export async function getInactiveClients(
-  days: number,
-): Promise<InactiveClientsData> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/inactive-clients`, {
-      params: { days },
-    })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching inactive clients:', error)
-    return { days, clients: [] }
-  }
-}
+export const getTopProducts = pelaRota(
+  'vendas.getTopProducts',
+  servidor.getTopProducts,
+)
 
-export async function getOrdersOrigin(
-  filters?: SalesReportFilters,
-): Promise<OriginChartData[]> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/orders-origin`, {
-      params: filters,
-    })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching orders origin:', error)
-    return []
-  }
-}
+export const getTopClients = pelaRota(
+  'vendas.getTopClients',
+  servidor.getTopClients,
+)
 
-export async function getTopProducts(
-  filters?: SalesReportFilters,
-): Promise<TopProductData[]> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/top-products`, {
-      params: filters,
-    })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching top products:', error)
-    return []
-  }
-}
+export const getSalesTableData = pelaRota(
+  'vendas.getSalesTableData',
+  servidor.getSalesTableData,
+)
 
-export async function getTopClients(
-  filters?: SalesReportFilters,
-): Promise<TopClientData[]> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/top-clients`, { params: filters })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching top clients:', error)
-    return []
-  }
-}
+export const getSalesPermissions = pelaRota(
+  'vendas.getSalesPermissions',
+  servidor.getSalesPermissions,
+)
 
-type SalesTableDataWithPagination = SalesTableData & {
-  pagination: {
-    page: number
-    totalPages: number
-    totalRecords: number
-  }
-}
-
-export async function getSalesTableData(
-  filters?: SalesReportFilters,
-): Promise<SalesTableDataWithPagination> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/table`, { params: filters })
-    return res.data
-  } catch (error) {
-    console.error('Error fetching sales table:', error)
-    return {
-      grouped: false,
-      records: [],
-      totalCount: 0,
-      totalValue: 0,
-      pagination: { page: 1, totalPages: 1, totalRecords: 0 },
-    }
-  }
-}
-
-export async function getSalesPermissions(): Promise<{
-  canSeeOtherSellers: boolean
-}> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get(`${BASE_ROUTE}/permissions`)
-    return res.data
-  } catch (error) {
-    console.error('Error fetching sales permissions:', error)
-    return { canSeeOtherSellers: false }
-  }
-}
-
-export async function getSellers(): Promise<{ id: string; name: string }[]> {
-  const api = await apiInstance()
-  try {
-    const res = await api.get('/sellers')
-    return res.data
-  } catch (error) {
-    console.error('Error fetching sellers:', error)
-    return []
-  }
-}
+export const getSellers = pelaRota('vendas.getSellers', servidor.getSellers)

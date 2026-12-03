@@ -23650,5 +23650,13 @@
   "9b1cc0eb9e": {
     "es": "· reconocida por el valor y la fecha; confirme para dar de baja",
     "en": "· recognized by amount and date; confirm to settle"
+  },
+  "2c0ea4d957": {
+    "es": "Lectura no válida.",
+    "en": "Invalid read."
+  },
+  "fe62375266": {
+    "es": "No fue posible cargar los datos.",
+    "en": "Could not load the data."
   }
 }
