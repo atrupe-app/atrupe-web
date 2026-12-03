@@ -1,6 +1,8 @@
 'use client'
 
 import * as XLSX from 'xlsx'
+import { buildSignatureRows } from '@/lib/export-excel'
+import type { ExportSignature } from '@/lib/export-signature'
 import type { CommissionPdfData } from '../../pdf-types'
 import { formatCurrencyToBrl } from '@/lib/utils'
 import {
@@ -12,6 +14,7 @@ import {
 export function generateCommissionExcel(
   data: CommissionPdfData,
   mode: CommissionMode,
+  signature?: ExportSignature,
 ) {
   const groupCommission = (group: CommissionPdfData['groups'][0]) =>
     group.records.reduce((sum, r) => sum + commissionOf(r, mode), 0)
@@ -70,6 +73,8 @@ export function generateCommissionExcel(
     data.groups.reduce((sum, group) => sum + groupCommission(group), 0),
   ])
 
+  // SEG-3: a identificação no rodapé, como nas planilhas das listas
+  rows.push(...buildSignatureRows(signature))
   const ws = XLSX.utils.aoa_to_sheet(rows)
 
   // Set column widths

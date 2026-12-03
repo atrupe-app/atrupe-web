@@ -20,6 +20,7 @@ import { getProxiedImageUrl } from '@/lib/image-proxy'
 
 // Components
 import { PdfHeader } from '@/components/common/PdfHeader'
+import { PdfFooter } from '@/components/common/PdfFooter'
 
 const styles = StyleSheet.create({
   page: {
@@ -277,15 +278,8 @@ export function ReceiptPdf({ data, showSignature = true }: Props) {
             </View>
           </View>
         </View>
-
-        {/* Número da Página */}
-        <Text
-          style={styles.pageNumber}
-          fixed
-          render={({ pageNumber, totalPages }) =>
-            `Página ${pageNumber} de ${totalPages}`
-          }
-        />
+        {/* O recibo vai ao cliente: só a data (SEG-3) */}
+        <PdfFooter generatedAt={new Date()} />
       </Page>
     </Document>
   )

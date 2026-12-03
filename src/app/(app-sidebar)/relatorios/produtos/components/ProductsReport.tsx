@@ -1,5 +1,6 @@
 'use client'
 
+import { PermissionGate } from '@/components/common/PermissionGate'
 import { useMemo } from 'react'
 
 // Components
@@ -43,7 +44,11 @@ export function ProductsReport({ searchParams }: SearchParamsType) {
     <div className="space-y-5">
       <Topbar
         title="Relatório de produtos"
-        primaryCta={<ProductsReportPrintButton />}
+        primaryCta={
+          <PermissionGate permissions={['reports:sales:edit']}>
+            <ProductsReportPrintButton />
+          </PermissionGate>
+        }
       />
 
       {/* Filters */}

@@ -4,6 +4,8 @@ import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer'
 
 // Components
 import { PdfHeader } from '@/components/common/PdfHeader'
+import { PdfFooter } from '@/components/common/PdfFooter'
+import type { ExportSignature } from '@/lib/export-signature'
 
 // Types
 import type { ProductsReportPdfData } from '../../pdf-types'
@@ -108,10 +110,12 @@ const styles = StyleSheet.create({
 })
 
 interface Props {
+  /** A identificação de quem gerou, no rodapé (SEG-3) */
+  exportSignature?: ExportSignature
   data: ProductsReportPdfData
 }
 
-export function ProductsReportPdf({ data }: Props) {
+export function ProductsReportPdf({ data, exportSignature }: Props) {
   const renderProduct = (product: ProductSold) => (
     <View
       key={`${product.productId ?? product.name}-${product.unit}`}
@@ -187,14 +191,7 @@ export function ProductsReportPdf({ data }: Props) {
             </View>
           </View>
         </View>
-
-        <Text
-          style={styles.pageNumber}
-          fixed
-          render={({ pageNumber, totalPages }) =>
-            `Página ${pageNumber} de ${totalPages}`
-          }
-        />
+        <PdfFooter signature={exportSignature} />
       </Page>
     </Document>
   )

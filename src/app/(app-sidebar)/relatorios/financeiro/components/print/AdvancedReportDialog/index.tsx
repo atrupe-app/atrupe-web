@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useExportSignature } from '@/hooks/useExportSignature'
 // EC-3: o @react-pdf/renderer não entra no topo do arquivo. Os componentes
 // dele chegam como undefined na renderização do servidor e derrubam a página
 // com "Element type is invalid". Biblioteca e documento são carregados dentro
@@ -75,6 +76,8 @@ const periodTypeOptions = [
 ]
 
 export function AdvancedReportDialog({ activeTab }: Props) {
+  // SEG-3: a identificação de quem gerou, no rodapé
+  const getSignature = useExportSignature()
   const [open, setOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
@@ -142,12 +145,15 @@ export function AdvancedReportDialog({ activeTab }: Props) {
         ])
 
         const blob = await pdf(
-          <FinancialReportPdf data={reportData} />,
+          <FinancialReportPdf
+            data={reportData}
+            exportSignature={getSignature()}
+          />,
         ).toBlob()
         const url = URL.createObjectURL(blob)
         window.open(url, '_blank')
       } else {
-        generateFinancialExcel(reportData)
+        generateFinancialExcel(reportData, getSignature())
       }
 
       setOpen(false)

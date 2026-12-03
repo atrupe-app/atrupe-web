@@ -4,6 +4,8 @@ import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer'
 
 // Components
 import { PdfHeader } from '@/components/common/PdfHeader'
+import { PdfFooter } from '@/components/common/PdfFooter'
+import type { ExportSignature } from '@/lib/export-signature'
 
 // Types
 import type { SectorReportPdfData, SectorPdfSector } from '../../pdf-types'
@@ -102,10 +104,12 @@ const styles = StyleSheet.create({
 })
 
 interface Props {
+  /** A identificação de quem gerou, no rodapé (SEG-3) */
+  exportSignature?: ExportSignature
   data: SectorReportPdfData
 }
 
-export function SectorReportPdf({ data }: Props) {
+export function SectorReportPdf({ data, exportSignature }: Props) {
   const renderSector = (sector: SectorPdfSector) => (
     <View key={sector.id} style={styles.tableRow} wrap={false}>
       <View style={styles.colSector}>
@@ -156,15 +160,7 @@ export function SectorReportPdf({ data }: Props) {
             </View>
           </View>
         </View>
-
-        {/* Page Number */}
-        <Text
-          style={styles.pageNumber}
-          fixed
-          render={({ pageNumber, totalPages }) =>
-            `Página ${pageNumber} de ${totalPages}`
-          }
-        />
+        <PdfFooter signature={exportSignature} />
       </Page>
     </Document>
   )

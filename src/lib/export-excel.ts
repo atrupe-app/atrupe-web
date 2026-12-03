@@ -1,3 +1,8 @@
+import {
+  formatExportSignature,
+  type ExportSignature,
+} from '@/lib/export-signature'
+
 export type ExportFormat = 'xlsx' | 'csv'
 
 export type ExportCellValue =
@@ -29,12 +34,9 @@ export interface ExportColumn<T> {
 // SEG-3: todo arquivo exportado sai identificado com a conta, o usuário e a
 // data. É o que dá rastro quando uma base sai da empresa — sem isso, uma
 // planilha de clientes ou de custos circula sem dizer de onde veio nem quem a
-// tirou. Preenchido pelo ExportDataButton, por onde toda exportação passa
-export interface ExportSignature {
-  company: string
-  user: string
-  date: Date
-}
+// tirou. Preenchido pelo ExportDataButton (listas) e pelos geradores dos
+// relatórios; o texto fica em lib/export-signature.ts, o mesmo dos PDFs
+export type { ExportSignature }
 
 export interface ExportSheetConfig<T> {
   columns: ExportColumn<T>[]
@@ -192,21 +194,9 @@ function getColumnValue<T>(row: T, column: ExportColumn<T>, index: number) {
 // A identificação vai no rodapé, depois de uma linha em branco: assim a
 // tabela continua sendo lida normalmente por quem abre a planilha, e por
 // qualquer coisa que a processe, sem deslocar o cabeçalho
-function buildSignatureRows(signature?: ExportSignature) {
+export function buildSignatureRows(signature?: ExportSignature) {
   if (!signature) return []
-
-  const quando = signature.date.toLocaleString('pt-BR', {
-    dateStyle: 'short',
-    timeStyle: 'short',
-  })
-
-  return [
-    [],
-    // O superadmin exporta sem empresa: sai a marca (PO, 14/10/2026)
-    [
-      `Exportado de ${signature.company?.trim() || 'Atrupe'} por ${signature.user} em ${quando}`,
-    ],
-  ]
+  return [[], [formatExportSignature(signature)]]
 }
 
 export function buildExportRows<T>({

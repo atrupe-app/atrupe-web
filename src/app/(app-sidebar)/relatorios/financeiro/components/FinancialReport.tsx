@@ -1,5 +1,6 @@
 'use client'
 
+import { PermissionGate } from '@/components/common/PermissionGate'
 import { useState } from 'react'
 
 import { useSearchParams } from 'next/navigation'
@@ -42,8 +43,16 @@ export function FinancialReport({ searchParams }: SearchParamsType) {
     <div className="space-y-4">
       <Topbar
         title="Financeiro"
-        primaryCta={<AdvancedReportDialog activeTab={activeTab} />}
-        secondaryCta={<FinancialReportPrintButton />}
+        primaryCta={
+          <PermissionGate permissions={['reports:financial:edit']}>
+            <AdvancedReportDialog activeTab={activeTab} />
+          </PermissionGate>
+        }
+        secondaryCta={
+          <PermissionGate permissions={['reports:financial:edit']}>
+            <FinancialReportPrintButton />
+          </PermissionGate>
+        }
       />
 
       {/* Tabs */}

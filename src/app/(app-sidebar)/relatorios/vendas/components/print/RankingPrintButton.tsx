@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useExportSignature } from '@/hooks/useExportSignature'
 // EC-3: o @react-pdf/renderer não entra no topo do arquivo. Os componentes
 // dele chegam como undefined na renderização do servidor e derrubam a página
 // com "Element type is invalid". Biblioteca e documento são carregados dentro
@@ -50,6 +51,8 @@ export function RankingPrintButton({
   nameLabel,
   items,
 }: RankingPrintButtonProps) {
+  // SEG-3: a identificação de quem gerou, no rodapé
+  const getSignature = useExportSignature()
   const [isLoading, setIsLoading] = useState(false)
   const searchParams = useSearchParams()
 
@@ -88,6 +91,7 @@ export function RankingPrintButton({
 
       const blob = await pdf(
         <RankingReportPdf
+          exportSignature={getSignature()}
           company={reportData?.company}
           title={title}
           nameLabel={nameLabel}

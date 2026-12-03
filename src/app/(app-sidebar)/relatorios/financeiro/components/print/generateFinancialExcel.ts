@@ -1,6 +1,8 @@
 'use client'
 
 import * as XLSX from 'xlsx'
+import { buildSignatureRows } from '@/lib/export-excel'
+import type { ExportSignature } from '@/lib/export-signature'
 import type { FinancialPdfData } from '../../pdf-types'
 import { formatCurrencyToBrl } from '@/lib/utils'
 
@@ -11,7 +13,10 @@ const STATUS_LABELS: Record<string, string> = {
   overdue: 'Vencidas',
 }
 
-export function generateFinancialExcel(data: FinancialPdfData) {
+export function generateFinancialExcel(
+  data: FinancialPdfData,
+  signature?: ExportSignature,
+) {
   const isReceitas = data.tab !== 'despesas'
   const rows: (string | number)[][] = []
 
@@ -45,6 +50,8 @@ export function generateFinancialExcel(data: FinancialPdfData) {
   // Total row
   rows.push(['TOTAL', '', '', '', data.totalValue, data.totalPercentage])
 
+  // SEG-3: a identificação no rodapé, como nas planilhas das listas
+  rows.push(...buildSignatureRows(signature))
   const ws = XLSX.utils.aoa_to_sheet(rows)
 
   // Set column widths

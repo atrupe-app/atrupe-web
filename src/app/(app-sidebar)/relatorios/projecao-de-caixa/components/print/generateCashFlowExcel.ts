@@ -1,10 +1,15 @@
 'use client'
 
 import * as XLSX from 'xlsx'
+import { buildSignatureRows } from '@/lib/export-excel'
+import type { ExportSignature } from '@/lib/export-signature'
 import type { CashFlowPdfData } from '../../pdf-types'
 import { formatCurrencyToBrl } from '@/lib/utils'
 
-export function generateCashFlowExcel(data: CashFlowPdfData) {
+export function generateCashFlowExcel(
+  data: CashFlowPdfData,
+  signature?: ExportSignature,
+) {
   const rows: (string | number)[][] = []
 
   // Header row
@@ -33,6 +38,8 @@ export function generateCashFlowExcel(data: CashFlowPdfData) {
   rows.push(['Despesas Previstas', '', '', '', data.totalExpenses, ''])
   rows.push(['Saldo Previsto', '', '', '', data.totalBalance, ''])
 
+  // SEG-3: a identificação no rodapé, como nas planilhas das listas
+  rows.push(...buildSignatureRows(signature))
   const ws = XLSX.utils.aoa_to_sheet(rows)
 
   // Set column widths

@@ -37,6 +37,7 @@ import type { PrintQuotationType } from '@/types/print/quotation'
 
 // Components
 import { PdfHeader } from '@/components/common/PdfHeader'
+import { formatGeneratedAt } from '@/lib/export-signature'
 import { PreviewText } from './PreviewText'
 
 // Icons
@@ -1987,6 +1988,8 @@ export function GeneratePdf({ data, printOptions, type, accent }: Props) {
         {/* Rodapé */}
         <View style={styles.footer} fixed>
           <Text style={styles.footerText}>{data.company?.name}</Text>
+          {/* Vai ao cliente: só a data (SEG-3, 03/12/2026) */}
+          <Text style={styles.footerText}>{formatGeneratedAt()}</Text>
           <Text
             style={styles.footerText}
             render={({ pageNumber }) =>

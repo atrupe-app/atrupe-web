@@ -19,6 +19,7 @@
  */
 
 // React
+import { PermissionGate } from '@/components/common/PermissionGate'
 import { useEffect, useMemo, useState } from 'react'
 
 // UI
@@ -228,11 +229,13 @@ export function RankingBarChart({
       <CardHeader className="flex-row items-center justify-between">
         <CardTitle>{title}</CardTitle>
         <div className={cn('flex items-center gap-1', hideActions && 'hidden')}>
-          <RankingPrintButton
-            title={title}
-            nameLabel={nameLabel}
-            items={items}
-          />
+          <PermissionGate permissions={['reports:sales:edit']}>
+            <RankingPrintButton
+              title={title}
+              nameLabel={nameLabel}
+              items={items}
+            />
+          </PermissionGate>
           <Button
             type="button"
             size="icon"

@@ -4,6 +4,8 @@ import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer'
 
 // Components
 import { PdfHeader } from '@/components/common/PdfHeader'
+import { PdfFooter } from '@/components/common/PdfFooter'
+import type { ExportSignature } from '@/lib/export-signature'
 
 // Types
 import type {
@@ -139,11 +141,17 @@ const styles = StyleSheet.create({
 })
 
 interface Props {
+  /** A identificação de quem gerou, no rodapé (SEG-3) */
+  exportSignature?: ExportSignature
   data: SalesReportPdfData
   groupBy?: 'none' | 'client' | 'seller'
 }
 
-export function SalesReportPdf({ data, groupBy = 'client' }: Props) {
+export function SalesReportPdf({
+  data,
+  groupBy = 'client',
+  exportSignature,
+}: Props) {
   const renderRecord = (record: SalesReportPdfRecord) => (
     <View key={record.id} style={styles.tableRow} wrap={false}>
       <View style={styles.colOs}>
@@ -261,15 +269,7 @@ export function SalesReportPdf({ data, groupBy = 'client' }: Props) {
           {/* Groups */}
           {data.groups.map(renderGroup)}
         </View>
-
-        {/* Page Number */}
-        <Text
-          style={styles.pageNumber}
-          fixed
-          render={({ pageNumber, totalPages }) =>
-            `Página ${pageNumber} de ${totalPages}`
-          }
-        />
+        <PdfFooter signature={exportSignature} />
       </Page>
     </Document>
   )

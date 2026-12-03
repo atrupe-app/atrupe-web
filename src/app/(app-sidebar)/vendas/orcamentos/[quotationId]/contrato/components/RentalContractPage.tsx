@@ -8,6 +8,7 @@
 // itens e só a locação (Maicol, 28/11/2026). Imprimir usa a impressão do
 // navegador, que também salva em PDF.
 
+import { PrintSignature } from '@/components/common/PrintSignature'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { IconArrowLeft, IconPrinter } from '@tabler/icons-react'
@@ -141,6 +142,8 @@ export function RentalContractPage({ quotationId }: { quotationId: string }) {
               rentalOnly={scope === 'RENTAL' && hasOthers}
               number={number}
             />
+            {/* O contrato vai ao cliente: só a data (SEG-3) */}
+            <PrintSignature modo="data" />
           </div>
         </div>
       </div>

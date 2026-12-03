@@ -1,6 +1,8 @@
 'use client'
 
 import * as XLSX from 'xlsx'
+import { buildSignatureRows } from '@/lib/export-excel'
+import type { ExportSignature } from '@/lib/export-signature'
 import type { ProductsReportPdfData } from '../../pdf-types'
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { formatUnit } from '../../utils'
@@ -8,7 +10,10 @@ import { formatUnit } from '../../utils'
 // Coluna de valor (índice base 0), formatada como texto no fim
 const VALUE_COL = 3
 
-export function generateProductsExcel(data: ProductsReportPdfData) {
+export function generateProductsExcel(
+  data: ProductsReportPdfData,
+  signature?: ExportSignature,
+) {
   const rows: (string | number)[][] = []
 
   rows.push([`Período: ${data.period.start} a ${data.period.end}`, '', '', ''])
@@ -26,6 +31,8 @@ export function generateProductsExcel(data: ProductsReportPdfData) {
 
   rows.push(['TOTAL DOS PRODUTOS NO PERÍODO', '', '', data.totalValue])
 
+  // SEG-3: a identificação no rodapé, como nas planilhas das listas
+  rows.push(...buildSignatureRows(signature))
   const ws = XLSX.utils.aoa_to_sheet(rows)
 
   ws['!cols'] = [

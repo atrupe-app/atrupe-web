@@ -2,6 +2,7 @@
 
 // React
 import { useState } from 'react'
+import { useExportSignature } from '@/hooks/useExportSignature'
 
 // UI
 import {
@@ -72,6 +73,8 @@ interface Props {
 }
 
 export function PayrollItems({ data }: Props) {
+  // SEG-3: a identificação de quem gerou, no rodapé
+  const getSignature = useExportSignature()
   const [openDialog, setOpenDialog] = useState('')
   const [rowData, setRowData] = useState<PayrollItemType>()
   const [isAdvance, setIsAdvance] = useState(false)
@@ -99,7 +102,11 @@ export function PayrollItems({ data }: Props) {
       ])
 
       const blob = await pdf(
-        <PayrollPdf data={pdfData} type="advance" />,
+        <PayrollPdf
+          data={pdfData}
+          type="advance"
+          exportSignature={getSignature()}
+        />,
       ).toBlob()
 
       const url = URL.createObjectURL(blob)

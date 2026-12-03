@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useExportSignature } from '@/hooks/useExportSignature'
 import { useSearchParams } from 'next/navigation'
 // EC-3: o @react-pdf/renderer não entra no topo do arquivo. Os componentes
 // dele chegam como undefined na renderização do servidor e derrubam a página
@@ -41,6 +42,8 @@ function getFilters(searchParams: URLSearchParams) {
 }
 
 export function DfcReportPrintButton() {
+  // SEG-3: a identificação de quem gerou, no rodapé
+  const getSignature = useExportSignature()
   const searchParams = useSearchParams()
   const [isLoading, setIsLoading] = useState(false)
 
@@ -54,7 +57,9 @@ export function DfcReportPrintButton() {
         import('./DfcReportPdf'),
       ])
 
-      const blob = await pdf(<DfcReportPdf data={data} />).toBlob()
+      const blob = await pdf(
+        <DfcReportPdf data={data} exportSignature={getSignature()} />,
+      ).toBlob()
       const url = URL.createObjectURL(blob)
       window.open(url, '_blank')
     } catch (error) {
@@ -69,7 +74,7 @@ export function DfcReportPrintButton() {
       setIsLoading(true)
       const filters = getFilters(searchParams)
       const data: DfcReportPdfData = await getDfcReportPdfData(filters)
-      generateDfcExcel(data)
+      generateDfcExcel(data, getSignature())
     } catch (error) {
       toast.error(`Erro ao gerar Excel: ${error}`)
     } finally {

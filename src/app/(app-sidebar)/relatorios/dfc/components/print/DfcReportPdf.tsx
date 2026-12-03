@@ -4,6 +4,8 @@ import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer'
 
 // Components
 import { PdfHeader } from '@/components/common/PdfHeader'
+import { PdfFooter } from '@/components/common/PdfFooter'
+import type { ExportSignature } from '@/lib/export-signature'
 
 // Types
 import type { DfcReportPdfData, DfcPdfTableRow } from '../../pdf-types'
@@ -12,10 +14,12 @@ import type { DfcReportPdfData, DfcPdfTableRow } from '../../pdf-types'
 import { formatCurrencyToBrl } from '@/lib/utils'
 
 interface Props {
+  /** A identificação de quem gerou, no rodapé (SEG-3) */
+  exportSignature?: ExportSignature
   data: DfcReportPdfData
 }
 
-export function DfcReportPdf({ data }: Props) {
+export function DfcReportPdf({ data, exportSignature }: Props) {
   const { table, summary } = data
   const columnCount = table.headers.length
   const categoryWidth = '35%'
@@ -231,15 +235,7 @@ export function DfcReportPdf({ data }: Props) {
           {/* Table Rows */}
           {table.rows.map(renderRow)}
         </View>
-
-        {/* Page Number */}
-        <Text
-          style={styles.pageNumber}
-          fixed
-          render={({ pageNumber, totalPages }) =>
-            `Página ${pageNumber} de ${totalPages}`
-          }
-        />
+        <PdfFooter signature={exportSignature} />
       </Page>
     </Document>
   )

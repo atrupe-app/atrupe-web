@@ -20,6 +20,8 @@ import { numberToWords } from '@/lib/numberToWords'
 
 // Components
 import { PdfHeader } from '@/components/common/PdfHeader'
+import { PdfFooter } from '@/components/common/PdfFooter'
+import type { ExportSignature } from '@/lib/export-signature'
 
 // Lib
 import { getProxiedImageUrl } from '@/lib/image-proxy'
@@ -243,6 +245,8 @@ const styles = StyleSheet.create({
 })
 
 interface Props {
+  /** A identificação de quem gerou, no rodapé (SEG-3) */
+  exportSignature?: ExportSignature
   data: PayrollPdfType
   type?: 'payroll' | 'advance'
   showSignature?: boolean
@@ -250,6 +254,7 @@ interface Props {
 
 export function PayrollPdf({
   data,
+  exportSignature,
   type = 'payroll',
   showSignature = true,
 }: Props) {
@@ -430,15 +435,7 @@ export function PayrollPdf({
           {/* Linha divisória - apenas para folha de pagamento */}
           {!isAdvance && <View style={styles.divider} />}
         </View>
-
-        {/* Número da Página */}
-        <Text
-          style={styles.pageNumber}
-          fixed
-          render={({ pageNumber, totalPages }) =>
-            `Página ${pageNumber} de ${totalPages}`
-          }
-        />
+        <PdfFooter signature={exportSignature} />
       </Page>
     </Document>
   )

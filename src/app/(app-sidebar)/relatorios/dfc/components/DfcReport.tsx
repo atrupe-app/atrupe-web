@@ -1,5 +1,6 @@
 'use client'
 
+import { PermissionGate } from '@/components/common/PermissionGate'
 import { useMemo } from 'react'
 
 // Components
@@ -40,7 +41,14 @@ export function DfcReport({ searchParams }: SearchParamsType) {
 
   return (
     <div className="space-y-4">
-      <Topbar title="Relatório DFC" primaryCta={<DfcReportPrintButton />} />
+      <Topbar
+        title="Relatório DFC"
+        primaryCta={
+          <PermissionGate permissions={['reports:dfc:edit']}>
+            <DfcReportPrintButton />
+          </PermissionGate>
+        }
+      />
       <FiltersBar searchParams={searchParams} />
       <SummaryCards searchParams={effectiveSearchParams} />
       <ChartsSection searchParams={effectiveSearchParams} />

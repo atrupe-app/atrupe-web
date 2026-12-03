@@ -4,6 +4,8 @@ import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer'
 
 // Components
 import { PdfHeader } from '@/components/common/PdfHeader'
+import { PdfFooter } from '@/components/common/PdfFooter'
+import type { ExportSignature } from '@/lib/export-signature'
 
 // Types
 import type { CashFlowPdfData, CashFlowPdfRecord } from '../../pdf-types'
@@ -146,10 +148,12 @@ const styles = StyleSheet.create({
 })
 
 interface Props {
+  /** A identificação de quem gerou, no rodapé (SEG-3) */
+  exportSignature?: ExportSignature
   data: CashFlowPdfData
 }
 
-export function CashFlowReportPdf({ data }: Props) {
+export function CashFlowReportPdf({ data, exportSignature }: Props) {
   const renderRecord = (record: CashFlowPdfRecord) => (
     <View key={record.id} style={styles.tableRow} wrap={false}>
       <View style={styles.colDescription}>
@@ -252,15 +256,7 @@ export function CashFlowReportPdf({ data }: Props) {
             </View>
           ))}
         </View>
-
-        {/* Page Number */}
-        <Text
-          style={styles.pageNumber}
-          fixed
-          render={({ pageNumber, totalPages }) =>
-            `Página ${pageNumber} de ${totalPages}`
-          }
-        />
+        <PdfFooter signature={exportSignature} />
       </Page>
     </Document>
   )

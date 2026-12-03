@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useExportSignature } from '@/hooks/useExportSignature'
 // EC-3: o @react-pdf/renderer não entra no topo do arquivo. Os componentes
 // dele chegam como undefined na renderização do servidor e derrubam a página
 // com "Element type is invalid". Biblioteca e documento são carregados dentro
@@ -38,6 +39,8 @@ import type { SalesOrderBy, SalesPeriodBy } from '../../types'
 import { generateSalesExcel } from './generateSalesExcel'
 
 export function SalesReportPrintButton() {
+  // SEG-3: a identificação de quem gerou, no rodapé
+  const getSignature = useExportSignature()
   const [isLoading, setIsLoading] = useState(false)
   const searchParams = useSearchParams()
 
@@ -87,7 +90,11 @@ export function SalesReportPrintButton() {
       ])
 
       const blob = await pdf(
-        <SalesReportPdf data={pdfData} groupBy={filters.groupBy} />,
+        <SalesReportPdf
+          data={pdfData}
+          groupBy={filters.groupBy}
+          exportSignature={getSignature()}
+        />,
       ).toBlob()
       const url = URL.createObjectURL(blob)
       window.open(url, '_blank')
@@ -109,7 +116,7 @@ export function SalesReportPrintButton() {
         throw new Error('Não deu para carregar. Tente de novo.')
       }
 
-      generateSalesExcel(data, filters.groupBy)
+      generateSalesExcel(data, filters.groupBy, getSignature())
     } catch (error) {
       console.error('Erro ao gerar Excel:', error)
       toast.error('Não deu para gerar o Excel. Tente de novo.')

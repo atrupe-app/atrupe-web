@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useExportSignature } from '@/hooks/useExportSignature'
 import { toast } from 'sonner'
 import { useSearchParams } from 'next/navigation'
 
@@ -33,6 +34,8 @@ import {
 import { generateProductsExcel } from './generateProductsExcel'
 
 export function ProductsReportPrintButton() {
+  // SEG-3: a identificação de quem gerou, no rodapé
+  const getSignature = useExportSignature()
   const [isLoading, setIsLoading] = useState(false)
   const searchParams = useSearchParams()
 
@@ -73,7 +76,9 @@ export function ProductsReportPrintButton() {
         import('@react-pdf/renderer'),
         import('./ProductsReportPdf'),
       ])
-      const blob = await pdf(<ProductsReportPdf data={pdfData} />).toBlob()
+      const blob = await pdf(
+        <ProductsReportPdf data={pdfData} exportSignature={getSignature()} />,
+      ).toBlob()
       const url = URL.createObjectURL(blob)
       window.open(url, '_blank')
     } catch (error) {
@@ -93,7 +98,7 @@ export function ProductsReportPrintButton() {
         throw new Error('Não deu para carregar. Tente de novo.')
       }
 
-      generateProductsExcel(data)
+      generateProductsExcel(data, getSignature())
     } catch (error) {
       console.error('Erro ao gerar Excel:', error)
       toast.error('Não deu para gerar o Excel. Tente de novo.')

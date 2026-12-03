@@ -1,4 +1,5 @@
 // Components
+import { PermissionGate } from '@/components/common/PermissionGate'
 import { Topbar } from '@/components/common/Topbar'
 import { FiltersBar } from './FiltersBar'
 import { SummaryCards } from './SummaryCards'
@@ -35,7 +36,11 @@ export function CashFlowReport({ searchParams }: SearchParamsType) {
     <div className="space-y-5">
       <Topbar
         title="Projeção de caixa"
-        primaryCta={<CashFlowReportPrintButton />}
+        primaryCta={
+          <PermissionGate permissions={['reports:financial:edit']}>
+            <CashFlowReportPrintButton />
+          </PermissionGate>
+        }
       />
 
       {/* Filters */}

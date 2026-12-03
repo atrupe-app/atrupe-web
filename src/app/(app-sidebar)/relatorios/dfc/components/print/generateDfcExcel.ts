@@ -1,7 +1,12 @@
 import * as XLSX from 'xlsx'
+import { buildSignatureRows } from '@/lib/export-excel'
+import type { ExportSignature } from '@/lib/export-signature'
 import type { DfcReportPdfData, DfcPdfTableRow } from '../../pdf-types'
 
-export function generateDfcExcel(data: DfcReportPdfData) {
+export function generateDfcExcel(
+  data: DfcReportPdfData,
+  signature?: ExportSignature,
+) {
   const { table, summary } = data
   const rows: (string | number)[][] = []
 
@@ -23,6 +28,8 @@ export function generateDfcExcel(data: DfcReportPdfData) {
   rows.push(['Despesas Totais', summary.totalExpenses])
   rows.push(['Fluxo de Caixa Final', summary.finalCashFlow])
 
+  // SEG-3: a identificação no rodapé, como nas planilhas das listas
+  rows.push(...buildSignatureRows(signature))
   const ws = XLSX.utils.aoa_to_sheet(rows)
 
   // Column widths

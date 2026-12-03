@@ -1,10 +1,15 @@
 'use client'
 
 import * as XLSX from 'xlsx'
+import { buildSignatureRows } from '@/lib/export-excel'
+import type { ExportSignature } from '@/lib/export-signature'
 import type { SectorReportPdfData } from '../../pdf-types'
 import { formatCurrencyToBrl } from '@/lib/utils'
 
-export function generateSectorExcel(data: SectorReportPdfData) {
+export function generateSectorExcel(
+  data: SectorReportPdfData,
+  signature?: ExportSignature,
+) {
   const rows: (string | number)[][] = []
 
   // Header row
@@ -21,6 +26,8 @@ export function generateSectorExcel(data: SectorReportPdfData) {
   // Total row
   rows.push(['TOTAL GERAL', data.generalTotal])
 
+  // SEG-3: a identificação no rodapé, como nas planilhas das listas
+  rows.push(...buildSignatureRows(signature))
   const ws = XLSX.utils.aoa_to_sheet(rows)
 
   // Set column widths

@@ -4,6 +4,7 @@
 // levantamento), trazido para a tela em vez de existir só na impressão.
 
 // UI
+import { PrintSignature } from '@/components/common/PrintSignature'
 import {
   Dialog,
   DialogBody,
@@ -291,6 +292,8 @@ export function CashDayDetail({
               ))}
             </section>
           )}
+          {/* Quem imprimiu, só na impressão (SEG-3) */}
+          <PrintSignature />
         </DialogBody>
         <DialogFooter>
           <Button

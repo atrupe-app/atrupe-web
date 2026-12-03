@@ -2,6 +2,7 @@
 
 // Libs
 import { useState } from 'react'
+import { useExportSignature } from '@/hooks/useExportSignature'
 // EC-3: o @react-pdf/renderer não entra no topo do arquivo. Os componentes
 // dele chegam como undefined na renderização do servidor e derrubam a página
 // com "Element type is invalid". Biblioteca e documento são carregados dentro
@@ -46,6 +47,8 @@ interface Props {
 }
 
 export function PayrollActions({ data }: Props) {
+  // SEG-3: a identificação de quem gerou, no rodapé
+  const getSignature = useExportSignature()
   const [isLoadingPDF, setIsLoadingPDF] = useState(false)
   const [showPrintOptions, setShowPrintOptions] = useState(false)
   const [showSignature, setShowSignature] = useState(true)
@@ -109,7 +112,11 @@ export function PayrollActions({ data }: Props) {
       ])
 
       const blob = await pdf(
-        <PayrollPdf data={pdfData} showSignature={withSignature} />,
+        <PayrollPdf
+          data={pdfData}
+          showSignature={withSignature}
+          exportSignature={getSignature()}
+        />,
       ).toBlob()
 
       const url = URL.createObjectURL(blob)

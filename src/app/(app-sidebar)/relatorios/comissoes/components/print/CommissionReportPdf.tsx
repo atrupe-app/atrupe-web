@@ -4,6 +4,8 @@ import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer'
 
 // Components
 import { PdfHeader } from '@/components/common/PdfHeader'
+import { PdfFooter } from '@/components/common/PdfFooter'
+import type { ExportSignature } from '@/lib/export-signature'
 
 // Types
 import type {
@@ -134,11 +136,13 @@ const styles = StyleSheet.create({
 })
 
 interface Props {
+  /** A identificação de quem gerou, no rodapé (SEG-3) */
+  exportSignature?: ExportSignature
   data: CommissionPdfData
   mode: CommissionMode
 }
 
-export function CommissionReportPdf({ data, mode }: Props) {
+export function CommissionReportPdf({ data, mode, exportSignature }: Props) {
   const groupCommission = (group: CommissionPdfGroup) =>
     group.records.reduce((sum, r) => sum + commissionOf(r, mode), 0)
   const totalCommission = data.groups.reduce(
@@ -256,15 +260,7 @@ export function CommissionReportPdf({ data, mode }: Props) {
           {/* Groups */}
           {data.groups.map(renderGroup)}
         </View>
-
-        {/* Page Number */}
-        <Text
-          style={styles.pageNumber}
-          fixed
-          render={({ pageNumber, totalPages }) =>
-            `Página ${pageNumber} de ${totalPages}`
-          }
-        />
+        <PdfFooter signature={exportSignature} />
       </Page>
     </Document>
   )

@@ -6,6 +6,7 @@
 // recuados embaixo da base. Feita para imprimir.
 
 // UI
+import { PrintSignature } from '@/components/common/PrintSignature'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 
@@ -168,6 +169,8 @@ export function ProductionSheet({ id }: { id: string }) {
               ))}
           </div>
         ))}
+        {/* Quem imprimiu, só na impressão (SEG-3) */}
+        <PrintSignature />
       </div>
     </div>
   )

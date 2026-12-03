@@ -6,6 +6,7 @@
 // a "Prévia da proposta" fica para o orçamento com cliente informado.
 // O HTML é montado aqui e impresso numa janela própria, fora do CSS do app.
 
+import { formatGeneratedAt } from '@/lib/export-signature'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -123,7 +124,7 @@ function viaHtml(
         ${paid < total ? `<tr><td colspan="3">Em aberto</td><td class="r">${formatMoney(total - paid)}</td></tr>` : ''}
       </tfoot>
     </table>
-    <footer>${via}</footer>
+    <footer>${via}<div class="gerado">${formatGeneratedAt()}</div></footer>
   </section>`
 }
 
@@ -141,7 +142,8 @@ function receiptHtml(
     th,td{padding:2px 4px;vertical-align:top;text-align:left} th{border-bottom:1px solid #999}
     td.r,th.r{text-align:right;white-space:nowrap} tr.line td{color:#555}
     tfoot tr.total td{border-top:1px solid #999;font-weight:700}
-    footer{margin-top:auto;padding-top:8px;text-align:center;color:#555;font-weight:700;letter-spacing:.04em;text-transform:uppercase}`
+    footer{margin-top:auto;padding-top:8px;text-align:center;color:#555;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    footer .gerado{margin-top:4px;font-weight:400;letter-spacing:0;text-transform:none;font-size:9px}`
   const a4 = `
     @page{size:A4;margin:10mm} body{font-size:12px}
     .via{height:135mm;padding:2mm 0} .cut{border-top:1px dashed #999;margin:3mm 0;text-align:center;color:#999;font-size:10px;line-height:0}
