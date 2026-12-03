@@ -26,7 +26,6 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 // Components
 import { Avatar } from '../AvatarComponent'
 import { UserDropdown } from './UserDropdown'
-import { BetaTag } from '@/components/common/BetaTag'
 
 // Assets
 import favicon from '@public/logo/logo.png'
@@ -35,9 +34,10 @@ import logoLight from '@public/logo/logo-text-light.png'
 
 // Libs
 import { cn, getFirstAndLastName } from '@/lib/utils'
-import { IS_BETA_APP } from '@/config/channels'
-import { openNavGroupPath } from './navAccess'
-import { useNavItemAccess } from './useNavItemAccess'
+import { planAllowsUsers } from '@/lib/plans/planAccess'
+import { DEMO_DATA } from '@/lib/demo'
+import { navPermissionAllowed, openNavGroupPath } from './navAccess'
+import { useQuickSaleEnabled } from '@/hooks/queries/useQuickSaleEnabled'
 
 // Consts
 import { HOME_PAGE, SYSTEM_HOME_PAGE } from '@/middleware'
@@ -49,14 +49,17 @@ import { setCookie } from 'cookies-next'
 // Icons
 import { IconComponent } from '../common/Icon'
 import { GlobalSearch } from './GlobalSearch'
-import { IconChevronLeft } from '@tabler/icons-react'
+import {
+  IconLayoutSidebarLeftCollapse,
+  IconLayoutSidebarLeftExpand,
+} from '@tabler/icons-react'
 import { DuoIcon } from '@/components/ui/duo-icon'
 import { NAV_DUO_ICONS } from './nav-duo-icons'
-import { ICON_SIZE } from '@/components/ui/icon'
+import { Icon } from '@/components/ui/icon'
 
 // Types
 import type { Session } from 'next-auth'
-import type { SecondaryNavigationType } from '@/consts/nav'
+import type { MainNavigationType, SecondaryNavigationType } from '@/consts/nav'
 import { usePermissions } from '@/hooks/usePermissions'
 import { useFollowUpSummary } from '@/hooks/queries/useFollowUp'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
@@ -70,6 +73,9 @@ interface Props {
   session: Session
   secondaryNavigation?: SecondaryNavigationType
 }
+
+// Alvo do aria-controls do botão de recolher/expandir
+const SIDEBAR_ID = 'menu-lateral'
 
 // O subitem ativo é o de caminho mais específico que bate com a página: com
 // "contém", /configuracoes/produtos/processos acendia Processos e Produtos ao
@@ -105,17 +111,79 @@ export function SidebarComponent(props: Props) {
   // sem logo da empresa, a da Atrupe com letras claras
   const darkLogo = companyLogo ? session.company.logoDark || '' : logoLight
   const companyFavicon = session.company.favicon as string
+  // O logo leva à página inicial, com o mesmo nome do título dela: Painel, ou
+  // Dashboard no Super Admin (/admin)
+  const homeLabel = userIsSystemAdmin ? 'Dashboard' : 'Painel'
 
   const mainNavigation = getMainNavigation(user)
 
-  const { hasAnyPermission } = usePermissions()
-  const { hasFeature } = usePlanFeatures()
+  const { hasAnyPermission, hasAllPermissions } = usePermissions()
+  const { hasFeature, hasAnyFeature } = usePlanFeatures()
+  // "Usar venda rápida" desligado em Configurações › Vendas tira o item
+  const quickSaleEnabled = useQuickSaleEnabled()
   const { isPending: isFiscalPending, needsSetup: isFiscalNeedsSetup } =
     useFiscalOnboardingStatus()
 
-  // Se o item aparece: permissão, recurso do plano e módulo contratado. A
-  // mesma regra dos atalhos do painel inicial (useNavItemAccess)
-  const checkItemAccess = useNavItemAccess()
+  // Checks if a subscription module (additional feature) is contracted by the company
+  const hasContractedModule = (requiredModule?: string): boolean => {
+    if (!requiredModule) return true
+    return hasFeature(requiredModule)
+  }
+
+  // A regra de permissão do item, a mesma do menu do celular (navAccess)
+  const checkPermission = (item: MainNavigationType) =>
+    navPermissionAllowed(item, {
+      isAdmin: session.user.isAdmin,
+      hasAnyPermission,
+      hasAllPermissions,
+    })
+
+  // Função que verifica se um item deve ser exibido baseado em permissões, features do plano e módulos contratados
+  const checkItemAccess = (item: MainNavigationType): boolean => {
+    // Tela de demonstração (dados de exemplo): só com a flag
+    if (item.demo && !DEMO_DATA) return false
+
+    if (item.path?.includes('novo=venda-rapida') && !quickSaleEnabled) {
+      return false
+    }
+
+    // Primeiro verifica permissões
+    if (!checkPermission(item)) {
+      return false
+    }
+
+    // Verifica se o módulo contratado está disponível
+    if (!hasContractedModule(item.requiredModule)) {
+      return false
+    }
+
+    // Recurso do plano que o item exige (declarado em consts/nav.ts)
+    if (
+      item.requiredFeature &&
+      !hasAnyFeature(
+        Array.isArray(item.requiredFeature)
+          ? item.requiredFeature
+          : [item.requiredFeature],
+      )
+    ) {
+      return false
+    }
+
+    // A tela foi para outro lugar neste plano (Papéis em Materiais no PRO)
+    if (item.hiddenWithFeature && hasFeature(item.hiddenWithFeature)) {
+      return false
+    }
+
+    // Controle de Colaboradores e Usuários - baseado no limite de usuários
+    // (-1 e a chave ausente são ilimitados; só o limite 0 esconde)
+    if (item.path?.includes('/colaboradores-e-usuarios')) {
+      return planAllowsUsers(session?.company?.plan?.limits)
+    }
+
+    // Outras verificações de features podem ser adicionadas aqui
+
+    return true
+  }
 
   // O contador de "para retomar" no menu Orçamentos (CRM-3, 27/10/2026):
   // contato até hoje ou proposta vencendo, no escopo do vendedor
@@ -158,6 +226,7 @@ export function SidebarComponent(props: Props) {
 
   return (
     <aside
+      id={SIDEBAR_ID}
       className={cn(
         // O menu é uma camada à frente do gradiente: clara e translúcida, com
         // a diferença controlada por --menu-opacidade (globals.css)
@@ -167,106 +236,71 @@ export function SidebarComponent(props: Props) {
     >
       <TooltipProvider>
         <div className="flex flex-col h-full">
-          {/* header */}
+          {/* Cabeçalho só com o logo, que sempre leva à página inicial
+              (02/12/2026). Nada fica por cima dele: o botão de recolher foi
+              para o rodapé (veja lá o motivo). Recolhido, o símbolo fica no
+              centro da faixa, com a dica do nome, como os itens */}
           <div className="border-b border-gray-200">
-            <div className="group/header flex items-center justify-between h-16 transition-all ease-decelerate-mid duration-gentle px-5 relative">
-              <Link
-                href={userIsSystemAdmin ? SYSTEM_HOME_PAGE : HOME_PAGE}
-                className="flex items-center"
-              >
-                {/* O invólucro só ancora a etiqueta do beta no canto do logo */}
-                <span className="relative flex items-center">
-                  <Image
-                    src={companyLogo || logo}
-                    alt="logo empresa"
-                    width={124}
-                    height={30}
-                    className={cn(
-                      'min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
-                      collapsed ? '-ml-44 opacity-0' : 'ml-0',
-                      // No tema escuro troca para a versão de letras claras
-                      // (da empresa ou da Atrupe), quando ela existe
-                      !!darkLogo && 'dark:hidden',
-                    )}
-                  />
-                  {!!darkLogo && (
+            <div className="flex h-14 items-center px-4">
+              <Tooltip delayDuration={300}>
+                <TooltipTrigger asChild>
+                  <Link
+                    href={userIsSystemAdmin ? SYSTEM_HOME_PAGE : HOME_PAGE}
+                    aria-label={homeLabel}
+                    // min-h e não h: com altura fixa, o h-full das imagens
+                    // passaria a valer e logos mais altos cresceriam
+                    className="relative flex min-h-11 min-w-16 shrink-0 items-center rounded px-1 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1"
+                  >
+                    {/* alt mantido: os scripts de references/whitelabel acham
+                        os logos por ele; o nome do link vem do aria-label */}
                     <Image
-                      src={darkLogo}
+                      src={companyLogo || logo}
                       alt="logo empresa"
+                      aria-hidden
                       width={124}
                       height={30}
                       className={cn(
-                        'hidden dark:block min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
+                        'min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
                         collapsed ? '-ml-44 opacity-0' : 'ml-0',
+                        // No tema escuro troca para a versão de letras claras
+                        // (da empresa ou da Atrupe), quando ela existe
+                        !!darkLogo && 'dark:hidden',
                       )}
                     />
-                  )}
-                  {IS_BETA_APP && (
-                    <BetaTag
-                      className={cn(
-                        'transition-opacity ease-decelerate-mid duration-gentle',
-                        collapsed && 'opacity-0',
-                      )}
-                    />
-                  )}
-                </span>
-                <Image
-                  src={companyFavicon || favicon}
-                  alt="logo empresa"
-                  width={32}
-                  height={32}
-                  className={cn(
-                    // Recolhido: o logo fica sozinho no centro da faixa e dá
-                    // lugar ao botão de expandir quando o mouse passa
-                    'absolute top-1/2 -translate-y-1/2 min-w-[32px] max-h-9 h-8 transition-all ease-decelerate-mid duration-gentle object-contain',
-                    collapsed
-                      ? 'left-1/2 -translate-x-1/2 group-hover/header:opacity-0 group-has-[:focus-visible]/header:opacity-0'
-                      : 'left-[200px] opacity-0 pointer-events-none',
-                  )}
-                />
-              </Link>
-              {/* Recolhido: a etiqueta do beta no canto do ícone, que some
-                  com ele quando o mouse passa */}
-              {IS_BETA_APP && (
-                <BetaTag
-                  className={cn(
-                    'left-1/2 right-auto top-1/2 ml-1.5 -mt-6 transition-opacity ease-decelerate-mid duration-gentle',
-                    collapsed
-                      ? 'group-hover/header:opacity-0 group-has-[:focus-visible]/header:opacity-0'
-                      : 'opacity-0',
-                  )}
-                />
-              )}
-              <Tooltip delayDuration={300}>
-                <TooltipTrigger asChild>
-                  <Button
-                    type="button"
-                    size="iconXs"
-                    variant="neutralGhost"
-                    aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
-                    aria-expanded={!collapsed}
-                    className={cn(
-                      'rounded-full absolute',
-                      // Recolhido: aparece no lugar do logo, ao passar o mouse
-                      // ou ao focar com o teclado
-                      collapsed
-                        ? 'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 bg-white shadow-sm outline outline-1 outline-gray-200 group-hover/header:opacity-100 focus-visible:opacity-100'
-                        : 'right-2',
+                    {!!darkLogo && (
+                      <Image
+                        src={darkLogo}
+                        alt="logo empresa"
+                        aria-hidden
+                        width={124}
+                        height={30}
+                        className={cn(
+                          'hidden dark:block min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
+                          collapsed ? '-ml-44 opacity-0' : 'ml-0',
+                        )}
+                      />
                     )}
-                    onClick={handleCollapse}
-                  >
-                    <IconChevronLeft
+                    <Image
+                      src={companyFavicon || favicon}
+                      alt="logo empresa"
                       aria-hidden
-                      size={ICON_SIZE.sm}
+                      width={32}
+                      height={32}
                       className={cn(
-                        'text-gray transition-transform ease-decelerate-mid duration-gentle',
-                        collapsed && 'rotate-180',
+                        'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 min-w-[32px] max-h-9 h-8 object-contain transition-opacity ease-decelerate-mid duration-gentle',
+                        collapsed
+                          ? 'opacity-100'
+                          : 'pointer-events-none opacity-0',
                       )}
                     />
-                  </Button>
+                  </Link>
                 </TooltipTrigger>
-                <TooltipContent side="right">
-                  {collapsed ? 'Expandir menu' : 'Recolher menu'}
+                <TooltipContent
+                  side="right"
+                  sideOffset={12}
+                  hidden={!collapsed}
+                >
+                  <p>{homeLabel}</p>
                 </TooltipContent>
               </Tooltip>
             </div>
@@ -562,6 +596,60 @@ export function SidebarComponent(props: Props) {
             {/* O usuário fica no rodapé do menu, como no Fluent 2: o alto do
                 menu é da navegação (26/11/2026) */}
             <div className="border-t border-gray-200">
+              {/* Recolher/expandir no rodapé (02/12/2026): longe do logo,
+                  que fica livre para levar à página inicial; com texto no
+                  aberto, para ninguém precisar adivinhar o ícone; o mesmo
+                  botão, no mesmo lugar, nos dois estados (no toque, sem
+                  hover). Não voltar para o topo: recolhido, o botão ficava
+                  invisível por cima do logo e o clique no logo expandia o
+                  menu em vez de abrir o Painel */}
+              <div className="px-4 pt-1">
+                <Tooltip delayDuration={300}>
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      onClick={handleCollapse}
+                      aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
+                      aria-expanded={!collapsed}
+                      aria-controls={SIDEBAR_ID}
+                      className="nav-item flex h-11 w-full items-center overflow-hidden ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1"
+                    >
+                      {/* A anatomia dos itens: o ícone na coluna dos módulos */}
+                      <span
+                        className={cn(
+                          'flex items-center transition-all ease-decelerate-mid duration-gentle',
+                          collapsed ? 'gap-10 px-5' : 'gap-3 px-2',
+                        )}
+                      >
+                        <Icon
+                          icon={
+                            collapsed
+                              ? IconLayoutSidebarLeftExpand
+                              : IconLayoutSidebarLeftCollapse
+                          }
+                          size="md"
+                        />
+                        <span
+                          aria-hidden
+                          className={cn(
+                            'text-sm font-normal transition-all ease-decelerate-mid duration-gentle',
+                            collapsed && 'opacity-0',
+                          )}
+                        >
+                          Recolher menu
+                        </span>
+                      </span>
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent
+                    side="right"
+                    sideOffset={12}
+                    hidden={!collapsed}
+                  >
+                    <p>{collapsed ? 'Expandir menu' : 'Recolher menu'}</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
               <div
                 className={cn(
                   'flex justify-between items-center gap-3 h-16 transition-all ease-decelerate-mid duration-gentle px-5 relative',
@@ -605,10 +693,7 @@ export function SidebarComponent(props: Props) {
             </div>
           </div>
 
-          {/* WhatsApp Link: desligado; o suporte fica no botão flutuante do
-              layout. Para religar, o link é o do número configurado no
-              superadmin: const suporte = useSuporteWhatsApp(), e só com
-              suporte não nulo. */}
+          {/* WhatsApp Link */}
           {/* <div className="border-t p-4">
             <Button
               asChild
@@ -620,7 +705,7 @@ export function SidebarComponent(props: Props) {
               )}
             >
               <a
-                href={suporte}
+                href="https://wa.me/554721229194"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4"
