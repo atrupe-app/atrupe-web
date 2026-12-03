@@ -59,6 +59,7 @@ export function UserDropdown({ collapsed }: { collapsed: boolean }) {
           <Button
             type="button"
             size="iconXs"
+            aria-label="Menu do usuário"
             variant={collapsed ? 'neutralLight' : 'neutralGhost'}
             className={cn(
               'rounded-full absolute right-3',

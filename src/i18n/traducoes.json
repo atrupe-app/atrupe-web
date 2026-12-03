@@ -1011,6 +1011,10 @@
     "es": "Vista previa de la propuesta",
     "en": "Proposal preview"
   },
+  "102f8523eb": {
+    "es": "Empresa creada, pero el color de la marca no se guardó. Abra la empresa y elija el color de nuevo.",
+    "en": "Company created, but the brand color was not saved. Open the company and choose the color again."
+  },
   "1035040c88": {
     "es": "Gasto realizado",
     "en": "Realized expense"
@@ -9223,6 +9227,10 @@
     "es": "Descriptivo técnico",
     "en": "Technical description"
   },
+  "9327e59922": {
+    "es": "Menú del usuario",
+    "en": "User menu"
+  },
   "9329e8b180": {
     "es": "Acciones de {name}",
     "en": "Actions for {name}"
@@ -15358,6 +15366,10 @@
   "fa1d191a68": {
     "es": "De dónde viene la depreciación que entra en el costo de los sectores. La edición se hace en el registro del activo.",
     "en": "Where the depreciation that goes into the departments' cost comes from. Editing is done in the asset's record."
+  },
+  "fa20c5de2d": {
+    "es": "{imported} línea(s) importada(s): {matched} emparejada(s), {suggested} sugerencia(s), {unmatched} sin emparejar{valor}",
+    "en": "{imported} line(s) imported: {matched} matched, {suggested} suggestion(s), {unmatched} unmatched{valor}"
   },
   "fa57f78d8a": {
     "es": "Usted no tiene permiso para ver las cuentas bancarias.",
