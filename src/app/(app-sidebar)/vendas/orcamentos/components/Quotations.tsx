@@ -186,9 +186,14 @@ export function Quotations({ searchParams }: SearchParamsType) {
   const quickSaleRequested =
     searchParams?.novo === 'venda-rapida' ||
     searchParams?.['venda-rapida'] === '1'
+  // B3 (03/12/2026): sem o recurso no plano (START), o endereço com o
+  // parâmetro mostra a lista. Antes a tela tentava criar a venda, esperava a
+  // recusa da API no esqueleto e, na beta, ficava presa nele
+  const quickSaleInPlan =
+    !session?.company?.plan || hasFeature(FEATURES.SALES.QUOTATION_QUICK_SALE)
   // ALT-22 / VR-1: com a configuração completa, a venda rápida pula o modal
   // e o orçamento nasce direto, abrindo na tela dos itens
-  const isQuickSale = quickSaleRequested
+  const isQuickSale = quickSaleRequested && quickSaleInPlan
   const [creatingQuickSale, setCreatingQuickSale] = useState(false)
   const queryClient = useQueryClient()
 
@@ -217,6 +222,11 @@ export function Quotations({ searchParams }: SearchParamsType) {
   useEffect(() => {
     if (!isQuickSale) setCreatingQuickSale(false)
   }, [isQuickSale])
+
+  // Sem o recurso no plano, o parâmetro sai do endereço
+  useEffect(() => {
+    if (quickSaleRequested && !quickSaleInPlan) router.replace(pathname)
+  }, [quickSaleRequested, quickSaleInPlan, router, pathname])
 
   useEffect(() => {
     if (!isQuickSale || creatingQuickSale) return
