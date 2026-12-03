@@ -578,16 +578,24 @@ export function PDV() {
                                 />
                               </PermissionGate>
                             ) : (
-                              <PermissionGate
-                                permissions={['financial:pdv:delete']}
-                              >
-                                <ActionButton
-                                  gesto="cancelar"
-                                  variant="errorGhost"
-                                  tooltip="Cancelar a venda"
-                                  onClick={() => setReversing(sale)}
-                                />
-                              </PermissionGate>
+                              // Recebida neste caixa, quem opera cancela;
+                              // em outro caixa, só com "Cancelar venda
+                              // paga" (FC-13, D3)
+                              (sale.receivedHere ||
+                                hasPermission(
+                                  'financial:pdv_cancel_paid:edit',
+                                )) && (
+                                <PermissionGate
+                                  permissions={['financial:pdv:edit']}
+                                >
+                                  <ActionButton
+                                    gesto="cancelar"
+                                    variant="errorGhost"
+                                    tooltip="Cancelar a venda"
+                                    onClick={() => setReversing(sale)}
+                                  />
+                                </PermissionGate>
+                              )
                             )}
                           </div>
                         </TableCell>

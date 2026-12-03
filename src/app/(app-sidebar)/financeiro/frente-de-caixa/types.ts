@@ -98,6 +98,9 @@ export type PendingSale = {
   goesToCash: boolean
   // Com mais de um caixa, quem puxou a venda para atender (FC-5)
   claimedBy?: string | null
+  // Tudo o que entrou foi neste caixa aberto: quem opera cancela sem a
+  // permissão "Cancelar venda paga" (FC-13, D3)
+  receivedHere?: boolean
   // Revertida para faturamento: a forma escolhida para o cliente (FC-4)
   billing?: string
   // Trabalho concluído e não entregue (FC-19): sai da fila "A receber" e

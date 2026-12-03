@@ -1,7 +1,7 @@
 'use client'
 
 // React
-import { Fragment, useEffect } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 
 // UI
 import {
@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/dialog'
 import { Form } from '@/components/ui/form'
 import { Button } from '@/components/ui/button'
+import { ICON_SIZE } from '@/components/ui/icon'
 import { Badge } from '@/components/ui/badge'
 
 // Components
@@ -35,7 +36,11 @@ import {
 import { PermissionGate } from '@/components/common/PermissionGate'
 
 // Icons
-import { IconCircleCheck } from '@tabler/icons-react'
+import {
+  IconChevronDown,
+  IconChevronUp,
+  IconCircleCheck,
+} from '@tabler/icons-react'
 
 // Form
 import { useForm, type FieldPath } from 'react-hook-form'
@@ -157,6 +162,7 @@ const PERMISSION_FEATURES: Record<string, string[]> = {
   'financial.pdv_settings': ['pdv_screen'],
   'financial.pdv_down_payment': ['pdv_screen'],
   'financial.pdv_billing': ['pdv_screen'],
+  'financial.pdv_cancel_paid': ['pdv_screen'],
   'sale.quotation_result': ['cost_base'],
   'company_settings.sectors': ['sectors_configuration'],
   'sales_settings.rejection_reasons': ['quotation_rejection_reasons'],
@@ -248,11 +254,35 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
     defaultValues: convertPermissionsArrayToObject(roleData?.permissions || []),
   })
 
+  // As permissões avançadas (design.md 5.5, 03/12/2026): ações restritas,
+  // numa sanfona fechada no fim da lista, só com a coluna "Edita". Abre
+  // sozinha quando o cargo já tem alguma
+  const advancedItems = permissionsData.flatMap((section) =>
+    section.items
+      .filter(
+        (item) => item.advanced && _shouldShowPermission(section.key, item.key),
+      )
+      .map((item) => ({ sectionKey: section.key, item })),
+  )
+  const [showAdvanced, setShowAdvanced] = useState(false)
+
   // Atualizar o formulário quando os dados forem carregados
   useEffect(() => {
     if (roleData?.permissions) {
       form.reset(convertPermissionsArrayToObject(roleData.permissions))
+      const granted = new Set(
+        (roleData.permissions as string[]).map((permission) =>
+          permission.split(':').slice(0, 2).join(':'),
+        ),
+      )
+      setShowAdvanced(
+        advancedItems.some(({ sectionKey, item }) =>
+          granted.has(`${sectionKey}:${item.key}`),
+        ),
+      )
     }
+    // Os itens avançados vêm da lista fixa
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roleData, form])
 
   // Monitorar mudanças nas permissões e aplicar as dependências
@@ -427,8 +457,10 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
                       className={cn(isLoadingPermissions && 'opacity-50')}
                     >
                       {permissionsData.map((section) => {
-                        const filteredItems = section.items.filter((item) =>
-                          _shouldShowPermission(section.key, item.key),
+                        const filteredItems = section.items.filter(
+                          (item) =>
+                            !item.advanced &&
+                            _shouldShowPermission(section.key, item.key),
                         )
                         const exportableItems = filteredItems.filter(
                           (item) => item.exportable,
@@ -638,6 +670,74 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
                           </Fragment>
                         )
                       })}
+                      {advancedItems.length > 0 && (
+                        <>
+                          <TableRow className="bg-gray-100">
+                            <TableCell colSpan={6} className="p-0">
+                              <button
+                                type="button"
+                                className="flex w-full items-center justify-between px-2 py-2 text-left text-xs font-medium text-gray-700"
+                                onClick={() => setShowAdvanced((v) => !v)}
+                                aria-expanded={showAdvanced}
+                              >
+                                <span>
+                                  Permissões avançadas
+                                  <span className="ml-2 font-normal text-gray-500">
+                                    Ações restritas, fora do dia a dia
+                                  </span>
+                                </span>
+                                {showAdvanced ? (
+                                  <IconChevronUp size={ICON_SIZE.sm} />
+                                ) : (
+                                  <IconChevronDown size={ICON_SIZE.sm} />
+                                )}
+                              </button>
+                            </TableCell>
+                          </TableRow>
+                          {showAdvanced &&
+                            advancedItems.map(({ sectionKey, item }) => {
+                              const baseKey = `${sectionKey}:${item.key}`
+                              return (
+                                <TableRow key={baseKey}>
+                                  <TableCell className="font-medium">
+                                    <span className="inline-flex flex-wrap items-center gap-2">
+                                      {item.name}
+                                      {planOf(sectionKey, item.key) && (
+                                        <Badge variant="emerald" size="sm">
+                                          {planOf(sectionKey, item.key)}
+                                        </Badge>
+                                      )}
+                                    </span>
+                                  </TableCell>
+                                  <TableCell className="text-center">
+                                    <span className="text-gray-300">-</span>
+                                  </TableCell>
+                                  <TableCell className="text-center">
+                                    <FormCheckbox<FormType>
+                                      name={`${baseKey}.edit`}
+                                      label=""
+                                      onChange={(checked) => {
+                                        form.setValue(
+                                          `${baseKey}.view`,
+                                          !!checked,
+                                        )
+                                      }}
+                                    />
+                                  </TableCell>
+                                  <TableCell className="text-center">
+                                    <span className="text-gray-300">-</span>
+                                  </TableCell>
+                                  <TableCell className="text-center">
+                                    <span className="text-gray-300">-</span>
+                                  </TableCell>
+                                  <TableCell className="text-center">
+                                    <span className="text-gray-300">-</span>
+                                  </TableCell>
+                                </TableRow>
+                              )
+                            })}
+                        </>
+                      )}
                     </TableBody>
                   </Table>
                 </div>

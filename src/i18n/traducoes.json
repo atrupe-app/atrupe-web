@@ -23658,5 +23658,13 @@
   "fe62375266": {
     "es": "No fue posible cargar los datos.",
     "en": "Could not load the data."
+  },
+  "4f9169f51a": {
+    "es": "Permisos avanzados",
+    "en": "Advanced permissions"
+  },
+  "e56d6f8a84": {
+    "es": "Acciones restringidas, fuera del día a día",
+    "en": "Restricted actions, outside the day-to-day"
   }
 }

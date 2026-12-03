@@ -132,6 +132,14 @@ export const permissionsData = [
         name: 'Reverter venda para faturamento',
         key: 'pdv_billing',
       },
+      // Permissões avançadas (sanfona fechada na tela de cargos, 03/12/2026):
+      // quem opera o caixa cancela a venda recebida no próprio caixa aberto;
+      // recebida em outro caixa ou em outro dia, só com esta (FC-13, D3)
+      {
+        name: 'Cancelar venda paga',
+        key: 'pdv_cancel_paid',
+        advanced: true,
+      },
     ],
   },
   {
