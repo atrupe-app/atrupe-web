@@ -8,7 +8,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 // Components
-import { ActionButton } from '@/components/common/ActionButton'
 import { TableSkeletonRows } from '@/components/common/TableSkeleton'
 import { FetchingRegion } from '@/components/common/FetchingRegion'
 import { TablePagination } from '@/components/common/TablePagination'
@@ -34,8 +33,15 @@ import {
   TableHeader,
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
-import { TooltipProvider } from '@/components/ui/tooltip'
+import { Button } from '@/components/ui/button'
 import { CardFooter, CardContent } from '@/components/ui/card'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 
 // Types
 import { SearchParamsType } from '@/types/coreTypes'
@@ -62,19 +68,16 @@ import { useQuery, keepPreviousData } from '@tanstack/react-query'
 
 // Icons
 import {
-  IconTrash,
-  IconPencil,
   IconStack2,
-  IconHistory,
   IconSettings,
   IconBuildingStore,
-  IconRefresh,
   IconKey,
   IconMapPin,
   IconArrowsExchange,
   IconGift,
 } from '@tabler/icons-react'
-import { ICON_SIZE, ICON_STROKE } from '@/components/ui/icon'
+import { Icon, ICON_SIZE, ICON_STROKE } from '@/components/ui/icon'
+import { ICONE } from '@/consts/icones'
 
 export type { AccountItem } from '../types'
 
@@ -121,6 +124,13 @@ export function Data({ searchParams, searchDescription }: Props) {
 
   const accounts: AccountItem[] = data?.data || []
   const hasData = accounts.length
+
+  // Abre o diálogo da ação escolhida no menu com a conta da linha.
+  const openWith =
+    (item: AccountItem, setOpen: (value: boolean) => void) => () => {
+      setRowData(item)
+      setOpen(true)
+    }
 
   return (
     <>
@@ -278,98 +288,124 @@ export function Data({ searchParams, searchDescription }: Props) {
                           </Badge>
                         ) : null}
                       </TableCell>
-                      {/* Ações */}
-                      <TableCell>
-                        <div className="flex justify-end gap-1">
-                          <TooltipProvider>
-                            <ActionButton
-                              Icon={IconPencil}
-                              tooltip="Editar"
-                              onClick={() => {
-                                setRowData(item)
-                                setIsEditDialogOpen(true)
-                              }}
-                            />
-                            <ActionButton
-                              Icon={IconSettings}
-                              tooltip="Configurações"
-                              onClick={() => {
-                                setRowData(item)
-                                setIsChangeStatusDialogOpen(true)
-                              }}
-                            />
-                            <ActionButton
-                              Icon={IconStack2}
-                              tooltip="Recursos da conta"
-                              onClick={() => {
-                                setRowData(item)
-                                setIsModulesDialogOpen(true)
-                              }}
-                            />
-                            <ActionButton
-                              Icon={IconArrowsExchange}
-                              tooltip="Trocar plano"
-                              onClick={() => {
-                                setRowData(item)
-                                setIsChangePlanDialogOpen(true)
-                              }}
-                            />
+                      {/* Ações: num menu, para a linha não carregar dez ícones */}
+                      <TableCell className="text-right">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              size="iconSm"
+                              aria-label={`Ações da conta ${item.companyName}`}
+                            >
+                              <Icon
+                                icon={ICONE.menuDeLinha}
+                                size="sm"
+                                className="text-gray-500"
+                              />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="w-60">
+                            <DropdownMenuItem asChild>
+                              <Link
+                                href={`/admin/clientes/gerenciar-contas/${item.id}`}
+                              >
+                                <Icon icon={ICONE.ver} size="md" />
+                                <span>Ver detalhes</span>
+                              </Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                              onClick={openWith(item, setIsEditDialogOpen)}
+                            >
+                              <Icon icon={ICONE.editar} size="md" />
+                              <span>Editar</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={openWith(
+                                item,
+                                setIsChangeStatusDialogOpen,
+                              )}
+                            >
+                              <Icon icon={IconSettings} size="md" />
+                              <span>Configurações</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={openWith(item, setIsModulesDialogOpen)}
+                            >
+                              <Icon icon={IconStack2} size="md" />
+                              <span>Recursos da conta</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={openWith(
+                                item,
+                                setIsChangePlanDialogOpen,
+                              )}
+                            >
+                              <Icon icon={IconArrowsExchange} size="md" />
+                              <span>Trocar plano</span>
+                            </DropdownMenuItem>
                             {/* Plano manual para qualquer conta (PO, 14/10/2026):
                                 o servidor recusa a do anual parcelado com
                                 parcela a receber */}
-                            <ActionButton
-                              Icon={IconGift}
-                              tooltip="Plano manual, sem cobrança"
-                              onClick={() => {
-                                setRowData(item)
-                                setIsManualPlanDialogOpen(true)
-                              }}
-                            />
-                            <ActionButton
-                              Icon={IconRefresh}
-                              tooltip="Verificar Asaas"
-                              onClick={() => {
-                                setRowData(item)
-                                setIsSyncDialogOpen(true)
-                              }}
-                            />
-                            <ActionButton
-                              Icon={IconMapPin}
-                              tooltip="Endereço Asaas"
-                              onClick={() => {
-                                setRowData(item)
-                                setIsSyncAddressDialogOpen(true)
-                              }}
-                            />
-                            <ActionButton
-                              Icon={IconKey}
-                              tooltip="Redefinir senha"
-                              onClick={() => {
-                                setRowData(item)
-                                setIsResetPasswordDialogOpen(true)
-                              }}
+                            <DropdownMenuItem
+                              onClick={openWith(
+                                item,
+                                setIsManualPlanDialogOpen,
+                              )}
+                            >
+                              <Icon icon={IconGift} size="md" />
+                              <span>Plano manual, sem cobrança</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                              onClick={openWith(item, setIsSyncDialogOpen)}
+                            >
+                              <Icon icon={ICONE.consultarStatus} size="md" />
+                              <span>Verificar Asaas</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={openWith(
+                                item,
+                                setIsSyncAddressDialogOpen,
+                              )}
+                            >
+                              <Icon icon={IconMapPin} size="md" />
+                              <span>Endereço Asaas</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
                               disabled={!item.userId}
-                            />
-                            <ActionButton
-                              Icon={IconHistory}
-                              tooltip="Histórico"
-                              onClick={() => {
-                                setRowData(item)
-                                setIsHistoryDialogOpen(true)
-                              }}
-                            />
+                              onClick={openWith(
+                                item,
+                                setIsResetPasswordDialogOpen,
+                              )}
+                            >
+                              <Icon icon={IconKey} size="md" />
+                              <span>Redefinir senha</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={openWith(item, setIsHistoryDialogOpen)}
+                            >
+                              <Icon icon={ICONE.historico} size="md" />
+                              <span>Histórico</span>
+                            </DropdownMenuItem>
                             {currentStatus !== 'ativas' && (
-                              <ActionButton
-                                Icon={IconTrash}
-                                tooltip="Excluir conta"
-                                onClick={() => {
-                                  setRowData(item)
-                                  setIsDeleteDialogOpen(true)
-                                }}
-                              />
+                              <>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem
+                                  className="text-error-600 focus:bg-error-50 focus:text-error-600"
+                                  onClick={openWith(
+                                    item,
+                                    setIsDeleteDialogOpen,
+                                  )}
+                                >
+                                  <Icon icon={ICONE.excluir} size="md" />
+                                  <span>Excluir conta</span>
+                                </DropdownMenuItem>
+                              </>
                             )}
-                          </TooltipProvider>
-                        </div>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </TableCell>
                     </TableRow>
                   ))
