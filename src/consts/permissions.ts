@@ -140,6 +140,13 @@ export const permissionsData = [
         key: 'pdv_cancel_paid',
         advanced: true,
       },
+      // A venda pendente de pagamento antecipado vira O.S. sem o
+      // recebimento (PA-7, D4): de fábrica só o administrador
+      {
+        name: 'Liberar sem pagamento',
+        key: 'receivable_release_sale',
+        advanced: true,
+      },
     ],
   },
   {

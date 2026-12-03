@@ -23666,5 +23666,9 @@
   "e56d6f8a84": {
     "es": "Acciones restringidas, fuera del día a día",
     "en": "Restricted actions, outside the day-to-day"
+  },
+  "0f744b2dfa": {
+    "es": "Para liberar la venta antes del pago, pídaselo al administrador o a quien tenga el permiso &quot;Liberar sin pago&quot;: se hace con el motivo.",
+    "en": "To release the sale before payment, ask the administrator or someone with the &quot;Release without payment&quot; permission: it is done with a reason."
   }
 }

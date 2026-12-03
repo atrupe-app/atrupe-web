@@ -163,6 +163,8 @@ const PERMISSION_FEATURES: Record<string, string[]> = {
   'financial.pdv_down_payment': ['pdv_screen'],
   'financial.pdv_billing': ['pdv_screen'],
   'financial.pdv_cancel_paid': ['pdv_screen'],
+  // Opção do limite de crédito, do LITE (Maicol, 03/12/2026)
+  'financial.receivable_release_sale': ['credit_limit_configuration'],
   'sale.quotation_result': ['cost_base'],
   'company_settings.sectors': ['sectors_configuration'],
   'sales_settings.rejection_reasons': ['quotation_rejection_reasons'],

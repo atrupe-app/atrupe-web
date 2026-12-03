@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/dialog'
 
 // Third-party
-import { useSession } from 'next-auth/react'
+import { usePermissions } from '@/hooks/usePermissions'
 import { useQueryClient } from '@tanstack/react-query'
 
 // Actions
@@ -49,9 +49,11 @@ export function PendencyNotice({ receivableId, pendency, clientName }: Props) {
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState('')
   const [saving, setSaving] = useState(false)
-  const { data: session } = useSession()
+  const { hasPermission } = usePermissions()
   const queryClient = useQueryClient()
-  const isAdmin = !!session?.user?.isAdmin
+  // "Liberar sem pagamento" é permissão própria (PA-7, D4, 03/12/2026): de
+  // fábrica só o administrador; a empresa dá a outro cargo
+  const canRelease = hasPermission('financial:receivable_release_sale:edit')
 
   if (!pendency) return null
 
@@ -90,10 +92,11 @@ export function PendencyNotice({ receivableId, pendency, clientName }: Props) {
               recebimento. Quando ele for baixado, a venda vira ordem de serviço
               sozinha.
             </p>
-            {!isAdmin ? (
+            {!canRelease ? (
               <p>
-                Para liberar a venda antes do pagamento, peça ao administrador:
-                só ele faz isso, com o motivo.
+                Para liberar a venda antes do pagamento, peça ao administrador
+                ou a quem tem a permissão &quot;Liberar sem pagamento&quot;: é
+                feito com o motivo.
               </p>
             ) : null}
           </div>
@@ -105,7 +108,7 @@ export function PendencyNotice({ receivableId, pendency, clientName }: Props) {
                 Ver a venda
               </Link>
             </Button>
-            {isAdmin ? (
+            {canRelease ? (
               <Button
                 type="button"
                 size="sm"
