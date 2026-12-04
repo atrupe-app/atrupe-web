@@ -26,6 +26,8 @@ export type ReleaseNote = {
   contractId?: string | null
   /** O que muda no contrato, como aparece na caixa de aviso */
   contractSummary?: string | null
+  /** Ao aceitar, a empresa passa para a versão nova, na hora */
+  movesToNewVersion?: boolean
   /** Só na lista do cliente */
   seen?: boolean
 }

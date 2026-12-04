@@ -47,12 +47,13 @@ export function channelUrl(channel: Channel): string {
 }
 
 export const CHANNEL_MESSAGE: Record<Channel, string> = {
-  beta: 'Sua empresa está no beta do Atrupe e experimenta os novos recursos antes da publicação para todos. Para continuar, entre pelo endereço do beta.',
+  // "beta" vira "versão nova" para o cliente (Maicol, 04/12/2026)
+  beta: 'Sua empresa passou para a versão nova do Atrupe, com os novos recursos e melhorias. Para continuar, entre pelo endereço da versão nova.',
   estavel:
-    'Sua empresa não está no beta. Para continuar, entre pelo endereço de sempre do Atrupe.',
+    'Sua empresa está na versão atual do Atrupe. Para continuar, entre pelo endereço de sempre.',
 }
 
 export const CHANNEL_BUTTON: Record<Channel, string> = {
-  beta: 'Entrar no beta',
+  beta: 'Entrar na versão nova',
   estavel: 'Entrar pelo endereço de sempre',
 }

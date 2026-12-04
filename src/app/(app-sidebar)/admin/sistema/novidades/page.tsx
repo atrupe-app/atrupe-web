@@ -70,6 +70,7 @@ type Draft = {
   requiresAcceptance: boolean
   contractId: string
   contractSummary: string
+  movesToNewVersion: boolean
   items: { kind: ReleaseItemKind; text: string }[]
 }
 
@@ -108,6 +109,7 @@ const EMPTY: Draft = {
   requiresAcceptance: false,
   contractId: SEM_CONTRATO,
   contractSummary: '',
+  movesToNewVersion: false,
   items: [{ kind: 'NEW', text: '' }],
 }
 
@@ -181,6 +183,7 @@ export default function AdminReleaseNotesPage() {
       contractSummary: draft.requiresAcceptance
         ? draft.contractSummary || null
         : null,
+      movesToNewVersion: draft.requiresAcceptance && draft.movesToNewVersion,
       items: draft.items.filter((item) => item.text.trim()),
     }
     setSaving(true)
@@ -209,6 +212,7 @@ export default function AdminReleaseNotesPage() {
       requiresAcceptance: !!note.requiresAcceptance,
       contractId: note.contractId ?? SEM_CONTRATO,
       contractSummary: note.contractSummary ?? '',
+      movesToNewVersion: !!note.movesToNewVersion,
       items: note.items.length ? note.items : [{ kind: 'NEW', text: '' }],
     })
 
@@ -458,8 +462,8 @@ export default function AdminReleaseNotesPage() {
                     setDraft({ ...draft, requiresAcceptance: checked })
                   }
                 />
-                Exigir o aceite do administrador ao abrir o sistema (a caixa não
-                fecha sem aceitar; vale para a empresa toda)
+                Pedir o aceite do administrador ao abrir o sistema (a caixa
+                volta a cada entrada até ele aceitar; vale para a empresa toda)
               </label>
               {draft.requiresAcceptance && (
                 <div className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
@@ -479,6 +483,16 @@ export default function AdminReleaseNotesPage() {
                       })),
                     ]}
                   />
+                  <label className="flex items-center gap-3 text-sm">
+                    <Switch
+                      checked={draft.movesToNewVersion}
+                      onCheckedChange={(checked) =>
+                        setDraft({ ...draft, movesToNewVersion: checked })
+                      }
+                    />
+                    Ao aceitar, a empresa passa para a versão nova na hora
+                    (todos os usuários dela entram pelo endereço novo)
+                  </label>
                   <div className="space-y-1">
                     <Label htmlFor="release-contract-summary">
                       O que muda no contrato (aparece na caixa, uma cláusula por

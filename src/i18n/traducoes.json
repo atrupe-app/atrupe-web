@@ -35,6 +35,10 @@
     "es": "CE – Ceará",
     "en": "CE – Ceará"
   },
+  "2905341477": {
+    "es": "Aceptar y pasar a la versión nueva",
+    "en": "Accept and move to the new version"
+  },
   "3327983738": {
     "es": "Punto de venta",
     "en": "Point of sale"
@@ -23710,5 +23714,25 @@
   "ed0d186bb2": {
     "es": "Aceptar y continuar",
     "en": "Accept and continue"
+  },
+  "1019b3a4e0": {
+    "es": "Aceptado. Vas a entrar en la versión nueva de Atrupe.",
+    "en": "Accepted. You are going to the new version of Atrupe."
+  },
+  "ead08439ad": {
+    "es": "Al aceptar, tu empresa pasa a la versión nueva de Atrupe ahora mismo: todos sus usuarios pasan a entrar por la dirección nueva, con el mismo usuario y contraseña y los mismos datos. Si prefieres seguir en la versión actual por ahora, cierra esta ventana; vuelve en la próxima entrada.",
+    "en": "When you accept, your company moves to the new version of Atrupe right away: all its users start signing in at the new address, with the same login and password and the same data. If you prefer to stay on the current version for now, close this window; it returns on your next sign-in."
+  },
+  "d0c630e708": {
+    "es": "Estoy de acuerdo, en nombre de la empresa, con esta actualización y con el {name}.",
+    "en": "I agree, on behalf of the company, with this update and with the {name}."
+  },
+  "340a49f31f": {
+    "es": "Estoy de acuerdo, en nombre de la empresa, con esta actualización.",
+    "en": "I agree, on behalf of the company, with this update."
+  },
+  "bb569b964b": {
+    "es": "Aceptar",
+    "en": "Accept"
   }
 }
