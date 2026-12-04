@@ -66,8 +66,21 @@ type Draft = {
   version: string
   plans: string[]
   highlight: boolean
+  // A caixa de aviso com aceite do administrador e o contrato anexado (04/12/2026)
+  requiresAcceptance: boolean
+  contractId: string
+  contractSummary: string
   items: { kind: ReleaseItemKind; text: string }[]
 }
+
+type ContractVersion = {
+  id: string
+  name: string
+  version: number
+  createdAt: string
+}
+
+const SEM_CONTRATO = 'nenhum'
 
 const ADMIN_KEY = ['release-notes', 'admin']
 
@@ -92,6 +105,9 @@ const EMPTY: Draft = {
   version: '',
   plans: [],
   highlight: true,
+  requiresAcceptance: false,
+  contractId: SEM_CONTRATO,
+  contractSummary: '',
   items: [{ kind: 'NEW', text: '' }],
 }
 
@@ -118,6 +134,15 @@ export default function AdminReleaseNotesPage() {
       const res = await getItem({ route: '/release-notes/admin' })
       return res.success ? (res.data as AdminReleaseNote[]) : []
     },
+  })
+  // As versões do contrato, para anexar à novidade com aceite
+  const { data: contracts } = useQuery({
+    queryKey: ['release-notes', 'admin', 'contracts'],
+    queryFn: async () => {
+      const res = await getItem({ route: '/release-notes/admin/contracts' })
+      return res.success ? (res.data as ContractVersion[]) : []
+    },
+    staleTime: 5 * 60 * 1000,
   })
 
   const refresh = () => {
@@ -148,6 +173,14 @@ export default function AdminReleaseNotesPage() {
       version: draft.version || null,
       plans: draft.plans,
       highlight: draft.highlight,
+      requiresAcceptance: draft.requiresAcceptance,
+      contractId:
+        draft.requiresAcceptance && draft.contractId !== SEM_CONTRATO
+          ? draft.contractId
+          : null,
+      contractSummary: draft.requiresAcceptance
+        ? draft.contractSummary || null
+        : null,
       items: draft.items.filter((item) => item.text.trim()),
     }
     setSaving(true)
@@ -173,6 +206,9 @@ export default function AdminReleaseNotesPage() {
       version: note.version ?? '',
       plans: note.plans,
       highlight: note.highlight,
+      requiresAcceptance: !!note.requiresAcceptance,
+      contractId: note.contractId ?? SEM_CONTRATO,
+      contractSummary: note.contractSummary ?? '',
       items: note.items.length ? note.items : [{ kind: 'NEW', text: '' }],
     })
 
@@ -414,6 +450,54 @@ export default function AdminReleaseNotesPage() {
                 Mostrar o aviso &quot;O que mudou&quot; no painel, na primeira
                 abertura depois de publicar
               </label>
+              {/* O aceite do administrador e o contrato anexado (04/12/2026) */}
+              <label className="flex items-center gap-3 text-sm">
+                <Switch
+                  checked={draft.requiresAcceptance}
+                  onCheckedChange={(checked) =>
+                    setDraft({ ...draft, requiresAcceptance: checked })
+                  }
+                />
+                Exigir o aceite do administrador ao abrir o sistema (a caixa não
+                fecha sem aceitar; vale para a empresa toda)
+              </label>
+              {draft.requiresAcceptance && (
+                <div className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
+                  <SelectBasic
+                    name="release-contract"
+                    label="Contrato anexado (aceitar a novidade aceita esta versão)"
+                    className="w-full"
+                    value={draft.contractId}
+                    onChange={(value) =>
+                      setDraft({ ...draft, contractId: value })
+                    }
+                    options={[
+                      { value: SEM_CONTRATO, label: 'Nenhum' },
+                      ...(contracts ?? []).map((contract) => ({
+                        value: contract.id,
+                        label: `${contract.name} (nº ${contract.version})`,
+                      })),
+                    ]}
+                  />
+                  <div className="space-y-1">
+                    <Label htmlFor="release-contract-summary">
+                      O que muda no contrato (aparece na caixa, uma cláusula por
+                      linha)
+                    </Label>
+                    <Textarea
+                      id="release-contract-summary"
+                      rows={6}
+                      value={draft.contractSummary}
+                      onChange={(event) =>
+                        setDraft({
+                          ...draft,
+                          contractSummary: event.target.value,
+                        })
+                      }
+                    />
+                  </div>
+                </div>
+              )}
               <div className="space-y-3">
                 <Label>Mudanças</Label>
                 {draft.items.map((item, index) => (

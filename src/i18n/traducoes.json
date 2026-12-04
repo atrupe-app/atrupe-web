@@ -23670,5 +23670,45 @@
   "0f744b2dfa": {
     "es": "Para liberar la venta antes del pago, pídaselo al administrador o a quien tenga el permiso &quot;Liberar sin pago&quot;: se hace con el motivo.",
     "en": "To release the sale before payment, ask the administrator or someone with the &quot;Release without payment&quot; permission: it is done with a reason."
+  },
+  "04eac9bcf7": {
+    "es": "Actualización aceptada",
+    "en": "Update accepted"
+  },
+  "91d8e5c66e": {
+    "es": "Sin la aceptación, la suscripción puede cancelarse aquí. El aviso vuelve en la próxima pantalla.",
+    "en": "Without acceptance, the subscription can be cancelled here. The notice returns on the next screen."
+  },
+  "a9a8e35cc1": {
+    "es": "Actualización de Atrupe: {title}",
+    "en": "Atrupe update: {title}"
+  },
+  "949cc41c78": {
+    "es": "Contrato: lo que cambia ({name})",
+    "en": "Contract: what changes ({name})"
+  },
+  "0ef0783ccf": {
+    "es": "Leer el contrato completo",
+    "en": "Read the full contract"
+  },
+  "875f0d92ae": {
+    "es": "Lea el contrato completo antes de aceptar.",
+    "en": "Read the full contract before accepting."
+  },
+  "8deffac535": {
+    "es": "Leí y acepto, en nombre de la empresa, esta actualización y el {name}.",
+    "en": "I have read and accept, on behalf of the company, this update and the {name}."
+  },
+  "d9bd8eddbf": {
+    "es": "Leí y acepto, en nombre de la empresa, esta actualización.",
+    "en": "I have read and accept, on behalf of the company, this update."
+  },
+  "32f3ccedaf": {
+    "es": "No acepto",
+    "en": "I do not accept"
+  },
+  "ed0d186bb2": {
+    "es": "Aceptar y continuar",
+    "en": "Accept and continue"
   }
 }

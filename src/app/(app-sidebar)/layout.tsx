@@ -5,6 +5,7 @@ import { TrialExpiredAlert } from '@/components/TrialExpiredAlert'
 import { PartialBlockAlert } from '@/components/PartialBlockAlert'
 import { BillingPendingAlert } from '@/components/BillingPendingAlert'
 import { AiChatWidgetLazy } from '@/components/ai/AiChatWidgetLazy'
+import { ReleaseAcceptanceGate } from '@/components/common/ReleaseNotes/ReleaseAcceptanceGate'
 import {
   SuporteWhatsAppBotao,
   SuporteWhatsAppProvider,
@@ -28,6 +29,8 @@ export default async function AppLayout({ children }: PropsWithChildren) {
         <TrialExpiredAlert />
         <PartialBlockAlert />
         <BillingPendingAlert />
+        {/* A atualização que o administrador precisa aceitar (04/12/2026) */}
+        <ReleaseAcceptanceGate />
         <MobileHeader />
         {/* O gradiente cobre o menu e a área de trabalho; o menu fica à
             frente, translúcido, e deixa o fundo passar (26/11/2026) */}

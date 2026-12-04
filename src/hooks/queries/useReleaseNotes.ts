@@ -20,9 +20,27 @@ export type ReleaseNote = {
   plans: string[]
   highlight: boolean
   publishedAt: string | null
+  /** Exige o aceite do administrador ao abrir o sistema (04/12/2026) */
+  requiresAcceptance?: boolean
+  /** O contrato anexado: aceitar a novidade aceita esta versão */
+  contractId?: string | null
+  /** O que muda no contrato, como aparece na caixa de aviso */
+  contractSummary?: string | null
   /** Só na lista do cliente */
   seen?: boolean
 }
+
+/** A novidade que a empresa ainda precisa aceitar, com o contrato anexado. */
+export type PendingRelease = ReleaseNote & {
+  contract: {
+    id: string
+    name: string
+    version: number
+    html: string
+  } | null
+}
+
+export const RELEASE_PENDING_KEY = ['release-notes', 'pending']
 
 export type ReleaseSummary = {
   unread: number
@@ -100,4 +118,25 @@ export function useReleaseActions() {
       refresh()
     },
   }
+}
+
+/**
+ * A atualização que o administrador precisa aceitar ao abrir o sistema
+ * (04/12/2026). Só para o administrador; os outros usuários nem perguntam.
+ */
+export function usePendingRelease(enabled: boolean) {
+  return useQuery({
+    queryKey: RELEASE_PENDING_KEY,
+    queryFn: async () => {
+      const res = await getItem({ route: '/release-notes/pending' })
+      return res.success ? ((res.data as PendingRelease | null) ?? null) : null
+    },
+    enabled,
+    staleTime: 5 * 60 * 1000,
+  })
+}
+
+/** O administrador aceita a atualização e o contrato anexado. */
+export async function acceptRelease(id: string) {
+  return createItemNew({ route: `/release-notes/${id}/accept`, data: {} })
 }
