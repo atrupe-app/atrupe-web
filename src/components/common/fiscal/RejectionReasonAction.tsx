@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import {
   IconAlertTriangle,
@@ -7,6 +8,7 @@ import {
   IconPencil,
 } from '@tabler/icons-react'
 
+import { AiContextButton } from '@/components/ai/AiContextButton'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import {
@@ -34,9 +36,10 @@ export function RejectionReasonAction({
 }: RejectionReasonActionProps) {
   const rejectionReason = reason?.trim() || 'Motivo nao informado pela SEFAZ.'
   const { retorno, orientacao } = separarOrientacao(rejectionReason)
+  const [open, setOpen] = useState(false)
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
           type="button"
@@ -83,6 +86,15 @@ export function RejectionReasonAction({
           )}
         </DialogBody>
         <DialogFooter>
+          {/* O assistente explica em linguagem simples (NF-2). A janela fecha
+              para o chat ficar na frente; sem o assistente no plano, o botão
+              não aparece */}
+          <span className="mr-auto" onClick={() => setOpen(false)}>
+            <AiContextButton
+              label="Explicar com o assistente"
+              message={`Minha nota foi recusada com este retorno: "${(retorno || rejectionReason).slice(0, 600)}". O que isso quer dizer e onde eu corrijo no Atrupe?`}
+            />
+          </span>
           <DialogClose asChild>
             <Button type="button" variant="neutralOutline" size="sm">
               Fechar

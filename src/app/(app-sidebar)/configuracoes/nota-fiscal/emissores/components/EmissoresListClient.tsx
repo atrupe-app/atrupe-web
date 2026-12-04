@@ -5,6 +5,7 @@ import { useState } from 'react'
 
 // UI
 import { toast } from 'sonner'
+import { AiContextButton } from '@/components/ai/AiContextButton'
 import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -362,6 +363,11 @@ export function EmissoresListClient() {
           </p>
         </div>
         {/* Botão Novo Emissor removido pois a lista é baseada em empresas cadastradas */}
+        {/* O assistente confere o emissor, o certificado e os produtos (NF-1) */}
+        <AiContextButton
+          label="Conferir minha configuração fiscal"
+          message="Confira a minha configuração fiscal e me diga, em ordem, o que impede a emissão de nota e onde eu corrijo cada pendência."
+        />
       </div>
 
       {isLoading ? (
