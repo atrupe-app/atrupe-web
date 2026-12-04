@@ -4,6 +4,7 @@ import { MobileHeader } from '@/components/layout/MobileHeader'
 import { TrialExpiredAlert } from '@/components/TrialExpiredAlert'
 import { PartialBlockAlert } from '@/components/PartialBlockAlert'
 import { BillingPendingAlert } from '@/components/BillingPendingAlert'
+import { ReleaseAcceptanceGate } from '@/components/common/ReleaseNotes/ReleaseAcceptanceGate'
 import { AiChatWidget } from '@/components/ai/AiChatWidget'
 import {
   SuporteWhatsAppBotao,
@@ -25,6 +26,8 @@ export default async function AppLayout({ children }: PropsWithChildren) {
         <TrialExpiredAlert />
         <PartialBlockAlert />
         <BillingPendingAlert />
+        {/* A atualização que o administrador precisa aceitar (04/12/2026) */}
+        <ReleaseAcceptanceGate />
         <MobileHeader />
         <div className="flex flex-1 overflow-hidden">
           <Sidebar />

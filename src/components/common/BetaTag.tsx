@@ -23,7 +23,7 @@ export function BetaTag({
         className,
       )}
     >
-      beta
+      novo
     </span>
   )
 }
