@@ -1070,6 +1070,8 @@
     "erroAoTestarAutenticacao": "Erro ao testar autenticação",
     "configureOEmissorAntesDe": "Configure o emissor antes de testar autenticação.",
     "gerencieAsConfiguracoesFiscaisPor": "Gerencie as configurações fiscais por empresa/filial",
+    "conferirMinhaConfiguracaoFiscal": "Conferir minha configuração fiscal",
+    "confiraAMinhaConfiguracaoFiscal": "Confira a minha configuração fiscal e me diga, em ordem, o que impede a emissão de nota e onde eu corrijo cada pendência.",
     "nenhumaEmpresaEncontrada": "Nenhuma empresa encontrada",
     "cadastreUmaEmpresaNoMenu": "Cadastre uma empresa no menu Configurações &gt; Empresa e Sistema",
     "removerConfiguracao": "Remover configuração",

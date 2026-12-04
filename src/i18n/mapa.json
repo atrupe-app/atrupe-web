@@ -13781,7 +13781,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/components/common/fiscal/RejectionReasonAction.tsx:98 (jsx)"
+   "src/components/common/fiscal/RejectionReasonAction.tsx:110 (jsx)"
   ]
  },
  "comum.components.corrigirValoresBaseDeCalculo": {
@@ -14325,6 +14325,15 @@
    "src/components/ai/AiProposalCard.tsx:484 (frase)"
   ]
  },
+ "comum.components.explicarComOAssistente": {
+  "pt": "Explicar com o assistente",
+  "marcas": [
+   "fiscal-br"
+  ],
+  "usos": [
+   "src/components/common/fiscal/RejectionReasonAction.tsx:94 (atributo:label)"
+  ]
+ },
  "comum.components.exportarXmlsDeNfE": {
   "pt": "Exportar XMLs de NF-e",
   "marcas": [
@@ -14766,6 +14775,18 @@
    "src/components/ai/AiProposalCard.tsx:442 (frase)"
   ]
  },
+ "comum.components.minhaNotaFoiRecusadaCom": {
+  "pt": "Minha nota foi recusada com este retorno: \"{valor}\". O que isso quer dizer e onde eu corrijo no Atrupe?",
+  "vars": [
+   "valor"
+  ],
+  "marcas": [
+   "fiscal-br"
+  ],
+  "usos": [
+   "src/components/common/fiscal/RejectionReasonAction.tsx:95 (atributo:message)"
+  ]
+ },
  "comum.components.minimo15Caracteres": {
   "pt": "Mínimo 15 caracteres",
   "marcas": [
@@ -14799,7 +14820,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/components/common/fiscal/RejectionReasonAction.tsx:53 (jsx)"
+   "src/components/common/fiscal/RejectionReasonAction.tsx:56 (jsx)"
   ]
  },
  "comum.components.myProfile": {
@@ -15096,7 +15117,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/components/common/fiscal/RejectionReasonAction.tsx:75 (jsx)"
+   "src/components/common/fiscal/RejectionReasonAction.tsx:78 (jsx)"
   ]
  },
  "comum.components.obrigatorioComCstIbsCbs": {
@@ -15432,7 +15453,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/components/common/fiscal/RejectionReasonAction.tsx:55 (jsx)"
+   "src/components/common/fiscal/RejectionReasonAction.tsx:58 (jsx)"
   ]
  },
  "comum.components.reviewBeforeImporting": {
@@ -15945,7 +15966,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/components/common/fiscal/RejectionReasonAction.tsx:76 (jsx)"
+   "src/components/common/fiscal/RejectionReasonAction.tsx:79 (jsx)"
   ]
  },
  "comum.components.texto4": {
@@ -17467,7 +17488,7 @@
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/NewClientForm.tsx:85 (jsx)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/AddressTab.tsx:74 (jsx)",
    "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSuppiler/NewSuppilerForm.tsx:88 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:300 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:302 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/NewCompanyInfo.tsx:263 (jsx)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissorListItem.tsx:693 (jsx)",
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:564 (jsx)",
@@ -17776,7 +17797,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/SyncAddressDialog/index.tsx:212 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/AddressTab.tsx:139 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:327 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:329 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step2/index.tsx:69 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissorListItem.tsx:700 (jsx)",
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:598 (jsx)",
@@ -18000,7 +18021,7 @@
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/cfop/components/NaturezaFormModal.tsx:215 (jsx)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/cfop/components/NaturezaListClient.tsx:296 (jsx)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/ContingenciaNfceDialog.tsx:184 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:454 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:460 (jsx)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissorFormModal.tsx:479 (jsx)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/InutilizarNfceDialog.tsx:206 (jsx)",
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettingsDialogs.tsx:380 (jsx)",
@@ -18240,7 +18261,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/EditClientDialog/index.tsx:176 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/GeneralInfoTab.tsx:416 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/ResponsibilitiesTab.tsx:85 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:255 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:257 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step1/index.tsx:59 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/CompanyFields.tsx:106 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:102 (atributo:label)",
@@ -18258,7 +18279,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/SyncAddressDialog/index.tsx:173 (jsx)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/AddressTab.tsx:243 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:303 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:305 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step2/index.tsx:137 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissorListItem.tsx:713 (jsx)",
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:567 (jsx)",
@@ -18320,7 +18341,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/EditClientDialog/index.tsx:144 (atributo:label)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/SyncAddressDialog/index.tsx:220 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/AddressTab.tsx:132 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:321 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:323 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step2/index.tsx:66 (atributo:label)",
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:606 (jsx)",
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:609 (atributo:placeholder)",
@@ -18558,7 +18579,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/SyncAddressDialog/index.tsx:207 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/AddressTab.tsx:156 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:345 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:347 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step2/index.tsx:79 (atributo:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceDeliveryAddressSection.tsx:227 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceDeliveryAddressSection.tsx:374 (jsx)",
@@ -18818,7 +18839,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/EditClientDialog/index.tsx:159 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/GeneralInfoTab.tsx:294 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:229 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:231 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:36 (atributo:label)",
    "src/app/(blank-layout-pages)/assinatura/contratacao/components/ContractorReadOnly.tsx:46 (atributo:label)",
    "src/app/(blank-layout-pages)/assinatura/contratacao/components/ContractorStep.tsx:259 (atributo:label)",
@@ -18925,7 +18946,7 @@
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/ResponsibilitiesTab.tsx:58 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/papeis/components/PaperDialog.tsx:272 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:127 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:215 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:217 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/NewEmployee/index.tsx:118 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetForm.tsx:337 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/Assets.tsx:171 (jsx)",
@@ -19346,7 +19367,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/EditClientDialog/index.tsx:138 (atributo:label)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Table/Filter.tsx:138 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/AddressTab.tsx:124 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:315 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:317 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step2/index.tsx:95 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceDeliveryAddressSection.tsx:251 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceDeliveryAddressSection.tsx:485 (jsx)",
@@ -19482,7 +19503,7 @@
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:155 (jsx)",
    "src/app/(blank-layout-pages)/assinatura/contratacao/components/TermsDialog.tsx:122 (jsx)",
    "src/components/common/DuplicateQuotationButton.tsx:222 (jsx)",
-   "src/components/common/fiscal/RejectionReasonAction.tsx:88 (jsx)",
+   "src/components/common/fiscal/RejectionReasonAction.tsx:100 (jsx)",
    "src/components/fiscal/FiscalOnboardingModal.tsx:320 (jsx)",
    "src/components/ui/dialog.tsx:54 (jsx)",
    "src/components/ui/sheet.tsx:71 (jsx)"
@@ -20082,7 +20103,7 @@
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/CancelOrderButton.tsx:211 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CancelOrder.tsx:215 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/RedoOrder.tsx:254 (jsx)",
-   "src/components/common/fiscal/RejectionReasonAction.tsx:48 (jsx)"
+   "src/components/common/fiscal/RejectionReasonAction.tsx:51 (jsx)"
   ]
  },
  "comum.geral.mustContainAtLeastOne": {
@@ -20160,7 +20181,7 @@
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/ResponsibilitiesTab.tsx:52 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/fornecedores/components/SuppliersTable/SuppliersData.tsx:80 (jsx)",
    "src/app/(app-sidebar)/cadastros/papeis/components/PaperDialog.tsx:258 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:209 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:211 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/NewEmployee/index.tsx:114 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetForm.tsx:320 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/SetupModal.tsx:145 (jsx)",
@@ -20404,7 +20425,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/SyncAddressDialog/index.tsx:202 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/AddressTab.tsx:194 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:333 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:335 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step2/index.tsx:72 (atributo:label)",
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:590 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceDeliveryAddressSection.tsx:361 (jsx)",
@@ -20810,7 +20831,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/[companyId]/components/AccountDetails.tsx:372 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:103 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:133 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:222 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:224 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/NewEmployee/index.tsx:124 (atributo:label)",
    "src/components/layout/MyProfile/index.tsx:181 (atributo:label)"
   ]
@@ -21070,7 +21091,7 @@
    "src/app/(app-sidebar)/base-de-custos/distribuicao/components/SectorAllocationDialog.tsx:298 (jsx)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/CreditLimitTab.tsx:54 (jsx)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/CreditLimitTab.tsx:63 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:287 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:289 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetForm.tsx:370 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/CostModal.tsx:241 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/SellAssetModal.tsx:205 (jsx)",
@@ -21455,7 +21476,7 @@
   "pt": "RG",
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/GeneralInfoTab.tsx:374 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:239 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:241 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:68 (atributo:label)",
    "src/components/layout/MyProfile/index.tsx:199 (atributo:label)"
   ]
@@ -21486,7 +21507,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/AddressTab.tsx:150 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:339 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:341 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step2/index.tsx:74 (atributo:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceDeliveryAddressSection.tsx:218 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceDeliveryAddressSection.tsx:451 (jsx)",
@@ -21603,7 +21624,7 @@
    "src/app/(app-sidebar)/cadastros/papeis/components/PaperDialog.tsx:426 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:764 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:163 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:397 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:399 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/NewUser/index.tsx:302 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/NewEmployee/index.tsx:153 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/NewCompanyInfo.tsx:332 (jsx)",
@@ -21834,7 +21855,7 @@
  "comum.geral.sheet": {
   "pt": "Folha de pagamento",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:267 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:269 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/FinanceSettingsClient.tsx:113 (propriedade:title)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/PayrollStructure.tsx:411 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/components/Payroll.tsx:167 (atributo:title)",
@@ -21886,7 +21907,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Delete/index.tsx:57 (propriedade:error)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:341 (aviso)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:84 (aviso)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:149 (aviso)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:151 (aviso)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/InactiveEmployee/index.tsx:49 (aviso)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/InactiveUser/index.tsx:64 (aviso)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/NewEmployee/index.tsx:75 (aviso)",
@@ -22044,7 +22065,7 @@
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/GeneralInfoTab.tsx:404 (atributo:label)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/ResponsibilitiesTab.tsx:71 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:245 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:247 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step1/index.tsx:48 (atributo:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceRecipientEditDialog.tsx:657 (atributo:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceRecipientSection.tsx:62 (propriedade:label)",
@@ -22561,7 +22582,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:243 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/OwnershipSection.tsx:335 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/OwnershipSection.tsx:392 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:388 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:390 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/index.tsx:132 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step3/index.tsx:43 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/configuracoes/financeiro/plano-de-contas/components/Actions/EditSubcategoryDialog/index.tsx:224 (jsx)",
@@ -23510,7 +23531,7 @@
  "configuracoes.empresaESistema.baseSalary": {
   "pt": "Salário base",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:286 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:288 (atributo:label)"
   ]
  },
  "configuracoes.empresaESistema.bleedPerSideMm": {
@@ -24068,7 +24089,7 @@
  "configuracoes.empresaESistema.editTeamMember": {
   "pt": "Editar colaborador",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:182 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:184 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/TableData.tsx:210 (atributo:tooltip)"
   ]
  },
@@ -24088,13 +24109,13 @@
  "configuracoes.empresaESistema.employeeUpdated": {
   "pt": "Colaborador atualizado",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:144 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:146 (aviso)"
   ]
  },
  "configuracoes.empresaESistema.employmentType": {
   "pt": "Forma de contratação",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:277 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:279 (atributo:label)"
   ]
  },
  "configuracoes.empresaESistema.enterAValidEmail": {
@@ -25015,14 +25036,14 @@
  "configuracoes.empresaESistema.notProvided": {
   "pt": "Não informada",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:278 (atributo:placeholder)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:280 (atributo:placeholder)",
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:335 (propriedade:label)"
   ]
  },
  "configuracoes.empresaESistema.notProvidedYet": {
   "pt": "Ainda não informado",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:293 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:295 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.notUsedInAnyProcess": {
@@ -25276,7 +25297,7 @@
  "configuracoes.empresaESistema.personalDetails": {
   "pt": "Dados pessoais",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:205 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:207 (jsx)",
    "src/components/layout/MyProfile/index.tsx:168 (jsx)"
   ]
  },
@@ -25999,7 +26020,7 @@
  "configuracoes.empresaESistema.signatureForQuotes": {
   "pt": "Assinatura para orçamentos",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:352 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:354 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.similarToTheErrorRed": {
@@ -26093,7 +26114,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/SubscriptionManagementClient.tsx:119 (atributo:title)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/page.tsx:10 (propriedade:title)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:354 (atributo:title)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:356 (atributo:title)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanySettingsClient.tsx:86 (propriedade:title)",
    "src/components/layout/UserDropdown.tsx:88 (jsx)"
   ]
@@ -26290,7 +26311,7 @@
  "configuracoes.empresaESistema.theBaseSalaryGoesIn": {
   "pt": "O salário base entra como o salário na folha de pagamento do colaborador.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:271 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:273 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.theBleedAndTheSetup": {
@@ -26448,7 +26469,7 @@
  "configuracoes.empresaESistema.theSignatureImageShowsOn": {
   "pt": "A imagem da assinatura aparece nos orçamentos e nas ordens de serviço impressos por esta pessoa.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:356 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:358 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.theSpaceUsedByThe": {
@@ -26901,7 +26922,7 @@
    "pais-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:270 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:272 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.withSetupsTheAssetS": {
@@ -29110,7 +29131,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:449 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:455 (jsx)"
   ]
  },
  "configuracoes.notaFiscal.aJustificativaDeveTerNo": {
@@ -29435,7 +29456,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/ActivationWizardModal.tsx:166 (aviso)",
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:278 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:279 (aviso)"
   ]
  },
  "configuracoes.notaFiscal.autentiqueSeComOCertificado": {
@@ -29508,7 +29529,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:396 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:402 (jsx)"
   ]
  },
  "configuracoes.notaFiscal.cancelada": {
@@ -29765,6 +29786,15 @@
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/ActivationWizardModal.tsx:325 (jsx)"
   ]
  },
+ "configuracoes.notaFiscal.conferirMinhaConfiguracaoFiscal": {
+  "pt": "Conferir minha configuração fiscal",
+  "marcas": [
+   "fiscal-br"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:368 (atributo:label)"
+  ]
+ },
  "configuracoes.notaFiscal.configuracaoDeNfE": {
   "pt": "Configuração de NF-e",
   "marcas": [
@@ -29798,7 +29828,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:232 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:233 (aviso)"
   ]
  },
  "configuracoes.notaFiscal.configuracaoSalva": {
@@ -29881,7 +29911,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:330 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:331 (aviso)"
   ]
  },
  "configuracoes.notaFiscal.configureOEmissorPrimeiro": {
@@ -29919,6 +29949,15 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/cfop/components/NaturezaFormModal.tsx:146 (jsx)"
+  ]
+ },
+ "configuracoes.notaFiscal.confiraAMinhaConfiguracaoFiscal": {
+  "pt": "Confira a minha configuração fiscal e me diga, em ordem, o que impede a emissão de nota e onde eu corrijo cada pendência.",
+  "marcas": [
+   "fiscal-br"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:369 (atributo:message)"
   ]
  },
  "configuracoes.notaFiscal.confirmacaoDaSerieEDo": {
@@ -30075,7 +30114,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:256 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:257 (aviso)"
   ]
  },
  "configuracoes.notaFiscal.definidoPelaLegislacaoDaUf": {
@@ -30370,7 +30409,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:208 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:209 (aviso)"
   ]
  },
  "configuracoes.notaFiscal.emissorConfigurado": {
@@ -30379,7 +30418,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:177 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:178 (aviso)"
   ]
  },
  "configuracoes.notaFiscal.emissoresDeNotaFiscal": {
@@ -30519,7 +30558,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:260 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:261 (aviso)"
   ]
  },
  "configuracoes.notaFiscal.erroAoExcluirCfop": {
@@ -30537,7 +30576,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:238 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:239 (aviso)"
   ]
  },
  "configuracoes.notaFiscal.erroAoExcluirNatureza": {
@@ -30574,7 +30613,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:283 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:284 (aviso)"
   ]
  },
  "configuracoes.notaFiscal.estaAtivoParaEsteEmissor": {
@@ -30813,7 +30852,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:361 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:362 (jsx)"
   ]
  },
  "configuracoes.notaFiscal.gerencieOsCfopsUtilizadosNa": {
@@ -31272,7 +31311,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:394 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:400 (jsx)"
   ]
  },
  "configuracoes.notaFiscal.nenhumaNaturezaCadastrada": {
@@ -31944,8 +31983,8 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:446 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:459 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:452 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:465 (jsx)"
   ]
  },
  "configuracoes.notaFiscal.rps": {
@@ -32137,7 +32176,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:448 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissoresListClient.tsx:454 (jsx)"
   ]
  },
  "configuracoes.notaFiscal.terUmCscAtivoNo": {

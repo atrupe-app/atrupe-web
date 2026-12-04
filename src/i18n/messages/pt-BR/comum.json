@@ -537,6 +537,8 @@
     "retornoRecebidoDaAutorizadoraFiscal": "Retorno recebido da autorizadora fiscal.",
     "oQueFazer": "O que fazer",
     "texto3": "— {onde}",
+    "explicarComOAssistente": "Explicar com o assistente",
+    "minhaNotaFoiRecusadaCom": "Minha nota foi recusada com este retorno: \"{valor}\". O que isso quer dizer e onde eu corrijo no Atrupe?",
     "corrigirEReemitir2": "Corrigir e reemitir",
     "thisPathIsNotConnected": "Este caminho não se liga ao resto do produto",
     "closeThePart": "Fechar a parte",
