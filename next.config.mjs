@@ -31,6 +31,12 @@ const nextConfig = {
             key: 'X-Robots-Tag',
             value: 'noindex, nofollow',
           },
+          // Sem a barra da Vercel (o círculo escuro no canto) para quem está
+          // logado na Vercel; o cliente nunca a vê (Maicol, 04/12/2026)
+          {
+            key: 'x-vercel-skip-toolbar',
+            value: '1',
+          },
         ],
       },
     ]
