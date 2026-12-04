@@ -35,11 +35,11 @@ import { SelectRoleField } from '@/components/common/form/global-inputs/RoleSele
 
 // Hooks
 import { useCurrentEmployee } from '@/hooks/queries/useCurrentEmployee'
-import { useSession } from 'next-auth/react'
+import { useSessionUpdate } from '@/lib/sessao-em-fila'
 
 export function MyProfileDialog() {
   const queryClient = useQueryClient()
-  const { update: updateSession } = useSession()
+  const updateSession = useSessionUpdate()
   const { data: currentEmployee, isLoading, isError } = useCurrentEmployee()
 
   const form = useForm<FormType>({

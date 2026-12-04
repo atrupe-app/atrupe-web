@@ -47,7 +47,7 @@ import { createItemNew, updateItemNew } from '@/actions/_cruds'
 
 // Third-party
 import { useForm } from 'react-hook-form'
-import { useSession } from 'next-auth/react'
+import { useSessionUpdate } from '@/lib/sessao-em-fila'
 
 // Tema de marca (whitelabel)
 import { parseCompanyTheme } from '@/lib/theme'
@@ -79,7 +79,7 @@ export function NewCompany({
   >('')
 
   const queryClient = useQueryClient()
-  const { update } = useSession()
+  const update = useSessionUpdate()
   const router = useRouter()
   const { notifyActionError } = usePlanErrorToast()
 

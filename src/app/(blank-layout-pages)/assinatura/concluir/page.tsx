@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/hooks/useRouter'
-import { useSession } from 'next-auth/react'
+import { useSessionUpdate } from '@/lib/sessao-em-fila'
 import { toast } from 'sonner'
 import { ProgressCircle } from '@/components/ui/progress-circle'
 import {
@@ -67,7 +67,7 @@ export default function FinishSubscriptionPage() {
   const [isChecking, setIsChecking] = useState(false)
   const router = useRouter()
   const searchParams = useSearchParams()
-  const { update } = useSession()
+  const update = useSessionUpdate()
 
   const { refresh } = useRefreshCompanySession()
 

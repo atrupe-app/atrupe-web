@@ -18,6 +18,7 @@ import {
 import type { CompanySessionBlock } from '@/types/checkout'
 // Só o validador (sem a culori): este arquivo vai para o navegador
 import { parseCompanyTheme } from '@/lib/theme/types'
+import { useSessionUpdate } from '@/lib/sessao-em-fila'
 
 interface Props {
   basePath?: string
@@ -52,7 +53,11 @@ export function useCompanySessionContext() {
  * Componente que monitora a atividade do usuário e renova a sessão apenas se estiver ativo
  */
 function SessionActivityHandler({ children }: PropsWithChildren) {
-  const { data: session, status, update } = useSession()
+  const { data: session, status } = useSession()
+  // Na fila: a montagem busca o /user/me e o estado da empresa juntos, e dois
+  // update() ao mesmo tempo podem deixar o cookie da sessão em pedaços
+  // misturados (lib/sessao-em-fila.ts)
+  const update = useSessionUpdate()
   const lastActivityRef = useRef<number>(Date.now())
   const lastCompanyRefreshRef = useRef<number>(0)
   // Na tela de saída nada consulta o servidor nem renova a sessão: um

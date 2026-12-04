@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback } from 'react'
-import { useSession } from 'next-auth/react'
+import { useSessionUpdate } from '@/lib/sessao-em-fila'
 import { fetchCompanySession } from '@/actions/checkout'
 import { useCompanySessionContext } from '@/contexts/nextAuthProvider'
 import type { CompanySessionBlock } from '@/types/checkout'
@@ -15,7 +15,7 @@ import type { CompanySessionBlock } from '@/types/checkout'
  * teste antigo) até sair e entrar de novo.
  */
 export function useRefreshCompanySession() {
-  const { update } = useSession()
+  const update = useSessionUpdate()
   const companySession = useCompanySessionContext()
 
   const apply = useCallback(

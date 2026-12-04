@@ -54,6 +54,7 @@ import { maskCpf, MaskPhoneNumber } from '@/lib/utils'
 
 // Hooks
 import { useSession } from 'next-auth/react'
+import { useSessionUpdate } from '@/lib/sessao-em-fila'
 import { usePermissions } from '@/hooks/usePermissions'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 
@@ -76,7 +77,8 @@ export function EditEmployeeDialog({
   rowData,
   searchParams,
 }: Props) {
-  const { data: session, update: updateSession } = useSession()
+  const { data: session } = useSession()
+  const updateSession = useSessionUpdate()
   // A forma de contratação e o salário base são da folha: só para quem vê
   // valores (sem a permissão, o salário nem vem da API)
   const { hasAnyPermission } = usePermissions()
