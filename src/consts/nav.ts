@@ -1,5 +1,4 @@
 import {
-  IconHome,
   IconRocket,
   IconCoin,
   IconFileInvoice,
@@ -104,13 +103,9 @@ export type SecondaryNavigationType = {
 }
 
 export const defaultMainNavigation: MainNavigationType[] = [
-  // A home no menu (27/11/2026): com o menu recolhido o logo vira o botão de
-  // expandir ao passar o mouse, então o Painel precisa de um caminho próprio
-  {
-    icon: IconHome,
-    title: 'Painel',
-    path: '/dashboard',
-  },
+  // O painel de entrada não é item do menu (Maicol, 03/12/2026): é a tela
+  // inicial do sistema (HOME_PAGE), montada pelas permissões do cargo, e o
+  // logo da empresa leva de volta a ela
   {
     icon: IconCoin,
     title: 'Vendas',
