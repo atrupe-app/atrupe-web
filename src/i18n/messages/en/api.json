@@ -8,6 +8,10 @@
     "missingId": "Missing id",
     "invalidRequestBody": "Invalid request body"
   },
+  "leitura": {
+    "invalidRead": "Invalid read.",
+    "couldNotLoadTheData": "Could not load the data."
+  },
   "proxyImage": {
     "imageUrlIsRequired": "Image URL is required",
     "unauthorizedUrl": "Unauthorized URL",

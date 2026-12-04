@@ -142,6 +142,8 @@
     "create": "Create",
     "delete": "Delete",
     "export": "Export",
+    "advancedPermissions": "Advanced permissions",
+    "restrictedActionsOutsideTheDay": "Restricted actions, outside the day-to-day",
     "positions": "Positions",
     "noPositionsYet": "No positions yet",
     "createTheFirstPosition": "Create the first position",

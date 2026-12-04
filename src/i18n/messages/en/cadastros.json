@@ -164,7 +164,6 @@
     "noSuppliersWithStatus": "No suppliers with status {valor}",
     "noSuppliersYet": "No suppliers yet",
     "addYourFirstSupplier": "Add your first supplier",
-    "view": "View",
     "supplierNotFound": "Supplier not found",
     "yourSearchReturnedNoResults": "Your search returned no results. Try again or create a new supplier",
     "youDonTHavePermission5": "You don't have permission to view the suppliers page."

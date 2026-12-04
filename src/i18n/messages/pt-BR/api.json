@@ -12,6 +12,10 @@
     "informeOPeriodoInicialE": "Informe o período inicial e final.",
     "sessaoExpiradaEntreNovamente": "Sessão expirada. Entre novamente."
   },
+  "leitura": {
+    "invalidRead": "Leitura inválida.",
+    "couldNotLoadTheData": "Não deu para carregar os dados."
+  },
   "proxyImage": {
     "imageUrlIsRequired": "URL da imagem é obrigatória",
     "unauthorizedUrl": "URL não autorizada",

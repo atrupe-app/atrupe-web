@@ -100,7 +100,6 @@
     "linkInvoiceItem": "Link invoice item",
     "chooseTheInternalMaterialAnd": "Choose the internal material and the unit conversion.",
     "each": "{supplierCode} · {quantity} {supplierUnit} · {valor} each",
-    "texto": "{name} ({valor})",
     "conversion": "Conversion",
     "doesItContainEG": "does it contain? E.g., a roll of banner vinyl with 76 m².",
     "inventoryReceipt": "Inventory receipt",

@@ -120,7 +120,6 @@
     "linkInvoiceItem": "Vincular item da nota",
     "chooseTheInternalMaterialAnd": "Escolha o material interno e a conversão da unidade.",
     "each": "{supplierCode} · {quantity} {supplierUnit} · {valor} cada",
-    "texto": "{name} ({valor})",
     "conversion": "Conversão",
     "doesItContainEG": "contém. Ex.: um rolo de lona com 76 m².",
     "inventoryReceipt": "Entrada no estoque",

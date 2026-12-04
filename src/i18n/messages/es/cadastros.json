@@ -164,7 +164,6 @@
     "noSuppliersWithStatus": "Ningún proveedor con estado {valor}",
     "noSuppliersYet": "Ningún proveedor registrado",
     "addYourFirstSupplier": "Registre su primer proveedor",
-    "view": "Ver",
     "supplierNotFound": "Proveedor no encontrado",
     "yourSearchReturnedNoResults": "Su búsqueda no arrojó ningún resultado. Intente de nuevo o cree un nuevo proveedor",
     "youDonTHavePermission5": "Usted no tiene permiso para ver la página de proveedores."

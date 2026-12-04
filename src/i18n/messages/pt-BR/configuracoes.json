@@ -143,6 +143,8 @@
     "create": "Cria",
     "delete": "Exclui",
     "export": "Exporta",
+    "advancedPermissions": "Permissões avançadas",
+    "restrictedActionsOutsideTheDay": "Ações restritas, fora do dia a dia",
     "positions": "Cargos",
     "noPositionsYet": "Nenhum cargo cadastrado",
     "createTheFirstPosition": "Crie o primeiro cargo",

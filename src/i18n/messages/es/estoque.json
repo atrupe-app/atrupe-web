@@ -100,7 +100,6 @@
     "linkInvoiceItem": "Vincular ítem de la factura",
     "chooseTheInternalMaterialAnd": "Elija el material interno y la conversión de la unidad.",
     "each": "{supplierCode} · {quantity} {supplierUnit} · {valor} c/u",
-    "texto": "{name} ({valor})",
     "conversion": "Conversión",
     "doesItContainEG": "contiene. Ej.: un rollo de lona con 76 m².",
     "inventoryReceipt": "Entrada al inventario",
