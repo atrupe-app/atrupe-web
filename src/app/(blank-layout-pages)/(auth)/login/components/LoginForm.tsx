@@ -124,6 +124,12 @@ export function LoginForm() {
 
     if (res && res.ok && !res.error) {
       setIsLoading(true)
+      // A moldura da página (layout raiz) foi desenhada sem sessão: é nela
+      // que entra o CSS do tema da empresa (fundo e cor da marca). Navegando
+      // por dentro do app ela não se redesenha (nem com router.refresh), e o
+      // fundo gravado só aparecia depois de um F5 (03/12/2026). A entrada é
+      // uma navegação completa, como a saída (/logout)
+      const enter = (target: string) => window.location.assign(target)
       // Se não há URL de redirecionamento específica, verificar preferência da academy
       if (!redirectUrl) {
         // Aguardar um momento para a sessão ser estabelecida
@@ -139,12 +145,12 @@ export function LoginForm() {
           )
           const isAcademyEnabled = academyPrefs[session.user.userId] === true
 
-          router.replace(isAcademyEnabled ? '/academy/start' : '/')
+          enter(isAcademyEnabled ? '/academy/start' : '/')
         } else {
-          router.replace('/')
+          enter('/')
         }
       } else {
-        router.replace(redirectUrl)
+        enter(redirectUrl)
       }
 
       setTimeout(() => {
