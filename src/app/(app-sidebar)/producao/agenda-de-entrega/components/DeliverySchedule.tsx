@@ -113,10 +113,18 @@ export function DeliverySchedule({ searchParams }: SearchParamsType) {
     },
   ]
 
-  // Filtrar abas baseado no plano
-  const filteredTabs = canManageDeliverySchedule()
-    ? tabs
-    : tabs.filter((tab) => tab.tab !== 'producao' && tab.tab !== 'todos')
+  // Filtrar abas baseado no plano. "A faturar" só com o faturar na entrega
+  // (LITE em diante): no START a série fatura no pedido, e a aba ficava
+  // sempre vazia (Maicol, 04/12/2026)
+  const canBillOnDelivery = hasFeature(
+    FEATURES.SALES.CAN_BILL_ON_DELIVERY_AND_CHECKOUT,
+  )
+  const filteredTabs = tabs.filter(
+    (tab) =>
+      (canManageDeliverySchedule() ||
+        (tab.tab !== 'producao' && tab.tab !== 'todos')) &&
+      (canBillOnDelivery || tab.tab !== 'faturamento'),
+  )
 
   const statusLabel =
     tabs?.find((tab) => tab.tab === searchParams.status)?.label || ''
