@@ -161,13 +161,14 @@ export function ReleaseAcceptanceGate() {
                 </h3>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {items.map((item, index) => {
-                    const { Icon, tone } = KIND_ICON[item.kind] ?? KIND_ICON.NEW
+                    // O FeaturedIcon da main não tem tom por tipo
+                    const { Icon } = KIND_ICON[item.kind] ?? KIND_ICON.NEW
                     return (
                       <li
                         key={index}
                         className="flex gap-3 rounded-xl border border-gray-200 bg-white p-4"
                       >
-                        <FeaturedIcon Icon={Icon} tone={tone} size="sm" />
+                        <FeaturedIcon Icon={Icon} size="sm" />
                         <div className="min-w-0 space-y-1">
                           <p className="text-sm font-semibold text-gray-900">
                             {item.title || item.text}
