@@ -141,10 +141,10 @@ export function ReleaseAcceptanceGate() {
             <DialogTitle className="text-2xl font-semibold leading-tight text-white">
               {pending.title}
             </DialogTitle>
-            <DialogDescription className="mt-2 max-w-[60ch] text-sm text-white/85">
+            <DialogDescription className="mt-2 max-w-[60ch] text-base text-white">
               {pending.summary}
             </DialogDescription>
-            <p className="mt-3 text-xs text-white/70">
+            <p className="mt-3 text-sm text-white">
               {[
                 pending.version,
                 formatToLocaleDate(pending.publishedAt ?? undefined),
