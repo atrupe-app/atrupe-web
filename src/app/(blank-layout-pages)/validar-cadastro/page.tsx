@@ -145,7 +145,10 @@ export default function ValidationPage() {
 
           // Buscar a sessão para obter o userId
           const { getSession } = await import('next-auth/react')
-          const session = await getSession()
+          // Sem o aviso às abas: a própria aba também o recebe e busca a sessão
+          // de novo, sem esperar, enquanto a página seguinte já grava a dela
+          // (lib/cookies-da-sessao.ts)
+          const session = await getSession({ broadcast: false })
 
           if (session?.user?.userId) {
             const academyPrefs = JSON.parse(
