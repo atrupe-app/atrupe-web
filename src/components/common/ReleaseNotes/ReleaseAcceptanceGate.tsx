@@ -1,19 +1,27 @@
 'use client'
 
 // A caixa de aviso com aceite (04/12/2026): quando uma atualização pede o
-// aceite do administrador, ela abre ao entrar no sistema, em qualquer tela:
-// primeiro as melhorias, no fim o que muda no contrato (com o texto inteiro à
-// mão) e um "Estou de acordo". Quem não quer fecha a janela e continua na
-// versão atual; ela volta na próxima entrada, até aceitar (Maicol, 04/12).
-// O aceite é da empresa: um administrador aceita e vale para todos. Com
-// "passa para a versão nova", a empresa muda de endereço na hora. Os demais
-// usuários seguem usando normalmente.
+// aceite do administrador, ela abre ao entrar no sistema, em qualquer tela,
+// com cara de novidade, não de contrato (Maicol, 04/12): um cabeçalho de
+// destaque, as novidades como cartões de benefício (o recurso e o que ele
+// traz) e, só no fim, os termos do contrato que entram, com "Estou de
+// acordo". Quem não quer fecha a janela e continua na versão atual; ela
+// volta na próxima entrada, até aceitar. O aceite é da empresa: um
+// administrador aceita e vale para todos. Com "passa para a versão nova", a
+// empresa muda de endereço na hora. Os demais usuários seguem usando.
 
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
-import { IconFileText, IconSparkles } from '@tabler/icons-react'
+import {
+  IconCircleCheck,
+  IconFileText,
+  IconRocket,
+  IconSparkles,
+  IconTrendingUp,
+  IconX,
+} from '@tabler/icons-react'
 
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -22,7 +30,6 @@ import {
   DialogBody,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
@@ -35,8 +42,8 @@ import {
   RELEASE_SUMMARY_KEY,
   acceptRelease,
   usePendingRelease,
+  type ReleaseItemKind,
 } from '@/hooks/queries/useReleaseNotes'
-import { ReleaseNoteItems } from './ReleaseNoteItems'
 
 // Fechada nesta entrada: não volta até a próxima (o prefixo é o dos guardados
 // da aba, apagados no logout; a aba nova é uma entrada nova)
@@ -48,6 +55,16 @@ const closedNow = (id: string) => {
   } catch {
     return false
   }
+}
+
+/** O ícone e o tom de cada tipo de novidade, no cartão de benefício. */
+const KIND_ICON: Record<
+  ReleaseItemKind,
+  { Icon: typeof IconSparkles; tone: 'brand' | 'success' | 'info' }
+> = {
+  NEW: { Icon: IconSparkles, tone: 'brand' },
+  IMPROVEMENT: { Icon: IconTrendingUp, tone: 'success' },
+  FIX: { Icon: IconCircleCheck, tone: 'info' },
 }
 
 export function ReleaseAcceptanceGate() {
@@ -67,6 +84,7 @@ export function ReleaseAcceptanceGate() {
     .split(/\n+/)
     .map((line) => line.trim())
     .filter(Boolean)
+  const items = pending.items ?? []
 
   const close = () => {
     try {
@@ -102,60 +120,70 @@ export function ReleaseAcceptanceGate() {
   return (
     <>
       <Dialog open onOpenChange={(next) => !next && close()}>
-        <DialogContent className="flex max-h-[90vh] flex-col sm:max-w-[680px]">
-          <DialogHeader>
-            <div className="flex items-center gap-4">
-              <FeaturedIcon Icon={IconSparkles} tone="success" />
-              <div>
-                <DialogTitle>{`Atualização do Atrupe: ${pending.title}`}</DialogTitle>
-                <DialogDescription>
-                  {[
-                    pending.version,
-                    formatToLocaleDate(pending.publishedAt ?? undefined),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </DialogDescription>
-              </div>
-            </div>
+        <DialogContent
+          closeButton={false}
+          className="flex max-h-[92vh] flex-col gap-0 overflow-hidden p-0 sm:max-w-[800px]"
+        >
+          {/* O cabeçalho de destaque: a novidade, não o contrato */}
+          <DialogHeader className="relative shrink-0 space-y-0 overflow-visible border-0 bg-gradient-to-br from-brand-500 to-brand-700 px-8 pb-7 pt-8 text-left text-white">
+            <button
+              type="button"
+              aria-label="Fechar e continuar na versão atual"
+              onClick={close}
+              className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <IconX size={ICON_SIZE.md} aria-hidden />
+            </button>
+            <p className="type-eyebrow mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-white">
+              <IconRocket size={ICON_SIZE.sm} aria-hidden />
+              Novidades do Atrupe
+            </p>
+            <DialogTitle className="text-2xl font-semibold leading-tight text-white">
+              {pending.title}
+            </DialogTitle>
+            <DialogDescription className="mt-2 max-w-[60ch] text-sm text-white/85">
+              {pending.summary}
+            </DialogDescription>
+            <p className="mt-3 text-xs text-white/70">
+              {[
+                pending.version,
+                formatToLocaleDate(pending.publishedAt ?? undefined),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
           </DialogHeader>
 
-          <DialogBody className="min-h-0 flex-1 space-y-5 overflow-y-auto">
-            <p className="text-sm text-gray-700">{pending.summary}</p>
-            <ReleaseNoteItems items={pending.items} />
-
-            {contract && (
-              <section className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="flex items-center gap-2 text-sm font-semibold text-gray-800">
-                    <IconFileText size={ICON_SIZE.sm} aria-hidden />
-                    {`Contrato: o que muda (${contract.name})`}
-                  </p>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="neutralOutline"
-                    onClick={() => setContractOpen(true)}
-                  >
-                    Ler o contrato completo
-                  </Button>
-                </div>
-                {clauses.length > 0 ? (
-                  <div className="space-y-2 text-sm text-gray-700">
-                    {clauses.map((line, index) => (
-                      <p key={index}>{line}</p>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm text-gray-700">
-                    Leia o contrato completo antes de aceitar.
-                  </p>
-                )}
+          <DialogBody className="min-h-0 flex-1 space-y-6 overflow-y-auto px-8 py-6">
+            {items.length > 0 && (
+              <section className="space-y-3">
+                <h3 className="type-eyebrow text-gray-600">O que você ganha</h3>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {items.map((item, index) => {
+                    const { Icon, tone } = KIND_ICON[item.kind] ?? KIND_ICON.NEW
+                    return (
+                      <li
+                        key={index}
+                        className="flex gap-3 rounded-xl border border-gray-200 bg-white p-4"
+                      >
+                        <FeaturedIcon Icon={Icon} tone={tone} size="sm" />
+                        <div className="min-w-0 space-y-1">
+                          <p className="text-sm font-semibold text-gray-900">
+                            {item.title || item.text}
+                          </p>
+                          {item.title ? (
+                            <p className="text-sm text-gray-700">{item.text}</p>
+                          ) : null}
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ul>
               </section>
             )}
 
             {pending.movesToNewVersion && (
-              <p className="text-sm text-gray-700">
+              <p className="rounded-xl bg-brand-50 p-4 text-sm text-gray-800">
                 Ao aceitar, sua empresa passa para a versão nova do Atrupe na
                 hora: todos os usuários dela passam a entrar pelo endereço novo,
                 com o mesmo usuário e senha e os mesmos dados. Se preferir
@@ -164,6 +192,37 @@ export function ReleaseAcceptanceGate() {
               </p>
             )}
 
+            {contract && (
+              <section className="space-y-2 border-t border-gray-200 pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-700">
+                    <IconFileText size={ICON_SIZE.sm} aria-hidden />
+                    Termos do contrato que entram com esta versão
+                  </h3>
+                  <button
+                    type="button"
+                    className="text-sm font-medium text-brand-600 underline-offset-2 hover:underline"
+                    onClick={() => setContractOpen(true)}
+                  >
+                    {`Ler o contrato completo (${contract.name})`}
+                  </button>
+                </div>
+                {clauses.length > 0 ? (
+                  <ul className="space-y-1.5 text-sm text-gray-600">
+                    {clauses.map((line, index) => (
+                      <li key={index}>{line}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm text-gray-600">
+                    Leia o contrato completo antes de aceitar.
+                  </p>
+                )}
+              </section>
+            )}
+          </DialogBody>
+
+          <div className="flex flex-col gap-4 border-t border-gray-200 bg-gray-50 px-8 py-5 sm:flex-row sm:items-center sm:justify-between">
             <label className="flex items-start gap-3 text-sm text-gray-800">
               <Checkbox
                 checked={agreed}
@@ -176,11 +235,9 @@ export function ReleaseAcceptanceGate() {
                   : 'Estou de acordo, em nome da empresa, com esta atualização.'}
               </span>
             </label>
-          </DialogBody>
-
-          <DialogFooter>
             <Button
               type="button"
+              className="shrink-0"
               disabled={!agreed}
               isLoading={saving}
               onClick={accept}
@@ -189,7 +246,7 @@ export function ReleaseAcceptanceGate() {
                 ? 'Aceitar e passar para a versão nova'
                 : 'Aceitar'}
             </Button>
-          </DialogFooter>
+          </div>
         </DialogContent>
       </Dialog>
 

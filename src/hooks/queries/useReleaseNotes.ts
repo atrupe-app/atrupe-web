@@ -16,7 +16,8 @@ export type ReleaseNote = {
   title: string
   summary: string
   version: string | null
-  items: { kind: ReleaseItemKind; text: string }[]
+  /** O recurso (title, opcional) e o benefício (text) */
+  items: { kind: ReleaseItemKind; title?: string | null; text: string }[]
   plans: string[]
   highlight: boolean
   publishedAt: string | null

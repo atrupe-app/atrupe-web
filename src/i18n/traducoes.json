@@ -23734,5 +23734,25 @@
   "bb569b964b": {
     "es": "Aceptar",
     "en": "Accept"
+  },
+  "40b0f75d23": {
+    "es": "Novedades de Atrupe",
+    "en": "What's new in Atrupe"
+  },
+  "6df6a59379": {
+    "es": "Lo que ganas",
+    "en": "What you get"
+  },
+  "699eaefa4f": {
+    "es": "Términos del contrato que entran con esta versión",
+    "en": "Contract terms that come with this version"
+  },
+  "14a344b3d8": {
+    "es": "Leer el contrato completo ({name})",
+    "en": "Read the full contract ({name})"
+  },
+  "cfb0e38276": {
+    "es": "Cerrar y seguir en la versión actual",
+    "en": "Close and stay on the current version"
   }
 }

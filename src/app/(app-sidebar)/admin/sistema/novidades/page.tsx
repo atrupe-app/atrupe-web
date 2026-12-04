@@ -71,7 +71,7 @@ type Draft = {
   contractId: string
   contractSummary: string
   movesToNewVersion: boolean
-  items: { kind: ReleaseItemKind; text: string }[]
+  items: { kind: ReleaseItemKind; title?: string | null; text: string }[]
 }
 
 type ContractVersion = {
@@ -517,7 +517,7 @@ export default function AdminReleaseNotesPage() {
                 {draft.items.map((item, index) => (
                   <div
                     key={index}
-                    className="grid items-end gap-2 sm:grid-cols-[160px_1fr_auto]"
+                    className="grid items-end gap-2 sm:grid-cols-[140px_200px_1fr_auto]"
                   >
                     <SelectBasic
                       name={`release-kind-${index}`}
@@ -529,9 +529,17 @@ export default function AdminReleaseNotesPage() {
                       }
                     />
                     <Input
+                      value={item.title ?? ''}
+                      maxLength={80}
+                      placeholder="O recurso (título do cartão)"
+                      onChange={(event) =>
+                        setItem(index, { title: event.target.value })
+                      }
+                    />
+                    <Input
                       value={item.text}
                       maxLength={400}
-                      placeholder="O que mudou, do jeito que o cliente entende"
+                      placeholder="O benefício, do jeito que o cliente entende"
                       onChange={(event) =>
                         setItem(index, { text: event.target.value })
                       }

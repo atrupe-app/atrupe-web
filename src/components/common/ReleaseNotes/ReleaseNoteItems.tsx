@@ -37,7 +37,17 @@ export function ReleaseNoteItems({ items }: { items: ReleaseNote['items'] }) {
           >
             {KIND[item.kind]?.label ?? item.kind}
           </Badge>
-          <span className="text-gray-700">{item.text}</span>
+          <span className="text-gray-700">
+            {item.title ? (
+              <>
+                <span className="font-semibold text-gray-900">
+                  {item.title}
+                </span>
+                {': '}
+              </>
+            ) : null}
+            {item.text}
+          </span>
         </li>
       ))}
     </ul>
