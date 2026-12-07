@@ -23754,5 +23754,17 @@
   "cfb0e38276": {
     "es": "Cerrar y seguir en la versión actual",
     "en": "Close and stay on the current version"
+  },
+  "3aa2e3fc0f": {
+    "es": "PNG o JPG - proporción 4:3",
+    "en": "PNG or JPG - 4:3 aspect ratio"
+  },
+  "98d47b48e2": {
+    "es": "Ningún archivo elegido",
+    "en": "No file chosen"
+  },
+  "2ec1311888": {
+    "es": "Ver la guía completa de la actualización",
+    "en": "See the full update guide"
   }
 }
