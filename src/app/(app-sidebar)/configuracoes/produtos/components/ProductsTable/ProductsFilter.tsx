@@ -46,12 +46,15 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
   const set = (key: string, value: string) =>
     updateFilterParam(key, value, { router, params })
 
+  // Os três filtros de todos os planos cabem na linha da busca a partir de
+  // 1280 px de tela (07/12/2026): com 220 px cada, a Ordem caía sozinha
+  // para a linha de baixo
   return (
     <>
       <SelectBasic
         name="setor"
         label="Setor"
-        className="w-full sm:w-[220px]"
+        className="w-full sm:w-[180px]"
         options={[{ value: 'all', label: 'Todos' }, ...sectorOptions]}
         value={sectorId}
         onChange={(value) => {
@@ -63,7 +66,7 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="grupo"
         label="Grupo"
-        className="w-full sm:w-[220px]"
+        className="w-full sm:w-[180px]"
         options={[{ value: 'all', label: 'Todos' }, ...groupOptions]}
         value={searchParams?.categoryId || 'all'}
         onChange={(value) => set('categoryId', String(value))}
@@ -73,7 +76,7 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="ordem"
         label="Ordem"
-        className="w-full sm:w-[200px]"
+        className="w-full sm:w-[180px]"
         options={[
           { value: 'all', label: 'Ordem de cadastro' },
           { value: 'nome', label: 'Nome (A–Z)' },

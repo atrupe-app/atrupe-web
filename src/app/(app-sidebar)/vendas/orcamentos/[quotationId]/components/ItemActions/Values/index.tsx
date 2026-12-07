@@ -38,7 +38,7 @@ import { updateItemNew } from '@/actions/_cruds'
 import { QuotationType, QuotationItemType } from '@/types/sales/quotation'
 
 // Libs
-import { cn, parseCurrencyToBrl } from '@/lib/utils'
+import { parseCurrencyToBrl } from '@/lib/utils'
 import { discountOverBase } from '@/lib/discountLimit'
 import { QUOTATION_DATA_QUERY_KEY } from '../../Quotation'
 
@@ -334,24 +334,19 @@ export function ValuesDialog({ open, quotationData, setOpen, rowData }: Props) {
               </div>
               {/* ALT-25: a diferença para mais sobre o preço base é o valor
                   agregado. Fica embutido no valor do item: aparece aqui, no
-                  registro, e não como linha própria na proposta */}
-              <div className="flex w-full flex-col gap-1">
-                <p className="text-sm font-medium text-gray-700">
-                  Valor agregado
-                </p>
-                <p
-                  className={cn(
-                    'rounded-lg px-4 py-2 text-sm',
-                    surcharge > 0
-                      ? 'bg-success-50 text-success-700'
-                      : 'bg-gray-50 text-gray',
-                  )}
-                >
-                  {surcharge > 0
-                    ? `+ R$ ${parseCurrencyToBrl(surcharge)}${surchargePercentText} sobre o valor base. Fica embutido no valor do item e não conta como desconto.`
-                    : 'Nenhum. Suba o valor total para registrar um acréscimo; ele fica embutido no valor do item, sem linha própria na proposta.'}
-                </p>
-              </div>
+                  registro, e não como linha própria na proposta. Sem
+                  acréscimo o quadro não aparece (07/12/2026): o aviso vazio
+                  só ocupava a janela */}
+              {surcharge > 0 && (
+                <div className="flex w-full flex-col gap-1">
+                  <p className="text-sm font-medium text-gray-700">
+                    Valor agregado
+                  </p>
+                  <p className="rounded-lg bg-success-50 px-4 py-2 text-sm text-success-700">
+                    {`+ R$ ${parseCurrencyToBrl(surcharge)}${surchargePercentText} sobre o valor base. Fica embutido no valor do item e não conta como desconto.`}
+                  </p>
+                </div>
+              )}
             </form>
           </Form>
         </DialogBody>

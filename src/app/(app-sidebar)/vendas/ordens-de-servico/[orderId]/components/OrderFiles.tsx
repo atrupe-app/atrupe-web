@@ -8,13 +8,14 @@
 // gerenciadores, com o acesso do gerenciador.
 
 // React
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSession } from 'next-auth/react'
 
 // UI
-import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
+import { Separator } from '@/components/ui/separator'
+import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 
 // Components
@@ -35,7 +36,7 @@ import {
 import { toast } from 'sonner'
 
 // Icons
-import { IconPaperclip, IconTrash } from '@tabler/icons-react'
+import { IconFiles, IconPaperclip, IconTrash } from '@tabler/icons-react'
 
 const when = (value: string) =>
   new Date(value).toLocaleDateString('pt-BR', {
@@ -59,6 +60,7 @@ export function OrderFiles({
   const [chosen, setChosen] = useState<File[]>([])
   const [sending, setSending] = useState<string | null>(null)
   const [inputKey, setInputKey] = useState(0)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   const load = useCallback(async () => {
     const res = await fetchOrderFiles(token, orderId)
@@ -99,7 +101,8 @@ export function OrderFiles({
   return (
     <Card className="w-full">
       <CardHeader>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-3">
+          <FeaturedIcon tone="neutral" Icon={IconFiles} />
           <CardTitle>Arquivos da O.S.</CardTitle>
           <InfoHint title="Arquivos da O.S.">
             <p>
@@ -113,16 +116,21 @@ export function OrderFiles({
           </InfoHint>
         </div>
       </CardHeader>
-      <CardContent className="space-y-4">
+      {/* O respiro dos outros cartões da venda (Entrega, Condições de
+          pagamento): 24 px dos lados. O campo de arquivo do navegador saía
+          sem margem e no idioma do navegador (07/12/2026) */}
+      <Separator className="mb-4" />
+      <CardContent className="space-y-4 px-6 pb-5">
         {!canceled && (
           <PermissionGate permissions={['sale:order:edit']}>
-            <div className="flex flex-wrap items-end gap-3">
-              <Input
+            <div className="flex flex-wrap items-center gap-3">
+              <input
                 key={inputKey}
+                ref={inputRef}
                 type="file"
                 multiple
                 aria-label="Escolher arquivos"
-                className="max-w-sm"
+                className="sr-only"
                 onChange={(event) =>
                   setChosen(Array.from(event.target.files || []))
                 }
@@ -130,6 +138,20 @@ export function OrderFiles({
               <Button
                 type="button"
                 variant="neutralOutline"
+                disabled={!!sending}
+                onClick={() => inputRef.current?.click()}
+              >
+                Escolher arquivos
+              </Button>
+              <span className="min-w-0 max-w-sm truncate text-sm text-gray">
+                {chosen.length === 0
+                  ? 'Nenhum arquivo escolhido'
+                  : chosen.length === 1
+                    ? chosen[0].name
+                    : `${chosen.length} arquivos escolhidos`}
+              </span>
+              <Button
+                type="button"
                 LeftIcon={IconPaperclip}
                 disabled={!chosen.length || !!sending}
                 onClick={send}
