@@ -17,6 +17,13 @@ export const BETA_APP_URL =
 export const STABLE_APP_URL =
   process.env.NEXT_PUBLIC_STABLE_APP_URL || 'https://app.atrupe.com.br'
 
+/**
+ * O guia da atualização em PDF, tela por tela, com o antes e o agora (07/12/2026).
+ * A caixa de aceite da versão nova leva a ele. Fica em public/docs, servido pelo
+ * próprio front, nos dois endereços.
+ */
+export const UPDATE_GUIDE_URL = '/docs/atrupe-start-guia-da-atualizacao.pdf'
+
 /** O endereço sem o protocolo e sem a barra final, como o usuário o lê. */
 export function hostOf(url: string): string {
   return url.replace(/^https?:\/\//, '').replace(/\/+$/, '')

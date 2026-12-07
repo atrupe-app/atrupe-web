@@ -16,6 +16,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import {
   IconCircleCheck,
+  IconArrowUpRight,
   IconFileText,
   IconRocket,
   IconSparkles,
@@ -36,6 +37,7 @@ import {
 import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { ICON_SIZE } from '@/components/ui/icon'
 import { formatToLocaleDate } from '@/lib/formatDate'
+import { UPDATE_GUIDE_URL } from '@/config/channels'
 import {
   RELEASE_LIST_KEY,
   RELEASE_PENDING_KEY,
@@ -157,7 +159,25 @@ export function ReleaseAcceptanceGate() {
           <DialogBody className="min-h-0 flex-1 space-y-6 overflow-y-auto px-8 py-6">
             {items.length > 0 && (
               <section className="space-y-3">
-                <h3 className="type-eyebrow text-gray-600">O que você ganha</h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="type-eyebrow text-gray-600">
+                    O que você ganha
+                  </h3>
+                  {/* O guia da atualização, tela por tela, antes e agora
+                      (Maicol, 07/12/2026): para o administrador ver tudo o
+                      que muda antes de decidir */}
+                  {pending.movesToNewVersion && (
+                    <a
+                      href={UPDATE_GUIDE_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 underline-offset-2 hover:underline"
+                    >
+                      Ver o guia completo da atualização
+                      <IconArrowUpRight size={ICON_SIZE.sm} aria-hidden />
+                    </a>
+                  )}
+                </div>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {items.map((item, index) => {
                     const { Icon, tone } = KIND_ICON[item.kind] ?? KIND_ICON.NEW
