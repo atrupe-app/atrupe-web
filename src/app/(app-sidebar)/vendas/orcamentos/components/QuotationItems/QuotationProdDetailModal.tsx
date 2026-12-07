@@ -759,8 +759,10 @@ export function QuotationProdDetailModal({
                     control={control}
                     name="imageUrl"
                     className="w-full h-full"
-                    maxSize={1024 * 50}
-                    customHelpText="PNG ou JPG até 50KB e 200x150px"
+                    // Reduz sozinha, como o cadastro de produtos: a foto acima
+                    // de 50 KB era recusada sem explicação (Lívia, 07/12/2026)
+                    compress="small"
+                    customHelpText="PNG ou JPG até 10MB - (proporção 4:3)"
                   />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-4">

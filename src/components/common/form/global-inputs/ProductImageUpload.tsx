@@ -9,6 +9,10 @@ import {
 } from '@/components/ui/form'
 import { FileUploader } from '@/components/ui/file-uploader'
 import { useUploadFile } from '@/hooks/use-upload-file'
+import {
+  useImageCompression,
+  type ImageSize,
+} from '@/hooks/use-image-compression'
 
 // Lib Imports
 import { cn } from '@/lib/utils'
@@ -28,6 +32,12 @@ interface Props<T extends FieldValues> {
   maxHeight?: string
   customHelpText?: string
   maxSize?: number
+  /**
+   * Reduz a imagem antes de enviar, como no cadastro de produtos: aceita até
+   * 10 MB e o sistema deixa no tamanho certo. Sem isso, vale o maxSize, e
+   * a foto acima dele é recusada
+   */
+  compress?: ImageSize
 }
 
 export function ProductImageUpload<T extends FieldValues>({
@@ -37,9 +47,15 @@ export function ProductImageUpload<T extends FieldValues>({
   maxHeight,
   customHelpText,
   maxSize = 1024 * 50, // 50KB
+  compress,
 }: Props<T>) {
   const { handleUpload, isUploading, setUploadedFiles, uploadedFiles } =
     useUploadFile()
+  const {
+    compressImage,
+    isCompressing,
+    error: compressionError,
+  } = useImageCompression()
   const { _formValues } = control
   // A imagem enviada aparece só depois de baixar: até lá, o aviso de carregando
   const [loadedSrc, setLoadedSrc] = useState<string>()
@@ -71,22 +87,36 @@ export function ProductImageUpload<T extends FieldValues>({
                 <FileUploader
                   multiple={false}
                   maxFileCount={1}
-                  maxSize={maxSize}
+                  maxSize={compress ? 1024 * 1024 * 10 : maxSize}
                   onUpload={async (files: File[]) => {
-                    const res = await handleUpload(files)
+                    let toSend = files
+                    if (compress) {
+                      try {
+                        toSend = await Promise.all(
+                          files.map((file) => compressImage(file, compress)),
+                        )
+                      } catch {
+                        // O erro aparece abaixo da caixa (compressionError)
+                        return
+                      }
+                    }
+                    const res = await handleUpload(toSend)
                     if (res) field.onChange(res)
                   }}
                   customHelpText={customHelpText}
-                  disabled={isUploading}
+                  disabled={isUploading || isCompressing}
                   className={cn(className)}
                 />
               </FormControl>
               <FormMessage />
+              {compressionError && (
+                <p className="text-xs text-error">{compressionError}</p>
+              )}
             </FormItem>
           )}
         />
       )}
-      {!uploadedFiles && isUploading && (
+      {!uploadedFiles && (isUploading || isCompressing) && (
         <LoadingMessage className={LOADING_OVERLAY}>
           Enviando a imagem…
         </LoadingMessage>
