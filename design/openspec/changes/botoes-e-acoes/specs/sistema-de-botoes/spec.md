@@ -67,13 +67,14 @@ sistema; o pressionado SHALL ser mais escuro que o hover.
 Todo botão só-ícone SHALL ter `aria-label` e uma dica (tooltip) com o mesmo
 texto; `title` nativo SHALL NOT ser usado em botões.
 
-#### Scenario: Botão de expandir a barra recolhida
+#### Scenario: Chevron de recolher e expandir a barra lateral
 
-- **WHEN** a barra lateral está recolhida e o usuário foca o botão de
-  expandir, que mostra só o ícone
-- **THEN** o leitor de tela lê "Expandir menu" e uma dica com o mesmo texto
-  aparece; com a barra aberta o botão mostra o texto "Recolher menu" e não
-  repete a dica
+- **WHEN** o usuário foca o chevron no canto da faixa do logo, com a barra
+  aberta ou recolhida (o botão mostra só o ícone nos dois estados)
+- **THEN** o leitor de tela lê "Recolher menu" (barra aberta) ou "Expandir
+  menu" (barra recolhida) e uma dica com o mesmo texto aparece; o chevron
+  não ocupa largura do cabeçalho, e o logo (aberta) ou o símbolo da marca
+  (recolhida) fica no mesmo lugar nos dois estados
 
 #### Scenario: Auditoria por rota
 
