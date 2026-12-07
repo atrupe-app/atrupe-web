@@ -23,6 +23,7 @@ import type { Path, Control, FieldValues } from 'react-hook-form'
 import {
   useImageCompression,
   type ImageSize,
+  IMAGE_SIZE_SUGGESTION,
 } from '@/hooks/use-image-compression'
 import { useUploadFile } from '@/hooks/use-upload-file'
 import { cn } from '@/lib/utils'
@@ -257,7 +258,7 @@ export function FormImageUploadBigSmall<T extends FieldValues>({
                           </span>
                         </p>
                         <p className="text-xs text-gray-500">
-                          PNG ou JPG até 10MB - (proporção 4:3)
+                          PNG ou JPG - proporção 4:3
                         </p>
                       </div>
                     </div>
@@ -283,7 +284,7 @@ export function FormImageUploadBigSmall<T extends FieldValues>({
                           Imagem pequena
                         </Button>
                         <span className="text-xs font-medium text-gray-500">
-                          200×150px
+                          {IMAGE_SIZE_SUGGESTION.small}
                         </span>
                       </div>
                       <div className="flex flex-col items-center gap-1">
@@ -306,7 +307,7 @@ export function FormImageUploadBigSmall<T extends FieldValues>({
                           Imagem grande
                         </Button>
                         <span className="text-xs font-medium text-gray-500">
-                          540×405px
+                          {IMAGE_SIZE_SUGGESTION.large}
                         </span>
                       </div>
                     </div>

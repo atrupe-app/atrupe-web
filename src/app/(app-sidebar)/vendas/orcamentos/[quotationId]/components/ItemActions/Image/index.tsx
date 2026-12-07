@@ -32,6 +32,7 @@ import { uploadFiles } from '@/actions/uploadFiles'
 import {
   useImageCompression,
   type ImageSize,
+  IMAGE_SIZE_SUGGESTION,
 } from '@/hooks/use-image-compression'
 
 // Types
@@ -260,7 +261,9 @@ export function ItemImageDialog({
                 >
                   Imagem pequena
                 </Button>
-                <p className="text-xs text-gray">200×150px</p>
+                <p className="text-xs text-gray">
+                  {IMAGE_SIZE_SUGGESTION.small}
+                </p>
               </div>
               <div className="flex flex-col items-center gap-1">
                 <Button
@@ -278,12 +281,12 @@ export function ItemImageDialog({
                 >
                   Imagem grande
                 </Button>
-                <p className="text-xs text-gray">540×405px</p>
+                <p className="text-xs text-gray">
+                  {IMAGE_SIZE_SUGGESTION.large}
+                </p>
               </div>
             </div>
-            <p className="text-xs text-gray">
-              PNG ou JPG até 10MB - (proporção 4:3)
-            </p>
+            <p className="text-xs text-gray">PNG ou JPG - proporção 4:3</p>
             {compressionError && (
               <p className="text-xs text-error">{compressionError}</p>
             )}

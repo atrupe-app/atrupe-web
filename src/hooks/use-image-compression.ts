@@ -20,6 +20,23 @@ const COMPRESSION_CONFIG = {
 
 const MAX_INPUT_SIZE_MB = 10
 
+// Sugestão mostrada ao usuário (dobro do tamanho final da compressão)
+export const IMAGE_SIZE_SUGGESTION: Record<ImageSize, string> = {
+  small: '200×150px · 100 KB',
+  large: '540×405px · 1 MB',
+}
+
+const IMAGE_SIZE_LABEL: Record<ImageSize, string> = {
+  small: 'pequena',
+  large: 'grande',
+}
+
+function formatMB(bytes: number): string {
+  return (bytes / (1024 * 1024)).toLocaleString('pt-BR', {
+    maximumFractionDigits: 1,
+  })
+}
+
 export function useImageCompression() {
   const [isCompressing, setIsCompressing] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -30,7 +47,7 @@ export function useImageCompression() {
 
       // Validar tamanho máximo de entrada
       if (file.size > MAX_INPUT_SIZE_MB * 1024 * 1024) {
-        const errorMsg = `Imagem muito grande. Máximo: ${MAX_INPUT_SIZE_MB}MB`
+        const errorMsg = `Esta imagem tem ${formatMB(file.size)} MB e o máximo é ${MAX_INPUT_SIZE_MB} MB. Sugestão para a imagem ${IMAGE_SIZE_LABEL[size]}: ${IMAGE_SIZE_SUGGESTION[size]}.`
         setError(errorMsg)
         throw new Error(errorMsg)
       }
