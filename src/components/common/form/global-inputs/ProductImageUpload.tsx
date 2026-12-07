@@ -12,6 +12,7 @@ import { useUploadFile } from '@/hooks/use-upload-file'
 import {
   useImageCompression,
   type ImageSize,
+  IMAGE_SIZE_SUGGESTION,
 } from '@/hooks/use-image-compression'
 
 // Lib Imports
@@ -87,7 +88,9 @@ export function ProductImageUpload<T extends FieldValues>({
                 <FileUploader
                   multiple={false}
                   maxFileCount={1}
-                  maxSize={compress ? 1024 * 1024 * 10 : maxSize}
+                  // Com a redução, quem recusa acima de 10 MB é o
+                  // compressImage, com o tamanho da imagem e a sugestão
+                  maxSize={compress ? Infinity : maxSize}
                   onUpload={async (files: File[]) => {
                     let toSend = files
                     if (compress) {
@@ -103,7 +106,12 @@ export function ProductImageUpload<T extends FieldValues>({
                     const res = await handleUpload(toSend)
                     if (res) field.onChange(res)
                   }}
-                  customHelpText={customHelpText}
+                  customHelpText={
+                    customHelpText ??
+                    (compress
+                      ? `PNG ou JPG - proporção 4:3\n${IMAGE_SIZE_SUGGESTION[compress]}`
+                      : undefined)
+                  }
                   disabled={isUploading || isCompressing}
                   className={cn(className)}
                 />
