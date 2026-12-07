@@ -49,10 +49,7 @@ import { setCookie } from 'cookies-next'
 // Icons
 import { IconComponent } from '../common/Icon'
 import { GlobalSearch } from './GlobalSearch'
-import {
-  IconLayoutSidebarLeftCollapse,
-  IconLayoutSidebarLeftExpand,
-} from '@tabler/icons-react'
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
 import { DuoIcon } from '@/components/ui/duo-icon'
 import { NAV_DUO_ICONS } from './nav-duo-icons'
 import { Icon } from '@/components/ui/icon'
@@ -111,6 +108,9 @@ export function SidebarComponent(props: Props) {
   // sem logo da empresa, a da Atrupe com letras claras
   const darkLogo = companyLogo ? session.company.logoDark || '' : logoLight
   const companyFavicon = session.company.favicon as string
+  // Recolhido, aparece a mesma marca do menu aberto: o favicon da empresa; sem
+  // ele, o próprio logo dela (nunca o símbolo da Atrupe no lugar do logo dela)
+  const collapsedMark = companyFavicon || companyLogo || favicon
   // O logo leva à página inicial, com o mesmo nome do título dela: Painel, ou
   // Dashboard no Super Admin (/admin)
   const homeLabel = userIsSystemAdmin ? 'Dashboard' : 'Painel'
@@ -236,12 +236,16 @@ export function SidebarComponent(props: Props) {
     >
       <TooltipProvider>
         <div className="flex flex-col h-full">
-          {/* Cabeçalho só com o logo, que sempre leva à página inicial
-              (02/12/2026). Nada fica por cima dele: o botão de recolher foi
-              para o rodapé (veja lá o motivo). Recolhido, o símbolo fica no
-              centro da faixa, com a dica do nome, como os itens */}
+          {/* Cabeçalho: o logo leva à página inicial e, ao lado dele, o botão
+              de recolher/expandir (05/12/2026). O botão é só um chevron
+              discreto no canto da faixa, sem tomar largura do logo */}
           <div className="border-b border-gray-200">
-            <div className="flex h-14 items-center px-4">
+            <div
+              className={cn(
+                'relative flex h-14 items-center transition-all ease-decelerate-mid duration-gentle',
+                collapsed ? 'justify-center px-2' : 'justify-between px-4',
+              )}
+            >
               <Tooltip delayDuration={300}>
                 <TooltipTrigger asChild>
                   <Link
@@ -249,7 +253,10 @@ export function SidebarComponent(props: Props) {
                     aria-label={homeLabel}
                     // min-h e não h: com altura fixa, o h-full das imagens
                     // passaria a valer e logos mais altos cresceriam
-                    className="relative flex min-h-11 min-w-16 shrink-0 items-center rounded px-1 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1"
+                    className={cn(
+                      'relative flex min-h-11 shrink-0 items-center rounded px-1 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1',
+                      collapsed ? 'w-10' : 'min-w-16',
+                    )}
                   >
                     {/* alt mantido: os scripts de references/whitelabel acham
                         os logos por ele; o nome do link vem do aria-label */}
@@ -261,7 +268,9 @@ export function SidebarComponent(props: Props) {
                       height={30}
                       className={cn(
                         'min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
-                        collapsed ? '-ml-44 opacity-0' : 'ml-0',
+                        collapsed
+                          ? 'pointer-events-none -ml-44 opacity-0'
+                          : 'ml-0',
                         // No tema escuro troca para a versão de letras claras
                         // (da empresa ou da Atrupe), quando ela existe
                         !!darkLogo && 'dark:hidden',
@@ -276,12 +285,14 @@ export function SidebarComponent(props: Props) {
                         height={30}
                         className={cn(
                           'hidden dark:block min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
-                          collapsed ? '-ml-44 opacity-0' : 'ml-0',
+                          collapsed
+                            ? 'pointer-events-none -ml-44 opacity-0'
+                            : 'ml-0',
                         )}
                       />
                     )}
                     <Image
-                      src={companyFavicon || favicon}
+                      src={collapsedMark}
                       alt="logo empresa"
                       aria-hidden
                       width={32}
@@ -301,6 +312,32 @@ export function SidebarComponent(props: Props) {
                   hidden={!collapsed}
                 >
                   <p>{homeLabel}</p>
+                </TooltipContent>
+              </Tooltip>
+              {/* Só um chevron, discreto e por cima do cabeçalho (absoluto): não
+                  ocupa largura, então o logo e o símbolo ficam onde estão nos
+                  dois estados e o menu não muda de largura por causa dele */}
+              <Tooltip delayDuration={300}>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    onClick={handleCollapse}
+                    aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
+                    aria-expanded={!collapsed}
+                    aria-controls={SIDEBAR_ID}
+                    className={cn(
+                      'absolute top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1',
+                      collapsed ? 'right-1' : 'right-4',
+                    )}
+                  >
+                    <Icon
+                      icon={collapsed ? IconChevronRight : IconChevronLeft}
+                      size="sm"
+                    />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="right" sideOffset={12}>
+                  <p>{collapsed ? 'Expandir menu' : 'Recolher menu'}</p>
                 </TooltipContent>
               </Tooltip>
             </div>
@@ -596,60 +633,6 @@ export function SidebarComponent(props: Props) {
             {/* O usuário fica no rodapé do menu, como no Fluent 2: o alto do
                 menu é da navegação (26/11/2026) */}
             <div className="border-t border-gray-200">
-              {/* Recolher/expandir no rodapé (02/12/2026): longe do logo,
-                  que fica livre para levar à página inicial; com texto no
-                  aberto, para ninguém precisar adivinhar o ícone; o mesmo
-                  botão, no mesmo lugar, nos dois estados (no toque, sem
-                  hover). Não voltar para o topo: recolhido, o botão ficava
-                  invisível por cima do logo e o clique no logo expandia o
-                  menu em vez de abrir o Painel */}
-              <div className="px-4 pt-1">
-                <Tooltip delayDuration={300}>
-                  <TooltipTrigger asChild>
-                    <button
-                      type="button"
-                      onClick={handleCollapse}
-                      aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
-                      aria-expanded={!collapsed}
-                      aria-controls={SIDEBAR_ID}
-                      className="nav-item flex h-11 w-full items-center overflow-hidden ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1"
-                    >
-                      {/* A anatomia dos itens: o ícone na coluna dos módulos */}
-                      <span
-                        className={cn(
-                          'flex items-center transition-all ease-decelerate-mid duration-gentle',
-                          collapsed ? 'gap-10 px-5' : 'gap-3 px-2',
-                        )}
-                      >
-                        <Icon
-                          icon={
-                            collapsed
-                              ? IconLayoutSidebarLeftExpand
-                              : IconLayoutSidebarLeftCollapse
-                          }
-                          size="md"
-                        />
-                        <span
-                          aria-hidden
-                          className={cn(
-                            'text-sm font-normal transition-all ease-decelerate-mid duration-gentle',
-                            collapsed && 'opacity-0',
-                          )}
-                        >
-                          Recolher menu
-                        </span>
-                      </span>
-                    </button>
-                  </TooltipTrigger>
-                  <TooltipContent
-                    side="right"
-                    sideOffset={12}
-                    hidden={!collapsed}
-                  >
-                    <p>{collapsed ? 'Expandir menu' : 'Recolher menu'}</p>
-                  </TooltipContent>
-                </Tooltip>
-              </div>
               <div
                 className={cn(
                   'flex justify-between items-center gap-3 h-16 transition-all ease-decelerate-mid duration-gentle px-5 relative',
