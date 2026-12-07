@@ -337,6 +337,7 @@
     "light": "Claro",
     "dark": "Oscuro",
     "system": "Sistema",
+    "userMenu": "Menú del usuario",
     "accountBlocked": "Cuenta bloqueada",
     "settleYourPaymentToUnblock": "Regularice el pago para desbloquear su cuenta.",
     "chatWithSupportOnWhatsapp": "Hablar con soporte por WhatsApp",

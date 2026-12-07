@@ -24,30 +24,52 @@ export const companySchema = z.object({
     complement: z.string().optional(),
   }),
   // .url('URL do logo inválida')
-  personalization: z.object({
-    logoUrl: z.string().optional().nullable(),
-    logoDarkUrl: z.string().optional().nullable(),
-    favIconUrl: z.string().optional().nullable(),
-    textsBeforeItems: z.string().optional(),
-    textsAfterItems: z.string().optional(),
-    // Cor da marca (whitelabel); sem tema vale o laranja da Atrupe
-    theme: z
-      .object({
-        engine: z.number(),
-        brand: z.string(),
-        accent: z.string().nullable(),
-        // Fundo do motor ou um cinza (`cz-`); o valor final passa por
-        // parseCompanyTheme antes de virar CSS
-        background: z.custom<ThemeBackground>(
-          (v) =>
-            typeof v === 'string' &&
-            ((THEME_BACKGROUNDS as readonly string[]).includes(v) ||
-              /^cz-[a-z]+$/.test(v)),
-        ),
-      })
-      .nullable()
-      .optional(),
-  }),
+  personalization: z
+    .object({
+      logoUrl: z.string().optional().nullable(),
+      logoDarkUrl: z.string().optional().nullable(),
+      favIconUrl: z.string().optional().nullable(),
+      textsBeforeItems: z.string().optional(),
+      textsAfterItems: z.string().optional(),
+      // Cor da marca (whitelabel); sem tema vale o laranja da Atrupe
+      theme: z
+        .object({
+          engine: z.number(),
+          brand: z.string(),
+          accent: z.string().nullable(),
+          // Fundo do motor ou um cinza (`cz-`); o valor final passa por
+          // parseCompanyTheme antes de virar CSS
+          background: z.custom<ThemeBackground>(
+            (v) =>
+              typeof v === 'string' &&
+              ((THEME_BACKGROUNDS as readonly string[]).includes(v) ||
+                /^cz-[a-z]+$/.test(v)),
+          ),
+        })
+        .nullable()
+        .optional(),
+    })
+    .superRefine((p, ctx) => {
+      // Marca própria vai completa (07/12/2026): quem personaliza a identidade
+      // envia o logotipo e o símbolo. O menu recolhido e a aba do navegador
+      // mostram o símbolo; sem ele a empresa apareceria com outra marca no meio
+      const algumaImagem = Boolean(p.logoUrl || p.logoDarkUrl || p.favIconUrl)
+      if (!algumaImagem) return
+      if (!p.logoUrl) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['logoUrl'],
+          message: 'Envie o logotipo junto com o símbolo.',
+        })
+      }
+      if (!p.favIconUrl) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['favIconUrl'],
+          message: 'Envie o símbolo junto com o logotipo.',
+        })
+      }
+    }),
   socialNetworks: z.object({
     instagram: z.string().optional(),
     facebook: z.string().optional(),

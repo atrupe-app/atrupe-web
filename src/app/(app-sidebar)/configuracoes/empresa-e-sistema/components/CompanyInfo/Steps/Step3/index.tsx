@@ -28,7 +28,7 @@ export function Step3({ principal = true }: { principal?: boolean }) {
   const [isLoading, setIsLoading] = useState(false)
   const alertDialog = useAlertDialog()
 
-  // Redefinir: tira a cor, os logotipos e o favicon da empresa; o sistema volta
+  // Redefinir: tira a cor, os logotipos e o símbolo da empresa; o sistema volta
   // a mostrar a identidade do Atrupe. Os textos da proposta ficam. Como o resto
   // do modal, só vale depois de Salvar (Cancelar desfaz)
   const handleReset = () => {
@@ -36,7 +36,7 @@ export function Step3({ principal = true }: { principal?: boolean }) {
       .open({
         title: 'Redefinir a aparência da empresa?',
         description:
-          'A cor da marca, o logotipo, o logotipo do tema escuro e o favicon serão removidos, e o sistema volta a usar a identidade do Atrupe. Os textos da proposta comercial não mudam. Para concluir, clique em Salvar.',
+          'A cor da marca, o logotipo, o logotipo do tema escuro e o símbolo serão removidos, e o sistema volta a usar a identidade do Atrupe. Os textos da proposta comercial não mudam. Para concluir, clique em Salvar.',
         Icon: IconRefresh,
         iconTone: 'warning',
         confirmLabel: 'Redefinir',
@@ -120,7 +120,7 @@ export function Step3({ principal = true }: { principal?: boolean }) {
       <div className="grid w-full min-h-52 gap-4 md:grid-cols-3 md:gap-y-0">
         <LogoUpload
           title="Logotipo"
-          description="Será aplicado no menu lateral da plataforma, orçamentos e relatórios."
+          description="Obrigatório junto com o símbolo. Será aplicado no menu lateral da plataforma, orçamentos e relatórios."
           name="personalization.logoUrl"
           imageUrl={logoUrl ?? undefined}
           customHelpText="PNG com fundo transparente até 50KB e 150x40px"
@@ -137,8 +137,8 @@ export function Step3({ principal = true }: { principal?: boolean }) {
           darkPreview
         />
         <LogoUpload
-          title="Favicon"
-          description="Será aplicado na aba do navegador. Utilize apenas o símbolo da sua marca."
+          title="Símbolo"
+          description="Obrigatório junto com o logotipo. Aparece no menu lateral recolhido e na aba do navegador. Utilize apenas o símbolo da sua marca."
           name="personalization.favIconUrl"
           imageUrl={favIconUrl ?? undefined}
           customHelpText="PNG com fundo transparente até 50KB e 40x40px"
@@ -146,7 +146,7 @@ export function Step3({ principal = true }: { principal?: boolean }) {
       </div>
       <div className="w-full flex flex-wrap items-center justify-between gap-3 mt-2">
         <span className="text-sm text-gray-500">
-          Redefinir remove a cor, os logotipos e o favicon da empresa.
+          Redefinir remove a cor, os logotipos e o símbolo da empresa.
         </span>
         <Button
           type="button"

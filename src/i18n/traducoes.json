@@ -743,6 +743,10 @@
     "es": "Régimen",
     "en": "Basis"
   },
+  "0b67c8b7dc": {
+    "es": "Obligatorio junto con el símbolo. Se aplicará en el menú lateral de la plataforma, en las cotizaciones y en los informes.",
+    "en": "Required together with the symbol. Used in the platform's side menu, quotes and reports."
+  },
   "0b6a848de1": {
     "es": "{pool} por mes",
     "en": "{pool} per month"
@@ -1314,6 +1318,10 @@
   "15ec72c198": {
     "es": "Error al eliminar la línea",
     "en": "Error removing the line"
+  },
+  "15f59519e7": {
+    "es": "Envíe también el logotipo junto con el símbolo.",
+    "en": "Upload the logo along with the symbol."
   },
   "15fcf4f95f": {
     "es": "Costo mensual de referencia",
@@ -3078,6 +3086,10 @@
   "33122fd2b1": {
     "es": "Panel de ítems de venta",
     "en": "Sales items dashboard"
+  },
+  "3317f33687": {
+    "es": "Envíe también el símbolo junto con el logotipo.",
+    "en": "Upload the symbol along with the logo."
   },
   "331d13600d": {
     "es": "· cuando el material tiene variantes, el costo y el precio están en ellas, y la venta exige elegir la variante",
@@ -5767,6 +5779,10 @@
     "es": "Genera",
     "en": "Generates"
   },
+  "5d4d6aaf3a": {
+    "es": "Símbolo",
+    "en": "Symbol"
+  },
   "5d61acaba9": {
     "es": "Saldo realizado",
     "en": "Realized balance"
@@ -7095,6 +7111,10 @@
     "es": "Su búsqueda no encontró ningún resultado. Intente de nuevo o registre un nuevo gasto fijo",
     "en": "Your search found no results. Try again or add a new fixed expense"
   },
+  "7295c4f79b": {
+    "es": "Obligatorio junto con el logotipo. Aparece en el menú lateral contraído y en la pestaña del navegador. Utilice solo el símbolo de su marca.",
+    "en": "Required together with the logo. Shown in the collapsed side menu and in the browser tab. Use only your brand's symbol."
+  },
   "72c1b4c001": {
     "es": "Cliente bloqueado",
     "en": "Customer blocked"
@@ -7130,6 +7150,10 @@
   "73004f21e0": {
     "es": "Eliminar {name}",
     "en": "Delete {name}"
+  },
+  "73091d8d8c": {
+    "es": "Restablecer quita el color, los logotipos y el símbolo de la empresa.",
+    "en": "Reset removes the company's color, logos and symbol."
   },
   "73197efe5e": {
     "es": "Distribuido a los sectores",
@@ -15238,6 +15262,10 @@
   "f7a00fd5bd": {
     "es": "Negativo",
     "en": "Negative"
+  },
+  "f7a7bd0be3": {
+    "es": "El color de la marca, el logotipo, el logotipo del tema oscuro y el símbolo se quitarán, y el sistema vuelve a usar la identidad de Atrupe. Los textos de la propuesta comercial no cambian. Para terminar, haga clic en Guardar.",
+    "en": "The brand color, the logo, the dark theme logo and the symbol will be removed, and the system goes back to the Atrupe identity. The sales proposal texts do not change. To finish, click Save."
   },
   "f7b7a7c692": {
     "es": "Movimiento de la caja",
