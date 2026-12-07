@@ -62,10 +62,10 @@ export function UserDropdown({ collapsed }: { collapsed: boolean }) {
             aria-label="Menu do usuário"
             variant={collapsed ? 'neutralLight' : 'neutralGhost'}
             className={cn(
-              'rounded-full absolute right-3',
+              'rounded-full absolute',
               collapsed
-                ? 'shadow-lg outline outline-1 outline-gray-200 bg-white'
-                : '',
+                ? 'right-1 shadow-lg outline outline-1 outline-gray-200 bg-white'
+                : 'right-3',
             )}
           >
             <Icon icon={IconDotsVertical} size="sm" className="text-gray" />

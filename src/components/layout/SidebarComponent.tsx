@@ -231,7 +231,7 @@ export function SidebarComponent(props: Props) {
         // O menu é uma camada à frente do gradiente: clara e translúcida, com
         // a diferença controlada por --menu-opacidade (globals.css)
         'app-glass relative z-[1] hidden lg:block transition-[min-width,max-width] ease-decelerate-mid duration-gentle text-nowrap overflow-hidden space-y-4',
-        collapsed ? 'max-w-24 min-w-24' : 'max-w-[264px] min-w-[264px]',
+        collapsed ? 'max-w-20 min-w-20' : 'max-w-[264px] min-w-[264px]',
       )}
     >
       <TooltipProvider>
@@ -391,7 +391,7 @@ export function SidebarComponent(props: Props) {
                               <div
                                 className={cn(
                                   'flex items-center transition-all ease-decelerate-mid duration-gentle',
-                                  collapsed ? 'gap-10 px-5' : 'gap-3 px-2',
+                                  collapsed ? 'gap-10 px-3.5' : 'gap-3 px-2',
                                 )}
                               >
                                 <ModuleIcon item={item} />
@@ -475,7 +475,7 @@ export function SidebarComponent(props: Props) {
                             <div
                               className={cn(
                                 'flex items-center transition-all ease-decelerate-mid duration-gentle',
-                                collapsed ? 'w-full gap-10 px-5' : 'gap-3',
+                                collapsed ? 'w-full gap-10 px-3.5' : 'gap-3',
                               )}
                             >
                               <ModuleIcon item={item} />
@@ -526,7 +526,7 @@ export function SidebarComponent(props: Props) {
                                         // Item do menu no padrão do Fluent 2: pílula da
                                         // marca no selecionado, véu neutro no hover
                                         'nav-item nav-child h-9 w-full justify-between font-normal',
-                                        collapsed ? 'px-5' : 'px-2',
+                                        collapsed ? 'px-3.5' : 'px-2',
                                       )}
                                     >
                                       <Link
@@ -635,7 +635,8 @@ export function SidebarComponent(props: Props) {
             <div className="border-t border-gray-200">
               <div
                 className={cn(
-                  'flex justify-between items-center gap-3 h-16 transition-all ease-decelerate-mid duration-gentle px-5 relative',
+                  'flex justify-between items-center gap-3 h-16 transition-all ease-decelerate-mid duration-gentle relative',
+                  collapsed ? 'px-3' : 'px-5',
                   secondaryNav && 'hidden',
                 )}
               >
@@ -684,7 +685,7 @@ export function SidebarComponent(props: Props) {
               variant="ghost"
               className={cn(
                 'w-full h-12 justify-start transition-all ease-decelerate-mid duration-gentle hover:bg-green-50 hover:text-green-600',
-                collapsed ? 'px-5' : 'px-2',
+                collapsed ? 'px-3.5' : 'px-2',
               )}
             >
               <a
@@ -738,7 +739,7 @@ export function SidebarComponent(props: Props) {
                       type="button"
                       className={cn(
                         'justify-between transition-all ease-decelerate-mid duration-gentle',
-                        collapsed ? 'px-5' : 'mx-4',
+                        collapsed ? 'px-3.5' : 'mx-4',
                         spn[spn.length - 1] === sip[sip.length - 1] ||
                           spn[spn.length - 2] === sip[sip.length - 1]
                           ? 'text-brand-600 bg-brand-25 hover:bg-brand-25'
