@@ -103,8 +103,8 @@ export function FinancialChart({ searchParams, tab }: FinancialChartProps) {
           <CardTitle>{tab === 'receitas' ? 'Receitas' : 'Despesas'}</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center h-[384px]">
-            <p className="text-gray-500">
+          <div className="flex items-center justify-center h-[384px] px-6">
+            <p className="text-center text-gray-500">
               Nenhum dado disponível para o período selecionado
             </p>
           </div>

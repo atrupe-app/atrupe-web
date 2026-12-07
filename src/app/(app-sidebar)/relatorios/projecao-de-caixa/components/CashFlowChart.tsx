@@ -81,8 +81,8 @@ export function CashFlowChart({
         <CardHeader>
           <CardTitle>Projeção de caixa</CardTitle>
         </CardHeader>
-        <CardContent className="min-h-[320px] flex items-center justify-center">
-          <p className="text-gray-500">
+        <CardContent className="min-h-[320px] flex items-center justify-center px-6">
+          <p className="text-center text-gray-500">
             Nenhum dado disponível para o período selecionado
           </p>
         </CardContent>

@@ -63,7 +63,7 @@ export function ListDataTotalEmpty({
   cta,
 }: TotalEmptyProps) {
   return (
-    <div className="flex justify-center items-center h-[calc(100vh-170px)]">
+    <div className="flex justify-center items-center h-[calc(100vh-170px)] px-4">
       <div className="max-w-[352px] text-center space-y-6">
         <div>
           <FeaturedIcon Icon={icon} size="lg" tone="brand" />

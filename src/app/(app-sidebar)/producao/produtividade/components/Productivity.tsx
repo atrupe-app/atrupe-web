@@ -222,7 +222,7 @@ export function Productivity() {
                 </TableBody>
               </Table>
             ) : (
-              <p className="text-sm text-gray">
+              <p className="px-6 py-5 text-sm text-gray">
                 Nenhuma tarefa finalizada com tempo apontado ainda.
               </p>
             )}
