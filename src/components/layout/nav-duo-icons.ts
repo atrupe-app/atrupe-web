@@ -10,7 +10,6 @@ import {
   Factory,
   GearSix,
   GraduationCap,
-  House,
   Package,
   Receipt,
   Storefront,
@@ -20,7 +19,6 @@ import {
 import type { DuoIconComponent } from '@/components/ui/duo-icon'
 
 export const NAV_DUO_ICONS: Record<string, DuoIconComponent> = {
-  '/dashboard': House,
   '/vendas': Storefront,
   '/financeiro': Wallet,
   '/base-de-custos': Calculator,
