@@ -77,13 +77,13 @@ export function BetaDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>
             {turningOn
-              ? `Passar ${company} para a versão nova?`
-              : `Voltar ${company} para a versão atual?`}
+              ? `Ligar o beta para ${company}?`
+              : `Desligar o beta de ${company}?`}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {turningOn
-              ? `A empresa passa para a versão nova do Atrupe, com os novos recursos e melhorias e os mesmos dados. Todos os usuários dela entram por ${hostOf(BETA_APP_URL)}, e quem estiver com o sistema aberto é levado ao login do beta em até 15 segundos.`
-              : `Todos os usuários da empresa voltam a entrar pela versão atual, por ${hostOf(STABLE_APP_URL)} e continuam de onde pararam. O que foi feito na versão nova continua nos dados.`}
+              ? `A empresa passa a experimentar os novos recursos e melhorias do Atrupe antes da publicação para todos, com os mesmos dados. Todos os usuários dela entram por ${hostOf(BETA_APP_URL)}, e quem estiver com o sistema aberto é levado ao login do beta em até 15 segundos.`
+              : `Todos os usuários da empresa voltam a entrar por ${hostOf(STABLE_APP_URL)} e continuam de onde pararam. O que foi feito no beta continua nos dados.`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -95,7 +95,7 @@ export function BetaDialog({
               handleConfirm()
             }}
           >
-            {turningOn ? 'Passar para a versão nova' : 'Voltar para a atual'}
+            {turningOn ? 'Ligar o beta' : 'Desligar o beta'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

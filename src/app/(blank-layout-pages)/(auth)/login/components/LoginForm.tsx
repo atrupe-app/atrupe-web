@@ -27,6 +27,7 @@ import {
   type Channel,
   CHANNEL_BUTTON,
   CHANNEL_MESSAGE,
+  IS_BETA_APP,
   channelFromParam,
   channelUrl,
 } from '@/config/channels'
@@ -58,6 +59,11 @@ export function LoginForm() {
   const redirectUrl = safeRedirectPath(searchParams.get('to'))
   // A sessão caiu por bloqueio (SEG-4): o motivo aparece já na entrada
   const blockedOnArrival = searchParams.has('bloqueado')
+  // Chegou do aceite da entrada no beta (caixa de aviso do endereço de
+  // sempre): a empresa já está aqui, e a pessoa entra com o mesmo usuário
+  const [welcomeToBeta, setWelcomeToBeta] = useState(
+    () => IS_BETA_APP && searchParams.get('aceite') === '1',
+  )
 
   // Na hidratação vale o valor do servidor (false); quando a tela monta numa
   // navegação do cliente, já vem true
@@ -94,6 +100,7 @@ export function LoginForm() {
   const onSubmit = async (formValues: LoginType) => {
     setErrorState(null)
     setChannel(null)
+    setWelcomeToBeta(false)
 
     const res = await signIn('credentials', {
       username: formValues.username,
@@ -175,6 +182,12 @@ export function LoginForm() {
         className="flex flex-col gap-5 w-full"
         noValidate
       >
+        {welcomeToBeta && (
+          <div className="rounded-lg border border-brand-200 bg-brand-50 p-4 text-center text-sm font-medium text-gray-800">
+            Sua empresa entrou no beta do Atrupe. Entre com o mesmo usuário e
+            senha de sempre.
+          </div>
+        )}
         <FormInput
           name="username"
           type="email"

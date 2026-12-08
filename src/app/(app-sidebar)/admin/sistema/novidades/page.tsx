@@ -490,8 +490,8 @@ export default function AdminReleaseNotesPage() {
                         setDraft({ ...draft, movesToNewVersion: checked })
                       }
                     />
-                    Ao aceitar, a empresa passa para a versão nova na hora
-                    (todos os usuários dela entram pelo endereço novo)
+                    Ao aceitar, a empresa entra no beta na hora (todos os
+                    usuários dela passam a entrar pelo endereço do beta)
                   </label>
                   <div className="space-y-1">
                     <Label htmlFor="release-contract-summary">

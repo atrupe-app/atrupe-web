@@ -23766,5 +23766,37 @@
   "2ec1311888": {
     "es": "Ver la guía completa de la actualización",
     "en": "See the full update guide"
+  },
+  "095c4f2d2b": {
+    "es": "Términos del contrato que entran en vigor con la aceptación",
+    "en": "Contract terms that take effect upon acceptance"
+  },
+  "58a8e6aaef": {
+    "es": "Al aceptar, su empresa ingresa a la beta de Atrupe al instante y ya usa las nuevas funciones y mejoras: todos sus usuarios pasan a ingresar por la dirección de la beta,",
+    "en": "When you accept, your company joins the Atrupe beta right away and starts using the new features and improvements: all of its users will sign in at the beta address,"
+  },
+  "5a0ad66d09": {
+    "es": ", con el mismo usuario y contraseña y los mismos datos. Si prefiere seguir en la dirección de siempre por ahora, cierre esta ventana; volverá a aparecer en su próximo ingreso.",
+    "en": ", with the same username, password and data. If you would rather stay on the usual address for now, close this window; it will show up again the next time you sign in."
+  },
+  "7717bde7d4": {
+    "es": "Aceptado. Ahora su empresa está en la beta de Atrupe.",
+    "en": "Accepted. Your company is now in the Atrupe beta."
+  },
+  "801452d05b": {
+    "es": "Cerrar y seguir en la dirección de siempre",
+    "en": "Close and stay on the usual address"
+  },
+  "893fe754d5": {
+    "es": "Su empresa ingresó a la beta de Atrupe. Inicie sesión con el mismo usuario y contraseña de siempre.",
+    "en": "Your company joined the Atrupe beta. Sign in with your usual username and password."
+  },
+  "a246811d72": {
+    "es": "Aceptar e ingresar a la beta",
+    "en": "Accept and join the beta"
+  },
+  "c370786cd5": {
+    "es": "Aceptación registrada. El ingreso a la beta no se completó ahora: contacte al soporte para completarlo.",
+    "en": "Acceptance recorded. Joining the beta did not finish just now: contact support to complete it."
   }
 }

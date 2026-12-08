@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { signOut } from 'next-auth/react'
 
 import Loading from '@/app/loading'
-import { channelFromParam } from '@/config/channels'
+import { channelFromParam, channelUrl } from '@/config/channels'
 import { limparGuardadosDaAba } from '@/lib/guardado-na-aba'
 
 /**
@@ -21,12 +21,16 @@ export default function Logout() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const channel = channelFromParam(params.get('versao'))
-    // Bloqueado por atividade suspeita (SEG-4): o login diz o motivo
+    // Bloqueado por atividade suspeita (SEG-4): o login diz o motivo. Logo
+    // depois do aceite da entrada no beta (caixa de aviso), a saída leva
+    // direto ao login do beta; o endereço vem da configuração, e não da URL.
     const target = params.has('bloqueado')
       ? '/login?bloqueado=1'
-      : channel
-        ? `/login?versao=${channel}`
-        : '/login'
+      : channel === 'beta' && params.get('aceite') === '1'
+        ? `${channelUrl('beta')}?aceite=1`
+        : channel
+          ? `/login?versao=${channel}`
+          : '/login'
 
     // O que a aba guardou da conta (funcionário, novidades) sai com ela
     limparGuardadosDaAba()

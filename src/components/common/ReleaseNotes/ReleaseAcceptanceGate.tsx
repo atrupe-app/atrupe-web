@@ -5,10 +5,12 @@
 // com cara de novidade, não de contrato (Maicol, 04/12): um cabeçalho de
 // destaque, as novidades como cartões de benefício (o recurso e o que ele
 // traz) e, só no fim, os termos do contrato que entram, com "Estou de
-// acordo". Quem não quer fecha a janela e continua na versão atual; ela
-// volta na próxima entrada, até aceitar. O aceite é da empresa: um
-// administrador aceita e vale para todos. Com "passa para a versão nova", a
-// empresa muda de endereço na hora. Os demais usuários seguem usando.
+// acordo". Quem não quer fecha a janela e continua no endereço de sempre;
+// ela volta na próxima entrada, até aceitar. O aceite é da empresa: um
+// administrador aceita e vale para todos. Com a entrada no beta, a empresa
+// muda de endereço na hora, e quem aceitou vai direto ao login do beta. Os
+// textos falam de "o beta" e de "o endereço de sempre", nunca de "versão
+// nova" (pedido do usuário em 03/12/2026).
 
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
@@ -37,7 +39,12 @@ import {
 import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { ICON_SIZE } from '@/components/ui/icon'
 import { formatToLocaleDate } from '@/lib/formatDate'
-import { UPDATE_GUIDE_URL } from '@/config/channels'
+import {
+  BETA_APP_URL,
+  IS_BETA_APP,
+  UPDATE_GUIDE_URL,
+  hostOf,
+} from '@/config/channels'
 import {
   RELEASE_LIST_KEY,
   RELEASE_PENDING_KEY,
@@ -87,6 +94,9 @@ export function ReleaseAcceptanceGate() {
     .map((line) => line.trim())
     .filter(Boolean)
   const items = pending.items ?? []
+  // No endereço do beta a empresa já está lá (o Super Admin a ligou): o
+  // aceite vale para o contrato e as novidades, sem trocar de endereço
+  const entersBeta = !!pending.movesToNewVersion && !IS_BETA_APP
 
   const close = () => {
     try {
@@ -106,14 +116,22 @@ export function ReleaseAcceptanceGate() {
       return
     }
     const moved = !!(res.data as { moved?: boolean } | undefined)?.moved
-    if (moved) {
-      // A empresa já está na versão nova: a saída leva ao login do endereço
-      // novo, com a explicação e o botão (o mesmo caminho do 409 da API)
-      toast.success('Aceito. Você vai entrar na versão nova do Atrupe.')
-      window.location.assign('/logout?versao=beta')
+    if (moved && entersBeta) {
+      // A empresa já está no beta: a sessão daqui sai e quem aceitou vai
+      // direto ao login do beta, com o mesmo usuário e senha
+      toast.success('Aceito. Agora sua empresa está no beta do Atrupe.')
+      window.location.assign('/logout?versao=beta&aceite=1')
       return
     }
-    toast.success('Atualização aceita')
+    if (entersBeta) {
+      // O aceite ficou gravado, mas a empresa não entrou no beta (a API
+      // registra o motivo); o suporte a liga pelo Super Admin
+      toast.warning(
+        'Aceite registrado. A entrada no beta não foi concluída agora: fale com o suporte para concluir.',
+      )
+    } else {
+      toast.success('Atualização aceita')
+    }
     queryClient.setQueryData(RELEASE_PENDING_KEY, null)
     queryClient.invalidateQueries({ queryKey: RELEASE_SUMMARY_KEY })
     queryClient.invalidateQueries({ queryKey: RELEASE_LIST_KEY })
@@ -130,7 +148,11 @@ export function ReleaseAcceptanceGate() {
           <DialogHeader className="relative shrink-0 space-y-0 overflow-visible border-0 bg-gradient-to-br from-brand-500 to-brand-700 px-8 pb-7 pt-8 text-left text-white">
             <button
               type="button"
-              aria-label="Fechar e continuar na versão atual"
+              aria-label={
+                entersBeta
+                  ? 'Fechar e continuar no endereço de sempre'
+                  : 'Fechar'
+              }
               onClick={close}
               className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
@@ -202,13 +224,15 @@ export function ReleaseAcceptanceGate() {
               </section>
             )}
 
-            {pending.movesToNewVersion && (
+            {entersBeta && (
               <p className="rounded-xl bg-brand-50 p-4 text-sm text-gray-800">
-                Ao aceitar, sua empresa passa para a versão nova do Atrupe na
-                hora: todos os usuários dela passam a entrar pelo endereço novo,
+                Ao aceitar, sua empresa entra no beta do Atrupe na hora e já usa
+                os novos recursos e melhorias: todos os usuários dela passam a
+                entrar pelo endereço do beta,{' '}
+                <span className="font-semibold">{hostOf(BETA_APP_URL)}</span>,
                 com o mesmo usuário e senha e os mesmos dados. Se preferir
-                continuar na versão atual por enquanto, feche esta janela; ela
-                volta na próxima entrada.
+                continuar no endereço de sempre por enquanto, feche esta janela;
+                ela volta na próxima entrada.
               </p>
             )}
 
@@ -217,7 +241,7 @@ export function ReleaseAcceptanceGate() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-700">
                     <IconFileText size={ICON_SIZE.sm} aria-hidden />
-                    Termos do contrato que entram com esta versão
+                    Termos do contrato que passam a valer com o aceite
                   </h3>
                   <button
                     type="button"
@@ -250,9 +274,13 @@ export function ReleaseAcceptanceGate() {
                 className="mt-0.5"
               />
               <span>
-                {contract
-                  ? `Estou de acordo, em nome da empresa, com esta atualização e com a ${contract.name}.`
-                  : 'Estou de acordo, em nome da empresa, com esta atualização.'}
+                {entersBeta
+                  ? contract
+                    ? `Estou de acordo, em nome da empresa, com a entrada no beta e com o ${contract.name}.`
+                    : 'Estou de acordo, em nome da empresa, com a entrada no beta.'
+                  : contract
+                    ? `Estou de acordo, em nome da empresa, com esta atualização e com o ${contract.name}.`
+                    : 'Estou de acordo, em nome da empresa, com esta atualização.'}
               </span>
             </label>
             <Button
@@ -262,9 +290,7 @@ export function ReleaseAcceptanceGate() {
               isLoading={saving}
               onClick={accept}
             >
-              {pending.movesToNewVersion
-                ? 'Aceitar e passar para a versão nova'
-                : 'Aceitar'}
+              {entersBeta ? 'Aceitar e entrar no beta' : 'Aceitar'}
             </Button>
           </div>
         </DialogContent>
