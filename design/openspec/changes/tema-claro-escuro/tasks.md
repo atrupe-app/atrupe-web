@@ -17,8 +17,8 @@
 ## 3. Bibliotecas com tema próprio
 
 - [x] 3.1 `ui/sonner.tsx`: tema vindo do provedor, sem classes `dark:`
-- [ ] 3.2 Gráficos: cores de eixo, grade e legenda em hexadecimal passam para `var(--gray-*)`; séries ilegíveis no escuro usam `ChartConfig.theme` — troca dos hexadecimais iguais a token feita; legibilidade das séries depende da conferência visual (6.4)
-- [ ] 3.3 Conferir controles nativos (campo de data, rolagem, autopreenchimento) no escuro — `color-scheme` declarado; falta a conferência visual (6.4)
+- [x] 3.2 Gráficos: cores de eixo, grade e legenda passam para `var(--gray-*)`; contraste das cores de série medido contra o cartão escuro (#292929) e conferido em captura. Só o cinza do Instagram (#475467, 1,89:1) reprovava: virou o token `--chart-neutral` (cinza escuro no claro, `#98a2b3` no escuro, 5,65:1) nos gráficos de origem de orçamentos e pedidos; a linha zero do DFC (`#d1d5db`, quase branca no escuro) passou a `--chart-grid`. As demais séries ficam entre 3,2:1 e 9,6:1 no escuro e não mudaram no claro
+- [x] 3.3 Controles nativos no escuro conferidos em captura: campo de data, data e hora, mês, hora, arquivo, número, seleção, caixa, rádio, barra de valor, área de texto e rolagem (`color-scheme: dark`; ícones de calendário e relógio claros). Autopreenchimento do navegador não foi conferido
 
 ## 4. Componentes sem tema próprio
 
@@ -38,5 +38,5 @@
 - [x] 6.1 Teste e2e (Playwright) na página de login, sem sessão: padrão segue o sistema; escolha salva sobrevive ao recarregar; **Sistema** acompanha a troca do sistema; carregamento já com a classe certa no primeiro quadro — 8/8 passam com o modelo de iluminação
 - [x] 6.2 Teste e2e de contraste: no escuro, lê os tokens calculados e confere os mínimos da spec *Legibilidade*, a ordem de elevação e a primária iluminada
 - [ ] 6.3 Capturas antes/depois no tema claro das telas principais e da vitrine; nenhuma diferença — comparação do CSS compilado feita (1.808 classes e 573 trocas com o mesmo valor final no claro); faltam as capturas
-- [ ] 6.4 Capturas no tema escuro: login, painel, listagem de orçamentos, orçamento aberto, modal, menu, calendário, aviso, gráfico; corrigir o que aparecer — todas conferidas e corrigidas, menos gráfico (ver 3.2)
+- [x] 6.4 Capturas no tema escuro: login, painel, listagem de orçamentos, orçamento aberto, modal, menu, calendário, aviso e gráficos — todas conferidas e corrigidas. Os gráficos dos relatórios foram conferidos numa página de teste com as mesmas cores e componentes, porque a conta de teste não tem vendas no mês e eles saem vazios
 - [x] 6.5 `npx tsc --noEmit -p .` sem erros novos e `npx eslint` nos arquivos alterados
