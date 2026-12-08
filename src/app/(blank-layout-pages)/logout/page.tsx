@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { signOut } from 'next-auth/react'
 
 import Loading from '@/app/loading'
-import { channelFromParam } from '@/config/channels'
+import { channelFromParam, channelUrl } from '@/config/channels'
 
 /**
  * Sai pela rota do NextAuth (/api/auth/signout), num fetch comum. Com server
@@ -13,15 +13,29 @@ import { channelFromParam } from '@/config/channels'
  * nunca era apagado. A navegação de página inteira para /login descarta o
  * estado do cliente.
  *
- * Com `?versao=beta|estavel` (a empresa passou para a outra versão do
- * Atrupe), o login mostra o motivo e o botão para a versão certa.
+ * Com `?versao=beta|estavel` (a empresa está no outro endereço do Atrupe),
+ * o login mostra o motivo e o botão para o endereço certo. Com `&aceite=1`
+ * (o administrador acabou de aceitar a entrada no beta na caixa de aviso),
+ * a saída leva direto ao login do beta. O endereço vem da configuração, e
+ * não da URL.
  */
 export default function Logout() {
   useEffect(() => {
-    const channel = channelFromParam(
-      new URLSearchParams(window.location.search).get('versao'),
-    )
-    const target = channel ? `/login?versao=${channel}` : '/login'
+    const params = new URLSearchParams(window.location.search)
+    const channel = channelFromParam(params.get('versao'))
+    const target =
+      channel === 'beta' && params.get('aceite') === '1'
+        ? `${channelUrl('beta')}?aceite=1`
+        : channel
+          ? `/login?versao=${channel}`
+          : '/login'
+
+    // A caixa de aviso fechada vale só para esta entrada: volta na próxima
+    try {
+      sessionStorage.removeItem('atrupe:guardado:aceite-fechado')
+    } catch {
+      // Sem sessionStorage, não há o que apagar
+    }
 
     signOut({ redirect: false })
       .catch(() => null)

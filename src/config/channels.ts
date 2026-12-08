@@ -17,6 +17,13 @@ export const BETA_APP_URL =
 export const STABLE_APP_URL =
   process.env.NEXT_PUBLIC_STABLE_APP_URL || 'https://app.atrupe.com.br'
 
+/**
+ * O guia da atualização em PDF, tela por tela, com o antes e o agora
+ * (07/12/2026). A caixa de aceite leva a ele. Fica em public/docs, servido
+ * pelo próprio front, nos dois endereços.
+ */
+export const UPDATE_GUIDE_URL = '/docs/atrupe-start-guia-da-atualizacao.pdf'
+
 /** O endereço sem o protocolo e sem a barra final, como o usuário o lê. */
 export function hostOf(url: string): string {
   return url.replace(/^https?:\/\//, '').replace(/\/+$/, '')
@@ -47,13 +54,12 @@ export function channelUrl(channel: Channel): string {
 }
 
 export const CHANNEL_MESSAGE: Record<Channel, string> = {
-  // "beta" vira "versão nova" para o cliente (Maicol, 04/12/2026)
-  beta: 'Sua empresa passou para a versão nova do Atrupe, com os novos recursos e melhorias. Para continuar, entre pelo endereço da versão nova.',
+  beta: 'Sua empresa está no beta do Atrupe e experimenta os novos recursos antes da publicação para todos. Para continuar, entre pelo endereço do beta.',
   estavel:
-    'Sua empresa está na versão atual do Atrupe. Para continuar, entre pelo endereço de sempre.',
+    'Sua empresa não está no beta. Para continuar, entre pelo endereço de sempre do Atrupe.',
 }
 
 export const CHANNEL_BUTTON: Record<Channel, string> = {
-  beta: 'Entrar na versão nova',
+  beta: 'Entrar no beta',
   estavel: 'Entrar pelo endereço de sempre',
 }

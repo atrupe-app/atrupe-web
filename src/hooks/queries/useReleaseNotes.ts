@@ -6,6 +6,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { createItemNew, getItem } from '@/actions/_cruds'
+import { acceptReleaseNote } from '@/actions/releaseNotes'
 
 export type ReleaseItemKind = 'NEW' | 'IMPROVEMENT' | 'FIX'
 
@@ -25,7 +26,7 @@ export type ReleaseNote = {
   contractId?: string | null
   /** O que muda no contrato, como aparece na caixa de aviso */
   contractSummary?: string | null
-  /** Ao aceitar, a empresa passa para a versão nova, na hora */
+  /** Ao aceitar, a empresa entra no beta, na hora */
   movesToNewVersion?: boolean
   /** Só na lista do cliente */
   seen?: boolean
@@ -122,5 +123,5 @@ export function usePendingRelease(enabled: boolean) {
 
 /** O administrador aceita a atualização e o contrato anexado. */
 export async function acceptRelease(id: string) {
-  return createItemNew({ route: `/release-notes/${id}/accept`, data: {} })
+  return acceptReleaseNote(id)
 }

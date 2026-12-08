@@ -201,7 +201,7 @@ export function Data({ searchParams, searchDescription }: Props) {
                         </div>
                         {betaSince.has(item.id) ? (
                           <BetaTag
-                            title={`Na versão nova desde ${formatToLocaleDateTime(betaSince.get(item.id) ?? '')}`}
+                            title={`No beta desde ${formatToLocaleDateTime(betaSince.get(item.id) ?? '')}`}
                           />
                         ) : null}
                       </div>
@@ -371,8 +371,8 @@ export function Data({ searchParams, searchDescription }: Props) {
                           <IconFlask className="h-4 w-4" />
                           <span>
                             {betaSince.has(item.id)
-                              ? 'Voltar para a versão atual'
-                              : 'Passar para a versão nova'}
+                              ? 'Desligar o beta'
+                              : 'Ligar o beta'}
                           </span>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />

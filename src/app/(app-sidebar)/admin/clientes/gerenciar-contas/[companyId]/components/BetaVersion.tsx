@@ -54,7 +54,7 @@ export function BetaVersion({ companyId }: { companyId: string }) {
           </Badge>
         </div>
         <p className="text-sm text-gray-600">
-          Na versão nova, a empresa usa os novos recursos e melhorias do Atrupe
+          No beta, a empresa experimenta os novos recursos e melhorias do Atrupe
           antes da publicação para todos, com os mesmos dados. Ligado, todos os
           usuários desta empresa entram por {hostOf(BETA_APP_URL)}. Desligado,
           voltam ao endereço de sempre e continuam de onde pararam. A troca vale
@@ -70,11 +70,11 @@ export function BetaVersion({ companyId }: { companyId: string }) {
           disabled={turningOn && !status.betaOpen}
           onClick={() => setDialog({ open: true, turningOn })}
         >
-          {turningOn ? 'Passar para a versão nova' : 'Voltar para a atual'}
+          {turningOn ? 'Ligar o beta' : 'Desligar o beta'}
         </Button>
         {turningOn && !status.betaOpen ? (
           <span className="text-sm text-gray-600">
-            A versão nova ainda não está aberta.
+            O beta ainda não está aberto.
           </span>
         ) : null}
       </CardContent>
