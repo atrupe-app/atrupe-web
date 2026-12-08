@@ -144,6 +144,8 @@
     --chart-indigo: #8098f9;
     /* Grade, cursor e linha de referência dos gráficos (padrão do recharts) */
     --chart-grid: #ccc;
+    /* Série neutra dos gráficos (ex.: Instagram): cinza escuro no claro, cinza claro no escuro */
+    --chart-neutral: #475467;
 
     /* Design Tokens */
     --black: rgba(0, 0, 0, 1);
@@ -389,6 +391,7 @@
     --focus-ring: rgba(148, 154, 164, 1);
     /* Grade dos gráficos: mesmo contraste com o cartão que o #ccc tem no claro */
     --chart-grid: var(--gray-300);
+    --chart-neutral: #98a2b3;
     --chart-brand: #fd6141;
     --brand-vivid: #ef4123;
     --ground-1: rgba(239, 65, 35, 0.16);

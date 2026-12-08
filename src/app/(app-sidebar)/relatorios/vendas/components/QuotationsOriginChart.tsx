@@ -25,7 +25,7 @@ import type { SearchParamsType } from '@/types/coreTypes'
 const chartConfig = {
   whatsapp: { label: 'WhatsApp', color: '#039855' },
   balcao: { label: 'Balcão', color: '#F97066' },
-  instagram: { label: 'Instagram', color: '#475467' },
+  instagram: { label: 'Instagram', color: 'var(--chart-neutral)' },
   site: { label: 'Site', color: '#F79009' },
   outros: { label: 'Outros', color: '#FDB022' },
 } satisfies ChartConfig

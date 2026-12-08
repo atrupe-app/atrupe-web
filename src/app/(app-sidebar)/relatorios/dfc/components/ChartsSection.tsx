@@ -167,7 +167,7 @@ export function ChartsSection({ searchParams }: SearchParamsType) {
                       />
                     }
                   />
-                  <ReferenceLine y={0} stroke="#d1d5db" />
+                  <ReferenceLine y={0} stroke="var(--chart-grid)" />
                   <Bar dataKey="positive" stackId="stack" radius={[4, 4, 0, 0]}>
                     {cashFlowData?.map((_, index) => (
                       <Cell key={`pos-${index}`} fill="var(--color-positive)" />
