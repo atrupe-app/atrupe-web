@@ -147,10 +147,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
   // Concluir tudo de uma vez (gerencial, §4.7): os pedidos marcados têm as
   // etapas finalizadas, para quem não usou a agenda limpar e recomeçar
   const { hasPermission } = usePermissions()
-  // Concluir a entrega de vários pedidos de uma vez: só o administrador
-  // (o servidor confere de novo)
   const { data: session } = useSession()
-  const canFinishDeliveries = !!session?.user?.isAdmin
   // Acrescentar e tirar etapas do pedido mexe na agenda (§4.16)
   const canEditSchedule = hasPermission('production:delivery_schedule:edit')
   const [selected, setSelected] = useState<string[]>([])
@@ -162,6 +159,10 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
     )
 
   const { canManageDeliverySchedule, hasFeature } = usePlanFeatures()
+  // Concluir a entrega de vários pedidos de uma vez: só o administrador e
+  // até o ELITE; com o estoque (FULL), um a um. O servidor confere de novo
+  const canFinishDeliveries =
+    !!session?.user?.isAdmin && !hasFeature(FEATURES.STOCK.STOCK_CONTROL)
   // As etapas na Agenda e a troca de status delas têm chaves próprias: a da
   // troca é a que o servidor exige (delivery_stage_status_change). Com a
   // chave das abas, desligar uma delas no painel não mudava a tela.
