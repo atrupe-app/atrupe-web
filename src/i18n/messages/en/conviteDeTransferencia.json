@@ -33,7 +33,6 @@
     "texto": "({qualification})",
     "thisCompanySPublicRegistry": "This company's public registry record doesn't allow checking the CPF. Enter the name of the person responsible for it.",
     "legalRepresentativeSName": "Legal representative's name *",
-    "iHaveReadAndAccept": "I have read and accept the",
     "termsOfService": "Terms of service",
     "version": "(version {version})",
     "acceptTransfer": "Accept transfer",

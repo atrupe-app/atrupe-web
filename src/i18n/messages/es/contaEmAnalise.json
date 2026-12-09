@@ -1,0 +1,10 @@
+{
+  "inicio": {
+    "accountUnderReview": "Cuenta en análisis",
+    "accessToThisTrialAccount": "El acceso de esta cuenta de prueba está en análisis",
+    "accessToThisFreeTrial": "El acceso a esta prueba gratuita está suspendido mientras Atrupe revisa el registro. Esto ocurre cuando alguna señal del registro o del uso se sale de lo esperado, y no significa que usted haya hecho algo mal.",
+    "talkToSupportToRestore": "Hable con soporte para liberar el acceso. Si puede, informe el correo del registro y el nombre de la empresa.",
+    "contactSupportOnTheWebsite": "Hable con soporte en el sitio",
+    "readTheTermsOfUse": "Leer los Términos de uso"
+  }
+}

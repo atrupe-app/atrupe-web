@@ -1,0 +1,7 @@
+{
+  "inicio": {
+    "atrupeFreeTrialTermsOf": "Atrupe free trial Terms of use",
+    "version": "Version {version}",
+    "couldnTLoadTheTerms": "Couldn't load the Terms of use right now. Try again in a few minutes."
+  }
+}

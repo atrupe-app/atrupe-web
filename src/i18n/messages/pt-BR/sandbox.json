@@ -363,7 +363,6 @@
     "aTelaDeAgendaCom": "A tela de agenda, com a ocupação de todos os bens, fica para depois do Elite.",
     "texto4": "{count}",
     "confirmada": "Confirmada",
-    "liberada": "Liberada",
     "nenhumaReservaParaEsteBem": "Nenhuma reserva para este bem.",
     "produtoDoSetorLocacao": "Produto do setor Locação",
     "configuracoesProdutosNovoProdutoNo": "Configurações › Produtos › Novo produto. No Start é o cadastro comum de produto, sem nada próprio da locação: nome, setor, unidade e preço.",

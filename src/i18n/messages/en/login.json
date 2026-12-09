@@ -1,5 +1,6 @@
 {
   "inicio": {
+    "yourAccountWasCreatedAnd": "Your account was created and starts in the Atrupe beta. Sign in with the email and password you just registered.",
     "yourCompanyJoinedTheAtrupe": "Your company joined the Atrupe beta. Sign in with your usual username and password.",
     "stayLoggedIn": "Stay logged in",
     "forgotMyPassword": "Forgot my password",
