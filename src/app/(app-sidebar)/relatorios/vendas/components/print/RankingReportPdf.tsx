@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Helvetica',
     fontSize: 9,
     paddingBottom: 30,
-    paddingTop: 90,
+    paddingTop: 30,
     backgroundColor: '#fff',
   },
   container: {
@@ -111,7 +111,11 @@ export function RankingReportPdf({ company, title, nameLabel, items }: Props) {
   return (
     <Document>
       <Page size="A4" style={styles.page}>
-        <PdfHeader company={company} />
+        {/* O cabeçalho encosta no topo: o marginTop negativo cancela a folga
+            da página, como no PDF do orçamento */}
+        <View style={{ marginTop: -30 }}>
+          <PdfHeader company={company} />
+        </View>
 
         <View style={styles.container}>
           <Text style={styles.title}>Relatório de vendas</Text>

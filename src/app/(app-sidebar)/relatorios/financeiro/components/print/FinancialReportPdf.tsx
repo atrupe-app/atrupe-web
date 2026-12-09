@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Helvetica',
     fontSize: 9,
     paddingBottom: 30,
-    paddingTop: 90,
+    paddingTop: 30,
     backgroundColor: '#fff',
   },
   container: {
@@ -198,7 +198,11 @@ export function FinancialReportPdf({ data }: Props) {
   return (
     <Document>
       <Page size="A4" style={styles.page}>
-        <PdfHeader company={data.company} />
+        {/* O cabeçalho encosta no topo: o marginTop negativo cancela a folga
+            da página, como no PDF do orçamento */}
+        <View style={{ marginTop: -30 }}>
+          <PdfHeader company={data.company} />
+        </View>
 
         <View style={styles.container}>
           {/* Title */}
