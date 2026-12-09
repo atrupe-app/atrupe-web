@@ -18,6 +18,13 @@ export const STABLE_APP_URL =
   process.env.NEXT_PUBLIC_STABLE_APP_URL || 'https://app.atrupe.com.br'
 
 /**
+ * O cadastro acontece só no endereço de sempre (09/12/2026). É lá que a conta
+ * nova aceita os Termos, passa pela análise do cadastro e entra no beta. O
+ * build do beta leva para lá quem quer criar uma conta.
+ */
+export const STABLE_SIGNUP_URL = `${STABLE_APP_URL}/cadastro/inicio`
+
+/**
  * O guia da atualização em PDF, tela por tela, com o antes e o agora
  * (07/12/2026). A caixa de aceite leva a ele. Fica em public/docs, servido
  * pelo próprio front, nos dois endereços.

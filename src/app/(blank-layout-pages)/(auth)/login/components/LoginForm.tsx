@@ -33,6 +33,7 @@ import {
   CHANNEL_BUTTON,
   CHANNEL_MESSAGE,
   IS_BETA_APP,
+  STABLE_SIGNUP_URL,
   channelFromParam,
   channelUrl,
 } from '@/config/channels'
@@ -44,6 +45,28 @@ const BLOCKED_MESSAGE =
   'Acesso bloqueado por atividade suspeita. Fale com o administrador da sua conta.'
 
 const noSubscription = () => () => {}
+
+/** Por onde a pessoa chegou ao beta, para a saudação acima do formulário. */
+type BetaWelcome = 'aceite' | 'cadastro'
+
+/**
+ * Liga o Academy na entrada do usuário que acabou de entrar, como o fim do
+ * cadastro faz no endereço de sempre.
+ */
+async function rememberAcademyOnLogin() {
+  // Aguardar um momento para a sessão ser estabelecida
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  const { getSession } = await import('next-auth/react')
+  // Sem o aviso às abas (lib/cookies-da-sessao.ts), como abaixo
+  const session = await getSession({ broadcast: false })
+  const userId = session?.user?.userId
+  if (!userId) return
+  const academyPrefs = JSON.parse(
+    localStorage.getItem('academyPreferences') || '{}',
+  )
+  academyPrefs[userId] = true
+  localStorage.setItem('academyPreferences', JSON.stringify(academyPrefs))
+}
 
 export function LoginForm() {
   const [errorState, setErrorState] = useState<string | null>(null)
@@ -67,11 +90,16 @@ export function LoginForm() {
   const redirectUrl = safeRedirectPath(searchParams.get('to'))
   // A sessão caiu por bloqueio (SEG-4): o motivo aparece já na entrada
   const blockedOnArrival = searchParams.has('bloqueado')
+  // Chegou do cadastro, feito no endereço de sempre, que põe a conta nova no
+  // beta (09/12/2026): ela entra com a senha que acabou de criar
+  const arrivedFromSignup = IS_BETA_APP && searchParams.get('cadastro') === '1'
   // Chegou do aceite da entrada no beta (caixa de aviso do endereço de
   // sempre): a empresa já está aqui, e a pessoa entra com o mesmo usuário
-  const [welcomeToBeta, setWelcomeToBeta] = useState(
-    () => IS_BETA_APP && searchParams.get('aceite') === '1',
-  )
+  const [welcomeToBeta, setWelcomeToBeta] = useState<BetaWelcome | null>(() => {
+    if (IS_BETA_APP && searchParams.get('aceite') === '1') return 'aceite'
+    if (arrivedFromSignup) return 'cadastro'
+    return null
+  })
 
   // Na hidratação vale o valor do servidor (false); quando a tela monta numa
   // navegação do cliente, já vem true
@@ -108,7 +136,7 @@ export function LoginForm() {
   const onSubmit = async (formValues: LoginType) => {
     setErrorState(null)
     setChannel(null)
-    setWelcomeToBeta(false)
+    setWelcomeToBeta(null)
 
     const res = await signIn('credentials', {
       username: formValues.username,
@@ -159,6 +187,10 @@ export function LoginForm() {
       // fundo gravado só aparecia depois de um F5 (03/12/2026). A entrada é
       // uma navegação completa, como a saída (/logout)
       const enter = (target: string) => window.location.assign(target)
+      // A conta acabou de nascer no endereço de sempre, cujo cadastro liga o
+      // Academy na entrada. A preferência fica guardada por endereço, e aqui
+      // ela ainda não existe
+      if (arrivedFromSignup) await rememberAcademyOnLogin()
       // Se não há URL de redirecionamento específica, verificar preferência da academy
       if (!redirectUrl) {
         // Aguardar um momento para a sessão ser estabelecida
@@ -206,8 +238,17 @@ export function LoginForm() {
       >
         {welcomeToBeta && (
           <div className="rounded-lg border border-brand-200 bg-brand-50 p-4 text-center text-sm font-medium text-gray-800">
-            Sua empresa entrou no beta do Atrupe. Entre com o mesmo usuário e
-            senha de sempre.
+            {welcomeToBeta === 'cadastro' ? (
+              <>
+                Sua conta foi criada e já começa no beta do Atrupe. Entre com o
+                e-mail e a senha que você acabou de cadastrar.
+              </>
+            ) : (
+              <>
+                Sua empresa entrou no beta do Atrupe. Entre com o mesmo usuário
+                e senha de sempre.
+              </>
+            )}
           </div>
         )}
         <FormInput
@@ -280,9 +321,12 @@ export function LoginForm() {
         </span>
         <Link
           href={
-            redirectUrl
-              ? `/cadastro/inicio?to=${encodeURIComponent(redirectUrl)}`
-              : '/cadastro/inicio'
+            // No beta, o cadastro é o do endereço de sempre (09/12/2026)
+            IS_BETA_APP
+              ? STABLE_SIGNUP_URL
+              : redirectUrl
+                ? `/cadastro/inicio?to=${encodeURIComponent(redirectUrl)}`
+                : '/cadastro/inicio'
           }
           className="text-sm font-semibold text-brand-700 hover:underline"
         >

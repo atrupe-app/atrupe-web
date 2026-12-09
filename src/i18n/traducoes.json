@@ -23854,5 +23854,9 @@
   "428da0dc18": {
     "es": "No fue posible cargar los Términos de uso ahora. Intente de nuevo en unos minutos.",
     "en": "Couldn't load the Terms of use right now. Try again in a few minutes."
+  },
+  "bd02fc952e": {
+    "es": "Su cuenta fue creada y ya empieza en la beta de Atrupe. Inicie sesión con el correo electrónico y la contraseña que acaba de registrar.",
+    "en": "Your account was created and starts in the Atrupe beta. Sign in with the email and password you just registered."
   }
 }
