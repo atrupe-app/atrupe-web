@@ -44,6 +44,9 @@ interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
   supplierId?: string
+  // Aberto de outra tela (ex.: despesa fixa): recebe o fornecedor criado,
+  // como o pré-cadastro de cliente do orçamento
+  onCreated?: (supplier: { value: string; label: string }) => void
 }
 
 async function fetchSupplier(supplierId: string) {
@@ -57,6 +60,7 @@ export function NewSupplier({
   supplierId,
   open,
   onOpenChange,
+  onCreated,
 }: Props) {
   const queryClient = useQueryClient()
   const [activeTab, setActiveTab] = useState('general')
@@ -185,6 +189,12 @@ export function NewSupplier({
 
       toast.success('Fornecedor criado com sucesso!')
       queryClient.invalidateQueries()
+      if (res.data?.id) {
+        onCreated?.({
+          value: res.data.id,
+          label: res.data.name ?? data.general?.name ?? '',
+        })
+      }
     }
 
     onOpenChange(false)
