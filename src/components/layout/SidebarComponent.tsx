@@ -26,6 +26,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 // Components
 import { Avatar } from '../AvatarComponent'
 import { UserDropdown } from './UserDropdown'
+import { BetaTag } from '@/components/common/BetaTag'
 
 // Assets
 import favicon from '@public/logo/logo.png'
@@ -34,6 +35,7 @@ import logoLight from '@public/logo/logo-text-light.png'
 
 // Libs
 import { cn, getFirstAndLastName } from '@/lib/utils'
+import { IS_BETA_APP } from '@/config/channels'
 import { planAllowsUsers } from '@/lib/plans/planAccess'
 import { DEMO_DATA } from '@/lib/demo'
 import { navPermissionAllowed, openNavGroupPath } from './navAccess'
@@ -304,6 +306,11 @@ export function SidebarComponent(props: Props) {
                           : 'pointer-events-none opacity-0',
                       )}
                     />
+                    {/* No beta, a etiqueta no canto do logo; recolhido, no
+                        canto do símbolo (o link é a âncora nos dois) */}
+                    {IS_BETA_APP && (
+                      <BetaTag className={collapsed ? '-right-1 -top-1' : ''} />
+                    )}
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent

@@ -1,5 +1,6 @@
 {
   "inicio": {
+    "dashboard": "Dashboard",
     "online": "{valor} {valor2} Online",
     "usuariosOnline": "Usuários Online",
     "ativosNosUltimos5Minutos": "Ativos nos últimos 5 minutos",
