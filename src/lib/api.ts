@@ -6,6 +6,7 @@ import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { channelFromCode } from '@/config/channels'
 import { clientSignatureHeaders } from '@/lib/client-signature'
+import { cabecalhosDoNavegador } from '@/lib/navegador.server'
 
 const apiUrl = process.env.API_URL
 
@@ -89,6 +90,7 @@ export default async function apiInstance() {
         Authorization: token || '',
         'x-session-id': sessionId || '',
         'ngrok-skip-browser-warning': 'any',
+        ...cabecalhosDoNavegador(),
       },
     },
   })
@@ -155,6 +157,15 @@ export default async function apiInstance() {
       // diz o motivo
       if (isSuspiciousActivity(error)) {
         redirect('/logout?bloqueado=1')
+      }
+
+      // A conta de teste foi bloqueada para análise: a sessão acaba e a tela
+      // seguinte leva ao suporte.
+      if (
+        error.response?.status === 403 &&
+        error.response?.data?.userMessage?.code === 'ACCOUNT_UNDER_REVIEW'
+      ) {
+        redirect('/logout?motivo=analise')
       }
 
       // Verificar se deve encerrar a sessão

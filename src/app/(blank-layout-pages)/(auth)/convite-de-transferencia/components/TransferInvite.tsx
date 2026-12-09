@@ -21,6 +21,10 @@ import { FormCheckbox } from '@/components/common/form/FormCheckbox'
 import { FormInput } from '@/components/common/form/FormInput'
 import { PasswordValidation } from '@/components/common/form/PasswordValidation'
 import { TermsDialog } from '@/app/(blank-layout-pages)/assinatura/contratacao/components/TermsDialog'
+import {
+  Turnstile,
+  navegadorAutomatizado,
+} from '@/components/seguranca/Turnstile'
 
 // Icons
 import { IconCircleCheck } from '@tabler/icons-react'
@@ -188,6 +192,9 @@ function InviteAcceptForm({
   const [termsAccepted, setTermsAccepted] = useState(false)
   const [termsOpen, setTermsOpen] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
+  // A entrada automática depois do aceite passa pela verificação contra
+  // robôs; sem o token, a pessoa entra pelo /login.
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const lookupSeq = useRef(0)
   const representativeSeq = useRef(0)
 
@@ -372,6 +379,8 @@ function InviteAcceptForm({
     const signed = await signIn('credentials', {
       username: result.data.email,
       password: data.password,
+      turnstileToken: turnstileToken ?? '',
+      automation: navegadorAutomatizado() ? '1' : '',
       redirect: false,
     })
     if (signed?.ok && !signed.error) {
@@ -581,6 +590,8 @@ function InviteAcceptForm({
           <p className="text-xs text-gray-500">
             Campos com * são obrigatórios.
           </p>
+
+          <Turnstile action="login" onToken={setTurnstileToken} />
 
           {formError && (
             <p className="text-sm text-error-600" role="alert">

@@ -11,7 +11,6 @@ export const GUEST_ROUTES = [
   'cadastro/verificar-email',
   'cadastro/nova-senha',
   'validar-cadastro',
-  'termos-de-uso',
   'aviso-de-privacidade',
   'esqueci-minha-senha',
   'esqueci-minha-senha/email-enviado',
@@ -23,12 +22,16 @@ export const GUEST_ROUTES = [
  * Rotas compartilhadas (acessíveis por todos, com ou sem sessão). O convite de
  * transferência é aberto por quem ainda não tem conta. A saída, por quem já
  * perdeu a sessão: sem isso, /logout virava /login?to=/logout e o login
- * seguinte saía de novo.
+ * seguinte saía de novo. Os Termos de Uso, por quem se cadastra e por quem
+ * já usa. A conta em análise, por quem foi barrado no cadastro, no login ou
+ * no meio do uso (aí já sem sessão, depois do /logout).
  */
 export const SHARED_ROUTES = [
   'shared-route',
   'convite-de-transferencia',
   'logout',
+  'termos-de-uso',
+  'conta-em-analise',
 ] as const
 
 /** Rotas permitidas quando a empresa está bloqueada (FULL ou PARTIAL) */

@@ -145,6 +145,11 @@ async function createFreshUser(page: Page, emailSuffix: string) {
   await page.keyboard.press('Tab')
   await page.waitForTimeout(500)
 
+  // O aceite dos Termos de Uso do teste é obrigatório desde 09/12/2026.
+  try {
+    await page.locator('#aceite-dos-termos').click()
+  } catch (e) {}
+
   try {
     const avancarBtn = page.getByRole('button', { name: /avançar/i }).first()
     await expect(avancarBtn).toBeEnabled({ timeout: 6_000 })

@@ -23798,5 +23798,61 @@
   "c370786cd5": {
     "es": "Aceptación registrada. El ingreso a la beta no se completó ahora: contacte al soporte para completarlo.",
     "en": "Acceptance recorded. Joining the beta did not finish just now: contact support to complete it."
+  },
+  "c84fbcb4ae": {
+    "es": "Acepte los Términos de uso para empezar",
+    "en": "Accept the Terms of use to get started"
+  },
+  "c48d26c4ec": {
+    "es": "Correo de la empresa *",
+    "en": "Company email *"
+  },
+  "1bfd731b19": {
+    "es": "Hablar con soporte",
+    "en": "Talk to support"
+  },
+  "8bea7b8efb": {
+    "es": "Términos de uso de la prueba gratuita",
+    "en": "Free trial Terms of use"
+  },
+  "19a0fa5f91": {
+    "es": "Vea cómo tratamos sus datos en la",
+    "en": "See how we handle your data in the"
+  },
+  "12340aef41": {
+    "es": "Cuenta en análisis",
+    "en": "Account under review"
+  },
+  "bcbf8233d4": {
+    "es": "El acceso de esta cuenta de prueba está en análisis",
+    "en": "Access to this trial account is under review"
+  },
+  "888ba11540": {
+    "es": "El acceso a esta prueba gratuita está suspendido mientras Atrupe revisa el registro. Esto ocurre cuando alguna señal del registro o del uso se sale de lo esperado, y no significa que usted haya hecho algo mal.",
+    "en": "Access to this free trial is suspended while Atrupe reviews the sign-up. This happens when a signal from the sign-up or from usage looks unusual, and it doesn't mean you did anything wrong."
+  },
+  "c934934bb3": {
+    "es": "Hable con soporte para liberar el acceso. Si puede, informe el correo del registro y el nombre de la empresa.",
+    "en": "Talk to support to restore access. If you can, include the sign-up email and the company name."
+  },
+  "e07b2bfe33": {
+    "es": "Hable con soporte en el sitio",
+    "en": "Contact support on the website"
+  },
+  "b51209d3a9": {
+    "es": "Leer los Términos de uso",
+    "en": "Read the Terms of use"
+  },
+  "436b38eb87": {
+    "es": "Términos de uso de la prueba gratuita de Atrupe",
+    "en": "Atrupe free trial Terms of use"
+  },
+  "24d771b029": {
+    "es": "Versión {version}",
+    "en": "Version {version}"
+  },
+  "428da0dc18": {
+    "es": "No fue posible cargar los Términos de uso ahora. Intente de nuevo en unos minutos.",
+    "en": "Couldn't load the Terms of use right now. Try again in a few minutes."
   }
 }
