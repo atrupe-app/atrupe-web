@@ -2,6 +2,7 @@
 
 // React
 import Link from 'next/link'
+import { useSession } from 'next-auth/react'
 import { Fragment, useState } from 'react'
 
 // Components
@@ -146,6 +147,10 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
   // Concluir tudo de uma vez (gerencial, §4.7): os pedidos marcados têm as
   // etapas finalizadas, para quem não usou a agenda limpar e recomeçar
   const { hasPermission } = usePermissions()
+  // Concluir a entrega de vários pedidos de uma vez: só o administrador
+  // (o servidor confere de novo)
+  const { data: session } = useSession()
+  const canFinishDeliveries = !!session?.user?.isAdmin
   // Acrescentar e tirar etapas do pedido mexe na agenda (§4.16)
   const canEditSchedule = hasPermission('production:delivery_schedule:edit')
   const [selected, setSelected] = useState<string[]>([])
@@ -317,6 +322,43 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
     })
   }
 
+  const finishDeliveries = useMutation({
+    mutationFn: (scheduleIds: string[]) =>
+      createItemNew({
+        route: '/sale/delivery-schedule/finish-many',
+        data: { scheduleIds },
+      }),
+    onSuccess: (res) => {
+      if (!res?.success) {
+        toast.error(res?.message || 'Algo deu errado. Tente de novo.')
+        return
+      }
+      const { finished = 0, skipped = 0 } = (res.data || {}) as {
+        finished?: number
+        skipped?: number
+      }
+      if (skipped) {
+        toast.success(
+          `Entrega concluída em ${finished} pedidos; ${skipped} já estavam concluídos`,
+        )
+      } else {
+        toast.success(`Entrega concluída em ${finished} pedidos`)
+      }
+      setSelected([])
+      refreshSchedule()
+    },
+    onError: () => toast.error('Algo deu errado. Tente de novo.'),
+  })
+
+  const handleFinishDeliveries = () => {
+    alertDialog.open({
+      title: 'Concluir a entrega',
+      description: `Os ${selected.length} pedidos marcados ficam com o serviço finalizado e saem da agenda, como no botão "Finalizar serviço" de cada um.`,
+      confirmLabel: 'Concluir a entrega',
+      onConfirm: () => finishDeliveries.mutate(selected),
+    })
+  }
+
   const handleInvoice = () => {
     alertDialog.open({
       title: 'Nota Fiscal',
@@ -378,7 +420,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
         <FetchingRegion isFetching={isPlaceholderData}>
           {isLoading || hasData ? (
             <>
-              {canFinishAll && selected.length > 0 && (
+              {(canFinishAll || canFinishDeliveries) && selected.length > 0 && (
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2">
                   <p className="text-sm text-gray-800">
                     {selected.length === 1
@@ -393,15 +435,30 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                     >
                       Desmarcar
                     </Button>
-                    <Button
-                      type="button"
-                      variant="success"
-                      LeftIcon={IconCircleCheck}
-                      isLoading={finishAll.isPending}
-                      onClick={handleFinishAll}
-                    >
-                      Concluir as etapas
-                    </Button>
+                    {canFinishAll && (
+                      <Button
+                        type="button"
+                        variant={
+                          canFinishDeliveries ? 'neutralOutline' : 'success'
+                        }
+                        LeftIcon={IconCircleCheck}
+                        isLoading={finishAll.isPending}
+                        onClick={handleFinishAll}
+                      >
+                        Concluir as etapas
+                      </Button>
+                    )}
+                    {canFinishDeliveries && (
+                      <Button
+                        type="button"
+                        variant="success"
+                        LeftIcon={IconCircleCheck}
+                        isLoading={finishDeliveries.isPending}
+                        onClick={handleFinishDeliveries}
+                      >
+                        Concluir a entrega
+                      </Button>
+                    )}
                   </div>
                 </div>
               )}
@@ -463,14 +520,15 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                   <TableRow>
                                     <TableCell>
                                       <div className="flex items-start gap-2">
-                                        {canFinishAll &&
-                                          !deliverySchedule?.managedByProduction &&
+                                        {((canFinishAll &&
+                                          !deliverySchedule?.managedByProduction) ||
+                                          canFinishDeliveries) &&
                                           !['DONE', 'FINISHED'].includes(
                                             deliverySchedule?.status,
                                           ) && (
                                             <Checkbox
                                               className="mt-2.5"
-                                              aria-label="Marcar o pedido para concluir as etapas"
+                                              aria-label="Marcar o pedido"
                                               checked={selected.includes(
                                                 deliverySchedule?.id,
                                               )}

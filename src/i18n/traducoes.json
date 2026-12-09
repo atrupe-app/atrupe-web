@@ -1487,6 +1487,10 @@
     "es": "Seleccione un tipo de comisión válido",
     "en": "Select a valid commission type"
   },
+  "18da252e2d": {
+    "es": "Entrega concluida en {finished} pedidos; {skipped} ya estaban concluidos",
+    "en": "Delivery completed for {finished} orders; {skipped} were already completed"
+  },
   "18e1416f1b": {
     "es": "· cerrada por {closedBy} a las {closedAt}",
     "en": "· closed by {closedBy} at {closedAt}"
@@ -8687,6 +8691,10 @@
     "es": "Agenda",
     "en": "Schedule"
   },
+  "8929a5c7ec": {
+    "es": "Entrega concluida en {finished} pedidos",
+    "en": "Delivery completed for {finished} orders"
+  },
   "8936a2e44c": {
     "es": "Ningún cliente registrado",
     "en": "No customers registered"
@@ -12103,6 +12111,10 @@
     "es": "Corrección de valor",
     "en": "Value correction"
   },
+  "c115f1992c": {
+    "es": "Concluir la entrega",
+    "en": "Complete delivery"
+  },
   "c1338996ba": {
     "es": "Aprobación promedio",
     "en": "Average approval"
@@ -12558,6 +12570,10 @@
   "c8fec84018": {
     "es": "Usted no tiene permiso para ver los gastos fijos.",
     "en": "You don't have permission to view fixed expenses."
+  },
+  "c9251c1d0a": {
+    "es": "Marcar el pedido",
+    "en": "Select the order"
   },
   "c92643ca2c": {
     "es": "Las cargas de la CLT salen del registro del colaborador",
@@ -13138,6 +13154,10 @@
   "d2bee4e974": {
     "es": "Gastos administrativos",
     "en": "Overhead"
+  },
+  "d2c7e05b2a": {
+    "es": "Los {valor} pedidos marcados quedan con el servicio finalizado y salen de la agenda, como con el botón \"Finalizar servicio\" de cada uno.",
+    "en": "The {valor} selected orders get their service finished and leave the schedule, just like the \"Finish service\" button on each one."
   },
   "d2c7e622a3": {
     "es": "{valor} días",
