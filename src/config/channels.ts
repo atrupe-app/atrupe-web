@@ -37,6 +37,14 @@ export const IS_BETA_APP =
   !!process.env.NEXT_PUBLIC_APP_URL &&
   hostOf(process.env.NEXT_PUBLIC_APP_URL) === hostOf(BETA_APP_URL)
 
+/**
+ * A tela de login anuncia o beta (09/12/2026): o painel "Novidade" ao lado do
+ * formulário, no desenho do Maicol. Só no endereço de sempre, onde ainda há
+ * quem não entrou no beta. Quando o beta virar o Atrupe de todos, desligar
+ * aqui devolve o login de antes.
+ */
+export const LOGIN_ANNOUNCES_BETA = !IS_BETA_APP
+
 /** O destino pelo código da API (`WRONG_CHANNEL_*`), ou null. */
 export function channelFromCode(code: unknown): Channel | null {
   if (code === 'WRONG_CHANNEL_BETA') return 'beta'

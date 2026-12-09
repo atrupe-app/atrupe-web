@@ -211,3 +211,49 @@
     display: none;
   }
 }
+
+/* O sino da novidade (login e faixa do administrador, 09/12/2026): balança de
+   vez em quando, com as ondas saindo do círculo. Como utilitários, aceitam o
+   motion-reduce: do Tailwind. */
+@layer utilities {
+  .animate-bell {
+    animation: atrupe-bell 6s ease-in-out 1s infinite;
+  }
+  .animate-ripple {
+    animation: atrupe-ripple 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes atrupe-bell {
+  0%,
+  82%,
+  100% {
+    transform: rotate(0);
+  }
+  84% {
+    transform: rotate(14deg);
+  }
+  86% {
+    transform: rotate(-12deg);
+  }
+  88% {
+    transform: rotate(9deg);
+  }
+  90% {
+    transform: rotate(-6deg);
+  }
+  92% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes atrupe-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
