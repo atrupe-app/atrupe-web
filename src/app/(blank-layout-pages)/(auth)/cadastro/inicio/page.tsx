@@ -43,6 +43,7 @@ export default async function SignupPage({
         <SignupForm
           redirectTo={searchParams?.to}
           termsVersion={termos?.version ?? 1}
+          entersBeta={termos?.entersBeta === true}
           numeroDoSuporte={numeroDoSuporte}
         />
       </CardContent>

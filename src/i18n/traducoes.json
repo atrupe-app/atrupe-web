@@ -23858,5 +23858,9 @@
   "bd02fc952e": {
     "es": "Su cuenta fue creada y ya empieza en la beta de Atrupe. Inicie sesión con el correo electrónico y la contraseña que acaba de registrar.",
     "en": "Your account was created and starts in the Atrupe beta. Sign in with the email and password you just registered."
+  },
+  "dabcd618a4": {
+    "es": "Su cuenta empieza en la beta de Atrupe, donde las nuevas funciones y mejoras llegan antes de publicarse para todos. Los Términos de uso de la prueba explican cómo funciona.",
+    "en": "Your account starts in the Atrupe beta, where new features and improvements arrive before they are released to everyone. The trial Terms of use explain how it works."
   }
 }
