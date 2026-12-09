@@ -2,15 +2,28 @@
 
 // React
 import Link from 'next/link'
+import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 // UI
-import { Form } from '@/components/ui/form'
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from '@/components/ui/form'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 
 // Components
 import { toast } from 'sonner'
 import { FormInput } from '@/components/common/form/FormInput'
+import {
+  Turnstile,
+  navegadorAutomatizado,
+  turnstileEnabled,
+} from '@/components/seguranca/Turnstile'
 
 // Third-party
 import { useForm } from 'react-hook-form'
@@ -20,19 +33,28 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { type SignupType, signupSchema } from './schema'
 
 // Icons
-import { IconArrowNarrowRight } from '@tabler/icons-react'
+import { IconArrowNarrowRight, IconBrandWhatsapp } from '@tabler/icons-react'
 
 // Actions
-import { createItemNew } from '@/actions/_cruds'
+import { iniciarCadastro } from '@/actions/protecao-cadastro'
 
 // Store
 import { useSignupStore } from '@/store/signupStore'
 
-// import recaptcha from '@public/temp/recaptcha-v2.jpg'
 import { MaskPhoneNumber } from '@/lib/utils'
 import { safeRedirectPath } from '@/lib/safeRedirect'
+import { linkDoSuporte } from '@/lib/suporte-whatsapp'
 
-export function SignupForm({ redirectTo }: { redirectTo?: string }) {
+export function SignupForm({
+  redirectTo,
+  termsVersion,
+  numeroDoSuporte,
+}: {
+  redirectTo?: string
+  /** A versão vigente dos Termos de Uso do teste. */
+  termsVersion: number
+  numeroDoSuporte: string | null
+}) {
   const router = useRouter()
   const {
     signupData,
@@ -42,6 +64,12 @@ export function SignupForm({ redirectTo }: { redirectTo?: string }) {
     setRedirectTo,
   } = useSignupStore()
 
+  // O token da verificação contra robôs vale uma vez: a cada envio, outro.
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+  const [turnstileKey, setTurnstileKey] = useState(0)
+  // E-mail pessoal recusado: o aviso mostra o caminho do suporte.
+  const [emailPessoal, setEmailPessoal] = useState(false)
+
   const form = useForm<SignupType>({
     resolver: zodResolver(signupSchema),
     defaultValues: {
@@ -49,6 +77,7 @@ export function SignupForm({ redirectTo }: { redirectTo?: string }) {
       email: signupData?.email || '',
       company: signupData?.company || '',
       mobile: signupData?.mobile || '',
+      terms: false,
     },
     // Valida ao sair do campo e, depois do primeiro erro, a cada tecla: o
     // erro some assim que o valor fica válido.
@@ -58,32 +87,45 @@ export function SignupForm({ redirectTo }: { redirectTo?: string }) {
 
   const {
     setValue,
+    setError,
     handleSubmit,
     formState: { isSubmitting },
   } = form
 
+  const aguardandoVerificacao = turnstileEnabled() && !turnstileToken
+
   const onSubmit = async (data: SignupType) => {
+    setEmailPessoal(false)
     // Normalizar email antes de enviar (evita problemas de case no fluxo inteiro)
     const normalizedEmail = data.email.toLowerCase().trim()
 
     // Enviar email para verificação
-    const res = await createItemNew({
-      route: '/user',
-      data: {
-        email: normalizedEmail,
-        name: data.name,
-        companyName: data.company,
-        phone: data.mobile,
-      },
+    const res = await iniciarCadastro({
+      email: normalizedEmail,
+      name: data.name,
+      companyName: data.company,
+      phone: data.mobile,
+      turnstileToken: turnstileToken ?? undefined,
+      automation: navegadorAutomatizado(),
     })
 
+    // O token foi usado: o próximo envio pede outro.
+    setTurnstileToken(null)
+    setTurnstileKey((key) => key + 1)
+
     if (!res.success) {
+      if (res.code === 'EMAIL_NOT_CORPORATE' || res.code === 'EMAIL_INVALID') {
+        setError('email', { message: res.message })
+        setEmailPessoal(res.code === 'EMAIL_NOT_CORPORATE')
+        return
+      }
       toast.error(res.message)
       return
     }
 
-    // Armazenar dados do formulário no store (com email normalizado)
-    setSignupData({ ...data, email: normalizedEmail })
+    // Armazenar dados do formulário no store (com email normalizado e a
+    // versão dos Termos aceita, que vai no fim do cadastro)
+    setSignupData({ ...data, email: normalizedEmail, termsVersion })
     // Quem veio de um endereço protegido volta para ele depois do cadastro.
     setRedirectTo(safeRedirectPath(redirectTo))
 
@@ -114,13 +156,29 @@ export function SignupForm({ redirectTo }: { redirectTo?: string }) {
           autoFocus
         />
 
-        <FormInput
-          name="email"
-          type="email"
-          label="E-mail *"
-          placeholder="Digite aqui"
-          width="w-full"
-        />
+        <div className="flex flex-col gap-2">
+          <FormInput
+            name="email"
+            type="email"
+            label="E-mail da empresa *"
+            placeholder="nome@suaempresa.com.br"
+            width="w-full"
+          />
+          {emailPessoal && numeroDoSuporte ? (
+            <a
+              href={linkDoSuporte(
+                numeroDoSuporte,
+                'Olá! Quero testar o Atrupe, mas minha empresa não tem e-mail próprio.',
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
+            >
+              <IconBrandWhatsapp size={16} />
+              Falar com o suporte
+            </a>
+          ) : null}
+        </div>
 
         <FormInput
           name="company"
@@ -145,13 +203,53 @@ export function SignupForm({ redirectTo }: { redirectTo?: string }) {
           Campos com * são obrigatórios.
         </p>
 
-        {/* <div className="flex justify-center">
-          <Image src={recaptcha} alt="ReCAPTCHA" width={302} height={76} />
-        </div> */}
+        <FormField
+          control={form.control}
+          name="terms"
+          render={({ field }) => (
+            <FormItem>
+              <div className="flex items-start gap-2">
+                <FormControl>
+                  <Checkbox
+                    id="aceite-dos-termos"
+                    className="mt-0.5"
+                    checked={field.value === true}
+                    onCheckedChange={(checked) =>
+                      field.onChange(checked === true)
+                    }
+                  />
+                </FormControl>
+                <label
+                  htmlFor="aceite-dos-termos"
+                  className="text-sm text-gray-700 leading-5"
+                >
+                  Li e aceito os{' '}
+                  <Link
+                    href="/termos-de-uso"
+                    className="text-brand hover:underline"
+                    target="_blank"
+                  >
+                    Termos de Uso do teste gratuito
+                  </Link>
+                  .
+                </label>
+              </div>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <Turnstile
+          key={turnstileKey}
+          action="cadastro"
+          onToken={setTurnstileToken}
+        />
 
         <Button
           type="submit"
-          disabled={isSubmitting || !form.formState.isValid}
+          disabled={
+            isSubmitting || !form.formState.isValid || aguardandoVerificacao
+          }
           className="[&>svg]:ml-0"
           RightIcon={IconArrowNarrowRight}
           isLoading={isSubmitting}
@@ -167,15 +265,7 @@ export function SignupForm({ redirectTo }: { redirectTo?: string }) {
         </div>
 
         <div className="text-sm text-gray-700 text-center">
-          Ao continuar, estou de acordo com os{' '}
-          <Link
-            href="/termos-de-uso"
-            className="text-brand hover:underline"
-            target="_blank"
-          >
-            Termos de Uso
-          </Link>{' '}
-          e{' '}
+          Veja como tratamos os seus dados no{' '}
           <Link
             href="/aviso-de-privacidade"
             className="text-brand hover:underline"

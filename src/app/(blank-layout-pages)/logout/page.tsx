@@ -17,18 +17,21 @@ import { channelFromParam, channelUrl } from '@/config/channels'
  * o login mostra o motivo e o botão para o endereço certo. Com `&aceite=1`
  * (o administrador acabou de aceitar a entrada no beta na caixa de aviso),
  * a saída leva direto ao login do beta. O endereço vem da configuração, e
- * não da URL.
+ * não da URL. Com `?motivo=analise` (a conta de teste foi suspensa para
+ * análise), a saída leva à página que explica e oferece o suporte.
  */
 export default function Logout() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const channel = channelFromParam(params.get('versao'))
     const target =
-      channel === 'beta' && params.get('aceite') === '1'
-        ? `${channelUrl('beta')}?aceite=1`
-        : channel
-          ? `/login?versao=${channel}`
-          : '/login'
+      params.get('motivo') === 'analise'
+        ? '/conta-em-analise'
+        : channel === 'beta' && params.get('aceite') === '1'
+          ? `${channelUrl('beta')}?aceite=1`
+          : channel
+            ? `/login?versao=${channel}`
+            : '/login'
 
     // A caixa de aviso fechada vale só para esta entrada: volta na próxima
     try {

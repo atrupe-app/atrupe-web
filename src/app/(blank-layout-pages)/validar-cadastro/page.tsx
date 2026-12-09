@@ -19,7 +19,7 @@ import { useSignupStore } from '@/store/signupStore'
 import { useAttributionStore } from '@/store/attributionStore'
 
 // Actions
-import { createItemNew } from '@/actions/_cruds'
+import { concluirCadastro } from '@/actions/protecao-cadastro'
 
 // Analytics
 import { trackRegistrationCompleted, hashString } from '@/lib/analytics'
@@ -28,6 +28,11 @@ import { safeRedirectPath } from '@/lib/safeRedirect'
 // Components
 import { toast } from 'sonner'
 import { Logo } from '@/components/Logo'
+import {
+  Turnstile,
+  navegadorAutomatizado,
+  turnstileEnabled,
+} from '@/components/seguranca/Turnstile'
 
 export default function ValidationPage() {
   const router = useRouter()
@@ -35,6 +40,23 @@ export default function ValidationPage() {
   const { signupData, newPasswordData, clearSignupData, redirectTo } =
     useSignupStore()
   const processStarted = useRef(false)
+
+  // O login automático do fim do cadastro também passa pela verificação
+  // contra robôs: espera o token do desafio (que quase sempre resolve sozinho).
+  const turnstileToken = useRef<string | null>(null)
+  const waitingForToken = useRef<((token: string | null) => void)[]>([])
+  const onTurnstileToken = (token: string | null) => {
+    turnstileToken.current = token
+    if (token) waitingForToken.current.splice(0).forEach((wake) => wake(token))
+  }
+  const waitTurnstileToken = (): Promise<string | null> => {
+    if (!turnstileEnabled()) return Promise.resolve(null)
+    if (turnstileToken.current) return Promise.resolve(turnstileToken.current)
+    return new Promise((resolve) => {
+      waitingForToken.current.push(resolve)
+      setTimeout(() => resolve(null), 20000)
+    })
+  }
 
   useEffect(() => {
     if (progress > 0) return
@@ -59,18 +81,19 @@ export default function ValidationPage() {
       const { oppref, gclid, utm } = useAttributionStore.getState()
       const hasUtm = Object.keys(utm).length > 0
 
-      const finishSignupPromise = createItemNew({
-        route: '/user/create-password',
-        data: {
-          name: signupData?.name,
-          email: normalizedEmail,
-          company: signupData?.company,
-          mobile: signupData?.mobile,
-          password: newPasswordData?.password,
-          oppref: oppref ?? undefined,
-          gclid: gclid ?? undefined,
-          utm: hasUtm ? utm : undefined,
-        },
+      const finishSignupPromise = concluirCadastro({
+        name: signupData?.name,
+        email: normalizedEmail,
+        company: signupData?.company,
+        mobile: signupData?.mobile,
+        password: newPasswordData?.password,
+        oppref: oppref ?? undefined,
+        gclid: gclid ?? undefined,
+        utm: hasUtm ? utm : undefined,
+        // O aceite dos Termos de Uso do teste, dado no primeiro passo.
+        termsAccepted: signupData?.terms === true,
+        termsVersion: signupData?.termsVersion,
+        automation: navegadorAutomatizado(),
       })
 
       let currentProgress = 0
@@ -87,6 +110,14 @@ export default function ValidationPage() {
         if (!signupResponse.success) {
           toast.error(signupResponse.message)
           router.replace('/cadastro/inicio')
+          return
+        }
+
+        // A conta nasceu bloqueada para análise: sem login, direto à tela
+        // que leva ao suporte.
+        if (signupResponse.data?.underReview) {
+          clearSignupData()
+          router.replace('/conta-em-analise')
           return
         }
 
@@ -109,11 +140,15 @@ export default function ValidationPage() {
         toast.success('Cadastro realizado com sucesso. Fazendo login...')
 
         // Iniciar o login em paralelo com o progresso
-        const loginPromise = signIn('credentials', {
-          username: normalizedEmail,
-          password: newPasswordData?.password,
-          redirect: false,
-        })
+        const loginPromise = waitTurnstileToken().then((token) =>
+          signIn('credentials', {
+            username: normalizedEmail,
+            password: newPasswordData?.password,
+            turnstileToken: token ?? '',
+            automation: navegadorAutomatizado() ? '1' : '',
+            redirect: false,
+          }),
+        )
 
         // Atualizar progresso enquanto o login é processado
         while (currentProgress < 99) {
@@ -129,7 +164,10 @@ export default function ValidationPage() {
         // Aguardar resposta do login
         const loginResponse = await loginPromise
 
-        if (loginResponse?.error) {
+        if (loginResponse?.code === 'account_under_review') {
+          clearSignupData()
+          router.replace('/conta-em-analise')
+        } else if (loginResponse?.error) {
           setProgress(0)
           console.error('Erro no login:', loginResponse.error)
           toast.error(
@@ -197,8 +235,9 @@ export default function ValidationPage() {
               Estamos preparando o ambiente da sua conta.
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex justify-center">
+          <CardContent className="flex flex-col items-center gap-6">
             <ProgressCircle value={progress} size={180} />
+            <Turnstile action="login" onToken={onTurnstileToken} />
           </CardContent>
         </Card>
       </div>
