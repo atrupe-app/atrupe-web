@@ -113,7 +113,8 @@ const classNames = {
         ? 'opacity-100 scale-100 animate-in fade-in-0 zoom-in-95'
         : 'opacity-0 scale-95 animate-out fade-out-0 zoom-out-95',
     ),
-  menuList: () => 'p-1',
+  // async-select-menu: a marca para rolar a lista sem fechar o menu
+  menuList: () => 'async-select-menu p-1',
   option: ({ isFocused }: { isFocused: boolean }) =>
     cn(
       'relative flex w-full cursor-default select-none items-center rounded-sm py-2 pl-8 pr-2',
@@ -203,6 +204,27 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
                 placeholder={placeholder}
                 classNames={classNames}
                 unstyled
+                // O menu sai da área com rolagem da janela (DialogBody), que o
+                // cortava embaixo; fica por cima da janela (z-50) e recebe o
+                // clique, que o Radix bloqueia fora dela. Rolar a tela por
+                // trás fecha o menu, para ele não ficar solto
+                menuPortalTarget={
+                  typeof document === 'undefined' ? undefined : document.body
+                }
+                menuPosition="fixed"
+                styles={{
+                  menuPortal: (base) => ({
+                    ...base,
+                    zIndex: 60,
+                    pointerEvents: 'auto',
+                  }),
+                }}
+                closeMenuOnScroll={(event) =>
+                  !(
+                    event.target instanceof Element &&
+                    event.target.closest('.async-select-menu')
+                  )
+                }
                 components={{
                   DropdownIndicator: () => (
                     <ChevronDown

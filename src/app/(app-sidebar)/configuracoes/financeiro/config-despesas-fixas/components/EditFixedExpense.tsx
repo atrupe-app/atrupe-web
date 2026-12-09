@@ -1,7 +1,7 @@
 'use client'
 
 // React
-import { memo } from 'react'
+import { memo, useState } from 'react'
 
 // UI
 import {
@@ -25,6 +25,7 @@ import { FormSelect } from '@/components/common/form/FormSelect'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { FormBrlInput } from '@/components/common/form/FormBrlInput'
 import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
+import { NewSupplier } from '@/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier'
 import { SelectTransactionNatureField } from '@/components/common/form/global-inputs/TransactionNatureSelectField'
 import { SelectTransactionCategoryField } from '@/components/common/form/global-inputs/TransactionCategorySelectField'
 
@@ -70,6 +71,10 @@ function NewFixedExpenseModal({
   const queryClient = useQueryClient()
 
   const alertDialog = useAlertDialog()
+
+  // Fornecedor que ainda não está cadastrado: abre o cadastro por cima e
+  // volta com ele escolhido (o padrão do pré-cadastro de cliente do orçamento)
+  const [newSupplierOpen, setNewSupplierOpen] = useState(false)
 
   const { data, isLoading } = useQuery({
     staleTime: Infinity,
@@ -247,6 +252,18 @@ function NewFixedExpenseModal({
               </div>
               <DialogFooter className="sm:justify-between">
                 <div>
+                  {!editMode && (
+                    <PermissionGate permissions={['register:supplier:create']}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        LeftIcon={IconPlus}
+                        onClick={() => setNewSupplierOpen(true)}
+                      >
+                        Novo fornecedor
+                      </Button>
+                    </PermissionGate>
+                  )}
                   {editMode && (
                     <Button
                       type="button"
@@ -289,6 +306,15 @@ function NewFixedExpenseModal({
           </Form>
         </DialogContent>
       </Dialog>
+      {!editMode && (
+        <NewSupplier
+          open={newSupplierOpen}
+          onOpenChange={setNewSupplierOpen}
+          onCreated={(supplier) =>
+            form.setValue('supplierId', supplier, { shouldValidate: true })
+          }
+        />
+      )}
     </PermissionGate>
   )
 }
