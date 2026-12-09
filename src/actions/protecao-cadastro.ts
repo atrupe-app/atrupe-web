@@ -51,6 +51,8 @@ export async function concluirCadastro(data: ConcluirCadastroInput) {
     message: string
     eventId?: string
     underReview?: boolean
+    /** A conta começa no beta: ela entra pelo endereço do beta. */
+    beta?: boolean
   }>((api) => api.post('/user/create-password', data))
 }
 
@@ -69,11 +71,15 @@ export async function registrarTela(path: string, automation: boolean) {
   }
 }
 
-/** Os Termos de Uso do teste, sem sessão (tela do cadastro e /termos-de-uso). */
+/**
+ * Os Termos de Uso do teste, sem sessão (tela do cadastro e /termos-de-uso).
+ * O `entersBeta` diz se a conta nova começa no beta (09/12/2026).
+ */
 export async function buscarTermosDoTeste(): Promise<{
   version: number
   title: string
   html: string
+  entersBeta: boolean
 } | null> {
   const apiUrl = process.env.API_URL
   if (!apiUrl) return null
@@ -84,7 +90,12 @@ export async function buscarTermosDoTeste(): Promise<{
     if (!res.ok) return null
     const body = await res.json()
     return typeof body?.version === 'number' && typeof body?.html === 'string'
-      ? { version: body.version, title: body.title, html: body.html }
+      ? {
+          version: body.version,
+          title: body.title,
+          html: body.html,
+          entersBeta: body.entersBeta === true,
+        }
       : null
   } catch {
     return null

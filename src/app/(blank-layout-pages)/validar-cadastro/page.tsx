@@ -25,6 +25,9 @@ import { concluirCadastro } from '@/actions/protecao-cadastro'
 import { trackRegistrationCompleted, hashString } from '@/lib/analytics'
 import { safeRedirectPath } from '@/lib/safeRedirect'
 
+// Config
+import { BETA_APP_URL, IS_BETA_APP } from '@/config/channels'
+
 // Components
 import { toast } from 'sonner'
 import { Logo } from '@/components/Logo'
@@ -136,6 +139,24 @@ export default function ValidationPage() {
         // Atribuição cumpriu o papel (vinculada ao cadastro); limpa para não
         // vazar para um próximo cadastro no mesmo navegador.
         useAttributionStore.getState().clear()
+
+        // A conta começa no beta (09/12/2026), e a API daqui recusaria o
+        // login dela. A pessoa entra pelo endereço do beta, com a senha que
+        // acabou de criar, e o destino vai junto. O progresso fecha antes da
+        // saída, o que também dá tempo ao evento do cadastro.
+        if (signupResponse.data?.beta && !IS_BETA_APP) {
+          const destination = safeRedirectPath(redirectTo) ?? '/academy/start'
+          clearSignupData()
+          while (currentProgress < 100) {
+            await new Promise((resolve) => setTimeout(resolve, 60))
+            currentProgress = Math.min(100, currentProgress + 4)
+            setProgress(currentProgress)
+          }
+          window.location.assign(
+            `${BETA_APP_URL}/login?cadastro=1&to=${encodeURIComponent(destination)}`,
+          )
+          return
+        }
 
         toast.success('Cadastro realizado com sucesso. Fazendo login...')
 

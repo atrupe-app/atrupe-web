@@ -48,11 +48,14 @@ import { linkDoSuporte } from '@/lib/suporte-whatsapp'
 export function SignupForm({
   redirectTo,
   termsVersion,
+  entersBeta = false,
   numeroDoSuporte,
 }: {
   redirectTo?: string
   /** A versão vigente dos Termos de Uso do teste. */
   termsVersion: number
+  /** A conta nova começa no beta (09/12/2026): o aviso fica junto do aceite. */
+  entersBeta?: boolean
   numeroDoSuporte: string | null
 }) {
   const router = useRouter()
@@ -238,6 +241,14 @@ export function SignupForm({
             </FormItem>
           )}
         />
+
+        {entersBeta && (
+          <p className="-mt-2 rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-gray-700">
+            Sua conta começa no beta do Atrupe, onde os novos recursos e
+            melhorias chegam antes da publicação para todos. Os Termos de Uso do
+            teste explicam como ele funciona.
+          </p>
+        )}
 
         <Turnstile
           key={turnstileKey}
