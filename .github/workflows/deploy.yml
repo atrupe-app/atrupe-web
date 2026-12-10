@@ -27,6 +27,34 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
+      # A proteção do cadastro (09/12/2026). Com a chave secreta do Turnstile
+      # no Production da Vercel, o login exige um token que só a tela com a
+      # chave pública gera. A pública entra no código do navegador neste build
+      # e não volta no 'vercel pull' se for guardada como Secret (vem vazia ou
+      # um enfeite no lugar). Sem ela aqui, o deploy para e a versão no ar
+      # continua, em vez de trancar todos os logins.
+      # Para desligar o Turnstile de propósito: tire as DUAS chaves da Vercel
+      # e crie a variável TURNSTILE_DESLIGADO=1 no repositório.
+      - name: A chave pública do Turnstile ficou no build
+        env:
+          DESLIGADO: ${{ vars.TURNSTILE_DESLIGADO }}
+        run: |
+          if [ "$DESLIGADO" = 1 ]; then
+            echo "::warning::O Turnstile está desligado (TURNSTILE_DESLIGADO=1): as duas chaves precisam estar fora do Production da Vercel."
+            exit 0
+          fi
+          F=.vercel/.env.production.local
+          SITE=$(grep -E '^NEXT_PUBLIC_TURNSTILE_SITE_KEY=' "$F" | head -1 | cut -d= -f2- | sed -E 's/^"(.*)"$/\1/')
+          if ! printf '%s' "$SITE" | grep -qE '^0x4[A-Za-z0-9_-]{15,}$'; then
+            echo "::error::A chave pública do Turnstile (NEXT_PUBLIC_TURNSTILE_SITE_KEY) não veio do Production da Vercel como uma chave de verdade. Ela não pode ser Sensitive: recrie-a como variável comum e rode o deploy de novo."
+            exit 1
+          fi
+          if ! grep -rqF --exclude='*.map' "$SITE" .vercel/output/static; then
+            echo "::error::A chave pública do Turnstile não está no build: o login pediria um token que a tela não gera."
+            exit 1
+          fi
+          echo "Turnstile: a chave pública está no build."
+
       - name: Deploy Project Artifacts to Vercel
         run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
         env:
