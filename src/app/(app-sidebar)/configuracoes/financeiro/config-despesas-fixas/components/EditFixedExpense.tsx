@@ -43,6 +43,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 // Icons
 import {
   IconPencil,
+  IconPlus,
   IconCircleCheck,
   IconCalendarPlus,
   IconCalendarMonth,
