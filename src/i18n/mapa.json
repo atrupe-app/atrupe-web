@@ -4127,7 +4127,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/DangerActionCompanyModal.tsx:84 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/NewCompanyInfo.tsx:316 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/index.tsx:365 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:256 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:273 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/PaymentConditionsTable/PaymentConditionsData.tsx:108 (propriedade:confirmLabel)",
    "src/app/(app-sidebar)/configuracoes/financeiro/plano-de-contas/components/Actions/EditSubcategoryDialog/index.tsx:218 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/plano-de-contas/components/NewCategoryDialog/index.tsx:218 (jsx)",
@@ -13073,7 +13073,7 @@
  "cadastros.fornecedores.addSupplier": {
   "pt": "Cadastrar fornecedor",
   "usos": [
-   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:237 (jsx)"
+   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:247 (jsx)"
   ]
  },
  "cadastros.fornecedores.addYourFirstSupplier": {
@@ -13139,7 +13139,8 @@
  "cadastros.fornecedores.newSupplier": {
   "pt": "Novo fornecedor",
   "usos": [
-   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:261 (jsx)"
+   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:271 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:263 (jsx)"
   ]
  },
  "cadastros.fornecedores.noSuppliersAvailableToExport": {
@@ -13200,7 +13201,7 @@
  "cadastros.fornecedores.supplierCreated": {
   "pt": "Fornecedor criado",
   "usos": [
-   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:191 (aviso)"
+   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:195 (aviso)"
   ]
  },
  "cadastros.fornecedores.supplierGroups": {
@@ -13228,7 +13229,7 @@
  "cadastros.fornecedores.supplierUpdated": {
   "pt": "Fornecedor atualizado",
   "usos": [
-   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:178 (aviso)"
+   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:182 (aviso)"
   ]
  },
  "cadastros.fornecedores.theFinanceTabBringsThe": {
@@ -18296,7 +18297,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/InactiveUser/index.tsx:111 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/DangerActionCompanyModal.tsx:84 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/index.tsx:83 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:256 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:273 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/plano-de-contas/components/Actions/EditSubcategoryDialog/index.tsx:218 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/plano-de-contas/components/NewCategoryDialog/index.tsx:218 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/InactivateProductDialog.tsx:156 (jsx)",
@@ -18548,7 +18549,7 @@
    "src/app/(app-sidebar)/cadastros/components/Categories/index.tsx:83 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/cadastros/components/Categories/NewItem/index.tsx:146 (jsx)",
    "src/app/(app-sidebar)/cadastros/fornecedores/components/ImportSupplier/ImportSupplierModal.tsx:478 (jsx)",
-   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:233 (jsx)",
+   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:243 (jsx)",
    "src/app/(app-sidebar)/cadastros/papeis/components/PaperDialog.tsx:418 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/ReduceUsersDialog.tsx:240 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/RemoveModuleDialog.tsx:109 (jsx)",
@@ -18571,7 +18572,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/grupos/components/NewGroup.tsx:114 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Actions/Edit/index.tsx:396 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:201 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:276 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:293 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:538 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/PaymentConditionsTable/PaymentConditionsData.tsx:106 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:624 (jsx)",
@@ -18809,7 +18810,7 @@
  "comum.geral.category": {
   "pt": "Categoria",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:218 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:223 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:197 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:332 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:402 (atributo:label)",
@@ -19613,7 +19614,7 @@
    "src/app/(app-sidebar)/admin/academy/page.tsx:406 (atributo:label)",
    "src/app/(app-sidebar)/admin/academy/page.tsx:566 (jsx)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/[companyId]/components/AccountDetails.tsx:424 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:213 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:218 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/cfop/components/CfopListClient.tsx:234 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:246 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/NewSerie/index.tsx:156 (atributo:label)",
@@ -19816,7 +19817,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Table/Data.tsx:354 (jsx)",
    "src/app/(app-sidebar)/admin/sistema/novidades/page.tsx:293 (jsx)",
    "src/app/(app-sidebar)/cadastros/components/Categories/NewItem/index.tsx:121 (jsx)",
-   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:205 (jsx)",
+   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:215 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:142 (atributo:tooltip)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:341 (atributo:tooltip)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/PaymentConditionsTable/PaymentConditionsData.tsx:182 (atributo:tooltip)",
@@ -20822,7 +20823,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/novidades/page.tsx:98 (propriedade:label)",
    "src/app/(app-sidebar)/cadastros/components/Categories/NewItem/index.tsx:121 (jsx)",
-   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:205 (jsx)",
+   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:215 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/grupo-de-produtos/components/NewProductGroup.tsx:123 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/motivos-de-rejeicao-e-cancelamento/components/NewItem/index.tsx:126 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/NewItem/index.tsx:109 (jsx)",
@@ -21683,7 +21684,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/NewAsset/index.tsx:315 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Actions/Edit/index.tsx:350 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Actions/Edit/index.tsx:367 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:197 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:202 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:402 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:409 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/EditPayrollItem.tsx:73 (jsx)",
@@ -22218,7 +22219,7 @@
    "src/app/(app-sidebar)/base-de-custos/comparativo/components/ComparisonSettingsDialog.tsx:131 (jsx)",
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:415 (jsx)",
    "src/app/(app-sidebar)/cadastros/components/Categories/NewItem/index.tsx:155 (jsx)",
-   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:237 (jsx)",
+   "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:247 (jsx)",
    "src/app/(app-sidebar)/cadastros/papeis/components/PaperDialog.tsx:426 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:764 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:163 (jsx)",
@@ -22232,7 +22233,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/SetupModal.tsx:228 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/grupos/components/AssetGroups.tsx:174 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Actions/Edit/index.tsx:405 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:284 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:301 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:546 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:627 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/EditPayrollItem.tsx:280 (jsx)",
@@ -22617,7 +22618,7 @@
  "comum.geral.supplier": {
   "pt": "Fornecedor",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:208 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:213 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/OutsourcedProductFields.tsx:104 (atributo:label)",
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:163 (jsx)",
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:308 (atributo:label)",
@@ -22707,7 +22708,7 @@
   "pt": "Teste",
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/index.tsx:396 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:271 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:288 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:529 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:368 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:348 (jsx)",
@@ -28146,7 +28147,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:149 (propriedade:title)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:154 (propriedade:title)"
   ]
  },
  "configuracoes.financeiro.doYouWantToThis2": {
@@ -28176,7 +28177,7 @@
  "configuracoes.financeiro.dueDay": {
   "pt": "Dia do vencimento",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:236 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:241 (atributo:label)"
   ]
  },
  "configuracoes.financeiro.dueDay2": {
@@ -28201,7 +28202,7 @@
  "configuracoes.financeiro.editFixedExpense": {
   "pt": "Editar despesa fixa",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:187 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:192 (jsx)"
   ]
  },
  "configuracoes.financeiro.editPaymentTerms": {
@@ -28337,7 +28338,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:164 (propriedade:error)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:169 (propriedade:error)"
   ]
  },
  "configuracoes.financeiro.errorTryingToSubcategory": {
@@ -28414,7 +28415,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:162 (propriedade:loading)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:167 (propriedade:loading)"
   ]
  },
  "configuracoes.financeiro.fixedExpenseNotFound": {
@@ -28426,7 +28427,7 @@
  "configuracoes.financeiro.fixedExpenseSaved": {
   "pt": "Despesa fixa salva",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:140 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:145 (aviso)"
   ]
  },
  "configuracoes.financeiro.fixedExpenseSuccessfully": {
@@ -28435,7 +28436,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:163 (propriedade:success)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:168 (propriedade:success)"
   ]
  },
  "configuracoes.financeiro.followsTheSalaryAgain": {
@@ -28653,8 +28654,8 @@
  "configuracoes.financeiro.newFixedExpense": {
   "pt": "Nova despesa fixa",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:187 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:313 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:192 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:339 (jsx)"
   ]
  },
  "configuracoes.financeiro.newPaymentTerms": {
@@ -29064,7 +29065,7 @@
  "configuracoes.financeiro.repeats": {
   "pt": "Se repete",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:230 (atributo:label)"
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:235 (atributo:label)"
   ]
  },
  "configuracoes.financeiro.searchBy": {
@@ -29141,7 +29142,7 @@
  "configuracoes.financeiro.subcategory": {
   "pt": "Subcategoria",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:224 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:229 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/NewMaterial.tsx:355 (atributo:label)"
   ]
  },
