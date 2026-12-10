@@ -12,6 +12,11 @@ import { Button } from '@/components/ui/button'
 // Components
 import { FormInput } from '@/components/common/form/FormInput'
 import { FormCheckbox } from '@/components/common/form/FormCheckbox'
+import {
+  Turnstile,
+  navegadorAutomatizado,
+  turnstileEnabled,
+} from '@/components/seguranca/Turnstile'
 
 // Third
 import { signIn } from 'next-auth/react'
@@ -35,6 +40,9 @@ import { IconArrowRight } from '@tabler/icons-react'
 export function LoginForm() {
   const [errorState, setErrorState] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  // O token do Turnstile vale um envio; a `key` nova gera outro.
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+  const [turnstileKey, setTurnstileKey] = useState(0)
 
   const router = useRouter()
 
@@ -75,8 +83,20 @@ export function LoginForm() {
     const res = await signIn('credentials', {
       username: formValues.username,
       password: formValues.password,
+      turnstileToken: turnstileToken ?? '',
+      automation: navegadorAutomatizado() ? '1' : '',
       redirect: false,
     })
+
+    if (res?.code === 'account_under_review') {
+      window.location.assign('/conta-em-analise')
+      return
+    }
+
+    if (!res?.ok || res.error) {
+      setTurnstileToken(null)
+      setTurnstileKey((k) => k + 1)
+    }
 
     const wrongChannel = res?.code?.startsWith('wrong_channel_')
       ? channelFromParam(res.code.slice('wrong_channel_'.length))
@@ -90,7 +110,9 @@ export function LoginForm() {
       setErrorState(
         res.code === 'access_transferred'
           ? 'O ambiente desta conta foi transferido para outra empresa, e ela não tem mais acesso a ele. Seu histórico continua lá, no seu nome.'
-          : 'Dados de acesso inválidos',
+          : res.code === 'turnstile_failed'
+            ? 'Não conseguimos confirmar que é você quem está entrando. Aguarde a verificação abaixo e tente de novo.'
+            : 'Dados de acesso inválidos',
       )
       return
     }
@@ -181,12 +203,18 @@ export function LoginForm() {
             Esqueci minha senha
           </Link>
         </div>
+        <Turnstile
+          key={turnstileKey}
+          action="login"
+          onToken={setTurnstileToken}
+        />
         <Button
           type="submit"
           variant="default"
           className="mt-2 w-full [&>svg]:ml-0"
           RightIcon={IconArrowRight}
           isLoading={isLoading || isSubmitting}
+          disabled={turnstileEnabled() && !turnstileToken}
         >
           Entrar
         </Button>

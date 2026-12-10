@@ -25,6 +25,49 @@ class WrongChannel extends CredentialsSignin {
   }
 }
 
+/**
+ * A conta de teste está bloqueada para análise (proteção do cadastro,
+ * 09/12/2026). A tela de login leva à página com o contato do suporte.
+ */
+class AccountUnderReview extends CredentialsSignin {
+  code = 'account_under_review'
+}
+
+/** A verificação contra robôs (Cloudflare Turnstile) não confirmou a pessoa. */
+class TurnstileFailed extends CredentialsSignin {
+  code = 'turnstile_failed'
+}
+
+/**
+ * Confere o token do Turnstile com a chave secreta. Sem a chave, a
+ * verificação está desligada. Se a Cloudflare não responder, o login segue:
+ * uma queda dela não pode tirar todo mundo do sistema.
+ */
+async function turnstileOk(token: unknown, ip: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY?.trim()
+  if (!secret) return true
+  if (typeof token !== 'string' || !token.trim()) return false
+  try {
+    const body = new URLSearchParams({
+      secret,
+      response: token.trim(),
+      ...(ip ? { remoteip: ip } : {}),
+    })
+    const res = await axios.post(
+      'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+      body.toString(),
+      {
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        timeout: 8000,
+      },
+    )
+    return res.data?.success === true
+  } catch (error) {
+    console.error('[auth] Turnstile sem resposta; o login segue:', error)
+    return true
+  }
+}
+
 /** Folga para o relógio da Vercel e o do backend não baterem ao segundo. */
 const BACKEND_TOKEN_MARGIN_MS = 60 * 1000
 
@@ -132,10 +175,21 @@ export const {
       credentials: {
         username: { label: 'E-mail' },
         password: { label: 'Senha', type: 'password' },
+        // A verificação contra robôs e o navigator.webdriver do navegador.
+        turnstileToken: {},
+        automation: {},
       },
       authorize: async (credentials, request) => {
         const headers = request.headers
         const parser = new UAParser(headers.get('user-agent') || '')
+        const userIp =
+          headers.get('x-real-ip') ||
+          (headers.get('x-forwarded-for') ?? '').split(',')[0].trim() ||
+          ''
+
+        if (!(await turnstileOk(credentials.turnstileToken, userIp))) {
+          throw new TurnstileFailed()
+        }
 
         // Instância axios sem interceptores para não chamar redirect() durante o login.
         // Sem timeout explícito: o backend pode demorar 20-30s em logins que
@@ -144,10 +198,11 @@ export const {
           baseURL: process.env.API_URL,
           headers: {
             'Content-Type': 'application/json',
-            'x-user-ip':
-              headers.get('x-real-ip') ||
-              (headers.get('x-forwarded-for') ?? '').split(',')[0].trim() ||
-              '',
+            'x-user-ip': userIp,
+            // O navegador de quem entra: a análise das contas de teste
+            // reconhece por ele (e pelo navigator.webdriver) o acesso por robô.
+            'x-user-agent': headers.get('user-agent') || '',
+            'x-automation': credentials.automation === '1' ? '1' : '',
             'x-device-info': JSON.stringify(parser.getResult()),
           },
         })
@@ -219,6 +274,16 @@ export const {
           )
           if (status === 409 && channel) {
             throw new WrongChannel(channel)
+          }
+
+          // A conta de teste está bloqueada para análise: a API só diz isso
+          // com a senha certa.
+          if (
+            status === 403 &&
+            axiosError?.response?.data?.userMessage?.code ===
+              'ACCOUNT_UNDER_REVIEW'
+          ) {
+            throw new AccountUnderReview()
           }
 
           // Credenciais inválidas: retorna null imediatamente

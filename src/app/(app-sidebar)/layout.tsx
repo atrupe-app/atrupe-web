@@ -6,6 +6,7 @@ import { PartialBlockAlert } from '@/components/PartialBlockAlert'
 import { BillingPendingAlert } from '@/components/BillingPendingAlert'
 import { ReleaseAcceptanceGate } from '@/components/common/ReleaseNotes/ReleaseAcceptanceGate'
 import { AiChatWidget } from '@/components/ai/AiChatWidget'
+import { TrialWatch } from '@/components/seguranca/TrialWatch'
 import {
   SuporteWhatsAppBotao,
   SuporteWhatsAppProvider,
@@ -28,6 +29,8 @@ export default async function AppLayout({ children }: PropsWithChildren) {
         <BillingPendingAlert />
         {/* A atualização que o administrador precisa aceitar (04/12/2026) */}
         <ReleaseAcceptanceGate />
+        {/* As telas abertas pelas contas em teste (proteção do cadastro, 09/12/2026) */}
+        <TrialWatch />
         <MobileHeader />
         <div className="flex flex-1 overflow-hidden">
           <Sidebar />

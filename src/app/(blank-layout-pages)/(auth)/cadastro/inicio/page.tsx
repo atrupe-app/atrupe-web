@@ -12,16 +12,25 @@ import {
 // Components
 import { SignupForm } from './components/SignupForm'
 
+// Actions
+import { buscarTermosDoTeste } from '@/actions/protecao-cadastro'
+import { buscarNumeroDoSuporte } from '@/lib/suporte-whatsapp.server'
+
 export const metadata: Metadata = {
   title: 'Cadastro',
   description: 'Crie sua conta',
 }
 
-export default function SignupPage({
+export default async function SignupPage({
   searchParams,
 }: {
   searchParams: { to?: string }
 }) {
+  const [termos, numeroDoSuporte] = await Promise.all([
+    buscarTermosDoTeste(),
+    buscarNumeroDoSuporte(),
+  ])
+
   return (
     <>
       <CardHeader className="p-0 mb-8 text-center">
@@ -31,7 +40,12 @@ export default function SignupPage({
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <SignupForm redirectTo={searchParams?.to} />
+        <SignupForm
+          redirectTo={searchParams?.to}
+          termsVersion={termos?.version ?? 1}
+          entersBeta={termos?.entersBeta === true}
+          numeroDoSuporte={numeroDoSuporte}
+        />
       </CardContent>
     </>
   )
