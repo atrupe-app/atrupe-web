@@ -16,7 +16,6 @@ import { CollapsibleFilters } from '@/components/common/CollapsibleFilters'
 
 // Icon Imports
 import { IconSearch } from '@tabler/icons-react'
-import { ICON_SIZE } from '@/components/ui/icon'
 
 // Utils
 import { cn } from '@/lib/utils'
@@ -122,7 +121,6 @@ export function TableFiltersHeader({
                 type="search"
                 value={search}
                 placeholder="Buscar por..."
-                startAdornment={<IconSearch aria-hidden size={ICON_SIZE.md} />}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
