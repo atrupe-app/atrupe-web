@@ -17,7 +17,13 @@ name: Deploy Beta to Vercel
 #     "Homologação: as alterações feitas aqui não vão para a produção" e o
 #     código de verificação do e-mail na própria tela;
 #   - NEXT_PUBLIC_APP_URL: o endereço do beta;
-#   - sem as telas de demonstração.
+#   - sem as telas de demonstração;
+#   - o Turnstile (proteção do cadastro): as chaves vêm dos secrets
+#     TURNSTILE_SITE_KEY e TURNSTILE_SECRET_KEY do ambiente "beta" do GitHub,
+#     e não do Preview da Vercel, que é do homolog (os endereços *.vercel.app
+#     ficam fora do widget e os e2e travariam). Decisão de 10/12/2026: o beta
+#     atende todos os clientes, atuais e novos, então o login dele pede a
+#     verificação como o da produção.
 # Os buscadores ficam de fora pelo X-Robots-Tag do next.config.mjs, que vale
 # para todas as respostas do projeto.
 
@@ -70,19 +76,44 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
+      # As duas chaves do Turnstile ou nenhuma. Só com a secreta, o login
+      # exige um token que a tela não gera e ninguém entra; só com a pública,
+      # a tela mostra a verificação e o login não confere o token.
+      - name: As chaves do Turnstile
+        env:
+          SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
+          SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          if [ -n "$SITE_KEY" ] && [ -n "$SECRET_KEY" ]; then
+            echo "TURNSTILE_ON=1" >> "$GITHUB_ENV"
+            echo "O Turnstile vai ligado no beta."
+          elif [ -z "$SITE_KEY" ] && [ -z "$SECRET_KEY" ]; then
+            echo "TURNSTILE_ON=0" >> "$GITHUB_ENV"
+            echo "::warning::O beta sobe sem o Turnstile: faltam os secrets TURNSTILE_SITE_KEY e TURNSTILE_SECRET_KEY no ambiente beta do GitHub."
+          else
+            echo "::error::Só uma das chaves do Turnstile está nos secrets do ambiente beta. Ponha as duas (TURNSTILE_SITE_KEY e TURNSTILE_SECRET_KEY) ou nenhuma."
+            exit 1
+          fi
+
       # Troca no arquivo que o 'vercel pull' baixou, como o homolog faz com a
       # API_URL: assim vale o valor do beta, seja qual for a precedência entre
-      # o arquivo e o ambiente do build.
+      # o arquivo e o ambiente do build. As chaves do Turnstile que viessem do
+      # Preview saem sempre: no beta, valem só as do ambiente beta do GitHub.
       - name: As variáveis do beta
+        env:
+          SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
         run: |
           F=.vercel/.env.preview.local
-          sed -i -E '/^(API_URL|NEXT_PUBLIC_ENV|NEXT_PUBLIC_APP_URL|NEXT_PUBLIC_DEMO_DATA|NEXT_PUBLIC_REVIEW_MARKS)=/d' "$F"
+          sed -i -E '/^(API_URL|NEXT_PUBLIC_ENV|NEXT_PUBLIC_APP_URL|NEXT_PUBLIC_DEMO_DATA|NEXT_PUBLIC_REVIEW_MARKS|NEXT_PUBLIC_TURNSTILE_SITE_KEY|TURNSTILE_SECRET_KEY)=/d' "$F"
           {
             echo "API_URL=\"$BETA_API_URL\""
             echo 'NEXT_PUBLIC_ENV="production"'
             echo "NEXT_PUBLIC_APP_URL=\"$BETA_APP_URL\""
             echo 'NEXT_PUBLIC_DEMO_DATA="off"'
             echo 'NEXT_PUBLIC_REVIEW_MARKS="off"'
+            if [ "$TURNSTILE_ON" = 1 ]; then
+              echo "NEXT_PUBLIC_TURNSTILE_SITE_KEY=\"$SITE_KEY\""
+            fi
           } >> "$F"
 
       - name: Build Project Artifacts
@@ -95,6 +126,19 @@ jobs:
           NEXT_PUBLIC_APP_URL: ${{ env.BETA_APP_URL }}
           NEXT_PUBLIC_DEMO_DATA: 'off'
           NEXT_PUBLIC_REVIEW_MARKS: 'off'
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ env.TURNSTILE_ON == '1' && secrets.TURNSTILE_SITE_KEY || '' }}
+
+      # A chave pública entra no código do navegador na hora do build. Sem ela
+      # lá, a tela não gera o token e a secreta, no deploy, tranca o login.
+      - name: A chave pública do Turnstile ficou no build
+        if: env.TURNSTILE_ON == '1'
+        env:
+          SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
+        run: |
+          if ! grep -rqF --exclude='*.map' "$SITE_KEY" .vercel/output/static; then
+            echo "::error::A chave pública do Turnstile não está no build: o login do beta pediria um token que a tela não gera."
+            exit 1
+          fi
 
       - name: A flag ficou embutida no build
         run: |
@@ -107,10 +151,22 @@ jobs:
       # domínio beta.atrupe.com.br, ligado ao branch no ambiente Preview.
       # Cada deploy também tem a URL própria, registrada no resumo.
       - name: Deploy Project Artifacts to Vercel
+        # A chave secreta do Turnstile vai só na execução (--env), como a
+        # API_URL: o login do beta confere o token no servidor do Next.
         run: |
-          URL=$(vercel deploy --prebuilt --env API_URL="$BETA_API_URL" --meta githubDeployment=1 --meta githubCommitRef="$GITHUB_REF_NAME" --token=${{ secrets.VERCEL_TOKEN }})
+          EXTRA=()
+          if [ "$TURNSTILE_ON" = 1 ]; then
+            EXTRA+=(--env "TURNSTILE_SECRET_KEY=$TURNSTILE_SECRET")
+          fi
+          URL=$(vercel deploy --prebuilt --env API_URL="$BETA_API_URL" "${EXTRA[@]}" --meta githubDeployment=1 --meta githubCommitRef="$GITHUB_REF_NAME" --token=${{ secrets.VERCEL_TOKEN }})
           echo "Deployment: $URL"
           echo "### Beta deste commit: $URL (domínio: $BETA_APP_URL)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TURNSTILE_ON" = 1 ]; then
+            echo "Turnstile: ligado." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Turnstile: **desligado** (sem os secrets no ambiente beta)." >> "$GITHUB_STEP_SUMMARY"
+          fi
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET_KEY }}
