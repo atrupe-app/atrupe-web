@@ -199,6 +199,8 @@ export const {
         // A verificação contra robôs e o navigator.webdriver do navegador.
         turnstileToken: {},
         automation: {},
+        // O ingresso de quem vem do endereço de sempre (/entrar-no-beta).
+        ticket: {},
       },
       authorize: async (credentials, request) => {
         const headers = request.headers
@@ -208,7 +210,16 @@ export const {
           (headers.get('x-forwarded-for') ?? '').split(',')[0].trim() ||
           ''
 
-        if (!(await turnstileOk(credentials.turnstileToken, userIp))) {
+        // Com o ingresso, a senha e a verificação contra robôs já foram
+        // feitas no endereço de sempre: a API confere o ingresso, que não
+        // serve para testar senhas.
+        const ticket =
+          typeof credentials.ticket === 'string' ? credentials.ticket : ''
+
+        if (
+          !ticket &&
+          !(await turnstileOk(credentials.turnstileToken, userIp))
+        ) {
           throw new TurnstileFailed()
         }
 
@@ -263,11 +274,15 @@ export const {
         }
 
         try {
-          const res = await api.post<LoginResponse>('/auth/login', {
-            username: credentials.username,
-            password: credentials.password,
-            remember: credentials.remember === 'true',
-          })
+          const res = ticket
+            ? await api.post<LoginResponse>('/auth/beta-handoff/enter', {
+                ticket,
+              })
+            : await api.post<LoginResponse>('/auth/login', {
+                username: credentials.username,
+                password: credentials.password,
+                remember: credentials.remember === 'true',
+              })
           return buildUser(res.data)
         } catch (firstError: unknown) {
           const axiosError = firstError as {
@@ -320,6 +335,9 @@ export const {
           if (status === 401 || status === 403) {
             return null
           }
+
+          // O ingresso vale uma vez: o que falhou volta ao login com a senha
+          if (ticket) return null
 
           // Rate limit (429): retentar dentro da janela só piora. Retorna null.
           if (status === 429) {

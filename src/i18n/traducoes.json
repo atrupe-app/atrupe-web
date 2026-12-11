@@ -23946,5 +23946,17 @@
   "7c64d025c2": {
     "es": "La suya tampoco.",
     "en": "Neither does yours."
+  },
+  "14d5ef4d49": {
+    "es": "El acceso directo a la beta caducó. Ingrese con su correo electrónico y contraseña.",
+    "en": "Direct access to the beta has expired. Sign in with your email and password."
+  },
+  "db659fe2f9": {
+    "es": "He leído y firmo, en nombre de la empresa, el {name}.",
+    "en": "I have read and sign, on behalf of the company, the {name}."
+  },
+  "f300bd9a10": {
+    "es": "Firmar contrato",
+    "en": "Sign contract"
   }
 }

@@ -24,7 +24,9 @@ export const GUEST_ROUTES = [
  * perdeu a sessão: sem isso, /logout virava /login?to=/logout e o login
  * seguinte saía de novo. Os Termos de Uso, por quem se cadastra e por quem
  * já usa. A conta em análise, por quem foi barrado no cadastro, no login ou
- * no meio do uso (aí já sem sessão, depois do /logout).
+ * no meio do uso (aí já sem sessão, depois do /logout). A entrada no beta, por
+ * quem chega do endereço de sempre com o ingresso, mesmo que outra conta
+ * esteja aberta aqui.
  */
 export const SHARED_ROUTES = [
   'shared-route',
@@ -32,6 +34,7 @@ export const SHARED_ROUTES = [
   'logout',
   'termos-de-uso',
   'conta-em-analise',
+  'entrar-no-beta',
 ] as const
 
 /** Rotas permitidas quando a empresa está bloqueada (FULL ou PARTIAL) */

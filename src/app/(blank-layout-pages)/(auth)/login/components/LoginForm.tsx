@@ -92,6 +92,8 @@ export function LoginForm() {
   const redirectUrl = safeRedirectPath(searchParams.get('to'))
   // A sessão caiu por bloqueio (SEG-4): o motivo aparece já na entrada
   const blockedOnArrival = searchParams.has('bloqueado')
+  // Veio do endereço de sempre, e o ingresso já tinha vencido
+  const ticketExpired = searchParams.get('acesso') === 'expirado'
   // Chegou de um cadastro terminado no endereço de sempre, que põe a conta
   // nova no beta (09/12/2026): ela entra com a senha que acabou de criar.
   // Desde 11/12/2026 o cadastro é feito aqui, e só chega assim quem já estava
@@ -276,6 +278,11 @@ export function LoginForm() {
         {!errorState && blockedOnArrival && (
           <span className="text-sm font-medium text-error text-center">
             {BLOCKED_MESSAGE}
+          </span>
+        )}
+        {!errorState && ticketExpired && (
+          <span className="text-sm font-medium text-gray-700 text-center">
+            O acesso direto ao beta expirou. Entre com seu e-mail e senha.
           </span>
         )}
         {errorState && (

@@ -37,19 +37,6 @@ export const IS_BETA_APP =
   !!process.env.NEXT_PUBLIC_APP_URL &&
   hostOf(process.env.NEXT_PUBLIC_APP_URL) === hostOf(BETA_APP_URL)
 
-/**
- * O endereço de sempre leva ao beta (11/12/2026): todas as empresas foram
- * para ele, e os dois endereços confundiam. Desligar aqui devolve a entrada
- * em app.atrupe.com.br (src/lib/leva-ao-beta.ts).
- */
-export const STABLE_LEADS_TO_BETA = true
-
-/**
- * `?permanecer=1` no endereço de sempre: a pessoa não é levada ao beta. É o
- * caminho da empresa que o beta recusa, por não estar nele.
- */
-export const STAY_PARAM = 'permanecer'
-
 /** O destino pelo código da API (`WRONG_CHANNEL_*`), ou null. */
 export function channelFromCode(code: unknown): Channel | null {
   if (code === 'WRONG_CHANNEL_BETA') return 'beta'
@@ -65,7 +52,7 @@ export function channelFromParam(value: unknown): Channel | null {
 export function channelUrl(channel: Channel): string {
   return channel === 'beta'
     ? `${BETA_APP_URL}/login`
-    : `${STABLE_APP_URL}/login?${STAY_PARAM}=1`
+    : `${STABLE_APP_URL}/login`
 }
 
 export const CHANNEL_MESSAGE: Record<Channel, string> = {

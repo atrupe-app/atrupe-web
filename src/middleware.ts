@@ -4,7 +4,6 @@ import type { NextRequest } from 'next/server'
 
 // Libs
 import { auth } from '@/lib/auth'
-import { leadToBeta } from '@/lib/leva-ao-beta'
 import { DEMO_DATA } from '@/lib/demo'
 
 // Config
@@ -31,13 +30,6 @@ export async function middleware(req: NextRequest) {
   const planName = session?.company?.plan?.name
   const blockLevel = session?.company?.blockLevel
   const userIsSystemAdmin = user?.isSystemAdmin
-
-  // O endereço de sempre leva ao beta (11/12/2026)
-  const toBeta = leadToBeta(req, {
-    isLoggedIn: isUserLoggedIn,
-    isSystemAdmin: !!userIsSystemAdmin,
-  })
-  if (toBeta) return toBeta
 
   // Só redireciona por trial expirado se o plano ainda for TRIAL.
   // Após contratar, o token pode ter trialEndsAt desatualizado — a troca de plano

@@ -11,6 +11,10 @@
 // muda de endereço na hora, e quem aceitou vai direto ao login do beta. Os
 // textos falam de "o beta" e de "o endereço de sempre", nunca de "versão
 // nova" (pedido do usuário em 03/12/2026).
+//
+// No beta a caixa é obrigatória (pedido do usuário em 11/12/2026): quem já
+// usava o Atrupe aceita a atualização, e a conta nova assina o contrato
+// inteiro. Ela não fecha; quem não quer agora sai.
 
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
@@ -86,7 +90,12 @@ export function ReleaseAcceptanceGate() {
   const [saving, setSaving] = useState(false)
   const [contractOpen, setContractOpen] = useState(false)
 
-  if (!pending || closedId === pending.id || closedNow(pending.id)) return null
+  if (!pending) return null
+
+  const fullContract = !!pending.fullContract
+  const mandatory = IS_BETA_APP || fullContract
+  const closed = closedId === pending.id || closedNow(pending.id)
+  if (closed && !mandatory) return null
 
   const contract = pending.contract
   const clauses = (pending.contractSummary ?? '')
@@ -130,7 +139,7 @@ export function ReleaseAcceptanceGate() {
         'Aceite registrado. A entrada no beta não foi concluída agora: fale com o suporte para concluir.',
       )
     } else {
-      toast.success('Atualização aceita')
+      toast.success(fullContract ? 'Contrato assinado' : 'Atualização aceita')
     }
     queryClient.setQueryData(RELEASE_PENDING_KEY, null)
     queryClient.invalidateQueries({ queryKey: RELEASE_SUMMARY_KEY })
@@ -139,28 +148,39 @@ export function ReleaseAcceptanceGate() {
 
   return (
     <>
-      <Dialog open onOpenChange={(next) => !next && close()}>
+      <Dialog open onOpenChange={(next) => !next && !mandatory && close()}>
         <DialogContent
           closeButton={false}
           className="flex max-h-[92vh] flex-col gap-0 overflow-hidden p-0 sm:max-w-[800px]"
         >
           {/* O cabeçalho de destaque: a novidade, não o contrato */}
           <DialogHeader className="relative shrink-0 space-y-0 overflow-visible border-0 bg-gradient-to-br from-brand-500 to-brand-700 px-8 pb-7 pt-8 text-left text-white">
-            <button
-              type="button"
-              aria-label={
-                entersBeta
-                  ? 'Fechar e continuar no endereço de sempre'
-                  : 'Fechar'
-              }
-              onClick={close}
-              className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <IconX size={ICON_SIZE.md} aria-hidden />
-            </button>
+            {!mandatory && (
+              <button
+                type="button"
+                aria-label={
+                  entersBeta
+                    ? 'Fechar e continuar no endereço de sempre'
+                    : 'Fechar'
+                }
+                onClick={close}
+                className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <IconX size={ICON_SIZE.md} aria-hidden />
+              </button>
+            )}
             <p className="type-eyebrow mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-white">
-              <IconRocket size={ICON_SIZE.sm} aria-hidden />
-              Novidades do Atrupe
+              {fullContract ? (
+                <>
+                  <IconFileText size={ICON_SIZE.sm} aria-hidden />
+                  Contrato
+                </>
+              ) : (
+                <>
+                  <IconRocket size={ICON_SIZE.sm} aria-hidden />
+                  Novidades do Atrupe
+                </>
+              )}
             </p>
             <DialogTitle className="text-2xl font-semibold leading-tight text-white">
               {pending.title}
@@ -168,14 +188,16 @@ export function ReleaseAcceptanceGate() {
             <DialogDescription className="mt-2 max-w-[60ch] text-base text-white">
               {pending.summary}
             </DialogDescription>
-            <p className="mt-3 text-sm text-white">
-              {[
-                pending.version,
-                formatToLocaleDate(pending.publishedAt ?? undefined),
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
+            {!fullContract && (
+              <p className="mt-3 text-sm text-white">
+                {[
+                  pending.version,
+                  formatToLocaleDate(pending.publishedAt ?? undefined),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            )}
           </DialogHeader>
 
           <DialogBody className="min-h-0 flex-1 space-y-6 overflow-y-auto px-8 py-6">
@@ -236,7 +258,20 @@ export function ReleaseAcceptanceGate() {
               </p>
             )}
 
-            {contract && (
+            {contract && fullContract && (
+              <section className="space-y-3">
+                <h3 className="text-base font-semibold text-gray-900">
+                  {contract.name}
+                </h3>
+                <div
+                  className="prose prose-sm max-w-none text-gray-700"
+                  // O texto vem do banco da Atrupe, gravado pela migração
+                  dangerouslySetInnerHTML={{ __html: contract.html }}
+                />
+              </section>
+            )}
+
+            {contract && !fullContract && (
               <section className="space-y-2 border-t border-gray-200 pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-700">
@@ -274,24 +309,41 @@ export function ReleaseAcceptanceGate() {
                 className="mt-0.5"
               />
               <span>
-                {entersBeta
-                  ? contract
-                    ? `Estou de acordo, em nome da empresa, com a entrada no beta e com o ${contract.name}.`
-                    : 'Estou de acordo, em nome da empresa, com a entrada no beta.'
-                  : contract
-                    ? `Estou de acordo, em nome da empresa, com esta atualização e com o ${contract.name}.`
-                    : 'Estou de acordo, em nome da empresa, com esta atualização.'}
+                {contract && fullContract
+                  ? `Li e assino, em nome da empresa, o ${contract.name}.`
+                  : entersBeta
+                    ? contract
+                      ? `Estou de acordo, em nome da empresa, com a entrada no beta e com o ${contract.name}.`
+                      : 'Estou de acordo, em nome da empresa, com a entrada no beta.'
+                    : contract
+                      ? `Estou de acordo, em nome da empresa, com esta atualização e com o ${contract.name}.`
+                      : 'Estou de acordo, em nome da empresa, com esta atualização.'}
               </span>
             </label>
-            <Button
-              type="button"
-              className="shrink-0"
-              disabled={!agreed}
-              isLoading={saving}
-              onClick={accept}
-            >
-              {entersBeta ? 'Aceitar e entrar no beta' : 'Aceitar'}
-            </Button>
+            <div className="flex shrink-0 items-center justify-end gap-3">
+              {mandatory && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  disabled={saving}
+                  onClick={() => window.location.assign('/logout')}
+                >
+                  Sair
+                </Button>
+              )}
+              <Button
+                type="button"
+                disabled={!agreed}
+                isLoading={saving}
+                onClick={accept}
+              >
+                {fullContract
+                  ? 'Assinar contrato'
+                  : entersBeta
+                    ? 'Aceitar e entrar no beta'
+                    : 'Aceitar atualização'}
+              </Button>
+            </div>
           </div>
         </DialogContent>
       </Dialog>

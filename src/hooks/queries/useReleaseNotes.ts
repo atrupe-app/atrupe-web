@@ -36,6 +36,11 @@ export type ReleaseNote = {
 
 /** A novidade que a empresa ainda precisa aceitar, com o contrato anexado. */
 export type PendingRelease = ReleaseNote & {
+  /**
+   * Não é uma novidade: é o contrato inteiro, que a conta nova assina ao
+   * entrar no beta (11/12/2026)
+   */
+  fullContract?: boolean
   contract: {
     id: string
     name: string
