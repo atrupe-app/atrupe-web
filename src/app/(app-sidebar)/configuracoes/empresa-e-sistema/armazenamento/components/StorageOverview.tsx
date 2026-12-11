@@ -65,6 +65,8 @@ export function StorageOverviewClient() {
   // Sem limite, a barra é dividida só entre os tipos
   const total = quota && quota > 0 ? Math.max(quota, used) : used || 1
   const share = (bytes: number) => `${Math.max((bytes / total) * 100, 0)}%`
+  // Mais espaço só quando está acabando: a partir de 80% (Maicol, 11/12/2026)
+  const nearFull = !!quota && quota > 0 && used >= quota * 0.8
 
   return (
     <div className="space-y-5">
@@ -100,11 +102,13 @@ export function StorageOverviewClient() {
                     </span>
                   </p>
                 </div>
-                <Button asChild variant="neutralOutline">
-                  <Link href="/assinatura/contratacao?modo=complementos">
-                    Mais espaço
-                  </Link>
-                </Button>
+                {nearFull && (
+                  <Button asChild variant="neutralOutline">
+                    <Link href="/assinatura/contratacao?modo=complementos">
+                      Mais espaço
+                    </Link>
+                  </Button>
+                )}
               </div>
 
               {/* A barra dividida pelo que ocupa, como no iCloud */}

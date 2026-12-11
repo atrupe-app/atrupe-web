@@ -768,7 +768,8 @@ export function TaskDetailDialog({
                     {storage.quotaBytes !== null &&
                       ` de ${formatBytes(storage.quotaBytes)}`}
                   </span>
-                  {(!storage.tier || quotaRatio >= 0.8) && (
+                  {/* Mais espaço só quando está acabando (11/12/2026) */}
+                  {quotaRatio >= 0.8 && (
                     <Link
                       href="/assinatura/contratacao?modo=complementos"
                       className="whitespace-nowrap text-brand-700 hover:underline"
