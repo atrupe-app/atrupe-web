@@ -43,6 +43,10 @@
     "es": "Punto de venta",
     "en": "Point of sale"
   },
+  "3329297554": {
+    "es": "Conozca, explore y transforme nuestros recursos en resultados.",
+    "en": "Discover, explore and turn our features into results."
+  },
   "3369220308": {
     "es": "Historial de la cotización",
     "en": "Quote history"
@@ -23922,5 +23926,25 @@
   "dabcd618a4": {
     "es": "Su cuenta empieza en la beta de Atrupe, donde las nuevas funciones y mejoras llegan antes de publicarse para todos. Los Términos de uso de la prueba explican cómo funciona.",
     "en": "Your account starts in the Atrupe beta, where new features and improvements arrive before they are released to everyone. The trial Terms of use explain how it works."
+  },
+  "6582897b3d": {
+    "es": "Evolución continua",
+    "en": "Continuous evolution"
+  },
+  "283b8516ea": {
+    "es": "Nuestra evolución no se detiene",
+    "en": "Our evolution never stops"
+  },
+  "0951a12349": {
+    "es": "Nuestra evolución",
+    "en": "Our evolution"
+  },
+  "7b1c16f9a5": {
+    "es": "no se detiene.",
+    "en": "never stops."
+  },
+  "7c64d025c2": {
+    "es": "La suya tampoco.",
+    "en": "Neither does yours."
   }
 }

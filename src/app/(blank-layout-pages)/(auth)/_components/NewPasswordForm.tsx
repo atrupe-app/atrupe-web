@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { IconComponent } from '@/components/common/Icon'
 import { FormInput } from '@/components/common/form/FormInput'
 import { PasswordValidation } from '@/components/common/form/PasswordValidation'
+import { AUTH_BUTTON, AUTH_FIELD } from '@/components/auth/estilos'
 
 // Third-party
 import { useFormContext } from 'react-hook-form'
@@ -44,7 +45,13 @@ export function NewPasswordForm({ onSubmit }: Props) {
     >
       <div className="flex flex-wrap gap-5 w-full">
         <div className="flex-[1_0_200px] space-y-2">
-          <FormInput name="password" label="Senha" type="password" autoFocus />
+          <FormInput
+            name="password"
+            label="Senha"
+            type="password"
+            className={AUTH_FIELD}
+            autoFocus
+          />
           <PasswordValidation password={watch('password')} />
         </div>
         <div className="flex-[1_0_200px] space-y-2">
@@ -52,6 +59,7 @@ export function NewPasswordForm({ onSubmit }: Props) {
             name="confirmPassword"
             label="Repita a senha"
             type="password"
+            className={AUTH_FIELD}
           />
           <div className="flex items-center gap-1 text-gray text-sm">
             <IconComponent
@@ -73,7 +81,7 @@ export function NewPasswordForm({ onSubmit }: Props) {
       <div className="flex flex-col gap-2.5">
         <Button
           type="submit"
-          className="[&>svg]:ml-0"
+          className={AUTH_BUTTON}
           RightIcon={IconArrowNarrowRight}
           isLoading={isSubmitting}
           disabled={isSubmitting || !form.formState.isValid}

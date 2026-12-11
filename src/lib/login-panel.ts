@@ -1,5 +1,5 @@
 // O quadro ao lado do login como o Super Admin deixou (02/12/2026): a imagem
-// (ou null para a imagem padrão da marca, AUTH_BRAND.sideImage) e os avisos
+// (ou null para o quadro padrão, EvolutionPanel) e os avisos
 // de época. Os tipos e a etiqueta do cache; a leitura fica em
 // login-panel.server.ts.
 

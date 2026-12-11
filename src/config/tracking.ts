@@ -29,7 +29,13 @@ export const TRACKING = {
   // Hostnames de produção onde os pixels de marketing podem disparar. Fora
   // daqui (preview/homolog/localhost/URLs da Vercel) nada é enviado — atende
   // §9.1/§10 do relatório de 03/09 ("0 eventos em preview/homologação/local").
-  productionHostnames: ['www.atrupe.com.br', 'app.atrupe.com.br'],
+  // O beta entrou em 11/12/2026, com o cadastro feito nele: sem ele aqui, os
+  // cadastros novos deixariam de contar como conversão.
+  productionHostnames: [
+    'www.atrupe.com.br',
+    'app.atrupe.com.br',
+    'beta.atrupe.com.br',
+  ],
 
   // Debug de analytics: liga em não-produção para a validação do §8 ("debug
   // habilitado apenas durante o teste"); silencioso em produção.

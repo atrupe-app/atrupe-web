@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button'
 // Components
 import { toast } from 'sonner'
 import { FormOtp } from '@/components/common/form/FormOtp'
+import { AUTH_BUTTON } from '@/components/auth/estilos'
 
 // Third-party
 import { useForm } from 'react-hook-form'
@@ -166,7 +167,7 @@ export function VerifyEmailForm() {
         <div className="flex flex-col gap-2.5">
           <Button
             type="submit"
-            className="[&>svg]:ml-0"
+            className={AUTH_BUTTON}
             RightIcon={IconArrowNarrowRight}
             isLoading={isSubmitting}
             disabled={isSubmitting || !form.formState.isValid}
@@ -176,6 +177,7 @@ export function VerifyEmailForm() {
 
           <Button
             variant="neutralOutline"
+            className={AUTH_BUTTON}
             onClick={handleResendCode}
             type="button"
             isLoading={isResending}

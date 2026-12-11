@@ -11,6 +11,11 @@ import { Button } from '@/components/ui/button'
 // Components
 import { toast } from 'sonner'
 import { FormInput } from '@/components/common/form/FormInput'
+import { AUTH_BUTTON, AUTH_FIELD } from '@/components/auth/estilos'
+
+// Icons
+import { IconMail } from '@tabler/icons-react'
+import { ICON_SIZE } from '@/lib/icon-sizes'
 
 // Third-party
 import { useForm } from 'react-hook-form'
@@ -64,12 +69,14 @@ export function ForgotPasswordForm() {
           label="E-mail"
           placeholder="Digite aqui"
           width="w-full"
+          className={AUTH_FIELD}
+          startAdornment={<IconMail size={ICON_SIZE.md} aria-hidden />}
         />
 
         <Button
           type="submit"
           disabled={isSubmitting || !form.formState.isValid}
-          className="[&>svg]:ml-0"
+          className={AUTH_BUTTON}
           isLoading={isSubmitting}
         >
           Redefinir senha

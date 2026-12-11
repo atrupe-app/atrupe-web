@@ -26,20 +26,22 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 // Types
 import { type LoginType, loginSchema } from './schema'
+import { cn } from '@/lib/utils'
 import { safeRedirectPath } from '@/lib/safeRedirect'
 import { SsoButtons } from '@/components/auth/SsoButtons'
+import { AUTH_BUTTON, AUTH_FIELD } from '@/components/auth/estilos'
 import {
   type Channel,
   CHANNEL_BUTTON,
   CHANNEL_MESSAGE,
   IS_BETA_APP,
-  STABLE_SIGNUP_URL,
   channelFromParam,
   channelUrl,
 } from '@/config/channels'
 
 // Icons
-import { IconArrowRight } from '@tabler/icons-react'
+import { IconArrowRight, IconLock, IconMail } from '@tabler/icons-react'
+import { ICON_SIZE } from '@/lib/icon-sizes'
 
 const BLOCKED_MESSAGE =
   'Acesso bloqueado por atividade suspeita. Fale com o administrador da sua conta.'
@@ -90,8 +92,10 @@ export function LoginForm() {
   const redirectUrl = safeRedirectPath(searchParams.get('to'))
   // A sessão caiu por bloqueio (SEG-4): o motivo aparece já na entrada
   const blockedOnArrival = searchParams.has('bloqueado')
-  // Chegou do cadastro, feito no endereço de sempre, que põe a conta nova no
-  // beta (09/12/2026): ela entra com a senha que acabou de criar
+  // Chegou de um cadastro terminado no endereço de sempre, que põe a conta
+  // nova no beta (09/12/2026): ela entra com a senha que acabou de criar.
+  // Desde 11/12/2026 o cadastro é feito aqui, e só chega assim quem já estava
+  // no meio dele
   const arrivedFromSignup = IS_BETA_APP && searchParams.get('cadastro') === '1'
   // Chegou do aceite da entrada no beta (caixa de aviso do endereço de
   // sempre): a empresa já está aqui, e a pessoa entra com o mesmo usuário
@@ -233,7 +237,7 @@ export function LoginForm() {
       <form
         onSubmit={handleSubmit(onSubmit)}
         method="post"
-        className="flex flex-col gap-5 w-full"
+        className="flex flex-col gap-6 w-full"
         noValidate
       >
         {welcomeToBeta && (
@@ -257,6 +261,8 @@ export function LoginForm() {
           label="E-mail"
           placeholder="Digite aqui"
           width="w-full"
+          className={AUTH_FIELD}
+          startAdornment={<IconMail size={ICON_SIZE.md} aria-hidden />}
         />
         <FormInput
           name="password"
@@ -264,6 +270,8 @@ export function LoginForm() {
           label="Senha"
           width="w-full"
           placeholder="Digite"
+          className={AUTH_FIELD}
+          startAdornment={<IconLock size={ICON_SIZE.md} aria-hidden />}
         />
         {!errorState && blockedOnArrival && (
           <span className="text-sm font-medium text-error text-center">
@@ -290,7 +298,7 @@ export function LoginForm() {
             </Button>
           </div>
         )}
-        <div className="flex justify-between items-center w-full">
+        <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <FormCheckbox name="remember" label="Continuar conectado" />
           <Link
             href="/esqueci-minha-senha"
@@ -307,7 +315,7 @@ export function LoginForm() {
         <Button
           type="submit"
           variant="default"
-          className="mt-2 w-full [&>svg]:ml-0"
+          className={cn(AUTH_BUTTON, 'mt-2')}
           RightIcon={IconArrowRight}
           isLoading={isLoading || isSubmitting}
           disabled={turnstileEnabled() && !turnstileToken}
@@ -316,17 +324,12 @@ export function LoginForm() {
         </Button>
       </form>
       <div className="flex justify-center items-center mt-6 w-full gap-1">
-        <span className="text-sm font-medium text-gray-700">
-          Não tem uma conta?
-        </span>
+        <span className="text-sm text-gray-500">Não tem uma conta?</span>
         <Link
           href={
-            // No beta, o cadastro é o do endereço de sempre (09/12/2026)
-            IS_BETA_APP
-              ? STABLE_SIGNUP_URL
-              : redirectUrl
-                ? `/cadastro/inicio?to=${encodeURIComponent(redirectUrl)}`
-                : '/cadastro/inicio'
+            redirectUrl
+              ? `/cadastro/inicio?to=${encodeURIComponent(redirectUrl)}`
+              : '/cadastro/inicio'
           }
           className="text-sm font-semibold text-brand-700 hover:underline"
         >

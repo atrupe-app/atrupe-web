@@ -45,6 +45,7 @@ import { useSignupStore } from '@/store/signupStore'
 import { MaskPhoneNumber } from '@/lib/utils'
 import { safeRedirectPath } from '@/lib/safeRedirect'
 import { SsoButtons } from '@/components/auth/SsoButtons'
+import { AUTH_BUTTON, AUTH_FIELD } from '@/components/auth/estilos'
 import { linkDoSuporte } from '@/lib/suporte-whatsapp'
 
 export function SignupForm({
@@ -159,6 +160,7 @@ export function SignupForm({
           label="Nome completo *"
           placeholder="Digite aqui"
           width="w-full"
+          className={AUTH_FIELD}
           autoFocus
         />
 
@@ -169,6 +171,7 @@ export function SignupForm({
             label="E-mail da empresa *"
             placeholder="nome@suaempresa.com.br"
             width="w-full"
+            className={AUTH_FIELD}
           />
           {emailPessoal && numeroDoSuporte ? (
             <a
@@ -191,6 +194,7 @@ export function SignupForm({
           label="Nome fantasia *"
           placeholder="Digite aqui"
           width="w-full"
+          className={AUTH_FIELD}
         />
 
         <FormInput
@@ -202,6 +206,7 @@ export function SignupForm({
             setValue('mobile', MaskPhoneNumber(value) || '')
           }}
           width="w-full"
+          className={AUTH_FIELD}
           maxLength={15}
         />
 
@@ -264,7 +269,7 @@ export function SignupForm({
           disabled={
             isSubmitting || !form.formState.isValid || aguardandoVerificacao
           }
-          className="[&>svg]:ml-0"
+          className={AUTH_BUTTON}
           RightIcon={IconArrowNarrowRight}
           isLoading={isSubmitting}
         >

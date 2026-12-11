@@ -26,7 +26,7 @@ import { trackRegistrationCompleted, hashString } from '@/lib/analytics'
 import { safeRedirectPath } from '@/lib/safeRedirect'
 
 // Config
-import { BETA_APP_URL, IS_BETA_APP } from '@/config/channels'
+import { BETA_APP_URL, IS_BETA_APP, channelUrl } from '@/config/channels'
 
 // Components
 import { toast } from 'sonner'
@@ -140,11 +140,14 @@ export default function ValidationPage() {
         // vazar para um próximo cadastro no mesmo navegador.
         useAttributionStore.getState().clear()
 
-        // A conta começa no beta (09/12/2026), e a API daqui recusaria o
-        // login dela. A pessoa entra pelo endereço do beta, com a senha que
-        // acabou de criar, e o destino vai junto. O progresso fecha antes da
-        // saída, o que também dá tempo ao evento do cadastro.
-        if (signupResponse.data?.beta && !IS_BETA_APP) {
+        // A conta começa no beta (09/12/2026). Com o cadastro feito nele
+        // (11/12/2026), o login segue logo abaixo. Nos dois casos trocados, a
+        // API daqui recusaria o login: o cadastro terminado no endereço de
+        // sempre e a conta que não conseguiu entrar no beta. A pessoa vai ao
+        // outro endereço, com a senha que acabou de criar. O progresso fecha
+        // antes da saída, o que também dá tempo ao evento do cadastro.
+        const startsInBeta = signupResponse.data?.beta
+        if (startsInBeta !== undefined && startsInBeta !== IS_BETA_APP) {
           const destination = safeRedirectPath(redirectTo) ?? '/academy/start'
           clearSignupData()
           while (currentProgress < 100) {
@@ -153,7 +156,9 @@ export default function ValidationPage() {
             setProgress(currentProgress)
           }
           window.location.assign(
-            `${BETA_APP_URL}/login?cadastro=1&to=${encodeURIComponent(destination)}`,
+            startsInBeta
+              ? `${BETA_APP_URL}/login?cadastro=1&to=${encodeURIComponent(destination)}`
+              : channelUrl('estavel'),
           )
           return
         }

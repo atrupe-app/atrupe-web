@@ -47,13 +47,13 @@ export function SsoButtons({ divider }: { divider: string }) {
           type="button"
           disabled
           aria-describedby="sso-em-breve"
-          className="flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 opacity-60"
+          className="flex h-[46px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 opacity-60 shadow-xs"
         >
           <span className="grayscale">
             <Mark />
           </span>
           {label}
-          <span className="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+          <span className="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">
             Em breve
           </span>
         </button>
@@ -61,7 +61,7 @@ export function SsoButtons({ divider }: { divider: string }) {
       <span id="sso-em-breve" className="sr-only">
         Entrar com Google ou Microsoft ainda não está disponível.
       </span>
-      <div className="mt-3 flex items-center gap-3 text-xs text-gray-500 before:h-px before:flex-1 before:bg-gray-200 after:h-px after:flex-1 after:bg-gray-200">
+      <div className="mt-3 flex items-center gap-3 text-xs text-gray-500 before:h-px before:flex-1 before:bg-gray-300 after:h-px after:flex-1 after:bg-gray-300">
         {divider}
       </div>
     </div>

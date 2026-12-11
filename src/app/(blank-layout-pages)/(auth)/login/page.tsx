@@ -2,7 +2,7 @@
 import type { Metadata } from 'next'
 
 // UI
-import { CardHeader, CardContent, CardTitle } from '@/components/ui/card'
+import { CardContent } from '@/components/ui/card'
 
 // Components
 import { LoginForm } from './components/LoginForm'
@@ -15,9 +15,8 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <>
-      <CardHeader className="p-0 mb-6">
-        <CardTitle className="type-section-title">Login</CardTitle>
-      </CardHeader>
+      {/* No desenho de 11/12/2026, o cartão tem só o logo e o formulário */}
+      <h1 className="sr-only">Login</h1>
       <CardContent>
         <LoginForm />
       </CardContent>

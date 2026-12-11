@@ -9,14 +9,26 @@ import Image from 'next/image'
 import { IconArrowUpRight } from '@tabler/icons-react'
 import { ICON_SIZE } from '@/lib/icon-sizes'
 
+// Lib
+import { cn } from '@/lib/utils'
+
 // Type Imports
 import type { LoginNotice } from '@/config/login-notice'
 
-export function LoginNoticeCard({ notice }: { notice: LoginNotice }) {
+export function LoginNoticeCard({
+  notice,
+  className,
+}: {
+  notice: LoginNotice
+  className?: string
+}) {
   return (
     <aside
       aria-label={notice.eyebrow || 'Aviso'}
-      className="relative flex w-full flex-col gap-4 overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#ef4123_0%,#c2361a_55%,#803e70_100%)] p-8 text-white shadow-lg"
+      className={cn(
+        'relative flex w-full flex-col gap-4 overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#ef4123_0%,#c2361a_55%,#803e70_100%)] p-8 text-white shadow-lg',
+        className,
+      )}
     >
       {/* Brilho âmbar no canto, como no fundo padrão da Atrupe */}
       <span

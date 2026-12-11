@@ -328,7 +328,10 @@ export function LoginPanelEditor({ initial }: { initial: LoginPanel }) {
             ? `Como fica o aviso ${previewIndex + 1}`
             : 'Como fica o login hoje'}
         </p>
-        <AuthSidePanelView image={panel.image} notice={previewNotice} />
+        {/* O quadro de 738 px reduzido à coluna de 380 px */}
+        <div style={{ zoom: 380 / 738 }}>
+          <AuthSidePanelView image={panel.image} notice={previewNotice} />
+        </div>
         <p className="text-xs text-gray-500">
           Só muda para os clientes depois de salvar.
         </p>
