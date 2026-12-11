@@ -47,7 +47,8 @@ export function QuickSaleSettingsForm() {
 
   const settings = data?.data
 
-  const [enabled, setEnabled] = useState(true)
+  // Desligada até a empresa configurar e ligar (11/12/2026)
+  const [enabled, setEnabled] = useState(false)
   // O cliente padrão é um cliente de verdade, não um nome digitado: criar o
   // orçamento exige clientId (ALT-22)
   const [client, setClient] = useState<{ value: string; label: string } | null>(
