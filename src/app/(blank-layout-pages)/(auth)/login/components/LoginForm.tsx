@@ -26,10 +26,12 @@ import { zodResolver } from '@hookform/resolvers/zod'
 // Types
 import { type LoginType, loginSchema } from './schema'
 import { safeRedirectPath } from '@/lib/safeRedirect'
+import { betaEntryUrl, takeTicket } from '@/lib/ingresso-do-beta'
 import {
   type Channel,
   CHANNEL_BUTTON,
   CHANNEL_MESSAGE,
+  IS_BETA_APP,
   channelFromParam,
   channelUrl,
 } from '@/config/channels'
@@ -53,6 +55,11 @@ export function LoginForm() {
   const [channel, setChannel] = useState<Channel | null>(() =>
     channelFromParam(searchParams.get('versao')),
   )
+  // O ingresso do login recusado: o botão entra no beta já logado.
+  const [ticket, setTicket] = useState<string | null>(null)
+  // Quem está no beta só tem um caminho: o botão "Entrar no beta". O "Entrar"
+  // e a verificação contra robôs saem da tela.
+  const goesToBeta = channel === 'beta' && !IS_BETA_APP
 
   // Só destinos internos: um ?to=https://… levaria a pessoa para fora logo
   // depois de ela digitar a senha.
@@ -73,16 +80,36 @@ export function LoginForm() {
 
   const {
     handleSubmit,
+    watch,
     formState: { isSubmitting },
   } = form
 
+  // Outro e-mail ou outra senha: pode ser outra conta, e o "Entrar" volta
+  useEffect(() => {
+    const { unsubscribe } = watch((_, { name, type }) => {
+      if (type !== 'change' || name === 'remember') return
+      setChannel(null)
+      setTicket(null)
+    })
+    return unsubscribe
+  }, [watch])
+
+  const goToChannel = (to: Channel) =>
+    window.location.assign(
+      to === 'beta' ? betaEntryUrl(ticket ?? takeTicket()) : channelUrl(to),
+    )
+
   const onSubmit = async (formValues: LoginType) => {
+    // O Enter, com o botão "Entrar" fora da tela
+    if (goesToBeta) return
     setErrorState(null)
     setChannel(null)
+    setTicket(null)
 
     const res = await signIn('credentials', {
       username: formValues.username,
       password: formValues.password,
+      remember: formValues.remember ? 'true' : 'false',
       turnstileToken: turnstileToken ?? '',
       automation: navegadorAutomatizado() ? '1' : '',
       redirect: false,
@@ -98,11 +125,13 @@ export function LoginForm() {
       setTurnstileKey((k) => k + 1)
     }
 
-    const wrongChannel = res?.code?.startsWith('wrong_channel_')
-      ? channelFromParam(res.code.slice('wrong_channel_'.length))
-      : null
+    // "wrong_channel_beta" ou, com o ingresso, "wrong_channel_beta.<ingresso>"
+    const [, to, entryTicket] =
+      res?.code?.match(/^wrong_channel_([a-z]+)(?:\.(.+))?$/) ?? []
+    const wrongChannel = channelFromParam(to)
     if (wrongChannel) {
       setChannel(wrongChannel)
+      setTicket(entryTicket ?? null)
       return
     }
 
@@ -188,7 +217,7 @@ export function LoginForm() {
               type="button"
               variant="default"
               className="w-full"
-              onClick={() => window.location.assign(channelUrl(channel))}
+              onClick={() => goToChannel(channel)}
             >
               {CHANNEL_BUTTON[channel]}
             </Button>
@@ -203,27 +232,33 @@ export function LoginForm() {
             Esqueci minha senha
           </Link>
         </div>
-        <Turnstile
-          key={turnstileKey}
-          action="login"
-          onToken={setTurnstileToken}
-        />
-        <Button
-          type="submit"
-          variant="default"
-          className="mt-2 w-full [&>svg]:ml-0"
-          RightIcon={IconArrowRight}
-          isLoading={isLoading || isSubmitting}
-          disabled={turnstileEnabled() && !turnstileToken}
-        >
-          Entrar
-        </Button>
+        {!goesToBeta && (
+          <>
+            <Turnstile
+              key={turnstileKey}
+              action="login"
+              onToken={setTurnstileToken}
+            />
+            <Button
+              type="submit"
+              variant="default"
+              className="mt-2 w-full [&>svg]:ml-0"
+              RightIcon={IconArrowRight}
+              isLoading={isLoading || isSubmitting}
+              disabled={turnstileEnabled() && !turnstileToken}
+            >
+              Entrar
+            </Button>
+          </>
+        )}
       </form>
       <div className="flex justify-center items-center mt-6 w-full gap-1">
         <span className="text-sm font-medium text-[#344054]">
           Não tem uma conta?
         </span>
-        <Link
+        {/* Um <a>, e não o Link: o middleware leva o cadastro ao beta, outro
+            site, e o Link tentaria abri-lo por dentro desta página */}
+        <a
           href={
             redirectUrl
               ? `/cadastro/inicio?to=${encodeURIComponent(redirectUrl)}`
@@ -232,7 +267,7 @@ export function LoginForm() {
           className="text-sm font-semibold text-success hover:underline"
         >
           Experimente grátis!
-        </Link>
+        </a>
       </div>
     </Form>
   )

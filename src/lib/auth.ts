@@ -17,11 +17,16 @@ class AccessTransferred extends CredentialsSignin {
 /**
  * A empresa está na outra versão do Atrupe (a beta ou a de sempre). A tela de
  * login mostra o motivo e o botão para a versão certa (ver config/channels).
+ * Com o ingresso (`wrong_channel_beta.<ingresso>`), o botão entra no beta já
+ * logado.
  */
 class WrongChannel extends CredentialsSignin {
-  constructor(channel: Channel) {
+  constructor(channel: Channel, ticket?: unknown) {
     super()
-    this.code = `wrong_channel_${channel}`
+    this.code =
+      typeof ticket === 'string' && ticket
+        ? `wrong_channel_${channel}.${ticket}`
+        : `wrong_channel_${channel}`
   }
 }
 
@@ -175,6 +180,7 @@ export const {
       credentials: {
         username: { label: 'E-mail' },
         password: { label: 'Senha', type: 'password' },
+        remember: { label: 'Continuar conectado' },
         // A verificação contra robôs e o navigator.webdriver do navegador.
         turnstileToken: {},
         automation: {},
@@ -242,13 +248,15 @@ export const {
           const res = await api.post<LoginResponse>('/auth/login', {
             username: credentials.username,
             password: credentials.password,
+            // Vai no ingresso do beta, onde a sessão dura mais com ele
+            remember: credentials.remember === 'true',
           })
           return buildUser(res.data)
         } catch (firstError: unknown) {
           const axiosError = firstError as {
             response?: {
               status?: number
-              data?: { userMessage?: { code?: string } }
+              data?: { userMessage?: { code?: string; ticket?: string } }
             }
             code?: string
             message?: string
@@ -273,7 +281,10 @@ export const {
             axiosError?.response?.data?.userMessage?.code,
           )
           if (status === 409 && channel) {
-            throw new WrongChannel(channel)
+            throw new WrongChannel(
+              channel,
+              axiosError?.response?.data?.userMessage?.ticket,
+            )
           }
 
           // A conta de teste está bloqueada para análise: a API só diz isso
@@ -322,6 +333,7 @@ export const {
             const res = await api.post<LoginResponse>('/auth/login', {
               username: credentials.username,
               password: credentials.password,
+              remember: credentials.remember === 'true',
             })
             return buildUser(res.data)
           } catch {

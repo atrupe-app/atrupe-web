@@ -4,6 +4,7 @@ import type { NextRequest } from 'next/server'
 
 // Libs
 import { auth } from '@/lib/auth'
+import { signupOnBeta } from '@/lib/cadastro-no-beta'
 
 // Config
 import {
@@ -28,6 +29,10 @@ export async function middleware(req: NextRequest) {
   const planName = session?.company?.plan?.name
   const blockLevel = session?.company?.blockLevel
   const userIsSystemAdmin = user?.isSystemAdmin
+
+  // O cadastro novo é no beta (11/12/2026)
+  const betaSignup = isUserLoggedIn ? null : signupOnBeta(req)
+  if (betaSignup) return NextResponse.redirect(betaSignup)
 
   // Só redireciona por trial expirado se o plano ainda for TRIAL.
   // Após contratar, o token pode ter trialEndsAt desatualizado — a troca de plano

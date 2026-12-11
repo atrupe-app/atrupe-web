@@ -1,7 +1,8 @@
 // O anúncio do beta na tela de login (desenho do Maicol, 09/12/2026): o
 // painel escuro com o sino, ao lado do formulário, e a versão compacta acima
-// do formulário no celular. O texto fala de "o beta", nunca de "versão nova"
-// (pedido do usuário em 03/12/2026).
+// do formulário no celular. O texto deste quadro é "Uma nova versão está
+// disponível!", a pedido do usuário (11/12/2026); no resto do sistema segue a
+// regra de 03/12/2026: "o beta", nunca "versão nova".
 
 import { UpdateBell } from '@/components/common/ReleaseNotes/UpdateBell'
 import { archivo } from '@/lib/fonts'
@@ -44,7 +45,7 @@ export function BetaNewsPanel() {
                 'text-[52px] font-semibold leading-[58px] tracking-[-0.01em] text-white',
               )}
             >
-              O <span className={HIGHLIGHT}>beta do Atrupe</span>
+              Uma <span className={HIGHLIGHT}>nova versão</span>
               <br />
               está disponível!
             </p>
@@ -81,7 +82,7 @@ export function BetaNewsCompact({ className }: { className?: string }) {
             'text-lg font-semibold leading-6 text-white',
           )}
         >
-          O <span className={HIGHLIGHT}>beta do Atrupe</span> está disponível!
+          Uma <span className={HIGHLIGHT}>nova versão</span> está disponível!
         </p>
       </div>
     </aside>

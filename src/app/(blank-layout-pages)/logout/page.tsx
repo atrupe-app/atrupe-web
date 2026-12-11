@@ -5,6 +5,7 @@ import { signOut } from 'next-auth/react'
 
 import Loading from '@/app/loading'
 import { channelFromParam, channelUrl } from '@/config/channels'
+import { betaEntryUrl, requestTicket, saveTicket } from '@/lib/ingresso-do-beta'
 
 /**
  * Sai pela rota do NextAuth (/api/auth/signout), num fetch comum. Com server
@@ -16,18 +17,20 @@ import { channelFromParam, channelUrl } from '@/config/channels'
  * Com `?versao=beta|estavel` (a empresa está no outro endereço do Atrupe),
  * o login mostra o motivo e o botão para o endereço certo. Com `&aceite=1`
  * (o administrador acabou de aceitar a entrada no beta na caixa de aviso),
- * a saída leva direto ao login do beta. O endereço vem da configuração, e
- * não da URL. Com `?motivo=analise` (a conta de teste foi suspensa para
+ * a saída leva direto ao beta. Nos dois casos a pessoa entra lá já logada: o
+ * ingresso é pedido antes de a sessão daqui acabar. O endereço vem da
+ * configuração, e não da URL. Com `?motivo=analise` (a conta de teste foi suspensa para
  * análise), a saída leva à página que explica e oferece o suporte.
  */
 export default function Logout() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const channel = channelFromParam(params.get('versao'))
+    const accepted = channel === 'beta' && params.get('aceite') === '1'
     const target =
       params.get('motivo') === 'analise'
         ? '/conta-em-analise'
-        : channel === 'beta' && params.get('aceite') === '1'
+        : accepted
           ? `${channelUrl('beta')}?aceite=1`
           : channel
             ? `/login?versao=${channel}`
@@ -40,9 +43,15 @@ export default function Logout() {
       // Sem sessionStorage, não há o que apagar
     }
 
-    signOut({ redirect: false })
-      .catch(() => null)
-      .finally(() => window.location.replace(target))
+    const leave = async () => {
+      const ticket = channel === 'beta' ? await requestTicket() : null
+      if (ticket && !accepted) saveTicket(ticket)
+      await signOut({ redirect: false }).catch(() => null)
+      window.location.replace(
+        ticket && accepted ? betaEntryUrl(ticket) : target,
+      )
+    }
+    leave()
   }, [])
 
   return <Loading />
