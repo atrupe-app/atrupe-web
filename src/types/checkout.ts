@@ -344,3 +344,25 @@ export interface CheckoutActionResult<T> {
   /** Campos extras do erro (ex.: o orçamento novo em PRICE_CHANGED). */
   details?: Record<string, unknown>
 }
+
+/** O teste gratuito em curso (GET /subscriptions/trial). */
+export interface TrialView {
+  /** O plano que a empresa está experimentando. */
+  planType: 'START' | 'LITE'
+  additionalUsers: number
+  maxAdditionalUsers: number
+  /** Usuários que o plano experimentado inclui; null sem limite. */
+  includedUsers: number | null
+  usersInUse: number
+  endsAt: string
+}
+
+export interface TrialChangeRequest {
+  planType?: 'START' | 'LITE'
+  additionalUsers?: number
+}
+
+export interface TrialChangeResult {
+  trial: TrialView | null
+  session: CompanySessionBlock
+}

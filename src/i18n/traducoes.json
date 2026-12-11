@@ -24030,5 +24030,29 @@
   "0e8c0c90f5": {
     "es": "Aceptar actualización",
     "en": "Accept update"
+  },
+  "b492aa507b": {
+    "es": "Plan a contratar",
+    "en": "Plan to subscribe"
+  },
+  "be9b856224": {
+    "es": "Tu prueba gratuita va hasta el {endsAt}",
+    "en": "Your free trial runs until {endsAt}"
+  },
+  "95e9411ab5": {
+    "es": "Prueba el plan y los usuarios que la empresa necesita, sin cargo. Al contratar, el plan y los usuarios elegidos aquí ya vienen marcados.",
+    "en": "Try the plan and the users your company needs, at no charge. When you subscribe, the plan and users chosen here come preselected."
+  },
+  "914d8e91fa": {
+    "es": "Plan en la prueba",
+    "en": "Plan in the trial"
+  },
+  "e1815fcf31": {
+    "es": "En la prueba: {allowed} {valor} en total, {usersInUse} en uso. Sin cargo hasta contratar.",
+    "en": "In the trial: {allowed} {valor} in total, {usersInUse} in use. No charge until you subscribe."
+  },
+  "39db40a684": {
+    "es": "Sin cargo hasta contratar.",
+    "en": "No charge until you subscribe."
   }
 }

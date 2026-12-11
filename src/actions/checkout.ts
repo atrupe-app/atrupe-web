@@ -21,6 +21,9 @@ import type {
   RegularizationView,
   RepresentativeCheck,
   CheckoutBillingType,
+  TrialChangeRequest,
+  TrialChangeResult,
+  TrialView,
 } from '@/types/checkout'
 
 /**
@@ -156,6 +159,18 @@ export async function submitEvolution(
     api.post('/subscriptions/evolution', input, {
       headers: { 'idempotency-key': idempotencyKey, ...meta },
     }),
+  )
+}
+
+/** O teste gratuito em curso; null fora do teste. */
+export async function fetchTrial() {
+  return call<TrialView | null>((api) => api.get('/subscriptions/trial'))
+}
+
+/** No teste: experimentar o START ou o LITE e incluir usuários, sem cobrança. */
+export async function changeTrial(input: TrialChangeRequest) {
+  return call<TrialChangeResult>((api) =>
+    api.post('/subscriptions/trial', input),
   )
 }
 

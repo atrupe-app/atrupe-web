@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from '@/hooks/useRouter'
 import { useSession } from 'next-auth/react'
 import { useQuery } from '@tanstack/react-query'
@@ -12,6 +12,7 @@ import {
   fetchPublicModules,
   fetchPublicPlans,
   fetchQuote,
+  fetchTrial,
 } from '@/actions/checkout'
 import { useCheckoutStore } from '@/store/checkoutStore'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
@@ -29,6 +30,7 @@ import {
   PlanOfferCard,
   UsersAddonCard,
 } from './PlanOffer'
+import { PlanTypeSwitch, TrialPanel } from './TrialPanel'
 
 const MAX_ADDITIONAL_USERS = 20
 
@@ -63,7 +65,43 @@ export function PlanTrail({ planStates }: Props) {
   const cycle: Cycle =
     annualAvailable && selection.cycle === 'YEARLY' ? 'YEARLY' : 'MONTHLY'
 
-  const offer = planStates.plans.find((p) => p.state === 'ELEGIVEL') ?? null
+  // O teste gratuito em curso: o plano e os usuários experimentados nele são
+  // o ponto de partida da contratação (Maicol, 11/12/2026).
+  const { data: trial } = useQuery({
+    queryKey: ['trial'],
+    queryFn: async () => {
+      const res = await fetchTrial()
+      return res.success ? res.data || null : null
+    },
+  })
+
+  // Sem plano contratado, a entrada pode ser o START ou já o LITE.
+  const eligible = planStates.plans.filter((p) => p.state === 'ELEGIVEL')
+  const [chosenPlanType, setChosenPlanType] = useState<string | null>(
+    resumed
+      ? (planStates.plans.find((p) => p.planId === selection.planId)
+          ?.planType ?? null)
+      : null,
+  )
+  const offer =
+    eligible.find((p) => p.planType === (chosenPlanType ?? trial?.planType)) ??
+    eligible[0] ??
+    null
+
+  // Os usuários do teste vêm marcados, uma vez, quando a pessoa não está
+  // voltando da etapa do contrato com outra escolha.
+  const usersFromTrial = useRef(resumed)
+  useEffect(() => {
+    if (usersFromTrial.current || !trial) return
+    usersFromTrial.current = true
+    setAdditionalUsers(trial.additionalUsers)
+  }, [trial])
+
+  const planName = (planType: 'START' | 'LITE') =>
+    planStates.plans.find((p) => p.planType === planType)?.name ?? planType
+  const canChooseEntry =
+    eligible.length > 1 &&
+    eligible.every((p) => p.planType === 'START' || p.planType === 'LITE')
 
   const trialEndsAt = session?.company?.plan?.trialEndsAt
   const trialExpired =
@@ -150,7 +188,28 @@ export function PlanTrail({ planStates }: Props) {
         />
       )}
 
+      {trial && !trialExpired && (
+        <TrialPanel
+          trial={trial}
+          planNames={{ START: planName('START'), LITE: planName('LITE') }}
+        />
+      )}
+
       <div className="flex flex-col gap-7">
+        {canChooseEntry && offer && (
+          <div className="flex flex-col items-center gap-2 text-center">
+            <PlanTypeSwitch
+              label="Plano a contratar"
+              value={offer.planType as 'START' | 'LITE'}
+              options={eligible.map((p) => ({
+                planType: p.planType as 'START' | 'LITE',
+                name: p.name,
+              }))}
+              onChange={setChosenPlanType}
+            />
+          </div>
+        )}
+
         {annualAvailable && (
           <div className="flex flex-col items-center gap-4 text-center">
             <CycleSwitch
