@@ -5,6 +5,7 @@ import { IconChevronDown as ChevronDown } from '@tabler/icons-react'
 import { Icon } from '@/components/ui/icon'
 import { cn } from '@/lib/utils'
 import { getData } from '@/actions/_cruds'
+import { sortByLabel } from './FormAsyncSelect'
 import { Label } from '@/components/ui/label'
 
 export const selectClassNames = {
@@ -57,7 +58,7 @@ export function AsyncSelectBasic({
   width = 'w-[200px]',
   value,
   onChange,
-  minChars = 3,
+  minChars = 1,
 }: Props) {
   const loadOptions = async (query: string) => {
     if (query.length < minChars) return []
@@ -72,15 +73,15 @@ export function AsyncSelectBasic({
     }))
   }
 
+  // Ao abrir: a lista inteira, em ordem alfabética, para rolar ou filtrar
   const loadDefaultOptions = async () => {
-    const data = await getData({
-      route,
-      filters: { orderBy: 'updatedAt', orderDirection: 'desc', limit: '5' },
-    })
-    return (data?.data || []).map((c: Record<string, unknown>) => ({
-      value: c.id as string,
-      label: c.name as string,
-    }))
+    const data = await getData({ route, filters: {}, perPage: '9999' })
+    return sortByLabel(
+      (data?.data || []).map((c: Record<string, unknown>) => ({
+        value: c.id as string,
+        label: c.name as string,
+      })),
+    )
   }
 
   return (

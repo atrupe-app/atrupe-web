@@ -36,7 +36,7 @@ export function SupplierSelector({
       placeholder={placeholder}
       route="/supplier"
       icon={User}
-      minChars={3}
+      minChars={1}
       emptyMessage="Nenhum fornecedor encontrado"
       loadingMessage="Buscando fornecedores..."
       additionalOnChange={additionalOnChange}

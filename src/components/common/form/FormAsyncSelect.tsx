@@ -38,20 +38,18 @@ export interface SelectOption {
   [key: string]: unknown // Permite dados adicionais
 }
 
-// Função para buscar os últimos itens modificados (defaultOptions)
-async function fetchRecentEntities<T extends EntityBase>(
+// A lista inteira, em ordem alfabética, ao abrir o campo: dá para rolar até
+// qualquer item ou digitar para filtrar (Maicol, 11/12/2026). Antes vinham só
+// os 5 últimos alterados.
+async function fetchAllEntities<T extends EntityBase>(
   route: string,
   mapFunction?: (entity: T) => SelectOption,
   extraFilters?: Record<string, string>,
 ): Promise<SelectOption[]> {
   const data = await getData({
     route,
-    filters: {
-      orderBy: 'updatedAt',
-      orderDirection: 'desc',
-      limit: '5',
-      ...extraFilters,
-    },
+    filters: { ...extraFilters },
+    perPage: '9999',
   })
 
   // Função padrão de mapeamento
@@ -63,7 +61,15 @@ async function fetchRecentEntities<T extends EntityBase>(
   // Usar a função de mapeamento personalizada ou a padrão
   const mapper = mapFunction || defaultMapper
 
-  return (data?.data || []).map(mapper)
+  return sortByLabel((data?.data || []).map(mapper))
+}
+
+export function sortByLabel(options: SelectOption[]): SelectOption[] {
+  return [...options].sort((a, b) =>
+    String(a.label ?? '').localeCompare(String(b.label ?? ''), 'pt-BR', {
+      sensitivity: 'base',
+    }),
+  )
 }
 
 // TODO: usar tanstack pra cache
@@ -151,7 +157,7 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
   route,
   filterField = 'search',
   icon: Icon = User,
-  minChars = 3,
+  minChars = 1,
   mapFunction,
   emptyMessage = 'Vazio',
   loadingMessage = 'Buscando...',
@@ -165,9 +171,9 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
   const loadOptions = (query: string) =>
     fetchEntities<T>(query, route, filterField, minChars, mapFunction, filters)
 
-  // Função para carregar opções padrão (últimos itens modificados)
+  // Ao abrir: a lista inteira, em ordem alfabética
   const loadDefaultOptions = () =>
-    fetchRecentEntities<T>(route, mapFunction, filters)
+    fetchAllEntities<T>(route, mapFunction, filters)
 
   // Handler para processar mudanças no select
   const handleChange = (selectedOption: SelectOption | null) => {

@@ -43,7 +43,7 @@ export function EmployeeSelector({
       placeholder={placeholder}
       route="/employee"
       icon={UserRound}
-      minChars={2}
+      minChars={1}
       emptyMessage="Nenhum funcionário encontrado"
       loadingMessage="Buscando funcionários..."
       additionalOnChange={additionalOnChange}
