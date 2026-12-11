@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { signOut } from 'next-auth/react'
 
 import Loading from '@/app/loading'
@@ -23,7 +23,12 @@ import { betaEntryUrl, requestTicket, saveTicket } from '@/lib/ingresso-do-beta'
  * análise), a saída leva à página que explica e oferece o suporte.
  */
 export default function Logout() {
+  // Uma saída só: a segunda pediria outro ingresso e navegaria de novo
+  const started = useRef(false)
+
   useEffect(() => {
+    if (started.current) return
+    started.current = true
     const params = new URLSearchParams(window.location.search)
     const channel = channelFromParam(params.get('versao'))
     const accepted = channel === 'beta' && params.get('aceite') === '1'
