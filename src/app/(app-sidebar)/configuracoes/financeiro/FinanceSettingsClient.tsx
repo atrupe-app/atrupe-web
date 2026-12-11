@@ -2,7 +2,10 @@
 
 // Components
 import { CreditLimit } from './limite-de-credito/CreditLimit'
-import { CashFrontSettings } from './frente-de-caixa/CashFrontSettings'
+import {
+  CashFrontSettings,
+  useCashFrontUsage,
+} from './frente-de-caixa/CashFrontSettings'
 import { CompanySettingsList } from '../components/CompanySettingsList'
 
 // Hooks
@@ -27,6 +30,9 @@ const defaultPath = 'financeiro'
 
 export function FinanceSettingsClient() {
   const { hasFinancialModule, hasFeature } = usePlanFeatures()
+  // A frente de caixa desligada sai da sessão: a chave pergunta ao plano
+  const { data: cashFront } = useCashFrontUsage()
+  const cashFrontOn = hasFeature('pdv_screen') || !!cashFront?.enabled
   // O estado de cada item, das mesmas rotas que as telas usam
   const banks = useSettingStatus('bankAccountRoute', {
     one: 'conta',
@@ -96,15 +102,17 @@ export function FinanceSettingsClient() {
               },
             ]
           : []),
-        // Saiu da tela do caixa (14/11/2026): configurar é do administrador
-        ...(hasFeature('pdv_screen')
+        // Saiu da tela do caixa (14/11/2026): configurar é do administrador.
+        // Vem desligada e a empresa liga aqui (11/12/2026)
+        ...(cashFrontOn || cashFront?.available
           ? [
               {
                 title: 'Frente de caixa',
                 icon: IconCashRegister,
-                description:
-                  'Cadastre os caixas e defina a conferência do fechamento, a tolerância, o arredondamento e as contas de cada forma',
-                cta: <CashFrontSettings />,
+                description: cashFrontOn
+                  ? 'Cadastre os caixas e defina a conferência do fechamento, a tolerância, o arredondamento e as contas de cada forma'
+                  : 'Ligue se a sua empresa recebe as vendas no balcão. Ligada, a frente de caixa aparece no menu do Financeiro e nas vendas',
+                cta: <CashFrontSettings enabled={cashFrontOn} />,
                 permission: 'financial:pdv_settings:edit',
               },
             ]

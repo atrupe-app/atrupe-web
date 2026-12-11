@@ -76,6 +76,10 @@ export interface MainNavigationType {
   action?: boolean
   permission?: string | string[] // Nova propriedade para permissões (string ou array para múltiplas permissões)
   requireAllPermissions?: boolean // Se true, requer todas as permissões (AND), senão requer qualquer uma (OR)
+  // Só aparece para o cargo que tem a permissão, nem o administrador vê sem
+  // ela. A receber e A pagar (Maicol, 11/12/2026): o normal é trabalhar no
+  // fluxo financeiro; as telas separadas são para quem a empresa limita
+  onlyWithPermission?: boolean
   // Módulo contratado à parte necessário para exibir o item (hoje só
   // nota_fiscal); recurso de plano vai em requiredFeature
   requiredModule?: string
@@ -158,16 +162,18 @@ export const defaultMainNavigation: MainNavigationType[] = [
         icon: IconTrendingUp,
         title: 'A receber',
         path: '/financeiro/a-receber',
-        permission: ['financial:flow:view', 'values:values:view'],
+        permission: ['financial:receivable:view', 'values:values:view'],
         requireAllPermissions: true,
+        onlyWithPermission: true,
         requiredFeature: 'accounts_receivable',
       },
       {
         icon: IconTrendingDown,
         title: 'A pagar',
         path: '/financeiro/a-pagar',
-        permission: ['financial:flow:view', 'values:values:view'],
+        permission: ['financial:payable:view', 'values:values:view'],
         requireAllPermissions: true,
+        onlyWithPermission: true,
         requiredFeature: 'accounts_payable',
       },
       {

@@ -17,9 +17,9 @@ export function metadata() {
 
 export default function ReceivablesPage({ searchParams }: SearchParamsType) {
   return (
+    // O fluxo ou a permissão própria da tela (11/12/2026), como a API
     <PermissionGate
-      requireAll
-      permissions={['financial:flow:view']}
+      permissions={['financial:flow:view', 'financial:receivable:view']}
       fallback={
         <div className="p-4">
           Você não tem permissão para visualizar contas a receber.

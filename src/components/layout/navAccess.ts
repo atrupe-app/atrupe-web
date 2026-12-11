@@ -6,6 +6,8 @@ interface NavPermissionItem {
   permission?: string | string[]
   /** Com lista, exige todas (E); sem, basta uma (OU). */
   requireAllPermissions?: boolean
+  /** Nem o administrador vê sem a permissão (consts/nav.ts) */
+  onlyWithPermission?: boolean
 }
 
 interface PermissionChecks {
@@ -19,8 +21,11 @@ export function navPermissionAllowed(
   item: NavPermissionItem,
   { isAdmin, hasAnyPermission, hasAllPermissions }: PermissionChecks,
 ) {
-  const { permission, requireAllPermissions } = item
+  const { permission, requireAllPermissions, onlyWithPermission } = item
   if (!permission) return true
+  // O administrador não tem como receber a permissão (o cargo dele vem com
+  // tudo e não se edita): o item não é para ele
+  if (onlyWithPermission && isAdmin) return false
   if (isAdmin) return true
 
   const permissions = Array.isArray(permission) ? permission : [permission]
