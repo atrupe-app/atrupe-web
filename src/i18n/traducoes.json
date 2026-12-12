@@ -24062,5 +24062,25 @@
   "742ea9527e": {
     "es": "Usar",
     "en": "Use"
+  },
+  "6f9327c410": {
+    "es": "Transferencia entre cuentas de la empresa",
+    "en": "Transfer between company accounts"
+  },
+  "e56b731c72": {
+    "es": "{line}. Es dinero entre las cuentas de la empresa: no entra como ingreso ni como gasto.",
+    "en": "{line}. This is money between company accounts: it is not recorded as income or expense."
+  },
+  "0081cf9726": {
+    "es": "Registrar la transferencia",
+    "en": "Record the transfer"
+  },
+  "99ed0c36e7": {
+    "es": "Vino de la cuenta",
+    "en": "Came from account"
+  },
+  "d897693a71": {
+    "es": "Fue a la cuenta",
+    "en": "Went to account"
   }
 }

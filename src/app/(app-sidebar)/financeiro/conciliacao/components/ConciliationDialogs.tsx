@@ -1,8 +1,9 @@
 'use client'
 
 // Os gestos da conciliação sobre a linha do extrato que sobrou (CX-6):
-// lançar no sistema com o plano de contas, casar à mão com um lançamento e
-// liquidar o cartão com o depósito da operadora.
+// lançar no sistema com o plano de contas, casar à mão com um lançamento,
+// liquidar o cartão com o depósito da operadora e lançar a transferência
+// entre as contas da empresa.
 
 // React
 import { useEffect, useState } from 'react'
@@ -30,6 +31,7 @@ import type { BankAccount } from '../../controle-de-caixa/types'
 import {
   matchLine,
   liquidateCard,
+  transferLine,
   createFromLine,
   type StatementLine,
   type SystemEntry,
@@ -350,6 +352,73 @@ export function LiquidateCardDialog({
         onChange={setGross}
       />
       <p className="text-sm text-gray">Taxa de cartão: {money(fee)}</p>
+    </Shell>
+  )
+}
+
+/**
+ * O PIX de um banco para outro da mesma empresa (11/12/2026): não é receita
+ * nem despesa. Vira a transferência do controle de caixa; se o extrato da
+ * outra conta já foi importado, a linha de lá casa junto.
+ */
+export function TransferLineDialog({
+  line,
+  accounts,
+  onDone,
+  onOpenChange,
+}: Base & { accounts: BankAccount[] }) {
+  const [otherId, setOtherId] = useState('')
+  const [saving, setSaving] = useState(false)
+  const incoming = (line?.amount ?? 0) > 0
+
+  useEffect(() => {
+    if (!line) return
+    setOtherId(accounts[0]?.id || '')
+  }, [line, accounts])
+
+  const save = async () => {
+    if (!line) return
+    setSaving(true)
+    const res = await transferLine(line.id, { accountId: otherId })
+    setSaving(false)
+    if (!res.success) return toast.error(res.message)
+    const paired = !!(res.data as { pairLineId?: string | null })?.pairLineId
+    toast.success(
+      paired
+        ? 'Transferência lançada · a linha do extrato da outra conta também foi conciliada'
+        : 'Transferência lançada',
+    )
+    onDone()
+    onOpenChange(false)
+  }
+
+  return (
+    <Shell
+      open={!!line}
+      onOpenChange={onOpenChange}
+      title="Transferência entre contas"
+      description={`${describe(line)}. É dinheiro entre as contas da empresa: não entra como receita nem como despesa.`}
+      footer={
+        <Button
+          type="button"
+          isLoading={saving}
+          disabled={!otherId}
+          onClick={save}
+        >
+          Lançar a transferência
+        </Button>
+      }
+    >
+      <SelectBasic
+        name="line-transfer-account"
+        label={incoming ? 'Veio da conta' : 'Foi para a conta'}
+        value={otherId}
+        onChange={setOtherId}
+        options={accounts.map((account) => ({
+          value: account.id,
+          label: account.name,
+        }))}
+      />
     </Shell>
   )
 }

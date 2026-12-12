@@ -96,7 +96,14 @@ export const importStatement = async (formData: FormData) => {
 
 const lineAction = async (
   id: string,
-  action: 'confirm' | 'unmatch' | 'ignore' | 'match' | 'create' | 'liquidate',
+  action:
+    | 'confirm'
+    | 'unmatch'
+    | 'ignore'
+    | 'match'
+    | 'create'
+    | 'liquidate'
+    | 'transfer',
   data?: unknown,
 ) => {
   const res: ApiResult = await createItemNew({
@@ -148,3 +155,7 @@ export const liquidateCard = async (
   id: string,
   values: { cardAccountId: string; gross: number },
 ) => lineAction(id, 'liquidate', values)
+
+/** A linha que é dinheiro entre as contas da empresa (11/12/2026). */
+export const transferLine = async (id: string, values: { accountId: string }) =>
+  lineAction(id, 'transfer', values)

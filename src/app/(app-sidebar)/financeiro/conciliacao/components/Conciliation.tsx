@@ -9,7 +9,7 @@
 // caiu). O depósito da operadora liquida o cartão, com a diferença na taxa.
 
 // React
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 // UI
 import {
@@ -34,6 +34,7 @@ import { SelectBasic } from '@/components/common/form/FormSelect'
 import {
   CreateFromLineDialog,
   LiquidateCardDialog,
+  TransferLineDialog,
   MatchLineDialog,
 } from './ConciliationDialogs'
 
@@ -62,6 +63,7 @@ import {
   IconPlus,
   IconEyeOff,
   IconCreditCard,
+  IconArrowsExchange,
   IconArrowBackUp,
   IconFileImport,
 } from '@tabler/icons-react'
@@ -95,6 +97,7 @@ type Dialog =
   | { kind: 'create'; line: StatementLine }
   | { kind: 'match'; line: StatementLine }
   | { kind: 'liquidate'; line: StatementLine }
+  | { kind: 'transfer'; line: StatementLine }
 
 export function Conciliation() {
   const queryClient = useQueryClient()
@@ -112,6 +115,12 @@ export function Conciliation() {
   // concilia pelo extrato do banco em que o depósito cai
   const accounts = (accountsRes?.data || []).filter(
     (account) => account.isActive && account.kind !== 'CARD',
+  )
+  // A outra ponta da transferência entre as contas da empresa (11/12/2026)
+  const otherAccounts = useMemo(
+    () => accounts.filter((account) => account.id !== accountId),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [accountsRes, accountId],
   )
   // As operadoras que depositam nesta conta vêm primeiro: a liquidação já
   // abre com a certa (conta onde cai, 12/11/2026)
@@ -371,6 +380,16 @@ export function Conciliation() {
                                       setDialog({ kind: 'create', line })
                                     }
                                   />
+                                  {accounts.length > 1 && (
+                                    <ActionButton
+                                      Icon={IconArrowsExchange}
+                                      variant="neutralGhost"
+                                      tooltip="Transferência entre contas da empresa"
+                                      onClick={() =>
+                                        setDialog({ kind: 'transfer', line })
+                                      }
+                                    />
+                                  )}
                                   {line.amount > 0 && cards.length > 0 && (
                                     <ActionButton
                                       Icon={IconCreditCard}
@@ -490,6 +509,12 @@ export function Conciliation() {
         <LiquidateCardDialog
           line={dialog?.kind === 'liquidate' ? dialog.line : undefined}
           cards={cards}
+          onDone={refresh}
+          onOpenChange={() => setDialog(undefined)}
+        />
+        <TransferLineDialog
+          line={dialog?.kind === 'transfer' ? dialog.line : undefined}
+          accounts={otherAccounts}
           onDone={refresh}
           onOpenChange={() => setDialog(undefined)}
         />
