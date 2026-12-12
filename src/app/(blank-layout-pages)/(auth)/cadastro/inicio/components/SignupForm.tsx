@@ -120,7 +120,13 @@ export function SignupForm({
     setTurnstileKey((key) => key + 1)
 
     if (!res.success) {
-      if (res.code === 'EMAIL_NOT_CORPORATE' || res.code === 'EMAIL_INVALID') {
+      // O e-mail pessoal abre o teste desde 12/12/2026; EMAIL_NOT_CORPORATE
+      // fica para o servidor antigo, até o novo ser publicado
+      if (
+        res.code === 'EMAIL_NOT_CORPORATE' ||
+        res.code === 'EMAIL_DISPOSABLE' ||
+        res.code === 'EMAIL_INVALID'
+      ) {
         setError('email', { message: res.message })
         setEmailPessoal(res.code === 'EMAIL_NOT_CORPORATE')
         return
@@ -168,7 +174,7 @@ export function SignupForm({
           <FormInput
             name="email"
             type="email"
-            label="E-mail da empresa *"
+            label="E-mail *"
             placeholder="nome@suaempresa.com.br"
             width="w-full"
             className={AUTH_FIELD}

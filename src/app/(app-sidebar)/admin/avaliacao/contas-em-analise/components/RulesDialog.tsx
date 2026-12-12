@@ -155,8 +155,8 @@ export function RulesDialog({ open, onOpenChange }: Props) {
               <section className="space-y-3">
                 <Toggle
                   id="corporate"
-                  label="Exigir o e-mail da empresa"
-                  help="Recusa Gmail, Hotmail, Outlook, Yahoo e parecidos, e os e-mails descartáveis. Os e-mails liberados abaixo passam."
+                  label="Barrar e-mails temporários"
+                  help="Recusa as caixas descartáveis (Mailinator, YOPmail e parecidas). O e-mail pessoal (Gmail, Hotmail, Outlook) abre o teste normalmente. Os e-mails liberados abaixo passam."
                   checked={regras.corporateEmailRequired}
                   onChange={(value) =>
                     setRegras({ ...regras, corporateEmailRequired: value })
@@ -231,7 +231,7 @@ export function RulesDialog({ open, onOpenChange }: Props) {
                 <ListField
                   id="allowed"
                   label="E-mails liberados"
-                  help="Passam pela regra do e-mail da empresa. Um por linha."
+                  help="Passam pela regra dos e-mails temporários. Um por linha."
                   value={listas.allowedEmails}
                   onChange={(v) => setListas({ ...listas, allowedEmails: v })}
                 />
