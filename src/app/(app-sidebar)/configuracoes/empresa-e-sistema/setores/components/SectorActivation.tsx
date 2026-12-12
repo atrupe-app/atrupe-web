@@ -54,9 +54,12 @@ export function ActivateSectorDialog({
   )
   const groups = useMemo(() => {
     const names = Array.from(new Set(products.map((product) => product.group)))
+    // Em ordem alfabética dentro do grupo: a lista se lê de cima a baixo
     return names.map((name) => ({
       name,
-      products: products.filter((product) => product.group === name),
+      products: products
+        .filter((product) => product.group === name)
+        .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
     }))
   }, [products])
 
@@ -80,12 +83,12 @@ export function ActivateSectorDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <DialogBody className="flex max-h-[60vh] flex-col gap-4 overflow-y-auto">
+        <DialogBody className="flex max-h-[60vh] flex-col gap-5 overflow-y-auto">
           {groups.map((group) => {
             const codes = group.products.map((product) => product.code)
             const marked = codes.filter((code) => selected.includes(code))
             return (
-              <fieldset key={group.name} className="space-y-2">
+              <fieldset key={group.name} className="space-y-1.5">
                 <legend className="w-full">
                   <label className="flex cursor-pointer items-center gap-2 border-b border-gray-200 pb-2 text-sm font-semibold text-gray-800">
                     <Checkbox
@@ -104,11 +107,15 @@ export function ActivateSectorDialog({
                     </span>
                   </label>
                 </legend>
-                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                {/* Numa coluna só, de cima a baixo, com a unidade junto do
+                    nome e a caixa alinhada à do grupo (12/12/2026: a unidade
+                    solta no meio da janela e as duas colunas deixavam a lista
+                    bagunçada) */}
+                <div className="flex flex-col">
                   {group.products.map((product) => (
                     <label
                       key={product.code}
-                      className="flex cursor-pointer items-center gap-2 rounded-md px-1 py-1 text-sm hover:bg-gray-50"
+                      className="flex cursor-pointer items-center gap-2 py-1 text-sm"
                     >
                       <Checkbox
                         checked={selected.includes(product.code)}
@@ -116,8 +123,8 @@ export function ActivateSectorDialog({
                           toggle([product.code], value === true)
                         }
                       />
-                      <span className="truncate">{product.name}</span>
-                      <span className="ml-auto shrink-0 text-xs text-gray">
+                      <span className="min-w-0 truncate">{product.name}</span>
+                      <span className="shrink-0 text-xs text-gray">
                         {product.unit}
                       </span>
                     </label>
