@@ -24082,5 +24082,73 @@
   "d897693a71": {
     "es": "Fue a la cuenta",
     "en": "Went to account"
+  },
+  "4ffc00372b": {
+    "es": "Dar de baja y conciliar",
+    "en": "Settle and match"
+  },
+  "25bdf10c2c": {
+    "es": "Cuenta por pagar abierta",
+    "en": "Open payable"
+  },
+  "4638e5b0b8": {
+    "es": "Cuenta por cobrar abierta",
+    "en": "Open receivable"
+  },
+  "640ca78ffe": {
+    "es": "Busque por la descripción, la persona o el monto",
+    "en": "Search by description, person or amount"
+  },
+  "5a6a09678f": {
+    "es": "· {installment}",
+    "en": "· {installment}"
+  },
+  "3ca2a6b6d8": {
+    "es": "Vence",
+    "en": "Due"
+  },
+  "36af540405": {
+    "es": "Mismo monto",
+    "en": "Same amount"
+  },
+  "1f000aee5e": {
+    "es": "Diferencia de {valor}",
+    "en": "Difference of {valor}"
+  },
+  "7f1ac60a8c": {
+    "es": "Ninguna cuenta abierta con esta búsqueda.",
+    "en": "No open bills match this search."
+  },
+  "33b0b4e4a1": {
+    "es": "Ninguna cuenta abierta. Registre la línea en el sistema o ignórela.",
+    "en": "No open bills. Record the line in the system or ignore it."
+  },
+  "f81ce3c00b": {
+    "es": "El extracto tiene",
+    "en": "The statement shows"
+  },
+  "22908400c3": {
+    "es": "y la cuenta,",
+    "en": "and the bill,"
+  },
+  "ff4fb26a62": {
+    "es": ". La cuenta se da de baja y la diferencia de",
+    "en": ". The bill is settled and the difference of"
+  },
+  "0449d4052e": {
+    "es": "se registra aparte, como",
+    "en": "is recorded separately, as"
+  },
+  "fbfc21c653": {
+    "es": "(intereses, multa, tarifa o descuento).",
+    "en": "(interest, fine, fee or discount)."
+  },
+  "0b21a68e7f": {
+    "es": "Naturaleza de la diferencia",
+    "en": "Type of the difference"
+  },
+  "b7f25a6ad2": {
+    "es": "Categoría de la diferencia",
+    "en": "Category of the difference"
   }
 }

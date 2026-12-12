@@ -103,7 +103,8 @@ const lineAction = async (
     | 'match'
     | 'create'
     | 'liquidate'
-    | 'transfer',
+    | 'transfer'
+    | 'settle',
   data?: unknown,
 ) => {
   const res: ApiResult = await createItemNew({
@@ -159,3 +160,41 @@ export const liquidateCard = async (
 /** A linha que é dinheiro entre as contas da empresa (11/12/2026). */
 export const transferLine = async (id: string, values: { accountId: string }) =>
   lineAction(id, 'transfer', values)
+
+/** Uma conta em aberto do fluxo para a linha que sobrou (11/12/2026). */
+export type OpenInstallment = {
+  kind: 'payable' | 'receivable'
+  id: string
+  description: string
+  party: string | null
+  installment: string
+  dueDate: string
+  /** Centavos, sem sinal */
+  amount: number
+  /** O extrato menos a conta: positivo, pagou ou recebeu a mais */
+  difference: number
+}
+
+export const getOpenInstallments = async (id: string, search?: string) => {
+  const res: ApiResult = await getItem({
+    route: `/financial/conciliation/line/${id}/open`,
+    params: search?.trim() ? { search: search.trim() } : {},
+  })
+  if (!res.success) {
+    return fail(res.message, null as { items: OpenInstallment[] } | null)
+  }
+  return ok<{ kind: 'payable' | 'receivable'; items: OpenInstallment[] }>(
+    res.data,
+  )
+}
+
+/** Baixa a conta em aberto com o valor do extrato; a diferença vai à parte. */
+export const settleLine = async (
+  id: string,
+  values: {
+    kind: 'payable' | 'receivable'
+    installmentId: string
+    differenceNatureId?: string
+    differenceCategoryId?: string
+  },
+) => lineAction(id, 'settle', values)

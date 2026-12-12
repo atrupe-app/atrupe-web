@@ -30,6 +30,9 @@ import type { BankAccount } from '../../controle-de-caixa/types'
 // Actions
 import {
   matchLine,
+  settleLine,
+  getOpenInstallments,
+  type OpenInstallment,
   liquidateCard,
   transferLine,
   createFromLine,
@@ -44,6 +47,7 @@ import { useTransactionCategory } from '@/hooks/queries/useTransactionCategory'
 
 // Third-party
 import { toast } from 'sonner'
+import { useQuery } from '@tanstack/react-query'
 
 // Utils
 import { formatCurrencyToBrl } from '@/lib/utils'
@@ -220,7 +224,14 @@ export function CreateFromLineDialog({ line, onDone, onOpenChange }: Base) {
   )
 }
 
-/** Casa à mão com um lançamento do mesmo valor que ainda não casou. */
+/**
+ * Casa à mão (CX-6) com um lançamento do mesmo valor que ainda não casou, ou
+ * com uma conta em aberto do fluxo (11/12/2026): a pagar para o débito, a
+ * receber para o crédito, buscada pela descrição, pela pessoa ou pelo valor.
+ * A conta em aberto é baixada na data e no banco do extrato. O valor que vale
+ * é o do extrato: se a conta tem outro valor, a diferença (juros, multa,
+ * desconto) é lançada à parte, com natureza e categoria, como na baixa.
+ */
 export function MatchLineDialog({
   line,
   candidates,
@@ -228,23 +239,82 @@ export function MatchLineDialog({
   onOpenChange,
 }: Base & { candidates: SystemEntry[] }) {
   const [targetId, setTargetId] = useState('')
+  const [open, setOpen] = useState<OpenInstallment | null>(null)
+  const [search, setSearch] = useState('')
+  const [query, setQuery] = useState('')
+  const [natureId, setNatureId] = useState('')
+  const [categoryId, setCategoryId] = useState('')
   const [saving, setSaving] = useState(false)
   const options = candidates.filter((entry) => entry.amount === line?.amount)
 
   useEffect(() => {
-    if (line) setTargetId('')
+    if (!line) return
+    setTargetId('')
+    setOpen(null)
+    setSearch('')
+    setQuery('')
   }, [line])
+
+  // A busca espera a pessoa parar de digitar
+  useEffect(() => {
+    const timer = setTimeout(() => setQuery(search), 300)
+    return () => clearTimeout(timer)
+  }, [search])
+
+  const { data: openRes, isFetching } = useQuery({
+    queryKey: ['conciliation-open', line?.id, query],
+    queryFn: () => getOpenInstallments(line!.id, query),
+    enabled: !!line,
+  })
+  const openItems = openRes?.data?.items ?? []
+
+  const difference = open?.difference ?? 0
+  // A diferença é despesa quando saiu a mais (a pagar) ou entrou a menos (a
+  // receber); receita no contrário, como na baixa
+  const differenceType =
+    (open?.kind === 'payable') === difference > 0 ? 'payable' : 'receivable'
+  const { data: natures } = useTransactionNature(differenceType)
+  const { data: categories } = useTransactionCategory({ natureId })
+
+  useEffect(() => {
+    setNatureId('')
+    setCategoryId('')
+  }, [open?.id])
+
+  const choose = (item: OpenInstallment) => {
+    setTargetId('')
+    setOpen((current) => (current?.id === item.id ? null : item))
+  }
 
   const save = async () => {
     if (!line) return
     setSaving(true)
-    const res = await matchLine(line.id, targetId)
+    const res = open
+      ? await settleLine(line.id, {
+          kind: open.kind,
+          installmentId: open.id,
+          ...(difference !== 0
+            ? {
+                differenceNatureId: natureId,
+                differenceCategoryId: categoryId,
+              }
+            : {}),
+        })
+      : await matchLine(line.id, targetId)
     setSaving(false)
     if (!res.success) return toast.error(res.message)
-    toast.success('Linha casada')
+    toast.success(
+      open
+        ? difference !== 0
+          ? `Conta baixada com o valor do extrato · diferença de ${money(Math.abs(difference))}`
+          : 'Conta baixada e conciliada'
+        : 'Linha casada',
+    )
     onDone()
     onOpenChange(false)
   }
+
+  const ready = open ? difference === 0 || !!categoryId : !!targetId
 
   return (
     <Shell
@@ -256,29 +326,124 @@ export function MatchLineDialog({
         <Button
           type="button"
           isLoading={saving}
-          disabled={!targetId}
+          disabled={!ready}
           onClick={save}
         >
-          Casar
+          {open ? 'Baixar e casar' : 'Casar'}
         </Button>
       }
     >
-      {options.length ? (
+      {options.length > 0 && (
         <SelectBasic
           name="line-target"
           label="Lançamento do sistema, do mesmo valor"
           value={targetId}
-          onChange={setTargetId}
+          onChange={(value) => {
+            setTargetId(value)
+            setOpen(null)
+          }}
           options={options.map((entry) => ({
             value: entry.id,
             label: `${brDate(entry.day)} · ${entry.description}`,
           }))}
         />
-      ) : (
-        <p className="text-sm text-gray">
-          Nenhum lançamento do mesmo valor sem casar no período. Lance a linha
-          no sistema ou ignore-a.
-        </p>
+      )}
+      <div className="space-y-2">
+        <Label htmlFor="line-open-search">
+          {(line?.amount ?? 0) < 0
+            ? 'Conta a pagar em aberto'
+            : 'Conta a receber em aberto'}
+        </Label>
+        <Input
+          id="line-open-search"
+          placeholder="Busque pela descrição, pela pessoa ou pelo valor"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+        <div className="max-h-56 space-y-1 overflow-y-auto">
+          {openItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => choose(item)}
+              className={`flex w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left text-sm ${
+                open?.id === item.id
+                  ? 'border-primary bg-primary/5'
+                  : 'border-transparent hover:bg-gray-50'
+              }`}
+            >
+              <span className="min-w-0">
+                <span className="block truncate">
+                  {item.description || 'Sem descrição'}
+                  {item.installment !== '1/1' ? ` · ${item.installment}` : ''}
+                </span>
+                <span className="block truncate text-xs text-gray">
+                  Vence {brDate(item.dueDate)}
+                  {item.party ? ` · ${item.party}` : ''}
+                </span>
+              </span>
+              <span className="shrink-0 text-right">
+                <span className="block">{money(item.amount)}</span>
+                <span className="block text-xs text-gray">
+                  {item.difference === 0
+                    ? 'Mesmo valor'
+                    : `Diferença de ${money(Math.abs(item.difference))}`}
+                </span>
+              </span>
+            </button>
+          ))}
+          {!openItems.length && !isFetching && (
+            <p className="text-sm text-gray">
+              {query
+                ? 'Nenhuma conta em aberto com esta busca.'
+                : 'Nenhuma conta em aberto. Lance a linha no sistema ou ignore-a.'}
+            </p>
+          )}
+        </div>
+      </div>
+      {open && difference !== 0 && (
+        <div className="space-y-3 rounded-md border p-3">
+          <p className="text-sm">
+            O extrato tem {money(Math.abs(line?.amount ?? 0))} e a conta,{' '}
+            {money(open.amount)}. A conta é baixada e a diferença de{' '}
+            {money(Math.abs(difference))} é lançada à parte, como{' '}
+            {differenceType === 'payable' ? 'despesa' : 'receita'} (juros,
+            multa, tarifa ou desconto).
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <SelectBasic
+              name="line-difference-nature"
+              label="Natureza da diferença"
+              placeholder="Escolha a natureza"
+              options={(Array.isArray(natures) ? natures : []).map(
+                (item: { id: string; description: string }) => ({
+                  value: item.id,
+                  label: item.description,
+                }),
+              )}
+              value={natureId}
+              onChange={(value) => {
+                setNatureId(value)
+                setCategoryId('')
+              }}
+            />
+            <SelectBasic
+              name="line-difference-category"
+              label="Categoria da diferença"
+              placeholder={
+                natureId ? 'Escolha a categoria' : 'Escolha a natureza antes'
+              }
+              options={(Array.isArray(categories) ? categories : []).map(
+                (item: { id: string; description: string }) => ({
+                  value: item.id,
+                  label: item.description,
+                }),
+              )}
+              value={categoryId}
+              onChange={setCategoryId}
+            />
+          </div>
+        </div>
       )}
     </Shell>
   )
