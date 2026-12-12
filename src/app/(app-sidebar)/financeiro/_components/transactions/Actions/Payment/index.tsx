@@ -194,10 +194,15 @@ export function PaymentDialog({
     delete data.bankId
 
     // Adicionar dados da diferença se necessário (apenas se tem feature)
+    // Com a diferença lançada à parte, a parcela baixa pelo valor dela: o
+    // servidor lança a parcela e a diferença na conta, e mandar o valor pago
+    // contava a diferença duas vezes no saldo (R$ 100 pagos com R$ 102 tiravam
+    // R$ 104 da conta; 11/12/2026)
     const submitData = {
       ...data,
       ...(hasDifference &&
         canCreatePaymentDifference() && {
+          amount: totalValue,
           difference,
           differenceNatureId: data.differenceNatureId,
           differenceCategoryId: data.differenceCategoryId,
