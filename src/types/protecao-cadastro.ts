@@ -41,19 +41,12 @@ export interface TelaAberta {
   createdAt: string
 }
 
+/**
+ * O que ficou das regras do cadastro depois de 12/12/2026: a análise
+ * automática das contas em teste saiu (a leitura automatizada é da SEG-4).
+ */
 export interface RegrasDoCadastro {
   corporateEmailRequired: boolean
-  blockOnSuspicion: boolean
-  rules: {
-    automation: boolean
-    duplicatePhone: boolean
-    sharedIp: boolean
-    blockedDomain: boolean
-    tour: boolean
-  }
-  tour: { windowMinutes: number; minScreens: number; maxWrites: number }
-  sharedIpDays: number
-  blockedEmailDomains: string[]
   allowedEmails: string[]
   exemptEmailDomains: string[]
 }

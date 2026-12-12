@@ -7,8 +7,9 @@ import { registrarTela } from '@/actions/protecao-cadastro'
 import { navegadorAutomatizado } from './Turnstile'
 
 /**
- * Registra cada tela aberta (o caminho, sem a busca). Na suspeita, o backend
- * bloqueia a conta e a ação leva ao /logout?motivo=analise.
+ * Registra cada tela aberta (o caminho, sem a busca) e se o navegador é
+ * controlado por programa. Se for, o backend bloqueia a empresa e a ação leva
+ * ao /logout e à tela do acesso bloqueado.
  */
 export function TrialWatchClient() {
   const pathname = usePathname()

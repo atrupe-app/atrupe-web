@@ -44,7 +44,7 @@ import { IconArrowRight, IconLock, IconMail } from '@tabler/icons-react'
 import { ICON_SIZE } from '@/lib/icon-sizes'
 
 const BLOCKED_MESSAGE =
-  'Acesso bloqueado por atividade suspeita. Fale com o administrador da sua conta.'
+  'Acesso bloqueado por atividade suspeita. Fale com o suporte do Atrupe para explicar o que aconteceu.'
 
 const noSubscription = () => () => {}
 
@@ -156,6 +156,20 @@ export function LoginForm() {
 
     if (res?.code === 'account_under_review') {
       window.location.assign('/conta-em-analise')
+      return
+    }
+
+    // Bloqueado por atividade suspeita (SEG-4, 12/12/2026): a tela do
+    // bloqueio explica e leva ao suporte
+    if (
+      res?.code === 'suspicious_activity' ||
+      res?.code === 'suspicious_activity_definitive'
+    ) {
+      window.location.assign(
+        res.code === 'suspicious_activity_definitive'
+          ? '/acesso-bloqueado?definitivo=1'
+          : '/acesso-bloqueado',
+      )
       return
     }
 

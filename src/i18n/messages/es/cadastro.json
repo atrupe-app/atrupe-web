@@ -2,8 +2,7 @@
   "inicio": {
     "acceptTheTermsOfUse": "Acepte los Términos de uso para empezar",
     "fullName": "Nombre completo *",
-    "companyEmail": "Correo de la empresa *",
-    "talkToSupport": "Hablar con soporte",
+    "email": "Correo electrónico *",
     "tradeName": "Nombre comercial *",
     "mobilePhone": "Celular *",
     "fieldsMarkedWithAreRequired": "Los campos con * son obligatorios.",

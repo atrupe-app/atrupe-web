@@ -51,9 +51,9 @@ const tabs: TabNavType[] = [
 ]
 
 /**
- * As contas de teste bloqueadas na primeira suspeita (proteção do cadastro,
- * 09/12/2026). O suporte confere os motivos e as telas abertas e libera; a
- * conta liberada não é bloqueada de novo pelas regras automáticas.
+ * As contas de teste em análise (proteção do cadastro, 09/12/2026). Desde
+ * 12/12/2026 a análise automática saiu: aqui ficam as contas que o Super
+ * Admin bloqueou à mão e o histórico das antigas. O suporte confere e libera.
  */
 export function Main({ status }: { status: string }) {
   const filtro = STATUS_DA_ABA[status] ?? 'BLOCKED'
@@ -74,7 +74,7 @@ export function Main({ status }: { status: string }) {
     <div className="space-y-5">
       <Topbar
         title="Contas em análise"
-        supportText="Contas de teste suspensas na primeira suspeita de uso indevido"
+        supportText="Contas de teste suspensas pelo Super Admin para conferir o cadastro"
         label="Super Admin"
         tabs={tabs}
         activeTab={status}

@@ -24182,5 +24182,37 @@
   "f8edaea7cf": {
     "es": "La diferencia por los {remainingDays} días hasta la renovación. Usted paga en la factura, con Pix, boleto o tarjeta.",
     "en": "The difference for the {remainingDays} days until renewal. You pay on the invoice, by Pix, boleto or card."
+  },
+  "84437845a3": {
+    "es": "La empresa entera",
+    "en": "The entire company"
+  },
+  "56840adae5": {
+    "es": ", por el uso de {userName}",
+    "en": ", through the use of {userName}"
+  },
+  "a01fabb6f8": {
+    "es": "Solo el soporte de Atrupe desbloquea. Habla con nosotros por el WhatsApp del soporte y explica lo que pasó. Si vuelve a ocurrir, el bloqueo es definitivo.",
+    "en": "Only Atrupe support can unblock. Contact us through the support WhatsApp and explain what happened. If it happens again, the block is permanent."
+  },
+  "a535e82f3a": {
+    "es": "Acceso bloqueado",
+    "en": "Access blocked"
+  },
+  "d67e13b30f": {
+    "es": "El acceso de esta empresa fue bloqueado por actividad sospechosa",
+    "en": "This company's access was blocked due to suspicious activity"
+  },
+  "434daff101": {
+    "es": "El acceso de esta empresa a Atrupe fue bloqueado de forma definitiva. Es la segunda vez que identificamos lectura automatizada de las pantallas, por robot o por agente de inteligencia artificial, lo que los Términos de Uso no permiten.",
+    "en": "This company's access to Atrupe was permanently blocked. This is the second time we have detected automated reading of the screens, by a bot or an artificial intelligence agent, which the Terms of Use do not allow."
+  },
+  "de08fb5ff9": {
+    "es": "El acceso de esta empresa a Atrupe fue bloqueado porque identificamos lectura automatizada de las pantallas, por robot o por agente de inteligencia artificial, lo que los Términos de Uso no permiten. El bloqueo vale para todos los usuarios de la empresa.",
+    "en": "This company's access to Atrupe was blocked because we detected automated reading of the screens, by a bot or an artificial intelligence agent, which the Terms of Use do not allow. The block applies to all of the company's users."
+  },
+  "1b9ed28ccf": {
+    "es": "Habla con el soporte por WhatsApp y explica lo que pasó. Atrupe lo analiza y puede liberar el acceso. Si vuelve a ocurrir, el bloqueo será definitivo.",
+    "en": "Contact support on WhatsApp and explain what happened. Atrupe will review it and may restore access. If it happens again, the block will be permanent."
   }
 }

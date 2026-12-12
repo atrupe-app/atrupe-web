@@ -67,12 +67,18 @@ const shouldEndSession = (error: AxiosError | Error): boolean => {
   return false
 }
 
-/** A API respondeu que o acesso está bloqueado por atividade suspeita. */
-const isSuspiciousActivity = (error: AxiosError | Error): boolean => {
-  if (!('response' in error) || error.response?.status !== 423) return false
+/**
+ * A API respondeu que o acesso está bloqueado por atividade suspeita: diz se
+ * o bloqueio é o definitivo (a segunda vez da empresa), ou null se não é.
+ */
+const suspiciousActivityOf = (
+  error: AxiosError | Error,
+): { definitive: boolean } | null => {
+  if (!('response' in error) || error.response?.status !== 423) return null
   const data = error.response?.data as Record<string, unknown> | undefined
   const userMessage = data?.userMessage as Record<string, unknown> | undefined
-  return (userMessage?.code ?? data?.code) === 'SUSPICIOUS_ACTIVITY'
+  if ((userMessage?.code ?? data?.code) !== 'SUSPICIOUS_ACTIVITY') return null
+  return { definitive: (userMessage?.definitive ?? data?.definitive) === true }
 }
 
 export default async function apiInstance() {
@@ -153,10 +159,15 @@ export default async function apiInstance() {
         redirect(`/logout?versao=${channel}`)
       }
 
-      // Bloqueado por atividade suspeita (SEG-4): a sessão cai, e o login
-      // diz o motivo
-      if (isSuspiciousActivity(error)) {
-        redirect('/logout?bloqueado=1')
+      // Bloqueado por atividade suspeita (SEG-4): a sessão cai, e a tela do
+      // bloqueio diz o motivo e leva ao suporte
+      const suspicious = suspiciousActivityOf(error)
+      if (suspicious) {
+        redirect(
+          suspicious.definitive
+            ? '/logout?bloqueado=definitivo'
+            : '/logout?bloqueado=1',
+        )
       }
 
       // A conta de teste foi bloqueada para análise: a sessão acaba e a tela

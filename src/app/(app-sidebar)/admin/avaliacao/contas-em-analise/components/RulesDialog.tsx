@@ -14,7 +14,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input-uncontrolled'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
@@ -36,41 +35,8 @@ interface Props {
 
 type Listas = {
   allowedEmails: string
-  blockedEmailDomains: string
   exemptEmailDomains: string
 }
-
-const REGRAS: {
-  key: keyof RegrasDoCadastro['rules']
-  label: string
-  help: string
-}[] = [
-  {
-    key: 'automation',
-    label: 'Navegador automatizado',
-    help: 'Robôs e agentes de IA (navigator.webdriver, Playwright, Puppeteer, Selenium, curl...), no cadastro, no login e no uso.',
-  },
-  {
-    key: 'duplicatePhone',
-    label: 'Celular repetido',
-    help: 'O celular do cadastro já é de outro usuário do Atrupe.',
-  },
-  {
-    key: 'sharedIp',
-    label: 'IP repetido',
-    help: 'Outro teste foi aberto do mesmo IP nos últimos dias (abaixo).',
-  },
-  {
-    key: 'blockedDomain',
-    label: 'Domínio bloqueado',
-    help: 'O domínio do e-mail está na lista de domínios bloqueados (abaixo).',
-  },
-  {
-    key: 'tour',
-    label: 'Passeio pelas telas',
-    help: 'Muitas telas diferentes em pouco tempo, quase sem cadastrar nada.',
-  },
-]
 
 const paraTexto = (lista: string[]) => lista.join('\n')
 const paraLista = (texto: string) =>
@@ -79,7 +45,12 @@ const paraLista = (texto: string) =>
     .map((item) => item.trim().toLowerCase())
     .filter(Boolean)
 
-/** As regras da proteção do cadastro, que valem na hora (sem deploy). */
+/**
+ * As regras da proteção do cadastro, que valem na hora (sem deploy). A análise
+ * automática das contas em teste (passeio, celular e conexão repetidos,
+ * domínios bloqueados) saiu em 12/12/2026: a leitura automatizada é barrada
+ * para todas as contas em Sistema > Acessos bloqueados (SEG-4).
+ */
 export function RulesDialog({ open, onOpenChange }: Props) {
   const [regras, setRegras] = useState<RegrasDoCadastro | null>(null)
   const [listas, setListas] = useState<Listas | null>(null)
@@ -97,22 +68,10 @@ export function RulesDialog({ open, onOpenChange }: Props) {
       setRegras(result.data)
       setListas({
         allowedEmails: paraTexto(result.data.allowedEmails),
-        blockedEmailDomains: paraTexto(result.data.blockedEmailDomains),
         exemptEmailDomains: paraTexto(result.data.exemptEmailDomains),
       })
     })
   }, [open, onOpenChange])
-
-  const numero = (
-    campo: keyof RegrasDoCadastro['tour'],
-    valor: string,
-  ): void => {
-    if (!regras) return
-    setRegras({
-      ...regras,
-      tour: { ...regras.tour, [campo]: Number(valor.replace(/\D/g, '')) || 0 },
-    })
-  }
 
   const salvar = async () => {
     if (!regras || !listas) return
@@ -120,7 +79,6 @@ export function RulesDialog({ open, onOpenChange }: Props) {
     const result = await salvarRegrasDoCadastro({
       ...regras,
       allowedEmails: paraLista(listas.allowedEmails),
-      blockedEmailDomains: paraLista(listas.blockedEmailDomains),
       exemptEmailDomains: paraLista(listas.exemptEmailDomains),
     })
     setSalvando(false)
@@ -138,8 +96,9 @@ export function RulesDialog({ open, onOpenChange }: Props) {
         <DialogHeader>
           <DialogTitle>Regras do cadastro de teste</DialogTitle>
           <DialogDescription>
-            Valem na hora. Só contas de teste com até 30 dias são analisadas, e
-            a conta liberada pelo suporte não é bloqueada de novo por elas.
+            Valem na hora. O robô ou agente de IA que abre as telas é barrado
+            para todas as contas em Sistema &gt; Acessos bloqueados; aqui fica
+            só o e-mail do cadastro.
           </DialogDescription>
         </DialogHeader>
 
@@ -162,72 +121,9 @@ export function RulesDialog({ open, onOpenChange }: Props) {
                     setRegras({ ...regras, corporateEmailRequired: value })
                   }
                 />
-                <Toggle
-                  id="block"
-                  label="Bloquear na primeira suspeita"
-                  help="Desligado, nenhuma regra abaixo bloqueia. As telas abertas continuam registradas."
-                  checked={regras.blockOnSuspicion}
-                  onChange={(value) =>
-                    setRegras({ ...regras, blockOnSuspicion: value })
-                  }
-                />
               </section>
 
-              <section className="space-y-3">
-                <h3 className="text-sm font-semibold text-gray-800">
-                  Sinais de suspeita
-                </h3>
-                {REGRAS.map((regra) => (
-                  <Toggle
-                    key={regra.key}
-                    id={`rule-${regra.key}`}
-                    label={regra.label}
-                    help={regra.help}
-                    checked={regras.rules[regra.key]}
-                    disabled={!regras.blockOnSuspicion}
-                    onChange={(value) =>
-                      setRegras({
-                        ...regras,
-                        rules: { ...regras.rules, [regra.key]: value },
-                      })
-                    }
-                  />
-                ))}
-              </section>
-
-              <section className="grid gap-4 sm:grid-cols-4">
-                <NumberField
-                  id="window"
-                  label="Janela do passeio (min)"
-                  value={regras.tour.windowMinutes}
-                  onChange={(v) => numero('windowMinutes', v)}
-                />
-                <NumberField
-                  id="screens"
-                  label="Telas na janela (mín.)"
-                  value={regras.tour.minScreens}
-                  onChange={(v) => numero('minScreens', v)}
-                />
-                <NumberField
-                  id="writes"
-                  label="Cadastros na janela (máx.)"
-                  value={regras.tour.maxWrites}
-                  onChange={(v) => numero('maxWrites', v)}
-                />
-                <NumberField
-                  id="ipdays"
-                  label="IP repetido (dias)"
-                  value={regras.sharedIpDays}
-                  onChange={(v) =>
-                    setRegras({
-                      ...regras,
-                      sharedIpDays: Number(v.replace(/\D/g, '')) || 0,
-                    })
-                  }
-                />
-              </section>
-
-              <section className="grid gap-4 sm:grid-cols-3">
+              <section className="grid gap-4 sm:grid-cols-2">
                 <ListField
                   id="allowed"
                   label="E-mails liberados"
@@ -236,18 +132,9 @@ export function RulesDialog({ open, onOpenChange }: Props) {
                   onChange={(v) => setListas({ ...listas, allowedEmails: v })}
                 />
                 <ListField
-                  id="blocked"
-                  label="Domínios bloqueados"
-                  help="O cadastro com eles entra bloqueado. Um por linha."
-                  value={listas.blockedEmailDomains}
-                  onChange={(v) =>
-                    setListas({ ...listas, blockedEmailDomains: v })
-                  }
-                />
-                <ListField
                   id="exempt"
                   label="Domínios isentos"
-                  help="Nunca analisados (a Atrupe e os testes automáticos). Um por linha."
+                  help="Não passam pela regra do e-mail (a Atrupe e os testes automáticos). Um por linha."
                   value={listas.exemptEmailDomains}
                   onChange={(v) =>
                     setListas({ ...listas, exemptEmailDomains: v })
@@ -300,32 +187,6 @@ function Toggle({
         </Label>
         <p className="text-xs text-gray-500">{help}</p>
       </div>
-    </div>
-  )
-}
-
-function NumberField({
-  id,
-  label,
-  value,
-  onChange,
-}: {
-  id: string
-  label: string
-  value: number
-  onChange: (value: string) => void
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id} className="text-xs text-gray-700">
-        {label}
-      </Label>
-      <Input
-        id={id}
-        inputMode="numeric"
-        value={String(value)}
-        onChange={(event) => onChange(event.target.value)}
-      />
     </div>
   )
 }

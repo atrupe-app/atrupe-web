@@ -1,0 +1,11 @@
+{
+  "inicio": {
+    "accessBlocked": "Acesso bloqueado",
+    "thisCompanySAccessWas": "O acesso desta empresa foi bloqueado por atividade suspeita",
+    "thisCompanySAccessTo": "O acesso desta empresa ao Atrupe foi bloqueado de forma definitiva. É a segunda vez que identificamos leitura automatizada das telas, por robô ou por agente de inteligência artificial, o que os Termos de Uso não permitem.",
+    "thisCompanySAccessTo2": "O acesso desta empresa ao Atrupe foi bloqueado porque identificamos leitura automatizada das telas, por robô ou por agente de inteligência artificial, o que os Termos de Uso não permitem. O bloqueio vale para todos os usuários da empresa.",
+    "contactSupportOnWhatsappAnd": "Fale com o suporte pelo WhatsApp e explique o que aconteceu. A Atrupe analisa e pode liberar o acesso. Se acontecer de novo, o bloqueio será definitivo.",
+    "contactSupportOnTheWebsite": "Fale com o suporte pelo site",
+    "readTheTermsOfUse": "Ler os Termos de Uso"
+  }
+}

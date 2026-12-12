@@ -28,7 +28,9 @@ export default function Logout() {
     // entrada no beta (caixa de aviso), a saída leva direto ao login do beta;
     // o endereço vem da configuração, e não da URL.
     const target = params.has('bloqueado')
-      ? '/login?bloqueado=1'
+      ? params.get('bloqueado') === 'definitivo'
+        ? '/acesso-bloqueado?definitivo=1'
+        : '/acesso-bloqueado'
       : params.get('motivo') === 'analise'
         ? '/conta-em-analise'
         : channel === 'beta' && params.get('aceite') === '1'

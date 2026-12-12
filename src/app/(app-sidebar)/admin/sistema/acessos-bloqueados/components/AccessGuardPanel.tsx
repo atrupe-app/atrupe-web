@@ -1,6 +1,8 @@
 'use client'
 
-// Bloqueio por acesso automatizado (seguranca.md, SEG-4, 02/12/2026).
+// Bloqueio por acesso automatizado (seguranca.md, SEG-4, 02/12/2026). Desde
+// 12/12/2026 o bloqueio é da empresa inteira, a segunda vez é definitiva (só
+// libera com o motivo escrito) e cada bloqueio mostra os indícios do cadastro.
 // Três partes: os bloqueios (com o desbloqueio, que é só do Super Admin), os
 // sinais vistos nos últimos 7 dias, bloqueando ou só observando, e o modo de
 // cada sinal com os números. Um sinal novo começa observando: os sinais vistos
@@ -53,6 +55,7 @@ import {
 } from '@/actions/accessGuard'
 
 const SIGNAL_NAMES: Record<AccessSignal, string> = {
+  AUTOMATED_BROWSER: 'Navegador controlado por programa',
   TRAP: 'Armadilha',
   NO_CLIENT_SIGNATURE: 'Fora do sistema',
   FAST_PAGING: 'Páginas rápidas demais',
@@ -63,6 +66,8 @@ const SIGNAL_NAMES: Record<AccessSignal, string> = {
 }
 
 const SIGNAL_HELP: Record<AccessSignal, string> = {
+  AUTOMATED_BROWSER:
+    'O navegador se declara controlado por programa (robô ou agente de IA abrindo as telas). As contas dos testes automáticos ficam de fora pela configuração ACCESS_GUARD_EXEMPT_USERS da API.',
   TRAP: 'Uma rota que nenhuma tela chama. Uma pessoa usando o sistema nunca dispara.',
   NO_CLIENT_SIGNATURE:
     'A chamada à API não passou pelo site. Só vale com o segredo CLIENT_SIGNATURE_SECRET igual no site e na API.',
@@ -82,6 +87,7 @@ const MODE_OPTIONS: { value: AccessMode; label: string }[] = [
 ]
 
 const SIGNAL_ORDER: AccessSignal[] = [
+  'AUTOMATED_BROWSER',
   'TRAP',
   'NO_CLIENT_SIGNATURE',
   'FAST_PAGING',
@@ -91,8 +97,16 @@ const SIGNAL_ORDER: AccessSignal[] = [
   'MANY_EXPORTS',
 ]
 
-const whoOf = (row: { userName: string | null; companyName: string | null }) =>
-  row.userName ?? 'Empresa inteira'
+/** No bloqueio da empresa, o nome é o de quem disparou o sinal. */
+const whoOf = (row: {
+  userId: string | null
+  companyId: string | null
+  userName: string | null
+  companyName: string | null
+}) =>
+  row.companyId && !row.userId
+    ? (row.companyName ?? 'Empresa inteira')
+    : (row.userName ?? 'Usuário')
 
 interface Props {
   blocks: AccessBlockRow[]
@@ -133,11 +147,13 @@ function BlocksCard({
       <CardHeader>
         <CardTitle>Bloqueados agora</CardTitle>
         <CardDescription>
-          Quem um sinal de robô ou IA bloqueou. A sessão cai na hora, o login é
-          recusado com &quot;atividade suspeita&quot;, e os administradores da
-          conta e os Super Admins recebem um e-mail. Se outro usuário da mesma
-          empresa repetir, a empresa inteira é bloqueada. Só o Super Admin
-          desbloqueia.
+          As empresas que um sinal de robô ou IA bloqueou. O bloqueio vale para
+          todos os usuários da empresa: as sessões caem na hora, a tela leva ao
+          suporte no WhatsApp, e os administradores da conta e os Super Admins
+          recebem um e-mail. Na primeira vez, a pessoa se justifica e o Super
+          Admin pode liberar. Na segunda vez da mesma empresa, o bloqueio é
+          definitivo: a instrução é não liberar, e liberar exige o motivo por
+          escrito. Os indícios do cadastro são só informação.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 p-6 pt-0">
@@ -147,8 +163,8 @@ function BlocksCard({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Quem</TableHead>
                 <TableHead>Empresa</TableHead>
+                <TableHead>Quem disparou</TableHead>
                 <TableHead>Motivo</TableHead>
                 <TableHead>Quando</TableHead>
                 <TableHead />
@@ -158,12 +174,29 @@ function BlocksCard({
               {active.map((block) => (
                 <TableRow key={block.id}>
                   <TableCell>
-                    <p className="font-medium text-gray-900">{whoOf(block)}</p>
+                    <p className="font-medium text-gray-900">
+                      {block.companyName ?? '—'}
+                    </p>
+                    <div className="mt-1 flex flex-wrap gap-1">
+                      {block.definitive ? (
+                        <Badge variant="errorLight" size="sm">
+                          Definitivo
+                        </Badge>
+                      ) : null}
+                      {(block.companyBlocks ?? 1) > 1 ? (
+                        <Badge variant="amber" size="sm">
+                          {block.companyBlocks}º bloqueio
+                        </Badge>
+                      ) : null}
+                    </div>
+                    <SignupHints block={block} />
+                  </TableCell>
+                  <TableCell>
+                    <p className="text-gray-900">{block.userName ?? '—'}</p>
                     {block.userEmail ? (
                       <p className="text-xs text-gray-500">{block.userEmail}</p>
                     ) : null}
                   </TableCell>
-                  <TableCell>{block.companyName ?? '—'}</TableCell>
                   <TableCell>
                     <p className="text-gray-900">{block.signalLabel}</p>
                     <p className="text-xs text-gray-500">{block.detail}</p>
@@ -195,8 +228,9 @@ function BlocksCard({
             <ul className="mt-2 space-y-1">
               {released.map((block) => (
                 <li key={block.id}>
-                  {whoOf(block)} · {block.companyName ?? '—'} ·{' '}
-                  {block.signalLabel} · desbloqueado em{' '}
+                  {block.companyName ?? '—'} · {block.userName ?? '—'} ·{' '}
+                  {block.signalLabel}
+                  {block.definitive ? ' · definitivo' : ''} · desbloqueado em{' '}
                   {formatToLocaleDateTime(block.releasedAt ?? '')}
                   {block.releaseNote ? ` (${block.releaseNote})` : ''}
                 </li>
@@ -207,6 +241,25 @@ function BlocksCard({
       </CardContent>
       <ReleaseDialog block={releasing} onClose={() => setReleasing(null)} />
     </Card>
+  )
+}
+
+/** Celular, domínio ou conexão do cadastro vistos em outra empresa bloqueada. */
+function SignupHints({ block }: { block: AccessBlockRow }) {
+  const hints = block.signupHints ?? []
+  if (!hints.length) return null
+  return (
+    <ul className="mt-2 space-y-0.5 text-xs text-warning-700">
+      {hints.map((hint) => (
+        <li key={`${hint.kind}-${hint.companyId}`}>
+          {hint.label} ({hint.value}) de {hint.companyName ?? 'outra empresa'},
+          bloqueada
+          {hint.blockedAt
+            ? ` em ${formatToLocaleDateTime(hint.blockedAt)}`
+            : ''}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -221,8 +274,11 @@ function ReleaseDialog({
   const [note, setNote] = useState('')
   const [isSaving, setIsSaving] = useState(false)
 
+  const definitive = !!block?.definitive
+  const missingNote = definitive && !note.trim()
+
   async function handleRelease() {
-    if (!block) return
+    if (!block || missingNote) return
     setIsSaving(true)
     const result = await releaseAccessBlock(block.id, note.trim())
     setIsSaving(false)
@@ -242,12 +298,24 @@ function ReleaseDialog({
         <DialogHeader>
           <DialogTitle>Desbloquear {block ? whoOf(block) : ''}</DialogTitle>
           <DialogDescription>
-            {block?.signalLabel}: {block?.detail}. A pessoa volta a entrar na
-            hora. Se o mesmo sinal acontecer de novo, ela é bloqueada de novo.
+            {block?.signalLabel}: {block?.detail}. Todos os usuários da empresa
+            voltam a entrar na hora. Se acontecer de novo, o bloqueio seguinte é
+            definitivo.
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="space-y-2">
-          <Label htmlFor="release-note">Motivo do desbloqueio (opcional)</Label>
+          {definitive ? (
+            <p className="rounded-lg border border-error-300 bg-error-50 px-3 py-2 text-sm text-error-700">
+              É o segundo bloqueio desta empresa: ele é definitivo, e a
+              instrução é não liberar. Para liberar assim mesmo, escreva o
+              motivo.
+            </p>
+          ) : null}
+          <Label htmlFor="release-note">
+            {definitive
+              ? 'Motivo do desbloqueio (obrigatório)'
+              : 'Motivo do desbloqueio (opcional)'}
+          </Label>
           <Textarea
             id="release-note"
             maxLength={300}
@@ -265,6 +333,7 @@ function ReleaseDialog({
             type="button"
             LeftIcon={IconLockOpen}
             isLoading={isSaving}
+            disabled={missingNote}
             onClick={handleRelease}
           >
             Desbloquear

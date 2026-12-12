@@ -3,8 +3,6 @@
     "accountUnderReview": "Account under review",
     "accessToThisTrialAccount": "Access to this trial account is under review",
     "accessToThisFreeTrial": "Access to this free trial is suspended while Atrupe reviews the sign-up. This happens when a signal from the sign-up or from usage looks unusual, and it doesn't mean you did anything wrong.",
-    "talkToSupportToRestore": "Talk to support to restore access. If you can, include the sign-up email and the company name.",
-    "contactSupportOnTheWebsite": "Contact support on the website",
-    "readTheTermsOfUse": "Read the Terms of use"
+    "talkToSupportToRestore": "Talk to support to restore access. If you can, include the sign-up email and the company name."
   }
 }

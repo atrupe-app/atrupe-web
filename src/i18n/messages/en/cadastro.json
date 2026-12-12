@@ -2,8 +2,7 @@
   "inicio": {
     "acceptTheTermsOfUse": "Accept the Terms of use to get started",
     "fullName": "Full name *",
-    "companyEmail": "Company email *",
-    "talkToSupport": "Talk to support",
+    "email": "Email *",
     "tradeName": "Trade name *",
     "mobilePhone": "Mobile phone *",
     "fieldsMarkedWithAreRequired": "Fields marked with * are required.",

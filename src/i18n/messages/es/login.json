@@ -2,6 +2,7 @@
   "inicio": {
     "yourAccountWasCreatedAnd": "Su cuenta fue creada y ya empieza en la beta de Atrupe. Inicie sesión con el correo electrónico y la contraseña que acaba de registrar.",
     "yourCompanyJoinedTheAtrupe": "Su empresa ingresó a la beta de Atrupe. Inicie sesión con el mismo usuario y contraseña de siempre.",
+    "directAccessToTheBeta": "El acceso directo a la beta caducó. Ingrese con su correo electrónico y contraseña.",
     "stayLoggedIn": "Mantener sesión iniciada",
     "forgotMyPassword": "Olvidé mi contraseña",
     "logIn": "Ingresar",

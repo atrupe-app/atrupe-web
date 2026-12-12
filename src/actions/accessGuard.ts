@@ -6,6 +6,7 @@
 import apiInstance from '@/lib/api'
 
 export type AccessSignal =
+  | 'AUTOMATED_BROWSER'
   | 'TRAP'
   | 'NO_CLIENT_SIGNATURE'
   | 'FAST_PAGING'
@@ -15,6 +16,15 @@ export type AccessSignal =
   | 'MANY_EXPORTS'
 
 export type AccessMode = 'block' | 'observe' | 'off'
+
+export interface AccessSignupHint {
+  kind: 'PHONE' | 'EMAIL_DOMAIN' | 'IP'
+  label: string
+  value: string
+  companyId: string
+  companyName: string | null
+  blockedAt: string | null
+}
 
 export interface AccessBlockRow {
   id: string
@@ -29,6 +39,12 @@ export interface AccessBlockRow {
   userName: string | null
   userEmail: string | null
   companyName: string | null
+  /** A segunda vez da empresa (12/12/2026): a instrução é não liberar. */
+  definitive?: boolean
+  /** Quantas vezes a empresa já foi bloqueada, contando esta. */
+  companyBlocks?: number
+  /** Indícios do cadastro: só informação, não bloqueiam. */
+  signupHints?: AccessSignupHint[]
 }
 
 export interface AccessSignalRow {

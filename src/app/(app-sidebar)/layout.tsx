@@ -32,7 +32,7 @@ export default async function AppLayout({ children }: PropsWithChildren) {
         <BillingPendingAlert />
         {/* A atualização que o administrador precisa aceitar (04/12/2026) */}
         <ReleaseAcceptanceGate />
-        {/* As telas abertas pelas contas em teste (proteção do cadastro, 09/12/2026) */}
+        {/* As telas abertas, com o aviso do navegador automatizado (SEG-4, 12/12/2026) */}
         <TrialWatch />
         <MobileHeader />
         {/* O gradiente cobre o menu e a área de trabalho; o menu fica à

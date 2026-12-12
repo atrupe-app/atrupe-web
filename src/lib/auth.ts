@@ -32,6 +32,11 @@ class SuspiciousActivity extends CredentialsSignin {
   code = 'suspicious_activity'
 }
 
+/** O segundo bloqueio da empresa por atividade suspeita (12/12/2026). */
+class SuspiciousActivityDefinitive extends CredentialsSignin {
+  code = 'suspicious_activity_definitive'
+}
+
 /**
  * A conta de teste está bloqueada para análise (proteção do cadastro,
  * 09/12/2026). A tela de login leva à página com o contato do suporte.
@@ -288,7 +293,7 @@ export const {
           const axiosError = firstError as {
             response?: {
               status?: number
-              data?: { userMessage?: { code?: string } }
+              data?: { userMessage?: { code?: string; definitive?: boolean } }
             }
             code?: string
             message?: string
@@ -316,9 +321,12 @@ export const {
             throw new WrongChannel(channel)
           }
 
-          // Bloqueado por atividade suspeita: só o Super Admin desbloqueia
+          // Bloqueado por atividade suspeita: a tela do bloqueio leva ao
+          // suporte (na segunda vez, avisa que é definitivo)
           if (status === 423) {
-            throw new SuspiciousActivity()
+            throw axiosError?.response?.data?.userMessage?.definitive
+              ? new SuspiciousActivityDefinitive()
+              : new SuspiciousActivity()
           }
 
           // A conta de teste está bloqueada para análise: a API só diz isso

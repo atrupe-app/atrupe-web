@@ -5,13 +5,13 @@ import { auth } from '@/lib/auth'
 import { TrialWatchClient } from './TrialWatchClient'
 
 /**
- * Só as contas em teste mandam as telas abertas ao backend, que procura o
- * passeio de reconhecimento (muitas telas, quase nada cadastrado) e o
- * navegador automatizado. O Super Admin nunca entra.
+ * Toda conta manda as telas abertas ao backend, com o aviso do navegador
+ * controlado por programa (`navigator.webdriver`): o robô ou o agente de IA
+ * que abre as telas é bloqueado na primeira (seguranca.md, SEG-4, 12/12/2026).
+ * Antes, só as contas em teste mandavam. O Super Admin nunca entra.
  */
 export async function TrialWatch() {
   const session = await auth()
   if (!session || session.user?.isSystemAdmin) return null
-  if (session.company?.plan?.name !== 'TRIAL') return null
   return <TrialWatchClient />
 }
