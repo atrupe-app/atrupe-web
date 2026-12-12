@@ -11,6 +11,7 @@ type TurnstileApi = {
       action?: string
       language?: string
       theme?: 'light' | 'dark' | 'auto'
+      appearance?: 'always' | 'execute' | 'interaction-only'
       callback: (token: string) => void
       'expired-callback'?: () => void
       'error-callback'?: () => void
@@ -72,6 +73,9 @@ export function Turnstile({
       action,
       language: 'pt-br',
       theme: 'light',
+      // Só aparece quando a Cloudflare pede um clique: no resto das vezes
+      // resolve sozinha, sem ocupar espaço no cartão da entrada (12/12/2026)
+      appearance: 'interaction-only',
       callback: (token) => onTokenRef.current(token),
       'expired-callback': () => onTokenRef.current(null),
       'error-callback': () => onTokenRef.current(null),
@@ -97,7 +101,8 @@ export function Turnstile({
         strategy="afterInteractive"
         onReady={() => setLoaded(true)}
       />
-      <div ref={container} className="flex justify-center min-h-[65px]" />
+      {/* Sem altura reservada: o quadro só cresce quando pede o clique */}
+      <div ref={container} className="flex justify-center empty:hidden" />
     </>
   )
 }
