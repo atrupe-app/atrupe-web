@@ -95,6 +95,9 @@ export function ReleaseAcceptanceGate() {
     queryClient.setQueryData(RELEASE_PENDING_KEY, null)
     queryClient.invalidateQueries({ queryKey: RELEASE_SUMMARY_KEY })
     queryClient.invalidateQueries({ queryKey: RELEASE_LIST_KEY })
+    // O contrato aceito e o histórico da Assinatura passam a mostrar o aceite
+    queryClient.invalidateQueries({ queryKey: ['accepted-contract'] })
+    queryClient.invalidateQueries({ queryKey: ['contract-history'] })
   }
 
   return (
