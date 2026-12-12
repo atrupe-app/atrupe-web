@@ -7,6 +7,9 @@
 // (revisão de 17/11/2026). O que sobra fica em duas listas: no extrato e não no
 // sistema (vira lançamento aqui), e no sistema e não no extrato (o que não
 // caiu). O depósito da operadora liquida o cartão, com a diferença na taxa.
+// No cartão de crédito da empresa (CX-7), a fatura em PDF entra do mesmo
+// jeito: o pagamento é a transferência da conta que paga, e a categoria dada
+// a um texto fica lembrada para as próximas faturas.
 
 // React
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -36,6 +39,7 @@ import {
   LiquidateCardDialog,
   TransferLineDialog,
   MatchLineDialog,
+  InvoicePasswordDialog,
 } from './ConciliationDialogs'
 
 // Actions
@@ -46,6 +50,7 @@ import {
   unmatchLine,
   importStatement,
   getConciliation,
+  createSuggestedLines,
   type StatementLine,
   type StatementLineStatus,
 } from '@/actions/conciliation'
@@ -105,6 +110,8 @@ export function Conciliation() {
   const [accountId, setAccountId] = useState('')
   const [importing, setImporting] = useState(false)
   const [dialog, setDialog] = useState<Dialog>()
+  // A fatura em PDF que pediu a senha (CX-7)
+  const [locked, setLocked] = useState<{ file: File; wrong: boolean }>()
 
   const { data: accountsRes } = useQuery({
     staleTime: Infinity,
@@ -112,10 +119,13 @@ export function Conciliation() {
     queryFn: () => getBankAccounts(),
   })
   // O extrato é de banco (ou da gaveta, se exportar OFX); a operadora se
-  // concilia pelo extrato do banco em que o depósito cai
+  // concilia pelo extrato do banco em que o depósito cai. O cartão de
+  // crédito se concilia pela fatura (CX-7)
   const accounts = (accountsRes?.data || []).filter(
     (account) => account.isActive && account.kind !== 'CARD',
   )
+  const isCredit =
+    accounts.find((account) => account.id === accountId)?.kind === 'CREDIT'
   // A outra ponta da transferência entre as contas da empresa (11/12/2026)
   const otherAccounts = useMemo(
     () => accounts.filter((account) => account.id !== accountId),
@@ -154,18 +164,32 @@ export function Conciliation() {
       queryClient.invalidateQueries({ queryKey: ['bank-accounts'] }),
     ])
 
-  const upload = async (file: File) => {
+  const upload = async (file: File, password?: string) => {
     const form = new FormData()
     form.append('file', file)
     form.append('bankAccountId', accountId)
+    if (password) form.append('password', password)
     setImporting(true)
     const res = await importStatement(form)
     setImporting(false)
+    // A fatura com senha: pede e manda de novo, sem guardar (CX-7)
+    if (
+      res.errorCode === 'PDF_PASSWORD' ||
+      res.errorCode === 'PDF_PASSWORD_WRONG'
+    ) {
+      return setLocked({ file, wrong: res.errorCode === 'PDF_PASSWORD_WRONG' })
+    }
+    setLocked(undefined)
     if (!res.success || !res.data) return toast.error(res.message)
     const { imported, duplicates, matched, suggested, unmatched } = res.data
     toast.success(
       `${imported} linha(s) importada(s): ${matched} casada(s), ${suggested} a confirmar, ${unmatched} sobrando${duplicates ? ` · ${duplicates} já importada(s)` : ''}`,
     )
+    if (res.data.openingSet && res.data.invoice) {
+      toast.info(
+        `Saldo inicial do cartão: ${money(-res.data.invoice.previousBalance)}, o da fatura anterior`,
+      )
+    }
     await refresh()
   }
 
@@ -183,6 +207,23 @@ export function Conciliation() {
   const systemOnly = Array.isArray(view?.systemOnly) ? view.systemOnly : []
   const pending = lines.filter((line) => line.status === 'UNMATCHED').length
   const suggested = lines.filter((line) => line.status === 'SUGGESTED').length
+  // As linhas que sobraram e já têm a categoria lembrada (CX-7)
+  const remembered = lines.filter(
+    (line) => line.status === 'UNMATCHED' && !!line.suggestedCategory,
+  )
+  const [creatingRemembered, setCreatingRemembered] = useState(false)
+  const createRemembered = async () => {
+    setCreatingRemembered(true)
+    const res = await createSuggestedLines(
+      accountId,
+      remembered.map((line) => line.id),
+    )
+    setCreatingRemembered(false)
+    if (!res.success) return toast.error(res.message)
+    toast.success(res.message)
+    await refresh()
+  }
+  const invoice = view?.credit?.invoices?.[0]
   const [confirmingAll, setConfirmingAll] = useState(false)
   const confirmAll = async () => {
     setConfirmingAll(true)
@@ -204,13 +245,17 @@ export function Conciliation() {
       <div className="space-y-5">
         <Topbar
           title="Conciliação bancária"
-          supportText="Importe o extrato em OFX e confira o que caiu na conta"
+          supportText="Importe o extrato em OFX, ou a fatura do cartão de crédito em PDF, e confira o que passou pela conta"
           primaryCta={
             <PermissionGate permissions={['financial:cash_control:edit']}>
               <input
                 ref={fileInput}
                 type="file"
-                accept=".ofx,.OFX,application/x-ofx"
+                accept={
+                  isCredit
+                    ? '.pdf,.PDF,application/pdf,.ofx,.OFX'
+                    : '.ofx,.OFX,application/x-ofx'
+                }
                 className="hidden"
                 onChange={(event) => {
                   const file = event.target.files?.[0]
@@ -224,7 +269,7 @@ export function Conciliation() {
                 disabled={!accountId}
                 onClick={() => fileInput.current?.click()}
               >
-                Importar extrato OFX
+                {isCredit ? 'Importar fatura' : 'Importar extrato OFX'}
               </Button>
             </PermissionGate>
           }
@@ -240,7 +285,10 @@ export function Conciliation() {
               onChange={setAccountId}
               options={accounts.map((account) => ({
                 value: account.id,
-                label: account.name,
+                label:
+                  account.kind === 'CREDIT'
+                    ? `${account.name} · cartão de crédito`
+                    : account.name,
               }))}
             />
             {view && (
@@ -250,6 +298,57 @@ export function Conciliation() {
               </p>
             )}
           </div>
+          {/* A fatura do cartão de crédito como o banco imprime (CX-7) */}
+          {view?.credit && (
+            <div className="mt-4 border-t border-gray-200 pt-4">
+              {invoice ? (
+                <div className="grid gap-4 text-sm sm:grid-cols-3 lg:grid-cols-6">
+                  <div>
+                    <p className="text-gray">Fechamento</p>
+                    <p className="font-medium">{brDate(invoice.closingDate)}</p>
+                  </div>
+                  <div>
+                    <p className="text-gray">Vencimento</p>
+                    <p className="font-medium">{brDate(invoice.dueDate)}</p>
+                  </div>
+                  <div>
+                    <p className="text-gray">Fatura anterior</p>
+                    <p className="font-medium">
+                      {money(invoice.previousBalance)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-gray">Pagamentos e créditos</p>
+                    <p className="font-medium">{money(invoice.payments)}</p>
+                  </div>
+                  <div>
+                    <p className="text-gray">Despesas</p>
+                    <p className="font-medium">{money(invoice.charges)}</p>
+                  </div>
+                  <div>
+                    <p className="text-gray">Total da fatura</p>
+                    <p className="font-semibold text-gray-800">
+                      {money(invoice.total)}
+                    </p>
+                  </div>
+                  <p className="text-xs text-gray sm:col-span-3 lg:col-span-6">
+                    A soma das linhas conferiu com o resumo do banco.
+                    {invoice.nextClosingDate
+                      ? ` Próximo fechamento previsto: ${brDate(invoice.nextClosingDate)}.`
+                      : ''}
+                    {view.credit.payingAccount
+                      ? ` A fatura é paga pela conta ${view.credit.payingAccount.name}: a linha do pagamento é uma transferência dela para o cartão.`
+                      : ' Informe a conta que paga a fatura no cadastro do cartão.'}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-sm text-gray">
+                  Importe a fatura do cartão em PDF. Por enquanto, o sistema lê
+                  a fatura do Santander.
+                </p>
+              )}
+            </div>
+          )}
         </Card>
 
         {isLoading ? (
@@ -258,21 +357,41 @@ export function Conciliation() {
           <>
             <Card>
               <CardHeader className="flex flex-row items-center justify-between gap-3">
-                <CardTitle>Extrato</CardTitle>
-                {/* Confirmar os reconhecidos de uma vez (AC-3) */}
-                {suggested > 1 && (
-                  <PermissionGate permissions={['financial:cash_control:edit']}>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="neutralOutline"
-                      isLoading={confirmingAll}
-                      onClick={confirmAll}
+                <CardTitle>{isCredit ? 'Fatura' : 'Extrato'}</CardTitle>
+                <div className="flex flex-wrap justify-end gap-2">
+                  {/* Lançar de uma vez as que têm a categoria lembrada (CX-7) */}
+                  {remembered.length > 1 && (
+                    <PermissionGate
+                      permissions={['financial:cash_control:edit']}
                     >
-                      Confirmar as {suggested} sugestões
-                    </Button>
-                  </PermissionGate>
-                )}
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="neutralOutline"
+                        isLoading={creatingRemembered}
+                        onClick={createRemembered}
+                      >
+                        Lançar as {remembered.length} com categoria lembrada
+                      </Button>
+                    </PermissionGate>
+                  )}
+                  {/* Confirmar os reconhecidos de uma vez (AC-3) */}
+                  {suggested > 1 && (
+                    <PermissionGate
+                      permissions={['financial:cash_control:edit']}
+                    >
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="neutralOutline"
+                        isLoading={confirmingAll}
+                        onClick={confirmAll}
+                      >
+                        Confirmar as {suggested} sugestões
+                      </Button>
+                    </PermissionGate>
+                  )}
+                </div>
               </CardHeader>
               <CardContent>
                 <Table>
@@ -312,6 +431,13 @@ export function Conciliation() {
                               )}
                             </p>
                           )}
+                          {line.status === 'UNMATCHED' &&
+                            line.suggestedCategory && (
+                              <p className="text-sm text-gray">
+                                Categoria lembrada:{' '}
+                                {line.suggestedCategory.name}
+                              </p>
+                            )}
                         </TableCell>
                         <TableCell
                           numeric
@@ -438,8 +564,9 @@ export function Conciliation() {
                           colSpan={5}
                           className="py-8 text-center text-sm text-gray"
                         >
-                          Nenhuma linha de extrato no período. Importe o OFX que
-                          o banco exporta.
+                          {isCredit
+                            ? 'Nenhuma linha de fatura no período. Importe a fatura do cartão em PDF.'
+                            : 'Nenhuma linha de extrato no período. Importe o OFX que o banco exporta.'}
                         </TableCell>
                       </TableRow>
                     )}
@@ -515,8 +642,16 @@ export function Conciliation() {
         <TransferLineDialog
           line={dialog?.kind === 'transfer' ? dialog.line : undefined}
           accounts={otherAccounts}
+          preferredId={view?.credit?.payingAccount?.id}
           onDone={refresh}
           onOpenChange={() => setDialog(undefined)}
+        />
+        <InvoicePasswordDialog
+          fileName={locked?.file.name}
+          wrong={!!locked?.wrong}
+          importing={importing}
+          onSubmit={(password) => locked && upload(locked.file, password)}
+          onOpenChange={(open) => !open && setLocked(undefined)}
         />
       </div>
     </TooltipProvider>

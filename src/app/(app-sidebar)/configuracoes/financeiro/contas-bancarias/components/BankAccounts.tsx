@@ -182,7 +182,9 @@ export function BankAccounts({ searchParams }: SearchParamsType) {
                 ? account.bankName
                 : account.kind === 'CARD'
                   ? `${account.bankName} · o que a operadora ainda deve, pelo valor cheio`
-                  : 'Dinheiro em espécie'}
+                  : account.kind === 'CREDIT'
+                    ? `${account.bankName} · o que a empresa deve no cartão`
+                    : 'Dinheiro em espécie'}
             </p>
             <div className="flex flex-wrap gap-1.5">
               {receives.length ? (

@@ -99,6 +99,7 @@ const toAccount = (row: Raw): BankAccount => ({
   settlementAccountId: row.settlementAccountId ?? null,
   subCompanyId: row.subCompanyId ?? null,
   settlementAccountName: row.settlementAccount?.name ?? null,
+  creditLimit: row.creditLimit ?? null,
 })
 
 /* ---------------------------------------------------------------------------
@@ -163,6 +164,13 @@ export const saveBankAccount = async (
       ? {
           operator: input.bankName.trim() || null,
           settlementAccountId: input.settlementAccountId ?? null,
+        }
+      : {}),
+    // O cartão de crédito (CX-7): a conta que paga a fatura e o limite
+    ...(input.kind === 'CREDIT'
+      ? {
+          settlementAccountId: input.settlementAccountId ?? null,
+          creditLimit: input.creditLimit ?? null,
         }
       : {}),
     kind: input.kind,

@@ -51,7 +51,12 @@ import { AccountCompanySelect } from '@/components/common/form/global-inputs/Acc
 import { toast } from 'sonner'
 
 // Icons
-import { IconBuildingBank, IconCash, IconCreditCard } from '@tabler/icons-react'
+import {
+  IconBuildingBank,
+  IconCash,
+  IconCreditCard,
+  IconCreditCardPay,
+} from '@tabler/icons-react'
 
 // Hooks
 import { useMoney } from '@/hooks/useMoney'
@@ -86,6 +91,11 @@ const kinds: {
     value: 'CARD',
     icon: IconCreditCard,
     text: 'O que a operadora ainda deve, pelo valor cheio. Não fecha o dia: confere na liquidação.',
+  },
+  {
+    value: 'CREDIT',
+    icon: IconCreditCardPay,
+    text: 'O cartão que a empresa usa para pagar. O saldo é o que deve: confere pela fatura.',
   },
 ]
 
@@ -163,11 +173,15 @@ export function AccountDialog({
   onOpenChange,
   onSaved,
 }: Props) {
-  // Onde a operadora pode depositar: as contas ativas que não são cartão
+  // Onde a operadora pode depositar, ou de onde sai o pagamento da fatura do
+  // cartão de crédito: as contas ativas que não são cartão
   const settlementOptions = accounts
     .filter(
       (item) =>
-        item.isActive && item.kind !== 'CARD' && item.id !== account?.id,
+        item.isActive &&
+        item.kind !== 'CARD' &&
+        item.kind !== 'CREDIT' &&
+        item.id !== account?.id,
     )
     .map((item) => ({ value: item.id, label: item.name }))
   // Custo e preço só para quem tem a permissão de valores (§9)
@@ -246,7 +260,7 @@ export function AccountDialog({
         <DialogBody className="space-y-8">
           {/* 1. Que conta é */}
           <section className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               {kinds.map(({ value, icon: Icon, text }) => (
                 <button
                   key={value}
@@ -293,7 +307,9 @@ export function AccountDialog({
                       ? 'Caixa do balcão'
                       : draft.kind === 'CARD'
                         ? 'Rede (cartões)'
-                        : 'Bradesco'
+                        : draft.kind === 'CREDIT'
+                          ? 'Santander Mastercard'
+                          : 'Bradesco'
                   }
                   value={draft.name}
                   onChange={(event) => set('name', event.target.value)}
@@ -345,10 +361,10 @@ export function AccountDialog({
                   />
                 </div>
               )}
-              {draft.kind === 'BANK' && (
+              {(draft.kind === 'BANK' || draft.kind === 'CREDIT') && (
                 <SearchSelectBasic
                   id="account-bank"
-                  label="Banco"
+                  label={draft.kind === 'CREDIT' ? 'Banco do cartão' : 'Banco'}
                   placeholder="Busque pelo nome ou código"
                   options={bankOptions}
                   featured={MAIN_BANKS}
@@ -365,9 +381,62 @@ export function AccountDialog({
                   }
                 />
               )}
+              {draft.kind === 'CREDIT' && (
+                <div className="space-y-1.5">
+                  <SelectBasic
+                    name="account-paying"
+                    label="Conta que paga a fatura"
+                    labelSuffix={
+                      <InfoHint title="Pagamento da fatura">
+                        <p>
+                          O pagamento da fatura é uma transferência dessa conta
+                          para o cartão, não uma despesa.
+                        </p>
+                        <p>
+                          Na conciliação do cartão, a linha do pagamento já
+                          sugere essa conta.
+                        </p>
+                      </InfoHint>
+                    }
+                    placeholder={
+                      settlementOptions.length
+                        ? 'Escolha a conta do banco'
+                        : 'Cadastre antes a conta do banco'
+                    }
+                    options={[
+                      { value: 'none', label: 'Não informada' },
+                      ...settlementOptions,
+                    ]}
+                    value={draft.settlementAccountId || 'none'}
+                    onChange={(value) =>
+                      set(
+                        'settlementAccountId',
+                        value && value !== 'none' ? String(value) : null,
+                      )
+                    }
+                  />
+                </div>
+              )}
+              {draft.kind === 'CREDIT' && (
+                <div className="space-y-2">
+                  <Label htmlFor="account-credit-limit">
+                    Limite (opcional)
+                  </Label>
+                  <BrlInput
+                    id="account-credit-limit"
+                    value={draft.creditLimit ?? 0}
+                    onChange={(cents) => set('creditLimit', cents || null)}
+                  />
+                </div>
+              )}
             </div>
 
-            {canEditOpening ? (
+            {draft.kind === 'CREDIT' && canEditOpening ? (
+              <p className="text-sm text-gray">
+                O saldo inicial do cartão vem da primeira fatura importada na
+                conciliação: é o que a empresa devia na fatura anterior.
+              </p>
+            ) : canEditOpening ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <div className="flex items-center gap-1.5">
@@ -412,7 +481,23 @@ export function AccountDialog({
           {/* 2. Controle de caixa — por conta (CX-1). A operadora não fecha
               o dia (CX-3); a conta Caixa com controle escolhe a contagem às
               cegas e a tolerância da quebra (4.1) */}
-          {draft.kind === 'CARD' ? (
+          {draft.kind === 'CREDIT' ? (
+            <section className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+              <div className="flex items-center gap-1.5">
+                <p className="font-semibold text-gray-800">Sem fechamento</p>
+                <InfoHint title="Cartão de crédito">
+                  <p>
+                    O cartão de crédito não abre nem fecha caixa: o saldo dele é
+                    o que a empresa deve.
+                  </p>
+                  <p>
+                    A conferência é pela fatura, importada em Financeiro ›
+                    Conciliação.
+                  </p>
+                </InfoHint>
+              </div>
+            </section>
+          ) : draft.kind === 'CARD' ? (
             <section className="rounded-xl border border-gray-200 bg-gray-50 p-4">
               <div className="flex items-center gap-1.5">
                 <p className="font-semibold text-gray-800">Sem fechamento</p>

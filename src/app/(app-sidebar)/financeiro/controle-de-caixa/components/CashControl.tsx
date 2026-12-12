@@ -240,7 +240,7 @@ export function CashControl(_: SearchParamsType) {
           </div>
         </TableCell>
         <TableCell className="py-2.5">
-          {account.kind === 'CARD' ? (
+          {account.kind === 'CARD' || account.kind === 'CREDIT' ? (
             <Badge variant={cashTodayStatusObj.NO_CLOSE.variant}>
               {cashTodayStatusObj.NO_CLOSE.text}
             </Badge>
@@ -260,17 +260,19 @@ export function CashControl(_: SearchParamsType) {
           <p className="mt-1 text-xs text-gray">
             {account.kind === 'CARD'
               ? 'O que a operadora ainda deve, pelo valor cheio. Confere na liquidação'
-              : !account.cashControl
-                ? 'Recebe e paga sem abrir caixa'
-                : awaiting(day).length
-                  ? `${awaiting(day).length === 1 ? '1 valor' : `${awaiting(day).length} valores`} da frente de caixa aguardando aprovação`
-                  : day?.status === 'OPEN'
-                    ? `Aberto às ${hora(day.openedAt)}`
-                    : day?.status === 'CLOSED'
-                      ? `Fechado às ${hora(day.closedAt)} por ${day.closedBy}`
-                      : blockedBy
-                        ? `O caixa de ${brDate(blockedBy.date)} ainda está aberto`
-                        : 'O caixa de hoje ainda não foi aberto'}
+              : account.kind === 'CREDIT'
+                ? 'O que a empresa deve no cartão. Confere pela fatura'
+                : !account.cashControl
+                  ? 'Recebe e paga sem abrir caixa'
+                  : awaiting(day).length
+                    ? `${awaiting(day).length === 1 ? '1 valor' : `${awaiting(day).length} valores`} da frente de caixa aguardando aprovação`
+                    : day?.status === 'OPEN'
+                      ? `Aberto às ${hora(day.openedAt)}`
+                      : day?.status === 'CLOSED'
+                        ? `Fechado às ${hora(day.closedAt)} por ${day.closedBy}`
+                        : blockedBy
+                          ? `O caixa de ${brDate(blockedBy.date)} ainda está aberto`
+                          : 'O caixa de hoje ainda não foi aberto'}
           </p>
         </TableCell>
         {showTotals && (
@@ -318,7 +320,8 @@ export function CashControl(_: SearchParamsType) {
         )}
         <TableCell className="py-2.5">
           <div className="flex justify-end gap-2">
-            {account.kind === 'CARD' ? null : !account.cashControl ? (
+            {account.kind === 'CARD' ||
+            account.kind === 'CREDIT' ? null : !account.cashControl ? (
               <Button type="button" variant="neutralOutline" size="sm" asChild>
                 <Link href="/configuracoes/financeiro/contas-bancarias">
                   Ligar controle

@@ -205,7 +205,8 @@ export function CashTransferDialog({
     queryFn: () => getBankAccounts(),
   })
   const accounts = (accountsRes?.data || []).filter(
-    (account) => account.isActive && account.kind !== 'CARD',
+    (account) =>
+      account.isActive && account.kind !== 'CARD' && account.kind !== 'CREDIT',
   )
 
   useEffect(() => {

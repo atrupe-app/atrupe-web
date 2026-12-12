@@ -37,6 +37,26 @@ export type StatementLine = {
   // AUTO: reconhecida pelo valor e pela data (par único, até 3 dias úteis),
   // à espera da confirmação para a baixa
   reason?: 'AUTO' | 'MEMORY' | 'NAME' | null
+  // A categoria que a empresa já deu ao mesmo texto (CX-7): a linha que
+  // sobrou já vem com ela
+  suggestedCategory?: {
+    natureId: string
+    categoryId: string
+    name: string
+  } | null
+}
+
+/** A fatura do cartão de crédito importada (CX-7): o que o banco imprime. */
+export type CardInvoiceSummary = {
+  id?: string
+  closingDate: string
+  dueDate: string
+  nextClosingDate: string | null
+  previousBalance: number
+  payments: number
+  charges: number
+  total: number
+  minimumPayment: number | null
 }
 
 export type SystemEntry = {
@@ -53,6 +73,12 @@ export type ConciliationView = {
   to: string
   lines: StatementLine[]
   systemOnly: SystemEntry[]
+  // Só no cartão de crédito (CX-7)
+  credit?: {
+    payingAccount: { id: string; name: string } | null
+    creditLimit: number | null
+    invoices: CardInvoiceSummary[]
+  } | null
 }
 
 const ok = <T>(data: T) => ({ success: true, data, message: '' })
@@ -77,21 +103,62 @@ export const getConciliation = async (params: {
   return ok<ConciliationView>(res.data)
 }
 
-// O arquivo OFX que o banco exporta: as linhas já importadas ficam de fora
+// O arquivo OFX que o banco exporta, ou o PDF da fatura do cartão de crédito
+// (CX-7): as linhas já importadas ficam de fora. A senha do PDF só abre o
+// arquivo; o servidor não a guarda
 export const importStatement = async (formData: FormData) => {
-  const res: ApiResult = await createItemNew({
+  const res: ApiResult & { errorCode?: string } = await createItemNew({
     route: '/financial/conciliation/import',
     data: formData,
     headers: { 'Content-Type': 'multipart/form-data' },
   })
-  if (!res.success) return fail(res.message, null)
-  return ok<{
-    imported: number
-    duplicates: number
-    matched: number
-    suggested: number
-    unmatched: number
-  }>(res.data)
+  if (!res.success) {
+    return {
+      ...fail(res.message, null),
+      // PDF_PASSWORD: a fatura tem senha; PDF_PASSWORD_WRONG: não conferiu
+      errorCode: res.errorCode,
+    }
+  }
+  return {
+    ...ok<{
+      imported: number
+      duplicates: number
+      matched: number
+      suggested: number
+      unmatched: number
+      openingSet?: boolean
+      invoice?: CardInvoiceSummary
+    }>(res.data),
+    errorCode: undefined,
+  }
+}
+
+// Lança de uma vez as linhas que já têm a categoria lembrada (CX-7)
+export const createSuggestedLines = async (
+  bankAccountId: string,
+  lineIds: string[],
+) => {
+  if (!lineIds.length) {
+    return fail(
+      'Nenhuma linha com categoria lembrada na tela',
+      null as { created: number } | null,
+    )
+  }
+  const res: ApiResult = await createItemNew({
+    route: '/financial/conciliation/create-suggested',
+    data: { bankAccountId, lineIds: lineIds.slice(0, 500) },
+  })
+  if (!res.success) {
+    return fail(res.message, null as { created: number } | null)
+  }
+  const failed = Array.isArray(res.data?.failed) ? res.data.failed.length : 0
+  return {
+    success: true,
+    data: { created: res.data?.created as number },
+    message: failed
+      ? `${res.data?.created} lançadas; ${failed} ficaram para lançar à mão`
+      : `${res.data?.created} linhas lançadas`,
+  }
 }
 
 const lineAction = async (

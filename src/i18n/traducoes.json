@@ -24222,5 +24222,129 @@
   "012e8dfaac": {
     "es": "{name} (sin precio de venta)",
     "en": "{name} (no sale price)"
+  },
+  "51bc4fb949": {
+    "es": "La tarjeta que la empresa usa para pagar. El saldo es lo que debe: se confirma con el resumen.",
+    "en": "The card the company uses to pay. The balance is what it owes: checked against the statement."
+  },
+  "0e5c48bbff": {
+    "es": "Banco de la tarjeta",
+    "en": "Card issuer bank"
+  },
+  "5bef0bade9": {
+    "es": "Cuenta que paga el resumen",
+    "en": "Account that pays the statement"
+  },
+  "f7920d0cce": {
+    "es": "Pago del resumen",
+    "en": "Statement payment"
+  },
+  "5344d54a5f": {
+    "es": "El pago del resumen es una transferencia de esa cuenta a la tarjeta, no un gasto.",
+    "en": "The statement payment is a transfer from that account to the card, not an expense."
+  },
+  "0d63dad21f": {
+    "es": "En la conciliación de la tarjeta, la línea del pago ya sugiere esa cuenta.",
+    "en": "In the card reconciliation, the payment line already suggests that account."
+  },
+  "905e6e1b4f": {
+    "es": "Límite (opcional)",
+    "en": "Limit (optional)"
+  },
+  "946a1626de": {
+    "es": "El saldo inicial de la tarjeta viene del primer resumen importado en la conciliación: es lo que la empresa debía en el resumen anterior.",
+    "en": "The card's opening balance comes from the first statement imported in the reconciliation: it is what the company owed on the previous statement."
+  },
+  "760f002120": {
+    "es": "La tarjeta de crédito no abre ni cierra caja: su saldo es lo que la empresa debe.",
+    "en": "The credit card does not open or close the cash day: its balance is what the company owes."
+  },
+  "ad39f83480": {
+    "es": "La verificación es por el resumen, importado en Finanzas › Conciliación.",
+    "en": "It is checked against the statement, imported in Finance › Reconciliation."
+  },
+  "0037550c4d": {
+    "es": "Saldo inicial de la tarjeta: {previousBalance}, el del resumen anterior",
+    "en": "Card opening balance: {previousBalance}, from the previous statement"
+  },
+  "e9614a7829": {
+    "es": "Importar resumen",
+    "en": "Import statement"
+  },
+  "c2486f5641": {
+    "es": "Cierre",
+    "en": "Closing"
+  },
+  "f1001312d6": {
+    "es": "Resumen anterior",
+    "en": "Previous statement"
+  },
+  "faa6a14920": {
+    "es": "Pagos y créditos",
+    "en": "Payments and credits"
+  },
+  "e7927971a4": {
+    "es": "Total del resumen",
+    "en": "Statement total"
+  },
+  "0a6f40b421": {
+    "es": "La suma de las líneas coincidió con el resumen del banco.",
+    "en": "The sum of the lines matched the bank's summary."
+  },
+  "d872e6dea0": {
+    "es": "Próximo cierre previsto: {nextClosingDate}.",
+    "en": "Next expected closing: {nextClosingDate}."
+  },
+  "5cb034bf2c": {
+    "es": "El resumen se paga con la cuenta {name}: la línea del pago es una transferencia de ella a la tarjeta.",
+    "en": "The statement is paid from the {name} account: the payment line is a transfer from it to the card."
+  },
+  "04bbf1a345": {
+    "es": "Indique la cuenta que paga el resumen en el registro de la tarjeta.",
+    "en": "Set the account that pays the statement in the card's settings."
+  },
+  "ad3ee8ac86": {
+    "es": "Importe el resumen de la tarjeta en PDF. Por ahora, el sistema lee el resumen de Santander.",
+    "en": "Import the card statement as a PDF. For now, the system reads Santander statements."
+  },
+  "201c016fa0": {
+    "es": "Registrar las {valor} con categoría recordada",
+    "en": "Post the {valor} with a remembered category"
+  },
+  "88eb2c6f22": {
+    "es": "Categoría recordada: {name}",
+    "en": "Remembered category: {name}"
+  },
+  "c677739c71": {
+    "es": "Ninguna línea de resumen en el período. Importe el resumen de la tarjeta en PDF.",
+    "en": "No statement lines in the period. Import the card statement as a PDF."
+  },
+  "a9deffca7e": {
+    "es": "Categoría recordada del mismo texto en otra conciliación. Cámbiela si no corresponde.",
+    "en": "Category remembered from the same text in another reconciliation. Change it if it is wrong."
+  },
+  "a1a14bb1d3": {
+    "es": "Contraseña del resumen",
+    "en": "Statement password"
+  },
+  "a8d5b22629": {
+    "es": "{valor}: el banco protege el resumen con contraseña. Solo abre el archivo y no se guarda en el sistema.",
+    "en": "{valor}: the bank protects the statement with a password. It only opens the file and is not stored in the system."
+  },
+  "ac070be277": {
+    "es": "Importar el resumen",
+    "en": "Import the statement"
+  },
+  "17fb410ad9": {
+    "es": "Contraseña del PDF",
+    "en": "PDF password"
+  },
+  "10c43e3280": {
+    "es": "La contraseña no coincidió. Intente de nuevo.",
+    "en": "The password did not match. Try again."
+  },
+  "c8be2d56fc": {
+    "es": "Suele ser parte del documento del titular, como informa el banco.",
+    "en": "It is usually part of the holder's tax ID, as the bank informs."
   }
 }

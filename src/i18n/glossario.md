@@ -174,6 +174,7 @@ Atrupe, START, LITE, PRO, ELITE, FULL, Super Admin, Academy, ACM, MDF, PVC, PS, 
 | Contas a pagar / a receber | Cuentas por pagar / por cobrar | Accounts payable / receivable |
 | Fluxo de caixa / financeiro | Flujo de caja | Cash flow |
 | Conciliação | Conciliación | Reconciliation |
+| Fatura (do cartão de crédito) | Resumen (de la tarjeta) | Statement (card statement) | A fatura que o banco do cartão de crédito da empresa emite e que se importa na conciliação (CX-7, 12/12/2026). |
 | Plano de contas | Plan de cuentas | Chart of accounts |
 | Centro de custo | Centro de costos | Cost center |
 | Receita / despesa | Ingreso / gasto | Income / expense |

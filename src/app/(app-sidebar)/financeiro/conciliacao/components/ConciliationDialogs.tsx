@@ -118,6 +118,8 @@ export function CreateFromLineDialog({ line, onDone, onOpenChange }: Base) {
   // Quantos lançamentos parecidos indicaram a categoria (AC-4): zero, a
   // pessoa escolhe
   const [similar, setSimilar] = useState(0)
+  // A categoria que a empresa já deu a este texto (CX-7) vale primeiro
+  const remembered = !!line?.suggestedCategory
 
   useEffect(() => {
     if (!line) return
@@ -125,6 +127,11 @@ export function CreateFromLineDialog({ line, onDone, onOpenChange }: Base) {
     setCategoryId('')
     setSimilar(0)
     setDescription(line.memo)
+    if (line.suggestedCategory) {
+      setNatureId(line.suggestedCategory.natureId)
+      setCategoryId(line.suggestedCategory.categoryId)
+      return
+    }
     // A tarifa ou os juros do mês passado já dizem a categoria deste mês
     let current = true
     getCategorySuggestion({
@@ -213,7 +220,13 @@ export function CreateFromLineDialog({ line, onDone, onOpenChange }: Base) {
           value={categoryId}
           onChange={setCategoryId}
         />
-        {similar > 0 && (
+        {remembered && (
+          <p className="text-xs text-gray">
+            Categoria lembrada do mesmo texto em outra conciliação. Troque se
+            não for.
+          </p>
+        )}
+        {!remembered && similar > 0 && (
           <p className="text-xs text-gray">
             Natureza e categoria preenchidas pelo histórico ({similar}{' '}
             parecidos). Troque se não for.
@@ -529,17 +542,26 @@ export function LiquidateCardDialog({
 export function TransferLineDialog({
   line,
   accounts,
+  preferredId,
   onDone,
   onOpenChange,
-}: Base & { accounts: BankAccount[] }) {
+}: Base & {
+  accounts: BankAccount[]
+  // No cartão de crédito, a conta que paga a fatura já vem escolhida (CX-7)
+  preferredId?: string | null
+}) {
   const [otherId, setOtherId] = useState('')
   const [saving, setSaving] = useState(false)
   const incoming = (line?.amount ?? 0) > 0
 
   useEffect(() => {
     if (!line) return
-    setOtherId(accounts[0]?.id || '')
-  }, [line, accounts])
+    setOtherId(
+      (preferredId && accounts.some((account) => account.id === preferredId)
+        ? preferredId
+        : accounts[0]?.id) || '',
+    )
+  }, [line, accounts, preferredId])
 
   const save = async () => {
     if (!line) return
@@ -584,6 +606,75 @@ export function TransferLineDialog({
           label: account.name,
         }))}
       />
+    </Shell>
+  )
+}
+
+/**
+ * A fatura do cartão em PDF com senha (CX-7): a senha só abre o arquivo,
+ * vai com a importação e não fica guardada.
+ */
+export function InvoicePasswordDialog({
+  fileName,
+  wrong,
+  importing,
+  onSubmit,
+  onOpenChange,
+}: {
+  fileName?: string
+  wrong: boolean
+  importing: boolean
+  onSubmit: (password: string) => void
+  onOpenChange: (open: boolean) => void
+}) {
+  const [password, setPassword] = useState('')
+
+  useEffect(() => {
+    if (fileName) setPassword('')
+  }, [fileName, wrong])
+
+  return (
+    <Shell
+      open={!!fileName}
+      onOpenChange={onOpenChange}
+      title="Senha da fatura"
+      description={`${fileName ?? ''}: o banco protege a fatura com senha. Ela só abre o arquivo e não fica guardada no sistema.`}
+      footer={
+        <Button
+          type="button"
+          isLoading={importing}
+          disabled={!password.trim()}
+          onClick={() => onSubmit(password.trim())}
+        >
+          Importar a fatura
+        </Button>
+      }
+    >
+      <div className="space-y-2">
+        <Label htmlFor="invoice-password">Senha do PDF</Label>
+        <Input
+          id="invoice-password"
+          type="password"
+          autoComplete="off"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && password.trim()) {
+              onSubmit(password.trim())
+            }
+          }}
+        />
+        {wrong ? (
+          <p className="text-sm text-error-600">
+            A senha não conferiu. Tente de novo.
+          </p>
+        ) : (
+          <p className="text-xs text-gray">
+            Costuma ser parte do CPF ou do CNPJ do titular, como o banco
+            informa.
+          </p>
+        )}
+      </div>
     </Shell>
   )
 }

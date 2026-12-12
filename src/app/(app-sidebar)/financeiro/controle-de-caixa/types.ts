@@ -8,13 +8,16 @@
 
 // O tipo da conta decide como o dia se fecha (CX-3): a gaveta se conta, o
 // banco se concilia com o extrato, e a operadora de cartão não fecha — o dia
-// mostra só o total que entrou, e a conferência acontece na liquidação (FC-10)
-export type AccountKind = 'CASH' | 'BANK' | 'CARD'
+// mostra só o total que entrou, e a conferência acontece na liquidação (FC-10).
+// O cartão de crédito da empresa (CX-7) também não fecha o dia: o saldo é a
+// dívida, e ele se confere pela fatura importada na conciliação
+export type AccountKind = 'CASH' | 'BANK' | 'CARD' | 'CREDIT'
 
 export const accountKindLabel: Record<AccountKind, string> = {
   CASH: 'Caixa físico',
   BANK: 'Banco',
   CARD: 'Operadora de cartão',
+  CREDIT: 'Cartão de crédito',
 }
 
 // Como a baixa acontece na conta: compensada na hora ou provisionada, para
@@ -74,9 +77,12 @@ export type BankAccount = {
   balance: number
   rules: MethodRule[]
   // Só na operadora de cartão: a conta do banco em que ela deposita
-  // (12/11/2026). A conciliação dessa conta já sugere a operadora
+  // (12/11/2026). A conciliação dessa conta já sugere a operadora. No cartão
+  // de crédito (CX-7), a conta que paga a fatura
   settlementAccountId?: string | null
   settlementAccountName?: string | null
+  // Só no cartão de crédito: o limite, em centavos (opcional)
+  creditLimit?: number | null
 }
 
 export type MovementKind =
