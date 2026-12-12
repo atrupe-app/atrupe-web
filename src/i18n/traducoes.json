@@ -24150,5 +24150,37 @@
   "b7f25a6ad2": {
     "es": "Categoría de la diferencia",
     "en": "Category of the difference"
+  },
+  "e2d2b43997": {
+    "es": "cobrados ahora, por los",
+    "en": "charged now, for the"
+  },
+  "40cc0bb3a7": {
+    "es": "días hasta la renovación.",
+    "en": "days until renewal."
+  },
+  "cd61fb91e8": {
+    "es": "A partir de la",
+    "en": "Starting with the"
+  },
+  "1dceddbb2f": {
+    "es": "Los complementos marcados siguen con la evolución. Para incluirlos en el plan actual: se habilitan al instante y la diferencia hasta la renovación se cobra ahora.",
+    "en": "The selected add-ons carry over to the upgrade. To add them to your current plan: they are enabled right away, and the difference until renewal is charged now."
+  },
+  "2d01a1d591": {
+    "es": "Complementos incluidos y ya habilitados. El cobro de {chargedNowCents} está en la factura.",
+    "en": "Add-ons included and already enabled. The {chargedNowCents} charge is on the invoice."
+  },
+  "fb45bbab37": {
+    "es": "Abrir la factura",
+    "en": "Open invoice"
+  },
+  "0fd2be608d": {
+    "es": "Complementos incluidos y ya habilitados. Entran en la {cycle} del {nextChargeDate}.",
+    "en": "Add-ons included and already enabled. They start with the {cycle} on {nextChargeDate}."
+  },
+  "f8edaea7cf": {
+    "es": "La diferencia por los {remainingDays} días hasta la renovación. Usted paga en la factura, con Pix, boleto o tarjeta.",
+    "en": "The difference for the {remainingDays} days until renewal. You pay on the invoice, by Pix, boleto or card."
   }
 }

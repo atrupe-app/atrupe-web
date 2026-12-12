@@ -284,14 +284,21 @@ export interface ContractingCurrent {
   terms?: { id: string; version: number } | null
 }
 
-/** Complementos: nada é cobrado agora; a mensalidade seguinte muda. */
+/**
+ * Complementos: a diferença é cobrada agora, pelos dias até a renovação; da
+ * renovação em diante, a mensalidade (ou a anuidade) já vem com o valor novo.
+ */
 export interface ComplementsQuote {
   lines: QuoteLine[]
   deltaMonthlyCents: number
   deltaCycleCents: number
   currentRecurringCents: number
   recurringCents: number
-  chargedNowCents: 0
+  /** Cobrado agora, pelos dias até a renovação (0: nada agora). */
+  chargedNowCents: number
+  /** Os dias até a renovação que a cobrança de agora paga. */
+  remainingDays?: number
+  cycle?: 'MONTHLY' | 'YEARLY'
   additionalUsers: number
   nextChargeDate: string
 }
@@ -305,6 +312,8 @@ export interface ComplementsRequest {
 
 export interface ComplementsResult extends ComplementsQuote {
   subscriptionId: string
+  /** A fatura da cobrança de agora, quando há. */
+  paymentUrl?: string | null
   session: CompanySessionBlock | null
 }
 

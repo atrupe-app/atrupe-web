@@ -111,7 +111,12 @@ export function ChangePlanDialog({ open, setOpen, rowData }: Props) {
     }
 
     queryClient.invalidateQueries()
-    toast.success('Plano da empresa alterado com sucesso!')
+    const chargedNowCents = res.data?.chargedNowCents ?? 0
+    toast.success(
+      chargedNowCents > 0
+        ? `Plano alterado. A diferença de ${formatCurrencyToBrl(chargedNowCents)} foi cobrada da empresa.`
+        : 'Plano da empresa alterado com sucesso!',
+    )
     handleOpenChange(false)
   }
 
@@ -154,10 +159,14 @@ export function ChangePlanDialog({ open, setOpen, rowData }: Props) {
               />
 
               <p className="text-sm text-gray-600">
-                Os módulos adicionais e usuários extras já contratados são
-                mantidos e recalculados no novo valor. Se a empresa estiver
-                inadimplente, a cobrança em aberto é substituída por uma única
-                cobrança no valor do novo plano, vencendo hoje.
+                O plano novo vale na hora, no mensal e no anual. Os módulos
+                adicionais e usuários extras já contratados são mantidos e
+                recalculados no novo valor. Se o plano novo custa mais, a
+                diferença pelos dias até a renovação é cobrada agora; o cliente
+                paga na fatura (Pix, boleto ou cartão) e, se não pagar, entra no
+                bloqueio por atraso. Se a empresa estiver inadimplente, a
+                cobrança em aberto é substituída por uma única cobrança no valor
+                do novo plano, vencendo hoje.
               </p>
 
               <FormInput

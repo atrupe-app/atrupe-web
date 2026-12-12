@@ -46,10 +46,15 @@ const BACK_TO_CHOICE = new Set([
   'NO_ACTIVE_SUBSCRIPTION',
 ])
 
+const renewalWord = (cycle?: 'MONTHLY' | 'YEARLY') =>
+  cycle === 'YEARLY' ? 'anuidade' : 'mensalidade'
+
 /**
  * Complementos do plano atual: o contrato muda de objeto, então o aceite dos
- * Termos é pedido de novo. Não há etapa de pagamento: o complemento é
- * liberado na hora e cobrado a partir da próxima mensalidade.
+ * Termos é pedido de novo. Não há etapa de pagamento aqui: o complemento é
+ * liberado na hora, e a diferença até a renovação vira uma cobrança que o
+ * cliente paga na fatura (Pix, boleto ou cartão). Da renovação em diante, o
+ * valor novo vem na mensalidade ou na anuidade.
  */
 export function ComplementsFlow() {
   const router = useRouter()
@@ -136,9 +141,23 @@ export function ComplementsFlow() {
     if (res.success && res.data) {
       if (res.data.session) await apply(res.data.session)
       clear()
-      toast.success(
-        `Complementos incluídos e já liberados. Entram na mensalidade de ${formatDay(res.data.nextChargeDate)}.`,
-      )
+      const paymentUrl = res.data.paymentUrl
+      if (paymentUrl) {
+        toast.success(
+          `Complementos incluídos e já liberados. A cobrança de ${formatCurrencyToBrl(res.data.chargedNowCents)} está na fatura.`,
+          {
+            duration: 15000,
+            action: {
+              label: 'Abrir a fatura',
+              onClick: () => window.open(paymentUrl, '_blank', 'noopener'),
+            },
+          },
+        )
+      } else {
+        toast.success(
+          `Complementos incluídos e já liberados. Entram na ${renewalWord(res.data.cycle)} de ${formatDay(res.data.nextChargeDate)}.`,
+        )
+      }
       router.replace('/configuracoes/empresa-e-sistema/assinatura')
       return
     }
@@ -223,14 +242,22 @@ export function ComplementsFlow() {
                     </span>
                   </div>
                   <p className="-mt-2 text-xs text-gray-500">
-                    A partir da mensalidade de{' '}
+                    {quote.chargedNowCents > 0 && (
+                      <>
+                        A diferença pelos {quote.remainingDays} dias até a
+                        renovação. Você paga na fatura, por Pix, boleto ou
+                        cartão.{' '}
+                      </>
+                    )}
+                    A partir da {renewalWord(quote.cycle)} de{' '}
                     <strong className="font-semibold text-gray-700">
                       {formatDay(quote.nextChargeDate)}
                     </strong>
                     , o valor passa de{' '}
                     {formatCurrencyToBrl(quote.currentRecurringCents)} para{' '}
                     <strong className="font-semibold text-brand-600">
-                      {formatCurrencyToBrl(quote.recurringCents)}/mês
+                      {formatCurrencyToBrl(quote.recurringCents)}
+                      {quote.cycle === 'YEARLY' ? '/ano' : '/mês'}
                     </strong>
                     .
                   </p>

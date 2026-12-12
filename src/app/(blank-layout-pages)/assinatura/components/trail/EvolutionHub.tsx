@@ -62,8 +62,9 @@ interface Props {
  * Etapa 1 para quem já tem plano: os complementos do plano atual e a
  * evolução para o próximo da trilha.
  *
- * Complemento incluído aqui é liberado na hora e entra na próxima
- * mensalidade — nada é cobrado agora. Na evolução, os complementos seguem com
+ * Complemento incluído aqui é liberado na hora: a diferença até a renovação é
+ * cobrada agora, e da renovação em diante ele entra na mensalidade (ou na
+ * anuidade). Na evolução, os complementos seguem com
  * o plano novo: os contratados chegam marcados, e o que for marcado aqui vai
  * junto.
  */
@@ -275,21 +276,33 @@ export function EvolutionHub({ planStates, current }: Props) {
                   </span>
                 ) : hasChanges && complements ? (
                   <>
-                    Nada é cobrado agora. A partir da mensalidade de{' '}
+                    {complements.chargedNowCents > 0 ? (
+                      <>
+                        <strong>
+                          {formatCurrencyToBrl(complements.chargedNowCents)}
+                        </strong>{' '}
+                        cobrados agora, pelos {complements.remainingDays} dias
+                        até a renovação.{' '}
+                      </>
+                    ) : (
+                      'Nada é cobrado agora. '
+                    )}
+                    A partir da {currentAnnual ? 'anuidade' : 'mensalidade'} de{' '}
                     <strong>{formatDay(complements.nextChargeDate)}</strong>, o
                     valor passa de{' '}
                     {formatCurrencyToBrl(complements.currentRecurringCents)}{' '}
                     para{' '}
                     <strong>
-                      {formatCurrencyToBrl(complements.recurringCents)}/mês
+                      {formatCurrencyToBrl(complements.recurringCents)}
+                      {currentAnnual ? '/ano' : '/mês'}
                     </strong>
                     .
                   </>
                 ) : (
                   <>
                     Os complementos marcados seguem com a evolução. Para
-                    incluí-los no plano atual: liberados na hora e cobrados a
-                    partir da próxima mensalidade.
+                    incluí-los no plano atual: liberados na hora, e a diferença
+                    até a renovação é cobrada agora.
                   </>
                 )}
                 {hasChanges && complementsQuery.isError && (
