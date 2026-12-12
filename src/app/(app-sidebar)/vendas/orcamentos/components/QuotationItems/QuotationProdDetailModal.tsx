@@ -7,6 +7,13 @@ import { discountOverBase } from '@/lib/discountLimit'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
   Dialog,
   DialogBody,
   DialogContent,
@@ -393,9 +400,20 @@ export function QuotationProdDetailModal({
   const itemUnitKind = watch('items.0.unitKind') ?? 'UNITY'
   // Item por unidade com largura ou altura gravada (vem do legado ou do
   // cadastro): só então a medida aparece; sem ela, o item é só quantidade
+  // O impresso da gráfica (tipo Gráfica ou Offset, com Papéis no plano)
+  // sempre pede largura e altura: é a medida da peça que conta as folhas
+  // (12/12/2026). Antes, o item novo por unidade não tinha onde digitar a
+  // medida, e o quadro Folhas nunca aparecia
+  const productStructure = (product as { structure?: string } | undefined)
+    ?.structure
+  const isPrintedItem =
+    hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER) &&
+    (productStructure === 'SHEET' || productStructure === 'OFFSET') &&
+    (watch('items') || []).length === 1
   const hasUnitSize = (index: number) =>
     (watch(`items.${index}.unitKind`) ?? 'UNITY') === 'UNITY' &&
-    (Number(watch(`items.${index}.width`)) > 0 ||
+    (isPrintedItem ||
+      Number(watch(`items.${index}.width`)) > 0 ||
       Number(watch(`items.${index}.height`)) > 0)
   const showMeasure = (index: number) =>
     (watch(`items.${index}.unitKind`) ?? 'UNITY') !== 'UNITY' ||
@@ -778,37 +796,32 @@ export function QuotationProdDetailModal({
                       {data.variation.name}
                     </p>
                   )}
+                  {/* Variação numa caixa de escolha, como a unidade comercial
+                      (12/12/2026): o produto pode ter muitas, e os botões
+                      lado a lado tomavam a tela */}
                   {variations.length > 0 && (
-                    <div className="w-full space-y-2">
-                      <p className="text-sm font-medium text-gray-700">
-                        Variação
-                      </p>
-                      <div
-                        role="radiogroup"
-                        aria-label="Variação"
-                        className="flex flex-wrap gap-2"
+                    <div className="w-full space-y-1.5">
+                      <label
+                        htmlFor="item-variation"
+                        className="text-sm font-medium text-gray-700"
                       >
-                        {variations.map((variation) => {
-                          const selected = variationId === variation.id
-                          return (
-                            <button
-                              key={variation.id}
-                              type="button"
-                              role="radio"
-                              aria-checked={selected}
-                              onClick={() => chooseVariation(variation.id)}
-                              className={cn(
-                                'h-10 rounded-lg border px-4 text-sm font-medium transition-colors',
-                                selected
-                                  ? 'border-brand bg-success-25 text-brand-700'
-                                  : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400',
-                              )}
-                            >
+                        Variação
+                      </label>
+                      <Select
+                        value={variationId ?? undefined}
+                        onValueChange={chooseVariation}
+                      >
+                        <SelectTrigger id="item-variation">
+                          <SelectValue placeholder="Escolha a variação" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {variations.map((variation) => (
+                            <SelectItem key={variation.id} value={variation.id}>
                               {variation.name}
-                            </button>
-                          )
-                        })}
-                      </div>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                       {!variationId && (
                         <p className="text-xs text-gray">
                           Escolha a variação para o preço e o nome do item.

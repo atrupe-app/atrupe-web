@@ -23,6 +23,13 @@ import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 
 // Components
 import { PermissionGate } from '@/components/common/PermissionGate'
@@ -48,7 +55,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { IconArrowLeft, IconCircleCheck } from '@tabler/icons-react'
 
 // Utils
-import { cn, formatCurrencyToBrl } from '@/lib/utils'
+import { formatCurrencyToBrl } from '@/lib/utils'
 
 interface Props {
   open: boolean
@@ -137,37 +144,34 @@ export function MaterialItemDialog({
               </p>
               {material.variations.length > 0 && (
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-gray-700">Variação</p>
-                  <div
-                    role="radiogroup"
-                    aria-label="Variação"
-                    className="flex flex-wrap gap-2"
+                  {/* Numa caixa de escolha, como no produto (12/12/2026) */}
+                  <label
+                    htmlFor="material-variation"
+                    className="text-sm font-medium text-gray-700"
                   >
-                    {material.variations.map((item) => {
-                      const selected = variationId === item.id
-                      return (
-                        <button
+                    Variação
+                  </label>
+                  <Select
+                    value={variationId ?? undefined}
+                    onValueChange={setVariationId}
+                  >
+                    <SelectTrigger id="material-variation">
+                      <SelectValue placeholder="Escolha a variação" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {material.variations.map((item) => (
+                        <SelectItem
                           key={item.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={selected}
+                          value={item.id}
                           disabled={item.price === null}
-                          title={
-                            item.price === null ? 'Sem preço de venda' : ''
-                          }
-                          onClick={() => setVariationId(item.id)}
-                          className={cn(
-                            'h-10 rounded-lg border px-4 text-sm font-medium transition-colors disabled:opacity-50',
-                            selected
-                              ? 'border-brand bg-success-25 text-brand-700'
-                              : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400',
-                          )}
                         >
-                          {item.name}
-                        </button>
-                      )
-                    })}
-                  </div>
+                          {item.price === null
+                            ? `${item.name} (sem preço de venda)`
+                            : item.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                   {needsVariation && (
                     <p className="text-xs text-gray">
                       Escolha a variação para o preço e o nome do item.

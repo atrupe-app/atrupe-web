@@ -24214,5 +24214,13 @@
   "1b9ed28ccf": {
     "es": "Habla con el soporte por WhatsApp y explica lo que pasó. Atrupe lo analiza y puede liberar el acceso. Si vuelve a ocurrir, el bloqueo será definitivo.",
     "en": "Contact support on WhatsApp and explain what happened. Atrupe will review it and may restore access. If it happens again, the block will be permanent."
+  },
+  "4af3fa0f36": {
+    "es": "Elige la variante",
+    "en": "Choose the variant"
+  },
+  "012e8dfaac": {
+    "es": "{name} (sin precio de venta)",
+    "en": "{name} (no sale price)"
   }
 }
