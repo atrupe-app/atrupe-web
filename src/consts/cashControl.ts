@@ -8,6 +8,18 @@ import {
   LogoAtrupe,
   LogoBancoDoBrasil,
   LogoCaixa,
+  LogoNubank,
+  LogoInter,
+  LogoC6,
+  LogoBtg,
+  LogoSicredi,
+  LogoSicoob,
+  LogoBv,
+  LogoOriginal,
+  LogoBrb,
+  LogoAsaas,
+  LogoStone,
+  LogoArbi,
 } from '@/assets/logos'
 import { BadgeType } from '@/types/coreTypes'
 import type { ComponentType } from 'react'
@@ -32,4 +44,17 @@ export const bankIcons: {
   bancoDoBrasil: LogoBancoDoBrasil,
   caixaEconomicaFederal: LogoCaixa,
   bancoSantanderBrasil: LogoSantander,
+  // As chaves que a API manda (o campo icon do banco)
+  nubank: LogoNubank,
+  bancoInter: LogoInter,
+  c6Bank: LogoC6,
+  btgPactual: LogoBtg,
+  bancoCooperativoSicredi: LogoSicredi,
+  bancoob: LogoSicoob,
+  bancoVotorantim: LogoBv,
+  bancoOriginal: LogoOriginal,
+  brbBancoDeBrasilia: LogoBrb,
+  asaas: LogoAsaas,
+  stonePagamentos: LogoStone,
+  bcoArbi: LogoArbi,
 }

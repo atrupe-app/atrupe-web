@@ -49,6 +49,18 @@ const iconByCode: Record<string, string> = {
   '104': 'caixaEconomicaFederal',
   '237': 'bancoBradesco',
   '341': 'bancoItau',
+  '260': 'nubank',
+  '077': 'bancoInter',
+  '336': 'c6Bank',
+  '208': 'btgPactual',
+  '748': 'bancoCooperativoSicredi',
+  '756': 'bancoob',
+  '655': 'bancoVotorantim',
+  '212': 'bancoOriginal',
+  '070': 'brbBancoDeBrasilia',
+  '545': 'asaas',
+  '197': 'stonePagamentos',
+  '213': 'bcoArbi',
 }
 
 const toRule = (row: Raw): MethodRule => ({

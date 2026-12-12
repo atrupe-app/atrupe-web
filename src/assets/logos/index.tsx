@@ -379,3 +379,45 @@ export function LogoPix({
     </svg>
   )
 }
+
+// Os logos dos bancos que chegaram como imagem (PNG 256×256, fundo
+// transparente, em public/img/bancos): o mesmo contêiner dos outros logos,
+// para herdar o tamanho do ícone
+function bankImageLogo(file: string, name: string) {
+  function LogoBanco({
+    size = 24,
+    title = name,
+    stroke: _stroke,
+    ...props
+  }: LogoProps) {
+    return (
+      <svg
+        role="img"
+        aria-label={title}
+        width={size}
+        height={size}
+        viewBox="0 0 34 34"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        {...props}
+      >
+        <image href={`/img/bancos/${file}.png`} width="34" height="34" />
+      </svg>
+    )
+  }
+  LogoBanco.displayName = `Logo ${name}`
+  return LogoBanco
+}
+
+export const LogoNubank = bankImageLogo('nubank', 'Nubank')
+export const LogoInter = bankImageLogo('inter', 'Banco Inter')
+export const LogoC6 = bankImageLogo('c6', 'C6 Bank')
+export const LogoBtg = bankImageLogo('btg', 'BTG Pactual')
+export const LogoSicredi = bankImageLogo('sicredi', 'Sicredi')
+export const LogoSicoob = bankImageLogo('sicoob', 'Sicoob')
+export const LogoBv = bankImageLogo('bv', 'Banco BV')
+export const LogoOriginal = bankImageLogo('original', 'Banco Original')
+export const LogoBrb = bankImageLogo('brb', 'BRB')
+export const LogoAsaas = bankImageLogo('asaas', 'Asaas')
+export const LogoStone = bankImageLogo('stone', 'Stone')
+export const LogoArbi = bankImageLogo('arbi', 'Banco Arbi')
