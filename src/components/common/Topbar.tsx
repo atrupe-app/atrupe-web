@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 // Icon
-import { IconArrowLeft } from '@tabler/icons-react'
+import { IconArrowLeft, IconShieldCheck } from '@tabler/icons-react'
 import { ICON_SIZE } from '@/components/ui/icon'
 
 // Type
@@ -50,7 +50,7 @@ interface Props {
   // mudar a diagramação, que a faixa do `label` muda (11/11/2026)
   tags?: ReactNode
   supportText?: string
-  classNames?: { title?: string; label?: string }
+  classNames?: { title?: string }
   // Marcação temporária da revisão: 'new' pinta o título de azul,
   // 'todo' de vermelho. Sai junto com src/consts/revisao.ts
   // Contadores das abas ainda carregando: reserva o lugar do número
@@ -89,12 +89,10 @@ export function Topbar({
       <div
         className={cn(
           // A faixa tem a altura dos botões da direita (32 px): o título não
-          // empurra o conteúdo para baixo. Só a faixa com rótulo (bg-brand-200)
-          // mantém os 48 px
-          'flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg lg:flex-nowrap',
-          label ? 'min-h-12' : 'min-h-8',
-          label && 'bg-brand-200 px-6',
-          classNames?.label,
+          // empurra o conteúdo para baixo. O rótulo (Super Admin) é um selo
+          // ao lado do título, no padrão do redesenho, e não uma faixa
+          // colorida (12/12/2026)
+          'flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg lg:flex-nowrap min-h-8',
         )}
       >
         {/* A seta acompanha a primeira linha: no celular o título, o status
@@ -125,6 +123,12 @@ export function Topbar({
               ) : (
                 <Skeleton className="h-8 w-56" />
               )}
+              {label ? (
+                <Badge variant="light" className="shrink-0">
+                  <IconShieldCheck aria-hidden size={ICON_SIZE.sm} />
+                  {label}
+                </Badge>
+              ) : null}
               {badge ? (
                 <Badge
                   status
@@ -150,9 +154,6 @@ export function Topbar({
             primaryCta && !label && 'max-sm:[&>*:last-child]:grow',
           )}
         >
-          {label ? (
-            <p className="font-semibold text-white opacity-60">{label}</p>
-          ) : null}
           {hasHelpContent && !label ? <HelpButton data={helpData} /> : null}
           {secondaryCta || null}
           {primaryCta || null}

@@ -12,11 +12,7 @@ export function metadata() {
 export default function WhatsAppPage() {
   return (
     <div className="space-y-5">
-      <Topbar
-        title="WhatsApp do suporte"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="WhatsApp do suporte" label="Super Admin" />
       <ConectarWhatsApp />
     </div>
   )

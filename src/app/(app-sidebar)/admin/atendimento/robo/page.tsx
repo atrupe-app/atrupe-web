@@ -16,11 +16,7 @@ export default function RoboPage({
 }) {
   return (
     <div className="space-y-5">
-      <Topbar
-        title="Robô de atendimento"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Robô de atendimento" label="Super Admin" />
       <RoboAtendimento
         escopo="plataforma"
         perguntaNova={searchParams?.pergunta}

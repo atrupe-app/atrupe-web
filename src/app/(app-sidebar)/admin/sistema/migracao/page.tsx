@@ -232,11 +232,7 @@ export default function AdminMigracaoPage() {
 
   return (
     <>
-      <Topbar
-        title="Migração do sistema legado"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Migração do sistema legado" label="Super Admin" />
 
       <div className="flex flex-col gap-4 p-4">
         <Card>

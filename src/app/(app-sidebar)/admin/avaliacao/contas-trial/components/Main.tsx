@@ -77,7 +77,6 @@ export function Main({ searchParams }: SearchParamsType) {
         paramName="status"
         countsLoading={isLoading}
         label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
       />
       <div>
         <Card>

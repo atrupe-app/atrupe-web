@@ -125,7 +125,6 @@ export function AccountDetails({ companyId }: { companyId: string }) {
         title={account?.companyName ?? (isLoading ? '' : 'Conta')}
         previousPage="/admin/clientes/gerenciar-contas"
         label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
         primaryCta={
           account ? (
             <TooltipProvider>

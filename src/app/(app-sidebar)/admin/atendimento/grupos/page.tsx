@@ -12,11 +12,7 @@ export function metadata() {
 export default function GruposPage() {
   return (
     <div className="space-y-5">
-      <Topbar
-        title="Grupos da equipe"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Grupos da equipe" label="Super Admin" />
       <GruposEquipe />
     </div>
   )

@@ -15,11 +15,7 @@ export default async function TelaDeEntradaPage() {
 
   return (
     <div className="space-y-5">
-      <Topbar
-        title="Tela de entrada"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Tela de entrada" label="Super Admin" />
       <LoginPanelEditor initial={panel} />
     </div>
   )

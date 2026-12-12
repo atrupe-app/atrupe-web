@@ -12,11 +12,7 @@ export function metadata() {
 export default function SugestoesPage() {
   return (
     <div className="space-y-5">
-      <Topbar
-        title="Sugestões de conhecimento"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Sugestões de conhecimento" label="Super Admin" />
       <SugestoesConhecimento escopo="plataforma" />
     </div>
   )

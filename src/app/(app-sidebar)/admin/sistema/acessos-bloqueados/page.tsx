@@ -23,11 +23,7 @@ export default async function AcessosBloqueadosPage() {
 
   return (
     <div className="space-y-5">
-      <Topbar
-        title="Acessos bloqueados"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Acessos bloqueados" label="Super Admin" />
       <AccessGuardPanel
         blocks={blocks.success ? blocks.data : []}
         signals={signals.success ? signals.data : []}

@@ -113,7 +113,6 @@ export function Main({ searchParams }: SearchParamsType) {
         title="Acessos"
         supportText="Histórico de empresas e usuários"
         label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
         primaryCta={
           <Button
             size="iconMd"

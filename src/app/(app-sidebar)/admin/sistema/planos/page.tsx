@@ -38,7 +38,6 @@ export default function AdminPlansPage({
       <Topbar
         title="Planos"
         label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
         tabs={TABS}
         activeTab={tab}
         paramName="aba"

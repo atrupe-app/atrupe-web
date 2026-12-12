@@ -280,11 +280,7 @@ export default function AdminCouponsPage() {
 
   return (
     <div className="space-y-5">
-      <Topbar
-        title="Cupons de Desconto"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Cupons de Desconto" label="Super Admin" />
 
       <div className="flex justify-between items-center gap-4 flex-wrap">
         <div className="flex items-center gap-2 max-w-sm w-full bg-white rounded-lg border border-gray-200 px-3 py-1.5">

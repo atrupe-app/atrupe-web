@@ -27,11 +27,7 @@ export default async function RegistroPage({
 
   return (
     <div className="space-y-5">
-      <Topbar
-        title="Registro do Super Admin"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Registro do Super Admin" label="Super Admin" />
       <AuditPanel
         page={audit.success ? audit.data : null}
         users={users.success ? users.data : []}

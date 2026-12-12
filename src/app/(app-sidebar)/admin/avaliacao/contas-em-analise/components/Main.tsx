@@ -79,7 +79,6 @@ export function Main({ status }: { status: string }) {
         tabs={tabs}
         activeTab={status}
         paramName="status"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
         secondaryCta={
           <Button
             variant="neutralLight"

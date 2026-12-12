@@ -15,11 +15,7 @@ export function metadata() {
 export default function AtendimentoPage() {
   return (
     <div className="space-y-5">
-      <Topbar
-        title="Atendimento no WhatsApp"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Atendimento no WhatsApp" label="Super Admin" />
       <Card title="Painel da equipe">
         <Stack>
           <Text>

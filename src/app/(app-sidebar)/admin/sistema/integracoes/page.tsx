@@ -21,11 +21,7 @@ export default async function IntegracoesPage() {
 
   return (
     <div className="space-y-5">
-      <Topbar
-        title="Integrações do Sistema"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Integrações do Sistema" label="Super Admin" />
       <div className="space-y-5">
         <AiAccessForm initialEnabled={aiAccessEnabled} />
         <AiUsageCard />

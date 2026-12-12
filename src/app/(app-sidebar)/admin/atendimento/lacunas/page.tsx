@@ -10,11 +10,7 @@ export function metadata() {
 export default function LacunasPage() {
   return (
     <div className="space-y-5">
-      <Topbar
-        title="O que o robô não soube"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="O que o robô não soube" label="Super Admin" />
       <Lacunas />
     </div>
   )

@@ -19,11 +19,7 @@ export default async function FiscalPage() {
 
   return (
     <div className="space-y-5">
-      <Topbar
-        title="Parâmetros Fiscais"
-        label="Super Admin"
-        classNames={{ title: 'text-white', label: 'bg-[#FF4201]' }}
-      />
+      <Topbar title="Parâmetros Fiscais" label="Super Admin" />
       <div className="space-y-5">
         {res.success ? (
           <IcmsAliquotasForm initialData={aliquotas} />
