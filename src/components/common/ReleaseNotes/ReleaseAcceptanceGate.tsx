@@ -13,8 +13,8 @@
 // nova" (pedido do usuário em 03/12/2026).
 //
 // No beta a caixa é obrigatória (pedido do usuário em 11/12/2026): quem já
-// usava o Atrupe aceita a atualização, e a conta nova assina o contrato
-// inteiro. Ela não fecha; quem não quer agora sai.
+// usava o Atrupe aceita a atualização. Ela não fecha; quem não quer agora
+// sai. A conta nova já nasce atualizada e não recebe caixa nenhuma (12/12).
 
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
@@ -92,8 +92,7 @@ export function ReleaseAcceptanceGate() {
 
   if (!pending) return null
 
-  const fullContract = !!pending.fullContract
-  const mandatory = IS_BETA_APP || fullContract
+  const mandatory = IS_BETA_APP
   const closed = closedId === pending.id || closedNow(pending.id)
   if (closed && !mandatory) return null
 
@@ -139,11 +138,14 @@ export function ReleaseAcceptanceGate() {
         'Aceite registrado. A entrada no beta não foi concluída agora: fale com o suporte para concluir.',
       )
     } else {
-      toast.success(fullContract ? 'Contrato assinado' : 'Atualização aceita')
+      toast.success('Atualização aceita')
     }
     queryClient.setQueryData(RELEASE_PENDING_KEY, null)
     queryClient.invalidateQueries({ queryKey: RELEASE_SUMMARY_KEY })
     queryClient.invalidateQueries({ queryKey: RELEASE_LIST_KEY })
+    // O contrato aceito e o histórico da Assinatura passam a mostrar o aceite
+    queryClient.invalidateQueries({ queryKey: ['accepted-contract'] })
+    queryClient.invalidateQueries({ queryKey: ['contract-history'] })
   }
 
   return (
@@ -170,17 +172,8 @@ export function ReleaseAcceptanceGate() {
               </button>
             )}
             <p className="type-eyebrow mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-white">
-              {fullContract ? (
-                <>
-                  <IconFileText size={ICON_SIZE.sm} aria-hidden />
-                  Contrato
-                </>
-              ) : (
-                <>
-                  <IconRocket size={ICON_SIZE.sm} aria-hidden />
-                  Novidades do Atrupe
-                </>
-              )}
+              <IconRocket size={ICON_SIZE.sm} aria-hidden />
+              Novidades do Atrupe
             </p>
             <DialogTitle className="text-2xl font-semibold leading-tight text-white">
               {pending.title}
@@ -188,16 +181,14 @@ export function ReleaseAcceptanceGate() {
             <DialogDescription className="mt-2 max-w-[60ch] text-base text-white">
               {pending.summary}
             </DialogDescription>
-            {!fullContract && (
-              <p className="mt-3 text-sm text-white">
-                {[
-                  pending.version,
-                  formatToLocaleDate(pending.publishedAt ?? undefined),
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </p>
-            )}
+            <p className="mt-3 text-sm text-white">
+              {[
+                pending.version,
+                formatToLocaleDate(pending.publishedAt ?? undefined),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
           </DialogHeader>
 
           <DialogBody className="min-h-0 flex-1 space-y-6 overflow-y-auto px-8 py-6">
@@ -258,20 +249,7 @@ export function ReleaseAcceptanceGate() {
               </p>
             )}
 
-            {contract && fullContract && (
-              <section className="space-y-3">
-                <h3 className="text-base font-semibold text-gray-900">
-                  {contract.name}
-                </h3>
-                <div
-                  className="prose prose-sm max-w-none text-gray-700"
-                  // O texto vem do banco da Atrupe, gravado pela migração
-                  dangerouslySetInnerHTML={{ __html: contract.html }}
-                />
-              </section>
-            )}
-
-            {contract && !fullContract && (
+            {contract && (
               <section className="space-y-2 border-t border-gray-200 pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-700">
@@ -309,15 +287,13 @@ export function ReleaseAcceptanceGate() {
                 className="mt-0.5"
               />
               <span>
-                {contract && fullContract
-                  ? `Li e assino, em nome da empresa, o ${contract.name}.`
-                  : entersBeta
-                    ? contract
-                      ? `Estou de acordo, em nome da empresa, com a entrada no beta e com o ${contract.name}.`
-                      : 'Estou de acordo, em nome da empresa, com a entrada no beta.'
-                    : contract
-                      ? `Estou de acordo, em nome da empresa, com esta atualização e com o ${contract.name}.`
-                      : 'Estou de acordo, em nome da empresa, com esta atualização.'}
+                {entersBeta
+                  ? contract
+                    ? `Estou de acordo, em nome da empresa, com a entrada no beta e com o ${contract.name}.`
+                    : 'Estou de acordo, em nome da empresa, com a entrada no beta.'
+                  : contract
+                    ? `Estou de acordo, em nome da empresa, com esta atualização e com o ${contract.name}.`
+                    : 'Estou de acordo, em nome da empresa, com esta atualização.'}
               </span>
             </label>
             <div className="flex shrink-0 items-center justify-end gap-3">
@@ -337,11 +313,9 @@ export function ReleaseAcceptanceGate() {
                 isLoading={saving}
                 onClick={accept}
               >
-                {fullContract
-                  ? 'Assinar contrato'
-                  : entersBeta
-                    ? 'Aceitar e entrar no beta'
-                    : 'Aceitar atualização'}
+                {entersBeta
+                  ? 'Aceitar e entrar no beta'
+                  : 'Aceitar atualização'}
               </Button>
             </div>
           </div>

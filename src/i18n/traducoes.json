@@ -27,6 +27,10 @@
     "es": "Error al crear el grupo",
     "en": "Error creating the group"
   },
+  "2644044200": {
+    "es": "Cada aceptación queda registrada: la del primer contrato y la de cada actualización.",
+    "en": "Every acceptance is recorded: the first contract's and each update's."
+  },
   "2681545360": {
     "es": "El sector del material",
     "en": "The material's department"
@@ -23951,12 +23955,80 @@
     "es": "El acceso directo a la beta caducó. Ingrese con su correo electrónico y contraseña.",
     "en": "Direct access to the beta has expired. Sign in with your email and password."
   },
-  "db659fe2f9": {
-    "es": "He leído y firmo, en nombre de la empresa, el {name}.",
-    "en": "I have read and sign, on behalf of the company, the {name}."
+  "9c973f5f48": {
+    "es": "Historial del contrato",
+    "en": "Contract history"
   },
-  "f300bd9a10": {
-    "es": "Firmar contrato",
-    "en": "Sign contract"
+  "b2c559df10": {
+    "es": "Primer contrato",
+    "en": "First contract"
+  },
+  "2ba1fe2571": {
+    "es": "Cliente del sistema anterior: el primer contrato se aceptó allí, antes de que las aceptaciones se registraran en este sistema.",
+    "en": "Customer from the previous system: the first contract was accepted there, before acceptances were recorded in this system."
+  },
+  "c288952270": {
+    "es": "La aceptación del primer contrato es anterior al registro de las aceptaciones en este sistema.",
+    "en": "The first contract was accepted before acceptances were recorded in this system."
+  },
+  "75bcd332e2": {
+    "es": "Suscripción en este sistema desde {subscriptionSince}.",
+    "en": "Subscription in this system since {subscriptionSince}."
+  },
+  "8d209b8cf1": {
+    "es": "Ninguna aceptación de contrato registrada.",
+    "en": "No contract acceptance recorded."
+  },
+  "c378a2a826": {
+    "es": "versión {label}",
+    "en": "version {label}"
+  },
+  "74d3fb309d": {
+    "es": "Vigente",
+    "en": "In force"
+  },
+  "8114d4acd0": {
+    "es": "Aceptado el {at}",
+    "en": "Accepted on {at}"
+  },
+  "7ab8655de0": {
+    "es": "En la actualización “{title}”.",
+    "en": "In the update “{title}”."
+  },
+  "1f6d9faa01": {
+    "es": "Con la aceptación, la empresa pasó a la beta.",
+    "en": "With the acceptance, the company moved to the beta."
+  },
+  "dd1165abcb": {
+    "es": "Registro anterior al 22/09/2026: guarda quién aceptó, cuándo y desde dónde.",
+    "en": "Record from before September 22, 2026: it keeps who accepted, when and from where."
+  },
+  "912fa7c48d": {
+    "es": "IP: {ipAddress}",
+    "en": "IP: {ipAddress}"
+  },
+  "ac59810bd6": {
+    "es": "Navegador: {userAgent}",
+    "en": "Browser: {userAgent}"
+  },
+  "e4339e6cab": {
+    "es": "Resumen del texto aceptado (SHA-256): {termsSha256}",
+    "en": "Accepted text digest (SHA-256): {termsSha256}"
+  },
+  "7f48bdde02": {
+    "es": "{entry}, versión {label}",
+    "en": "{entry}, version {label}"
+  },
+  "1f82e9ae64": {
+    "es": "No fue posible abrir el texto de esta versión ahora.",
+    "en": "We couldn't open the text of this version right now."
+  },
+  "b7b10fefe1": {
+    "es": "IP de aceptación: {ipAddress}",
+    "en": "Acceptance IP: {ipAddress}"
+  },
+  "0e8c0c90f5": {
+    "es": "Aceptar actualización",
+    "en": "Accept update"
   }
 }

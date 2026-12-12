@@ -10,13 +10,16 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getItem } from '@/actions/_cruds'
+import { fetchContractHistory } from '@/actions/contractHistory'
+import { ContractHistoryList } from '@/components/common/ContractHistory'
 
 import { ContractModal } from './ContractModal'
 import { contractorDocumentLabel, type AcceptedContract } from './contract'
 
 /**
  * O contrato da assinatura à vista na página, e não só num ícone do topo: a
- * versão aceita, quando e por quem, e em nome de quem.
+ * versão aceita, quando e por quem, e em nome de quem. Abaixo, o histórico
+ * (12/12/2026): o aceite do primeiro contrato e o de cada atualização.
  */
 export function ContractSection() {
   const [open, setOpen] = useState(false)
@@ -26,6 +29,15 @@ export function ContractSection() {
       const response = await getItem({ route: '/contract/accepted' })
       if (!response.success) throw new Error(response.message)
       return response.data as AcceptedContract
+    },
+    retry: false,
+  })
+  const { data: history } = useQuery({
+    queryKey: ['contract-history'],
+    queryFn: async () => {
+      const response = await fetchContractHistory()
+      if (!response.success) throw new Error(response.message)
+      return response.data
     },
     retry: false,
   })
@@ -99,6 +111,20 @@ export function ContractSection() {
               Ver contrato
             </Button>
           </div>
+        )}
+        {history && (
+          <section className="mt-6 space-y-3 border-t border-gray-200 pt-5">
+            <div className="space-y-1">
+              <h3 className="text-sm font-semibold text-gray-900">
+                Histórico do contrato
+              </h3>
+              <p className="text-sm text-gray-600">
+                Cada aceite fica registrado: o do primeiro contrato e o de cada
+                atualização.
+              </p>
+            </div>
+            <ContractHistoryList history={history} />
+          </section>
         )}
       </CardContent>
       {data && (
