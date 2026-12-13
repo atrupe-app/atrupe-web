@@ -339,6 +339,7 @@ export function Conciliation() {
                     {view.credit.payingAccount
                       ? ` A fatura é paga pela conta ${view.credit.payingAccount.name}: a linha do pagamento é uma transferência dela para o cartão.`
                       : ' Informe a conta que paga a fatura no cadastro do cartão.'}
+                    {` No fluxo financeiro por data de pagamento, as compras desta fatura contam no vencimento, ${brDate(invoice.dueDate)}.`}
                   </p>
                 </div>
               ) : (

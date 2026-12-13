@@ -24346,5 +24346,9 @@
   "c8be2d56fc": {
     "es": "Suele ser parte del documento del titular, como informa el banco.",
     "en": "It is usually part of the holder's tax ID, as the bank informs."
+  },
+  "128409bc07": {
+    "es": "En el flujo financiero por fecha de pago, las compras de este resumen cuentan en el vencimiento, {dueDate}.",
+    "en": "In the financial flow by payment date, the purchases on this statement count on the due date, {dueDate}."
   }
 }
