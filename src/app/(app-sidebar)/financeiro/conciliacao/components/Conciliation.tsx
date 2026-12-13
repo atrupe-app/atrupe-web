@@ -207,9 +207,12 @@ export function Conciliation() {
   const systemOnly = Array.isArray(view?.systemOnly) ? view.systemOnly : []
   const pending = lines.filter((line) => line.status === 'UNMATCHED').length
   const suggested = lines.filter((line) => line.status === 'SUGGESTED').length
-  // As linhas que sobraram e já têm a categoria lembrada (CX-7)
+  // As linhas que sobraram e já têm a categoria ou a transferência
+  // lembrada (CX-7)
   const remembered = lines.filter(
-    (line) => line.status === 'UNMATCHED' && !!line.suggestedCategory,
+    (line) =>
+      line.status === 'UNMATCHED' &&
+      (!!line.suggestedCategory || !!line.suggestedTransfer),
   )
   const [creatingRemembered, setCreatingRemembered] = useState(false)
   const createRemembered = async () => {
@@ -360,7 +363,7 @@ export function Conciliation() {
               <CardHeader className="flex flex-row items-center justify-between gap-3">
                 <CardTitle>{isCredit ? 'Fatura' : 'Extrato'}</CardTitle>
                 <div className="flex flex-wrap justify-end gap-2">
-                  {/* Lançar de uma vez as que têm a categoria lembrada (CX-7) */}
+                  {/* Lançar de uma vez as lembradas: categoria ou transferência (CX-7) */}
                   {remembered.length > 1 && (
                     <PermissionGate
                       permissions={['financial:cash_control:edit']}
@@ -372,7 +375,7 @@ export function Conciliation() {
                         isLoading={creatingRemembered}
                         onClick={createRemembered}
                       >
-                        Lançar as {remembered.length} com categoria lembrada
+                        Lançar as {remembered.length} lembradas
                       </Button>
                     </PermissionGate>
                   )}
@@ -437,6 +440,14 @@ export function Conciliation() {
                               <p className="text-sm text-gray">
                                 Categoria lembrada:{' '}
                                 {line.suggestedCategory.name}
+                              </p>
+                            )}
+                          {line.status === 'UNMATCHED' &&
+                            !line.suggestedCategory &&
+                            line.suggestedTransfer && (
+                              <p className="text-sm text-gray">
+                                Transferência lembrada: conta{' '}
+                                {line.suggestedTransfer.name}
                               </p>
                             )}
                         </TableCell>
@@ -643,7 +654,11 @@ export function Conciliation() {
         <TransferLineDialog
           line={dialog?.kind === 'transfer' ? dialog.line : undefined}
           accounts={otherAccounts}
-          preferredId={view?.credit?.payingAccount?.id}
+          preferredId={
+            (dialog?.kind === 'transfer'
+              ? dialog.line.suggestedTransfer?.accountId
+              : null) ?? view?.credit?.payingAccount?.id
+          }
           onDone={refresh}
           onOpenChange={() => setDialog(undefined)}
         />

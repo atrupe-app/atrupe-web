@@ -24350,5 +24350,13 @@
   "128409bc07": {
     "es": "En el flujo financiero por fecha de pago, las compras de este resumen cuentan en el vencimiento, {dueDate}.",
     "en": "In the financial flow by payment date, the purchases on this statement count on the due date, {dueDate}."
+  },
+  "689a20261b": {
+    "es": "Registrar las {valor} recordadas",
+    "en": "Post the {valor} remembered"
+  },
+  "4875f3939e": {
+    "es": "Transferencia recordada: cuenta {name}",
+    "en": "Remembered transfer: account {name}"
   }
 }

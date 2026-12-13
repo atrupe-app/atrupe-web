@@ -44,6 +44,9 @@ export type StatementLine = {
     categoryId: string
     name: string
   } | null
+  // A outra conta da transferência: a que a empresa já usou com o mesmo
+  // texto, ou a conta que paga a fatura, na linha de pagamento do cartão
+  suggestedTransfer?: { accountId: string; name: string } | null
 }
 
 /** A fatura do cartão de crédito importada (CX-7): o que o banco imprime. */
@@ -133,14 +136,15 @@ export const importStatement = async (formData: FormData) => {
   }
 }
 
-// Lança de uma vez as linhas que já têm a categoria lembrada (CX-7)
+// Lança de uma vez as linhas que já têm a categoria ou a transferência
+// lembrada (CX-7)
 export const createSuggestedLines = async (
   bankAccountId: string,
   lineIds: string[],
 ) => {
   if (!lineIds.length) {
     return fail(
-      'Nenhuma linha com categoria lembrada na tela',
+      'Nenhuma linha lembrada na tela',
       null as { created: number } | null,
     )
   }
@@ -152,12 +156,15 @@ export const createSuggestedLines = async (
     return fail(res.message, null as { created: number } | null)
   }
   const failed = Array.isArray(res.data?.failed) ? res.data.failed.length : 0
+  // As lançadas com a categoria e as que viraram transferência
+  const done =
+    Number(res.data?.created ?? 0) + Number(res.data?.transferred ?? 0)
   return {
     success: true,
-    data: { created: res.data?.created as number },
+    data: { created: done },
     message: failed
-      ? `${res.data?.created} lançadas; ${failed} ficaram para lançar à mão`
-      : `${res.data?.created} linhas lançadas`,
+      ? `${done} lançadas; ${failed} ficaram para lançar à mão`
+      : `${done} linhas lançadas`,
   }
 }
 
