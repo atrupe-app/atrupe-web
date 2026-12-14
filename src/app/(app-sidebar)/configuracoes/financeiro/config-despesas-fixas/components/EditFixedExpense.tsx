@@ -232,12 +232,23 @@ function NewFixedExpenseModal({
                       width="flex-[1_0_300px]"
                       natureId={watch('categoryId')}
                     />
-                    <FormSelect<FixedExpensesFormType>
-                      name="recurringType"
-                      label="Se repete"
-                      width="flex-[1_0_300px]"
-                      options={recurringTypeOptions}
-                    />
+                    {/* Só mensal: o lançamento das despesas fixas usa o dia do
+                        vencimento dentro de um mês de referência e não consulta a
+                        periodicidade, então oferecer outras seria prometer um
+                        comportamento que o sistema não executa. */}
+                    <div className="flex-[1_0_300px]">
+                      <FormSelect<FixedExpensesFormType>
+                        name="recurringType"
+                        label="Se repete"
+                        width="w-full"
+                        options={recurringTypeOptions}
+                        disabled
+                      />
+                      <p className="text-xs text-gray mt-1">
+                        Despesa fixa é lançada mensalmente. Outras
+                        periodicidades ainda não estão disponíveis.
+                      </p>
+                    </div>
                     <FormInput
                       name="dueDay"
                       label="Dia do vencimento"
