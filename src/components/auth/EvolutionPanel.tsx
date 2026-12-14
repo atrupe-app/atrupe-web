@@ -46,9 +46,11 @@ export function EvolutionPanel() {
         src={foto}
         alt=""
         priority
-        sizes="650px"
+        sizes="730px"
         quality={90}
-        className="absolute right-0 top-0 -z-10 h-full w-auto max-w-none [mask-image:linear-gradient(to_right,transparent,#000_72px)]"
+        // A foto um pouco maior que o painel (13/12/2026): presa embaixo e à
+        // direita, ela cresce para cima e para a esquerda
+        className="absolute bottom-0 right-0 -z-10 h-[112%] w-auto max-w-none [mask-image:linear-gradient(to_right,transparent,#000_72px)]"
       />
       <div className="flex flex-col gap-4 px-16 pt-24">
         <Eyebrow />
