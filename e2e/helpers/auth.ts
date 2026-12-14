@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { useAutomationKey } from './automation-key'
 
 /**
  * Logs in as a given user by navigating to /login and submitting credentials.
@@ -9,6 +10,7 @@ export async function loginAs(
   email: string,
   password: string,
 ): Promise<void> {
+  await useAutomationKey(page)
   await page.goto('/login')
 
   // Fill in credentials. A senha pelo rótulo exato: o olho do campo se

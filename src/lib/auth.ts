@@ -7,6 +7,7 @@ import { parseCompanyTheme, type CompanyTheme } from '@/lib/theme/types'
 import type { BillingSituation } from '@/types/checkout'
 import { type Channel, channelFromCode } from '@/config/channels'
 import { clientSignatureHeaders } from '@/lib/client-signature'
+import { chaveDeAutomacaoOk } from '@/lib/chave-de-automacao.server'
 
 /**
  * Login de quem transferiu o ambiente. O código chega à tela de login no
@@ -199,6 +200,8 @@ export const {
         // A verificação contra robôs e o navigator.webdriver do navegador.
         turnstileToken: {},
         automation: {},
+        // A chave de acesso para automação, no lugar da verificação.
+        automationKey: {},
         // O ingresso de quem vem do endereço de sempre (/entrar-no-beta).
         ticket: {},
       },
@@ -216,8 +219,22 @@ export const {
         const ticket =
           typeof credentials.ticket === 'string' ? credentials.ticket : ''
 
+        // Com a chave de acesso para automação (os nossos testes e o acesso
+        // ao Super Admin por programa), a conta da lista entra sem a
+        // verificação contra robôs. A senha continua obrigatória.
+        const byKey = chaveDeAutomacaoOk(
+          credentials.automationKey,
+          credentials.username,
+        )
+        if (byKey) {
+          console.warn(
+            `[auth] login com a chave de automação: ${String(credentials.username)}`,
+          )
+        }
+
         if (
           !ticket &&
+          !byKey &&
           !(await turnstileOk(credentials.turnstileToken, userIp))
         ) {
           throw new TurnstileFailed()

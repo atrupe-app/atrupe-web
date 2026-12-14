@@ -43,6 +43,25 @@ export function navegadorAutomatizado(): boolean {
   }
 }
 
+/** Onde o programa que entra com a chave de acesso para automação a deixa. */
+export const CHAVE_DE_AUTOMACAO_STORAGE = 'atrupe:chave-de-automacao'
+
+/**
+ * A chave de acesso para automação que o programa deixou no navegador antes
+ * de abrir o login (os nossos testes e o acesso ao Super Admin por programa).
+ * Quem confere a chave é o servidor (`lib/chave-de-automacao.server.ts`):
+ * aqui ela só libera o botão e vai junto do login.
+ */
+export function chaveDeAutomacao(): string {
+  try {
+    return typeof window === 'undefined'
+      ? ''
+      : (window.localStorage.getItem(CHAVE_DE_AUTOMACAO_STORAGE) ?? '')
+  } catch {
+    return ''
+  }
+}
+
 /**
  * A verificação contra robôs (Cloudflare Turnstile). Quase sempre resolve
  * sozinha; quando desconfia, pede um clique. O token vale uma vez: depois de
