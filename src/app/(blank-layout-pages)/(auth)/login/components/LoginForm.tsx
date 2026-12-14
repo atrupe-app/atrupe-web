@@ -14,6 +14,7 @@ import { FormInput } from '@/components/common/form/FormInput'
 import { FormCheckbox } from '@/components/common/form/FormCheckbox'
 import {
   Turnstile,
+  chaveDeAutomacao,
   navegadorAutomatizado,
   turnstileEnabled,
 } from '@/components/seguranca/Turnstile'
@@ -45,6 +46,10 @@ export function LoginForm() {
   // O token do Turnstile vale um envio; a `key` nova gera outro.
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const [turnstileKey, setTurnstileKey] = useState(0)
+  // A chave de acesso para automação (nossos testes e o Super Admin por
+  // programa) libera o botão sem a verificação; o servidor é quem a confere.
+  const [automationKey, setAutomationKey] = useState('')
+  useEffect(() => setAutomationKey(chaveDeAutomacao()), [])
 
   const router = useRouter()
 
@@ -111,6 +116,7 @@ export function LoginForm() {
       password: formValues.password,
       remember: formValues.remember ? 'true' : 'false',
       turnstileToken: turnstileToken ?? '',
+      automationKey: chaveDeAutomacao(),
       automation: navegadorAutomatizado() ? '1' : '',
       redirect: false,
     })
@@ -245,7 +251,7 @@ export function LoginForm() {
               className="mt-2 w-full [&>svg]:ml-0"
               RightIcon={IconArrowRight}
               isLoading={isLoading || isSubmitting}
-              disabled={turnstileEnabled() && !turnstileToken}
+              disabled={turnstileEnabled() && !turnstileToken && !automationKey}
             >
               Entrar
             </Button>

@@ -5,6 +5,7 @@ import Credentials from 'next-auth/providers/credentials'
 import { UAParser } from 'ua-parser-js'
 import type { BillingSituation } from '@/types/checkout'
 import { type Channel, channelFromCode } from '@/config/channels'
+import { chaveDeAutomacaoOk } from '@/lib/chave-de-automacao.server'
 
 /**
  * Login de quem transferiu o ambiente. O código chega à tela de login no
@@ -184,6 +185,8 @@ export const {
         // A verificação contra robôs e o navigator.webdriver do navegador.
         turnstileToken: {},
         automation: {},
+        // A chave de acesso para automação, no lugar da verificação.
+        automationKey: {},
       },
       authorize: async (credentials, request) => {
         const headers = request.headers
@@ -193,7 +196,23 @@ export const {
           (headers.get('x-forwarded-for') ?? '').split(',')[0].trim() ||
           ''
 
-        if (!(await turnstileOk(credentials.turnstileToken, userIp))) {
+        // Com a chave de acesso para automação (os nossos testes e o acesso
+        // ao Super Admin por programa), a conta da lista entra sem a
+        // verificação contra robôs. A senha continua obrigatória.
+        const byKey = chaveDeAutomacaoOk(
+          credentials.automationKey,
+          credentials.username,
+        )
+        if (byKey) {
+          console.warn(
+            `[auth] login com a chave de automação: ${String(credentials.username)}`,
+          )
+        }
+
+        if (
+          !byKey &&
+          !(await turnstileOk(credentials.turnstileToken, userIp))
+        ) {
           throw new TurnstileFailed()
         }
 
