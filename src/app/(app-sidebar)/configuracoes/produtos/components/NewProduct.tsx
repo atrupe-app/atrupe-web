@@ -616,7 +616,20 @@ function NewProductModal({
         if (pendingVariations.length) {
           const res = await saveProductVariations({
             productId: savedId,
-            variations: pendingVariations,
+            // O papel e as cores escolhidos antes de o produto existir vão
+            // junto (13/12/2026): antes ficavam só na tela
+            variations: pendingVariations.map((row) => {
+              const print = row as {
+                paper?: { id: string } | null
+                colors?: string | null
+              }
+              return {
+                name: row.name,
+                unitPrice: row.unitPrice,
+                ...(print.paper ? { paperId: print.paper.id } : {}),
+                ...(print.colors ? { colors: print.colors } : {}),
+              }
+            }),
           })
           if (!res.success)
             toast.error(`Variações não gravadas: ${res.message}`)

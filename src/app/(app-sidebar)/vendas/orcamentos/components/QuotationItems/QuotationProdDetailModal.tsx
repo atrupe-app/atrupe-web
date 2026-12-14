@@ -80,6 +80,10 @@ import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { SaleCompositionFields } from './SaleCompositionFields'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { PrintCountPanel } from './PrintCountPanel'
+import {
+  PaperColorsPicker,
+  pickableByPaperAndColors,
+} from './PaperColorsPicker'
 import { RentalPeriodPanel, type RentalChange } from './RentalPeriodPanel'
 import { OffsetPlanPanel, type OffsetSpec } from './OffsetPlanPanel'
 import type { PrintSpec } from '@/actions/print'
@@ -799,7 +803,15 @@ export function QuotationProdDetailModal({
                   {/* Variação numa caixa de escolha, como a unidade comercial
                       (12/12/2026): o produto pode ter muitas, e os botões
                       lado a lado tomavam a tela */}
-                  {variations.length > 0 && (
+                  {pickableByPaperAndColors(variations) ? (
+                    // O impresso com papel e cores em todas as variações:
+                    // duas caixas, em vez de uma lista comprida (13/12/2026)
+                    <PaperColorsPicker
+                      variations={variations}
+                      variationId={variationId}
+                      onChoose={chooseVariation}
+                    />
+                  ) : variations.length > 0 ? (
                     <div className="w-full space-y-1.5">
                       <label
                         htmlFor="item-variation"
@@ -828,7 +840,7 @@ export function QuotationProdDetailModal({
                         </p>
                       )}
                     </div>
-                  )}
+                  ) : null}
                   {items?.fields?.length === 1 && (
                     <UnitOfMeasureField
                       name="items.0.unitKind"
@@ -1146,6 +1158,12 @@ export function QuotationProdDetailModal({
                       width={Number(watch('items.0.width') || 0)}
                       height={Number(watch('items.0.height') || 0)}
                       quantity={itemQuantity}
+                      bleedMm={
+                        (printSpec !== undefined
+                          ? printSpec
+                          : (savedPrintSpec as PrintSpec | null | undefined)
+                        )?.bleedMm ?? null
+                      }
                       initialSpec={
                         editMode
                           ? ((data?.printSpec as Partial<OffsetSpec>) ?? null)

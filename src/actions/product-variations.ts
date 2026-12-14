@@ -20,6 +20,8 @@ export type ProductVariationItem = {
   hasOwnTiers?: boolean
   // O papel da variação (GR-0): a contagem de folhas lê a folha dele
   paper?: { id: string; name: string } | null
+  // As cores de impressão (13/12/2026): "4x0", "4x1", "4x4", "1x0" ou "1x1"
+  colors?: string | null
 }
 
 type ApiVariation = Omit<ProductVariationItem, 'unitPrice'> & {
@@ -64,18 +66,23 @@ export const saveProductVariations = async ({
     unitPrice: number | null
     // Indefinido = não mexe; nulo = sem papel
     paperId?: string | null
+    // Indefinido = não mexe; nulo = sem cores
+    colors?: string | null
   }[]
 }) => {
   const res = await putItemNew({
     route: `/product/${productId}/variation`,
     // Só os campos que a API aceita: a linha da tela traz mais
     data: {
-      variations: variations.map(({ id, name, unitPrice, paperId }) => ({
-        ...(id ? { id } : {}),
-        name,
-        unitPrice,
-        ...(paperId !== undefined ? { paperId } : {}),
-      })),
+      variations: variations.map(
+        ({ id, name, unitPrice, paperId, colors }) => ({
+          ...(id ? { id } : {}),
+          name,
+          unitPrice,
+          ...(paperId !== undefined ? { paperId } : {}),
+          ...(colors !== undefined ? { colors } : {}),
+        }),
+      ),
     },
   })
   if (!res.success) {

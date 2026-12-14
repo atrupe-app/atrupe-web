@@ -32,6 +32,8 @@ interface Props {
   width: number
   height: number
   quantity: number
+  // A sangria por lado ajustada neste item; sem ela, vale a do produto
+  bleedMm?: number | null
   initialSpec?: Partial<OffsetSpec> | null
   onChange: (spec: OffsetSpec) => void
   // O preço sugerido da máquina escolhida entra sozinho no item (Maicol,
@@ -96,6 +98,7 @@ export function OffsetPlanPanel({
   width,
   height,
   quantity,
+  bleedMm,
   initialSpec,
   onChange,
   onSuggestedPrice,
@@ -129,8 +132,10 @@ export function OffsetPlanPanel({
         frontColors: front,
         backColors: back,
         workAndTurn: turn,
+        // A sangria ajustada só neste item vale também no preço (13/12/2026)
+        ...(typeof bleedMm === 'number' ? { bleedMm } : {}),
       }),
-      [variationId, width, height, quantity, front, back, turn],
+      [variationId, width, height, quantity, front, back, turn, bleedMm],
     ),
     400,
   )

@@ -24386,5 +24386,61 @@
   "5b3d663765": {
     "es": "Pagar el resumen",
     "en": "Pay the statement"
+  },
+  "e974baacb5": {
+    "es": "Sin colores",
+    "en": "No colors"
+  },
+  "9e1616ce02": {
+    "es": "Generar por papel y colores",
+    "en": "Generate by paper and colors"
+  },
+  "5191294229": {
+    "es": "Generar variaciones por papel y colores",
+    "en": "Generate variations by paper and colors"
+  },
+  "9b43297c1f": {
+    "es": "Marque los papeles y los colores en que se vende este producto. Cada combinación se convierte en una variación, y después usted escribe el precio de cada una.",
+    "en": "Check the papers and colors this product is sold in. Each combination becomes a variation, and then you type the price of each one."
+  },
+  "016b9c6402": {
+    "es": "Registre los papeles en Registros › Papeles.",
+    "en": "Register the papers in Records › Papers."
+  },
+  "37ac2f06b2": {
+    "es": "Generar 1 variación",
+    "en": "Generate 1 variation"
+  },
+  "6245b72f25": {
+    "es": "Generar {valor} variaciones",
+    "en": "Generate {valor} variations"
+  },
+  "792cbf62a0": {
+    "es": "4x0 · color en el frente",
+    "en": "4x0 · color on the front"
+  },
+  "a8e3be21c3": {
+    "es": "4x1 · color en el frente, negro en el dorso",
+    "en": "4x1 · color on the front, black on the back"
+  },
+  "1bbacf7c91": {
+    "es": "4x4 · color en frente y dorso",
+    "en": "4x4 · color on both sides"
+  },
+  "68c36a0410": {
+    "es": "1x0 · negro en el frente",
+    "en": "1x0 · black on the front"
+  },
+  "8e5ee10395": {
+    "es": "1x1 · negro en frente y dorso",
+    "en": "1x1 · black on both sides"
+  },
+  "340aeff11c": {
+    "es": "Elija los colores",
+    "en": "Choose the colors"
+  },
+  "39f999bf2b": {
+    "es": "Elija el papel y los colores para el precio y el nombre del ítem.",
+    "en": "Choose the paper and the colors for the item price and name."
   }
 }

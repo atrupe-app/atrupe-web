@@ -34,6 +34,8 @@ import { unitSymbol } from '../[id]/composicao/assembly'
 
 // Components
 import { ProductPriceTiers } from './ProductPriceTiers'
+import { VariationsGenerator } from './VariationsGenerator'
+import { PRINT_COLORS } from '@/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/PaperColorsPicker'
 
 // Actions
 import {
@@ -56,9 +58,11 @@ type Row = {
   unitPrice: number | null
   hasOwnTiers?: boolean
   paper?: { id: string; name: string } | null
+  colors?: string | null
 }
 
 const NO_PAPER = 'none'
+const NO_COLORS = 'none'
 
 interface Props {
   // Nulo no cadastro novo: as linhas ficam na tela e são gravadas depois que
@@ -119,12 +123,15 @@ export function ProductVariations({
     }
     const res = await saveProductVariations({
       productId,
-      variations: next.map(({ id, name, unitPrice, paper }) => ({
+      variations: next.map(({ id, name, unitPrice, paper, colors }) => ({
         id,
         name,
         unitPrice,
-        // O papel só vai com Papéis no plano: sem o recurso, a API recusa
-        ...(withPapers ? { paperId: paper?.id ?? null } : {}),
+        // O papel e as cores só vão com Papéis no plano: sem o recurso, a
+        // API recusa o papel
+        ...(withPapers
+          ? { paperId: paper?.id ?? null, colors: colors ?? null }
+          : {}),
       })),
     })
     if (!res.success) {
@@ -162,6 +169,13 @@ export function ProductVariations({
             </InfoHint>
           </div>
           <PermissionGate permissions={EDIT}>
+            {withPapers ? (
+              <VariationsGenerator
+                papers={papers}
+                existing={rows}
+                onGenerate={(created) => persist([...rows, ...created])}
+              />
+            ) : null}
             <Button
               type="button"
               size="sm"
@@ -268,6 +282,43 @@ export function ProductVariations({
                           {papers.map((paper) => (
                             <SelectItem key={paper.id} value={paper.id}>
                               {paper.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  ) : null}
+                  {withPapers ? (
+                    <div className="flex flex-[1_0_160px] flex-col gap-1.5">
+                      <label
+                        htmlFor={`variation-colors-${index}`}
+                        className="text-sm font-medium text-gray-700"
+                      >
+                        Cores
+                      </label>
+                      <Select
+                        value={row.colors ?? NO_COLORS}
+                        onValueChange={(value) =>
+                          persist(
+                            rows.map((item, i) =>
+                              i === index
+                                ? {
+                                    ...item,
+                                    colors: value === NO_COLORS ? null : value,
+                                  }
+                                : item,
+                            ),
+                          )
+                        }
+                      >
+                        <SelectTrigger id={`variation-colors-${index}`}>
+                          <SelectValue placeholder="Sem cores" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value={NO_COLORS}>Sem cores</SelectItem>
+                          {PRINT_COLORS.map((item) => (
+                            <SelectItem key={item.value} value={item.value}>
+                              {item.value}
                             </SelectItem>
                           ))}
                         </SelectContent>
