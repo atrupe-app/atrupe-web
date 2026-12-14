@@ -222,8 +222,9 @@ export function CreateFromLineDialog({ line, onDone, onOpenChange }: Base) {
         />
         {remembered && (
           <p className="text-xs text-gray">
-            Categoria lembrada do mesmo texto em outra conciliação. Troque se
-            não for.
+            {line?.suggestedCategory?.guessed
+              ? 'Categoria sugerida pelo nome da loja. Confira e troque se não for.'
+              : 'Categoria lembrada do mesmo texto em outra conciliação. Troque se não for.'}
           </p>
         )}
         {!remembered && similar > 0 && (

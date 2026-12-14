@@ -594,7 +594,13 @@ export function TransferDialog({
   onOpenChange,
   onDone,
   accounts,
-}: Base & { accounts: BankAccount[] }) {
+  payCard,
+}: Base & {
+  accounts: BankAccount[]
+  // Pagar a fatura (CX-7.10): já vem com a conta que paga, o cartão e o
+  // quanto a empresa deve nele. O valor pode ser trocado: o parcial só abate
+  payCard?: BankAccount
+}) {
   const [fromId, setFromId] = useState('')
   const [toId, setToId] = useState('')
   const [method, setMethod] = useState('PIX')
@@ -609,14 +615,14 @@ export function TransferDialog({
 
   useEffect(() => {
     if (open) {
-      setFromId('')
-      setToId('')
+      setFromId(payCard?.settlementAccountId ?? '')
+      setToId(payCard?.id ?? '')
       setMethod('PIX')
-      setAmount(0)
+      setAmount(payCard && payCard.balance < 0 ? -payCard.balance : 0)
       setFee(0)
       setDate(today())
     }
-  }, [open])
+  }, [open, payCard])
 
   const options = accounts.map((account) => ({
     value: account.id,
@@ -636,9 +642,11 @@ export function TransferDialog({
     setSaving(false)
     if (!res.success) return toast.error(res.message)
     toast.success(
-      fromCard && fee > 0
-        ? `Liquidação lançada: ${money(amount - fee)} no destino e ${money(fee)} de taxa de cartão`
-        : 'Transferência lançada nas duas contas',
+      payCard
+        ? 'Pagamento da fatura lançado nas duas contas'
+        : fromCard && fee > 0
+          ? `Liquidação lançada: ${money(amount - fee)} no destino e ${money(fee)} de taxa de cartão`
+          : 'Transferência lançada nas duas contas',
     )
     onDone()
     onOpenChange(false)
@@ -648,8 +656,14 @@ export function TransferDialog({
     <Shell
       open={open}
       onOpenChange={onOpenChange}
-      title="Transferência entre contas"
-      description="Sai de uma conta e entra na outra no mesmo lançamento. Não é receita nem despesa: não mexe no resultado."
+      title={
+        payCard ? 'Pagar a fatura do cartão' : 'Transferência entre contas'
+      }
+      description={
+        payCard
+          ? 'Sai da conta que paga e abate do que a empresa deve no cartão. Não é despesa: as compras já são. Para pagar só uma parte, troque o valor.'
+          : 'Sai de uma conta e entra na outra no mesmo lançamento. Não é receita nem despesa: não mexe no resultado.'
+      }
       wide
       footer={
         <Button
@@ -664,7 +678,7 @@ export function TransferDialog({
           }
           onClick={save}
         >
-          Transferir
+          {payCard ? 'Pagar a fatura' : 'Transferir'}
         </Button>
       }
     >

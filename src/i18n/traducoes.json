@@ -24358,5 +24358,33 @@
   "4875f3939e": {
     "es": "Transferencia recordada: cuenta {name}",
     "en": "Remembered transfer: account {name}"
+  },
+  "b06c92947e": {
+    "es": "Categoría sugerida:",
+    "en": "Suggested category:"
+  },
+  "0b094f259c": {
+    "es": "Categoría recordada:",
+    "en": "Remembered category:"
+  },
+  "d7dc29cdc8": {
+    "es": "Categoría sugerida por el nombre del comercio. Verifique y cambie si no corresponde.",
+    "en": "Category suggested from the store name. Check it and change it if it is wrong."
+  },
+  "1793394204": {
+    "es": "Pagar resumen",
+    "en": "Pay statement"
+  },
+  "e65751fbf9": {
+    "es": "Pagar el resumen de la tarjeta",
+    "en": "Pay the card statement"
+  },
+  "f28e0e818d": {
+    "es": "Sale de la cuenta que paga y descuenta de lo que la empresa debe en la tarjeta. No es un gasto: las compras ya lo son. Para pagar solo una parte, cambie el valor.",
+    "en": "It leaves the paying account and reduces what the company owes on the card. It is not an expense: the purchases already are. To pay only part, change the amount."
+  },
+  "5b3d663765": {
+    "es": "Pagar el resumen",
+    "en": "Pay the statement"
   }
 }

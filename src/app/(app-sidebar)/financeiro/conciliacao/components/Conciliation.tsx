@@ -212,7 +212,9 @@ export function Conciliation() {
   const remembered = lines.filter(
     (line) =>
       line.status === 'UNMATCHED' &&
-      (!!line.suggestedCategory || !!line.suggestedTransfer),
+      // A sugerida pelo nome da loja não entra: ela precisa ser conferida
+      ((!!line.suggestedCategory && !line.suggestedCategory.guessed) ||
+        !!line.suggestedTransfer),
   )
   const [creatingRemembered, setCreatingRemembered] = useState(false)
   const createRemembered = async () => {
@@ -438,7 +440,9 @@ export function Conciliation() {
                           {line.status === 'UNMATCHED' &&
                             line.suggestedCategory && (
                               <p className="text-sm text-gray">
-                                Categoria lembrada:{' '}
+                                {line.suggestedCategory.guessed
+                                  ? 'Categoria sugerida: '
+                                  : 'Categoria lembrada: '}
                                 {line.suggestedCategory.name}
                               </p>
                             )}

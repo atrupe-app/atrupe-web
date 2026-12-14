@@ -43,6 +43,8 @@ export type StatementLine = {
     natureId: string
     categoryId: string
     name: string
+    // Sugerida pelo nome da loja (CX-7.9), ainda sem a empresa ter usado
+    guessed?: boolean
   } | null
   // A outra conta da transferência: a que a empresa já usou com o mesmo
   // texto, ou a conta que paga a fatura, na linha de pagamento do cartão

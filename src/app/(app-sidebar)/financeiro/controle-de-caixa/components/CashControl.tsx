@@ -104,7 +104,7 @@ const hora = (iso?: string) =>
 
 type Dialog =
   | { kind: 'open'; accountId?: string }
-  | { kind: 'transfer' }
+  | { kind: 'transfer'; payCard?: BankAccount }
   | { kind: 'adjust' | 'close' | 'reopen' | 'detail'; day: CashDay }
   | null
 
@@ -320,8 +320,21 @@ export function CashControl(_: SearchParamsType) {
         )}
         <TableCell className="py-2.5">
           <div className="flex justify-end gap-2">
-            {account.kind === 'CARD' ||
-            account.kind === 'CREDIT' ? null : !account.cashControl ? (
+            {account.kind === 'CREDIT' ? (
+              // Pagar a fatura sem importar nada (CX-7.10)
+              <PermissionGate permissions={['financial:cash_control:create']}>
+                <Button
+                  type="button"
+                  variant="neutralOutline"
+                  size="sm"
+                  onClick={() =>
+                    setDialog({ kind: 'transfer', payCard: account })
+                  }
+                >
+                  Pagar fatura
+                </Button>
+              </PermissionGate>
+            ) : account.kind === 'CARD' ? null : !account.cashControl ? (
               <Button type="button" variant="neutralOutline" size="sm" asChild>
                 <Link href="/configuracoes/financeiro/contas-bancarias">
                   Ligar controle
@@ -790,6 +803,7 @@ export function CashControl(_: SearchParamsType) {
           <TransferDialog
             open={dialog?.kind === 'transfer'}
             accounts={accounts}
+            payCard={dialog?.kind === 'transfer' ? dialog.payCard : undefined}
             onOpenChange={() => setDialog(null)}
             onDone={refresh}
           />
