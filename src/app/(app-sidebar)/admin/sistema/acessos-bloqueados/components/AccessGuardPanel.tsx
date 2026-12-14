@@ -57,6 +57,7 @@ import {
 const SIGNAL_NAMES: Record<AccessSignal, string> = {
   AUTOMATED_BROWSER: 'Navegador controlado por programa',
   TRAP: 'Armadilha',
+  SCREEN_TRAP: 'Armadilha na tela',
   NO_CLIENT_SIGNATURE: 'Fora do sistema',
   FAST_PAGING: 'Páginas rápidas demais',
   VOLUME: 'Requisições por minuto',
@@ -69,6 +70,8 @@ const SIGNAL_HELP: Record<AccessSignal, string> = {
   AUTOMATED_BROWSER:
     'O navegador se declara controlado por programa (robô ou agente de IA abrindo as telas). As contas dos testes automáticos ficam de fora pela configuração ACCESS_GUARD_EXEMPT_USERS da API.',
   TRAP: 'Uma rota que nenhuma tela chama. Uma pessoa usando o sistema nunca dispara.',
+  SCREEN_TRAP:
+    'Uma tela que nenhum menu abre. O link fica escondido de quem olha a tela e de quem usa leitor de tela: quem chega é o assistente de IA que lê o texto da página, mesmo no navegador da própria pessoa. Deixe observando até conferir que ninguém cai nela sem querer.',
   NO_CLIENT_SIGNATURE:
     'A chamada à API não passou pelo site. Só vale com o segredo CLIENT_SIGNATURE_SECRET igual no site e na API.',
   FAST_PAGING: 'Páginas de listagem (da 2ª em diante) pedidas em sequência.',
@@ -89,6 +92,7 @@ const MODE_OPTIONS: { value: AccessMode; label: string }[] = [
 const SIGNAL_ORDER: AccessSignal[] = [
   'AUTOMATED_BROWSER',
   'TRAP',
+  'SCREEN_TRAP',
   'NO_CLIENT_SIGNATURE',
   'FAST_PAGING',
   'VOLUME',

@@ -8,6 +8,7 @@ import apiInstance from '@/lib/api'
 export type AccessSignal =
   | 'AUTOMATED_BROWSER'
   | 'TRAP'
+  | 'SCREEN_TRAP'
   | 'NO_CLIENT_SIGNATURE'
   | 'FAST_PAGING'
   | 'VOLUME'

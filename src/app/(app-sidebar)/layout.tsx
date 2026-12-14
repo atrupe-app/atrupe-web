@@ -7,6 +7,7 @@ import { BillingPendingAlert } from '@/components/BillingPendingAlert'
 import { AiChatWidgetLazy } from '@/components/ai/AiChatWidgetLazy'
 import { ReleaseAcceptanceGate } from '@/components/common/ReleaseNotes/ReleaseAcceptanceGate'
 import { TrialWatch } from '@/components/seguranca/TrialWatch'
+import { ScreenTrap } from '@/components/seguranca/ScreenTrap'
 import {
   SuporteWhatsAppBotao,
   SuporteWhatsAppProvider,
@@ -34,6 +35,8 @@ export default async function AppLayout({ children }: PropsWithChildren) {
         <ReleaseAcceptanceGate />
         {/* As telas abertas, com o aviso do navegador automatizado (SEG-4, 12/12/2026) */}
         <TrialWatch />
+        {/* O aviso e os links que só quem lê a página por programa encontra (SEG-4, 14/12/2026) */}
+        <ScreenTrap />
         <MobileHeader />
         {/* O gradiente cobre o menu e a área de trabalho; o menu fica à
             frente, translúcido, e deixa o fundo passar (26/11/2026) */}
