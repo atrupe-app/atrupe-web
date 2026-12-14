@@ -1,16 +1,17 @@
 'use client'
 
 // Bloqueio por acesso automatizado (seguranca.md, SEG-4, 02/12/2026). Desde
-// 12/12/2026 o bloqueio é da empresa inteira, a segunda vez é definitiva (só
-// libera com o motivo escrito) e cada bloqueio mostra os indícios do cadastro.
-// Três partes: os bloqueios (com o desbloqueio, que é só do Super Admin), os
-// sinais vistos nos últimos 7 dias, bloqueando ou só observando, e o modo de
-// cada sinal com os números. Um sinal novo começa observando: os sinais vistos
-// mostram se o número pegaria cliente de verdade antes de ligar o bloqueio.
+// 12/12/2026 o bloqueio é da empresa inteira e cada bloqueio mostra os
+// indícios do cadastro. Desde 14/12/2026 não existe bloqueio definitivo: o
+// Super Admin libera sempre, e quem não deve voltar vai para a lista negra.
+// Quatro partes: os bloqueios (com o desbloqueio, que é só do Super Admin), a
+// lista negra, os sinais vistos nos últimos 7 dias, bloqueando ou só
+// observando, e o modo de cada sinal com os números. Os sinais vistos mostram
+// se um número pegaria cliente de verdade.
 
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { IconDeviceFloppy, IconLockOpen } from '@tabler/icons-react'
+import { IconBan, IconDeviceFloppy, IconLockOpen } from '@tabler/icons-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -45,8 +46,11 @@ import { SelectBasic } from '@/components/common/form/FormSelect'
 import { useRouter } from '@/hooks/useRouter'
 import { formatToLocaleDateTime } from '@/lib/formatDate'
 import {
+  addToAccessBlacklist,
   releaseAccessBlock,
+  removeFromAccessBlacklist,
   saveAccessConfig,
+  type AccessBlacklistRow,
   type AccessBlockRow,
   type AccessGuardConfig,
   type AccessMode,
@@ -71,15 +75,17 @@ const SIGNAL_HELP: Record<AccessSignal, string> = {
     'O navegador se declara controlado por programa (robô ou agente de IA abrindo as telas). As contas dos testes automáticos ficam de fora pela configuração ACCESS_GUARD_EXEMPT_USERS da API.',
   TRAP: 'Uma rota que nenhuma tela chama. Uma pessoa usando o sistema nunca dispara.',
   SCREEN_TRAP:
-    'Uma tela que nenhum menu abre. O link fica escondido de quem olha a tela e de quem usa leitor de tela: quem chega é o assistente de IA que lê o texto da página, mesmo no navegador da própria pessoa. Deixe observando até conferir que ninguém cai nela sem querer.',
+    'Uma tela que nenhum menu abre. O link fica escondido de quem olha a tela e de quem usa leitor de tela: quem chega é o assistente de IA que lê o texto da página, mesmo no navegador da própria pessoa. Nasce observando: passe para "Bloquear" depois de ver, nos sinais, que ele pega o assistente e que ninguém cai nela sem querer.',
   NO_CLIENT_SIGNATURE:
     'A chamada à API não passou pelo site. Só vale com o segredo CLIENT_SIGNATURE_SECRET igual no site e na API.',
-  FAST_PAGING: 'Páginas de listagem (da 2ª em diante) pedidas em sequência.',
-  VOLUME: 'Requisições da mesma pessoa em um minuto, em qualquer tela.',
+  FAST_PAGING:
+    'Páginas de listagem (da 2ª em diante) pedidas em sequência. O próprio sistema busca até 50 páginas seguidas ao carregar materiais, papéis e processos: o número precisa ficar acima disso.',
+  VOLUME:
+    'Requisições da mesma pessoa em um minuto, em qualquer tela. Passar rápido pelas telas chega a 300.',
   PAGE_ABOVE_LIMIT:
     'Pedir mais registros por página do que as telas mostram. Algumas listas de seleção ainda pedem a lista inteira: deixe observando até elas serem trocadas por busca.',
   MANY_MODULES:
-    'Listagens de módulos diferentes (clientes, produtos, financeiro…) em pouco tempo.',
+    'Listagens de módulos diferentes (clientes, produtos, financeiro…) em pouco tempo. Uma tela só já lista 3 ou mais: o número precisa ficar bem acima disso.',
   MANY_EXPORTS: 'Exportações da mesma pessoa em pouco tempo.',
 }
 
@@ -114,12 +120,19 @@ const whoOf = (row: {
 
 interface Props {
   blocks: AccessBlockRow[]
+  blacklist: AccessBlacklistRow[]
   signals: AccessSignalRow[]
   config: AccessGuardConfig | null
   error: string | null
 }
 
-export function AccessGuardPanel({ blocks, signals, config, error }: Props) {
+export function AccessGuardPanel({
+  blocks,
+  blacklist,
+  signals,
+  config,
+  error,
+}: Props) {
   const active = blocks.filter((block) => !block.releasedAt)
   const released = blocks.filter((block) => block.releasedAt)
 
@@ -131,6 +144,7 @@ export function AccessGuardPanel({ blocks, signals, config, error }: Props) {
         </p>
       ) : null}
       <BlocksCard active={active} released={released} />
+      <BlacklistCard entries={blacklist} />
       <SignalsCard signals={signals} />
       {config ? <ConfigCard initial={config} /> : null}
     </div>
@@ -145,6 +159,7 @@ function BlocksCard({
   released: AccessBlockRow[]
 }) {
   const [releasing, setReleasing] = useState<AccessBlockRow | null>(null)
+  const [listing, setListing] = useState<AccessBlockRow | null>(null)
 
   return (
     <Card>
@@ -154,10 +169,10 @@ function BlocksCard({
           As empresas que um sinal de robô ou IA bloqueou. O bloqueio vale para
           todos os usuários da empresa: as sessões caem na hora, a tela leva ao
           suporte no WhatsApp, e os administradores da conta e os Super Admins
-          recebem um e-mail. Na primeira vez, a pessoa se justifica e o Super
-          Admin pode liberar. Na segunda vez da mesma empresa, o bloqueio é
-          definitivo: a instrução é não liberar, e liberar exige o motivo por
-          escrito. Os indícios do cadastro são só informação.
+          recebem um e-mail. A pessoa se justifica e o Super Admin libera: não
+          existe bloqueio definitivo, e cada bloqueio e cada liberação ficam
+          registrados. Quem não deve voltar vai para a lista negra. Os indícios
+          do cadastro são só informação.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 p-6 pt-0">
@@ -182,9 +197,9 @@ function BlocksCard({
                       {block.companyName ?? '—'}
                     </p>
                     <div className="mt-1 flex flex-wrap gap-1">
-                      {block.definitive ? (
+                      {block.blacklistId ? (
                         <Badge variant="errorLight" size="sm">
-                          Definitivo
+                          Lista negra
                         </Badge>
                       ) : null}
                       {(block.companyBlocks ?? 1) > 1 ? (
@@ -208,16 +223,29 @@ function BlocksCard({
                   <TableCell className="whitespace-nowrap">
                     {formatToLocaleDateTime(block.createdAt)}
                   </TableCell>
-                  <TableCell className="text-right">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      LeftIcon={IconLockOpen}
-                      onClick={() => setReleasing(block)}
-                    >
-                      Desbloquear
-                    </Button>
+                  <TableCell>
+                    <div className="flex flex-wrap justify-end gap-2">
+                      {block.companyId && !block.blacklistId ? (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          LeftIcon={IconBan}
+                          onClick={() => setListing(block)}
+                        >
+                          Lista negra
+                        </Button>
+                      ) : null}
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        LeftIcon={IconLockOpen}
+                        onClick={() => setReleasing(block)}
+                      >
+                        Desbloquear
+                      </Button>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
@@ -234,8 +262,8 @@ function BlocksCard({
                 <li key={block.id}>
                   {block.companyName ?? '—'} · {block.userName ?? '—'} ·{' '}
                   {block.signalLabel}
-                  {block.definitive ? ' · definitivo' : ''} · desbloqueado em{' '}
-                  {formatToLocaleDateTime(block.releasedAt ?? '')}
+                  {block.blacklistId ? ' · na lista negra' : ''} · desbloqueado
+                  em {formatToLocaleDateTime(block.releasedAt ?? '')}
                   {block.releaseNote ? ` (${block.releaseNote})` : ''}
                 </li>
               ))}
@@ -244,7 +272,152 @@ function BlocksCard({
         ) : null}
       </CardContent>
       <ReleaseDialog block={releasing} onClose={() => setReleasing(null)} />
+      <BlacklistDialog block={listing} onClose={() => setListing(null)} />
     </Card>
+  )
+}
+
+/** Lista negra (14/12/2026): a empresa que o Super Admin decide que não volta. */
+function BlacklistCard({ entries }: { entries: AccessBlacklistRow[] }) {
+  const router = useRouter()
+  const [removing, setRemoving] = useState<string | null>(null)
+
+  async function handleRemove(entry: AccessBlacklistRow) {
+    setRemoving(entry.id)
+    const result = await removeFromAccessBlacklist(entry.id)
+    setRemoving(null)
+    if (!result.success) {
+      toast.error(result.message)
+      return
+    }
+    toast.success(`${entry.companyName ?? 'Empresa'} saiu da lista negra.`)
+    router.refresh()
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Lista negra</CardTitle>
+        <CardDescription>
+          As empresas que não voltam. Enquanto a empresa estiver na lista,
+          ninguém dela acessa, mesmo depois de desbloqueada, e um cadastro novo
+          com o mesmo e-mail ou o mesmo celular é recusado. Para pôr uma empresa
+          na lista, use o botão &quot;Lista negra&quot; no bloqueio dela. A
+          entrada e a saída ficam registradas.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="p-6 pt-0">
+        {entries.length === 0 ? (
+          <p className="text-sm text-gray-600">Ninguém na lista negra.</p>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Empresa</TableHead>
+                <TableHead>Quem pôs</TableHead>
+                <TableHead>Motivo</TableHead>
+                <TableHead>Quando</TableHead>
+                <TableHead />
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {entries.map((entry) => (
+                <TableRow key={entry.id}>
+                  <TableCell className="font-medium text-gray-900">
+                    {entry.companyName ?? '—'}
+                  </TableCell>
+                  <TableCell>{entry.createdByName ?? '—'}</TableCell>
+                  <TableCell>{entry.note ?? '—'}</TableCell>
+                  <TableCell className="whitespace-nowrap">
+                    {formatToLocaleDateTime(entry.createdAt)}
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      isLoading={removing === entry.id}
+                      onClick={() => handleRemove(entry)}
+                    >
+                      Tirar da lista
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
+      </CardContent>
+    </Card>
+  )
+}
+
+function BlacklistDialog({
+  block,
+  onClose,
+}: {
+  block: AccessBlockRow | null
+  onClose: () => void
+}) {
+  const router = useRouter()
+  const [note, setNote] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
+
+  async function handleAdd() {
+    if (!block?.companyId) return
+    setIsSaving(true)
+    const result = await addToAccessBlacklist(block.companyId, note.trim())
+    setIsSaving(false)
+    if (!result.success) {
+      toast.error(result.message)
+      return
+    }
+    toast.success(`${block.companyName ?? 'Empresa'} está na lista negra.`)
+    setNote('')
+    onClose()
+    router.refresh()
+  }
+
+  return (
+    <Dialog open={!!block} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>
+            Pôr {block?.companyName ?? 'a empresa'} na lista negra
+          </DialogTitle>
+          <DialogDescription>
+            Ninguém da empresa acessa enquanto ela estiver na lista, mesmo que o
+            bloqueio seja liberado, e o e-mail e o celular do cadastro dela não
+            abrem outro teste. Você pode tirar a empresa da lista depois.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogBody className="space-y-2">
+          <Label htmlFor="blacklist-note">Motivo (opcional)</Label>
+          <Textarea
+            id="blacklist-note"
+            maxLength={300}
+            rows={3}
+            placeholder="Ex.: usou assistente de IA para copiar as telas"
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+          />
+        </DialogBody>
+        <DialogFooter>
+          <Button type="button" variant="ghost" onClick={onClose}>
+            Cancelar
+          </Button>
+          <Button
+            type="button"
+            variant="error"
+            LeftIcon={IconBan}
+            isLoading={isSaving}
+            onClick={handleAdd}
+          >
+            Pôr na lista negra
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   )
 }
 
@@ -278,11 +451,8 @@ function ReleaseDialog({
   const [note, setNote] = useState('')
   const [isSaving, setIsSaving] = useState(false)
 
-  const definitive = !!block?.definitive
-  const missingNote = definitive && !note.trim()
-
   async function handleRelease() {
-    if (!block || missingNote) return
+    if (!block) return
     setIsSaving(true)
     const result = await releaseAccessBlock(block.id, note.trim())
     setIsSaving(false)
@@ -303,23 +473,15 @@ function ReleaseDialog({
           <DialogTitle>Desbloquear {block ? whoOf(block) : ''}</DialogTitle>
           <DialogDescription>
             {block?.signalLabel}: {block?.detail}. Todos os usuários da empresa
-            voltam a entrar na hora. Se acontecer de novo, o bloqueio seguinte é
-            definitivo.
+            voltam a entrar na hora
+            {block?.blacklistId
+              ? ', mas só depois que a empresa sair da lista negra'
+              : ''}
+            . A liberação fica registrada.
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="space-y-2">
-          {definitive ? (
-            <p className="rounded-lg border border-error-300 bg-error-50 px-3 py-2 text-sm text-error-700">
-              É o segundo bloqueio desta empresa: ele é definitivo, e a
-              instrução é não liberar. Para liberar assim mesmo, escreva o
-              motivo.
-            </p>
-          ) : null}
-          <Label htmlFor="release-note">
-            {definitive
-              ? 'Motivo do desbloqueio (obrigatório)'
-              : 'Motivo do desbloqueio (opcional)'}
-          </Label>
+          <Label htmlFor="release-note">Motivo do desbloqueio (opcional)</Label>
           <Textarea
             id="release-note"
             maxLength={300}
@@ -337,7 +499,6 @@ function ReleaseDialog({
             type="button"
             LeftIcon={IconLockOpen}
             isLoading={isSaving}
-            disabled={missingNote}
             onClick={handleRelease}
           >
             Desbloquear

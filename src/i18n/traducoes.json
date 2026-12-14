@@ -24454,5 +24454,13 @@
   "e7207b780a": {
     "es": "Documentación interna: todas las reglas de cálculo y de fijación de precios",
     "en": "Internal documentation: all the calculation and pricing rules"
+  },
+  "a44d367216": {
+    "es": "Solo el soporte de Atrupe desbloquea. Habla con nosotros por el WhatsApp de soporte y explica lo que pasó.",
+    "en": "Only Atrupe support can unblock. Message us on the support WhatsApp and explain what happened."
+  },
+  "6dce22585f": {
+    "es": "Habla con soporte por WhatsApp y explica lo que pasó. Atrupe analiza y puede liberar el acceso.",
+    "en": "Message support on WhatsApp and explain what happened. Atrupe will review it and may restore access."
   }
 }

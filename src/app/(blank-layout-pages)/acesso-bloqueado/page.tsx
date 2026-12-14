@@ -31,15 +31,10 @@ export const metadata: Metadata = {
  * SEG-4, 12/12/2026): no login, no meio do uso (aí já sem sessão, depois do
  * /logout) ou na entrada do beta. O bloqueio é da empresa inteira.
  *
- * Na primeira vez, a pessoa explica ao suporte pelo WhatsApp, e o Super Admin
- * pode liberar. Na segunda (`?definitivo=1`), o bloqueio é definitivo.
+ * A pessoa explica ao suporte pelo WhatsApp, e o Super Admin pode liberar.
+ * Não existe bloqueio definitivo (14/12/2026).
  */
-export default async function AcessoBloqueadoPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>
-}) {
-  const definitive = (await searchParams).definitivo === '1'
+export default async function AcessoBloqueadoPage() {
   const numeroDoSuporte = await buscarNumeroDoSuporte()
 
   return (
@@ -51,37 +46,21 @@ export default async function AcessoBloqueadoPage({
         <Card className="rounded-2xl w-full px-8 py-10">
           <CardHeader className="p-0 pb-6 text-center">
             <div className="flex justify-center mb-4">
-              <FeaturedIcon
-                size="lg"
-                Icon={ShieldAlert}
-                tone={definitive ? 'error' : 'warning'}
-              />
+              <FeaturedIcon size="lg" Icon={ShieldAlert} tone="warning" />
             </div>
             <CardTitle>Acesso bloqueado</CardTitle>
           </CardHeader>
           <CardContent className="p-0 space-y-6">
-            {definitive ? (
-              <p className="text-gray-600 text-center text-sm">
-                O acesso desta empresa ao Atrupe foi bloqueado de forma
-                definitiva. É a segunda vez que identificamos leitura
-                automatizada das telas, por robô ou por agente de inteligência
-                artificial, o que os Termos de Uso não permitem.
-              </p>
-            ) : (
-              <>
-                <p className="text-gray-600 text-center text-sm">
-                  O acesso desta empresa ao Atrupe foi bloqueado porque
-                  identificamos leitura automatizada das telas, por robô ou por
-                  agente de inteligência artificial, o que os Termos de Uso não
-                  permitem. O bloqueio vale para todos os usuários da empresa.
-                </p>
-                <p className="text-gray-600 text-center text-sm">
-                  Fale com o suporte pelo WhatsApp e explique o que aconteceu. A
-                  Atrupe analisa e pode liberar o acesso. Se acontecer de novo,
-                  o bloqueio será definitivo.
-                </p>
-              </>
-            )}
+            <p className="text-gray-600 text-center text-sm">
+              O acesso desta empresa ao Atrupe foi bloqueado porque
+              identificamos leitura automatizada das telas, por robô ou por
+              agente de inteligência artificial, o que os Termos de Uso não
+              permitem. O bloqueio vale para todos os usuários da empresa.
+            </p>
+            <p className="text-gray-600 text-center text-sm">
+              Fale com o suporte pelo WhatsApp e explique o que aconteceu. A
+              Atrupe analisa e pode liberar o acesso.
+            </p>
 
             <div className="flex flex-col gap-3">
               {numeroDoSuporte ? (
@@ -89,9 +68,7 @@ export default async function AcessoBloqueadoPage({
                   <a
                     href={linkDoSuporte(
                       numeroDoSuporte,
-                      definitive
-                        ? 'Olá! O acesso da minha empresa ao Atrupe foi bloqueado de forma definitiva e preciso falar sobre isso.'
-                        : 'Olá! O acesso da minha empresa ao Atrupe foi bloqueado por atividade suspeita e quero explicar o que aconteceu.',
+                      'Olá! O acesso da minha empresa ao Atrupe foi bloqueado por atividade suspeita e quero explicar o que aconteceu.',
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

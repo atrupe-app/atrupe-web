@@ -161,15 +161,8 @@ export function LoginForm() {
 
     // Bloqueado por atividade suspeita (SEG-4, 12/12/2026): a tela do
     // bloqueio explica e leva ao suporte
-    if (
-      res?.code === 'suspicious_activity' ||
-      res?.code === 'suspicious_activity_definitive'
-    ) {
-      window.location.assign(
-        res.code === 'suspicious_activity_definitive'
-          ? '/acesso-bloqueado?definitivo=1'
-          : '/acesso-bloqueado',
-      )
+    if (res?.code === 'suspicious_activity') {
+      window.location.assign('/acesso-bloqueado')
       return
     }
 

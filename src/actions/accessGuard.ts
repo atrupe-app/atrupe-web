@@ -40,12 +40,22 @@ export interface AccessBlockRow {
   userName: string | null
   userEmail: string | null
   companyName: string | null
-  /** A segunda vez da empresa (12/12/2026): a instrução é não liberar. */
-  definitive?: boolean
+  /** A entrada da empresa na lista negra, se estiver nela (14/12/2026). */
+  blacklistId?: string | null
   /** Quantas vezes a empresa já foi bloqueada, contando esta. */
   companyBlocks?: number
   /** Indícios do cadastro: só informação, não bloqueiam. */
   signupHints?: AccessSignupHint[]
+}
+
+/** Uma empresa na lista negra: não acessa, e o e-mail e o celular dela não abrem outro teste. */
+export interface AccessBlacklistRow {
+  id: string
+  companyId: string
+  companyName: string | null
+  createdAt: string
+  createdByName: string | null
+  note: string | null
 }
 
 export interface AccessSignalRow {
@@ -138,6 +148,24 @@ export const releaseAccessBlock = async (id: string, note: string) =>
   call<AccessBlockRow>(
     (api) => api.post(`/access-guard/blocks/${id}/release`, { note }),
     'Não foi possível desbloquear.',
+  )
+
+export const fetchAccessBlacklist = async () =>
+  call<AccessBlacklistRow[]>(
+    (api) => api.get('/access-guard/blacklist'),
+    'Não foi possível carregar a lista negra.',
+  )
+
+export const addToAccessBlacklist = async (companyId: string, note: string) =>
+  call<AccessBlacklistRow>(
+    (api) => api.post('/access-guard/blacklist', { companyId, note }),
+    'Não foi possível pôr na lista negra.',
+  )
+
+export const removeFromAccessBlacklist = async (id: string) =>
+  call<AccessBlacklistRow>(
+    (api) => api.post(`/access-guard/blacklist/${id}/remove`),
+    'Não foi possível tirar da lista negra.',
   )
 
 /** Os bloqueios da empresa, para o administrador dela. */

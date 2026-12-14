@@ -10,9 +10,6 @@ import { navegadorAutomatizado } from '@/components/seguranca/Turnstile'
 function destinationOf(code?: string): string {
   if (code === 'account_under_review') return '/conta-em-analise'
   if (code === 'suspicious_activity') return '/acesso-bloqueado'
-  if (code === 'suspicious_activity_definitive') {
-    return '/acesso-bloqueado?definitivo=1'
-  }
   if (code === 'wrong_channel_estavel') return '/login?versao=estavel'
   return '/login?acesso=expirado'
 }

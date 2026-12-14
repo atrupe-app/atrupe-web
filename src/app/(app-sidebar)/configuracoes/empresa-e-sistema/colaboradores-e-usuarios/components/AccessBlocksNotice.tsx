@@ -44,8 +44,7 @@ export function AccessBlocksNotice() {
         </ul>
         <p>
           Só o suporte do Atrupe desbloqueia. Fale com a gente pelo WhatsApp do
-          suporte e explique o que aconteceu. Se acontecer de novo, o bloqueio é
-          definitivo.
+          suporte e explique o que aconteceu.
         </p>
       </div>
     </div>
