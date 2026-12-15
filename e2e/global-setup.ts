@@ -10,7 +10,7 @@ import {
   getTestCredentials,
   planStorageState,
 } from './helpers/credentials'
-import { useAutomationKey } from './helpers/automation-key'
+import { applyAutomationKey } from './helpers/automation-key'
 
 /** Entra pela tela de login e grava a sessão em `storagePath`. */
 async function login(
@@ -22,7 +22,7 @@ async function login(
 ) {
   const page = await browser.newPage()
 
-  await useAutomationKey(page)
+  await applyAutomationKey(page)
   const response = await page.goto(`${baseURL}/login`)
 
   // Sem esta checagem, um ambiente fora do ar falha 30s depois com "locator.fill
