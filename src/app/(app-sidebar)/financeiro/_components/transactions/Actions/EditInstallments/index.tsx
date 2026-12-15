@@ -45,7 +45,7 @@ import {
 // Form Imports
 import { schema, type FormType } from './schema'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm, useFieldArray } from 'react-hook-form'
+import { useForm, useFieldArray, type FieldErrors } from 'react-hook-form'
 
 // Lib
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
@@ -186,6 +186,27 @@ export function EditInstallments({ open, rowData, setOpen, type }: Props) {
     }
   }
 
+  // O campo vazio só mostrava "Campo obrigatório" embaixo dele, e o salvar
+  // parecia não funcionar: o aviso diz qual parcela está sem o quê
+  const onInvalid = (errors: FieldErrors<FormType>) => {
+    const rows = Array.isArray(errors.installments) ? errors.installments : []
+    const index = rows.findIndex((row) => !!row)
+    if (index < 0) {
+      toast.error('Confira os campos das parcelas.')
+      return
+    }
+    const parcela = `${index + 1}/${fields.length}`
+    if (rows[index]?.paymentConditionId) {
+      toast.error(
+        `Informe a forma de pagamento da parcela ${parcela} para salvar.`,
+      )
+    } else if (rows[index]?.dueDate) {
+      toast.error(`Informe o vencimento da parcela ${parcela} para salvar.`)
+    } else {
+      toast.error(`Informe o valor da parcela ${parcela} para salvar.`)
+    }
+  }
+
   return (
     <>
       <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -201,7 +222,7 @@ export function EditInstallments({ open, rowData, setOpen, type }: Props) {
             </div>
           </DialogHeader>
           <Form {...form}>
-            <form onSubmit={handleSubmit(onSubmit)} noValidate>
+            <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate>
               <div className="flex flex-wrap">
                 <DialogBody className="w-full">
                   {isLoading ? (

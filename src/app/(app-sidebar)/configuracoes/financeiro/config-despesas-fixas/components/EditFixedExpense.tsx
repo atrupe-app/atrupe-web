@@ -24,6 +24,7 @@ import { FormInput } from '@/components/common/form/FormInput'
 import { FormSelect } from '@/components/common/form/FormSelect'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { FormBrlInput } from '@/components/common/form/FormBrlInput'
+import { PaymentConditionsSelectField } from '@/components/common/form/global-inputs/PaymentConditionsSelectField'
 import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
 import { NewSupplier } from '@/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier'
 import { SelectTransactionNatureField } from '@/components/common/form/global-inputs/TransactionNatureSelectField'
@@ -104,6 +105,7 @@ function NewFixedExpenseModal({
           dueDay: fixedExpense?.dueDay || 1,
           amount: fixedExpense?.amount ?? 0,
           description: fixedExpense?.description || '',
+          paymentConditionId: fixedExpense?.paymentConditionId || '',
         },
   })
 
@@ -246,6 +248,11 @@ function NewFixedExpenseModal({
                       startAdornment={
                         <IconCalendarMonth aria-hidden size={ICON_SIZE.md} />
                       }
+                    />
+                    <PaymentConditionsSelectField<FixedExpensesFormType>
+                      name="paymentConditionId"
+                      label="Forma de pagamento"
+                      width="flex-[1_0_300px]"
                     />
                   </div>
                 </DialogBody>

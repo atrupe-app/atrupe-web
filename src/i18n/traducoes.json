@@ -24742,5 +24742,25 @@
   "c990b4a17f": {
     "es": "Pago el",
     "en": "Payment on"
+  },
+  "98cd0ebbe8": {
+    "es": "Revisa los campos de las cuotas.",
+    "en": "Check the installment fields."
+  },
+  "ea9f4556d5": {
+    "es": "Informa la forma de pago de la cuota {parcela} para guardar.",
+    "en": "Enter the payment method for installment {parcela} to save."
+  },
+  "43c28275f0": {
+    "es": "Informa el vencimiento de la cuota {parcela} para guardar.",
+    "en": "Enter the due date for installment {parcela} to save."
+  },
+  "182fb3e7c1": {
+    "es": "Informa el valor de la cuota {parcela} para guardar.",
+    "en": "Enter the amount for installment {parcela} to save."
+  },
+  "a3c45b8654": {
+    "es": "Informa la forma de pago",
+    "en": "Enter the payment method"
   }
 }
