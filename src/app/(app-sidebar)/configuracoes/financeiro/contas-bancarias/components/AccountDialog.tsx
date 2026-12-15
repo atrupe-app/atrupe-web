@@ -139,32 +139,26 @@ const MAIN_BANKS = [
  * tudo desmarcado:
  * - Caixa: recebe e paga em dinheiro;
  * - Banco: o resto. Recebe e paga em Pix, boleto e nas outras formas; recebe
- *   no cartão provisionando (o dinheiro cai dias depois), quando o plano tem
- *   a provisão; não paga em cartão de crédito, que é da conta do cartão;
+ *   no cartão; não paga em cartão de crédito, que é da conta do cartão;
  * - Cartão de crédito: só paga, em cartão de crédito (e fica travado).
- * Caixa e banco continuam editáveis.
+ * Caixa e banco continuam editáveis. Tudo em "Compensar na baixa": o controle
+ * (provisionar e compensar depois) é ligado por quem quer, não vem de fábrica.
  */
 type Method = { id: string; name: string; method?: string }
 
 const CASH_METHOD = 'Dinheiro'
 const CREDIT_METHOD = 'Cartão de Crédito'
-const CARD_METHODS = [CREDIT_METHOD, 'Cartão de Débito']
 
-const presetRules = (
-  kind: AccountKind,
-  methods: Method[],
-  provision: boolean,
-): MethodRule[] =>
+const presetRules = (kind: AccountKind, methods: Method[]): MethodRule[] =>
   methods.map((method) => {
     const isCash = method.method === CASH_METHOD
     const isCredit = method.method === CREDIT_METHOD
-    const isCard = CARD_METHODS.includes(method.method ?? '')
     const bank = kind === 'BANK' && !isCash
     return {
       methodId: method.id,
       methodName: method.name,
       acceptIncomes: (kind === 'CASH' && isCash) || bank,
-      incomeType: bank && isCard && provision ? 'PROVISION' : 'PAYSOFF',
+      incomeType: 'PAYSOFF',
       acceptPayments:
         (kind === 'CASH' && isCash) ||
         (bank && !isCredit) ||
@@ -174,7 +168,7 @@ const presetRules = (
     }
   })
 
-const empty = (methods: Method[], provision = false): Draft => ({
+const empty = (methods: Method[]): Draft => ({
   name: '',
   kind: 'BANK',
   bankCode: '',
@@ -184,7 +178,7 @@ const empty = (methods: Method[], provision = false): Draft => ({
   shortageTolerance: null,
   openingBalance: 0,
   openingDate: todayLocalIso(),
-  rules: presetRules('BANK', methods, provision),
+  rules: presetRules('BANK', methods),
 })
 
 interface Props {
@@ -245,7 +239,7 @@ export function AccountDialog({
 
   useEffect(() => {
     if (open) {
-      setDraft(account ? { ...account } : empty(methods, canProvision()))
+      setDraft(account ? { ...account } : empty(methods))
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, account, methods])
@@ -268,10 +262,14 @@ export function AccountDialog({
       ),
     )
 
-  // A operadora de cartão sai da conta nova (Maicol, 15/12/2026): a venda no
-  // cartão cai no banco, provisionada. Quem já tem a conta continua com ela
+  // A operadora de cartão sai para quem não usa (Maicol, 15/12/2026): ela é
+  // um fornecedor, que fica com a taxa, e a venda no cartão cai no banco.
+  // A empresa que já tem uma conta de operadora continua com o tipo
   const visibleKinds = kinds.filter(
-    ({ value }) => value !== 'CARD' || draft.kind === 'CARD',
+    ({ value }) =>
+      value !== 'CARD' ||
+      draft.kind === 'CARD' ||
+      accounts.some((item) => item.kind === 'CARD'),
   )
 
   // Na conta nova, trocar o tipo traz as formas de pagamento dele
@@ -280,7 +278,7 @@ export function AccountDialog({
       ...current,
       kind,
       ...(isNew && kind !== 'CARD'
-        ? { rules: presetRules(kind, methods, canProvision()) }
+        ? { rules: presetRules(kind, methods) }
         : {}),
     }))
 
@@ -289,7 +287,7 @@ export function AccountDialog({
   // editável, para poder ser acertada
   const rulesLocked =
     draft.kind === 'CREDIT' &&
-    presetRules('CREDIT', methods, false).every((preset) => {
+    presetRules('CREDIT', methods).every((preset) => {
       const rule = draft.rules.find((r) => r.methodId === preset.methodId)
       return (
         !!rule &&
