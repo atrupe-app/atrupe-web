@@ -1,4 +1,5 @@
 // React
+import { AlertBanner } from '@/components/ui/alert-banner'
 import { useEffect, useMemo, useRef } from 'react'
 
 // UI
@@ -118,8 +119,14 @@ export function PaymentDialog({
     return amount - totalValue
   }, [totalValue, amount])
 
+  // O vale da folha (15/12/2026): pago por outro valor, não há diferença a
+  // lançar. O valor pago passa a ser o valor do vale na folha
+  const isAdvance =
+    type === 'payable' && transactionData?.financialType === 'ADVANCE'
+  const advanceChanged = isAdvance && difference !== 0
+
   // Se há diferença, determina se os campos de centro de custos são obrigatórios
-  const hasDifference = difference !== 0
+  const hasDifference = difference !== 0 && !isAdvance
 
   // Calcula o tipo da diferença atual
   const differenceType = useMemo(() => {
@@ -355,6 +362,15 @@ export function PaymentDialog({
                 startAdornment={<>R$</>}
                 width="flex-[1_0_250px]"
               />
+
+              {advanceChanged && (
+                <AlertBanner
+                  variant="info"
+                  className="w-full rounded-lg border"
+                  title={`O vale passa a ser de ${formatCurrencyToBrl(amount)} na folha`}
+                  description="O valor pago corrige o vale e o salário a receber. Ele não pode passar do que o colaborador tem a receber nesta folha."
+                />
+              )}
 
               {/* Seção de Diferença */}
               {hasDifference && (

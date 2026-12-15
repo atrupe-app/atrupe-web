@@ -24762,5 +24762,13 @@
   "a3c45b8654": {
     "es": "Informa la forma de pago",
     "en": "Enter the payment method"
+  },
+  "89b7de4de0": {
+    "es": "El valor pagado corrige el vale y el salario a recibir. No puede superar lo que el colaborador tiene a recibir en esta nómina.",
+    "en": "The amount paid updates the advance and the salary due. It cannot exceed what the employee is due on this payroll."
+  },
+  "011dc21c6a": {
+    "es": "El vale pasa a ser de {amount} en la nómina",
+    "en": "The advance becomes {amount} on the payroll"
   }
 }
