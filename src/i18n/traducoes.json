@@ -31,6 +31,10 @@
     "es": "Ningún contacto registrado. Los contactos se registran en el cotización, con el botón \"Registrar contacto\".",
     "en": "No contact logged. Contacts are logged on the quote, with the \"Log contact\" button."
   },
+  "2239655102": {
+    "es": "Ya existe una serie de venta con este código.",
+    "en": "A sales series with this code already exists."
+  },
   "2457716835": {
     "es": "Error al crear el grupo",
     "en": "Error creating the group"
@@ -24519,10 +24523,6 @@
     "es": "Presupuesto no encontrado.",
     "en": "Quotation not found."
   },
-  "2239655102": {
-    "es": "Ya existe una serie de venta con este código.",
-    "en": "A sales series with this code already exists."
-  },
   "cff14ab641": {
     "es": "Empresa no identificada.",
     "en": "Company not identified."
@@ -24738,5 +24738,9 @@
   "ef6eb4ed06": {
     "es": "Parte de esta pantalla puede aparecer vacía",
     "en": "Part of this screen may appear empty"
+  },
+  "c990b4a17f": {
+    "es": "Pago el",
+    "en": "Payment on"
   }
 }

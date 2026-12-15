@@ -57,7 +57,7 @@ import type {
 // do clique que gera o PDF
 import { getItem, deleteItemNew, createItemNew } from '@/actions/_cruds'
 import { formatCurrencyToBrl } from '@/lib/utils'
-import { formatToLocaleDateTime } from '@/lib/formatDate'
+import { formatToCalendarDate, formatToLocaleDateTime } from '@/lib/formatDate'
 
 // Consts
 import { payrollItemTypeObj } from '@/consts/payroll'
@@ -247,6 +247,16 @@ export function PayrollItems({ data }: Props) {
                       <div className="text-sm text-gray-600">
                         {formatToLocaleDateTime(item.createdAt)}
                       </div>
+                      {isAdvance && item.payable?.installments?.[0] ? (
+                        <div className="text-sm text-gray-600">
+                          {isAdvancePaid ? 'Pago em ' : 'Pagamento em '}
+                          {formatToCalendarDate(
+                            (isAdvancePaid &&
+                              item.payable.installments[0].paidDate) ||
+                              item.payable.installments[0].dueDate,
+                          )}
+                        </div>
+                      ) : null}
                     </TableCell>
                     <TableCell>
                       <div className="flex justify-end gap-1">
