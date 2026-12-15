@@ -74,6 +74,27 @@ const iconByCode: Record<string, string> = {
   '133': 'cresol',
   '136': 'unicred',
   '004': 'bancoDoNordeste',
+  // As outras empresas da mesma marca na lista do Banco Central: a conta no
+  // Asaas costuma ser a 461 (instituição de pagamento), e só a 545 tinha logo
+  '461': 'asaas',
+  '796': 'asaas',
+  '036': 'bancoBradesco',
+  '122': 'bancoBradesco',
+  '394': 'bancoBradesco',
+  '063': 'bancoBradesco',
+  '479': 'bancoItau',
+  '352': 'bancoSantanderBrasil',
+  '386': 'nubank',
+  '140': 'nubank',
+  '626': 'c6Bank',
+  '413': 'bancoVotorantim',
+  '016': 'bancoob',
+  '672': 'stonePagamentos',
+  '113': 'neon',
+  '426': 'neon',
+  '469': 'picPay',
+  '555': 'bancoPan',
+  '518': 'mercadoPago',
 }
 
 const toRule = (row: Raw): MethodRule => ({
