@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { errorReason } from '@/lib/error-reason'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { Fragment, useState } from 'react'
@@ -255,7 +256,8 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
       queryClient.invalidateQueries({ queryKey: ['delivery-schedule-list'] })
       queryClient.invalidateQueries({ queryKey: ['delivery-schedule-totals'] })
     },
-    onError: () => toast.error('Algo deu errado. Tente de novo.'),
+    onError: (error) =>
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.')),
   })
 
   const handleFinishService = (id: string) => {
@@ -311,7 +313,8 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
       queryClient.invalidateQueries({ queryKey: ['delivery-schedule-list'] })
       queryClient.invalidateQueries({ queryKey: ['delivery-schedule-totals'] })
     },
-    onError: () => toast.error('Algo deu errado. Tente de novo.'),
+    onError: (error) =>
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.')),
   })
 
   const handleFinishAll = () => {
@@ -348,7 +351,8 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
       setSelected([])
       refreshSchedule()
     },
-    onError: () => toast.error('Algo deu errado. Tente de novo.'),
+    onError: (error) =>
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.')),
   })
 
   const handleFinishDeliveries = () => {
@@ -408,7 +412,9 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
 
       window.open(url, '_blank')
     } catch (error) {
-      toast.error('Não deu para gerar o PDF. Tente de novo.')
+      toast.error(
+        errorReason(error, 'Não deu para gerar o PDF. Tente de novo.'),
+      )
       console.error('Erro ao gerar PDF:', error)
     } finally {
       setIsLoadingPDF((prev) => prev.filter((id) => id !== data?.id))

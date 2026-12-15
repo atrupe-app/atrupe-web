@@ -1,4 +1,5 @@
 // React
+import { errorReason } from '@/lib/error-reason'
 import { SheetCountBadges } from '@/components/common/SheetCountBadges'
 import { Fragment, useState } from 'react'
 
@@ -107,7 +108,7 @@ export function OrderItems({ data }: Props) {
       await mutationDuplicate.mutateAsync(item.id)
       toast.success('Item duplicado')
     } catch (error) {
-      toast.error('Erro ao duplicar item')
+      toast.error(errorReason(error, 'Erro ao duplicar item'))
     }
   }
 

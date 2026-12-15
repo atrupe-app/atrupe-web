@@ -1,6 +1,7 @@
 'use client'
 
 // UI
+import { errorReason } from '@/lib/error-reason'
 import { toast } from 'sonner'
 import {
   Dialog,
@@ -64,7 +65,7 @@ export function AddSellerDialog({ open, setOpen, rowData }: Props) {
     },
     onError: (err) => {
       console.error(err)
-      toast.error('Algo deu errado. Tente de novo.')
+      toast.error(errorReason(err, 'Algo deu errado. Tente de novo.'))
     },
   })
 

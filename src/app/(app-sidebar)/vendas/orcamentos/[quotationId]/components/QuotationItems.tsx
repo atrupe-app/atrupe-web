@@ -1,4 +1,5 @@
 // React
+import { errorReason } from '@/lib/error-reason'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { PriceExplanationLink } from './PriceExplanationLink'
 import { SheetCountBadges } from '@/components/common/SheetCountBadges'
@@ -301,7 +302,7 @@ export function QuotationItems({ data }: Props) {
       await mutationDuplicate.mutateAsync(item.id)
       toast.success('Item duplicado')
     } catch (error) {
-      toast.error('Erro ao duplicar item')
+      toast.error(errorReason(error, 'Erro ao duplicar item'))
     }
   }
 

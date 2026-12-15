@@ -9,6 +9,8 @@
 // actions, rotas), roda a função direto, como antes. A rota só chama o que
 // está em src/app/api/leitura/leituras.ts.
 
+import { avisarRecusaDeLeitura } from '@/lib/recusa-de-leitura'
+
 async function lerPelaRota(chave: string, args: unknown[]): Promise<any> {
   const query = new URLSearchParams({ f: chave, a: JSON.stringify(args) })
   const res = await fetch(`/api/leitura?${query}`, { cache: 'no-store' })
@@ -23,6 +25,9 @@ async function lerPelaRota(chave: string, args: unknown[]): Promise<any> {
   if (!res.ok || !corpo) {
     throw new Error(corpo?.message || 'Não deu para carregar os dados.')
   }
+  // Uma leitura antiga foi recusada por permissão e devolveu vazio: o aviso
+  // diz qual permissão falta (lib/recusa-de-leitura.ts)
+  if (corpo.recusa) avisarRecusaDeLeitura(corpo.recusa)
   return corpo.resultado
 }
 

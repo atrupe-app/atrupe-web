@@ -1,6 +1,7 @@
 'use client'
 
 // UI
+import { errorReason } from '@/lib/error-reason'
 import { toast } from 'sonner'
 import {
   AlertDialog,
@@ -43,8 +44,8 @@ export function WipeTrainingDataAlertDialog(props: Props) {
       toast.success('Todos os dados referentes à série de venda foram apagados')
       handleOpenChange(false)
     },
-    onError: () => {
-      toast.error('Algo deu errado. Tente de novo.')
+    onError: (error) => {
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.'))
     },
   })
 

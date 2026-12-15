@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { errorReason } from '@/lib/error-reason'
 import { useState, useEffect } from 'react'
 
 // UI
@@ -71,8 +72,8 @@ export function NewEmployeeDialog() {
 
       handleOpenChange(false)
     },
-    onError: () => {
-      toast.error('Algo deu errado. Tente de novo.')
+    onError: (error) => {
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.'))
     },
   })
 

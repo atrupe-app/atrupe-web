@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { errorReason } from '@/lib/error-reason'
 import { useEffect, useState } from 'react'
 
 // UI
@@ -88,8 +89,8 @@ export function NewCategoryDialog({
       toast.success('Sucesso')
       handleOpenChange(false)
     },
-    onError: () => {
-      toast.error('Algo deu errado. Tente de novo.')
+    onError: (error) => {
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.'))
     },
   })
 

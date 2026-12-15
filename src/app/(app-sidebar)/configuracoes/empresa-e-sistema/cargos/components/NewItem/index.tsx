@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { errorReason } from '@/lib/error-reason'
 import { useEffect, useState } from 'react'
 
 // UI
@@ -81,7 +82,7 @@ export function NewItemDialog({ open, setOpen, rowData, editMode }: Props) {
     },
     onError: (error) => {
       console.error(error)
-      toast.error('Algo deu errado. Tente de novo.')
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.'))
     },
   })
 

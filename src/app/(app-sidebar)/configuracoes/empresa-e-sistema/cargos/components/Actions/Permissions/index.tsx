@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { errorReason } from '@/lib/error-reason'
 import { Fragment, useEffect, useState } from 'react'
 
 // UI
@@ -337,8 +338,8 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
       toast.success('Permissões salvas')
       handleOpenChange(false)
     },
-    onError: () => {
-      toast.error('Algo deu errado. Tente de novo.')
+    onError: (error) => {
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.'))
     },
   })
 

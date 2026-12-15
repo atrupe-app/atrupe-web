@@ -12,6 +12,8 @@ import {
   isGenericForbidden,
   parsePlanError,
 } from '@/lib/api-error-message'
+import type { Falha } from '@/lib/error-reason'
+import { anotarRecusa } from '@/lib/recusa-de-leitura.server'
 import { defaultRoutes } from './routes'
 
 const defaultRoute = defaultRoutes()
@@ -78,6 +80,7 @@ export const getDataOld = async ({
   } catch (error: any) {
     // Re-throw Next.js redirect errors (ex: redirect('/logout') no interceptor)
     if (error?.digest?.startsWith?.('NEXT_REDIRECT')) throw error
+    anotarRecusa(error?.response?.data)
     console.error(
       `Erro em getDataOld [${route}]:`,
       error?.response?.status,
@@ -173,6 +176,7 @@ export const getItemOld = async ({
     return res.data
   } catch (error: any) {
     if (error?.digest?.startsWith?.('NEXT_REDIRECT')) throw error
+    anotarRecusa(error?.response?.data)
     console.error(
       `Erro em getItemOld [${route}/${id}]:`,
       error?.response?.status,
@@ -214,6 +218,44 @@ export const getItem = async ({
   }
 }
 
+/**
+ * O motivo que a API deu para a falha, ou vazio quando ela não disse (rede,
+ * erro interno): o aviso da tela fica então com o texto padrão.
+ */
+const motivoDaFalha = (error: any): string => {
+  const payload = error?.response?.data
+  if (!payload) return ''
+  const message = extractApiErrorMessage(payload)
+  return message === 'Erro desconhecido.' ? '' : message
+}
+
+/**
+ * Roda a gravação antiga e devolve a falha como dado. Lançada, a mensagem não
+ * chegaria ao navegador (ver lib/error-reason.ts).
+ */
+async function segura<T>(gravar: () => Promise<T>): Promise<T | Falha> {
+  try {
+    return await gravar()
+  } catch (error: any) {
+    if (error?.digest?.startsWith?.('NEXT_REDIRECT')) throw error
+    console.error('Gravação recusada:', error?.response?.status, error?.message)
+    return { __falha: motivoDaFalha(error) }
+  }
+}
+
+export const createItemSeguro = async (
+  args: Parameters<typeof createItem>[0],
+) => segura(() => createItem(args))
+
+export const updateItemSeguro = async (
+  route: string,
+  id: string | number,
+  data: unknown,
+) => segura(() => updateItem(route, id, data))
+
+export const deleteItemSeguro = async (route: string, id?: string | number) =>
+  segura(() => deleteItem(route, id))
+
 // CRIAR ❌ Não usar mais (TODO: Excluir este depois de refatorar onde é usado)
 export const createItem = async ({
   route,
@@ -246,8 +288,12 @@ export const createItem = async ({
     const finalMsg = Array.isArray(extractedMsg)
       ? extractedMsg[0]
       : extractedMsg
-    throw new Error(
-      typeof finalMsg === 'string' ? finalMsg : JSON.stringify(finalMsg),
+    // A resposta vai junto: é dela que sai o motivo do aviso (segura)
+    throw Object.assign(
+      new Error(
+        typeof finalMsg === 'string' ? finalMsg : JSON.stringify(finalMsg),
+      ),
+      { response: error.response },
     )
   }
 }

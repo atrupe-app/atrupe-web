@@ -1,6 +1,7 @@
 'use client'
 
 // UI
+import { errorReason } from '@/lib/error-reason'
 import { toast } from 'sonner'
 import {
   AlertDialog,
@@ -44,8 +45,8 @@ export function DisableSerieAlertDialog(props: Props) {
       toast.success('Status alterado.')
       onChange(false)
     },
-    onError: () => {
-      toast.error('Algo deu errado. Tente de novo.')
+    onError: (error) => {
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.'))
     },
   })
 

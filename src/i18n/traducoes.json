@@ -24494,5 +24494,249 @@
   "e6a86db2b0": {
     "es": "Por eso tu nombre no aparece en la lista de vendedores. Para crear presupuestos, quien administra la cuenta te incluye en Configuración › Ventas › Perfil de vendedor, o libera en tu cargo el permiso \"Ventas › Ventas de otros vendedores\" (Edita) para crear a nombre de otro vendedor.",
     "en": "That is why your name is not in the salesperson list. To create quotations, the account administrator adds you in Settings › Sales › Salesperson role, or grants your role the \"Sales › Other salespeople’s sales\" (Edit) permission so you can create on behalf of another salesperson."
+  },
+  "5598f9dec7": {
+    "es": "Identificador inválido.",
+    "en": "Invalid identifier."
+  },
+  "b9d634a1ab": {
+    "es": "Usuario no encontrado.",
+    "en": "User not found."
+  },
+  "1b225aaa66": {
+    "es": "Importación no encontrada.",
+    "en": "Import not found."
+  },
+  "3ccde1937f": {
+    "es": "Archivo no encontrado. Envía el archivo de nuevo.",
+    "en": "File not found. Please upload the file again."
+  },
+  "8cd3c6cbde": {
+    "es": "Cliente no encontrado.",
+    "en": "Customer not found."
+  },
+  "18bab3d833": {
+    "es": "Presupuesto no encontrado.",
+    "en": "Quotation not found."
+  },
+  "2239655102": {
+    "es": "Ya existe una serie de venta con este código.",
+    "en": "A sales series with this code already exists."
+  },
+  "cff14ab641": {
+    "es": "Empresa no identificada.",
+    "en": "Company not identified."
+  },
+  "e054527d54": {
+    "es": "Tipo de fecha inválido. Usa vencimiento o pago.",
+    "en": "Invalid date type. Use due date or payment date."
+  },
+  "617a7b357f": {
+    "es": "Solicitud de activación fiscal no encontrada.",
+    "en": "Tax activation request not found."
+  },
+  "c57d82e213": {
+    "es": "Empresa no encontrada.",
+    "en": "Company not found."
+  },
+  "a3cf893e06": {
+    "es": "Plan no encontrado.",
+    "en": "Plan not found."
+  },
+  "9954c4ddb2": {
+    "es": "Proveedor no encontrado.",
+    "en": "Supplier not found."
+  },
+  "ef8888fd76": {
+    "es": "La empresa no tiene forma de pago registrada.",
+    "en": "The company has no payment method registered."
+  },
+  "a6387226f1": {
+    "es": "No se pudo actualizar la etapa de producción.",
+    "en": "Could not update the production stage."
+  },
+  "356e95c708": {
+    "es": "Programación de entrega no encontrada.",
+    "en": "Delivery schedule not found."
+  },
+  "fe5fde8fe1": {
+    "es": "No se pudo actualizar la programación de entrega y el estado de la orden.",
+    "en": "Could not update the delivery schedule and the order status."
+  },
+  "5cd6e33f6c": {
+    "es": "No se pudo concluir la programación de entrega.",
+    "en": "Could not finish the delivery schedule."
+  },
+  "565de64c37": {
+    "es": "No se pudo crear la serie de venta.",
+    "en": "Could not create the sales series."
+  },
+  "a12505800a": {
+    "es": "No se pudieron cargar las series de venta.",
+    "en": "Could not load the sales series."
+  },
+  "4a7b56fa1f": {
+    "es": "Serie de venta no encontrada.",
+    "en": "Sales series not found."
+  },
+  "d8a391d44e": {
+    "es": "No se pudo actualizar la serie de venta.",
+    "en": "Could not update the sales series."
+  },
+  "d662bfb041": {
+    "es": "No se pudo procesar el documento de los términos.",
+    "en": "Could not process the terms document."
+  },
+  "74f1870e64": {
+    "es": "Contrato no encontrado.",
+    "en": "Contract not found."
+  },
+  "ec0a3c3835": {
+    "es": "No se pudo registrar la aceptación del contrato.",
+    "en": "Could not record the contract acceptance."
+  },
+  "1d9140fd8b": {
+    "es": "Ya existe un contrato con esta versión.",
+    "en": "A contract with this version already exists."
+  },
+  "b51f48bb9d": {
+    "es": "Este usuario todavía no aceptó ningún contrato.",
+    "en": "This user has not accepted any contract yet."
+  },
+  "f938d177bd": {
+    "es": "No se pudo cargar el contrato aceptado.",
+    "en": "Could not load the accepted contract."
+  },
+  "31c2e4dfec": {
+    "es": "No se pudieron cargar los cargos.",
+    "en": "Could not load the roles."
+  },
+  "0afbf199c8": {
+    "es": "No se pudo actualizar el cargo.",
+    "en": "Could not update the role."
+  },
+  "8f2488f741": {
+    "es": "Estándares de límite de crédito no encontrados.",
+    "en": "Credit limit defaults not found."
+  },
+  "adb9d2408d": {
+    "es": "Modelo no encontrado.",
+    "en": "Template not found."
+  },
+  "7ff956868e": {
+    "es": "Ya existe una nómina con este nombre para algunos colaboradores.",
+    "en": "A payroll with this name already exists for some employees."
+  },
+  "b351673927": {
+    "es": "Empresa inválida.",
+    "en": "Invalid company."
+  },
+  "be4421a06c": {
+    "es": "Ya existe una nómina con esta referencia.",
+    "en": "A payroll with this reference already exists."
+  },
+  "25bfbec607": {
+    "es": "Colaborador inválido.",
+    "en": "Invalid employee."
+  },
+  "d0ea3ba8f4": {
+    "es": "Gasto fijo no encontrado.",
+    "en": "Fixed expense not found."
+  },
+  "8da325e97d": {
+    "es": "No se pudo cargar el flujo financiero.",
+    "en": "Could not load the financial flow."
+  },
+  "427afaed7e": {
+    "es": "No se pudieron cargar las cuentas bancarias.",
+    "en": "Could not load the bank accounts."
+  },
+  "5dce0546d7": {
+    "es": "No se pudo actualizar la cuenta bancaria.",
+    "en": "Could not update the bank account."
+  },
+  "4c87b04caf": {
+    "es": "Informa el tipo.",
+    "en": "Enter the type."
+  },
+  "7d10a480fb": {
+    "es": "Tipo inválido.",
+    "en": "Invalid type."
+  },
+  "7842aa950a": {
+    "es": "No se pudo cargar la condición de pago.",
+    "en": "Could not load the payment terms."
+  },
+  "28efe3153f": {
+    "es": "No se pudo eliminar la forma de pago.",
+    "en": "Could not delete the payment method."
+  },
+  "b1fe83abfe": {
+    "es": "No se pudieron importar los productos.",
+    "en": "Could not import the products."
+  },
+  "d7dede556c": {
+    "es": "No se pudieron cargar los proveedores.",
+    "en": "Could not load the suppliers."
+  },
+  "f31086760f": {
+    "es": "Archivo no encontrado.",
+    "en": "File not found."
+  },
+  "0e2f9b83dc": {
+    "es": "Tipo de importación inválido.",
+    "en": "Invalid import type."
+  },
+  "9bf66d4b06": {
+    "es": "La importación debe validarse antes de procesar.",
+    "en": "The import must be validated before processing."
+  },
+  "927caf2a1b": {
+    "es": "No autorizado.",
+    "en": "Unauthorized."
+  },
+  "024e0256f3": {
+    "es": "No se pudieron cargar los vendedores.",
+    "en": "Could not load the salespeople."
+  },
+  "25459baa6b": {
+    "es": "Este presupuesto es de otro vendedor. Para abrirlo, tu cargo necesita el permiso \"Ventas › Ventas de otros vendedores\" (Visualiza). Quien administra la cuenta lo libera en Configuración › Empresa y sistema › Colaboradores y usuarios › Cargos.",
+    "en": "This quotation belongs to another salesperson. To open it, your role needs the \"Sales › Other salespeople’s sales\" (View) permission. The account administrator grants it in Settings › Company and system › Employees and users › Roles."
+  },
+  "11633e1b09": {
+    "es": "Este presupuesto es de otro vendedor. Para modificarlo, tu cargo necesita el permiso \"Ventas › Ventas de otros vendedores\" (Edita). Quien administra la cuenta lo libera en Configuración › Empresa y sistema › Colaboradores y usuarios › Cargos.",
+    "en": "This quotation belongs to another salesperson. To change it, your role needs the \"Sales › Other salespeople’s sales\" (Edit) permission. The account administrator grants it in Settings › Company and system › Employees and users › Roles."
+  },
+  "b723ddd42a": {
+    "es": "Solo puedes crear presupuestos a tu nombre. Para crear a nombre de otro vendedor, tu cargo necesita el permiso \"Ventas › Ventas de otros vendedores\" (Edita). Quien administra la cuenta lo libera en Configuración › Empresa y sistema › Colaboradores y usuarios › Cargos.",
+    "en": "You can only create quotations in your own name. To create on behalf of another salesperson, your role needs the \"Sales › Other salespeople’s sales\" (Edit) permission. The account administrator grants it in Settings › Company and system › Employees and users › Roles."
+  },
+  "fdd9905334": {
+    "es": "No estás en el Perfil de vendedor, por eso tu nombre no aparece en la lista. Para crear presupuestos, quien administra la cuenta te incluye en Configuración › Ventas › Perfil de vendedor. Para crear a nombre de otro vendedor, tu cargo necesita el permiso \"Ventas › Ventas de otros vendedores\" (Edita).",
+    "en": "You are not in the Salesperson role, so your name is not in the list. To create quotations, the account administrator adds you in Settings › Sales › Salesperson role. To create on behalf of another salesperson, your role needs the \"Sales › Other salespeople’s sales\" (Edit) permission."
+  },
+  "f255da1694": {
+    "es": "No tienes permiso para esta acción.",
+    "en": "You do not have permission for this action."
+  },
+  "b8e84f5b59": {
+    "es": "Tu usuario no tiene cargo y por eso no tiene permisos. Quien administra la cuenta define el cargo en Configuración › Empresa y sistema › Colaboradores y usuarios.",
+    "en": "Your user has no role, and therefore no permissions. The account administrator sets the role in Settings › Company and system › Employees and users."
+  },
+  "67997e4f26": {
+    "es": "Tu cargo no tiene el permiso {permissao}. Quien administra la cuenta lo libera en Configuración › Empresa y sistema › Colaboradores y usuarios › Cargos.",
+    "en": "Your role does not have the {permissao} permission. The account administrator grants it in Settings › Company and system › Employees and users › Roles."
+  },
+  "1a096c6d70": {
+    "es": "Tu cargo no tiene ninguno de estos permisos: {permissoes}. Quien administra la cuenta lo libera en Configuración › Empresa y sistema › Colaboradores y usuarios › Cargos.",
+    "en": "Your role has none of these permissions: {permissoes}. The account administrator grants it in Settings › Company and system › Employees and users › Roles."
+  },
+  "99c38e9b8e": {
+    "es": "No se pudo abrir esta nómina",
+    "en": "Could not open this payroll"
+  },
+  "ef6eb4ed06": {
+    "es": "Parte de esta pantalla puede aparecer vacía",
+    "en": "Part of this screen may appear empty"
   }
 }

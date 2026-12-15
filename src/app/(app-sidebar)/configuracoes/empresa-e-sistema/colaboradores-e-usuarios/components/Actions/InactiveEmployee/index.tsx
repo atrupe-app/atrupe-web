@@ -1,6 +1,7 @@
 'use client'
 
 // Icons
+import { errorReason } from '@/lib/error-reason'
 import { IconAlertTriangle } from '@tabler/icons-react'
 
 // UI
@@ -45,8 +46,8 @@ export function InactiveEmployeeAlertDialog(props: Props) {
       // toast.success('Status alterado.')
       onChange(false)
     },
-    onError: () => {
-      toast.error('Algo deu errado. Tente de novo.')
+    onError: (error) => {
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.'))
     },
   })
 

@@ -1,6 +1,7 @@
 'use client'
 
 // UI
+import { errorReason } from '@/lib/error-reason'
 import { InfoHint } from '@/components/common/InfoHint'
 import {
   Dialog,
@@ -148,7 +149,7 @@ export function EditEmployeeDialog({
     },
     onError: (error) => {
       console.error(error)
-      toast.error('Algo deu errado. Tente de novo.')
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.'))
     },
   })
 
