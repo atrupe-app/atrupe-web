@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
 import { InfoHint } from '@/components/common/InfoHint'
 import { useState, useEffect } from 'react'
 
@@ -88,6 +89,9 @@ export function NewPaymentCondition({
       dayInterval: rowData?.dayInterval || 0,
       generateInvoice: rowData?.generateInvoice || false,
       invoiceType: rowData?.invoiceType || undefined,
+      feeSupplierId: rowData?.feeSupplier
+        ? { label: rowData.feeSupplier.name, value: rowData.feeSupplier.id }
+        : null,
     },
   })
 
@@ -199,14 +203,16 @@ export function NewPaymentCondition({
             ),
           }
         : form
+    // O fornecedor da taxa vai pelo id; vazio limpa o que estava
+    const body = { ...data, feeSupplierId: form.feeSupplierId?.value ?? null }
     const result = editMode
       ? await updateItemNew({
           route: `/payment-condition/${rowData?.id}`,
-          data,
+          data: body,
         })
       : await createItemNew({
           route: '/payment-condition',
-          data,
+          data: body,
         })
 
     if (result.success) {
@@ -432,6 +438,20 @@ export function NewPaymentCondition({
                     </div>
                   </div>
                 )}
+
+              {canManageTaxInput && (
+                <div className="w-full space-y-1">
+                  <SupplierSelector
+                    name="feeSupplierId"
+                    label="Operadora (fornecedor que fica com a taxa)"
+                    width="w-full"
+                  />
+                  <p className="text-xs text-gray">
+                    Opcional. Na compensação de um recebimento provisionado, a
+                    taxa vira despesa no nome deste fornecedor.
+                  </p>
+                </div>
+              )}
 
               {canManageTaxInput && (
                 <div className="flex items-center gap-1.5 text-xs text-gray">

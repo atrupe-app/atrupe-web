@@ -24778,5 +24778,37 @@
   "f3038c651b": {
     "es": "La tarjeta de crédito de la empresa solo paga, y solo con tarjeta de crédito. Por eso las formas quedan bloqueadas.",
     "en": "The company credit card only pays, and only by credit card. That is why the methods are locked."
+  },
+  "e5690a48d6": {
+    "es": "Operadora (proveedor que se queda con la tasa)",
+    "en": "Card processor (supplier that keeps the fee)"
+  },
+  "a266ced595": {
+    "es": "Opcional. En la compensación de un cobro provisionado, la tasa se convierte en un gasto a nombre de este proveedor.",
+    "en": "Optional. When a provisioned receipt is cleared, the fee becomes an expense under this supplier."
+  },
+  "f1f8381987": {
+    "es": "El valor que entró en la cuenta no puede ser mayor que el recibido.",
+    "en": "The amount deposited cannot be greater than the amount received."
+  },
+  "20e2d163fe": {
+    "es": "Informa el proveedor que se queda con la tasa (la operadora de tarjeta).",
+    "en": "Enter the supplier that keeps the fee (the card processor)."
+  },
+  "6f1af628da": {
+    "es": "Valor que entró en la cuenta",
+    "en": "Amount deposited"
+  },
+  "3d6d4d43c3": {
+    "es": "Tasa de la operadora: {fee}",
+    "en": "Card processor fee: {fee}"
+  },
+  "97620c0ea0": {
+    "es": "El cobro entra por el valor completo y la tasa sale como gasto del proveedor de abajo. En la cuenta queda el valor que entró.",
+    "en": "The receipt is recorded at the full amount and the fee is recorded as an expense under the supplier below. The account keeps the amount deposited."
+  },
+  "e4c7479379": {
+    "es": "Proveedor que se queda con la tasa",
+    "en": "Supplier that keeps the fee"
   }
 }

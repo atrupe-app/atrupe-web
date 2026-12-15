@@ -30,6 +30,11 @@ export const schema = z.object({
   dayInterval: z.number().min(0, 'Não pode ser negativo'),
   generateInvoice: z.boolean().optional(),
   invoiceType: z.enum(['NFE', 'NFSE', 'NFCE']).optional(),
+  // A operadora: o fornecedor que fica com a taxa desta forma (15/12/2026)
+  feeSupplierId: z
+    .object({ label: z.string(), value: z.string() })
+    .nullable()
+    .optional(),
 })
 
 export type FormType = z.infer<typeof schema>
