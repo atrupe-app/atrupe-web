@@ -3,6 +3,10 @@
     "es": "Tablero del sector",
     "en": "Department board"
   },
+  "1144419083": {
+    "es": "No se pudo abrir este presupuesto",
+    "en": "Could not open this quotation"
+  },
   "1252118619": {
     "es": "Tiempo indicado, una vez",
     "en": "Time entered, once"
@@ -24478,5 +24482,17 @@
   "bd21f7ec2d": {
     "es": "Recarga la página. Si el error vuelve, envía a soporte el texto de abajo y cuenta qué estabas haciendo.",
     "en": "Reload the page. If the error comes back, send the text below to support and tell us what you were doing."
+  },
+  "f496f4afff": {
+    "es": "No se pudo abrir esta orden de servicio",
+    "en": "Could not open this service order"
+  },
+  "04c5252578": {
+    "es": "No estás en el Perfil de vendedor",
+    "en": "You are not in the Salesperson role"
+  },
+  "e6a86db2b0": {
+    "es": "Por eso tu nombre no aparece en la lista de vendedores. Para crear presupuestos, quien administra la cuenta te incluye en Configuración › Ventas › Perfil de vendedor, o libera en tu cargo el permiso \"Ventas › Ventas de otros vendedores\" (Edita) para crear a nombre de otro vendedor.",
+    "en": "That is why your name is not in the salesperson list. To create quotations, the account administrator adds you in Settings › Sales › Salesperson role, or grants your role the \"Sales › Other salespeople’s sales\" (Edit) permission so you can create on behalf of another salesperson."
   }
 }
