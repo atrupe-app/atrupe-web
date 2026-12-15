@@ -1,4 +1,5 @@
 // React
+import { suggestedCardFee } from '@/lib/card-fee'
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
 import { usePaymentConditions } from '@/hooks/queries/usePaymentConditions'
@@ -95,16 +96,17 @@ export function CompensateDialog({
   const deposited = watch('deposited')
   const fee = canFee && deposited != null ? received - deposited : 0
 
-  const suggestedFee = useMemo(() => {
-    const rows = [...(condition?.installments ?? [])]
-    if (!canFee || !rows.length || !received) return 0
-    if (condition?.costType === 'VALUE') {
-      return Math.min(Math.round(rows[0].operatorFeeRate || 0), received)
-    }
-    const parts = transactionData?.installmentsQuantity || 1
-    const rate = rows[Math.min(parts, rows.length) - 1].operatorFeeRate || 0
-    return Math.round((received * rate) / 100)
-  }, [canFee, condition, received, transactionData?.installmentsQuantity])
+  const suggestedFee = useMemo(
+    () =>
+      canFee
+        ? suggestedCardFee(
+            condition,
+            received,
+            transactionData?.installmentsQuantity || 1,
+          )
+        : 0,
+    [canFee, condition, received, transactionData?.installmentsQuantity],
+  )
 
   // O sugerido entra quando o diálogo abre e a condição chega; depois, o que
   // a pessoa digitar fica

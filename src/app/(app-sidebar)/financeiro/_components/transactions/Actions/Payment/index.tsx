@@ -1,4 +1,7 @@
 // React
+import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
+import { usePaymentConditions } from '@/hooks/queries/usePaymentConditions'
+import { suggestedCardFee } from '@/lib/card-fee'
 import { AlertBanner } from '@/components/ui/alert-banner'
 import { useEffect, useMemo, useRef } from 'react'
 
@@ -125,8 +128,58 @@ export function PaymentDialog({
     type === 'payable' && transactionData?.financialType === 'ADVANCE'
   const advanceChanged = isAdvance && difference !== 0
 
+  // A taxa da operadora na baixa (Maicol, 15/12/2026): quem recebe em uma
+  // etapa, sem conciliar, vê o valor a receber já sem a taxa cadastrada na
+  // condição de pagamento, e informa o que caiu de fato. A diferença vira
+  // despesa do fornecedor que fica com a taxa. Na conta que provisiona, a
+  // taxa fica para a compensação, quando o dinheiro cai.
+  const { data: conditions } = usePaymentConditions()
+  const condition = conditions.find((item) => item.id === paymentConditionId)
+  const provisions =
+    accountOptions
+      .find((account) => account.id === bankAccountId)
+      ?.rules.find((rule) => rule.methodId === paymentConditionId)
+      ?.incomeType === 'PROVISION'
+  const suggestedFee = useMemo(
+    () =>
+      type === 'receivable' && canCreatePaymentDifference() && !provisions
+        ? suggestedCardFee(
+            condition,
+            totalValue,
+            transactionData?.installmentsQuantity || 1,
+          )
+        : 0,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [type, provisions, condition, totalValue, transactionData],
+  )
+  const isCardFee = suggestedFee > 0 && difference < 0
+
+  // O valor recebido acompanha a forma e a conta escolhidas: sem a taxa
+  // quando a forma tem uma, cheio nas outras. Depois, vale o que a pessoa
+  // digitar
+  const lastSuggestedRef = useRef<number | null>(null)
+  useEffect(() => {
+    if (!open || !totalValue) {
+      lastSuggestedRef.current = null
+      return
+    }
+    if (lastSuggestedRef.current === suggestedFee) return
+    // Na abertura sem taxa, o valor já está cheio: não mexe
+    if (lastSuggestedRef.current !== null || suggestedFee > 0) {
+      setValue('amount', totalValue - suggestedFee)
+    }
+    lastSuggestedRef.current = suggestedFee
+    setValue(
+      'feeSupplierId',
+      condition?.feeSupplier
+        ? { label: condition.feeSupplier.name, value: condition.feeSupplier.id }
+        : null,
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, totalValue, suggestedFee, condition?.feeSupplier?.id])
+
   // Se há diferença, determina se os campos de centro de custos são obrigatórios
-  const hasDifference = difference !== 0 && !isAdvance
+  const hasDifference = difference !== 0 && !isAdvance && !isCardFee
 
   // Calcula o tipo da diferença atual
   const differenceType = useMemo(() => {
@@ -196,7 +249,7 @@ export function PaymentDialog({
 
   const paymentLabel = type === 'payable' ? 'Valor pago' : 'Valor recebido'
 
-  const submitPayment = async (data: FormType) => {
+  const submitPayment = async ({ feeSupplierId, ...data }: FormType) => {
     delete data.totalValue
     delete data.bankId
 
@@ -222,6 +275,16 @@ export function PaymentDialog({
       delete submitData.differenceCategoryId
     }
 
+    // A taxa da operadora: a parcela baixa pelo valor cheio, e o valor que
+    // caiu na conta vai ao lado, com o fornecedor que fica com a taxa
+    if (isCardFee) {
+      Object.assign(submitData, {
+        amount: totalValue,
+        deposited: data.amount,
+        feeSupplierId: feeSupplierId?.value,
+      })
+    }
+
     const response = await updateItemNew({
       route: `/financial/${type}/pay-installment/${rowData?.id}`,
       data: submitData,
@@ -242,6 +305,12 @@ export function PaymentDialog({
   }
 
   const onSubmit = async (data: FormType) => {
+    if (isCardFee && !data.feeSupplierId?.value) {
+      toast.error(
+        'Informe o fornecedor que fica com a taxa (a operadora de cartão).',
+      )
+      return
+    }
     if (hasDifference && !canCreatePaymentDifference()) {
       const confirmed = await alertDialog.open({
         title: 'Alterar valor?',
@@ -370,6 +439,24 @@ export function PaymentDialog({
                   title={`O vale passa a ser de ${formatCurrencyToBrl(amount)} na folha`}
                   description="O valor pago corrige o vale e o salário a receber. Ele não pode passar do que o colaborador tem a receber nesta folha."
                 />
+              )}
+
+              {isCardFee && (
+                <div className="w-full space-y-3 rounded-lg border bg-gray-50 p-4">
+                  <p className="text-sm font-medium text-gray-800">
+                    {`Taxa da operadora: ${formatCurrencyToBrl(-difference)}`}
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    O valor recebido já vem sem a taxa cadastrada nesta forma de
+                    pagamento. Confira com o que caiu na conta e corrija se for
+                    diferente. A taxa sai como despesa do fornecedor abaixo.
+                  </p>
+                  <SupplierSelector
+                    name="feeSupplierId"
+                    label="Fornecedor que fica com a taxa"
+                    width="w-full"
+                  />
+                </div>
               )}
 
               {/* Seção de Diferença */}

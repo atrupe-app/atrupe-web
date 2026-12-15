@@ -24810,5 +24810,13 @@
   "e4c7479379": {
     "es": "Proveedor que se queda con la tasa",
     "en": "Supplier that keeps the fee"
+  },
+  "14eec6cd6e": {
+    "es": "Tasa de la operadora: {difference}",
+    "en": "Card processor fee: {difference}"
+  },
+  "f345472fe0": {
+    "es": "El valor recibido ya viene sin la tasa registrada en esta forma de pago. Compáralo con lo que entró en la cuenta y corrígelo si es diferente. La tasa sale como gasto del proveedor de abajo.",
+    "en": "The amount received already comes without the fee registered for this payment method. Check it against what was deposited and correct it if different. The fee is recorded as an expense under the supplier below."
   }
 }
