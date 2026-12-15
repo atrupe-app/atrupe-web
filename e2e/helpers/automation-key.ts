@@ -8,7 +8,7 @@ import type { Page } from '@playwright/test'
  * sem a variável, nada muda (homologação e ambiente local não precisam).
  * Chame antes de abrir o /login.
  */
-export async function useAutomationKey(page: Page): Promise<void> {
+export async function applyAutomationKey(page: Page): Promise<void> {
   const key = process.env.AUTOMATION_ACCESS_KEY?.trim()
   if (!key) return
   await page.addInitScript((value) => {

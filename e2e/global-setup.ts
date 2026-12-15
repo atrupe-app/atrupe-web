@@ -1,7 +1,7 @@
 import { chromium, type FullConfig } from '@playwright/test'
 
 import { getTestCredentials } from './helpers/credentials'
-import { useAutomationKey } from './helpers/automation-key'
+import { applyAutomationKey } from './helpers/automation-key'
 
 async function globalSetup(config: FullConfig) {
   // Pega a URL do projeto (que veio do E2E_BASE_URL no config) ou usa localhost
@@ -15,7 +15,7 @@ async function globalSetup(config: FullConfig) {
   const browser = await chromium.launch()
   const page = await browser.newPage()
 
-  await useAutomationKey(page)
+  await applyAutomationKey(page)
   const response = await page.goto(`${baseURL}/login`)
 
   // Sem esta checagem, um ambiente fora do ar falha 30s depois com "locator.fill
