@@ -11,6 +11,10 @@
     "es": "Cuentas por pagar vencidas",
     "en": "Overdue payables"
   },
+  "1793394204": {
+    "es": "Pagar resumen",
+    "en": "Pay statement"
+  },
   "1894877499": {
     "es": "Tercerizado puntual",
     "en": "One-off outsourced"
@@ -24371,10 +24375,6 @@
     "es": "Categoría sugerida por el nombre del comercio. Verifique y cambie si no corresponde.",
     "en": "Category suggested from the store name. Check it and change it if it is wrong."
   },
-  "1793394204": {
-    "es": "Pagar resumen",
-    "en": "Pay statement"
-  },
   "e65751fbf9": {
     "es": "Pagar el resumen de la tarjeta",
     "en": "Pay the card statement"
@@ -24462,5 +24462,9 @@
   "6dce22585f": {
     "es": "Habla con soporte por WhatsApp y explica lo que pasó. Atrupe analiza y puede liberar el acceso.",
     "en": "Message support on WhatsApp and explain what happened. Atrupe will review it and may restore access."
+  },
+  "c7df783d19": {
+    "es": "Ningún vendedor registrado. Regístralo en Configuración › Ventas › Perfil de vendedor.",
+    "en": "No salesperson registered. Add one in Settings › Sales › Salesperson role."
   }
 }

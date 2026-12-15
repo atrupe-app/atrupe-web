@@ -65,6 +65,8 @@ export function SelectSellerField<T extends FieldValues>({
       placeholder={placeholder}
       options={options ?? []}
       width={width}
+      // Lista vazia: "Vazio" não dizia que falta cadastrar o vendedor
+      emptyMessage="Nenhum vendedor cadastrado. Cadastre em Configurações › Vendas › Perfil de vendedor."
       {...props}
     />
   )
