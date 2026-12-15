@@ -42,10 +42,16 @@ function PanelImage({
   )
 }
 
-/** O painel de 738×705, à esquerda do cartão. */
+/**
+ * O painel de 738×705, à esquerda do cartão, mostrado 12% maior (14/12/2026):
+ * o cartão ficou mais alto com a verificação contra robôs, e o painel já não
+ * passava dele em cima e embaixo, como no desenho. O `zoom` aumenta o quadro
+ * inteiro por igual (foto, textos, aviso ou a imagem do Super Admin), sem
+ * mudar as medidas de dentro. Mudou o 1.12, mude o PANEL_ZOOM do FitToWidth.
+ */
 export function AuthSidePanelView({ image, notice }: Props) {
   return (
-    <div className="relative h-[705px] w-[738px] shrink-0 overflow-hidden rounded-[30px] bg-gray-900">
+    <div className="relative h-[705px] w-[738px] shrink-0 overflow-hidden rounded-[30px] bg-gray-900 [zoom:1.12]">
       {notice ? (
         <LoginNoticeCard
           notice={notice}
