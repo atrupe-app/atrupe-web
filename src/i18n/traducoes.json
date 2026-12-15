@@ -24462,5 +24462,149 @@
   "6dce22585f": {
     "es": "Habla con soporte por WhatsApp y explica lo que pasó. Atrupe analiza y puede liberar el acceso.",
     "en": "Message support on WhatsApp and explain what happened. Atrupe will review it and may restore access."
+  },
+  "6354dfe12b": {
+    "es": "Pegue el pedido del cliente tal como llegó, grabe un audio o adjunte el audio o la foto del pedido. La IA arma el borrador con los productos de su catálogo; usted revisa y aplica. Nada se guarda antes de eso.",
+    "en": "Paste the customer request as it came, record an audio message, or attach the audio or a photo of the request. The AI builds the draft with the products from your catalog; you review and apply. Nothing is saved before that."
+  },
+  "55225ec852": {
+    "es": "Revise el texto antes de armar: corrija lo que la lectura entendió mal. El archivo no se guarda.",
+    "en": "Check the text before building: fix anything the reading got wrong. The file is not stored."
+  },
+  "4f44d60ced": {
+    "es": "No se pudo copiar. Seleccione el texto y cópielo.",
+    "en": "Couldn't copy. Select the text and copy it."
+  },
+  "dcc31d0051": {
+    "es": "Gracias. Esto ayuda a mejorar el asistente.",
+    "en": "Thank you. This helps improve the assistant."
+  },
+  "01c1ee5204": {
+    "es": "Consultado: {valor}",
+    "en": "Sources: {valor}"
+  },
+  "22436dacce": {
+    "es": "Copiar la respuesta",
+    "en": "Copy the answer"
+  },
+  "f0442d1bf1": {
+    "es": "Respuesta útil",
+    "en": "Helpful answer"
+  },
+  "4c3b06eabf": {
+    "es": "La respuesta no ayudó",
+    "en": "The answer didn't help"
+  },
+  "7e8d9e48f0": {
+    "es": "No ayudó",
+    "en": "Not helpful"
+  },
+  "23dbade624": {
+    "es": "¿Qué le faltó a la respuesta? (opcional)",
+    "en": "What was missing from the answer? (optional)"
+  },
+  "a91a95517c": {
+    "es": "Enviar",
+    "en": "Send"
+  },
+  "95933149b8": {
+    "es": "Abrir asistente IA: {attention} {valor} para hoy",
+    "en": "Open AI assistant: {attention} {valor} for today"
+  },
+  "c0bd4dbfb8": {
+    "es": "Ver las conversaciones",
+    "en": "See conversations"
+  },
+  "7c14962b16": {
+    "es": "Todavía trabajando en la respuesta...",
+    "en": "Still working on the answer..."
+  },
+  "5df9b8bdb4": {
+    "es": "El archivo supera los 4 MB. Envíe un audio más corto o una foto más pequeña.",
+    "en": "The file is over 4 MB. Send a shorter audio or a smaller photo."
+  },
+  "e10be7f1f7": {
+    "es": "Detener y transcribir",
+    "en": "Stop and transcribe"
+  },
+  "4892ac429d": {
+    "es": "Cancelar la grabación",
+    "en": "Cancel recording"
+  },
+  "f82ee1c129": {
+    "es": "Grabar la pregunta en audio",
+    "en": "Record your question as audio"
+  },
+  "eb8840e5fb": {
+    "es": "Grabar audio",
+    "en": "Record audio"
+  },
+  "bb1a92817b": {
+    "es": "Adjuntar audio o foto",
+    "en": "Attach audio or photo"
+  },
+  "936eeafc9b": {
+    "es": "Adjuntar audio",
+    "en": "Attach audio"
+  },
+  "400e0f780e": {
+    "es": "Leyendo el archivo...",
+    "en": "Reading the file..."
+  },
+  "e9b1274e09": {
+    "es": "¿Cuánto vendí este mes?",
+    "en": "How much did I sell this month?"
+  },
+  "077426b3c1": {
+    "es": "¿A quién debo volver a contactar hoy?",
+    "en": "Who should I follow up with today?"
+  },
+  "bd4f7b54c1": {
+    "es": "¿Qué clientes compraron más en los últimos 90 días?",
+    "en": "Which customers bought the most in the last 90 days?"
+  },
+  "c49c65000f": {
+    "es": "¿Quién está atrasado en las cuentas por cobrar?",
+    "en": "Who is overdue in accounts receivable?"
+  },
+  "ff7deaee17": {
+    "es": "¿Qué vence esta semana en las cuentas por pagar?",
+    "en": "What's due this week in accounts payable?"
+  },
+  "621b638d0b": {
+    "es": "¿Cómo está la caja hoy?",
+    "en": "How is the cash today?"
+  },
+  "dbf7e54429": {
+    "es": "¿Se rechazó alguna nota fiscal en los últimos días?",
+    "en": "Was any invoice rejected in the last few days?"
+  },
+  "f19ca39406": {
+    "es": "¿Qué registros están incompletos?",
+    "en": "Which records are incomplete?"
+  },
+  "f5a1ef55e6": {
+    "es": "¿Cómo registro un producto que se vende por m²?",
+    "en": "How do I add a product sold per m²?"
+  },
+  "be6e55e300": {
+    "es": "Pregunte sobre caja, ventas, clientes, informes o el uso del sistema. Para armar una cotización, pegue el pedido del cliente o use “Armar con IA” en la pantalla de cotizaciones, que también acepta audio y foto.",
+    "en": "Ask about cash, sales, customers, reports or how to use the system. To build a quote, paste the customer request or use “Build with AI” on the quotes screen, which also accepts audio and photos."
+  },
+  "cd7ac8837a": {
+    "es": "Preguntar",
+    "en": "Ask"
+  },
+  "ef0907dfd4": {
+    "es": "Nada requiere atención hoy.",
+    "en": "Nothing needs attention today."
+  },
+  "b4ffe17e58": {
+    "es": "Pruebe a preguntar",
+    "en": "Try asking"
+  },
+  "c3f9c875bc": {
+    "es": "Este navegador no graba audio.",
+    "en": "This browser can't record audio."
   }
 }

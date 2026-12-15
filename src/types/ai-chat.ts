@@ -13,15 +13,33 @@ export interface AiConversation {
   updatedAt: string
 }
 
+// O período que a consulta usou, em AAAA-MM-DD
+export interface AiToolPeriod {
+  startDate?: string
+  endDate?: string
+}
+
+export interface AiToolCall {
+  name: string
+  status: AiToolCallStatus
+  // A ferramenta que propôs algo traz o id da proposta, para o cartão
+  actionId?: string
+  period?: AiToolPeriod
+}
+
+export type AiFeedbackValue = 'up' | 'down'
+
 export interface AiMessage {
   id: string
   role: AiMessageRole
   content: string
-  // A ferramenta que propôs algo traz o id da proposta, para o cartão
-  toolCalls?:
-    | { name: string; status: AiToolCallStatus; actionId?: string }[]
-    | null
-  metadata?: Record<string, unknown> | null
+  toolCalls?: AiToolCall[] | null
+  // Na resposta: as sugestões do próximo passo e a avaliação da pessoa
+  metadata?: {
+    suggestions?: string[]
+    feedback?: { value?: AiFeedbackValue; comment?: string } | null
+    [key: string]: unknown
+  } | null
   createdAt: string
 }
 
@@ -64,10 +82,80 @@ export interface AiActionSummary {
 
 export interface AiChatResponse {
   conversationId: string
+  // A resposta guardada: é por ela que a pessoa avalia
+  messageId?: string
   message: string
   sources?: string[]
-  toolCalls?: { name: string; status: AiToolCallStatus }[]
+  toolCalls?: AiToolCall[]
   actions?: AiActionSummary[]
+  // O próximo passo que a resposta sugere, pronto para enviar
+  suggestions?: string[]
+}
+
+// --- O resumo do dia, o valor do mês e a transcrição -------------------------
+
+// Um aviso do resumo do dia: "attention" pede ação hoje, "info" é para
+// acompanhar. `ask` é a pergunta pronta para o assistente
+export interface AiDailyItem {
+  key: string
+  tone: 'attention' | 'info'
+  count: number
+  title: string
+  detail?: string
+  href: string
+  ask?: string
+}
+
+export interface AiDailySummary {
+  date: string
+  items: AiDailyItem[]
+  // Quantos avisos pedem ação hoje (o número no botão do assistente)
+  attention: number
+}
+
+// O que o assistente fez pela empresa no mês: as propostas aplicadas por tipo
+export interface AiValueSummary {
+  month: string
+  messages: number
+  applied: Partial<Record<AiActionType, number>>
+  appliedTotal: number
+}
+
+// O áudio ou a foto do pedido em texto, para a pessoa conferir
+export interface AiTranscription {
+  kind: 'audio' | 'image'
+  text: string
+}
+
+// O painel de qualidade do mês (Super Admin)
+export type AiGapKind =
+  | 'tool_denied'
+  | 'tool_error'
+  | 'help_not_found'
+  | 'no_answer'
+
+export interface AiQualityItem {
+  id: string
+  at: string
+  company: string | null
+  question: string | null
+  answer: string | null
+  // down, blocked e os tipos de lacuna
+  reasons: string[]
+  comment: string | null
+  safetyCategories: string[]
+}
+
+export interface AiQuality {
+  month: string
+  totals: {
+    answers: number
+    up: number
+    down: number
+    blocked: number
+    gaps: Partial<Record<AiGapKind, number>>
+  }
+  items: AiQualityItem[]
 }
 
 // --- As propostas -----------------------------------------------------------

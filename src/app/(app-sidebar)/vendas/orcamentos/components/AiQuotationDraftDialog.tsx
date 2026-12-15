@@ -4,6 +4,10 @@
 // cola o texto do cliente (WhatsApp, e-mail) e a IA devolve o rascunho do
 // orçamento como proposta; a pessoa confere, ajusta e aplica. Só com o
 // assistente no plano; conta uma mensagem na cota.
+//
+// Desde 15/12/2026 o pedido também entra por áudio (gravado ou anexado) e
+// por foto: o servidor devolve o texto, que vai para o campo para a pessoa
+// conferir antes de montar. A leitura conta mais uma mensagem.
 
 // React
 import { useState } from 'react'
@@ -24,6 +28,7 @@ import {
 
 // Components
 import { AiProposalCard } from '@/components/ai/AiProposalCard'
+import { AiMediaInput } from '@/components/ai/AiMediaInput'
 
 // Types
 import type { AiAction } from '@/types/ai-chat'
@@ -54,6 +59,8 @@ export function AiQuotationDraftButton({
   const [text, setText] = useState('')
   const [loading, setLoading] = useState(false)
   const [action, setAction] = useState<AiAction | null>(null)
+  // O texto veio de um áudio ou de uma foto: a pessoa confere antes
+  const [transcribed, setTranscribed] = useState(false)
 
   if (!visible) return null
 
@@ -76,6 +83,7 @@ export function AiQuotationDraftButton({
     setOpen(false)
     setAction(null)
     setText('')
+    setTranscribed(false)
   }
 
   return (
@@ -93,9 +101,10 @@ export function AiQuotationDraftButton({
           <DialogHeader>
             <DialogTitle>Montar com IA</DialogTitle>
             <DialogDescription>
-              Cole o pedido do cliente como chegou. A IA monta o rascunho com os
-              produtos do seu cadastro; você confere e aplica. Nada é gravado
-              antes disso.
+              Cole o pedido do cliente como chegou, grave um áudio ou anexe o
+              áudio ou a foto do pedido. A IA monta o rascunho com os produtos
+              do seu cadastro; você confere e aplica. Nada é gravado antes
+              disso.
             </DialogDescription>
           </DialogHeader>
           <DialogBody className="max-h-[68vh] space-y-4 overflow-y-auto">
@@ -107,6 +116,16 @@ export function AiQuotationDraftButton({
               </p>
             ) : !action ? (
               <>
+                <AiMediaInput
+                  purpose="order"
+                  disabled={loading}
+                  onText={({ text: heard }) => {
+                    setText((current) =>
+                      current.trim() ? `${current.trim()}\n\n${heard}` : heard,
+                    )
+                    setTranscribed(true)
+                  }}
+                />
                 <Textarea
                   value={text}
                   rows={8}
@@ -115,6 +134,12 @@ export function AiQuotationDraftButton({
                   }
                   onChange={(event) => setText(event.target.value)}
                 />
+                {transcribed && (
+                  <p className="rounded-lg bg-brand-25 px-3 py-2 text-xs text-brand-700">
+                    Confira o texto antes de montar: corrija o que a leitura
+                    entendeu errado. O arquivo não fica guardado.
+                  </p>
+                )}
                 {quotaText(access.quota) && (
                   <p className="text-xs text-gray">{quotaText(access.quota)}</p>
                 )}
