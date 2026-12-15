@@ -134,7 +134,47 @@ const MAIN_BANKS = [
   '756', // Sicoob
 ]
 
-const empty = (methods: { id: string; name: string }[]): Draft => ({
+/**
+ * A conta nova já vem configurada pelo tipo (Maicol, 15/12/2026), em vez de
+ * tudo desmarcado:
+ * - Caixa: recebe e paga em dinheiro;
+ * - Banco: o resto. Recebe e paga em Pix, boleto e nas outras formas; recebe
+ *   no cartão provisionando (o dinheiro cai dias depois), quando o plano tem
+ *   a provisão; não paga em cartão de crédito, que é da conta do cartão;
+ * - Cartão de crédito: só paga, em cartão de crédito (e fica travado).
+ * Caixa e banco continuam editáveis.
+ */
+type Method = { id: string; name: string; method?: string }
+
+const CASH_METHOD = 'Dinheiro'
+const CREDIT_METHOD = 'Cartão de Crédito'
+const CARD_METHODS = [CREDIT_METHOD, 'Cartão de Débito']
+
+const presetRules = (
+  kind: AccountKind,
+  methods: Method[],
+  provision: boolean,
+): MethodRule[] =>
+  methods.map((method) => {
+    const isCash = method.method === CASH_METHOD
+    const isCredit = method.method === CREDIT_METHOD
+    const isCard = CARD_METHODS.includes(method.method ?? '')
+    const bank = kind === 'BANK' && !isCash
+    return {
+      methodId: method.id,
+      methodName: method.name,
+      acceptIncomes: (kind === 'CASH' && isCash) || bank,
+      incomeType: bank && isCard && provision ? 'PROVISION' : 'PAYSOFF',
+      acceptPayments:
+        (kind === 'CASH' && isCash) ||
+        (bank && !isCredit) ||
+        (kind === 'CREDIT' && isCredit),
+      paymentType: 'PAYSOFF',
+      isDefault: false,
+    }
+  })
+
+const empty = (methods: Method[], provision = false): Draft => ({
   name: '',
   kind: 'BANK',
   bankCode: '',
@@ -144,21 +184,13 @@ const empty = (methods: { id: string; name: string }[]): Draft => ({
   shortageTolerance: null,
   openingBalance: 0,
   openingDate: todayLocalIso(),
-  rules: methods.map((method) => ({
-    methodId: method.id,
-    methodName: method.name,
-    acceptIncomes: false,
-    incomeType: 'PAYSOFF',
-    acceptPayments: false,
-    paymentType: 'PAYSOFF',
-    isDefault: false,
-  })),
+  rules: presetRules('BANK', methods, provision),
 })
 
 interface Props {
   open: boolean
   account?: BankAccount
-  methods: { id: string; name: string }[]
+  methods: Method[]
   // As contas da empresa: a operadora escolhe a conta onde cai
   accounts?: BankAccount[]
   onOpenChange: (open: boolean) => void
@@ -212,7 +244,10 @@ export function AccountDialog({
         )
 
   useEffect(() => {
-    if (open) setDraft(account ? { ...account } : empty(methods))
+    if (open) {
+      setDraft(account ? { ...account } : empty(methods, canProvision()))
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, account, methods])
 
   const isNew = !draft.id
@@ -232,6 +267,36 @@ export function AccountDialog({
         rule.methodId === methodId ? { ...rule, ...patch } : rule,
       ),
     )
+
+  // A operadora de cartão sai da conta nova (Maicol, 15/12/2026): a venda no
+  // cartão cai no banco, provisionada. Quem já tem a conta continua com ela
+  const visibleKinds = kinds.filter(
+    ({ value }) => value !== 'CARD' || draft.kind === 'CARD',
+  )
+
+  // Na conta nova, trocar o tipo traz as formas de pagamento dele
+  const chooseKind = (kind: AccountKind) =>
+    setDraft((current) => ({
+      ...current,
+      kind,
+      ...(isNew && kind !== 'CARD'
+        ? { rules: presetRules(kind, methods, canProvision()) }
+        : {}),
+    }))
+
+  // O cartão de crédito da empresa só paga, e só em cartão de crédito: as
+  // formas ficam travadas. A conta antiga marcada de outro jeito continua
+  // editável, para poder ser acertada
+  const rulesLocked =
+    draft.kind === 'CREDIT' &&
+    presetRules('CREDIT', methods, false).every((preset) => {
+      const rule = draft.rules.find((r) => r.methodId === preset.methodId)
+      return (
+        !!rule &&
+        rule.acceptIncomes === preset.acceptIncomes &&
+        rule.acceptPayments === preset.acceptPayments
+      )
+    })
 
   const save = async () => {
     setSaving(true)
@@ -261,11 +326,11 @@ export function AccountDialog({
           {/* 1. Que conta é */}
           <section className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
-              {kinds.map(({ value, icon: Icon, text }) => (
+              {visibleKinds.map(({ value, icon: Icon, text }) => (
                 <button
                   key={value}
                   type="button"
-                  onClick={() => set('kind', value)}
+                  onClick={() => chooseKind(value)}
                   className={cn(
                     'flex items-start gap-3 rounded-xl border p-4 text-left',
                     draft.kind === value
@@ -615,12 +680,19 @@ export function AccountDialog({
                     dinheiro dessas formas cai aqui.
                   </p>
                   <p>
-                    A conta nova vem com tudo desmarcado: marque as formas que
-                    ela usa.
+                    A conta nova já vem com as formas do tipo dela marcadas:
+                    dinheiro no caixa, o resto no banco. Ajuste o que for
+                    diferente na sua empresa.
                   </p>
                 </InfoHint>
               </div>
             </div>
+            {rulesLocked && (
+              <p className="text-sm text-gray-600">
+                O cartão de crédito da empresa só paga, e só em cartão de
+                crédito. Por isso as formas ficam travadas.
+              </p>
+            )}
             <div className="overflow-x-auto rounded-lg border border-gray-200">
               <Table>
                 <TableHeader>
@@ -649,6 +721,7 @@ export function AccountDialog({
                               })
                             }
                             aria-label={`Recebe em ${rule.methodName}`}
+                            disabled={rulesLocked}
                           />
                         </TableCell>
                         <TableCell className="min-w-[190px]">
@@ -675,6 +748,7 @@ export function AccountDialog({
                               })
                             }
                             aria-label={`Paga em ${rule.methodName}`}
+                            disabled={rulesLocked}
                           />
                         </TableCell>
                         <TableCell className="min-w-[190px]">

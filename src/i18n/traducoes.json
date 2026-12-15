@@ -24770,5 +24770,13 @@
   "011dc21c6a": {
     "es": "El vale pasa a ser de {amount} en la nómina",
     "en": "The advance becomes {amount} on the payroll"
+  },
+  "d2f6b5463b": {
+    "es": "La cuenta nueva ya viene con las formas de su tipo marcadas: efectivo en la caja, el resto en el banco. Ajusta lo que sea diferente en tu empresa.",
+    "en": "A new account comes with the methods for its type already selected: cash in the cash drawer, everything else in the bank. Adjust whatever is different in your company."
+  },
+  "f3038c651b": {
+    "es": "La tarjeta de crédito de la empresa solo paga, y solo con tarjeta de crédito. Por eso las formas quedan bloqueadas.",
+    "en": "The company credit card only pays, and only by credit card. That is why the methods are locked."
   }
 }

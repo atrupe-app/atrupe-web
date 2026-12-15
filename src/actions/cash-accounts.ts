@@ -151,6 +151,8 @@ export const getBankAccounts = async () => {
 }
 
 /** As formas da tabela de regras são as condições de pagamento reais. */
+export type PaymentMethodOption = { id: string; name: string; method?: string }
+
 export const getPaymentMethods = async () => {
   // A rota não aceita o filtro isActive (400, e a janela da conta ficava sem
   // nenhuma forma): as inativas saem aqui
@@ -158,13 +160,20 @@ export const getPaymentMethods = async () => {
     route: '/payment-condition',
     params: { page: '1', limit: '100' },
   })
-  if (!res.success)
-    return fail(res.message, [] as { id: string; name: string }[])
+  if (!res.success) return fail(res.message, [] as PaymentMethodOption[])
   const rows: Raw[] = res.data?.data ?? res.data ?? []
   return ok(
     rows
       .filter((row) => row.isActive !== false)
-      .map((row) => ({ id: row.id as string, name: row.name as string })),
+      .map(
+        (row): PaymentMethodOption => ({
+          id: row.id as string,
+          name: row.name as string,
+          // O meio de pagamento da forma (Dinheiro, Pix, Cartão de Crédito…):
+          // é por ele que a conta nova já vem configurada
+          method: (row.paymentMethod?.name as string | undefined) ?? '',
+        }),
+      ),
   )
 }
 
