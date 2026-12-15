@@ -883,6 +883,15 @@ export function QuotationProdDetailModal({
                       label="Quantidade"
                       type="number"
                       min={0}
+                      // Abaixo da quantidade mínima do produto, a quantidade
+                      // fica em vermelho, junto do aviso (Maicol, 15/12/2026)
+                      className={
+                        belowMinimum(index)
+                          ? // O campo com adorno põe a classe na moldura: o
+                            // [&_input] leva a cor ao número
+                            'border-error-500 font-semibold text-error-600 [&_input]:font-semibold [&_input]:text-error-600'
+                          : undefined
+                      }
                       startAdornment={
                         items?.fields?.length > 1 ? (
                           <span className="text-gray-500 text-md">
