@@ -24466,5 +24466,17 @@
   "c7df783d19": {
     "es": "Ningún vendedor registrado. Regístralo en Configuración › Ventas › Perfil de vendedor.",
     "en": "No salesperson registered. Add one in Settings › Sales › Salesperson role."
+  },
+  "0584d3f7a9": {
+    "es": "Esta pantalla encontró un error",
+    "en": "This screen ran into an error"
+  },
+  "3a770890cf": {
+    "es": "Recargar",
+    "en": "Reload"
+  },
+  "bd21f7ec2d": {
+    "es": "Recarga la página. Si el error vuelve, envía a soporte el texto de abajo y cuenta qué estabas haciendo.",
+    "en": "Reload the page. If the error comes back, send the text below to support and tell us what you were doing."
   }
 }
