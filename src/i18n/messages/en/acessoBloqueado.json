@@ -2,9 +2,8 @@
   "inicio": {
     "accessBlocked": "Access blocked",
     "thisCompanySAccessWas": "This company's access was blocked due to suspicious activity",
-    "thisCompanySAccessTo": "This company's access to Atrupe was permanently blocked. This is the second time we have detected automated reading of the screens, by a bot or an artificial intelligence agent, which the Terms of Use do not allow.",
-    "thisCompanySAccessTo2": "This company's access to Atrupe was blocked because we detected automated reading of the screens, by a bot or an artificial intelligence agent, which the Terms of Use do not allow. The block applies to all of the company's users.",
-    "contactSupportOnWhatsappAnd": "Contact support on WhatsApp and explain what happened. Atrupe will review it and may restore access. If it happens again, the block will be permanent.",
+    "thisCompanySAccessTo": "This company's access to Atrupe was blocked because we detected automated reading of the screens, by a bot or an artificial intelligence agent, which the Terms of Use do not allow. The block applies to all of the company's users.",
+    "messageSupportOnWhatsappAnd": "Message support on WhatsApp and explain what happened. Atrupe will review it and may restore access.",
     "contactSupportOnTheWebsite": "Contact support on the website",
     "readTheTermsOfUse": "Read the Terms of use"
   }
