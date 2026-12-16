@@ -13,6 +13,10 @@ export const MENSAGENS_DA_API: { message: string }[] = [
   { message: 'Escolha a variação de {produto}' },
   { message: 'Variação não encontrada neste produto' },
   { message: 'Variação não encontrada' },
+  // A tabela de preço por quantidade e a regra da gráfica (15/12/2026)
+  { message: 'Esta variação está sem preço e não fica à venda' },
+  { message: 'A mesma variação veio duas vezes' },
+  { message: 'Com variações, a tabela é de cada variação' },
   { message: 'Identificador inválido.' },
   { message: 'Usuário não encontrado.' },
   { message: 'Produto não encontrado.' },

@@ -446,8 +446,14 @@ export function QuotationProdDetailModal({
     queryKey: ['product-variations', product?.id],
     queryFn: () => getProductVariations({ productId: product?.id as string }),
   })
+  // Na gráfica, a variação sem preço não fica à venda (15/12/2026): o
+  // servidor marca, e ela não é oferecida no item novo
   const variations =
-    (watch('items') || []).length === 1 ? variationsRes?.data || [] : []
+    (watch('items') || []).length === 1
+      ? (variationsRes?.data || []).filter(
+          (item) => editMode || item.forSale !== false,
+        )
+      : []
   const [variationId, setVariationId] = React.useState<string | null>(null)
   useEffect(() => {
     if (open) setVariationId(null)

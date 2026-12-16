@@ -24866,5 +24866,121 @@
   "31e368a5a8": {
     "es": "· {valor} por {unit}",
     "en": "· {valor} per {unit}"
+  },
+  "8805234892": {
+    "es": "Variaciones, cantidad mínima e impresión en hoja.",
+    "en": "Variations, minimum quantity and sheet printing."
+  },
+  "baf6944d09": {
+    "es": "Variaciones y cantidad mínima.",
+    "en": "Variations and minimum quantity."
+  },
+  "d3f351d695": {
+    "es": "Con precio para 1 cantidad",
+    "en": "Priced for 1 quantity"
+  },
+  "35a0a5edff": {
+    "es": "Con precios para {quantities} cantidades",
+    "en": "Priced for {quantities} quantities"
+  },
+  "9f75b8278a": {
+    "es": "Editar la tabla",
+    "en": "Edit the table"
+  },
+  "9f23bfc306": {
+    "es": "Precios por cantidad",
+    "en": "Price by quantity"
+  },
+  "e0daad8c9e": {
+    "es": "Indica la cantidad de cada columna, de 1 en adelante.",
+    "en": "Enter the quantity of each column, from 1 up."
+  },
+  "c311669624": {
+    "es": "Dos columnas con la misma cantidad.",
+    "en": "Two columns with the same quantity."
+  },
+  "f148cf0cd6": {
+    "es": "Indica la cantidad mínima en número.",
+    "en": "Enter the minimum quantity as a number."
+  },
+  "61b14a5faa": {
+    "es": "Revisa el precio de {name}.",
+    "en": "Check the price of {name}."
+  },
+  "937e4ee3e2": {
+    "es": "Revisa el precio de {name} a partir de {valor}.",
+    "en": "Check the price of {name} starting at {valor}."
+  },
+  "52c7205c75": {
+    "es": "Tabla de precios guardada",
+    "en": "Price table saved"
+  },
+  "5d889fb3dc": {
+    "es": "{productName}: un precio de venta por {unit} para cada cantidad.",
+    "en": "{productName}: a sale price per {unit} for each quantity."
+  },
+  "eee63ed84f": {
+    "es": "Cantidad mínima ({unit})",
+    "en": "Minimum quantity ({unit})"
+  },
+  "55bd3dfef8": {
+    "es": "Nueva cantidad",
+    "en": "New quantity"
+  },
+  "97b9cabb39": {
+    "es": "Las cantidades vienen del último producto con tabla de precios. Cámbialas libremente y completa los precios.",
+    "en": "The quantities came from the last product with a price table. Change them freely and fill in the prices."
+  },
+  "a7dfb4d6b8": {
+    "es": "Quitar la cantidad",
+    "en": "Remove the quantity"
+  },
+  "b9d1441182": {
+    "es": "No queda a la venta",
+    "en": "Not for sale"
+  },
+  "22f5400c6e": {
+    "es": "Precio de venta de {name}",
+    "en": "Sale price of {name}"
+  },
+  "f599fe3663": {
+    "es": "Precio de {name} a partir de {from}",
+    "en": "Price of {name} starting at {from}"
+  },
+  "1270e01b05": {
+    "es": "El precio vale para el pedido entero: quien pide la cantidad de una columna paga todas las unidades al precio de ella.",
+    "en": "The price applies to the whole order: whoever orders the quantity of a column pays every unit at its price."
+  },
+  "f3829592a1": {
+    "es": "En blanco, vale el precio de la cantidad anterior.",
+    "en": "When blank, the price of the previous quantity applies."
+  },
+  "1c9638314e": {
+    "es": "La variación sin precio de venta usa el valor del producto.",
+    "en": "A variation with no sale price uses the product value."
+  },
+  "23b003e8ae": {
+    "es": "El precio de venta del producto es el del registro.",
+    "en": "The product sale price is the one in its record."
+  },
+  "d29e1b0771": {
+    "es": "En la imprenta, la variación sin ningún precio no queda a la venta.",
+    "en": "In the print shop, a variation with no price at all is not for sale."
+  },
+  "1339d814ce": {
+    "es": "Cada variación puede tener su precio. La variación sin precio usa el valor del producto. El precio por cantidad de cada una está en el botón Precios por cantidad, junto al valor del producto.",
+    "en": "Each variation can have its own price. A variation with no price uses the product value. The price by quantity of each one is under the Price by quantity button, next to the product value."
+  },
+  "ea77aab4e5": {
+    "es": "Esta variación no tiene precio y no queda a la venta",
+    "en": "This variation has no price and is not for sale"
+  },
+  "bafc9e8ca9": {
+    "es": "La misma variación vino dos veces",
+    "en": "The same variation came twice"
+  },
+  "c3b3297e57": {
+    "es": "Con variaciones, la tabla es de cada variación",
+    "en": "With variations, the table belongs to each variation"
   }
 }

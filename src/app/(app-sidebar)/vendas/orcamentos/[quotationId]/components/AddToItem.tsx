@@ -268,7 +268,9 @@ export function AddToItem({
     queryFn: () => getProductVariations({ productId: pickedProduct!.id }),
     enabled: !!pickedProduct?.single,
   })
-  const partVariations = pickedProduct?.single ? variationsRes?.data || [] : []
+  const partVariations = pickedProduct?.single
+    ? (variationsRes?.data || []).filter((item) => item.forSale !== false)
+    : []
   const partReady =
     !!pickedProduct &&
     !(pickedProduct.single && loadingVariations) &&

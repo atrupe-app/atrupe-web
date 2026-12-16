@@ -18,6 +18,9 @@ export type ProductVariationItem = {
   unitPrice: number | null
   hasOwnAssembly?: boolean
   hasOwnTiers?: boolean
+  // Na gráfica, a variação sem preço não fica à venda (15/12/2026): o
+  // servidor diz, e o orçamento não a oferece. Ausente na API antiga
+  forSale?: boolean
   // O papel da variação (GR-0): a contagem de folhas lê a folha dele
   paper?: { id: string; name: string } | null
   // As cores de impressão (13/12/2026): "4x0", "4x1", "4x4", "1x0" ou "1x1"
@@ -154,4 +157,89 @@ export const setPriceTiers = async ({
     return { success: false, data: null, message: res.message }
   }
   return { success: true, data: null, message: '' }
+}
+
+// A tabela de preço por quantidade inteira (Maicol, 15/12/2026): uma linha
+// por variação, ou a do produto sem variações, com o preço e as faixas.
+// Preços em centavos por unidade de venda
+export type PriceTableRow = {
+  variationId: string | null
+  name: string
+  unitPrice: number | null
+  tiers: PriceTier[]
+}
+
+export type PriceTable = {
+  unitKind: string
+  single: boolean
+  // Produto de impressão em folha: a variação sem preço não fica à venda
+  print: boolean
+  minQuantity: number | null
+  // O preço de venda do produto
+  unitPrice: number | null
+  rows: PriceTableRow[]
+  // Sem tabela ainda: as quantidades do último produto tabelado
+  suggestedQuantities: number[]
+}
+
+const toPriceTable = (data: PriceTable): PriceTable => ({
+  ...data,
+  unitPrice: data.unitPrice ?? null,
+  rows: (data.rows || []).map((row) => ({
+    ...row,
+    unitPrice: row.unitPrice ?? null,
+    tiers: (row.tiers || []).filter(
+      (tier) => typeof tier.unitPrice === 'number',
+    ),
+  })),
+  suggestedQuantities: data.suggestedQuantities || [],
+})
+
+export const getPriceTable = async ({ productId }: { productId: string }) => {
+  const res = await getItem({ route: `/product/${productId}/price-table` })
+  if (!res.success) {
+    return { success: false, data: null, message: res.message as string }
+  }
+  return {
+    success: true,
+    data: toPriceTable(res.data as PriceTable),
+    message: '',
+  }
+}
+
+export const savePriceTable = async ({
+  productId,
+  minQuantity,
+  rows,
+}: {
+  productId: string
+  minQuantity: number | null
+  rows: {
+    variationId: string | null
+    // Só na linha de variação: nulo vale o preço do produto
+    unitPrice?: number | null
+    tiers: PriceTier[]
+  }[]
+}) => {
+  const res = await putItemNew({
+    route: `/product/${productId}/price-table`,
+    data: {
+      minQuantity,
+      rows: rows.map((row) => ({
+        ...(row.variationId ? { variationId: row.variationId } : {}),
+        ...(row.variationId && row.unitPrice !== undefined
+          ? { unitPrice: row.unitPrice }
+          : {}),
+        tiers: row.tiers.map(({ from, unitPrice }) => ({ from, unitPrice })),
+      })),
+    },
+  })
+  if (!res.success) {
+    return { success: false, data: null, message: res.message as string }
+  }
+  return {
+    success: true,
+    data: toPriceTable(res.data as PriceTable),
+    message: '',
+  }
 }

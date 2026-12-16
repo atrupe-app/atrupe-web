@@ -58,15 +58,12 @@ import { InactivateProductDialog } from './InactivateProductDialog'
 import { OutsourcedProductFields } from './OutsourcedProductFields'
 import { ProductStructureField } from './ProductStructureField'
 import { NewGroupInline } from './NewGroupInline'
-import { ProductPriceTiers } from './ProductPriceTiers'
+import { PriceTableButton } from './PriceTableButton'
 import { ProductionStagesSection } from './ProductionStagesSection'
 import { ProductFormAccordion } from './ProductFormAccordion'
-import {
-  saveProductVariations,
-  setPriceTiers,
-} from '@/actions/product-variations'
+import { saveProductVariations } from '@/actions/product-variations'
 import { saveRentalSettings } from '@/actions/rental'
-import type { PriceTier, UnitKind } from '../[id]/composicao/assembly'
+import type { UnitKind } from '../[id]/composicao/assembly'
 import { unitSymbol } from '../[id]/composicao/assembly'
 
 // Form
@@ -224,14 +221,11 @@ function NewProductModal({
   const [pendingVariations, setPendingVariations] = useState<
     { name: string; unitPrice: number | null }[]
   >([])
-  const [pendingTiers, setPendingTiers] = useState<PriceTier[]>([])
   // A locação preenchida no cadastro novo, gravada depois que o produto
   // existe (Lista Lite 30/11/2026, item 3)
   const [pendingRental, setPendingRental] = useState<PendingRental | null>(null)
   // Cada cadastro novo começa com o bloco da locação vazio
   const [rentalRound, setRentalRound] = useState(0)
-  // Com variações, os valores por quantidade passam para cada uma
-  const [variationCount, setVariationCount] = useState(0)
   const [advancedSaleOpen, setAdvancedSaleOpen] = useState(false)
   // No produto novo o código é uma sugestão (30/11/2026): acompanha o nome
   // até a pessoa digitar o dela
@@ -429,7 +423,6 @@ function NewProductModal({
     reset(defaultNewProductValues)
     setOwnCode(false)
     setPendingVariations([])
-    setPendingTiers([])
     setPendingRental(null)
     setRentalRound((round) => round + 1)
     items.replace(defaultItemFields)
@@ -650,15 +643,7 @@ function NewProductModal({
           })
           if (!res.success) toast.error(`Locação não gravada: ${res.message}`)
         }
-        if (pendingTiers.length) {
-          const res = await setPriceTiers({
-            productId: savedId,
-            tiers: pendingTiers,
-          })
-          if (!res.success) toast.error(`Faixas não gravadas: ${res.message}`)
-        }
         setPendingVariations([])
-        setPendingTiers([])
         setPendingRental(null)
         setRentalRound((round) => round + 1)
       }
@@ -941,6 +926,31 @@ function NewProductModal({
                               index={0}
                             />
                           </div>
+                          {/* Preço por quantidade (Maicol, 15/12/2026): um
+                              botão ao lado do preço, só depois que o produto
+                              existe. Saiu do meio do cadastro; a tabela
+                              inteira abre numa tela só. No PRO as faixas
+                              continuam na aba Composição */}
+                          {showVariations && editMode && productId && (
+                            <PriceTableButton
+                              productId={productId}
+                              productName={watch('name') || ''}
+                              basePriceCents={Math.round(
+                                convertRawToUnitCost(
+                                  watch('items.0.unitKind') || 'UNITY',
+                                  Number(watch('items.0.unitCost')) || 0,
+                                ),
+                              )}
+                              minQuantity={
+                                Number(watch('minQuantity')) > 0
+                                  ? Number(watch('minQuantity'))
+                                  : null
+                              }
+                              onSaved={(value) =>
+                                form.setValue('minQuantity', value)
+                              }
+                            />
+                          )}
 
                           {/* Seção "Padrão de medidas do produto" */}
                           {watch('items.0.unitKind') &&
@@ -1130,14 +1140,7 @@ function NewProductModal({
                                   }
                                   unitKind={watch('items.0.unitKind')}
                                   onLocalChange={setPendingVariations}
-                                  onCountChange={setVariationCount}
                                   showPaper={passesSheetPrinting}
-                                  basePriceCents={Math.round(
-                                    convertRawToUnitCost(
-                                      watch('items.0.unitKind') || 'UNITY',
-                                      Number(watch('items.0.unitCost')) || 0,
-                                    ),
-                                  )}
                                 />
                               </div>
                             )}
@@ -1194,35 +1197,6 @@ function NewProductModal({
                                   width="flex-[1_0_160px]"
                                 />
                               </div>
-                            )}
-                            {/* Faixas de quantidade do LITE em diante (FQ-1;
-                              decisão do produto, 26/10/2026). No PRO elas vivem
-                              na aba Composição, com custo e margem por faixa */}
-                            {/* Com variações, os valores por quantidade são de
-                              cada variação (correção do LITE, 11/11/2026): a
-                              tabela do produto só aparece se já tiver faixas,
-                              avisando que não vale, para serem apagadas */}
-                            {showVariations && (
-                              <ProductPriceTiers
-                                className="rounded-xl border border-gray-200 bg-white p-4"
-                                productId={
-                                  editMode ? (productId ?? null) : null
-                                }
-                                unitKind={watch('items.0.unitKind')}
-                                basePriceCents={Math.round(
-                                  convertRawToUnitCost(
-                                    watch('items.0.unitKind') || 'UNITY',
-                                    Number(watch('items.0.unitCost')) || 0,
-                                  ),
-                                )}
-                                onLocalChange={setPendingTiers}
-                                hideWhenEmpty={variationCount > 0}
-                                notice={
-                                  variationCount > 0
-                                    ? 'Com variações, vale a tabela de cada variação: esta não entra no orçamento. Apague as faixas daqui e cadastre em cada variação.'
-                                    : undefined
-                                }
-                              />
                             )}
                           </>
                         </ProductFormAccordion>
@@ -1430,13 +1404,8 @@ function AdvancedSaleDescription({
   sheetPrinting: boolean
 }) {
   if (variations && sheetPrinting)
-    return (
-      <>
-        Variações, quantidade mínima, preço por quantidade e impressão em folha.
-      </>
-    )
-  if (variations)
-    return <>Variações, quantidade mínima e preço por quantidade.</>
+    return <>Variações, quantidade mínima e impressão em folha.</>
+  if (variations) return <>Variações e quantidade mínima.</>
   if (minQuantity && sheetPrinting)
     return <>Quantidade mínima e impressão em folha.</>
   if (minQuantity) return <>Quantidade mínima.</>

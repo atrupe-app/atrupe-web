@@ -5,7 +5,9 @@
 // G; 4x0, 4x1, 4x4), cada um com o seu preço. Sem isso, o mesmo produto acaba cadastrado várias vezes. Na venda, o
 // vendedor escolhe a variação. No PRO, a composição aprofunda as mesmas
 // variações. Cada variação tem os seus valores por quantidade (correção do
-// LITE, 11/11/2026): a camiseta P com uma tabela, a M com outra. Com
+// LITE, 11/11/2026): a camiseta P com uma tabela, a M com outra; desde
+// 15/12/2026 eles são digitados no botão "Tabelar por quantidade" do
+// cadastro (PriceTableDialog), e não mais dentro de cada variação. Com
 // Papéis no plano, cada variação aponta o seu papel (GR-0): o cartão em
 // couché 300 e em reciclado é o mesmo produto, e o orçamento conta as folhas
 // do papel escolhido (12/11/2026).
@@ -33,7 +35,6 @@ import type { UnitKind } from '../[id]/composicao/assembly'
 import { unitSymbol } from '../[id]/composicao/assembly'
 
 // Components
-import { ProductPriceTiers } from './ProductPriceTiers'
 import { VariationsGenerator } from './VariationsGenerator'
 import { PRINT_COLORS } from '@/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/PaperColorsPicker'
 
@@ -70,9 +71,6 @@ interface Props {
   productId: string | null
   unitKind: string
   onLocalChange?: (rows: Row[]) => void
-  // Preço de venda do produto, em centavos: a primeira faixa da variação sem
-  // preço próprio nasce com ele
-  basePriceCents: number
   // Quantas variações há: com elas, a tabela de faixas do produto sai
   onCountChange?: (count: number) => void
   // O papel da variação só no produto de impressão em folha (18/11/2026):
@@ -84,7 +82,6 @@ export function ProductVariations({
   productId,
   unitKind,
   onLocalChange,
-  basePriceCents,
   onCountChange,
   showPaper = true,
 }: Props) {
@@ -96,8 +93,6 @@ export function ProductVariations({
   })
   const saved = data?.data || []
   const [rows, setRows] = useState<Row[]>([])
-  // A variação com a tabela de faixas aberta
-  const [openTiers, setOpenTiers] = useState<string | null>(null)
   const { active: papersInPlan, papers } = usePapers()
   // Escondido, o papel não vai na gravação (indefinido não mexe no que já
   // estiver gravado)
@@ -160,8 +155,9 @@ export function ProductVariations({
                 ou as cores 4x0, 4x1 e 4x4.
               </p>
               <p>
-                Cada variação pode ter o seu preço e os seus valores por
-                quantidade. Variação sem preço usa o valor do produto.
+                Cada variação pode ter o seu preço. Variação sem preço usa o
+                valor do produto. O preço por quantidade de cada uma fica no
+                botão Tabelar por quantidade, ao lado do valor do produto.
               </p>
               <p>
                 No orçamento, o vendedor escolhe a variação ao lançar o item.
@@ -336,43 +332,6 @@ export function ProductVariations({
                     />
                   </PermissionGate>
                 </div>
-                {/* Os valores por quantidade da variação: só depois de gravada,
-                  porque a tabela é ligada a ela */}
-                {row.id ? (
-                  <>
-                    <Button
-                      type="button"
-                      variant="link"
-                      className="h-auto p-0"
-                      onClick={() =>
-                        setOpenTiers((current) =>
-                          current === row.id ? null : (row.id ?? null),
-                        )
-                      }
-                    >
-                      {openTiers === row.id
-                        ? 'Ocultar valores por quantidade'
-                        : row.hasOwnTiers
-                          ? 'Valores por quantidade (cadastrados)'
-                          : 'Valores por quantidade'}
-                    </Button>
-                    {openTiers === row.id && productId ? (
-                      <div className="rounded-lg border border-gray-200 p-3">
-                        <ProductPriceTiers
-                          productId={productId}
-                          variationId={row.id}
-                          unitKind={unitKind}
-                          basePriceCents={row.unitPrice ?? basePriceCents}
-                        />
-                      </div>
-                    ) : null}
-                  </>
-                ) : (
-                  <p className="text-xs text-gray">
-                    Salve o produto para cadastrar os valores por quantidade
-                    desta variação.
-                  </p>
-                )}
               </div>
             ))}
           </div>
