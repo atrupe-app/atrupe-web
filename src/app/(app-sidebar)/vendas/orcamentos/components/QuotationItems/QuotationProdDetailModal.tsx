@@ -475,11 +475,21 @@ export function QuotationProdDetailModal({
   })
   const tiers =
     itemVariationId && tiersRes?.inherited ? [] : tiersRes?.data || []
+  // Abaixo da tiragem mínima vale o preço da faixa do mínimo (Maicol,
+  // 15/12/2026: pediu 200 com mínimo de 500, paga o valor dos 500). Só no
+  // vendido por unidade ou por folha: por m², o mínimo é área e a faixa é
+  // quantidade
+  const minimumUnits =
+    (itemUnitKind === 'UNITY' || itemUnitKind === 'SHEET') &&
+    Number(product?.minQuantity) > 0
+      ? Number(product?.minQuantity)
+      : 0
+  const tierQuantity = Math.max(itemQuantity, minimumUnits)
   const activeTier =
     tiers.length && (watch('items') || []).length === 1
       ? [...tiers]
           .sort((a, b) => b.from - a.from)
-          .find((tier) => itemQuantity >= tier.from) || null
+          .find((tier) => tierQuantity >= tier.from) || null
       : null
   // O preço de quem está fora das faixas: o da variação escolhida ou o do
   // produto
