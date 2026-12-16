@@ -9,6 +9,10 @@
  * `{permissao}` e `{permissoes}` são o nome da permissão na tela de Cargos.
  */
 export const MENSAGENS_DA_API: { message: string }[] = [
+  // O acabamento acrescentado ao item (15/12/2026); `{produto}` é o nome dele
+  { message: 'Escolha a variação de {produto}' },
+  { message: 'Variação não encontrada neste produto' },
+  { message: 'Variação não encontrada' },
   { message: 'Identificador inválido.' },
   { message: 'Usuário não encontrado.' },
   { message: 'Produto não encontrado.' },

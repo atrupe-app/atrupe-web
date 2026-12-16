@@ -24818,5 +24818,53 @@
   "f345472fe0": {
     "es": "El valor recibido ya viene sin la tasa registrada en esta forma de pago. Compáralo con lo que entró en la cuenta y corrígelo si es diferente. La tasa sale como gasto del proveedor de abajo.",
     "en": "The amount received already comes without the fee registered for this payment method. Check it against what was deposited and correct it if different. The fee is recorded as an expense under the supplier below."
+  },
+  "6879825364": {
+    "es": "Elige la variación para ver el precio.",
+    "en": "Choose the variation to see the price."
+  },
+  "8ceefa9df7": {
+    "es": "Sin valor: entra en el ítem y en la producción sin sumar al precio.",
+    "en": "No charge: it goes into the item and into production without adding to the price."
+  },
+  "f1178d98b3": {
+    "es": "Acompaña la cantidad del ítem",
+    "en": "Follows the item quantity"
+  },
+  "71c99a5bea": {
+    "es": "Se recalcula si la cantidad del ítem cambia.",
+    "en": "It is recalculated if the item quantity changes."
+  },
+  "e55704cd98": {
+    "es": "Cantidad propia: queda como está si el ítem cambia.",
+    "en": "Own quantity: it stays as is if the item changes."
+  },
+  "4f7bff1487": {
+    "es": "Elige la variación de {produto}",
+    "en": "Choose the variation of {produto}"
+  },
+  "b485489f5d": {
+    "es": "Variación no encontrada en este producto",
+    "en": "Variation not found in this product"
+  },
+  "b7f248ebe7": {
+    "es": "Variación no encontrada",
+    "en": "Variation not found"
+  },
+  "9f1e76f0ea": {
+    "es": "Precio del tramo a partir de {tierFrom} {unit}.",
+    "en": "Price of the tier starting at {tierFrom} {unit}."
+  },
+  "14824e2f9a": {
+    "es": "Por debajo de la cantidad mínima: se cobra {minimum} {unit}.",
+    "en": "Below the minimum quantity: {minimum} {unit} is charged."
+  },
+  "5fc2b0379c": {
+    "es": "{sector} · por {unit}",
+    "en": "{sector} · per {unit}"
+  },
+  "31e368a5a8": {
+    "es": "· {valor} por {unit}",
+    "en": "· {valor} per {unit}"
   }
 }

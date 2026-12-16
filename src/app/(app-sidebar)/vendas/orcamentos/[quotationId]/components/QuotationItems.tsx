@@ -740,7 +740,15 @@ export function QuotationItems({ data }: Props) {
                                   itemId={item.id}
                                   itemName={item.description}
                                   measure={{
-                                    quantity: item.product?.quantity || 1,
+                                    // A quantidade vendida: no produto de
+                                    // uma linha ela fica na linha (500
+                                    // cartões), e o item vale 1
+                                    quantity: !parts[0]?.quantity
+                                      ? item.product?.quantity || 1
+                                      : parts.length > 1
+                                        ? parts[0].quantity *
+                                          (item.product?.quantity || 1)
+                                        : parts[0].quantity,
                                     width: single?.width
                                       ? single.width / 1000
                                       : 1,
