@@ -53,7 +53,8 @@ export function PlanTrail({ planStates }: Props) {
   const { selection, setSelection } = useCheckoutStore()
 
   // Volta da etapa do contrato com o que já tinha sido escolhido.
-  const resumed = selection.mode === 'NEW'
+  // Sem plano escolhido, a seleção é a vazia: é a primeira vez na tela.
+  const resumed = selection.mode === 'NEW' && !!selection.planId
   const [modules, setModules] = useState<string[]>(
     resumed ? selection.modules : [],
   )
@@ -88,14 +89,17 @@ export function PlanTrail({ planStates }: Props) {
     eligible[0] ??
     null
 
-  // Os usuários do teste vêm marcados, uma vez, quando a pessoa não está
-  // voltando da etapa do contrato com outra escolha.
-  const usersFromTrial = useRef(resumed)
+  // Os usuários do teste vêm marcados, e acompanham a alteração feita no
+  // quadro do teste. Quem volta da etapa do contrato mantém a própria escolha.
+  const trialUsersApplied = useRef<number | null>(null)
+  const trialUsers = trial?.additionalUsers
   useEffect(() => {
-    if (usersFromTrial.current || !trial) return
-    usersFromTrial.current = true
-    setAdditionalUsers(trial.additionalUsers)
-  }, [trial])
+    if (trialUsers == null || trialUsersApplied.current === trialUsers) return
+    const first = trialUsersApplied.current === null
+    trialUsersApplied.current = trialUsers
+    if (first && resumed) return
+    setAdditionalUsers(trialUsers)
+  }, [trialUsers, resumed])
 
   const planName = (planType: 'START' | 'LITE') =>
     planStates.plans.find((p) => p.planType === planType)?.name ?? planType
@@ -188,7 +192,7 @@ export function PlanTrail({ planStates }: Props) {
         />
       )}
 
-      {trial && !trialExpired && (
+      {trial && !trial.ended && !trialExpired && (
         <TrialPanel
           trial={trial}
           planNames={{ START: planName('START'), LITE: planName('LITE') }}
