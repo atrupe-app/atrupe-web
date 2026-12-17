@@ -24990,5 +24990,17 @@
   "8895838428": {
     "es": "Falta corregir la pestaña {label}.",
     "en": "Fix the {label} tab."
+  },
+  "846791db82": {
+    "es": "Comprimiendo imagen...",
+    "en": "Compressing image..."
+  },
+  "f4037d200d": {
+    "es": "Enviando... {uploadProgress}%",
+    "en": "Uploading... {uploadProgress}%"
+  },
+  "23efe932d3": {
+    "es": "Agregar imagen",
+    "en": "Add image"
   }
 }

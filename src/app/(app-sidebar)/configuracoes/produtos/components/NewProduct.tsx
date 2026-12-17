@@ -833,85 +833,102 @@ function NewProductModal({
                           !!businessLines?.worksWithOffset
                         }
                       />
-                      <SelectSectorField
-                        name="sectorId"
-                        label="Setor"
-                        width="flex-[1_0_190px]"
-                      />
-                      <div className="flex flex-[1_0_190px] gap-2">
-                        <SelectProductGroupWithSectorField
-                          name="categoryId"
-                          label="Grupo de produtos"
-                          width="flex-1"
-                          selectedSectorId={watch('sectorId')}
+                      {/* A imagem abre o cadastro, com o setor, o grupo, o
+                          nome e o código ao lado (Maicol, 17/12/2026). */}
+                      <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-start">
+                        <FormImageUploadBigSmall
+                          control={control}
+                          imageName="imageUrl"
+                          sizeName="imageSize"
+                          // Desce a altura do rótulo dos campos ao lado: o quadro
+                          // alinha com as caixas, não com os rótulos
+                          className="sm:w-[240px] sm:shrink-0 sm:pt-[26px]"
                         />
-                        <NewGroupInline
-                          sectorId={watch('sectorId')}
-                          onCreated={(id) =>
-                            form.setValue('categoryId', id, {
-                              shouldDirty: true,
-                              shouldValidate: true,
-                            })
-                          }
-                        />
-                      </div>
+                        <div className="flex min-w-0 flex-1 flex-wrap content-start gap-4">
+                          <SelectSectorField
+                            name="sectorId"
+                            label="Setor"
+                            width="flex-[1_0_190px]"
+                          />
+                          <div className="flex flex-[1_0_190px] gap-2">
+                            <SelectProductGroupWithSectorField
+                              name="categoryId"
+                              label="Grupo de produtos"
+                              width="flex-1"
+                              selectedSectorId={watch('sectorId')}
+                            />
+                            <NewGroupInline
+                              sectorId={watch('sectorId')}
+                              onCreated={(id) =>
+                                form.setValue('categoryId', id, {
+                                  shouldDirty: true,
+                                  shouldValidate: true,
+                                })
+                              }
+                            />
+                          </div>
 
-                      <FormInput
-                        name="name"
-                        label="Nome do produto"
-                        width="flex-[1_0_100%] sm:flex-[1_0_400px]"
-                        additionalOnChange={(value) => {
-                          if (items?.fields?.length === 1) {
-                            form.setValue('items.0.name', String(value))
-                          }
-                          if (!editMode && !ownCode) {
-                            form.setValue(
-                              'code',
-                              suggestProductCode(String(value || '')),
-                              { shouldValidate: !!value },
-                            )
-                          }
-                        }}
-                      />
-                      <FormInput
-                        name="code"
-                        label="Código"
-                        labelSuffix={
-                          <span className="ml-1 inline-flex align-middle">
-                            <InfoHint title="Código do produto">
-                              <p>
-                                No produto novo, o código é sugerido a partir do
-                                nome: as primeiras letras das palavras
-                                principais, com 5 letras. Você pode trocar antes
-                                de salvar. Se o sugerido já existir, ganha um
-                                número no fim.
-                              </p>
-                              <p>
-                                Depois de salvar, o código continua editável.
-                                Ele é único na empresa e serve para achar o
-                                produto rápido na busca e na planilha.
-                              </p>
-                            </InfoHint>
-                          </span>
-                        }
-                        width="flex-[1_0_250px]"
-                        placeholder={
-                          editMode ? undefined : 'Sugerido pelo nome'
-                        }
-                        additionalOnChange={(value) => {
-                          const code = String(value ?? '').toUpperCase()
-                          form.setValue('code', code)
-                          if (!editMode) setOwnCode(!!code)
-                        }}
-                        onBlur={() => {
-                          // Campo apagado volta a acompanhar o nome
-                          if (editMode || form.getValues('code')) return
-                          form.setValue(
-                            'code',
-                            suggestProductCode(form.getValues('name') || ''),
-                          )
-                        }}
-                      />
+                          <FormInput
+                            name="name"
+                            label="Nome do produto"
+                            width="flex-[1_0_100%] sm:flex-[1_0_400px]"
+                            additionalOnChange={(value) => {
+                              if (items?.fields?.length === 1) {
+                                form.setValue('items.0.name', String(value))
+                              }
+                              if (!editMode && !ownCode) {
+                                form.setValue(
+                                  'code',
+                                  suggestProductCode(String(value || '')),
+                                  { shouldValidate: !!value },
+                                )
+                              }
+                            }}
+                          />
+                          <FormInput
+                            name="code"
+                            label="Código"
+                            labelSuffix={
+                              <span className="ml-1 inline-flex align-middle">
+                                <InfoHint title="Código do produto">
+                                  <p>
+                                    No produto novo, o código é sugerido a
+                                    partir do nome: as primeiras letras das
+                                    palavras principais, com 5 letras. Você pode
+                                    trocar antes de salvar. Se o sugerido já
+                                    existir, ganha um número no fim.
+                                  </p>
+                                  <p>
+                                    Depois de salvar, o código continua
+                                    editável. Ele é único na empresa e serve
+                                    para achar o produto rápido na busca e na
+                                    planilha.
+                                  </p>
+                                </InfoHint>
+                              </span>
+                            }
+                            width="flex-[1_0_250px]"
+                            placeholder={
+                              editMode ? undefined : 'Sugerido pelo nome'
+                            }
+                            additionalOnChange={(value) => {
+                              const code = String(value ?? '').toUpperCase()
+                              form.setValue('code', code)
+                              if (!editMode) setOwnCode(!!code)
+                            }}
+                            onBlur={() => {
+                              // Campo apagado volta a acompanhar o nome
+                              if (editMode || form.getValues('code')) return
+                              form.setValue(
+                                'code',
+                                suggestProductCode(
+                                  form.getValues('name') || '',
+                                ),
+                              )
+                            }}
+                          />
+                        </div>
+                      </div>
                       {items?.fields?.length === 1 && (
                         <>
                           {/* Primeira linha: Seletor de unidade comercial e valor unitário */}
@@ -1061,11 +1078,6 @@ function NewProductModal({
                         </div>
                       )}
                       {isOutsourced && <OutsourcedProductFields />}
-                      <FormImageUploadBigSmall
-                        control={control}
-                        imageName="imageUrl"
-                        sizeName="imageSize"
-                      />
                       <FormTextarea
                         name="technicalDescription"
                         label="Descritivo técnico"

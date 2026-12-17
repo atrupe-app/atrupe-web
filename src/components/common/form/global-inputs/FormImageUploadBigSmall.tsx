@@ -6,8 +6,6 @@ import Image from 'next/image'
 // UI
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Progress } from '@/components/ui/progress'
-import { FeaturedIcon } from '@/components/ui/featured-icon'
 
 // Form
 import {
@@ -29,11 +27,7 @@ import { useUploadFile } from '@/hooks/use-upload-file'
 import { cn } from '@/lib/utils'
 
 // Icons
-import {
-  IconCloudUpload,
-  IconTrash,
-  IconCircleCheckFilled,
-} from '@tabler/icons-react'
+import { IconCloudUpload, IconTrash } from '@tabler/icons-react'
 import { ICON_SIZE } from '@/components/ui/icon'
 
 // Omitted: import noImage from '@/assets/images/image-placeholder.svg'
@@ -54,6 +48,8 @@ export function FormImageUploadBigSmall<T extends FieldValues>({
   sizeName,
 }: Props<T>) {
   const [pendingSize, setPendingSize] = useState<ImageSize | null>(null)
+  // Sem imagem: o tamanho só é perguntado depois do clique em adicionar
+  const [choosing, setChoosing] = useState(false)
   const [uploadingFileName, setUploadingFileName] = useState<string | null>(
     null,
   )
@@ -141,6 +137,7 @@ export function FormImageUploadBigSmall<T extends FieldValues>({
     } finally {
       setPendingSize(null)
       setUploadingFileName(null)
+      setChoosing(false)
     }
 
     // Limpar input
@@ -164,153 +161,115 @@ export function FormImageUploadBigSmall<T extends FieldValues>({
             <FormControl>
               <div className="w-full">
                 {previewUrl || isLoading ? (
-                  <div className="flex items-center gap-2.5 rounded-lg border bg-white w-full">
-                    <div className="w-full">
-                      <div className="relative h-28 p-4">
-                        <div className="flex h-full flex-1 gap-4">
-                          {previewUrl ? (
-                            <Image
-                              src={previewUrl}
-                              alt="Arquivo carregado"
-                              width={200}
-                              height={133}
-                              loading="lazy"
-                              className="h-20 min-w-32 max-w-32 border border-gray-300 rounded object-cover"
-                            />
-                          ) : (
-                            <div className="h-20 min-w-32 max-w-32 border border-brand-300 rounded bg-brand-50 animate-pulse flex items-center justify-center">
-                              <IconCloudUpload
-                                aria-hidden
-                                className="text-brand-500 opacity-50"
-                              />
-                            </div>
-                          )}
-                          <div className="flex w-full flex-col justify-between">
-                            <div className="flex items-center gap-2">
-                              <IconCircleCheckFilled
-                                aria-hidden
-                                size={ICON_SIZE.sm}
-                                className={
-                                  previewUrl
-                                    ? 'text-success-600'
-                                    : 'text-gray-400'
-                                }
-                              />
-                              <p className="text-sm font-medium text-gray-700">
-                                {previewUrl
-                                  ? previewUrl.split('/').pop()
-                                  : isCompressing
-                                    ? 'Comprimindo imagem...'
-                                    : 'Enviando...'}
-                              </p>
-                              {previewUrl && (
-                                <Badge variant="neutralLight" className="ml-2">
-                                  {currentSize === 'small'
-                                    ? 'Pequena'
-                                    : 'Grande'}
-                                </Badge>
-                              )}
-                            </div>
-                            <div className="flex items-center gap-3">
-                              <Progress
-                                value={previewUrl ? 100 : uploadProgress}
-                              />
-                              <p className="text-sm font-medium text-gray-700">
-                                {previewUrl
-                                  ? '100%'
-                                  : `${Math.floor(uploadProgress)}%`}
-                              </p>
-                            </div>
-                          </div>
+                  // A imagem ocupa o quadro; embaixo, só o tamanho e a lixeira.
+                  <div className="flex w-full flex-col gap-2">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-gray-300 bg-gray-50">
+                      {previewUrl ? (
+                        <Image
+                          src={previewUrl}
+                          alt="Imagem do produto"
+                          fill
+                          sizes="(min-width: 640px) 240px, 100vw"
+                          loading="lazy"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full animate-pulse flex-col items-center justify-center gap-2 bg-brand-50">
+                          <IconCloudUpload
+                            aria-hidden
+                            className="text-brand-500 opacity-50"
+                          />
+                          <p className="text-sm font-medium text-gray-700">
+                            {isCompressing
+                              ? 'Comprimindo imagem...'
+                              : `Enviando... ${Math.floor(uploadProgress)}%`}
+                          </p>
                         </div>
-                        {previewUrl && (
-                          <div className="absolute right-2 top-2 flex items-center">
-                            <Button
-                              type="button"
-                              variant="neutralLight"
-                              size="icon"
-                              onClick={handleRemoveImage}
-                              disabled={isLoading}
-                            >
-                              <IconTrash
-                                size={ICON_SIZE.md}
-                                aria-hidden="true"
-                              />
-                              <span className="sr-only">Remover arquivo</span>
-                            </Button>
-                          </div>
-                        )}
-                      </div>
+                      )}
                     </div>
+                    {previewUrl && (
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge variant="neutralLight">
+                          {currentSize === 'small'
+                            ? 'Imagem pequena'
+                            : 'Imagem grande'}
+                        </Badge>
+                        <Button
+                          type="button"
+                          variant="neutralLight"
+                          size="icon"
+                          onClick={handleRemoveImage}
+                          disabled={isLoading}
+                        >
+                          <IconTrash size={ICON_SIZE.md} aria-hidden="true" />
+                          <span className="sr-only">Remover imagem</span>
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <div className="flex flex-col gap-2 w-full">
-                    <div className="group flex flex-col items-center justify-center rounded-lg border border-dashed border-brand-300 bg-white p-3 text-center w-full">
-                      <FeaturedIcon
-                        Icon={IconCloudUpload}
-                        size="lg"
-                        tone="neutral"
-                      />
-                      <div className="flex flex-col gap-1 text-gray text-sm mt-3 items-center">
-                        <p>
-                          <span className="font-semibold text-brand-700">
-                            Selecione o tamanho para adicionar arquivo
-                          </span>
+                    {/* Sem imagem, o quadro mostra só o convite; o tamanho
+                        (pequena ou grande) é perguntado quando a pessoa vai
+                        adicionar (Maicol, 17/12/2026) */}
+                    {choosing || isLoading ? (
+                      <div className="flex min-h-[196px] w-full flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-brand-300 bg-white p-3 text-center">
+                        <p className="text-sm font-semibold text-brand-700">
+                          Selecione o tamanho para adicionar arquivo
                         </p>
-                        <p className="text-xs text-gray-500">
+                        <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+                          <div className="flex flex-col items-center gap-1">
+                            <Button
+                              type="button"
+                              variant="neutralOutline"
+                              size="sm"
+                              onClick={() => handleUploadClick('small')}
+                              disabled={isLoading}
+                              isLoading={
+                                (isCompressing || isUploading) &&
+                                pendingSize === 'small'
+                              }
+                            >
+                              Imagem pequena
+                            </Button>
+                            <span className="text-xs font-medium text-gray-500">
+                              {IMAGE_SIZE_SUGGESTION.small}
+                            </span>
+                          </div>
+                          <div className="flex flex-col items-center gap-1">
+                            <Button
+                              type="button"
+                              variant="neutralOutline"
+                              size="sm"
+                              onClick={() => handleUploadClick('large')}
+                              disabled={isLoading}
+                              isLoading={
+                                (isCompressing || isUploading) &&
+                                pendingSize === 'large'
+                              }
+                            >
+                              Imagem grande
+                            </Button>
+                            <span className="text-xs font-medium text-gray-500">
+                              {IMAGE_SIZE_SUGGESTION.large}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setChoosing(true)}
+                        className="group flex min-h-[196px] w-full flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-brand-300 bg-white p-3 text-center hover:bg-brand-25"
+                      >
+                        <span className="text-sm font-semibold text-brand-700">
+                          Adicionar imagem
+                        </span>
+                        <span className="text-xs text-gray-500">
                           PNG ou JPG - proporção 4:3
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-4 justify-center">
-                      <div className="flex flex-col items-center gap-1">
-                        <Button
-                          type="button"
-                          variant="neutralOutline"
-                          size="sm"
-                          // LeftIcon={
-                          //   isCompressing && pendingSize === 'small'
-                          //     ? undefined
-                          //     : IconCloudUpload
-                          // }
-                          onClick={() => handleUploadClick('small')}
-                          disabled={isLoading}
-                          isLoading={
-                            (isCompressing || isUploading) &&
-                            pendingSize === 'small'
-                          }
-                        >
-                          Imagem pequena
-                        </Button>
-                        <span className="text-xs font-medium text-gray-500">
-                          {IMAGE_SIZE_SUGGESTION.small}
                         </span>
-                      </div>
-                      <div className="flex flex-col items-center gap-1">
-                        <Button
-                          type="button"
-                          variant="neutralOutline"
-                          size="sm"
-                          // LeftIcon={
-                          //   isCompressing && pendingSize === 'large'
-                          //     ? undefined
-                          //     : IconCloudUpload
-                          // }
-                          onClick={() => handleUploadClick('large')}
-                          disabled={isLoading}
-                          isLoading={
-                            (isCompressing || isUploading) &&
-                            pendingSize === 'large'
-                          }
-                        >
-                          Imagem grande
-                        </Button>
-                        <span className="text-xs font-medium text-gray-500">
-                          {IMAGE_SIZE_SUGGESTION.large}
-                        </span>
-                      </div>
-                    </div>
+                      </button>
+                    )}
 
                     {compressionError && (
                       <p className="text-xs text-red-500">{compressionError}</p>
