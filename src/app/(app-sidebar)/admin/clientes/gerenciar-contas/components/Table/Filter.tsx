@@ -11,18 +11,16 @@ import { SortSelectorField } from '@/components/common/form/global-inputs/SortSe
 // UI
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { OrigemFilter } from '@/app/(app-sidebar)/admin/components/OrigemDoCadastro'
+import {
+  ORDENS_DAS_CONTAS,
+  ordemMarcada,
+} from '@/app/(app-sidebar)/admin/components/ultimo-acesso'
 
 // Actions
 import { getData } from '@/actions/_cruds'
 
 // Third-party
 import { useQuery } from '@tanstack/react-query'
-
-const sortOptions = [
-  { value: 'default', label: 'Nome da conta' },
-  { value: 'updated_at', label: 'Últimas alterações' },
-  { value: 'created_at', label: 'Data de criação' },
-]
 
 const additionalUsersOptions = [
   { value: 'default', label: 'Todos' },
@@ -92,9 +90,9 @@ export function Filter({ searchParams }: SearchParamsType) {
     <>
       <SortSelectorField
         name="sort"
-        width="w-[200px]"
-        options={sortOptions}
-        value={searchParams?.sort || 'default'}
+        width="w-[300px]"
+        options={ORDENS_DAS_CONTAS}
+        value={ordemMarcada(searchParams?.sort)}
         onChange={(value) => handleFilter('sort', value)}
       />
 

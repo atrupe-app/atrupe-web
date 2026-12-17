@@ -12,6 +12,7 @@ import { TableSkeletonRows } from '@/components/common/TableSkeleton'
 import { FetchingRegion } from '@/components/common/FetchingRegion'
 import { TablePagination } from '@/components/common/TablePagination'
 import { OrigemCell } from '@/app/(app-sidebar)/admin/components/OrigemDoCadastro'
+import { UltimoAcessoCell } from '@/app/(app-sidebar)/admin/components/UltimoAcesso'
 import { FilteredDataEmpty } from '@/components/common/TableEmptyState'
 import { EditClientDialog } from '../EditClientDialog'
 import { ChangeStatusDialog } from '../ChangeStatusDialog'
@@ -169,6 +170,7 @@ export function Data({ searchParams, searchDescription }: Props) {
                   <TableHead>Conta</TableHead>
                   <TableHead>Titular</TableHead>
                   <TableHead>Origem</TableHead>
+                  <TableHead>Último acesso</TableHead>
                   <TableHead>Plano</TableHead>
                   <TableHead>Módulos</TableHead>
                   <TableHead>Usuários</TableHead>
@@ -179,7 +181,7 @@ export function Data({ searchParams, searchDescription }: Props) {
               </TableHeader>
               <TableBody>
                 {isLoading ? (
-                  <TableSkeletonRows cols={9} />
+                  <TableSkeletonRows cols={10} />
                 ) : (
                   accounts.map((item) => (
                     <TableRow key={item.id}>
@@ -244,6 +246,13 @@ export function Data({ searchParams, searchDescription }: Props) {
                       {/* Origem */}
                       <TableCell>
                         <OrigemCell origem={item.origin} />
+                      </TableCell>
+                      {/* Último acesso da empresa */}
+                      <TableCell>
+                        <UltimoAcessoCell
+                          em={item.lastAccessAt}
+                          conhecido={item.lastAccessKnown}
+                        />
                       </TableCell>
                       {/* Plano */}
                       <TableCell>

@@ -55,6 +55,10 @@ export interface AccountItem {
   } | null
   /** De qual anúncio ou canal o cadastro veio; nulo nas contas antigas. */
   origin?: OrigemNaLista | null
+  /** O acesso mais recente de um usuário da empresa. */
+  lastAccessAt?: string | null
+  /** Falso na conta anterior ao registro do acesso: pode ter acessado. */
+  lastAccessKnown?: boolean
   subscriptionId: string
   cycle: string
   billingMode: AccountBillingMode

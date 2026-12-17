@@ -38,6 +38,7 @@ import { getData } from '@/actions/_cruds'
 // Libs
 import type { OrigemNaLista } from '@/lib/origem-do-cadastro'
 import { OrigemCell } from '@/app/(app-sidebar)/admin/components/OrigemDoCadastro'
+import { UltimoAcessoCell } from '@/app/(app-sidebar)/admin/components/UltimoAcesso'
 
 // Libs
 import { maskCpfCnpj } from '@/lib/utils'
@@ -81,6 +82,10 @@ export interface TrialAccountItem {
   cityId?: string
   /** De qual anúncio ou canal o cadastro veio. */
   origin?: OrigemNaLista | null
+  /** O acesso mais recente de um usuário da empresa. */
+  lastAccessAt?: string | null
+  /** Falso na conta anterior ao registro do acesso: pode ter acessado. */
+  lastAccessKnown?: boolean
 }
 
 interface GroupedData {
@@ -125,24 +130,28 @@ export function Data({ searchParams, searchDescription }: Props) {
                     <TableHead>Usuário</TableHead>
                     <TableHead>Contato</TableHead>
                     <TableHead>Origem</TableHead>
+                    <TableHead>Último acesso</TableHead>
                     <TableHead>Período de teste</TableHead>
                     <TableHead></TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {isLoading ? (
-                    <TableSkeletonRows cols={6} />
+                    <TableSkeletonRows cols={7} />
                   ) : (
                     dataArray.map((group) => (
-                      <Fragment key={group.date}>
-                        <TableRow className="bg-gray-100">
-                          <TableCell
-                            colSpan={6}
-                            className="text-gray font-medium text-xs py-3"
-                          >
-                            {formatToWeekDate(group?.date)}
-                          </TableCell>
-                        </TableRow>
+                      <Fragment key={group.date || 'sem-data'}>
+                        {/* Pelo último acesso, a lista vem sem a divisão por dia. */}
+                        {group.date ? (
+                          <TableRow className="bg-gray-100">
+                            <TableCell
+                              colSpan={7}
+                              className="text-gray font-medium text-xs py-3"
+                            >
+                              {formatToWeekDate(group.date)}
+                            </TableCell>
+                          </TableRow>
+                        ) : null}
                         {group?.data?.length
                           ? group?.data.map((item) => {
                               return (
@@ -201,6 +210,13 @@ export function Data({ searchParams, searchDescription }: Props) {
                                   {/* Origem */}
                                   <TableCell>
                                     <OrigemCell origem={item?.origin} />
+                                  </TableCell>
+                                  {/* Último acesso da empresa */}
+                                  <TableCell>
+                                    <UltimoAcessoCell
+                                      em={item?.lastAccessAt}
+                                      conhecido={item?.lastAccessKnown}
+                                    />
                                   </TableCell>
                                   {/* Período de teste */}
                                   <TableCell>
