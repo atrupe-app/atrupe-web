@@ -38,6 +38,8 @@ import { Icon } from '@/components/ui/icon'
 
 // Actions
 import { iniciarCadastro } from '@/actions/protecao-cadastro'
+import { lerOrigemDoCadastro } from '@/lib/origem-do-cadastro'
+import { useAttributionStore } from '@/store/attributionStore'
 
 // Store
 import { useSignupStore } from '@/store/signupStore'
@@ -113,6 +115,9 @@ export function SignupForm({
       phone: data.mobile,
       turnstileToken: turnstileToken ?? undefined,
       automation: navegadorAutomatizado(),
+      // A origem vai já no primeiro passo, para valer também no cadastro
+      // que não chega ao fim. Sem cookie nem link marcado, vai "direto".
+      origin: lerOrigemDoCadastro(useAttributionStore.getState()),
     })
 
     // O token foi usado: o próximo envio pede outro.

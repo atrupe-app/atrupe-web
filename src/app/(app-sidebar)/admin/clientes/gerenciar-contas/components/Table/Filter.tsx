@@ -10,6 +10,7 @@ import { SortSelectorField } from '@/components/common/form/global-inputs/SortSe
 
 // UI
 import { SelectBasic } from '@/components/common/form/FormSelect'
+import { OrigemFilter } from '@/app/(app-sidebar)/admin/components/OrigemDoCadastro'
 
 // Actions
 import { getData } from '@/actions/_cruds'
@@ -141,6 +142,8 @@ export function Filter({ searchParams }: SearchParamsType) {
         options={stateOptions}
         className="w-[120px]"
       />
+
+      <OrigemFilter searchParams={searchParams} />
     </>
   )
 }

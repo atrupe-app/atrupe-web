@@ -7,6 +7,7 @@ import type {
   RegrasDoCadastro,
   TelaAberta,
 } from '@/types/protecao-cadastro'
+import type { OrigemDoCadastro } from '@/lib/origem-do-cadastro'
 
 /**
  * A proteção do cadastro de teste (09/12/2026): o cadastro com o e-mail da
@@ -22,6 +23,8 @@ export interface IniciarCadastroInput {
   phone: string
   turnstileToken?: string
   automation?: boolean
+  /** De qual anúncio ou canal a pessoa veio (cookies do site ou o link). */
+  origin?: OrigemDoCadastro
 }
 
 /** Primeiro passo: confere o e-mail e o robô, e envia o código. */

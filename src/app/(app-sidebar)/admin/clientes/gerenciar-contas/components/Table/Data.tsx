@@ -11,6 +11,7 @@ import Link from 'next/link'
 import { TableSkeletonRows } from '@/components/common/TableSkeleton'
 import { FetchingRegion } from '@/components/common/FetchingRegion'
 import { TablePagination } from '@/components/common/TablePagination'
+import { OrigemCell } from '@/app/(app-sidebar)/admin/components/OrigemDoCadastro'
 import { FilteredDataEmpty } from '@/components/common/TableEmptyState'
 import { EditClientDialog } from '../EditClientDialog'
 import { ChangeStatusDialog } from '../ChangeStatusDialog'
@@ -167,6 +168,7 @@ export function Data({ searchParams, searchDescription }: Props) {
                 <TableRow className="bg-gray-50">
                   <TableHead>Conta</TableHead>
                   <TableHead>Titular</TableHead>
+                  <TableHead>Origem</TableHead>
                   <TableHead>Plano</TableHead>
                   <TableHead>Módulos</TableHead>
                   <TableHead>Usuários</TableHead>
@@ -177,7 +179,7 @@ export function Data({ searchParams, searchDescription }: Props) {
               </TableHeader>
               <TableBody>
                 {isLoading ? (
-                  <TableSkeletonRows cols={8} />
+                  <TableSkeletonRows cols={9} />
                 ) : (
                   accounts.map((item) => (
                     <TableRow key={item.id}>
@@ -238,6 +240,10 @@ export function Data({ searchParams, searchDescription }: Props) {
                             {item.owner?.phone || item.phone}
                           </p>
                         </div>
+                      </TableCell>
+                      {/* Origem */}
+                      <TableCell>
+                        <OrigemCell origem={item.origin} />
                       </TableCell>
                       {/* Plano */}
                       <TableCell>

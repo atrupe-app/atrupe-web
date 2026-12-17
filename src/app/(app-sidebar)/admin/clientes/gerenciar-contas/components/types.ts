@@ -1,3 +1,5 @@
+import type { OrigemNaLista } from '@/lib/origem-do-cadastro'
+
 /** Como a assinatura em vigor é cobrada (billing-mode.ts no backend). */
 export type AccountBillingMode =
   | 'ASAAS_SUBSCRIPTION'
@@ -51,6 +53,8 @@ export interface AccountItem {
     email: string
     phone: string | null
   } | null
+  /** De qual anúncio ou canal o cadastro veio; nulo nas contas antigas. */
+  origin?: OrigemNaLista | null
   subscriptionId: string
   cycle: string
   billingMode: AccountBillingMode

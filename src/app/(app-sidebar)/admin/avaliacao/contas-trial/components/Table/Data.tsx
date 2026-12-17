@@ -36,6 +36,10 @@ import type { TabNavType } from '@/components/common/Topbar'
 import { getData } from '@/actions/_cruds'
 
 // Libs
+import type { OrigemNaLista } from '@/lib/origem-do-cadastro'
+import { OrigemCell } from '@/app/(app-sidebar)/admin/components/OrigemDoCadastro'
+
+// Libs
 import { maskCpfCnpj } from '@/lib/utils'
 import { formatToWeekDate } from '@/lib/formatDate'
 
@@ -75,6 +79,8 @@ export interface TrialAccountItem {
   createdAt?: string
   stateId?: string
   cityId?: string
+  /** De qual anúncio ou canal o cadastro veio. */
+  origin?: OrigemNaLista | null
 }
 
 interface GroupedData {
@@ -118,13 +124,14 @@ export function Data({ searchParams, searchDescription }: Props) {
                     <TableHead>Conta</TableHead>
                     <TableHead>Usuário</TableHead>
                     <TableHead>Contato</TableHead>
+                    <TableHead>Origem</TableHead>
                     <TableHead>Período de teste</TableHead>
                     <TableHead></TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {isLoading ? (
-                    <TableSkeletonRows cols={5} />
+                    <TableSkeletonRows cols={6} />
                   ) : (
                     dataArray.map((group) => (
                       <Fragment key={group.date}>
@@ -190,6 +197,10 @@ export function Data({ searchParams, searchDescription }: Props) {
                                         {item?.email || 'contato@email.com.br'}
                                       </p>
                                     </div>
+                                  </TableCell>
+                                  {/* Origem */}
+                                  <TableCell>
+                                    <OrigemCell origem={item?.origin} />
                                   </TableCell>
                                   {/* Período de teste */}
                                   <TableCell>
