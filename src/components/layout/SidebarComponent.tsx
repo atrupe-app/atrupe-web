@@ -244,7 +244,9 @@ export function SidebarComponent(props: Props) {
           <div className="border-b border-gray-200">
             <div
               className={cn(
-                'relative flex h-14 items-center transition-all ease-decelerate-mid duration-gentle',
+                // 16 px acima e abaixo do logo, a mesma distância dos botões
+                // à lateral (Maicol, 18/12/2026)
+                'relative flex h-[76px] items-center transition-all ease-decelerate-mid duration-gentle',
                 collapsed ? 'justify-center px-2' : 'justify-between px-4',
               )}
             >
@@ -642,7 +644,8 @@ export function SidebarComponent(props: Props) {
             <div className="border-t border-gray-200">
               <div
                 className={cn(
-                  'flex justify-between items-center gap-3 h-16 transition-all ease-decelerate-mid duration-gentle relative',
+                  // 16 px acima e abaixo do usuário, como na lateral
+                  'flex justify-between items-center gap-3 h-20 transition-all ease-decelerate-mid duration-gentle relative',
                   collapsed ? 'px-3' : 'px-5',
                   secondaryNav && 'hidden',
                 )}
