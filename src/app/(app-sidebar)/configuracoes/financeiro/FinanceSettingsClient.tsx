@@ -103,7 +103,7 @@ export function FinanceSettingsClient() {
             ]
           : []),
         // Saiu da tela do caixa (14/11/2026): configurar é do administrador.
-        // Vem desligada e a empresa liga aqui (11/12/2026)
+        // Vem desligada e a empresa liga dentro de Configurar (18/12/2026)
         ...(cashFrontOn || cashFront?.available
           ? [
               {
@@ -111,7 +111,7 @@ export function FinanceSettingsClient() {
                 icon: IconCashRegister,
                 description: cashFrontOn
                   ? 'Cadastre os caixas e defina a conferência do fechamento, a tolerância, o arredondamento e as contas de cada forma'
-                  : 'Ligue se a sua empresa recebe as vendas no balcão. Ligada, a frente de caixa aparece no menu do Financeiro e nas vendas',
+                  : 'Desligada. Ligue em Configurar se a sua empresa recebe as vendas no balcão',
                 cta: <CashFrontSettings enabled={cashFrontOn} />,
                 permission: 'financial:pdv_settings:edit',
               },

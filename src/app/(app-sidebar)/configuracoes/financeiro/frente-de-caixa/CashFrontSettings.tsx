@@ -5,7 +5,7 @@
 // engrenagem só aparece até o primeiro caixa ser aberto.
 //
 // "Usar frente de caixa" (Maicol, 11/12/2026): ela vem desligada, em todos os
-// planos. Desligada, a API tira o recurso da sessão, e o menu, as vendas e as
+// planos. A chave fica dentro da janela de configurar (18/12/2026). Desligada, a API tira o recurso da sessão, e o menu, as vendas e as
 // outras telas a escondem; ligada, aparece em tudo. Quem já usava ficou
 // ligado.
 
@@ -14,7 +14,6 @@ import { useState } from 'react'
 
 // UI
 import { Button } from '@/components/ui/button'
-import { Switch } from '@/components/ui/switch'
 import { CashFrontSettingsDialog } from '../../../financeiro/frente-de-caixa/components/CashFrontSettingsDialog'
 
 // Third-party
@@ -73,34 +72,22 @@ export function CashFrontSettings({ enabled }: { enabled: boolean }) {
   }
 
   return (
-    <div className="flex items-center gap-3">
-      <label className="flex cursor-pointer items-center gap-2 text-sm">
-        <Switch
-          checked={enabled}
-          disabled={saving}
-          onCheckedChange={change}
-          aria-label="Usar frente de caixa"
-        />
-        Usar
-      </label>
-      {enabled ? (
-        <Button
-          variant="neutralOutline"
-          RightIcon={IconArrowRight}
-          onClick={() => setOpen(true)}
-        >
-          Configurar
-        </Button>
-      ) : null}
-      {enabled ? (
-        <CashFrontSettingsDialog
-          open={open}
-          onDone={() =>
-            queryClient.invalidateQueries({ queryKey: ['cash-front'] })
-          }
-          onOpenChange={setOpen}
-        />
-      ) : null}
-    </div>
+    <>
+      <Button
+        variant="neutralOutline"
+        RightIcon={IconArrowRight}
+        onClick={() => setOpen(true)}
+      >
+        Configurar
+      </Button>
+      <CashFrontSettingsDialog
+        open={open}
+        usage={{ enabled, saving, onChange: change }}
+        onDone={() =>
+          queryClient.invalidateQueries({ queryKey: ['cash-front'] })
+        }
+        onOpenChange={setOpen}
+      />
+    </>
   )
 }

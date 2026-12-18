@@ -25002,5 +25002,9 @@
   "23efe932d3": {
     "es": "Agregar imagen",
     "en": "Add image"
+  },
+  "6bb18e264c": {
+    "es": "Actívelo si su empresa cobra las ventas en el mostrador. Activado, el punto de venta aparece en el menú de Finanzas y en las ventas.",
+    "en": "Turn it on if your company takes payment for sales at the counter. When on, the point of sale appears in the Finance menu and in sales."
   }
 }
