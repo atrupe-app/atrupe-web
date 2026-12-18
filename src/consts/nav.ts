@@ -192,15 +192,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         requireAllPermissions: true,
         requiredFeature: 'cash_control',
       },
-      // A conciliação com o extrato em OFX (CX-6), do controle de caixa
-      {
-        icon: IconArrowsDiff,
-        title: 'Conciliação bancária',
-        path: '/financeiro/conciliacao',
-        permission: ['financial:cash_control:view', 'values:values:view'],
-        requireAllPermissions: true,
-        requiredFeature: 'cash_control',
-      },
       {
         icon: IconDeviceDesktopDollar,
         title: 'Frente de caixa (PDV)',
@@ -223,6 +214,16 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/financeiro/folha-de-pagamento',
         permission: ['financial:payroll:view', 'values:values:view'],
         requireAllPermissions: true,
+      },
+      // A conciliação com o extrato em OFX (CX-6), do controle de caixa;
+      // fica por último no Financeiro (PO, 18/12/2026)
+      {
+        icon: IconArrowsDiff,
+        title: 'Conciliação bancária',
+        path: '/financeiro/conciliacao',
+        permission: ['financial:cash_control:view', 'values:values:view'],
+        requireAllPermissions: true,
+        requiredFeature: 'cash_control',
       },
     ],
   },
