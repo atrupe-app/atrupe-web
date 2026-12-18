@@ -41,6 +41,9 @@ interface Props extends SearchParamsType {
   // O filtro "Pendências" (PA-5): os títulos que liberam venda pendente.
   // Não vale em Contas a pagar
   showPendency?: boolean
+  // O filtro "Tipo" (Maicol, 18/12/2026): só as receitas ou só as despesas.
+  // Só no Fluxo financeiro; A receber e A pagar já são um lado só
+  showType?: boolean
   // O filtro da empresa (CNPJ), na conta com duas ou mais (LL-1): em Contas
   // a pagar e a receber
   showCompany?: boolean
@@ -51,6 +54,7 @@ export function FinancialFlowFilter({
   permissions = ['financial:flow:edit'],
   allowAllPeriods = false,
   showPendency = true,
+  showType = false,
   showCompany = false,
 }: Props) {
   const router = useRouter()
@@ -159,6 +163,21 @@ export function FinancialFlowFilter({
             value={searchParams?.bankAccountId || 'all'}
             additionalOnChange={(value) => handleFilter('bankAccountId', value)}
             width="w-full sm:w-[220px]"
+          />
+        )}
+        {showType && (
+          <SelectBasic
+            name="type"
+            label="Tipo"
+            placeholder="Selecione"
+            className="w-full sm:w-[220px]"
+            options={[
+              { value: 'all', label: 'Todas' },
+              { value: 'receivable', label: 'Receitas' },
+              { value: 'payable', label: 'Despesas' },
+            ]}
+            value={searchParams?.type || 'all'}
+            onChange={(value) => handleFilter('type', value)}
           />
         )}
         <SelectBasic
