@@ -24982,5 +24982,13 @@
   "c3b3297e57": {
     "es": "Con variaciones, la tabla es de cada variación",
     "en": "With variations, the table belongs to each variation"
+  },
+  "5c319dbeab": {
+    "es": "Revisa los campos de la empresa para guardar.",
+    "en": "Check the company fields to save."
+  },
+  "8895838428": {
+    "es": "Falta corregir la pestaña {label}.",
+    "en": "Fix the {label} tab."
   }
 }

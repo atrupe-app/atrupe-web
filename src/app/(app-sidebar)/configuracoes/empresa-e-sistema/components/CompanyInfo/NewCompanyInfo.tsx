@@ -46,7 +46,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { createItemNew, updateItemNew } from '@/actions/_cruds'
 
 // Third-party
-import { useForm } from 'react-hook-form'
+import { useForm, type FieldErrors } from 'react-hook-form'
 import { useSessionUpdate } from '@/lib/sessao-em-fila'
 
 // Tema de marca (whitelabel)
@@ -68,6 +68,28 @@ interface Props {
   companyData?: ICompanyData
 }
 
+/** As abas do formulário, na ordem da tela, com o grupo de campos de cada uma. */
+const FORM_TABS = [
+  { value: 'general', field: 'general', label: 'Gerais' },
+  { value: 'address', field: 'address', label: 'Endereço' },
+  { value: 'fiscal', field: 'fiscal', label: 'Nota Fiscal' },
+  { value: 'social', field: 'socialNetworks', label: 'Redes sociais' },
+  { value: 'customize', field: 'personalization', label: 'Personalização' },
+] as const
+
+/** A primeira mensagem de erro dentro de um grupo de campos. */
+function firstErrorMessage(node: unknown): string | null {
+  if (!node || typeof node !== 'object') return null
+  const message = (node as { message?: unknown }).message
+  if (typeof message === 'string' && message) return message
+  for (const [key, value] of Object.entries(node)) {
+    if (key === 'ref') continue
+    const found = firstErrorMessage(value)
+    if (found) return found
+  }
+  return null
+}
+
 export function NewCompany({
   open,
   editMode,
@@ -77,6 +99,7 @@ export function NewCompany({
   const [openActionDialog, setOpenActionDialog] = useState<
     'inactive' | 'active' | ''
   >('')
+  const [tab, setTab] = useState<string>('general')
 
   const queryClient = useQueryClient()
   const update = useSessionUpdate()
@@ -111,7 +134,24 @@ export function NewCompany({
   const handleToggleModal = () => {
     form.reset()
     form.clearErrors()
+    setTab('general')
     onOpenChange(false)
+  }
+
+  // Com um campo obrigatório vazio em outra aba, o salvar não fazia nada:
+  // só o nome da aba piscava (18/12/2026, a cor da marca "não salvava"). O
+  // aviso diz o que falta e a aba do campo abre
+  const onInvalid = (formErrors: FieldErrors<CompanyFormType>) => {
+    const tabWithError = FORM_TABS.find((item) => formErrors[item.field])
+    if (!tabWithError) {
+      toast.error('Confira os campos da empresa para salvar.')
+      return
+    }
+    setTab(tabWithError.value)
+    const message = firstErrorMessage(formErrors[tabWithError.field])
+    toast.error(`Falta corrigir a aba ${tabWithError.label}.`, {
+      description: message ?? undefined,
+    })
   }
 
   const onSubmit = async (data: CompanyFormType) => {
@@ -251,7 +291,7 @@ export function NewCompany({
             <DialogDescription hidden></DialogDescription>
           </DialogHeader>
           <DialogBody className="max-h-[calc(100vh-200px)]">
-            <Tabs defaultValue="general">
+            <Tabs value={tab} onValueChange={setTab}>
               <TabsList className="grid w-full grid-cols-5 mb-6 max-sm:flex max-sm:justify-start max-sm:overflow-x-auto">
                 <TabsTrigger value="general">
                   <span className={cn(hasGeneralErrors && errorTabStyle)}>
@@ -264,7 +304,11 @@ export function NewCompany({
                   </span>
                 </TabsTrigger>
                 <TabsTrigger value="fiscal">
-                  <span>Nota Fiscal</span>
+                  <span
+                    className={cn(Boolean(errors?.fiscal) && errorTabStyle)}
+                  >
+                    Nota Fiscal
+                  </span>
                 </TabsTrigger>
                 <TabsTrigger value="social">
                   <span
@@ -282,7 +326,7 @@ export function NewCompany({
               <Form {...form}>
                 <form
                   id="company-info"
-                  onSubmit={handleSubmit(onSubmit)}
+                  onSubmit={handleSubmit(onSubmit, onInvalid)}
                   autoComplete="off"
                   noValidate
                 >

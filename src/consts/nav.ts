@@ -236,7 +236,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
     path: '/base-de-custos',
     permission: 'values:values:view',
     requiredFeature: 'cost_base',
-    demo: true,
     children: [
       {
         icon: IconChartPie,
@@ -245,7 +244,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: ['cost:base:view', 'values:values:view'],
         requireAllPermissions: true,
         requiredFeature: 'cost_base',
-        demo: true,
       },
       {
         icon: IconTag,
@@ -254,7 +252,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: ['cost:pricing:view', 'values:values:view'],
         requireAllPermissions: true,
         requiredFeature: 'pricing_center',
-        demo: true,
       },
     ],
   },
@@ -298,7 +295,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: 'production:production:view',
         // A tela por setor do PRO (sector_board) ou o gerenciador do ELITE
         requiredFeature: ['production_manager', 'sector_board'],
-        demo: true,
       },
       {
         icon: IconClipboardList,
@@ -307,7 +303,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: 'production:production:view',
         // A tela por setor do PRO (sector_board) ou o gerenciador do ELITE
         requiredFeature: ['production_manager', 'sector_board'],
-        demo: true,
       },
       // Veículos, fase 1 (Maicol, 23/11/2026, ELITE)
       {
@@ -319,7 +314,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
           'production:vehicle_schedule:edit',
         ],
         requiredFeature: 'production_manager',
-        demo: true,
       },
       {
         icon: IconChartBar,
@@ -327,7 +321,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/producao/produtividade',
         permission: 'production:production:view',
         requiredFeature: 'productivity_tracking',
-        demo: true,
       },
     ],
   },
@@ -414,7 +407,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
     ],
     requireAllPermissions: false,
     requiredFeature: ['stock_control', 'purchasing'],
-    demo: true,
     children: [
       {
         icon: IconBoxSeam,
@@ -422,7 +414,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/estoque',
         permission: 'stock:stock:view',
         requiredFeature: 'stock_control',
-        demo: true,
       },
       {
         icon: IconFileInvoice,
@@ -430,7 +421,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/estoque/entrada-de-nota',
         permission: 'stock:invoice_entry:view',
         requiredFeature: 'invoice_entry',
-        demo: true,
       },
       // Compras e lotes (ES-8 a ES-17, 22/11/2026)
       {
@@ -439,7 +429,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/estoque/solicitacoes',
         permission: 'stock:purchase_request:view',
         requiredFeature: 'purchasing',
-        demo: true,
       },
       {
         icon: IconShoppingCart,
@@ -447,7 +436,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/estoque/compras',
         permission: 'stock:purchase:view',
         requiredFeature: 'purchasing',
-        demo: true,
       },
       {
         icon: IconStack2,
@@ -455,7 +443,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/estoque/lotes',
         permission: 'stock:lot:view',
         requiredFeature: 'purchasing',
-        demo: true,
       },
     ],
   },
@@ -575,7 +562,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: 'production:production:view',
         // A tela por setor do PRO (sector_board) ou o gerenciador do ELITE
         requiredFeature: ['production_manager', 'sector_board'],
-        demo: true,
       },
       {
         icon: IconUpload,

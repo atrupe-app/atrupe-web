@@ -161,8 +161,7 @@ export function CompanySettingsClient() {
             ]
           : []),
         // O expediente da empresa é do ELITE (GP-49): o padrão de cada
-        // gerenciador novo; o cadastro fica com o da produção. A tela da
-        // produção ainda está em DEMO_ROUTES: o cartão só aparece com a flag
+        // gerenciador novo; o cadastro fica com o da produção
         ...(hasFeature(FEATURES.PRODUCTION.PRODUCTION_MANAGER)
           ? [
               {
@@ -172,7 +171,6 @@ export function CompanySettingsClient() {
                   'Dias e horário de trabalho, intervalo e feriados. Cada setor novo da produção começa com esse horário.',
                 link: 'producao?aba=expediente',
                 permission: 'production:production:view',
-                demo: true,
               },
             ]
           : []),
@@ -207,7 +205,6 @@ export function CompanySettingsClient() {
                   'Cadastre máquinas, equipamentos, móveis e veículos, com depreciação e custo por unidade',
                 link: `${defaultPath}/patrimonios`,
                 permission: ['cost:base:view', 'values:values:view'],
-                demo: true,
               },
             ]
           : []),

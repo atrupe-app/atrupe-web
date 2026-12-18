@@ -11,6 +11,9 @@
 // A saída é por módulo: quando a API de uma action existir, a guarda dela sai
 // junto com o dado de exemplo, a rota sai de DEMO_ROUTES
 // (src/config/routes.ts) e o item do menu perde o `demo: true`.
+//
+// 18/12/2026: não sobrou action de exemplo. Custos e preços, estoque, produção
+// e patrimônios saíram da demonstração; a flag segura só o /sandbox.
 export const DEMO_DATA = process.env.NEXT_PUBLIC_DEMO_DATA === 'on'
 
 export const DEMO_OFF_MESSAGE = 'Recurso em implantação'

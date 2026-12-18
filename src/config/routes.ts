@@ -60,26 +60,20 @@ export const ALLOWED_WHEN_PARTIAL = [
 export const ALLOWED_WHEN_TRIAL_EXPIRED = ['/logout', '/assinatura'] as const
 
 /**
- * Rotas de demonstração: as telas novas que só existem sobre dados de exemplo
- * (as actions PROVISÓRIO de src/actions). Sem a flag de demonstração
+ * Rotas de demonstração: as telas que só existem sobre dados de exemplo (as
+ * actions PROVISÓRIO de src/actions). Sem a flag de demonstração
  * (src/lib/demo.ts), o middleware responde "página não encontrada" para elas
  * e para as subpáginas. Um segmento entre colchetes vale qualquer valor. A
  * rota sai da lista quando a API dela estiver publicada. O /sandbox (as
  * vitrines) também está aqui: o notFound() do layout dele, sozinho, mostrava a
  * página de não encontrada com status 200 e às vezes quebrava no navegador.
+ *
+ * 18/12/2026: saíram custos e preços, estoque, gerenciador, projetos,
+ * produtividade, veículos, configurações da produção e patrimônios. Nenhuma
+ * delas usa mais dado de exemplo (não sobrou action PROVISÓRIO), e cada uma
+ * continua presa à chave do plano.
  */
-export const DEMO_ROUTES = [
-  '/base-de-custos',
-  '/precificacao',
-  '/estoque',
-  '/producao/gerenciador',
-  '/producao/projetos',
-  '/producao/produtividade',
-  '/producao/veiculos',
-  '/configuracoes/producao',
-  '/configuracoes/empresa-e-sistema/patrimonios',
-  '/sandbox',
-] as const
+export const DEMO_ROUTES = ['/sandbox'] as const
 
 /** O caminho é uma rota de demonstração ou uma subpágina dela */
 export const isDemoRoute = (pathname: string) => {
