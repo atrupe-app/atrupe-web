@@ -39,6 +39,7 @@ import {
 } from '@tabler/icons-react'
 import { useQueryClient } from '@tanstack/react-query'
 import { maskCnpj, maskCep } from '@/lib/utils'
+import { validarCodigoIbge } from '@/lib/codigo-ibge'
 
 const DISMISSAL_KEY = 'fiscal-setup-modal-dismissed'
 
@@ -273,7 +274,21 @@ export function FiscalSetupModal() {
         data: { ...data, certificate: certificateBase64 },
       })
       if (result.success) {
-        const rd = result.data as { status: string; message: string }
+        const rd = result.data as {
+          status: string
+          message: string
+          corrigivelPeloCliente?: boolean
+        }
+
+        // Recusa num campo do cadastro: o formulario volta com os dados
+        // preenchidos e o motivo em destaque, em vez da tela de "aguarde".
+        if (rd.corrigivelPeloCliente) {
+          setFormStatus('error')
+          setResultMessage(rd.message)
+          toast.error(rd.message)
+          return
+        }
+
         if (rd.status === 'ACTIVE') {
           setFormStatus('success')
           setResultMessage(rd.message)
@@ -603,12 +618,24 @@ export function FiscalSetupModal() {
                           />
                         </div>
                         <div className="space-y-1">
-                          <Label htmlFor="m-ibge">Cód. IBGE</Label>
+                          <Label htmlFor="m-ibge">Cód. IBGE *</Label>
                           <Input
                             id="m-ibge"
-                            placeholder="IBGE"
-                            {...form.register('codigoIbge')}
+                            placeholder="Preenchido pelo CEP"
+                            {...form.register('codigoIbge', {
+                              validate: (valor) =>
+                                validarCodigoIbge(
+                                  valor,
+                                  form.getValues('uf'),
+                                  form.getValues('cep'),
+                                ),
+                            })}
                           />
+                          {form.formState.errors.codigoIbge && (
+                            <p className="text-xs text-error-600">
+                              {form.formState.errors.codigoIbge.message}
+                            </p>
+                          )}
                         </div>
                       </div>
                     </div>

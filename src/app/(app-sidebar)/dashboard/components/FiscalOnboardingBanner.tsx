@@ -8,12 +8,19 @@ import {
   IconFileSymlink,
   IconLoader2,
   IconArrowRight,
+  IconAlertTriangle,
 } from '@tabler/icons-react'
 
 export function FiscalOnboardingBanner() {
   const { hasFeature } = usePlanFeatures()
-  const { isPending, isActive, needsSetup, isLoading, pendingMessage } =
-    useFiscalOnboardingStatus()
+  const {
+    isPending,
+    isActive,
+    needsSetup,
+    needsFix,
+    isLoading,
+    pendingMessage,
+  } = useFiscalOnboardingStatus()
   const [modalOpen, setModalOpen] = useState(false)
 
   // Don't show if fiscal module is not contracted or still loading
@@ -21,6 +28,33 @@ export function FiscalOnboardingBanner() {
 
   // Don't show if module is fully active
   if (isActive) return null
+
+  // A ativação parou num campo que o cliente corrige: dizer qual, e abrir o
+  // formulário de novo, em vez de deixar o banner girando.
+  if (needsFix) {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setModalOpen(true)}
+          className="w-full rounded-lg border border-error-200 bg-error-50 p-4 flex items-center gap-3 hover:bg-error-100 transition-colors group text-left"
+        >
+          <div className="flex-shrink-0 h-10 w-10 rounded-full bg-error-100 flex items-center justify-center">
+            <IconAlertTriangle className="h-5 w-5 text-error-600" />
+          </div>
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-error-800">
+              Módulo Nota Fiscal não foi ativado
+            </p>
+            <p className="text-sm text-error-600">{pendingMessage}</p>
+          </div>
+          <IconArrowRight className="h-5 w-5 text-error-400 group-hover:text-error-600 transition-colors" />
+        </button>
+
+        <FiscalOnboardingModal open={modalOpen} onOpenChange={setModalOpen} />
+      </>
+    )
+  }
 
   if (isPending) {
     return (
