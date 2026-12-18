@@ -15,6 +15,7 @@ import { SignupForm } from './components/SignupForm'
 // Actions
 import { buscarTermosDoTeste } from '@/actions/protecao-cadastro'
 import { buscarNumeroDoSuporte } from '@/lib/suporte-whatsapp.server'
+import { provedoresAtivos } from '@/lib/provedores-de-entrada'
 
 export const metadata: Metadata = {
   title: 'Cadastro',
@@ -45,6 +46,7 @@ export default async function SignupPage({
           termsVersion={termos?.version ?? 1}
           entersBeta={termos?.entersBeta === true}
           numeroDoSuporte={numeroDoSuporte}
+          provedores={provedoresAtivos()}
         />
       </CardContent>
     </>

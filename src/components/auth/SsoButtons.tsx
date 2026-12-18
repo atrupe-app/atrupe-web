@@ -1,7 +1,18 @@
+'use client'
+
 // Entrar com Google ou Microsoft, como no protótipo da entrada (ago/2026),
-// no login e no cadastro. Ainda sem integração no servidor: os botões
-// aparecem desativados, com "Em breve", para a tela já ter o lugar deles
-// (01/12/2026). O divisor abaixo leva o texto de cada tela.
+// no login e no cadastro. Ligados ao servidor em 17/12/2026: o botão
+// funciona quando o provedor está configurado no ambiente; sem isso, segue
+// desativado, com "Em breve". O divisor abaixo leva o texto de cada tela.
+
+import { useState } from 'react'
+import { signIn } from 'next-auth/react'
+
+import { safeRedirectPath } from '@/lib/safeRedirect'
+import {
+  COOKIE_DA_ORIGEM,
+  type ProvedoresAtivos,
+} from '@/lib/provedores-de-entrada'
 
 const GoogleMark = () => (
   <svg viewBox="0 0 18 18" aria-hidden className="size-[18px]">
@@ -34,33 +45,96 @@ const MicrosoftMark = () => (
 )
 
 const PROVIDERS = [
-  { id: 'google', label: 'Continuar com Google', Mark: GoogleMark },
-  { id: 'microsoft', label: 'Continuar com Microsoft', Mark: MicrosoftMark },
-]
+  {
+    id: 'google',
+    authId: 'google',
+    label: 'Continuar com Google',
+    Mark: GoogleMark,
+  },
+  {
+    id: 'microsoft',
+    authId: 'microsoft-entra-id',
+    label: 'Continuar com Microsoft',
+    Mark: MicrosoftMark,
+  },
+] as const
 
-export function SsoButtons({ divider }: { divider: string }) {
+const BUTTON =
+  'flex h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 shadow-xs'
+
+export function SsoButtons({
+  divider,
+  origem,
+  provedores,
+  redirectTo,
+  novo = false,
+}: {
+  /** A conta acabou de nascer na outra versão: começa com o Academy ligado. */
+  novo?: boolean
+  divider: string
+  /** A tela do clique: o e-mail sem conta abre o cadastro direto só nela. */
+  origem: 'login' | 'cadastro'
+  /** Os provedores configurados no ambiente; os outros ficam "Em breve". */
+  provedores?: ProvedoresAtivos
+  /** Para onde a pessoa ia antes de cair no login. */
+  redirectTo?: string | null
+}) {
+  const [saindo, setSaindo] = useState<string | null>(null)
+
+  const entrar = (authId: string) => {
+    setSaindo(authId)
+    // Lido pelo servidor na volta do provedor; vale só para este clique
+    document.cookie = `${COOKIE_DA_ORIGEM}=${origem}; path=/; max-age=600; samesite=lax`
+    const to = safeRedirectPath(redirectTo)
+    const params = new URLSearchParams({
+      ...(novo ? { novo: '1' } : {}),
+      ...(to ? { to } : {}),
+    }).toString()
+    signIn(authId, {
+      redirectTo: params ? `/entrada-provedor?${params}` : '/entrada-provedor',
+    }).catch(() => setSaindo(null))
+  }
+
+  const algumEmBreve = PROVIDERS.some(({ id }) => !provedores?.[id])
+
   return (
     <div className="mb-6 flex flex-col gap-3">
-      {PROVIDERS.map(({ id, label, Mark }) => (
-        <button
-          key={id}
-          type="button"
-          disabled
-          aria-describedby="sso-em-breve"
-          className="flex h-[46px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 opacity-60 shadow-xs"
-        >
-          <span className="grayscale">
+      {PROVIDERS.map(({ id, authId, label, Mark }) =>
+        provedores?.[id] ? (
+          <button
+            key={id}
+            type="button"
+            disabled={saindo !== null}
+            aria-busy={saindo === authId}
+            onClick={() => entrar(authId)}
+            className={`${BUTTON} transition-colors hover:bg-gray-50 disabled:cursor-wait disabled:opacity-60`}
+          >
             <Mark />
-          </span>
-          {label}
-          <span className="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">
-            Em breve
-          </span>
-        </button>
-      ))}
-      <span id="sso-em-breve" className="sr-only">
-        Entrar com Google ou Microsoft ainda não está disponível.
-      </span>
+            {label}
+          </button>
+        ) : (
+          <button
+            key={id}
+            type="button"
+            disabled
+            aria-describedby="sso-em-breve"
+            className={`${BUTTON} cursor-not-allowed opacity-60`}
+          >
+            <span className="grayscale">
+              <Mark />
+            </span>
+            {label}
+            <span className="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">
+              Em breve
+            </span>
+          </button>
+        ),
+      )}
+      {algumEmBreve && (
+        <span id="sso-em-breve" className="sr-only">
+          Entrar com Google ou Microsoft ainda não está disponível.
+        </span>
+      )}
       <div className="mt-3 flex items-center gap-3 text-xs text-gray-500 before:h-px before:flex-1 before:bg-gray-300 after:h-px after:flex-1 after:bg-gray-300">
         {divider}
       </div>

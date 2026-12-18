@@ -47,6 +47,7 @@ import { useSignupStore } from '@/store/signupStore'
 import { MaskPhoneNumber } from '@/lib/utils'
 import { safeRedirectPath } from '@/lib/safeRedirect'
 import { SsoButtons } from '@/components/auth/SsoButtons'
+import type { ProvedoresAtivos } from '@/lib/provedores-de-entrada'
 import { AUTH_BUTTON, AUTH_FIELD } from '@/components/auth/estilos'
 import { linkDoSuporte } from '@/lib/suporte-whatsapp'
 
@@ -55,7 +56,10 @@ export function SignupForm({
   termsVersion,
   entersBeta = false,
   numeroDoSuporte,
+  provedores,
 }: {
+  /** Os provedores (Google, Microsoft) configurados no ambiente. */
+  provedores?: ProvedoresAtivos
   redirectTo?: string
   /** A versão vigente dos Termos de Uso do teste. */
   termsVersion: number
@@ -160,7 +164,12 @@ export function SignupForm({
 
   return (
     <Form {...form}>
-      <SsoButtons divider="ou cadastre-se com e-mail" />
+      <SsoButtons
+        divider="ou cadastre-se com e-mail"
+        origem="cadastro"
+        provedores={provedores}
+        redirectTo={redirectTo}
+      />
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-6"

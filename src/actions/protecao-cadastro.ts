@@ -1,7 +1,9 @@
 'use server'
 
 import apiInstance from '@/lib/api'
-import { domainCall } from './domain-call'
+import { cookies } from 'next/headers'
+import { clientMeta, domainCall } from './domain-call'
+import { COOKIE_DO_VALE, lerVale } from '@/lib/provedores-de-entrada'
 import type {
   ContaEmAnalise,
   RegrasDoCadastro,
@@ -57,6 +59,60 @@ export async function concluirCadastro(data: ConcluirCadastroInput) {
     /** A conta começa no beta: ela entra pelo endereço do beta. */
     beta?: boolean
   }>((api) => api.post('/user/create-password', data))
+}
+
+export interface ConcluirCadastroPeloProvedorInput {
+  name: string
+  company: string
+  mobile: string
+  oppref?: string
+  gclid?: string
+  utm?: Record<string, string>
+  /** De qual anúncio ou canal a pessoa veio, como no cadastro por e-mail. */
+  origin?: OrigemDoCadastro
+  termsAccepted: boolean
+  termsVersion?: number
+  automation?: boolean
+  turnstileToken?: string
+}
+
+/**
+ * O cadastro pelo Google ou pela Microsoft (17/12/2026): cria a conta e o
+ * teste com o vale que a entrada pelo provedor deixou no cookie. O e-mail é o
+ * do vale: a tela não o envia. Com a conta criada, o vale sai.
+ */
+export async function concluirCadastroPeloProvedor(
+  data: ConcluirCadastroPeloProvedorInput,
+) {
+  const jar = cookies()
+  const voucher = jar.get(COOKIE_DO_VALE)?.value
+  const vale = lerVale(voucher)
+  if (!voucher || !vale) {
+    return {
+      success: false as const,
+      code: 'PROVIDER_SIGNUP_EXPIRED',
+      message:
+        'O cadastro expirou. Clique de novo no botão do Google ou da Microsoft.',
+    }
+  }
+  const result = await domainCall<{
+    message: string
+    eventId?: string
+    underReview?: boolean
+    beta?: boolean
+  }>(async (api) =>
+    api.post(
+      '/auth/provider/signup',
+      { ...data, voucher },
+      { headers: await clientMeta() },
+    ),
+  )
+  if (result.success || result.code === 'PROVIDER_SIGNUP_EXPIRED') {
+    jar.delete(COOKIE_DO_VALE)
+  }
+  return result.success
+    ? { ...result, email: vale.email, provider: vale.provider }
+    : result
 }
 
 /**

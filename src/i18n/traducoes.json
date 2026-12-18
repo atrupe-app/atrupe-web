@@ -25006,5 +25006,41 @@
   "6bb18e264c": {
     "es": "Actívelo si su empresa cobra las ventas en el mostrador. Activado, el punto de venta aparece en el menú de Finanzas y en las ventas.",
     "en": "Turn it on if your company takes payment for sales at the counter. When on, the point of sale appears in the Finance menu and in sales."
+  },
+  "98d301ac01": {
+    "es": "El registro expiró. Haz clic de nuevo en el botón de Google o de Microsoft.",
+    "en": "The sign-up expired. Click the Google or Microsoft button again."
+  },
+  "10b0772515": {
+    "es": "Estás creando la cuenta con",
+    "en": "You are creating the account with"
+  },
+  "b03ff67468": {
+    "es": "Crear cuenta",
+    "en": "Create account"
+  },
+  "82ce88e42a": {
+    "es": "¿Prefieres usar otro correo?",
+    "en": "Prefer to use another email?"
+  },
+  "baac95d734": {
+    "es": "Volver al registro",
+    "en": "Back to sign-up"
+  },
+  "4658c623ef": {
+    "es": "Datos de tu empresa",
+    "en": "Your company details"
+  },
+  "edecc0df19": {
+    "es": "Falta poco para empezar tu prueba gratis de 7 días.",
+    "en": "You are almost ready to start your 7-day free trial."
+  },
+  "38ad7e256c": {
+    "es": "No encontramos una cuenta con el correo {emailSemConta}. ¿Quieres crear una cuenta gratis?",
+    "en": "We could not find an account with the email {emailSemConta}. Would you like to create a free account?"
+  },
+  "1170cf2257": {
+    "es": "Tu cuenta fue creada y ya empieza en la beta de Atrupe. Para entrar, haz clic en el mismo botón que usaste en el registro: Google o Microsoft.",
+    "en": "Your account was created and starts on the Atrupe beta. To sign in, click the same button you used to sign up: Google or Microsoft."
   }
 }
