@@ -1,6 +1,8 @@
 {
   "inicio": {
-    "yourAccountWasCreatedAnd": "Your account was created and starts in the Atrupe beta. Sign in with the email and password you just registered.",
+    "weCouldNotFindAn": "We could not find an account with the email {emailSemConta}. Would you like to create a free account?",
+    "yourAccountWasCreatedAnd": "Your account was created and starts on the Atrupe beta. To sign in, click the same button you used to sign up: Google or Microsoft.",
+    "yourAccountWasCreatedAnd2": "Your account was created and starts in the Atrupe beta. Sign in with the email and password you just registered.",
     "yourCompanyJoinedTheAtrupe": "Your company joined the Atrupe beta. Sign in with your usual username and password.",
     "directAccessToTheBeta": "Direct access to the beta has expired. Sign in with your email and password.",
     "stayLoggedIn": "Stay logged in",

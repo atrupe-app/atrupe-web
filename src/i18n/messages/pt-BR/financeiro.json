@@ -527,6 +527,8 @@
     "pointOfSaleSaved": "Frente de caixa salva",
     "setUpPointOfSale": "Configurar frente de caixa",
     "eachPointOfSaleHas": "Cada frente tem a sua conferência do fechamento, a tolerância da quebra, o arredondamento no balcão e a gaveta.",
+    "usePointOfSale": "Usar frente de caixa",
+    "turnItOnIfYour": "Ligue se a sua empresa recebe as vendas no balcão. Ligada, a frente de caixa aparece no menu do Financeiro e nas vendas.",
     "texto2": "{name}{valor}{valor2}",
     "newPointOfSale": "Nova frente de caixa",
     "eGRegister1Counter": "Ex.: Caixa 1, Balcão",

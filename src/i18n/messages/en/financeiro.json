@@ -523,6 +523,8 @@
     "pointOfSaleSaved": "Point of sale saved",
     "setUpPointOfSale": "Set up point of sale",
     "eachPointOfSaleHas": "Each point of sale has its own closing check, shortage tolerance, counter rounding and drawer.",
+    "usePointOfSale": "Use point of sale",
+    "turnItOnIfYour": "Turn it on if your company takes payment for sales at the counter. When on, the point of sale appears in the Finance menu and in sales.",
     "texto2": "{name}{valor}{valor2}",
     "newPointOfSale": "New point of sale",
     "eGRegister1Counter": "E.g.: Register 1, Counter",

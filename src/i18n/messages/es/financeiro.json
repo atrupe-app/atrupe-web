@@ -523,6 +523,8 @@
     "pointOfSaleSaved": "Punto de venta guardado",
     "setUpPointOfSale": "Configurar punto de venta",
     "eachPointOfSaleHas": "Cada punto de venta tiene su propia revisión del cierre, tolerancia de diferencia, redondeo en el mostrador y cajón.",
+    "usePointOfSale": "Usar punto de venta",
+    "turnItOnIfYour": "Actívelo si su empresa cobra las ventas en el mostrador. Activado, el punto de venta aparece en el menú de Finanzas y en las ventas.",
     "texto2": "{name}{valor}{valor2}",
     "newPointOfSale": "Nuevo punto de venta",
     "eGRegister1Counter": "Ej.: Caja 1, Mostrador",

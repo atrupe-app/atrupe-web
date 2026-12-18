@@ -798,8 +798,6 @@
     "thePayrollToPayIs": "The payroll to pay is lower than the cost because the provision for vacation, 13th salary and FGTS is a cost now and is paid later.",
     "sheet": "Sheet",
     "youDonTHavePermission4": "You don't have permission to view payroll settings.",
-    "usePointOfSale": "Use point of sale",
-    "use": "Use",
     "creditLimit": "Credit limit",
     "defaultCreditLimitUpdated": "Default credit limit updated",
     "errorUpdatingTheCreditLimit": "Error updating the credit limit, try again",
