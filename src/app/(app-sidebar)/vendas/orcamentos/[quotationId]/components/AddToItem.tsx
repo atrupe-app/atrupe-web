@@ -107,6 +107,9 @@ type CatalogProduct = {
   unit: string
   // Uma linha de cobrança só: valem variação, faixa e mínimo
   single: boolean
+  // O produto de gráfica vendido pela tabela de papel e cores: o preço vem
+  // da variação, e o do cadastro é zero (21/12/2026)
+  byTable: boolean
 }
 
 const num = (value: number) => String(value).replace('.', ',')
@@ -180,6 +183,12 @@ export function AddToItem({
       ),
     [listRes],
   )
+  // Sem processo cadastrado (o LITE, ou o PRO que ainda não cadastrou), a
+  // aba Processo some e o acréscimo abre no catálogo (21/12/2026)
+  const noProcesses = !loadingProcesses && processes.length === 0
+  useEffect(() => {
+    if (noProcesses && mode === 'process') setMode('catalog')
+  }, [noProcesses, mode])
 
   // Um clique (item 5): o setor com um processo só já abre nele
   const [autoPicked, setAutoPicked] = useState(false)
@@ -224,6 +233,13 @@ export function AddToItem({
           unitPrice: Math.round(unitPrice),
           unit: UNIT_LABEL[kind] || 'un',
           single: (product.items?.length ?? 0) === 1,
+          byTable: (
+            (
+              product as {
+                variations?: { unitPrice: number | null }[]
+              }
+            ).variations || []
+          ).some((variation) => variation.unitPrice !== null),
         }
       })
   }, [apiProducts, apiSectors])
@@ -565,7 +581,9 @@ export function AddToItem({
           onValueChange={(value) => changeMode(value as Mode)}
         >
           <TabsList>
-            <TabsTrigger value="process">Processo</TabsTrigger>
+            {!noProcesses && (
+              <TabsTrigger value="process">Processo</TabsTrigger>
+            )}
             <TabsTrigger value="catalog">Produto do catálogo</TabsTrigger>
             <TabsTrigger value="loose">Terceirizado avulso</TabsTrigger>
           </TabsList>
@@ -874,8 +892,13 @@ export function AddToItem({
                     <PermissionGate permissions={['values:values:view']}>
                       <span>
                         {' '}
-                        · {formatCurrencyToBrl(option.unitPrice)}
-                        {option.unit !== 'un' && `/${option.unit}`}
+                        ·{' '}
+                        {option.byTable
+                          ? 'Tabela de valores'
+                          : formatCurrencyToBrl(option.unitPrice)}
+                        {!option.byTable &&
+                          option.unit !== 'un' &&
+                          `/${option.unit}`}
                       </span>
                     </PermissionGate>
                   )}
