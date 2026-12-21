@@ -55,7 +55,7 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="setor"
         label="Setor"
-        className={FILTER_FLEX.xs}
+        className={FILTER_FLEX.md}
         options={[{ value: 'all', label: 'Todos' }, ...sectorOptions]}
         value={sectorId}
         onChange={(value) => {
@@ -67,7 +67,7 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="grupo"
         label="Grupo"
-        className={FILTER_FLEX.xs}
+        className={FILTER_FLEX.md}
         options={[{ value: 'all', label: 'Todos' }, ...groupOptions]}
         value={searchParams?.categoryId || 'all'}
         onChange={(value) => set('categoryId', String(value))}
@@ -77,7 +77,7 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="ordem"
         label="Ordem"
-        className={FILTER_FLEX.xs}
+        className={FILTER_FLEX.md}
         options={[
           { value: 'all', label: 'Ordem de cadastro' },
           { value: 'nome', label: 'Nome (A–Z)' },

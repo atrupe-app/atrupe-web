@@ -1,6 +1,7 @@
 'use client'
 
 // React / Next
+import { FILTER_FLEX } from '@/components/common/TableHeader'
 import { useRouter } from '@/hooks/useRouter'
 
 // Components
@@ -34,7 +35,7 @@ export function AdminExpensesFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="criterion"
         label="Critério"
-        className="w-full sm:w-[220px]"
+        className={FILTER_FLEX.md}
         value={searchParams?.criterion || 'all'}
         onChange={(value) => handleFilter('criterion', value)}
         options={[{ value: 'all', label: 'Todos' }, ...costCriterionOptions]}

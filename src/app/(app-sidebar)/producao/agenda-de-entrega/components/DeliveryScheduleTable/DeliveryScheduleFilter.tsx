@@ -90,7 +90,7 @@ export function DeliveryScheduleFilter({ searchParams }: SearchParamsType) {
         label="Série"
         hideLabel
         allLabel="Todas as séries"
-        width={FILTER_FLEX.sm}
+        width={FILTER_FLEX.md}
         value={searchParams?.serieId || 'all'}
         onChange={(value) => handleFilter('serieId', value)}
       />
@@ -100,7 +100,7 @@ export function DeliveryScheduleFilter({ searchParams }: SearchParamsType) {
         label="Vendedor"
         hideLabel
         allLabel="Todos os vendedores"
-        width={FILTER_FLEX.sm}
+        width={FILTER_FLEX.md}
         value={searchParams?.sellerId || 'all'}
         onChange={(value) => handleFilter('sellerId', value)}
       />
@@ -110,7 +110,7 @@ export function DeliveryScheduleFilter({ searchParams }: SearchParamsType) {
           name="stage"
           label="Setor"
           hideLabel
-          className={FILTER_FLEX.sm}
+          className={FILTER_FLEX.md}
           options={sectorOptions}
           value={searchParams?.stageId || 'all'}
           onChange={(value) => handleFilter('stageId', String(value ?? 'all'))}
