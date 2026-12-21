@@ -69,6 +69,7 @@ import {
   ProductsFormType,
 } from './productSchema'
 import { createItemNew, getItem, updateItemNew } from '@/actions/_cruds'
+import { addItemLine } from '@/actions/quotation-lines'
 import { toast } from 'sonner'
 import { parseCurrencyToBrl, cn, formatCurrencyToBrl } from '@/lib/utils'
 import { useParams } from 'next/navigation'
@@ -182,7 +183,7 @@ export function QuotationProdDetailModal({
   // primeiro (ajuste de mobile, 20/11/2026)
   const [showImage, setShowImage] = React.useState(false)
   const queryClient = useQueryClient()
-  const { quotationData, openChangeModal } = useQuotation()
+  const { quotationData, openChangeModal, targetItem } = useQuotation()
   // const { data: unitOfMeasure } = useUnitOfMeasure()
   // Na edição, o produto é o do item (originalProductId); o productId do
   // contexto é o último produto escolhido para adicionar, e carregava as
@@ -766,6 +767,67 @@ export function QuotationProdDetailModal({
 
     // console.info('SUBMIT:', newFormData)
 
+    // Com item de destino, o produto entra dentro dele como linha, pelo
+    // preço da tabela (variação, faixa e mínimo), em vez de virar item novo
+    if (!editMode && targetItem) {
+      const lines = data.items ?? []
+      const first = lines[0]
+      if (!first || lines.length > 1) {
+        toast.error(
+          'Este produto tem mais de uma unidade de venda e ainda não entra dentro de outro item. Adicione como item separado.',
+        )
+        return
+      }
+      const kind = first.unitKind ?? 'UNITY'
+      const pieces = (data.quantity || 1) * (first.quantity || 1)
+      // Por área e por metro a linha leva a medida (em metros); por hora,
+      // peso, volume ou distância, a quantidade já é o total vendido
+      const scale: Record<string, number> = {
+        DURATION: 3600,
+        WEIGHT: 1_000_000,
+        CAPACITY: 1000,
+        DISTANCE: 1000,
+      }
+      const measure =
+        kind === 'AREA'
+          ? {
+              quantity: pieces,
+              width: (first.width ?? 0) / 1000,
+              height: (first.height ?? 0) / 1000,
+            }
+          : kind === 'LENGTH'
+            ? { quantity: pieces, width: (first.length ?? 0) / 1000, height: 0 }
+            : {
+                quantity: scale[kind]
+                  ? (pieces * calculateRawMeasurement(first, kind)) /
+                    scale[kind]
+                  : pieces,
+                width: 0,
+                height: 0,
+              }
+      const target = targetItem
+      const res = await addItemLine({
+        quotationId: String(quotationId),
+        itemId: target.id,
+        line: {
+          kind: 'PART',
+          productId: data.productId,
+          variationId: variationId ?? undefined,
+          followsBase: false,
+          measure,
+        },
+      })
+      if (!res.success) {
+        toast.error(res.message)
+        return
+      }
+      handleToggleModal(false)
+      toast.success(`Adicionado dentro de ${target.name}`)
+      queryClient.invalidateQueries({ queryKey: [QUOTATION_DATA_QUERY_KEY] })
+      reset()
+      return
+    }
+
     if (editMode) {
       const res = await updateItemNew({
         route: `/sale/quotation/update-product/${data?.productId}`,
@@ -843,6 +905,11 @@ export function QuotationProdDetailModal({
                 <Skeleton className="h-5 w-48" />
               ) : (
                 <span>{product?.name || items?.fields[0]?.name}</span>
+              )}
+              {!editMode && targetItem && (
+                <span className="text-sm font-normal text-gray-600">
+                  Entra dentro de {targetItem.name}, pelo preço da tabela
+                </span>
               )}
             </div>
           </DialogTitle>

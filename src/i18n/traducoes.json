@@ -27190,5 +27190,21 @@
   "60cf94a126": {
     "es": "Tabla de precios guardada",
     "en": "Price table saved"
+  },
+  "6889ee1c35": {
+    "es": "Añadir producto o servicio dentro de este ítem",
+    "en": "Add a product or service inside this item"
+  },
+  "4219189cdb": {
+    "es": "Este producto tiene más de una unidad de venta y todavía no entra dentro de otro ítem. Añádalo como ítem separado.",
+    "en": "This product has more than one sales unit and cannot go inside another item yet. Add it as a separate item."
+  },
+  "27f2009534": {
+    "es": "Añadido dentro de {name}",
+    "en": "Added inside {name}"
+  },
+  "ab66906f5a": {
+    "es": "Entra dentro de {name}, por el precio de la tabla",
+    "en": "Goes inside {name}, at the price table rate"
   }
 }

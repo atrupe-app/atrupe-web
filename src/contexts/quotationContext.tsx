@@ -19,8 +19,19 @@ interface QuotationData {
   materialId: string | null
 }
 
+// O item que recebe o que for escolhido: com ele, a janela "Qual item deseja
+// adicionar?" acrescenta dentro do item em vez de criar outro (Maicol,
+// 21/12/2026)
+export interface TargetItem {
+  id: string
+  name: string
+}
+
 interface QuotationContextType {
   modalType: ModalType
+  targetItem: TargetItem | null
+  // Abre a janela de escolha já apontada para o item
+  openAddInto: (item: TargetItem) => void
   quotationData: QuotationData
   updateQuotationData: (data: Partial<QuotationData>) => void
   openChangeModal: (open: boolean, type?: ModalType) => void
@@ -39,9 +50,18 @@ export const QuotationProvider = ({ children }: { children: ReactNode }) => {
     materialId: null,
   })
 
+  const [targetItem, setTargetItem] = useState<TargetItem | null>(null)
+
+  const openAddInto = (item: TargetItem) => {
+    setTargetItem(item)
+    setModalType('productsList')
+  }
+
   const openChangeModal = (open: boolean, type?: ModalType) => {
     if (!open) {
       setModalType(null)
+      // Fechou, o próximo "Adicionar item" volta a criar item novo
+      setTargetItem(null)
     } else {
       setModalType(type || null)
     }
@@ -54,6 +74,8 @@ export const QuotationProvider = ({ children }: { children: ReactNode }) => {
     <QuotationContext.Provider
       value={{
         modalType,
+        targetItem,
+        openAddInto,
         quotationData,
         updateQuotationData,
         openChangeModal,

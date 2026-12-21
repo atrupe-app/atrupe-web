@@ -46,6 +46,7 @@ import {
   IconSearch,
   IconCopy,
   IconCurrencyReal,
+  IconLayoutGridAdd,
   IconChevronRight,
   IconPhoto,
   IconTrash,
@@ -167,7 +168,7 @@ export function QuotationItems({ data }: Props) {
   const [rowData, setRowData] = useState<QuotationItemType>()
   const [accordionValue, setAccordionValue] = useState<string[]>()
 
-  const { openChangeModal, modalType } = useQuotation()
+  const { openChangeModal, openAddInto, modalType } = useQuotation()
   // O "Por que este preço?" é do plano com a Base de custos (IA-4)
   const { hasFeature } = usePlanFeatures()
 
@@ -382,6 +383,16 @@ export function QuotationItems({ data }: Props) {
   } | null>(null)
   const itemIds = useRef<string[]>([])
   itemIds.current = (data?.quotationItems ?? []).map((item) => item.id)
+  // O "Terceirizado" da janela, com item de destino, abre o terceirizado
+  // avulso dentro do item
+  useEffect(() => {
+    const onLoose = (event: Event) => {
+      const itemId = (event as CustomEvent<{ itemId?: string }>).detail?.itemId
+      if (itemId) setAddingTo({ itemId, pick: { mode: 'loose' } })
+    }
+    window.addEventListener('atrupe:add-loose-into', onLoose)
+    return () => window.removeEventListener('atrupe:add-loose-into', onLoose)
+  }, [])
   useEffect(() => {
     const onAdded = (event: Event) => {
       const productId = (event as CustomEvent<{ productId?: string }>).detail
@@ -632,6 +643,37 @@ export function QuotationItems({ data }: Props) {
                         <TableCell className="py-4">
                           <div className="flex justify-end gap-1">
                             <TooltipProvider>
+                              {/* Acrescentar outro produto ou serviço dentro
+                                  do item, à vista na linha (Maicol,
+                                  21/12/2026, "por enquanto"): a mesma janela
+                                  do "Adicionar item", só que o escolhido
+                                  entra neste item */}
+                              <FeatureGate
+                                features={[
+                                  FEATURES.PRODUCTS.PRODUCT_COMPOSITION,
+                                ]}
+                              >
+                                <PermissionGate
+                                  permissions={['sale:quotation:edit']}
+                                >
+                                  <ActionButton
+                                    Icon={IconLayoutGridAdd}
+                                    tooltip="Adicionar produto ou serviço dentro deste item"
+                                    onClick={() => {
+                                      setAccordionValue((current = []) =>
+                                        current.includes(key)
+                                          ? current
+                                          : [...current, key],
+                                      )
+                                      openAddInto({
+                                        id: item.id,
+                                        name: item.description,
+                                      })
+                                    }}
+                                    disabled={actionDisabled('edit', status)}
+                                  />
+                                </PermissionGate>
+                              </FeatureGate>
                               <PermissionGate
                                 permissions={['sale:quotation:edit']}
                               >
