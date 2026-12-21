@@ -50,6 +50,8 @@ export type DeliveryScheduleType = {
       notes?: string | null
       prevStatus?: string | null
       editable?: boolean
+      // Os complementos que este setor faz neste item (20/12/2026)
+      complements?: string[]
     }[]
   }[]
   createdAt: Date

@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { FILTER_FLEX } from '@/components/common/TableHeader'
 import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
 import { useRouter } from '@/hooks/useRouter'
 import type { DateRange } from 'react-day-picker'
@@ -110,14 +111,14 @@ export function QuotationsFilter({ searchParams }: SearchParamsType) {
       <DateRangePickerBasic
         label="Período"
         placeholder="Selecione o período"
-        className="w-full sm:w-[220px]"
+        className="w-full sm:w-[200px]"
         value={defaultDateRange}
         onChange={handleDateRangeChange}
       />
       <SelectSerieField
         name="serie"
         label="Série"
-        width="w-full sm:w-[220px]"
+        width={FILTER_FLEX.md}
         noForm
         value={searchParams?.serieId || 'all'}
         onChange={(value) => handleFilter('serieId', value)}
@@ -125,7 +126,7 @@ export function QuotationsFilter({ searchParams }: SearchParamsType) {
       <SelectSellerField
         name="seller"
         label="Vendedor"
-        width="w-full sm:w-[220px]"
+        width={FILTER_FLEX.md}
         noForm
         value={searchParams?.sellerId || 'all'}
         onChange={(value) => handleFilter('sellerId', value)}
@@ -134,7 +135,7 @@ export function QuotationsFilter({ searchParams }: SearchParamsType) {
         <SelectBasic
           name="tag"
           label="Fase"
-          className="w-full sm:w-[220px]"
+          className={FILTER_FLEX.md}
           options={[{ value: 'all', label: 'Todos' }, ...tagOptions]}
           value={searchParams?.tagId || 'all'}
           onChange={(value) => handleFilter('tagId', value)}

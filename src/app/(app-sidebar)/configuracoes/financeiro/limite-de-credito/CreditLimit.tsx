@@ -33,6 +33,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { FormRadio } from '@/components/common/form/FormRadio'
 import { RiskHint } from '@/components/common/RiskHint'
 import { FormBrlInput } from '@/components/common/form/FormBrlInput'
+import { InfoHint } from '@/components/common/InfoHint'
 export function metadata() {
   return {
     title: 'Limite de Crédito',
@@ -262,6 +263,18 @@ export function CreditLimit() {
                     <FormBrlInput
                       key={`${activeTab}-minValue`}
                       name={`${activeTab}.minValue`}
+                      labelSuffix={
+                        <InfoHint title="Valor mínimo para venda">
+                          <p>
+                            Informe a partir de qual valor a venda a prazo é
+                            aceita para clientes novos deste tipo.
+                          </p>
+                          <p>
+                            É um ponto de partida: cada cliente pode ter o
+                            limite ajustado no cadastro dele.
+                          </p>
+                        </InfoHint>
+                      }
                       label="Valor mínimo para venda"
                       placeholder="0,00"
                       startAdornment={<>R$</>}
@@ -269,6 +282,18 @@ export function CreditLimit() {
                     <FormBrlInput
                       key={`${activeTab}-maxValue`}
                       name={`${activeTab}.maxValue`}
+                      labelSuffix={
+                        <InfoHint title="Valor máximo para venda">
+                          <p>
+                            Informe até quanto um cliente novo deste tipo pode
+                            ficar devendo.
+                          </p>
+                          <p>
+                            Comece com um valor prudente. Dá para aumentar
+                            cliente a cliente.
+                          </p>
+                        </InfoHint>
+                      }
                       label="Valor máximo para venda"
                       placeholder="0,00"
                       startAdornment={<>R$</>}

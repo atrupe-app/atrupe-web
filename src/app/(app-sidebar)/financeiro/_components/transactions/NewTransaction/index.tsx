@@ -60,6 +60,7 @@ import { useQueryClient } from '@tanstack/react-query'
 // Types
 import { SearchParamsType } from '@/types/coreTypes'
 import { FormBrlInput } from '@/components/common/form/FormBrlInput'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props extends SearchParamsType {
   type: 'receivable' | 'payable'
@@ -248,12 +249,14 @@ export function NewTransaction({ type }: Props) {
                     <ClientSelector
                       name="clientOrSupplierId"
                       label="Cliente"
+                      requiredMark
                       width="flex-[1_0_300px]"
                     />
                   ) : (
                     <SupplierSelector
                       name="clientOrSupplierId"
                       label="Fornecedor"
+                      requiredMark
                       width="flex-[1_0_300px]"
                     />
                   )}
@@ -273,13 +276,39 @@ export function NewTransaction({ type }: Props) {
                   />
                   <SelectTransactionNatureField
                     name="natureId"
+                    labelSuffix={
+                      <InfoHint title="Natureza">
+                        <p>
+                          Escolha o grupo do plano de contas a que este
+                          lançamento pertence.
+                        </p>
+                        <p>
+                          Ao escolher, a lista de categorias mostra só as desse
+                          grupo.
+                        </p>
+                      </InfoHint>
+                    }
                     label="Natureza"
+                    requiredMark
                     width="flex-[1_0_280px]"
                     type={type}
                   />
                   <SelectTransactionCategoryField
                     name="subCategoryId"
+                    labelSuffix={
+                      <InfoHint title="Categoria">
+                        <p>
+                          Escolha a categoria que melhor descreve este
+                          lançamento. É por ela que ele aparece nos relatórios.
+                        </p>
+                        <p>
+                          Se ficar em dúvida, escolha a mais próxima: dá para
+                          corrigir depois.
+                        </p>
+                      </InfoHint>
+                    }
                     label="Categoria"
+                    requiredMark
                     width="flex-[1_0_280px]"
                     natureId={watch('natureId')}
                   />
@@ -292,6 +321,7 @@ export function NewTransaction({ type }: Props) {
                   <PaymentConditionsSelectField
                     name="paymentConditionId"
                     label="Forma de pagamento"
+                    requiredMark
                     width="flex-[1_0_280px]"
                     additionalOnChange={(value) => {
                       fields.forEach((_, index) => {
@@ -315,6 +345,18 @@ export function NewTransaction({ type }: Props) {
                   />
                   <FormDatePickerInput
                     name="referenceDate"
+                    labelSuffix={
+                      <InfoHint title="Competência">
+                        <p>
+                          Informe o mês a que a receita ou a despesa pertence,
+                          mesmo que o vencimento seja em outro mês.
+                        </p>
+                        <p>
+                          Exemplo: o aluguel de janeiro pago em fevereiro tem
+                          competência em janeiro.
+                        </p>
+                      </InfoHint>
+                    }
                     label="Competência"
                     width="flex-[1_0_280px]"
                   />
@@ -350,6 +392,15 @@ export function NewTransaction({ type }: Props) {
                 {fields.length <= 1 && (
                   <FormSwitch
                     name="paid"
+                    labelSuffix={
+                      <InfoHint title="Já foi pago ou recebido">
+                        <p>
+                          Ligue se o dinheiro já entrou ou saiu. O lançamento
+                          nasce quitado.
+                        </p>
+                        <p>Deixe desligado para acompanhar pelo vencimento.</p>
+                      </InfoHint>
+                    }
                     label={`Marcar como ${type === 'receivable' ? 'recebido' : 'pago'}`}
                   />
                 )}

@@ -25,7 +25,12 @@ import { ActionButton } from '@/components/common/ActionButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
 
 // Types
-import type { AssetRecord, AssetCostItem, AssetSetupItem } from '../../types'
+import type {
+  AssetRecord,
+  AssetCostItem,
+  AssetSetupItem,
+  CostNature,
+} from '../../types'
 
 // Actions
 import { deleteAssetCost, deleteAssetSetup } from '@/actions/asset'
@@ -40,7 +45,12 @@ import { toast } from 'sonner'
 import { useQueryClient } from '@tanstack/react-query'
 
 // Icons
-import { IconPencil, IconTrash, IconCurrencyReal } from '@tabler/icons-react'
+import {
+  IconPencil,
+  IconPlus,
+  IconTrash,
+  IconCurrencyReal,
+} from '@tabler/icons-react'
 
 const EDIT = ['cost:base:edit']
 
@@ -230,12 +240,60 @@ export function CostsTab({
   const refresh = useRefresh(asset.id)
   const [editing, setEditing] = useState<AssetCostItem>()
 
-  const costsByNature = (
-    ['FIXED', 'MACHINE_VARIABLE', 'SETUP_VARIABLE'] as const
-  ).map((nature) => ({
-    nature,
-    costs: asset.costs.filter((cost) => cost.nature === nature),
-  }))
+  // Os grupos do centro de custos, como no desenho original (Figma 03.04;
+  // Maicol, 19/12/2026): custos fixos, custos variáveis da máquina e um grupo
+  // de custos variáveis para cada configuração produtiva, cada um com o seu
+  // "+". O custo de configuração que ficou sem configuração (excluída)
+  // aparece num grupo próprio, para não sumir
+  const [adding, setAdding] = useState<{
+    nature: CostNature
+    setupId?: string
+  } | null>(null)
+  const setupIds = new Set(asset.setups.map((setup) => setup.id))
+  const orphans = asset.costs.filter(
+    (cost) =>
+      cost.nature === 'SETUP_VARIABLE' &&
+      !(cost.setupId && setupIds.has(cost.setupId)),
+  )
+  const costGroups: {
+    key: string
+    title: string
+    nature: CostNature
+    setupId?: string
+    costs: AssetCostItem[]
+  }[] = [
+    {
+      key: 'FIXED',
+      title: costNatureObj.FIXED,
+      nature: 'FIXED',
+      costs: asset.costs.filter((cost) => cost.nature === 'FIXED'),
+    },
+    {
+      key: 'MACHINE_VARIABLE',
+      title: costNatureObj.MACHINE_VARIABLE,
+      nature: 'MACHINE_VARIABLE',
+      costs: asset.costs.filter((cost) => cost.nature === 'MACHINE_VARIABLE'),
+    },
+    ...asset.setups.map((setup) => ({
+      key: setup.id,
+      title: `Custos variáveis — ${setup.name}`,
+      nature: 'SETUP_VARIABLE' as const,
+      setupId: setup.id,
+      costs: asset.costs.filter(
+        (cost) => cost.nature === 'SETUP_VARIABLE' && cost.setupId === setup.id,
+      ),
+    })),
+    ...(orphans.length
+      ? [
+          {
+            key: 'SETUP_VARIABLE',
+            title: costNatureObj.SETUP_VARIABLE,
+            nature: 'SETUP_VARIABLE' as const,
+            costs: orphans,
+          },
+        ]
+      : []),
+  ]
 
   const remove = (cost: AssetCostItem) =>
     alertDialog.open({
@@ -274,15 +332,21 @@ export function CostsTab({
             </p>
           </InfoHint>
         </div>
-        {!isInactive && (
-          <PermissionGate permissions={EDIT}>
-            <CostModal asset={asset} />
-          </PermissionGate>
-        )}
       </div>
-      {costsByNature.map(({ nature, costs }) => (
-        <div key={nature} className="space-y-2">
-          <p className="text-sm font-medium">{costNatureObj[nature]}</p>
+      {costGroups.map(({ key, title, nature, setupId, costs }) => (
+        <div key={key} className="space-y-2">
+          <div className="flex items-center justify-between gap-3 rounded-md bg-gray-50 px-3 py-1.5">
+            <p className="text-sm font-medium">{title}</p>
+            {!isInactive && (
+              <PermissionGate permissions={EDIT}>
+                <ActionButton
+                  Icon={IconPlus}
+                  tooltip={`Novo custo: ${title}`}
+                  onClick={() => setAdding({ nature, setupId })}
+                />
+              </PermissionGate>
+            )}
+          </div>
           {costs.length ? (
             <Table>
               <TableHeader>
@@ -350,8 +414,13 @@ export function CostsTab({
       <CostModal
         asset={asset}
         cost={editing}
-        open={!!editing}
-        onOpenChange={(open) => !open && setEditing(undefined)}
+        initial={adding ?? undefined}
+        open={!!editing || !!adding}
+        onOpenChange={(open) => {
+          if (open) return
+          setEditing(undefined)
+          setAdding(null)
+        }}
       />
     </div>
   )

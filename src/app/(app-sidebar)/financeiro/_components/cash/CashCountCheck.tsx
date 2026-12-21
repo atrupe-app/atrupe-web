@@ -18,19 +18,26 @@ const money = (value: number) => formatCurrencyToBrl(value)
 export function MoneyInput({
   id,
   label,
+  labelSuffix,
   value,
   onChange,
   autoFocus,
 }: {
   id: string
   label: string
+  labelSuffix?: React.ReactNode
   value: number
   onChange: (cents: number) => void
   autoFocus?: boolean
 }) {
   return (
     <div className="space-y-2">
-      <Label htmlFor={id}>{label}</Label>
+      <Label htmlFor={id}>
+        {label}
+        {labelSuffix ? (
+          <span className="ml-1 inline-flex align-middle">{labelSuffix}</span>
+        ) : null}
+      </Label>
       <BrlInput
         id={id}
         autoFocus={autoFocus}

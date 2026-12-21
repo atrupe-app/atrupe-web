@@ -54,6 +54,7 @@ import { IconReceiptTax, IconStack2 } from '@tabler/icons-react'
 
 // Components
 import { ActionButton } from '@/components/common/ActionButton'
+import { PrintTableDialog } from '../PrintTableDialog'
 
 // Consts
 import { FEATURES } from '@/consts/features'
@@ -68,6 +69,13 @@ export function ProductsData({ searchParams, tabs }: Props) {
   const [selectedProductName, setSelectedProductName] = useState<string>('')
 
   const [selectedIds, setSelectedIds] = useState<string[]>([])
+  // A tabela de preços aberta pela lista (20/12/2026): o produto de gráfica
+  // vende pela tabela de papel e cores, e o valor único dele não diz nada
+  const [priceTableOf, setPriceTableOf] = useState<{
+    id: string
+    name: string
+    unitKind: string
+  } | null>(null)
   // "Todos os N produtos da lista", além dos marcados nesta página. Padrão do
   // Gmail: só aparece depois que a página inteira está marcada.
   const [selecionouTodos, setSelecionouTodos] = useState(false)
@@ -383,29 +391,53 @@ export function ProductsData({ searchParams, tabs }: Props) {
                         )}
                         {canSeeValues && (
                           <TableCell className="text-success-700">
-                            {/* Um preço por unidade de venda: o unitCost do
+                            {/* O produto de gráfica com a tabela de papel e
+                              cores mostra o caminho para ela no lugar do
+                              valor (Maicol, 20/12/2026) */}
+                            {product?.structure === 'SHEET' &&
+                            (product?.variations?.length ?? 0) > 0 ? (
+                              <Button
+                                type="button"
+                                variant="link"
+                                className="h-auto px-0"
+                                onClick={() =>
+                                  setPriceTableOf({
+                                    id: product.id,
+                                    name: product.name,
+                                    unitKind:
+                                      product.items?.[0]?.unitKind || 'UNITY',
+                                  })
+                                }
+                              >
+                                Ver tabela de preços
+                              </Button>
+                            ) : (
+                              <>
+                                {/* Um preço por unidade de venda: o unitCost do
                               produto é a soma de todas, e m² somado com
                               unidade dava R$ 20.000.100,00 (Lite 4, item 07) */}
-                            {(product?.items?.length
-                              ? product.items
-                              : [
-                                  {
-                                    unitKind: 'UNITY',
-                                    unitCost: product?.unitCost || 0,
-                                  },
-                                ]
-                            ).map((item, index, units) => (
-                              <p key={index}>
-                                {formatCurrencyToBrl(
-                                  convertRawToUnitCost(
-                                    item.unitKind,
-                                    item.unitCost,
-                                  ),
-                                )}
-                                {units.length > 1 &&
-                                  `/${unitSymbol[item.unitKind as keyof typeof unitSymbol] ?? 'un'}`}
-                              </p>
-                            ))}
+                                {(product?.items?.length
+                                  ? product.items
+                                  : [
+                                      {
+                                        unitKind: 'UNITY',
+                                        unitCost: product?.unitCost || 0,
+                                      },
+                                    ]
+                                ).map((item, index, units) => (
+                                  <p key={index}>
+                                    {formatCurrencyToBrl(
+                                      convertRawToUnitCost(
+                                        item.unitKind,
+                                        item.unitCost,
+                                      ),
+                                    )}
+                                    {units.length > 1 &&
+                                      `/${unitSymbol[item.unitKind as keyof typeof unitSymbol] ?? 'un'}`}
+                                  </p>
+                                ))}
+                              </>
+                            )}
                           </TableCell>
                         )}
                         <TableCell>
@@ -599,6 +631,17 @@ export function ProductsData({ searchParams, tabs }: Props) {
           />
         </CardFooter>
       ) : null}
+      {priceTableOf && (
+        <PrintTableDialog
+          open
+          onOpenChange={(open) => {
+            if (!open) setPriceTableOf(null)
+          }}
+          productId={priceTableOf.id}
+          productName={priceTableOf.name}
+          unitKind={priceTableOf.unitKind}
+        />
+      )}
     </>
   )
 }

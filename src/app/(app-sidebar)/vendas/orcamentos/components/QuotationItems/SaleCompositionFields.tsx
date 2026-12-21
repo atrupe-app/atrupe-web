@@ -42,6 +42,9 @@ interface Props {
   // Quantidade e medida do item na venda (em metros): é o que o aproveitamento
   // de folha lê para dizer quantas folhas a venda usa (AP-5)
   measure?: { quantity: number; width: number; height: number }
+  // O impresso da gráfica rápida mostra as folhas no quadro Folhas, igual
+  // ao LITE (20/12/2026): aqui o aproveitamento não se repete
+  hideSheetUsage?: boolean
   // Sem composição no produto, devolve undefined: o formulário segue igual
   onChange: (composition: ItemComposition | undefined) => void
 }
@@ -75,6 +78,7 @@ export function SaleCompositionFields({
   initial,
   measure,
   onChange,
+  hideSheetUsage = false,
 }: Props) {
   const { data: saleFormRes } = useQuery({
     enabled: !!productId,
@@ -243,6 +247,16 @@ export function SaleCompositionFields({
     saleForm.stages.find((stage) => stage.name === name)?.sector
   const usedExtras = saleForm.extras.filter(isUsed)
   const unusedExtras = saleForm.extras.filter((extra) => !isUsed(extra))
+  // No impresso da gráfica rápida sem escolha nenhuma (20/12/2026), o painel
+  // vira só o link das observações para a produção, embaixo do quadro Folhas
+  const onlyNotes =
+    hideSheetUsage &&
+    saleForm.extras.length +
+      saleForm.choices.length +
+      saleForm.times.length +
+      saleForm.lists.length +
+      saleForm.optionals.length ===
+      0
 
   return (
     // As escolhas do produto num painel próprio, separado das medidas e do
@@ -250,9 +264,13 @@ export function SaleCompositionFields({
     // e redesenho de 25/11/2026)
     <section
       aria-labelledby="escolhas-do-produto"
-      className="space-y-4 rounded-xl border border-gray-200 bg-gray-50 p-4"
+      className={
+        onlyNotes
+          ? 'space-y-2'
+          : 'space-y-4 rounded-xl border border-gray-200 bg-gray-50 p-4'
+      }
     >
-      <div className="flex items-center gap-1.5">
+      <div className={onlyNotes ? 'sr-only' : 'flex items-center gap-1.5'}>
         <h3
           id="escolhas-do-produto"
           className="text-sm font-semibold text-gray-900"
@@ -468,7 +486,7 @@ export function SaleCompositionFields({
       ))}
       {/* Aproveitamento de folha (AP-5): quantas peças cabem na folha ou na
           chapa e quantas a venda usa, pela quantidade e medida informadas */}
-      {usage.length ? (
+      {usage.length && !hideSheetUsage ? (
         <div className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm">
           <p className="font-medium text-gray-700">Aproveitamento</p>
           {usage.map((item) => (

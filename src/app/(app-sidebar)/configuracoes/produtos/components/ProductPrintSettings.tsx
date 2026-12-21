@@ -27,7 +27,15 @@ const EDIT = ['product_settings:products:edit']
 const numberOrNull = (value: string) =>
   value.trim() === '' ? null : Number(value.replace(',', '.'))
 
-export function ProductPrintSettings({ productId }: { productId: string }) {
+export function ProductPrintSettings({
+  productId,
+  extra,
+}: {
+  productId: string
+  // Um campo a mais na mesma linha (Maicol, 20/12/2026): a quantidade
+  // mínima do produto fica ao lado da sangria e das folhas de acerto
+  extra?: React.ReactNode
+}) {
   const queryClient = useQueryClient()
   const { data, isLoading } = useQuery({
     queryKey: ['print-settings', productId],
@@ -77,36 +85,42 @@ export function ProductPrintSettings({ productId }: { productId: string }) {
     queryClient.invalidateQueries({ queryKey: ['print-settings', productId] })
   }
 
-  return (
-    <div className="w-full space-y-4 rounded-xl border border-gray-200 bg-white p-4">
-      <div className="flex items-center gap-1.5">
-        <h4 className="type-card-title">Impressão</h4>
-        <InfoHint title="Impressão">
-          <p>
-            É como o orçamento conta quantas folhas este produto gasta. Ele vê
-            quantas peças cabem na folha do papel, já com a sangria, e soma as
-            folhas de acerto.
-          </p>
-          <p>
-            <b>Sangria:</b> a margem que a peça ganha de cada lado para o corte
-            não deixar filete branco.
-          </p>
-          <p>
-            <b>Folhas de acerto:</b> as que a máquina gasta para acertar cor e
-            posição, a cada trabalho.
-          </p>
-          <p>
-            O papel vem da variação do produto. Deixe o campo vazio para usar o
-            padrão da empresa, em Configurações › Empresa e sistema.
-          </p>
-        </InfoHint>
-      </div>
+  const changed =
+    numberOrNull(bleed) !== settings.bleedMm ||
+    numberOrNull(setup) !== settings.setupSheets
+  const printHint = (
+    <InfoHint title="Impressão">
+      <p>
+        É como o orçamento conta quantas folhas este produto gasta. Ele vê
+        quantas peças cabem na folha do papel, já com a sangria, e soma as
+        folhas de acerto.
+      </p>
+      <p>
+        <b>Sangria:</b> a margem que a peça ganha de cada lado para o corte não
+        deixar filete branco.
+      </p>
+      <p>
+        <b>Folhas de acerto:</b> as que a máquina gasta para acertar cor e
+        posição, a cada trabalho.
+      </p>
+      <p>
+        O papel vem da variação do produto. Deixe o campo vazio para usar o
+        padrão da empresa, em Configurações › Empresa e sistema.
+      </p>
+    </InfoHint>
+  )
 
-      <div className="flex flex-wrap items-start gap-3">
-        <div className="flex flex-[1_0_160px] flex-col gap-1.5">
-          <label htmlFor="print-bleed" className="text-sm font-medium">
-            Sangria por lado (mm)
-          </label>
+  return (
+    <div className="w-full space-y-3 rounded-xl border border-gray-200 bg-white p-4">
+      {/* Os três campos numa linha só (Maicol, 20/12/2026) */}
+      <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-3">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <label htmlFor="print-bleed" className="text-sm font-medium">
+              Sangria por lado (mm)
+            </label>
+            {printHint}
+          </div>
           <Input
             id="print-bleed"
             type="number"
@@ -119,7 +133,7 @@ export function ProductPrintSettings({ productId }: { productId: string }) {
           />
           <p className="text-xs text-gray">{bleedHint}</p>
         </div>
-        <div className="flex flex-[1_0_160px] flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="print-setup" className="text-sm font-medium">
             Folhas de acerto
           </label>
@@ -134,21 +148,26 @@ export function ProductPrintSettings({ productId }: { productId: string }) {
           />
           <p className="text-xs text-gray">{setupHint}</p>
         </div>
+        {extra}
       </div>
 
-      <PermissionGate permissions={EDIT}>
-        <div className="flex justify-end">
-          <Button
-            type="button"
-            size="sm"
-            onClick={handleSave}
-            isLoading={saving}
-            disabled={saving}
-          >
-            Salvar impressão
-          </Button>
-        </div>
-      </PermissionGate>
+      {/* A sangria e as folhas de acerto gravam à parte: o botão só aparece
+          quando uma delas mudou */}
+      {changed && (
+        <PermissionGate permissions={EDIT}>
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleSave}
+              isLoading={saving}
+              disabled={saving}
+            >
+              Salvar impressão
+            </Button>
+          </div>
+        </PermissionGate>
+      )}
     </div>
   )
 }

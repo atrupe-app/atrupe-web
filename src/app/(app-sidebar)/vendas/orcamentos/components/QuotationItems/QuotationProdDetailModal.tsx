@@ -26,6 +26,8 @@ import { Form } from '@/components/ui/form'
 
 // Component Imports
 import { FormInput } from '@/components/common/form/FormInput'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { FormTextarea } from '@/components/common/form/FormTextarea'
 import { AiContextButton } from '@/components/ai/AiContextButton'
 import { UnitOfMeasureField } from '@/components/common/form/global-inputs/UnitOfMeasureField'
@@ -66,11 +68,12 @@ import {
   productSchema,
   ProductsFormType,
 } from './productSchema'
-import { createItemNew, updateItemNew } from '@/actions/_cruds'
+import { createItemNew, getItem, updateItemNew } from '@/actions/_cruds'
 import { toast } from 'sonner'
-import { parseCurrencyToBrl, cn } from '@/lib/utils'
+import { parseCurrencyToBrl, cn, formatCurrencyToBrl } from '@/lib/utils'
 import { useParams } from 'next/navigation'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { getSaleForm } from '@/actions/assembly'
 import type { QuotationItemType, QuotationType } from '@/types/sales/quotation'
 
 import { QUOTATION_DATA_QUERY_KEY } from '../../[quotationId]/components/Quotation'
@@ -414,9 +417,68 @@ export function QuotationProdDetailModal({
     hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER) &&
     (productStructure === 'SHEET' || productStructure === 'OFFSET') &&
     (watch('items') || []).length === 1
+  // O tamanho da peça na gráfica rápida do LITE (Maicol, 20/12/2026): ao
+  // lado da quantidade o vendedor escolhe Folha inteira (a medida é a do
+  // papel, só para ver) ou Personalizado (digita a largura e a altura). O
+  // item já abre como o cadastro do produto diz. Na edição do item o produto
+  // vem pela consulta abaixo
+  const pieceProductId = editMode
+    ? (data?.product?.originalProductId ?? null)
+    : null
+  const { data: pieceProductRes } = useQuery({
+    enabled:
+      open && !!pieceProductId && hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER),
+    staleTime: 60_000,
+    queryKey: ['product-piece', pieceProductId],
+    queryFn: () => getItem({ route: `/product/${pieceProductId}` }),
+  })
+  const pieceProduct = (product ??
+    (pieceProductRes?.success ? pieceProductRes.data : undefined)) as
+    | {
+        id?: string
+        structure?: string
+        compositionStatus?: string
+        freePieceSize?: boolean
+        items?: { width?: number | null; height?: number | null }[]
+      }
+    | undefined
+  // No PRO vale igual enquanto a composição não está aprovada (Maicol,
+  // 20/12/2026: "manter o que construímos aqui e agregar os recursos do
+  // PRO"); aprovada, a medida e as folhas vêm da composição
+  const byComposition =
+    hasFeature(FEATURES.COSTS.COST_BASE) &&
+    pieceProduct?.compositionStatus === 'RELEASED'
+  // Com a composição aprovada, a caixa de tamanho vale quando a etapa deixa
+  // a medida livre; com a medida fixa na etapa, o item pede só a quantidade
+  const printItem =
+    hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER) &&
+    pieceProduct?.structure === 'SHEET' &&
+    (watch('items') || []).length === 1
+  const [pieceMode, setPieceMode] = React.useState<'sheet' | 'custom'>('custom')
+  useEffect(() => {
+    if (!open) return
+    if (editMode) {
+      const line = data?.product?.compositions?.[0]
+      setPieceMode(
+        Number(line?.width) > 0 && Number(line?.height) > 0
+          ? 'custom'
+          : 'sheet',
+      )
+      return
+    }
+    const first = pieceProduct?.items?.[0]
+    const fixed = Number(first?.width) > 0 && Number(first?.height) > 0
+    // Folha inteira só quando o cadastro diz; com medida no produto, com
+    // medida livre ou com o servidor antigo, abre em Personalizado
+    setPieceMode(
+      pieceProduct?.freePieceSize === false && !fixed ? 'sheet' : 'custom',
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, editMode, data?.id, pieceProduct?.id, pieceProduct?.freePieceSize])
   const hasUnitSize = (index: number) =>
     (watch(`items.${index}.unitKind`) ?? 'UNITY') === 'UNITY' &&
     (isPrintedItem ||
+      litePrint ||
       Number(watch(`items.${index}.width`)) > 0 ||
       Number(watch(`items.${index}.height`)) > 0)
   const showMeasure = (index: number) =>
@@ -460,6 +522,21 @@ export function QuotationProdDetailModal({
   }, [open, product?.id])
   // Na edição, a variação é a do item: não muda depois de lançado
   const itemVariationId = editMode ? (data?.variation?.id ?? null) : variationId
+
+  // A medida fixa do produto com composição (18/12/2026): quando nenhuma
+  // etapa deixa a largura e a altura livres, o orçamento não mostra a medida.
+  // É o impresso de tamanho certo, como o cartão de visita: a peça já tem a
+  // medida no cadastro, e o vendedor informa só a quantidade
+  const saleProductId = product?.id || data?.product?.originalProductId
+  const { data: saleFormRes } = useQuery({
+    enabled: !!saleProductId,
+    staleTime: 60_000,
+    queryKey: ['sale-form', saleProductId, itemVariationId],
+    queryFn: () =>
+      getSaleForm({ productId: saleProductId!, variationId: itemVariationId }),
+  })
+  const fixedSize = !!saleFormRes?.data?.fixedSize
+  const litePrint = printItem && !(byComposition && fixedSize)
 
   // Faixas, variações e quantidade mínima são do recurso de plano da
   // composição (LITE em diante). Cada variação tem a sua tabela de faixas
@@ -735,6 +812,15 @@ export function QuotationProdDetailModal({
 
     handleToggleModal(false)
     toast.success('Item adicionado')
+    // Ao concluir o item, a lista abre os complementos do produto dele, se
+    // houver (Maicol, 20/12/2026)
+    if (product?.id) {
+      window.dispatchEvent(
+        new CustomEvent('atrupe:item-added', {
+          detail: { productId: product.id },
+        }),
+      )
+    }
     queryClient.invalidateQueries({
       queryKey: [QUOTATION_DATA_QUERY_KEY],
     })
@@ -826,6 +912,7 @@ export function QuotationProdDetailModal({
                       variations={variations}
                       variationId={variationId}
                       onChoose={chooseVariation}
+                      onClear={() => setVariationId(null)}
                     />
                   ) : variations.length > 0 ? (
                     <div className="w-full space-y-1.5">
@@ -971,6 +1058,71 @@ export function QuotationProdDetailModal({
                       }}
                     />
                   )
+                  // Folha inteira ou Personalizado, ao lado da quantidade
+                  const sheetPaper = (
+                    chosenVariation ??
+                    (data?.variation as typeof chosenVariation | undefined)
+                  )?.paper
+                  const pieceField =
+                    litePrint && index === 0 ? (
+                      <div className="flex flex-[1_0_170px] flex-col max-sm:basis-full">
+                        <Label htmlFor="item-piece-mode" className="mb-2">
+                          Tamanho
+                        </Label>
+                        <Select
+                          value={pieceMode}
+                          onValueChange={(value) => {
+                            setPieceMode(value as 'sheet' | 'custom')
+                            if (value === 'sheet') {
+                              // A folha inteira não guarda medida no item
+                              setValue('items.0.width', null as never)
+                              setValue('items.0.height', null as never)
+                            }
+                          }}
+                        >
+                          <SelectTrigger id="item-piece-mode">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="sheet">Folha inteira</SelectItem>
+                            <SelectItem value="custom">
+                              Personalizado
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    ) : null
+                  // Na folha inteira a medida é a do papel, só para ver
+                  const sheetMeasure = (
+                    <>
+                      {(
+                        [
+                          ['Largura', sheetPaper?.sheetWidth],
+                          ['Altura', sheetPaper?.sheetHeight],
+                        ] as const
+                      ).map(([label, value]) => (
+                        <div
+                          key={label}
+                          className="flex flex-[1_0_100px] flex-col sm:flex-[1_0_130px]"
+                        >
+                          <Label
+                            htmlFor={`item-sheet-${label}`}
+                            className="mb-2"
+                          >
+                            {label}
+                          </Label>
+                          <Input
+                            id={`item-sheet-${label}`}
+                            disabled
+                            readOnly
+                            value={value ? String(value) : ''}
+                            placeholder="Do papel"
+                            endAdornment={<span className="text-sm">mm</span>}
+                          />
+                        </div>
+                      ))}
+                    </>
+                  )
                   return (
                     <div
                       className="relative flex w-full min-w-0 flex-wrap gap-4"
@@ -991,15 +1143,22 @@ export function QuotationProdDetailModal({
                           gravada, a medida fica na linha da quantidade e a
                           unidade comercial desce para a linha dos preços; sem
                           medida, os campos de medida não aparecem */}
-                      {hasUnitSize(index) ? (
+                      {/* Com a medida fixa do cadastro (18/12/2026), o item
+                          por unidade mostra só a quantidade */}
+                      {!(fixedSize && itemUnitKind === 'UNITY') &&
+                      hasUnitSize(index) ? (
                         <>
                           <div className="flex w-full flex-wrap gap-4">
                             {quantityField}
-                            {measureField}
+                            {pieceField}
+                            {pieceField && pieceMode === 'sheet'
+                              ? sheetMeasure
+                              : measureField}
                           </div>
                           {unitField}
                         </>
-                      ) : showMeasure(index) ? (
+                      ) : !(fixedSize && itemUnitKind === 'UNITY') &&
+                        showMeasure(index) ? (
                         // Item por medida (27/10/2026): a unidade comercial
                         // numa linha; quantidade, largura e altura na linha
                         // seguinte, sem quebra entre elas
@@ -1056,20 +1215,57 @@ export function QuotationProdDetailModal({
                           {minimumNote(index)}
                         </p>
                       )}
+                      {/* As faixas ficam atrás do (i) (Maicol, 20/12/2026): o
+                          vendedor consulta o degrau seguinte sem a tabela
+                          ficar à vista de quem está do outro lado da tela */}
                       {index === 0 && tiers.length > 0 && (
-                        <p className="w-full text-xs text-gray">
-                          {activeTier
-                            ? `Preço da faixa a partir de ${activeTier.from}: R$ ${(activeTier.unitPrice / 100).toFixed(2).replace('.', ',')} por unidade de venda.`
-                            : itemVariationId
-                              ? `Abaixo de ${Math.min(...tiers.map((tier) => tier.from))} vale o valor de venda da variação.`
-                              : `Abaixo de ${Math.min(...tiers.map((tier) => tier.from))} vale o valor de venda do produto.`}
-                        </p>
+                        <div className="flex w-full items-center gap-1.5 text-xs text-gray">
+                          Preço por quantidade
+                          <InfoHint title="Preço por quantidade">
+                            <p>
+                              {itemVariationId
+                                ? `Abaixo de ${Math.min(...tiers.map((tier) => tier.from))}: o valor de venda da variação.`
+                                : `Abaixo de ${Math.min(...tiers.map((tier) => tier.from))}: o valor de venda do produto.`}
+                            </p>
+                            {[...tiers]
+                              .sort((a, b) => a.from - b.from)
+                              .map((tier) => (
+                                <p
+                                  key={tier.from}
+                                  className={
+                                    activeTier?.from === tier.from
+                                      ? 'font-semibold'
+                                      : undefined
+                                  }
+                                >
+                                  {`A partir de ${tier.from}: ${formatCurrencyToBrl(tier.unitPrice)} por unidade de venda.`}
+                                </p>
+                              ))}
+                          </InfoHint>
+                        </div>
                       )}
                     </div>
                   )
                 })}
                 {/* As escolhas da composição do produto (IP-36), lidas da
                     API; a variação com composição própria troca o form */}
+                {/* A contagem de folhas da gráfica rápida (12/11/2026),
+                    com Papéis no plano */}
+                {/* Com a composição aprovada o quadro Folhas continua, igual
+                    ao do LITE (Maicol, 20/12/2026: "iguala") */}
+                <FeatureGate features={[FEATURES.PRODUCTS.PAPER_REGISTER]}>
+                  <PrintCountPanel
+                    key={`${data?.id || product?.id}:print`}
+                    productId={product?.id || data?.product?.originalProductId}
+                    variationId={itemVariationId}
+                    width={Number(watch('items.0.width') || 0)}
+                    height={Number(watch('items.0.height') || 0)}
+                    quantity={itemQuantity}
+                    initialSpec={editMode ? (data?.printSpec ?? null) : null}
+                    onChange={setPrintSpec}
+                    adjustable={!byComposition}
+                  />
+                </FeatureGate>
                 <FeatureGate features={[FEATURES.PRODUCTS.PRODUCT_COMPOSITION]}>
                   <div className="w-full empty:hidden">
                     {/* A composição em montagem não manda campos ao item
@@ -1106,6 +1302,7 @@ export function QuotationProdDetailModal({
                       }
                       measure={compositionMeasure}
                       onChange={setComposition}
+                      hideSheetUsage={printItem}
                     />
                   </div>
                 </FeatureGate>
@@ -1153,20 +1350,6 @@ export function QuotationProdDetailModal({
                     itemId={editMode ? data?.id : undefined}
                     initial={editMode ? (data?.rental ?? null) : null}
                     onChange={setRental}
-                  />
-                </FeatureGate>
-                {/* A contagem de folhas da gráfica rápida (12/11/2026),
-                    com Papéis no plano */}
-                <FeatureGate features={[FEATURES.PRODUCTS.PAPER_REGISTER]}>
-                  <PrintCountPanel
-                    key={`${data?.id || product?.id}:print`}
-                    productId={product?.id || data?.product?.originalProductId}
-                    variationId={itemVariationId}
-                    width={Number(watch('items.0.width') || 0)}
-                    height={Number(watch('items.0.height') || 0)}
-                    quantity={itemQuantity}
-                    initialSpec={editMode ? (data?.printSpec ?? null) : null}
-                    onChange={setPrintSpec}
                   />
                 </FeatureGate>
                 {/* O trabalho offset (área 8 §3.11): só no produto do tipo

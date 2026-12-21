@@ -37,6 +37,7 @@ import { useMoney } from '@/hooks/useMoney'
 // Third-party
 import { toast } from 'sonner'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { InfoHint } from '@/components/common/InfoHint'
 
 // Icons
 
@@ -115,6 +116,14 @@ export function MatchItemModal({ invoiceId, item, open, onOpenChange }: Props) {
 
           <SelectBasic
             name="material"
+            labelSuffix={
+              <InfoHint title="Material interno">
+                <p>
+                  Escolha o material do seu cadastro que corresponde a esta
+                  linha da nota do fornecedor.
+                </p>
+              </InfoHint>
+            }
             label="Material interno"
             value={materialId}
             onChange={setMaterialId}

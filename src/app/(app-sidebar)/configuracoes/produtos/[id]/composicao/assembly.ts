@@ -152,6 +152,9 @@ export type ResourceOption = {
   // Peso em quilos por unidade de venda do material (por m², por metro,
   // por unidade), como o cadastro guarda
   weight?: number | null
+  // O tipo do material, como na lista de Materiais (papel, chapa, perfil ou
+  // outros): é o filtro de quem acrescenta material à etapa (20/12/2026)
+  materialType?: 'papel' | 'chapa' | 'perfil' | 'outros'
   // Consumo, perda e mínimo próprios desta opção (IP-26): no mesmo grupo,
   // o ACM usa 1,0 e o PVC 1,2 com mínimo de 0,5. Vazio, vale o da linha
   perUnit?: number
@@ -687,6 +690,9 @@ export type SaleForm = {
   // Instruções ao vendedor dos processos usados (CP-13, 05/10/2026): texto
   // de apoio, só leitura, no item do orçamento
   instructions: { blockId: string; stage: string; text: string }[]
+  // Nenhuma etapa deixa largura e altura livres: a venda não pede a medida
+  // (18/12/2026). Ausente na API antiga
+  fixedSize?: boolean
 }
 
 export type SaleCompositionReport = {
@@ -787,6 +793,8 @@ export const formulaInputs: { [key in FormulaKey]: FormulaInput[] } = {
   AREA_EXTRA: ['área', 'campo extra'],
   PER_AREA_EXTRA: ['área', 'campo extra', 'quantidade'],
   SHEET_YIELD: ['folha', 'largura', 'altura', 'quantidade'],
+  PRINT_COLOR: ['folha', 'largura', 'altura', 'quantidade'],
+  PRINT_BLACK: ['folha', 'largura', 'altura', 'quantidade'],
   // O que a fórmula do produto lê está na expressão dela
   CUSTOM: [],
 }

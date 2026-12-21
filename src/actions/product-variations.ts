@@ -22,7 +22,14 @@ export type ProductVariationItem = {
   // servidor diz, e o orçamento não a oferece. Ausente na API antiga
   forSale?: boolean
   // O papel da variação (GR-0): a contagem de folhas lê a folha dele
-  paper?: { id: string; name: string } | null
+  paper?: {
+    id: string
+    name: string
+    grammage?: number | null
+    sheetFormat?: string | null
+    sheetWidth?: number | null
+    sheetHeight?: number | null
+  } | null
   // As cores de impressão (13/12/2026): "4x0", "4x1", "4x4", "1x0" ou "1x1"
   colors?: string | null
 }
@@ -205,6 +212,37 @@ export const getPriceTable = async ({ productId }: { productId: string }) => {
     data: toPriceTable(res.data as PriceTable),
     message: '',
   }
+}
+
+// A grade de custos da tabela (gráfica rápida no PRO, 18/12/2026): o custo e
+// o preço sugerido de cada variação em cada quantidade, em centavos por
+// unidade de venda (com fração de centavo). Sem composição ou sem a permissão
+// de valores, vem indisponível e a tabela segue como sempre
+export type PriceGridCell = {
+  from: number
+  unitCost: number
+  suggestedUnitPrice: number
+}
+export type PriceGrid = {
+  available: boolean
+  rows: { variationId: string | null; cells: PriceGridCell[] }[]
+}
+
+export const getPriceGrid = async ({
+  productId,
+  quantities,
+}: {
+  productId: string
+  quantities: number[]
+}): Promise<PriceGrid> => {
+  const empty = { available: false, rows: [] }
+  if (!quantities.length) return empty
+  const res = await getItem({
+    route: `/product/${productId}/assembly/price-grid?quantities=${quantities.join(',')}`,
+  })
+  if (!res.success || !res.data) return empty
+  const data = res.data as PriceGrid
+  return { available: !!data.available, rows: data.rows || [] }
 }
 
 export const savePriceTable = async ({

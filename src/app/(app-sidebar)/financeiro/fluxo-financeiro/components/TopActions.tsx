@@ -59,7 +59,8 @@ export function TopActions({
   // Os lançamentos sem categoria, com a sugestão de cada um (AF-4)
   const [uncategorizedOpen, setUncategorizedOpen] = useState(false)
   const { data: accountsRes } = useQuery({
-    enabled: allowTransfer && transferOpen,
+    // Carrega junto com a tela: a transferência só aparece com duas contas
+    enabled: allowTransfer,
     queryKey: ['bank-accounts'],
     queryFn: () => getBankAccounts(),
   })
@@ -152,7 +153,8 @@ export function TopActions({
             />
           </PermissionGate>
         )}
-        {allowTransfer && (
+        {/* Transferir pede duas contas (18/12/2026) */}
+        {allowTransfer && accounts.length > 1 && (
           <FeatureGate features={[FEATURES.FINANCIAL.CASH_CONTROL]}>
             <PermissionGate permissions={['financial:cash_control:create']}>
               <ActionButton

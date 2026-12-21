@@ -70,6 +70,7 @@ import type { QuotationType } from '@/types/sales/quotation'
 import type { PaymentConditionsType } from '@/types/settings/paymentCondition'
 import { CustomButton } from '@/components/common/CustomButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props {
   quotationData: QuotationType
@@ -358,6 +359,14 @@ export function PaymentConditionsDialog({
 
                 <FormSelect
                   name="hasDownPayment"
+                  labelSuffix={
+                    <InfoHint title="Entrada">
+                      <p>
+                        Escolha Sim se o cliente paga uma parte na aprovação e o
+                        restante depois. Em seguida, informe o valor da entrada.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Entrada"
                   options={[
                     { value: 'false', label: 'Não' },
@@ -402,6 +411,15 @@ export function PaymentConditionsDialog({
 
                 <FormTextarea
                   name="description"
+                  labelSuffix={
+                    <InfoHint title="Descrição auxiliar">
+                      <p>
+                        Escreva, se quiser, um combinado sobre o pagamento desta
+                        venda. O texto acompanha como observação as contas a
+                        receber geradas no financeiro.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Descrição auxiliar"
                   width="w-full"
                 />

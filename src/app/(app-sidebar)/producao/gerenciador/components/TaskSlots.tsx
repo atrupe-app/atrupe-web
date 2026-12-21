@@ -358,7 +358,7 @@ export function TaskSlots({
               />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="slot-start">Início (opcional)</Label>
+              <Label htmlFor="slot-start">Início</Label>
               <Input
                 id="slot-start"
                 type="time"

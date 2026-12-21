@@ -310,6 +310,14 @@ export function CashFrontSettingsDialog({
 
               <SelectBasic
                 name="blind"
+                labelSuffix={
+                  <InfoHint title="Conferência do fechamento">
+                    <p>
+                      Escolha se quem fecha o caixa vê o valor esperado antes de
+                      contar, ou se conta primeiro sem ver (contagem às cegas).
+                    </p>
+                  </InfoHint>
+                }
                 label="Conferência do fechamento"
                 value={form.blindCount ? 'blind' : 'simple'}
                 onChange={(value) => set('blindCount', value === 'blind')}
@@ -342,6 +350,14 @@ export function CashFrontSettingsDialog({
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <SelectBasic
                   name="rounding"
+                  labelSuffix={
+                    <InfoHint title="Arredondamento no balcão">
+                      <p>
+                        Escolha até quanto o operador pode arredondar o troco a
+                        favor do cliente: em reais ou em porcentagem da venda.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Arredondamento no balcão"
                   value={form.roundingType}
                   onChange={(value) => {
@@ -383,6 +399,15 @@ export function CashFrontSettingsDialog({
 
               <SelectBasic
                 name="drawer"
+                labelSuffix={
+                  <InfoHint title="Gaveta">
+                    <p>
+                      Escolha a conta Caixa que recebe o dinheiro desta frente.
+                      Se ainda não existe, cadastre em Configurações ›
+                      Financeiro › Contas bancárias.
+                    </p>
+                  </InfoHint>
+                }
                 label="Gaveta (conta Caixa)"
                 value={form.drawerAccountId || ''}
                 onChange={(value) => set('drawerAccountId', value || null)}

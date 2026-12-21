@@ -65,6 +65,27 @@ const OPTIONS: Option[] = [
   },
 ]
 
+// Na empresa que trabalha com gráfica, a primeira pergunta é como o produto
+// é vendido (Maicol, 20/12/2026): havia dois jeitos de criar o produto na
+// mesma tela, o de preço único e o de formato, papel e cores. Os tipos
+// O impresso chama "Produto de gráfica" e o comum continua "Padrão" (Maicol,
+// 20/12/2026, depois de testar "Preço único" e "Papel e cores")
+const BY_SALE: Partial<
+  Record<ProductStructure, { label: string; description: string }>
+> = {
+  SHEET: {
+    label: 'Produto de gráfica',
+    description:
+      'Formato, papel e cores, com a tabela de preços de cada combinação.',
+  },
+}
+
+// No PRO o Produto de gráfica é o impresso da aba Composição (19/12/2026)
+const SHEET_BY_COMPOSITION = {
+  description:
+    'Formato, papel e cores, com a tabela de preços e o custo pela impressora.',
+}
+
 const isSheet = (value: ProductStructure) =>
   value === 'SHEET' || value === 'OFFSET'
 
@@ -107,7 +128,10 @@ export function ProductStructureField({
   sheetAvailable,
   rentalAvailable,
   offsetAvailable = false,
+  printByComposition = false,
 }: {
+  // No PRO o tipo Gráfica é o impresso da aba Composição (19/12/2026)
+  printByComposition?: boolean
   // A estrutura gravada, na edição: avisa o que fica guardado na troca
   saved?: ProductStructure
   // Gráfica e offset abrem a configuração de Papéis do plano
@@ -138,12 +162,21 @@ export function ProductStructureField({
       <legend className="mb-3 flex items-center gap-1.5">
         <span className="type-card-title">Tipo de produto</span>
         <InfoHint title="Tipo de produto">
-          <p>
-            Cada tipo tem a sua estrutura: o cadastro abre só os campos dele. A
-            Gráfica pede papel, sangria e folhas de acerto; a Locação pede os
-            dias do período; o Terceirizado pede fornecedor e custo. A maioria
-            dos produtos da comunicação visual é Padrão.
-          </p>
+          {sheetAvailable ? (
+            <p>
+              Escolha como este produto é vendido: o cadastro abre só os campos
+              do tipo. O Padrão tem um valor só, por unidade, m², metro ou hora.
+              O Produto de gráfica pede formato, papel e cores, e o preço vem da
+              tabela. A Locação pede os dias do período; o Terceirizado pede
+              fornecedor e custo.
+            </p>
+          ) : (
+            <p>
+              Cada tipo tem a sua estrutura: o cadastro abre só os campos dele.
+              A Locação pede os dias do período; o Terceirizado pede fornecedor
+              e custo. A maioria dos produtos da comunicação visual é Padrão.
+            </p>
+          )}
           <p>
             Dá para trocar o tipo quando quiser: o que o tipo antigo tinha fica
             guardado e volta se ele voltar. Os orçamentos já feitos não mudam.
@@ -155,8 +188,14 @@ export function ProductStructureField({
         aria-label="Tipo de produto"
         className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"
       >
-        {options.map(({ value, label, description, Icon }) => {
+        {options.map(({ value, label: plain, description: text, Icon }) => {
           const checked = current === value
+          const bySale = sheetAvailable ? BY_SALE[value] : undefined
+          const label = bySale?.label ?? plain
+          const description =
+            value === 'SHEET' && printByComposition
+              ? SHEET_BY_COMPOSITION.description
+              : (bySale?.description ?? text)
           return (
             <button
               key={value}

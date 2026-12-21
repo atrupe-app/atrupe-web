@@ -102,11 +102,13 @@ export function OutsourcedProductFields() {
           <SupplierSelector
             name="supplierPick"
             label="Fornecedor"
+            requiredMark
             width="flex-[1_0_280px]"
           />
           <FormBrlInput<NewProductsFormType>
             name="outsourcedCost"
             label={`Custo do fornecedor por ${unit}`}
+            requiredMark
             startAdornment={<>R$</>}
             width="flex-[1_0_200px]"
           />

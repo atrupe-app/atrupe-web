@@ -142,9 +142,7 @@ export function CancelSubscriptionDialog({
               </div>
 
               <div className="space-y-1.5 mt-4">
-                <Label htmlFor="cancel-feedback">
-                  Feedback adicional (opcional)
-                </Label>
+                <Label htmlFor="cancel-feedback">Feedback adicional</Label>
                 <Textarea
                   id="cancel-feedback"
                   value={feedback}

@@ -1,6 +1,7 @@
 'use client'
 
 // Next
+import { FILTER_FLEX } from '@/components/common/TableHeader'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/hooks/useRouter'
 
@@ -54,7 +55,7 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="setor"
         label="Setor"
-        className="w-full sm:w-[180px]"
+        className={FILTER_FLEX.xs}
         options={[{ value: 'all', label: 'Todos' }, ...sectorOptions]}
         value={sectorId}
         onChange={(value) => {
@@ -66,7 +67,7 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="grupo"
         label="Grupo"
-        className="w-full sm:w-[180px]"
+        className={FILTER_FLEX.xs}
         options={[{ value: 'all', label: 'Todos' }, ...groupOptions]}
         value={searchParams?.categoryId || 'all'}
         onChange={(value) => set('categoryId', String(value))}
@@ -76,7 +77,7 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="ordem"
         label="Ordem"
-        className="w-full sm:w-[180px]"
+        className={FILTER_FLEX.xs}
         options={[
           { value: 'all', label: 'Ordem de cadastro' },
           { value: 'nome', label: 'Nome (A–Z)' },
@@ -90,7 +91,7 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
         <SelectBasic
           name="variacoes"
           label="Variações"
-          className="w-full sm:w-[220px]"
+          className={FILTER_FLEX.md}
           options={[
             { value: 'all', label: 'Só os produtos' },
             { value: 'mostrar', label: 'Mostrar as variações' },
@@ -103,7 +104,7 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
         <SelectBasic
           name="composicao"
           label="Composição"
-          className="w-full sm:w-[220px]"
+          className={FILTER_FLEX.md}
           options={[
             { value: 'all', label: 'Todos' },
             { value: 'com', label: 'Com composição' },

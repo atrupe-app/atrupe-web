@@ -134,6 +134,12 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>
 
+// O que a lista de produtos traz a mais do tipo Gráfica
+type SheetProduct = {
+  structure?: string
+  variations?: { unitPrice: number | null }[]
+}
+
 const ALL = 'todos'
 
 export function QuotationItemsModal({ open }: { open: boolean }) {
@@ -159,6 +165,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
   // Primeiro a grade de setores; escolhido o setor, a lista dele
   const [step, setStep] = useState<'sectors' | 'list'>('sectors')
   const { hasFeature } = usePlanFeatures()
+  const printByTable = hasFeature(FEATURES.COSTS.COST_BASE)
 
   // Revalida a lista de produtos e volta à grade sempre que o modal abrir
   useEffect(() => {
@@ -511,6 +518,15 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                 <TableBody>
                   {products.map((item) => {
                     const price = getDisplayPrice(item)
+                    // O impresso do PRO é vendido pela tabela de valores
+                    // (19/12/2026): o preço único do cadastro não vale para
+                    // ele, e o preço certo aparece ao escolher papel e cores
+                    const byTable =
+                      printByTable &&
+                      (item as SheetProduct).structure === 'SHEET' &&
+                      ((item as SheetProduct).variations || []).some(
+                        (variation) => variation.unitPrice !== null,
+                      )
                     return (
                       <TableRow
                         key={item.id}
@@ -533,9 +549,19 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                           </Badge>
                         </TableCell>
                         <TableCell className="w-[22%] whitespace-nowrap text-start">
-                          {parseCurrencyToBrl(price.value)}
-                          {price.unit && (
-                            <span className="text-gray-500">{price.unit}</span>
+                          {byTable ? (
+                            <span className="text-gray-600">
+                              Tabela de valores
+                            </span>
+                          ) : (
+                            <>
+                              {parseCurrencyToBrl(price.value)}
+                              {price.unit && (
+                                <span className="text-gray-500">
+                                  {price.unit}
+                                </span>
+                              )}
+                            </>
                           )}
                         </TableCell>
                       </TableRow>

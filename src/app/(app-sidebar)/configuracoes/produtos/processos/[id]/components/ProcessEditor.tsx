@@ -720,6 +720,21 @@ export function ProcessEditor({
                   <SelectBasic
                     name="process-after-base"
                     label="Origem das medidas"
+                    labelSuffix={
+                      <InfoHint title="Origem das medidas">
+                        <p>
+                          <strong>Medida própria:</strong> o orçamento pede a
+                          medida e a quantidade ao vendedor, como num serviço
+                          principal ou numa instalação.
+                        </p>
+                        <p>
+                          <strong>Da etapa anterior:</strong> não pede nada ao
+                          vendedor; usa a medida e a quantidade da etapa
+                          anterior, como num acabamento (bainha, ilhós,
+                          laminação).
+                        </p>
+                      </InfoHint>
+                    }
                     options={afterBaseOptions}
                     value={meta.afterBase}
                     onChange={(value) =>
@@ -731,9 +746,17 @@ export function ProcessEditor({
                     }
                   />
                   <div className="flex flex-col">
-                    <Label htmlFor="process-setup" className="mb-2">
-                      Preparo (hh:mm)
-                    </Label>
+                    <div className="flex items-center gap-1.5 mb-2">
+                      <Label htmlFor="process-setup">Preparo (hh:mm)</Label>
+                      <InfoHint title="Preparo">
+                        <p>
+                          Informe o tempo para preparar o trabalho antes de
+                          produzir: ligar a máquina, carregar o material,
+                          ajustar.
+                        </p>
+                        <p>Use a média; dá para corrigir depois.</p>
+                      </InfoHint>
+                    </div>
                     <DurationInput
                       id="process-setup"
                       value={meta.setupMinutes}

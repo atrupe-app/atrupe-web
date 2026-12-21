@@ -408,15 +408,18 @@ export function Quotations({ searchParams }: SearchParamsType) {
         countsLoading={isLoading}
         primaryCta={
           <TooltipProvider>
-            <PermissionGate permissions={['sale:quotation:export']}>
-              <ExportDataButton
-                columns={exportColumns}
-                fileName="orcamentos"
-                getData={getExportQuotations}
-                sheetName="Orçamentos"
-                emptyMessage="Nenhum orçamento disponível para exportação"
-              />
-            </PermissionGate>
+            {/* Exportar só aparece com o que exportar (18/12/2026) */}
+            {(totals?.todos ?? 0) > 0 && (
+              <PermissionGate permissions={['sale:quotation:export']}>
+                <ExportDataButton
+                  columns={exportColumns}
+                  fileName="orcamentos"
+                  getData={getExportQuotations}
+                  sheetName="Orçamentos"
+                  emptyMessage="Nenhum orçamento disponível para exportação"
+                />
+              </PermissionGate>
+            )}
             {/* O mesmo caminho do menu: a venda rápida nasce com os padrões e
                 abre direto na escolha do item. O formulário "Nova venda
                 rápida" fica só para quando falta configuração */}
@@ -447,7 +450,7 @@ export function Quotations({ searchParams }: SearchParamsType) {
             ) : (
               <>
                 {/* Filters */}
-                <TableFiltersHeader searchParams={searchParams}>
+                <TableFiltersHeader searchParams={searchParams} narrowSearch>
                   <QuotationsFilter searchParams={searchParams} />
                 </TableFiltersHeader>
                 {/* A visão do dia (CRM-2): os focos da aba Aguardando */}

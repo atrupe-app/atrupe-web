@@ -1,5 +1,8 @@
 'use client'
 
+import { RequiredMark } from '@/components/ui/label'
+import type { ReactNode } from 'react'
+
 // Components
 import {
   FormMessage,
@@ -134,6 +137,8 @@ const classNames = {
 interface Props<T extends EntityBase = EntityBase> {
   name: string
   label: string
+  labelSuffix?: ReactNode
+  requiredMark?: boolean
   placeholder?: string
   width?: string
   value?: string
@@ -152,6 +157,8 @@ interface Props<T extends EntityBase = EntityBase> {
 export function FormAsyncSelect<T extends EntityBase = EntityBase>({
   name,
   label,
+  labelSuffix,
+  requiredMark,
   width,
   placeholder,
   route,
@@ -189,7 +196,17 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
       control={control}
       render={({ field }) => (
         <FormItem className={cn('flex flex-col', width)}>
-          {label ? <FormLabel>{label}</FormLabel> : null}
+          {label ? (
+            <FormLabel>
+              {label}
+              {requiredMark ? <RequiredMark /> : null}
+              {labelSuffix ? (
+                <span className="ml-1 inline-flex align-middle">
+                  {labelSuffix}
+                </span>
+              ) : null}
+            </FormLabel>
+          ) : null}
           <FormControl>
             <div className="relative">
               <Icon className="size-5 text-gray absolute z-10 left-3.5 top-1/2 -translate-y-1/2" />

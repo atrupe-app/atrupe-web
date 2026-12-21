@@ -32,7 +32,12 @@ export interface AiQuota {
   renewsAt: string
 }
 
-export type AiAccessReason = 'SYSTEM_OFF' | 'NOT_IN_PLAN' | 'QUOTA_EXCEEDED'
+// PROVIDER_OFF: o serviço de IA está fora do ar; o botão fica apagado
+export type AiAccessReason =
+  | 'SYSTEM_OFF'
+  | 'NOT_IN_PLAN'
+  | 'PROVIDER_OFF'
+  | 'QUOTA_EXCEEDED'
 
 export interface AiAccessStatus {
   enabled: boolean

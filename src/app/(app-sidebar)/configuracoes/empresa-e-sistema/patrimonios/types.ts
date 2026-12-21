@@ -2,6 +2,8 @@
 // Valores em centavos. O cadastro se organiza pela unidade, não por tipo de
 // equipamento (P-14), e tem dois níveis: detalhado e simplificado (P-15).
 
+import type { GroupMemberRef } from './group-affinity'
+
 export type AssetUnit = 'HR' | 'M2' | 'M' | 'KM' | 'UN' | 'KG' | 'LT'
 
 export type AssetLifeStatus =
@@ -118,6 +120,8 @@ export type AssetRecord = AssetItem & {
   setups: AssetSetupItem[]
   // A API ainda não manda o tipo de tarefa do processo
   processes: { id: string; name: string; taskType?: string }[]
+  // Os produtos cuja composição usa o bem direto (18/12/2026)
+  products: { id: string; name: string }[]
 }
 
 export type AssetGroupRow = {
@@ -128,8 +132,13 @@ export type AssetGroupRow = {
   sector: string | null
   sectorId: string | null
   assetCount: number
-  // Média do custo unitário dos bens do grupo (P-28)
+  // O custo por unidade do grupo: custo somado ÷ volume somado. Nulo no
+  // grupo que responde por modo de trabalho (18/12/2026)
   averageCost: number | null
+  // Os modos de trabalho do grupo de máquinas com configuração
+  modes: { key: string; name: string; unit: AssetUnit; cost?: number | null }[]
+  // Quem já está no grupo e como trabalha
+  members: GroupMemberRef[]
   totalProductivity: number
   // Grupo sem bem não gera custo (P-28)
   inconsistent: boolean
@@ -140,6 +149,8 @@ export type AssetAccount = {
   id: string
   code: string
   description: string
+  // A natureza do plano de contas em que a categoria está
+  group: string
   label: string
 }
 

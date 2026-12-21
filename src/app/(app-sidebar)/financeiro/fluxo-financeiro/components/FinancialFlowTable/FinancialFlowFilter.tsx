@@ -49,6 +49,15 @@ interface Props extends SearchParamsType {
   showCompany?: boolean
 }
 
+// Os filtros cabem numa linha (Maicol, 18/12/2026): cada caixa encolhe até
+// 110 px e cresce até 220 px, dividindo a largura que houver; só quebra a
+// linha quando nem no mínimo couberem
+const FILTER_BASE =
+  'w-full sm:w-auto sm:max-w-[220px] sm:flex-1 [&_label]:whitespace-nowrap'
+const FILTER_WIDTH = `${FILTER_BASE} sm:min-w-[110px]`
+// As duas com rótulo ou opção mais compridos pedem um mínimo maior
+const FILTER_WIDTH_WIDE = `${FILTER_BASE} sm:min-w-[146px]`
+
 export function FinancialFlowFilter({
   searchParams,
   permissions = ['financial:flow:edit'],
@@ -137,7 +146,7 @@ export function FinancialFlowFilter({
           name="period"
           label="Período"
           placeholder="Selecione o período"
-          className="w-full sm:w-[200px]"
+          className={FILTER_WIDTH}
           options={
             allowAllPeriods
               ? [{ value: 'all', label: 'Todos' }, ...PERIOD_OPTIONS]
@@ -150,7 +159,7 @@ export function FinancialFlowFilter({
           <DateRangePickerBasic
             label="Período personalizado"
             placeholder="Selecione o período"
-            className="w-full sm:w-[220px]"
+            className={FILTER_WIDTH}
             value={defaultDateRange}
             onChange={handleDateRangeChange}
           />
@@ -162,7 +171,22 @@ export function FinancialFlowFilter({
             placeholder="Selecione uma conta"
             value={searchParams?.bankAccountId || 'all'}
             additionalOnChange={(value) => handleFilter('bankAccountId', value)}
-            width="w-full sm:w-[220px]"
+            width={FILTER_WIDTH}
+          />
+        )}
+        {showType && (
+          <SelectBasic
+            name="type"
+            label="Tipo"
+            placeholder="Selecione"
+            className={FILTER_WIDTH}
+            options={[
+              { value: 'all', label: 'Todas' },
+              { value: 'receivable', label: 'Receitas' },
+              { value: 'payable', label: 'Despesas' },
+            ]}
+            value={searchParams?.type || 'all'}
+            onChange={(value) => handleFilter('type', value)}
           />
         )}
         {showType && (
@@ -184,7 +208,7 @@ export function FinancialFlowFilter({
           name="status"
           label="Status"
           placeholder="Selecione o status"
-          className="w-full sm:w-[220px]"
+          className={FILTER_WIDTH}
           options={[
             { value: 'all', label: 'Todas' },
             { value: 'PENDING', label: 'Em aberto' },
@@ -201,9 +225,9 @@ export function FinancialFlowFilter({
             name="pendency"
             label="Pendências"
             placeholder="Selecione"
-            className="w-full sm:w-[220px]"
+            className={FILTER_WIDTH_WIDE}
             options={[
-              { value: 'all', label: 'Todas as movimentações' },
+              { value: 'all', label: 'Todas' },
               { value: 'true', label: '⚠️ Só as que liberam venda' },
             ]}
             value={searchParams?.pendency || 'all'}
@@ -213,6 +237,7 @@ export function FinancialFlowFilter({
         {showCompany && (
           <AccountCompanySelect
             withAll
+            className={FILTER_WIDTH}
             value={searchParams?.subCompanyId as string | undefined}
             onChange={(value) => handleFilter('subCompanyId', value)}
           />
@@ -225,7 +250,7 @@ export function FinancialFlowFilter({
           additionalOnChange={(value) =>
             handleFilter('paymentConditionId', value)
           }
-          width="w-full sm:w-[220px]"
+          width={FILTER_WIDTH_WIDE}
         />
       </>
     </PermissionGate>

@@ -25042,5 +25042,2153 @@
   "1170cf2257": {
     "es": "Tu cuenta fue creada y ya empieza en la beta de Atrupe. Para entrar, haz clic en el mismo botón que usaste en el registro: Google o Microsoft.",
     "en": "Your account was created and starts on the Atrupe beta. To sign in, click the same button you used to sign up: Google or Microsoft."
+  },
+  "1e1831eaf4": {
+    "es": "Ayuda a reconocer el equipo en la lista y en la producción. Es opcional.",
+    "en": "Helps you recognise the equipment in the list and in production. It is optional."
+  },
+  "f4e6a0206d": {
+    "es": "Elija el tipo de activo: máquinas y equipos, muebles y utensilios o vehículos y flota.",
+    "en": "Choose the type of asset: machines and equipment, furniture and fixtures, or vehicles and fleet."
+  },
+  "6ea434d88e": {
+    "es": "Sirve para organizar la lista de activos.",
+    "en": "It is used to organise the asset list."
+  },
+  "88c401c271": {
+    "es": "Elija el sector de la empresa donde se usa el activo.",
+    "en": "Choose the company department where the asset is used."
+  },
+  "8d9202ec34": {
+    "es": "Informe cuándo la empresa compró el activo.",
+    "en": "Enter when the company bought the asset."
+  },
+  "dfde9b994c": {
+    "es": "Si no sabe el día exacto, use una fecha aproximada.",
+    "en": "If you do not know the exact day, use an approximate date."
+  },
+  "b95290602e": {
+    "es": "Informe cuánto pagó la empresa por el activo.",
+    "en": "Enter how much the company paid for the asset."
+  },
+  "71e979025e": {
+    "es": "Si no tiene la factura, use un valor aproximado.",
+    "en": "If you do not have the invoice, use an approximate amount."
+  },
+  "66e996ede0": {
+    "es": "Informe por cuántos meses la empresa espera usar el activo antes de cambiarlo.",
+    "en": "Enter for how many months the company expects to use the asset before replacing it."
+  },
+  "6ccf0808d5": {
+    "es": "Si no lo sabe, mantenga los 60 meses y revíselo después.",
+    "en": "If you do not know, keep the 60 months and review it later."
+  },
+  "40b13099b3": {
+    "es": "Informe cuánto debe valer aún el activo cuando se cambie, en % del valor pagado.",
+    "en": "Enter how much the asset should still be worth when it is replaced, as a % of the amount paid."
+  },
+  "850f0de287": {
+    "es": "Si no lo sabe, mantenga el 30% y revíselo después.",
+    "en": "If you do not know, keep the 30% and review it later."
+  },
+  "66048c052a": {
+    "es": "Valor calculado por el sistema con los datos de arriba. No hace falta completarlo.",
+    "en": "Amount calculated by the system from the data above. You do not need to fill it in."
+  },
+  "7b4c015c97": {
+    "es": "Elija la unidad en que trabaja el activo: hora, m², km o unidad.",
+    "en": "Choose the unit the asset works in: hour, m², km or unit."
+  },
+  "180c317add": {
+    "es": "Ejemplo: impresora en m², vehículo en km.",
+    "en": "Example: printer in m², vehicle in km."
+  },
+  "f3ff44cd85": {
+    "es": "Volumen mensual previsto",
+    "en": "Planned monthly volume"
+  },
+  "862f591dfb": {
+    "es": "Informe cuánto suele producir el activo en un mes normal, en la unidad elegida. Use el promedio real, no la capacidad máxima.",
+    "en": "Enter how much the asset usually produces in a normal month, in the chosen unit. Use the real average, not the maximum capacity."
+  },
+  "9fb71f2689": {
+    "es": "No hace falta que sea exacto: empiece con un número aproximado y corríjalo después, comparando con lo que se produjo de verdad.",
+    "en": "It does not need to be exact: start with an approximate number and correct it later, comparing it with what was actually produced."
+  },
+  "383f77f9ba": {
+    "es": "Grupo de activos equivalentes",
+    "en": "Group of equivalent assets"
+  },
+  "77436735fb": {
+    "es": "Úselo cuando la empresa tiene activos iguales, como dos impresoras del mismo modelo o las motos de entrega: elija el grupo de este activo.",
+    "en": "Use it when the company has identical assets, such as two printers of the same model or the delivery motorcycles: choose this asset's group."
+  },
+  "0b1e7f961d": {
+    "es": "Si el activo es único, déjelo sin grupo.",
+    "en": "If the asset is one of a kind, leave it without a group."
+  },
+  "114dafaf0d": {
+    "es": "Falta alguna información en este registro. Revise que estén completados:",
+    "en": "Some information is missing from this record. Check that these are filled in:"
+  },
+  "aa06952ec8": {
+    "es": "la vida útil;",
+    "en": "the useful life;"
+  },
+  "8a0d8b1b4a": {
+    "es": "el valor residual, por debajo del 100%;",
+    "en": "the residual value, below 100%;"
+  },
+  "3574764c45": {
+    "es": "el volumen mensual previsto, si el detalle de costos está activado;",
+    "en": "the planned monthly volume, if cost detail is turned on;"
+  },
+  "7bc4d70f16": {
+    "es": "el tiempo por unidad, en las configuraciones productivas.",
+    "en": "the time per unit, in the production setups."
+  },
+  "41771715de": {
+    "es": "Un nombre corto de la configuración, que aparece junto al nombre en la lista. Ejemplo: 4pas.",
+    "en": "A short name for the setup, shown next to the name in the list. Example: 4pas."
+  },
+  "d2a471351e": {
+    "es": "Informe cuánto tiempo tarda la máquina, en promedio, en producir una unidad en esta configuración.",
+    "en": "Enter how long the machine takes, on average, to produce one unit in this setup."
+  },
+  "8c8da1ea4e": {
+    "es": "Un número aproximado sirve para empezar; se puede corregir después.",
+    "en": "An approximate number is enough to start; you can correct it later."
+  },
+  "286f033c78": {
+    "es": "Informe cuánto suele producir la máquina por mes en esta configuración. Use el promedio real, no la capacidad máxima.",
+    "en": "Enter how much the machine usually produces per month in this setup. Use the real average, not the maximum capacity."
+  },
+  "eb08bb074e": {
+    "es": "No hace falta que sea exacto: empiece con un número aproximado y corríjalo después.",
+    "en": "It does not need to be exact: start with an approximate number and correct it later."
+  },
+  "3a6f180262": {
+    "es": "Costos fijos:",
+    "en": "Fixed costs:"
+  },
+  "1b3d056dc4": {
+    "es": "se repiten cada cierto tiempo, se use o no la máquina, como el seguro o el mantenimiento preventivo.",
+    "en": "recur from time to time, whether or not the machine is used, such as insurance or preventive maintenance."
+  },
+  "658ad69745": {
+    "es": "Máquina, costos variables:",
+    "en": "Machine, variable costs:"
+  },
+  "747d4e4cbc": {
+    "es": "crecen con el uso, en cualquier configuración, como la energía o las piezas de desgaste.",
+    "en": "grow with use, in any setup, such as energy or wear parts."
+  },
+  "a77aa60d96": {
+    "es": "Configuración productiva, costos variables:",
+    "en": "Production setup, variable costs:"
+  },
+  "449d4d90db": {
+    "es": "son de una sola configuración, como la tinta del modo de alta calidad.",
+    "en": "belong to a single setup, such as the ink for the high-quality mode."
+  },
+  "6e31c80865": {
+    "es": "Informe cada cuántos meses se repite este costo.",
+    "en": "Enter how many months apart this cost recurs."
+  },
+  "8f2ff518f9": {
+    "es": "Ejemplo: un seguro pagado una vez al año, 12.",
+    "en": "Example: insurance paid once a year, 12."
+  },
+  "e55035b0c3": {
+    "es": "Rendimiento",
+    "en": "Yield"
+  },
+  "c6fd173766": {
+    "es": "Informe cuánto rinde el valor, en la unidad del activo.",
+    "en": "Enter how much the amount yields, in the asset's unit."
+  },
+  "3ab180f840": {
+    "es": "Ejemplo: un galón de tinta que imprime 100 m², 100.",
+    "en": "Example: a gallon of ink that prints 100 m², 100."
+  },
+  "95e020aff2": {
+    "es": "Elija la cuenta de finanzas en la que se suele registrar este gasto.",
+    "en": "Choose the finance account where this expense is usually posted."
+  },
+  "89c1bdaf37": {
+    "es": "Elija la cuenta de ingresos en la que se registrará la venta del activo en finanzas.",
+    "en": "Choose the revenue account where the asset's sale will be posted in finance."
+  },
+  "3aa7c31d6f": {
+    "es": "Hoja de la máquina",
+    "en": "Machine sheet"
+  },
+  "db1ce5732c": {
+    "es": "Informe la hoja más grande y la más pequeña que acepta la máquina. Está en el manual de la máquina.",
+    "en": "Enter the largest and the smallest sheet the machine accepts. It is in the machine's manual."
+  },
+  "167d9d6de0": {
+    "es": "Pinza",
+    "en": "Gripper"
+  },
+  "33d1d0b18a": {
+    "es": "Informe el ancho del borde por donde la máquina toma la hoja, que no recibe impresión. Está en el manual de la máquina.",
+    "en": "Enter the width of the edge the machine grips the sheet by, which is not printed. It is in the machine's manual."
+  },
+  "e1de5b5718": {
+    "es": "Torres",
+    "en": "Printing units"
+  },
+  "0faa0b8fe5": {
+    "es": "Informe cuántos colores imprime la máquina de una vez.",
+    "en": "Enter how many colours the machine prints in one pass."
+  },
+  "055c2c8043": {
+    "es": "Ejemplo: una máquina de cuatro colores tiene 4 torres.",
+    "en": "Example: a four-colour machine has 4 printing units."
+  },
+  "488dc82f13": {
+    "es": "Informe cuántas hojas, en promedio, se gastan para ajustar la impresión de cada plancha antes de que valga.",
+    "en": "Enter how many sheets, on average, are used to adjust the print for each plate before it is good."
+  },
+  "5cf93e5c78": {
+    "es": "Un número aproximado sirve para empezar.",
+    "en": "An approximate number is enough to start."
+  },
+  "6ac76f66a5": {
+    "es": "Preparación por plancha",
+    "en": "Setup per plate"
+  },
+  "0dc809cc1b": {
+    "es": "Informe cuántos minutos, en promedio, lleva montar y ajustar cada plancha.",
+    "en": "Enter how many minutes, on average, it takes to mount and adjust each plate."
+  },
+  "0034518d69": {
+    "es": "Informe la velocidad promedio del día a día, no la máxima del fabricante.",
+    "en": "Enter the everyday average speed, not the manufacturer's maximum."
+  },
+  "40988b7a0d": {
+    "es": "Informe cuánto paga la empresa por plancha.",
+    "en": "Enter how much the company pays per plate."
+  },
+  "e957390617": {
+    "es": "Grabado de la plancha",
+    "en": "Plate engraving"
+  },
+  "c76f756a1d": {
+    "es": "Informe cuánto cuesta grabar cada plancha.",
+    "en": "Enter how much it costs to engrave each plate."
+  },
+  "1ce5a54fd1": {
+    "es": "Si el grabado ya está en el precio de la plancha, deje cero.",
+    "en": "If engraving is already in the plate price, leave zero."
+  },
+  "18248662e2": {
+    "es": "Actívelo si la máquina imprime frente y dorso en la misma hoja con un solo juego de planchas.",
+    "en": "Turn it on if the machine prints front and back on the same sheet with a single set of plates."
+  },
+  "18b4e63112": {
+    "es": "Pérdida",
+    "en": "Waste"
+  },
+  "c2bc684868": {
+    "es": "Informe cuánto del material se pierde, en promedio, en el corte y en los sobrantes.",
+    "en": "Enter how much of the material is lost, on average, in cutting and offcuts."
+  },
+  "b0dd9308ae": {
+    "es": "Empiece con un número aproximado y ajústelo después.",
+    "en": "Start with an approximate number and adjust it later."
+  },
+  "491a46cb9e": {
+    "es": "Informe el menor consumo o tiempo a considerar, para que la pieza pequeña no salga con un valor irreal.",
+    "en": "Enter the smallest consumption or time to consider, so a small piece does not come out with an unrealistic value."
+  },
+  "b5b18eb73e": {
+    "es": "Si no quiere mínimo, déjelo vacío.",
+    "en": "If you do not want a minimum, leave it empty."
+  },
+  "e4b310c0a5": {
+    "es": "Margen de la hoja",
+    "en": "Sheet margin"
+  },
+  "7d01adba25": {
+    "es": "Informe el borde de la hoja que no se aprovecha, en cada lado.",
+    "en": "Enter the edge of the sheet that is not used, on each side."
+  },
+  "977b5d1965": {
+    "es": "Espacio entre piezas",
+    "en": "Gap between pieces"
+  },
+  "b0e3a88f98": {
+    "es": "Informe el espacio que se deja entre una pieza y otra en la hoja, para el corte.",
+    "en": "Enter the gap left between one piece and the next on the sheet, for cutting."
+  },
+  "a3399351b7": {
+    "es": "Elija el tipo de tarea que esta etapa genera en la producción.",
+    "en": "Choose the task type this step creates in production."
+  },
+  "a492a50cbd": {
+    "es": "Los tipos se registran en Configuración › Producción.",
+    "en": "Task types are set up in Settings › Production."
+  },
+  "3ad33b4398": {
+    "es": "Elija de dónde viene la cantidad de esta etapa en la cotización: siempre una, la que escriba el vendedor o cuántas caben en la base.",
+    "en": "Choose where this step's quantity comes from in the quote: always one, the one the salesperson types, or how many fit on the base."
+  },
+  "4e04664b2c": {
+    "es": "Acompaña la cantidad de la base:",
+    "en": "Follows the base quantity:"
+  },
+  "f3308b65e8": {
+    "es": "10 unidades del producto piden 10 veces esta etapa.",
+    "en": "10 units of the product call for this step 10 times."
+  },
+  "70d251430d": {
+    "es": "Una vez por pedido:",
+    "en": "Once per order:"
+  },
+  "06ef9c768a": {
+    "es": "la etapa entra una sola vez, sea cual sea la cantidad, como un cargo de arte.",
+    "en": "the step is added only once, whatever the quantity, like an artwork fee."
+  },
+  "b7e235df5e": {
+    "es": "Elija qué medida usa la cotización en esta etapa: ninguna, la que escriba el vendedor, una medida fija o la misma de la base.",
+    "en": "Choose which size the quote uses in this step: none, the one the salesperson types, a fixed size, or the same as the base."
+  },
+  "6dcf7690ba": {
+    "es": "Activado, la cotización le pide al vendedor el tiempo de esta etapa, como las horas de una instalación.",
+    "en": "When on, the quote asks the salesperson for this step's time, such as the hours of an installation."
+  },
+  "ae9b8a32ac": {
+    "es": "Tiempo predeterminado",
+    "en": "Default time"
+  },
+  "5fcf4dbf93": {
+    "es": "El tiempo que ya viene completado en la cotización. El vendedor puede cambiarlo.",
+    "en": "The time that comes pre-filled in the quote. The salesperson can change it."
+  },
+  "bbb40f4eea": {
+    "es": "Medida propia:",
+    "en": "Own size:"
+  },
+  "f04f16e62a": {
+    "es": "la cotización le pide la medida y la cantidad al vendedor, como en un servicio principal o en una instalación.",
+    "en": "the quote asks the salesperson for the size and quantity, as in a main service or an installation."
+  },
+  "01ed14540b": {
+    "es": "De la etapa anterior:",
+    "en": "From the previous step:"
+  },
+  "08b5917eb7": {
+    "es": "no le pide nada al vendedor; usa la medida y la cantidad de la etapa anterior, como en un acabado (dobladillo, ojillos, laminación).",
+    "en": "asks the salesperson for nothing; it uses the size and quantity of the previous step, as in a finishing (hem, grommets, lamination)."
+  },
+  "e65a2c352a": {
+    "es": "Preparación",
+    "en": "Setup (make-ready)"
+  },
+  "bf0bb3e374": {
+    "es": "Informe el tiempo para preparar el trabajo antes de producir: encender la máquina, cargar el material, ajustar.",
+    "en": "Enter the time to prepare the job before producing: turning on the machine, loading the material, adjusting."
+  },
+  "eed97c5644": {
+    "es": "Use el promedio; se puede corregir después.",
+    "en": "Use the average; you can correct it later."
+  },
+  "d566551667": {
+    "es": "Precio variable o fijo",
+    "en": "Variable or fixed price"
+  },
+  "27c8c23cc7": {
+    "es": "Variable:",
+    "en": "Variable:"
+  },
+  "b0c3db5265": {
+    "es": "usted informa el margen que quiere y el sistema sugiere el precio.",
+    "en": "you enter the margin you want and the system suggests the price."
+  },
+  "d309d0dee4": {
+    "es": "usted informa el precio que quiere cobrar.",
+    "en": "you enter the price you want to charge."
+  },
+  "bb30ae90b6": {
+    "es": "Informe un volumen para simular el resultado del mes en esta ventana. No se guarda.",
+    "en": "Enter a volume to simulate the month's result in this window. It is not saved."
+  },
+  "57420a344b": {
+    "es": "Informe cuánto quiere que quede del precio, en %.",
+    "en": "Enter how much of the price you want to keep, as a %."
+  },
+  "c8c09481da": {
+    "es": "En el precio fijo, el campo solo muestra el margen del precio informado.",
+    "en": "With a fixed price, the field only shows the margin of the price entered."
+  },
+  "f8a790b1e2": {
+    "es": "Prints en color de la hoja",
+    "en": "Colour prints of the sheet"
+  },
+  "101dc7b921": {
+    "es": "Prints en negro de la hoja",
+    "en": "Black prints of the sheet"
+  },
+  "ea417def39": {
+    "es": "· Sugerido",
+    "en": "· Suggested"
+  },
+  "981f079931": {
+    "es": "Margen {valor}%",
+    "en": "Margin {valor}%"
+  },
+  "5bf2134ea2": {
+    "es": "Completar con el sugerido",
+    "en": "Fill with suggested"
+  },
+  "41cabefce6": {
+    "es": "El costo y el sugerido vienen de la composición del producto, para la cantidad de cada columna.",
+    "en": "Cost and suggested price come from the product's composition, for each column's quantity."
+  },
+  "7340444097": {
+    "es": "Papeles y colores",
+    "en": "Papers and colours"
+  },
+  "f7aba75954": {
+    "es": "Marque los formatos, los colores y los papeles en que se vende este producto. Cada combinación entra en la tabla de valores.",
+    "en": "Tick the formats, colours and papers this product is sold in. Each combination goes into the price table."
+  },
+  "4f03f456d1": {
+    "es": "Tabla de valores: 1 combinación",
+    "en": "Price table: 1 combination"
+  },
+  "dfbdb684f4": {
+    "es": "Tabla de valores: {total} combinaciones",
+    "en": "Price table: {total} combinations"
+  },
+  "88036d68c9": {
+    "es": "Formatos",
+    "en": "Formats"
+  },
+  "45518daf53": {
+    "es": "Marque un formato para ver sus papeles.",
+    "en": "Tick a format to see its papers."
+  },
+  "a486b228fa": {
+    "es": "Marque los colores antes de elegir los papeles.",
+    "en": "Tick the colours before choosing the papers."
+  },
+  "5744af5fb3": {
+    "es": "{label} tiene precio en la tabla. Quitar borra esos precios.",
+    "en": "{label} has prices in the table. Removing it deletes those prices."
+  },
+  "961f3cfd60": {
+    "es": "· Pedido {from}",
+    "en": "· Order {from}"
+  },
+  "f412baefe9": {
+    "es": "· Pedido {valor}",
+    "en": "· Order {valor}"
+  },
+  "3a0aa47fa2": {
+    "es": "Precio del tramo a partir de {from}: {unitPrice} por unidad de venta.",
+    "en": "Tier price from {from}: {unitPrice} per sale unit."
+  },
+  "ed39bf7ac6": {
+    "es": "Ningún campo todavía. Cree un campo aquí (n.º de páginas del cuadernillo, n.º de copias del bloc, n.º de pliegues del folleto) y los tipos de cálculo que leen ese valor pasan a aparecer en las líneas.",
+    "en": "No fields yet. Create a field here (number of pages of the booklet, number of copies of the pad, number of folds of the leaflet) and the calculation types that read that value will appear in the lines."
+  },
+  "43cbc76f47": {
+    "es": "Ej.: Número de páginas",
+    "en": "E.g.: Number of pages"
+  },
+  "62768d7520": {
+    "es": "Por defecto el campo acepta solo número entero, como número de páginas o de copias: la cotización rechaza decimales.",
+    "en": "By default the field accepts whole numbers only, such as number of pages or copies: the quote rejects decimals."
+  },
+  "b88642b1e4": {
+    "es": "Crear un campo",
+    "en": "Create a field"
+  },
+  "b0344e90d7": {
+    "es": "Valor del pedido",
+    "en": "Order amount"
+  },
+  "46020001b1": {
+    "es": "Debajo de cada precio:",
+    "en": "Below each price:"
+  },
+  "ffbef455b5": {
+    "es": "El costo y el sugerido vienen de la composición del producto, para la cantidad de cada columna. El margen queda en rojo cuando el precio está por debajo del costo.",
+    "en": "Cost and suggested price come from the product's composition, for each column's quantity. The margin turns red when the price is below cost."
+  },
+  "307ecdad0c": {
+    "es": "Registre primero las configuraciones productivas de esta máquina (por ejemplo, &quot;Print en color&quot; y &quot;Print en negro&quot;), en la pestaña Configuraciones productivas. Después vuelva aquí para indicar cuál es cuál y marcar los papeles.",
+    "en": "First set up this machine's production setups (for example, &quot;Colour print&quot; and &quot;Black print&quot;) in the Production setups tab. Then come back here to say which is which and tick the papers."
+  },
+  "3876216c2b": {
+    "es": "Elija qué configuración es el print en color o el negro.",
+    "en": "Choose which setup is the colour print or the black one."
+  },
+  "6382ab8e41": {
+    "es": "Impresora digital",
+    "en": "Digital printer"
+  },
+  "f99d280c9f": {
+    "es": "Indique qué imprime esta máquina: en color, en negro y en qué papeles.",
+    "en": "Say what this machine prints: in colour, in black and on which papers."
+  },
+  "04a12d9879": {
+    "es": "Los productos que se imprimen en ella pasan a ofrecer solo esos colores y esos papeles.",
+    "en": "Products printed on it will offer only those colours and papers."
+  },
+  "bd9af9fb39": {
+    "es": "Print en color",
+    "en": "Colour print"
+  },
+  "0a781bb347": {
+    "es": "Elija la configuración productiva usada en la impresión en color. Si la máquina solo imprime en negro, deje &quot;No imprime en color&quot;.",
+    "en": "Choose the production setup used for colour printing. If the machine only prints in black, leave &quot;Does not print in colour&quot;."
+  },
+  "b14d1252ec": {
+    "es": "Print en negro",
+    "en": "Black print"
+  },
+  "b44fe4c9a0": {
+    "es": "Elija la configuración productiva usada en la impresión solo en negro. Si la máquina no tiene un costo separado para el negro, deje &quot;No imprime solo en negro&quot;.",
+    "en": "Choose the production setup used for black-only printing. If the machine has no separate cost for black, leave &quot;Does not print black only&quot;."
+  },
+  "5da0099fd9": {
+    "es": "Papeles que usa esta máquina",
+    "en": "Papers this machine uses"
+  },
+  "6304cf7ff5": {
+    "es": "Papeles de la máquina",
+    "en": "Machine papers"
+  },
+  "c478c6aa8e": {
+    "es": "Marque los papeles que entran en esta máquina. El formato de cada papel (A4, A3, Super A3) ya indica en qué tamaños imprime.",
+    "en": "Tick the papers that go into this machine. Each paper's format (A4, A3, Super A3) already tells which sizes it prints."
+  },
+  "d11d5d6834": {
+    "es": "Para un papel nuevo, registre el material con el formato de la hoja y márquelo aquí.",
+    "en": "For a new paper, register the material with the sheet format and tick it here."
+  },
+  "d10933aafa": {
+    "es": "Ningún papel registrado todavía. Registre el material con el formato de la hoja y vuelva aquí para marcarlo.",
+    "en": "No papers registered yet. Register the material with the sheet format and come back here to tick it."
+  },
+  "e26f0a9c31": {
+    "es": "Desmarcar todos",
+    "en": "Untick all"
+  },
+  "00f63c1ad8": {
+    "es": "Marcar todos",
+    "en": "Tick all"
+  },
+  "e327753c4a": {
+    "es": "No es impresora digital",
+    "en": "Not a digital printer"
+  },
+  "00671cfa0a": {
+    "es": "Guardar impresora",
+    "en": "Save printer"
+  },
+  "f6ccf4a686": {
+    "es": "Impresión digital",
+    "en": "Digital printing"
+  },
+  "046070761f": {
+    "es": "Aparecen los colores y los papeles de la impresora {name}. Para incluir un papel, márquelo en la máquina:",
+    "en": "The colours and papers of the printer {name} are shown. To add a paper, tick it on the machine:"
+  },
+  "e3cc94ff0b": {
+    "es": "La impresora {name} todavía no indica qué colores y papeles usa, así que aparecen todos. Configure en la máquina:",
+    "en": "The printer {name} does not yet say which colours and papers it uses, so all are shown. Set it up on the machine:"
+  },
+  "ad7e41a1e5": {
+    "es": "Activos › Impresión digital",
+    "en": "Assets › Digital printing"
+  },
+  "24ad7bd97a": {
+    "es": "Costo por hoja",
+    "en": "Cost per sheet"
+  },
+  "180566713f": {
+    "es": "Todavía no se usa en composiciones.",
+    "en": "Not used in any composition yet."
+  },
+  "fbd9f0e034": {
+    "es": "Usado en {valor} · ver lista",
+    "en": "Used in {valor} · see list"
+  },
+  "8e23346921": {
+    "es": "Dónde se usa el activo",
+    "en": "Where the asset is used"
+  },
+  "4623ab444c": {
+    "es": "Los procesos y los productos que usan este equipo.",
+    "en": "The processes and products that use this equipment."
+  },
+  "ac84e4667a": {
+    "es": "Para desactivar o vender el equipo, primero debe salir de esas composiciones.",
+    "en": "To deactivate or sell the equipment, it must first be removed from these compositions."
+  },
+  "ec81d47cec": {
+    "es": "Revise el costo: use solo números, con coma o punto.",
+    "en": "Check the cost: use numbers only, with a comma or a dot."
+  },
+  "b682c88e60": {
+    "es": "Por la tabla de valores",
+    "en": "By the price table"
+  },
+  "e89bfcfb2c": {
+    "es": "Abrir tabla",
+    "en": "Open table"
+  },
+  "8240db0d73": {
+    "es": "Tabla de valores",
+    "en": "Price table"
+  },
+  "2148835448": {
+    "es": "Registre primero las configuraciones productivas de esta máquina (por ejemplo, &quot;Print a color&quot; y &quot;Print negro&quot;), en la pestaña Configuraciones productivas. Después vuelva aquí para indicar cuál es cuál y agregar los papeles.",
+    "en": "First register this machine's production setups (for example, &quot;Color print&quot; and &quot;Black print&quot;) on the Production setups tab. Then come back here to say which is which and add the papers."
+  },
+  "995a7c0595": {
+    "es": "Todos los papeles {text}",
+    "en": "All {text} papers"
+  },
+  "c17ecd1db1": {
+    "es": "Agregue los papeles que entran en esta máquina. El formato de cada papel (A4, A3, Super A3) ya indica en qué tamaños imprime.",
+    "en": "Add the papers that go into this machine. Each paper's format (A4, A3, Super A3) already tells which sizes it prints."
+  },
+  "6891b54a67": {
+    "es": "Para un papel nuevo, registre el material con el formato de la hoja y agréguelo aquí.",
+    "en": "For a new paper, register the material with its sheet format and add it here."
+  },
+  "a6cfb6fc8a": {
+    "es": "Ningún papel registrado todavía. Registre el material con el formato de la hoja y vuelva aquí para agregarlo.",
+    "en": "No paper registered yet. Register the material with its sheet format and come back here to add it."
+  },
+  "65952a20a0": {
+    "es": "Ningún papel en esta máquina todavía. Agregue abajo.",
+    "en": "No paper on this machine yet. Add one below."
+  },
+  "9d4ed3bd3d": {
+    "es": "Agregar papel",
+    "en": "Add paper"
+  },
+  "fd7cff7f99": {
+    "es": "Todos los papeles registrados ya están en esta máquina.",
+    "en": "All registered papers are already on this machine."
+  },
+  "43c94370ad": {
+    "es": "Marque los colores y agregue los papeles en que se vende este producto. Cada combinación entra en la tabla de valores.",
+    "en": "Check the colors and add the papers this product is sold in. Each combination goes into the price table."
+  },
+  "b9a1c8d0af": {
+    "es": "Aparecen los colores y los papeles de la impresora {name}. Para incluir un papel, agréguelo en la máquina: ",
+    "en": "The colors and papers of printer {name} are shown. To include a paper, add it on the machine: "
+  },
+  "9fafd57ffb": {
+    "es": "Marque los colores antes de agregar los papeles.",
+    "en": "Check the colors before adding papers."
+  },
+  "cdab2511b6": {
+    "es": "Todos los papeles disponibles ya están en este producto.",
+    "en": "All available papers are already on this product."
+  },
+  "3bead15fa7": {
+    "es": "y va a salir de todas. Los presupuestos ya hechos no cambian.",
+    "en": "and will be removed from all of them. Existing quotes do not change."
+  },
+  "8a66e3ab19": {
+    "es": "En 1 de ellas es el único material de la etapa. Queda sin material hasta que usted elija otro.",
+    "en": "In 1 of them it is the only material of the stage. It stays without material until you choose another one."
+  },
+  "d5d868d2e7": {
+    "es": "En {without} de ellas es el único material de la etapa. Quedan sin material hasta que usted elija otro.",
+    "en": "In {without} of them it is the only material of the stage. They stay without material until you choose another one."
+  },
+  "0d21f997b6": {
+    "es": "Queda sin material",
+    "en": "Left without material"
+  },
+  "2187d723ad": {
+    "es": "Prints de la hoja",
+    "en": "Sheet prints"
+  },
+  "53a7c7d1fb": {
+    "es": "Comentario adicional",
+    "en": "Additional feedback"
+  },
+  "0a27bfa6fc": {
+    "es": "Cuenta bancaria",
+    "en": "Bank account"
+  },
+  "8a3a91e2d6": {
+    "es": "Factura del proveedor",
+    "en": "Supplier invoice"
+  },
+  "622e45793e": {
+    "es": "Cantidad lista",
+    "en": "Quantity done"
+  },
+  "187caf1139": {
+    "es": "Quién causó el rehacer",
+    "en": "Who caused the redo"
+  },
+  "2e80f6e35b": {
+    "es": "Elija el grupo del plan de cuentas al que pertenece este movimiento.",
+    "en": "Choose the chart-of-accounts group this entry belongs to."
+  },
+  "96748787e2": {
+    "es": "Al elegir, la lista de categorías muestra solo las de ese grupo.",
+    "en": "Once chosen, the category list shows only the ones in that group."
+  },
+  "6af12b3407": {
+    "es": "Elija la categoría que mejor describe este movimiento. Por ella aparece en los informes.",
+    "en": "Choose the category that best describes this entry. It is how the entry shows up in reports."
+  },
+  "dcf6300c80": {
+    "es": "Si tiene dudas, elija la más cercana: se puede corregir después.",
+    "en": "If in doubt, pick the closest one: you can fix it later."
+  },
+  "3b08eccf49": {
+    "es": "Indique el mes al que pertenece el ingreso o el gasto, aunque el vencimiento sea en otro mes.",
+    "en": "Enter the month the revenue or expense belongs to, even if it is due in another month."
+  },
+  "070d418d6d": {
+    "es": "Ejemplo: el alquiler de enero pagado en febrero corresponde a enero.",
+    "en": "Example: January's rent paid in February belongs to January."
+  },
+  "136c7f3503": {
+    "es": "Ya fue pagado o cobrado",
+    "en": "Already paid or received"
+  },
+  "62456c71ca": {
+    "es": "Active si el dinero ya entró o salió. El movimiento nace saldado.",
+    "en": "Turn on if the money has already come in or gone out. The entry is created as settled."
+  },
+  "c15a611e79": {
+    "es": "Deje desactivado para seguirlo por el vencimiento.",
+    "en": "Leave it off to track it by due date."
+  },
+  "1246292f33": {
+    "es": "Elija la operadora de la tarjeta o del boleto, registrada como proveedor.",
+    "en": "Choose the card or boleto operator, registered as a supplier."
+  },
+  "663f1631e2": {
+    "es": "Si aún no existe, regístrela en Registros › Proveedores y vuelva aquí.",
+    "en": "If it does not exist yet, register it under Records › Suppliers and come back here."
+  },
+  "a3ceedb7d5": {
+    "es": "Indique el día en que el dinero entró realmente en la cuenta, como aparece en el extracto.",
+    "en": "Enter the day the money actually reached the account, as shown on the statement."
+  },
+  "12d2d24374": {
+    "es": "Indique el valor que aparece en el extracto del banco, ya sin la tasa de la operadora.",
+    "en": "Enter the amount shown on the bank statement, already net of the operator's fee."
+  },
+  "4b6720c306": {
+    "es": "Active si esta forma de pago puede dividirse en cuotas, como la tarjeta de crédito.",
+    "en": "Turn on if this payment method can be split into installments, like a credit card."
+  },
+  "fbf60a24a7": {
+    "es": "Para efectivo y PIX, deje desactivado.",
+    "en": "For cash and PIX, leave it off."
+  },
+  "3a15629abe": {
+    "es": "Elija cómo cobra la operadora: un porcentaje de la venta (tarjeta, enlace de pago) o un valor fijo por cuota (boleto).",
+    "en": "Choose how the operator charges: a percentage of the sale (card, payment link) or a fixed amount per installment (boleto)."
+  },
+  "51e5c366ff": {
+    "es": "La información está en el contrato o en el extracto de la operadora.",
+    "en": "You will find this in the operator's contract or statement."
+  },
+  "e987e635b4": {
+    "es": "Factura automática",
+    "en": "Automatic invoice"
+  },
+  "bdba9f146f": {
+    "es": "Active si toda venta aprobada con esta forma de pago debe salir con factura, sin que nadie tenga que emitirla a mano.",
+    "en": "Turn on if every sale approved with this payment method should get an invoice without anyone issuing it by hand."
+  },
+  "5bfefe5f6d": {
+    "es": "Elija al lado el tipo de factura.",
+    "en": "Choose the invoice type next to it."
+  },
+  "ce12325b5b": {
+    "es": "Elija cómo le llega el dinero: cuota por cuota, todo anticipado por la operadora o de una sola vez.",
+    "en": "Choose how the money reaches you: installment by installment, all advanced by the operator, or in one go."
+  },
+  "16dea177c8": {
+    "es": "Véalo en el contrato de la operadora. Si cambia después, solo vuelva aquí.",
+    "en": "Check the operator's contract. If it changes later, just come back here."
+  },
+  "35cab39628": {
+    "es": "Elija si la categoría es de ingreso (dinero que entra) o de gasto (dinero que sale).",
+    "en": "Choose whether the category is revenue (money in) or expense (money out)."
+  },
+  "6e3ad0fa82": {
+    "es": "Elija el grupo en que la categoría queda en los informes: del día a día de la operación, de la administración o fuera de la actividad de la empresa.",
+    "en": "Choose the group the category sits in on reports: day-to-day operations, administration, or outside the company's activity."
+  },
+  "eed71c8d30": {
+    "es": "Indique un número para la categoría dentro del grupo. Sirve para ordenar la lista.",
+    "en": "Enter a number for the category within the group. It is used to order the list."
+  },
+  "b5b6473942": {
+    "es": "Use el próximo número libre.",
+    "en": "Use the next free number."
+  },
+  "c26e7e334c": {
+    "es": "Elija cada cuánto vuelve este gasto: todos los meses, cada trimestre, una vez al año.",
+    "en": "Choose how often this expense comes back: every month, every quarter, once a year."
+  },
+  "71cf6281c6": {
+    "es": "Indique a partir de qué valor se acepta la venta a plazo para clientes nuevos de este tipo.",
+    "en": "Enter the amount from which credit sales are accepted for new customers of this type."
+  },
+  "1096a39a87": {
+    "es": "Es un punto de partida: cada cliente puede tener el límite ajustado en su registro.",
+    "en": "It is a starting point: each customer's limit can be adjusted on their record."
+  },
+  "26060624b4": {
+    "es": "Indique hasta cuánto puede quedar debiendo un cliente nuevo de este tipo.",
+    "en": "Enter how much a new customer of this type may owe at most."
+  },
+  "5d26713898": {
+    "es": "Empiece con un valor prudente. Se puede aumentar cliente por cliente.",
+    "en": "Start with a cautious amount. You can raise it customer by customer."
+  },
+  "886f1f7fdb": {
+    "es": "Elija qué hace este ítem en el pago del empleado: suma, descuenta, ambos o queda reservado para después (vacaciones, aguinaldo).",
+    "en": "Choose what this item does to the employee's pay: adds, deducts, both, or is set aside for later (vacation, year-end bonus)."
+  },
+  "fab9e38477": {
+    "es": "Elija el tipo de venta. La serie define la numeración, la validez de la propuesta y el plazo de entrega que ya vienen completados.",
+    "en": "Choose the kind of sale. The series sets the numbering, the proposal validity and the delivery time that come pre-filled."
+  },
+  "87732389f0": {
+    "es": "En la duda, quédese con la que ya vino elegida.",
+    "en": "When in doubt, keep the one already selected."
+  },
+  "3b0e191ebc": {
+    "es": "Elija por dónde llegó el cliente: mostrador, WhatsApp, recomendación, sitio web.",
+    "en": "Choose how the customer reached you: counter, WhatsApp, referral, website."
+  },
+  "8f1ef4c17a": {
+    "es": "Ayuda a saber de dónde vienen las ventas.",
+    "en": "It helps you see where sales come from."
+  },
+  "2c769c9082": {
+    "es": "Elija la factura de esta venta: de producto (NF-e) o de servicio (NFS-e).",
+    "en": "Choose this sale's invoice: product (NF-e) or service (NFS-e)."
+  },
+  "116686aa22": {
+    "es": "Si aún no lo sabe, deje &quot;A definir&quot; y elija al momento de facturar.",
+    "en": "If you don't know yet, leave &quot;A definir&quot; and choose when billing."
+  },
+  "907f649ad0": {
+    "es": "Elija cuándo se genera el cobro: al aprobar el pedido o solo en la entrega.",
+    "en": "Choose when the charge is created: when the order is approved or only on delivery."
+  },
+  "6c9a7c03d1": {
+    "es": "Cuando el campo viene bloqueado, quien define es la serie de la venta.",
+    "en": "When the field is locked, the sale's series decides."
+  },
+  "2f75aa8651": {
+    "es": "Elija Sí si el cliente paga una parte al aprobar y el resto después. Luego, indique el valor del anticipo.",
+    "en": "Choose Yes if the customer pays part on approval and the rest later. Then enter the down payment amount."
+  },
+  "9c11b7191a": {
+    "es": "Quién recibe la comisión",
+    "en": "Who receives the commission"
+  },
+  "d5986be47c": {
+    "es": "Elija quién recomendó la venta: arquitecto, agencia, socio. Debe estar registrado como proveedor.",
+    "en": "Choose who referred the sale: architect, agency, partner. They must be registered as a supplier."
+  },
+  "946eb8928a": {
+    "es": "Elija cómo se paga la comisión: de una vez o de a poco, a medida que el cliente va pagando.",
+    "en": "Choose how the commission is paid: all at once, or gradually as the customer pays."
+  },
+  "2235bd2190": {
+    "es": "Elija cómo llega el pedido al cliente: usted entrega o instala, va por transportista o el cliente retira.",
+    "en": "Choose how the order reaches the customer: you deliver or install, a carrier takes it, or the customer picks it up."
+  },
+  "bea09ca4c5": {
+    "es": "Modalidad del flete",
+    "en": "Freight terms"
+  },
+  "a476293a80": {
+    "es": "Elija quién lleva y quién paga el flete: vehículo propio, por su cuenta (CIF), por cuenta del cliente (FOB) o retiro.",
+    "en": "Choose who carries and who pays the freight: own vehicle, on you (CIF), on the customer (FOB), or pickup."
+  },
+  "9127f76ab7": {
+    "es": "Esta información va en la factura.",
+    "en": "This information goes on the invoice."
+  },
+  "37ed0b5c64": {
+    "es": "Costo del flete",
+    "en": "Freight cost"
+  },
+  "1386daf0ad": {
+    "es": "Indique cuánto paga por el flete: el valor del transportista o el gasto de la entrega propia.",
+    "en": "Enter what you pay for freight: the carrier's price or the cost of your own delivery."
+  },
+  "91014e7bee": {
+    "es": "Valor del flete",
+    "en": "Freight charge"
+  },
+  "86aad12606": {
+    "es": "Indique cuánto cobra al cliente por la entrega. Puede ser diferente del costo, o cero si el flete es cortesía.",
+    "en": "Enter what you charge the customer for delivery. It can differ from the cost, or be zero if freight is free."
+  },
+  "1f4a11e1b4": {
+    "es": "Lo que ya se produjo",
+    "en": "What has already been produced"
+  },
+  "1df06f4632": {
+    "es": "Elija qué hacer con lo que ya se hizo y ya no sirve: cobrar al cliente o asumirlo como pérdida de la empresa.",
+    "en": "Choose what to do with what was already made and no longer fits: charge the customer or take it as a company loss."
+  },
+  "508df9852c": {
+    "es": "Elija el sector o la persona de donde vino el error. Sirve para seguir dónde ocurren los rehaceres.",
+    "en": "Choose the department or person the mistake came from. It helps track where redos happen."
+  },
+  "061605d1b2": {
+    "es": "Si no lo sabe, deje en blanco.",
+    "en": "If you don't know, leave it blank."
+  },
+  "62dca64e57": {
+    "es": "Indique cómo se llama el documento para el cliente: Presupuesto, Propuesta, Pedido. Es el nombre que sale en el PDF.",
+    "en": "Enter what the document is called for the customer: Quote, Proposal, Order. It is the name printed on the PDF."
+  },
+  "800dc09c5c": {
+    "es": "Active en la serie más usada. Ya viene elegida al crear un presupuesto.",
+    "en": "Turn on for the most used series. It comes pre-selected when creating a quote."
+  },
+  "06f0e869e7": {
+    "es": "Elija en qué momento la venta de esta serie se convierte en cobro: al aprobar, en la entrega, en la caja, o si el vendedor decide en cada venta.",
+    "en": "Choose when a sale in this series becomes a charge: on approval, on delivery, at the register, or let the seller decide per sale."
+  },
+  "4c5d700d9d": {
+    "es": "Elija si la venta de esta serie pasa por el gestor de producción o si ya nace lista (venta de mostrador, producto de estante).",
+    "en": "Choose whether sales in this series go through the production manager or are ready from the start (counter sale, off-the-shelf product)."
+  },
+  "d33ec1dff6": {
+    "es": "Indique el porcentaje de comisión de los vendedores de este perfil.",
+    "en": "Enter the commission percentage for sellers with this profile."
+  },
+  "1c08bf0268": {
+    "es": "Indique hasta cuánto descuento puede dar por sí solo en una venta el vendedor de este perfil.",
+    "en": "Enter the largest discount a seller with this profile can give on their own in a sale."
+  },
+  "cbd1b7e857": {
+    "es": "Empiece con un número conservador. Se puede ajustar cuando quiera.",
+    "en": "Start with a conservative number. You can adjust it whenever you like."
+  },
+  "9bc9557f11": {
+    "es": "Active si el vendedor solo arma la venta y la envía a la caja. La forma de pago queda con quien cobra.",
+    "en": "Turn on if the seller only builds the sale and sends it to the register. The cashier handles the payment method."
+  },
+  "9906d4cdd4": {
+    "es": "Elija cómo se cobra el trabajo de este sector: por la hora de las personas, por lo que produce la máquina (m², metro, unidad) o por el kilómetro recorrido.",
+    "en": "Choose how this department's work is charged: by people's hours, by what the machine produces (m², meter, unit), or by kilometers driven."
+  },
+  "252c4427c1": {
+    "es": "Indique cuánto le cuesta a la empresa una hora de trabajo en este sector.",
+    "en": "Enter what one hour of work in this department costs the company."
+  },
+  "d730870b43": {
+    "es": "Un valor aproximado sirve para empezar. Se puede corregir después.",
+    "en": "An approximate amount is fine to start. You can correct it later."
+  },
+  "4c8485fe1c": {
+    "es": "Indique cuánto cobra al cliente por una hora de trabajo de este sector.",
+    "en": "Enter what you charge the customer for one hour of this department's work."
+  },
+  "edee163788": {
+    "es": "Elija cómo se mide este material: rollo (ancho y largo), plancha (ancho y alto) o por cantidad.",
+    "en": "Choose how this material is measured: roll (width and length), sheet (width and height), or by quantity."
+  },
+  "e32c0eff53": {
+    "es": "Indique cuánto se pagó por el rollo o la plancha entera, como figura en la factura del proveedor.",
+    "en": "Enter what was paid for the whole roll or sheet, as shown on the supplier's invoice."
+  },
+  "f532eb6843": {
+    "es": "Si la factura de esta compra ya fue importada, elíjala aquí. Los valores de la factura entran en la verificación.",
+    "en": "If this purchase's invoice has already been imported, choose it here. The invoice amounts are used in the check."
+  },
+  "0ced0e4519": {
+    "es": "Sin la factura, puede seguir en blanco.",
+    "en": "Without the invoice, you can leave it blank."
+  },
+  "3e4e1ec692": {
+    "es": "Material interno",
+    "en": "Internal material"
+  },
+  "4a1c900c2f": {
+    "es": "Elija el material de su registro que corresponde a esta línea de la factura del proveedor.",
+    "en": "Choose the material from your records that matches this line of the supplier's invoice."
+  },
+  "17569db1a2": {
+    "es": "Elija cómo pasó el dinero de una cuenta a otra: en efectivo (depósito o retiro), PIX o TED.",
+    "en": "Choose how the money moved from one account to the other: cash (deposit or withdrawal), PIX, or TED."
+  },
+  "8fc7c780ea": {
+    "es": "Indique cuánto retuvo la operadora de la tarjeta al transferir el dinero al banco. El valor está en el extracto de la operadora.",
+    "en": "Enter how much the card operator kept when passing the money to the bank. The amount is on the operator's statement."
+  },
+  "fffb88bb90": {
+    "es": "En la caja en efectivo, cuente lo que hay en el cajón e indique el total. En la cuenta del banco, indique el saldo del extracto al final del día.",
+    "en": "For the cash register, count what is in the drawer and enter the total. For the bank account, enter the statement balance at the end of the day."
+  },
+  "62c86f7df9": {
+    "es": "Movimiento del sistema",
+    "en": "System entry"
+  },
+  "b5330954c6": {
+    "es": "Elija el movimiento que ya existe en el sistema y corresponde a esta línea del extracto.",
+    "en": "Choose the entry that already exists in the system and matches this statement line."
+  },
+  "9fdb3a893f": {
+    "es": "Cuando el valor del extracto es diferente del título, elija dónde registrar la diferencia: intereses, multa, tarifa del banco o descuento.",
+    "en": "When the statement amount differs from the bill, choose where to book the difference: interest, penalty, bank fee, or discount."
+  },
+  "690b775a08": {
+    "es": "Indique el total de las ventas con tarjeta que este depósito está pagando, antes de la tasa. El valor está en el extracto de la operadora.",
+    "en": "Enter the total card sales this deposit is paying, before the fee. The amount is on the operator's statement."
+  },
+  "409fc3cb02": {
+    "es": "Elija si quien cierra la caja ve el valor esperado antes de contar, o si cuenta primero sin verlo (conteo a ciegas).",
+    "en": "Choose whether whoever closes the register sees the expected amount before counting, or counts first without seeing it (blind count)."
+  },
+  "98da8dba69": {
+    "es": "Elija hasta cuánto puede redondear el operador el vuelto a favor del cliente: en reales o en porcentaje de la venta.",
+    "en": "Choose how far the operator may round change in the customer's favor: in reais or as a percentage of the sale."
+  },
+  "c4aeadfbc5": {
+    "es": "Cajón",
+    "en": "Drawer"
+  },
+  "c70e27cde1": {
+    "es": "Elija la cuenta Caja que recibe el dinero de este punto de venta. Si aún no existe, regístrela en Configuración › Financiero › Cuentas bancarias.",
+    "en": "Choose the Cash account that receives this register's money. If it does not exist yet, register it under Settings › Finance › Bank accounts."
+  },
+  "3d223cdee2": {
+    "es": "Indique el menor valor de venta que el vendedor de este perfil puede concluir por sí solo. Por debajo de él, el sistema avisa y no concluye.",
+    "en": "Enter the smallest sale amount a seller with this profile can complete on their own. Below it, the system warns and does not complete the sale."
+  },
+  "c063690c4e": {
+    "es": "Si no quiere ese límite, deje cero.",
+    "en": "If you don't want this limit, leave it at zero."
+  },
+  "169ba7a7c0": {
+    "es": "Escriba, si quiere, un acuerdo sobre el pago de esta venta. El texto acompaña como observación las cuentas por cobrar generadas en el financiero.",
+    "en": "Write, if you like, an arrangement about this sale's payment. The text goes along as a note on the receivables created in finance."
+  },
+  "c64038fdbc": {
+    "es": "El sangrado y las hojas de arranque que entran en el conteo de hojas. Vale para todos los productos de la empresa, no solo para este.",
+    "en": "The bleed and the setup sheets that count toward the sheet count. It applies to all the company's products, not just this one."
+  },
+  "f75510dad2": {
+    "es": "Impresión añadida a la composición",
+    "en": "Printing added to the composition"
+  },
+  "e080953427": {
+    "es": "Elija la impresora para empezar. Después entran los colores y los papeles en que se vende este producto.",
+    "en": "Choose the printer to start. Then come the colors and papers this product is sold in."
+  },
+  "4ea01b5643": {
+    "es": "¿En qué impresora se imprime este producto?",
+    "en": "Which printer is this product printed on?"
+  },
+  "bd226659b4": {
+    "es": "Ninguna máquina está configurada como impresora digital. Configure en",
+    "en": "No machine is set up as a digital printer. Set it up in"
+  },
+  "1d18e5c9f7": {
+    "es": "y vuelva aquí.",
+    "en": "and come back here."
+  },
+  "a1e89c6126": {
+    "es": "Impresora",
+    "en": "Printer"
+  },
+  "7e9f917b35": {
+    "es": "Elija la impresora",
+    "en": "Choose the printer"
+  },
+  "c119d1b53a": {
+    "es": "Añadir impresión",
+    "en": "Add printing"
+  },
+  "5035fb1d8b": {
+    "es": "La etapa de impresión entra en la composición con el papel y las impresiones. Después usted marca los colores y los papeles vendidos.",
+    "en": "The printing step goes into the composition with the paper and the prints. Then you mark the colors and papers sold."
+  },
+  "b506a7a0f2": {
+    "es": "Impreso en hoja: impresora, papeles, colores y tabla de valores.",
+    "en": "Sheet-fed print: printer, papers, colors and price table."
+  },
+  "974931d73c": {
+    "es": "Informe el ancho y la altura, o deje los dos en blanco.",
+    "en": "Enter the width and the height, or leave both blank."
+  },
+  "55c7cc16d3": {
+    "es": "Tamaño final guardado",
+    "en": "Finished size saved"
+  },
+  "8a262ad17e": {
+    "es": "Tamaño final",
+    "en": "Finished size"
+  },
+  "1f37883ae7": {
+    "es": "El tamaño de la pieza terminada, después del corte: 90 × 50 en la tarjeta de visita, 148 × 210 en el volante A5.",
+    "en": "The size of the finished piece, after trimming: 90 × 50 for a business card, 148 × 210 for an A5 flyer."
+  },
+  "2e92f923af": {
+    "es": "Deje en blanco cuando la pieza es la hoja entera, como en la impresión A4 o A3.",
+    "en": "Leave blank when the piece is the whole sheet, as in A4 or A3 printing."
+  },
+  "3ea2c858ae": {
+    "es": "Guardar tamaño",
+    "en": "Save size"
+  },
+  "d112c31b60": {
+    "es": "Tamaño final de la pieza. En blanco, la pieza es la hoja entera.",
+    "en": "Finished size of the piece. If blank, the piece is the whole sheet."
+  },
+  "32a13a7da6": {
+    "es": "Tamaño final de la pieza, después del corte.",
+    "en": "Finished size of the piece, after trimming."
+  },
+  "54ceac3955": {
+    "es": "Informe los datos que la impresión offset usa en esta máquina. El cálculo de la cotización prueba las máquinas offset y se queda con la de menor costo.",
+    "en": "Enter the data offset printing uses on this machine. The quote calculation tries the offset machines and keeps the one with the lowest cost."
+  },
+  "1df3768e36": {
+    "es": "Guardar impresión offset",
+    "en": "Save offset printing"
+  },
+  "0ba54b9b23": {
+    "es": "Impresión digital: impresión a color e impresión en negro.",
+    "en": "Digital printing: color print and black print."
+  },
+  "0ba4651459": {
+    "es": "Impresión con planchas, arranque y tirada.",
+    "en": "Printing with plates, makeready and print run."
+  },
+  "0c95b45156": {
+    "es": "¿En qué proceso imprime esta máquina?",
+    "en": "Which process does this machine print with?"
+  },
+  "0536f96835": {
+    "es": "Proceso de impresión",
+    "en": "Printing process"
+  },
+  "8ae8589e14": {
+    "es": "Para cambiar el proceso, use antes el botón \"No es impresora digital\", al final de esta pantalla.",
+    "en": "To change the process, first use the \"Not a digital printer\" button at the bottom of this screen."
+  },
+  "da6ca0af75": {
+    "es": "Para cambiar el proceso, use antes el botón \"No es máquina offset\", al final de esta pantalla.",
+    "en": "To change the process, first use the \"Not an offset press\" button at the bottom of this screen."
+  },
+  "96ac92fed5": {
+    "es": "Impresora de imprenta rápida",
+    "en": "Quick-print printer"
+  },
+  "cc74f55d2e": {
+    "es": "Impresión digital en hoja: A4, A3, Super A3.",
+    "en": "Sheet-fed digital printing: A4, A3, Super A3."
+  },
+  "c13a61b27e": {
+    "es": "Impresora offset",
+    "en": "Offset press"
+  },
+  "0776873d64": {
+    "es": "Otra máquina",
+    "en": "Other machine"
+  },
+  "bbb4188516": {
+    "es": "Impresora de lona, laminadora, guillotina, CNC, router.",
+    "en": "Banner printer, laminator, guillotine, CNC, router."
+  },
+  "a0ef4b99ad": {
+    "es": "Auto, moto, camión, utilitario.",
+    "en": "Car, motorcycle, truck, van."
+  },
+  "dd1d3d2b24": {
+    "es": "Mueble, computadora y otros",
+    "en": "Furniture, computer and others"
+  },
+  "b5bdce4bef": {
+    "es": "Lo que la empresa usa y no produce.",
+    "en": "What the company uses but does not produce with."
+  },
+  "d17ba3b556": {
+    "es": "Nuevo activo · {label}",
+    "en": "New asset · {label}"
+  },
+  "0932011edb": {
+    "es": "¿Qué bien es este?",
+    "en": "What kind of asset is this?"
+  },
+  "b7ccc17ecd": {
+    "es": "Cambiar el tipo",
+    "en": "Change the type"
+  },
+  "fb357c542e": {
+    "es": "Color",
+    "en": "Color"
+  },
+  "958a917fe6": {
+    "es": "Blanco y negro",
+    "en": "Black and white"
+  },
+  "ba551f779e": {
+    "es": "Color y blanco y negro",
+    "en": "Color and black and white"
+  },
+  "f9eac8a740": {
+    "es": "Cada uno con su valor.",
+    "en": "Each with its own price."
+  },
+  "be9416556e": {
+    "es": "Un solo valor",
+    "en": "A single price"
+  },
+  "ad4232c304": {
+    "es": "Cuenta la impresión, sin separar por color.",
+    "en": "Counts the print, without splitting by color."
+  },
+  "81bd5fd9c7": {
+    "es": "Solo blanco y negro",
+    "en": "Black and white only"
+  },
+  "fe4854593a": {
+    "es": "La máquina no imprime en color.",
+    "en": "The machine does not print in color."
+  },
+  "a9ae0ca6bd": {
+    "es": "Impresora registrada",
+    "en": "Printer registered"
+  },
+  "e1f9b6b3be": {
+    "es": "La impresora fue registrada, pero faltó una parte: {valor}. Complete en la ventana que se abrió.",
+    "en": "The printer was registered, but one part is missing: {valor}. Complete it in the window that opened."
+  },
+  "7e8a5a1f82": {
+    "es": "1. La máquina",
+    "en": "1. The machine"
+  },
+  "84ff458c73": {
+    "es": "Ej.: Impresora láser color",
+    "en": "E.g. Color laser printer"
+  },
+  "7509f37c28": {
+    "es": "2. ¿Cómo vende la impresión de esta máquina?",
+    "en": "2. How do you sell this machine's printing?"
+  },
+  "033f19da9f": {
+    "es": "Cómo vende",
+    "en": "How you sell"
+  },
+  "b33f6b0057": {
+    "es": "Elija según cómo cobra su empresa, y no según lo que la máquina es capaz de hacer.",
+    "en": "Choose by how your company charges, not by what the machine is able to do."
+  },
+  "06177419b2": {
+    "es": "Después informe cuántos prints hace por mes, en promedio, y cuánto cuesta cada print en tóner o clic. Un número aproximado sirve para empezar; se puede corregir después.",
+    "en": "Then enter how many prints it makes per month, on average, and what each print costs in toner or click charge. A rough number is fine to start; you can correct it later."
+  },
+  "648ee98022": {
+    "es": "Cómo vende la impresión",
+    "en": "How you sell printing"
+  },
+  "0287dadc9c": {
+    "es": "Prints por mes",
+    "en": "Prints per month"
+  },
+  "6d640a5b28": {
+    "es": "Ej.: 10000",
+    "en": "E.g. 10000"
+  },
+  "60c4b26a6d": {
+    "es": "Costo por print",
+    "en": "Cost per print"
+  },
+  "6c6e62d203": {
+    "es": "Ej.: 0,25",
+    "en": "E.g. 0.25"
+  },
+  "dff9cb4c3f": {
+    "es": "3. Los papeles que usa",
+    "en": "3. The papers it uses"
+  },
+  "631b926d67": {
+    "es": "Aún no hay papel registrado. Registre los papeles en Materiales y agréguelos después, en la pestaña Impresión de la máquina.",
+    "en": "No paper is registered yet. Register the papers in Materials and add them later, in the machine's Printing tab."
+  },
+  "6431ef3780": {
+    "es": "Registrar impresora",
+    "en": "Register printer"
+  },
+  "34e145d2a0": {
+    "es": "Activo común",
+    "en": "Common asset"
+  },
+  "9ca9f6b768": {
+    "es": "Mueble, computadora, herramienta. Solo calcula la depreciación.",
+    "en": "Furniture, computer, tool. Only depreciation is calculated."
+  },
+  "3216ebf033": {
+    "es": "Impresora gráfica",
+    "en": "Print-shop printer"
+  },
+  "e86186a18d": {
+    "es": "Imprenta rápida u offset.",
+    "en": "Quick print or offset."
+  },
+  "d78e5e29b6": {
+    "es": "Impresora de comunicación visual",
+    "en": "Signage printer"
+  },
+  "8bfb2fd392": {
+    "es": "Solvente, UV, sublimación, plóter de corte.",
+    "en": "Solvent, UV, sublimation, cutting plotter."
+  },
+  "a19e33bce4": {
+    "es": "Equipo CNC",
+    "en": "CNC equipment"
+  },
+  "311241377c": {
+    "es": "Router, láser, fresadora.",
+    "en": "Router, laser, milling machine."
+  },
+  "a03f295b9b": {
+    "es": "Auto, moto, camión.",
+    "en": "Car, motorcycle, truck."
+  },
+  "83e88a79a5": {
+    "es": "Nuevo activo · {valor}",
+    "en": "New asset · {valor}"
+  },
+  "94177ffd83": {
+    "es": "¿Es de imprenta rápida o de offset?",
+    "en": "Is it quick print or offset?"
+  },
+  "4d7f139d1b": {
+    "es": "Tipo de activo",
+    "en": "Asset type"
+  },
+  "fb92844849": {
+    "es": "4. Volumen y costo del print",
+    "en": "4. Print volume and cost"
+  },
+  "769a5c28a5": {
+    "es": "Volumen y costo del print",
+    "en": "Print volume and cost"
+  },
+  "9cfc082683": {
+    "es": "Informe cuántos prints hace la máquina por mes, en promedio, y cuánto cuesta cada print en tóner o clic.",
+    "en": "Enter how many prints the machine makes per month, on average, and what each print costs in toner or click charge."
+  },
+  "43bca9e432": {
+    "es": "Añadir papeles",
+    "en": "Add paper stocks"
+  },
+  "73414c1ecd": {
+    "es": "4. Volumen y costos",
+    "en": "4. Volume and costs"
+  },
+  "a8a636eed8": {
+    "es": "Volumen y costos",
+    "en": "Volume and costs"
+  },
+  "e368336d23": {
+    "es": "Informe cuántos prints hace la máquina por mes, en promedio.",
+    "en": "Enter how many prints the machine makes per month, on average."
+  },
+  "1648f02cc3": {
+    "es": "El costo variable es lo que se gasta en cada print: tóner o clic. El costo fijo es lo que se paga todos los meses, imprima o no: contrato de mantenimiento, alquiler de la máquina.",
+    "en": "The variable cost is what each print uses: toner or click charge. The fixed cost is what you pay every month, printing or not: maintenance contract, machine rental."
+  },
+  "e712340d0b": {
+    "es": "Costo variable por print",
+    "en": "Variable cost per print"
+  },
+  "b260556507": {
+    "es": "Costo fijo por mes",
+    "en": "Fixed cost per month"
+  },
+  "a6d80eaa94": {
+    "es": "Ej.: 600,00",
+    "en": "E.g. 600.00"
+  },
+  "dabfb4f15b": {
+    "es": "Elija los papeles",
+    "en": "Choose the papers"
+  },
+  "11cfa0acef": {
+    "es": "Vida útil (meses)",
+    "en": "Useful life (months)"
+  },
+  "b43e228caa": {
+    "es": "Informe por cuántos meses la empresa espera usar la máquina. Viene con 60 meses, que sirve para la mayoría de las impresoras.",
+    "en": "Enter how many months the company expects to use the machine. It starts at 60 months, which suits most printers."
+  },
+  "feeb84a909": {
+    "es": "Valor residual (%)",
+    "en": "Residual value (%)"
+  },
+  "f5bc8baec3": {
+    "es": "Informe cuánto del valor debe valer aún la máquina al final de la vida útil. Viene con 30%.",
+    "en": "Enter how much of its value the machine should still be worth at the end of its useful life. It starts at 30%."
+  },
+  "9f6685c92c": {
+    "es": "Depreciación:",
+    "en": "Depreciation:"
+  },
+  "046456444a": {
+    "es": "por mes",
+    "en": "per month"
+  },
+  "49bd710b87": {
+    "es": "Costo de la máquina",
+    "en": "Machine cost"
+  },
+  "81d94f13c1": {
+    "es": "Depreciación por mes",
+    "en": "Depreciation per month"
+  },
+  "ca378536a4": {
+    "es": "Costo del print: {label}",
+    "en": "Print cost: {label}"
+  },
+  "af4d08e907": {
+    "es": "Impresora configurada",
+    "en": "Printer set up"
+  },
+  "39840710a7": {
+    "es": "Faltó una parte: {valor}. Lo que ya se guardó aparece en la pantalla.",
+    "en": "One part is missing: {valor}. What was already saved is shown on the screen."
+  },
+  "327fb3be95": {
+    "es": "¿Cómo vende la impresión de esta máquina?",
+    "en": "How do you sell this machine's printing?"
+  },
+  "66ada4d15b": {
+    "es": "Los papeles que usa",
+    "en": "The papers it uses"
+  },
+  "c90be95274": {
+    "es": "Activo genérico",
+    "en": "Generic asset"
+  },
+  "d4e2a5d1d6": {
+    "es": "Registre aquí los equipos de su empresa que no son impresoras, equipos CNC ni vehículos: muebles, computadoras, herramientas. Informe el sector al que pertenece para que la depreciación entre en el costo de ese sector.",
+    "en": "Register here the company equipment that is not a printer, CNC equipment or a vehicle: furniture, computers, tools. Enter the department it belongs to so its depreciation goes into that department's cost."
+  },
+  "d03d2721df": {
+    "es": "Promedio mensual de horas",
+    "en": "Monthly average hours"
+  },
+  "c027cbf17d": {
+    "es": "Láser CO2, router, fiber y corte. Después de registrar, el equipo queda disponible para las configuraciones, los costos y la venta por hora.",
+    "en": "CO2 laser, router, fiber and cutting. Once registered, the equipment is available for setups, costs and selling by the hour."
+  },
+  "a248c36f25": {
+    "es": "Promedio mensual de impresión (m²)",
+    "en": "Monthly average printing (m²)"
+  },
+  "c87fa04ccb": {
+    "es": "Solvente, UV, sublimación. Después de registrar, la impresora queda disponible para las configuraciones, los costos y la venta por m².",
+    "en": "Solvent, UV, sublimation. Once registered, the printer is available for setups, costs and selling by m²."
+  },
+  "d9e19fb72c": {
+    "es": "Promedio mensual de impresión (unidades)",
+    "en": "Monthly average printing (units)"
+  },
+  "a0a62e164a": {
+    "es": "Después de registrar, la impresora queda disponible para las configuraciones, los costos y la venta por unidad.",
+    "en": "Once registered, the printer is available for setups, costs and selling by the unit."
+  },
+  "9f64b19ab0": {
+    "es": "Promedio mensual de km recorridos",
+    "en": "Monthly average km driven"
+  },
+  "f0fe78e117": {
+    "es": "Auto, moto o camión. Después de registrar, el vehículo queda disponible para los costos y la venta por km.",
+    "en": "Car, motorcycle or truck. Once registered, the vehicle is available for costs and selling by km."
+  },
+  "758c1d81db": {
+    "es": "Registro rápido del bien. La depreciación, los costos y las configuraciones productivas quedan en la pantalla del activo, que se abre a continuación.",
+    "en": "Quick registration of the asset. Depreciation, costs and production setups are on the asset screen, which opens next."
+  },
+  "49dd3e9927": {
+    "es": "Costo por mes",
+    "en": "Cost per month"
+  },
+  "5c5144d55e": {
+    "es": "Total del mes",
+    "en": "Month total"
+  },
+  "ef12a46e64": {
+    "es": "Este activo aún no tiene configuración productiva. El costo por unidad aparece después de registrar la primera.",
+    "en": "This asset has no production setup yet. The cost per unit appears after you register the first one."
+  },
+  "9d942cb321": {
+    "es": "Este activo no produce: la depreciación entra en el costo del sector.",
+    "en": "This asset does not produce: its depreciation goes into the department's cost."
+  },
+  "a2d2cb59bf": {
+    "es": "Volumen por mes",
+    "en": "Volume per month"
+  },
+  "9db54a9ac3": {
+    "es": "Variable por unidad",
+    "en": "Variable per unit"
+  },
+  "1fab2d2ec1": {
+    "es": "{valor} {unit}",
+    "en": "{valor} {unit}"
+  },
+  "a0e13ac75e": {
+    "es": "{unitCost} / {unit}",
+    "en": "{unitCost} / {unit}"
+  },
+  "6700889d7e": {
+    "es": "{salePrice} / {unit}",
+    "en": "{salePrice} / {unit}"
+  },
+  "d42eee4c45": {
+    "es": "Cuenta del activo",
+    "en": "Asset cost account"
+  },
+  "731cd2ca24": {
+    "es": "Utilización",
+    "en": "Usage"
+  },
+  "3f0c5b7443": {
+    "es": "{name} — costos variables",
+    "en": "{name} — variable costs"
+  },
+  "e6432fe1d7": {
+    "es": "Nuevo costo: {title}",
+    "en": "New cost: {title}"
+  },
+  "739696bb7b": {
+    "es": "Los costos de la máquina (tóner, cilindro, mantenimiento, contrato) se registran después de guardar, en el Centro de costos justo debajo, uno por línea.",
+    "en": "The machine's costs (toner, drum, maintenance, contract) are entered after saving, in the Cost centre just below, one per line."
+  },
+  "793f9fd5e5": {
+    "es": "Secciones del patrimonio",
+    "en": "Asset sections"
+  },
+  "7b76e71814": {
+    "es": "Elija la naturaleza del plan de cuentas en la que este gasto suele registrarse en el financiero.",
+    "en": "Choose the chart of accounts nature where this expense is usually posted in finance."
+  },
+  "14dfa0a243": {
+    "es": "Elija la categoría del financiero en la que este gasto suele registrarse.",
+    "en": "Choose the finance category where this expense is usually posted."
+  },
+  "5a6ac0aba9": {
+    "es": "Naturaleza y categoría sugeridas por lo que la empresa ya registró en el financiero. Cámbielas si no corresponden.",
+    "en": "Nature and category suggested from what the company has already posted in finance. Change them if they are not right."
+  },
+  "2564c09818": {
+    "es": "Naturaleza y categoría sugeridas por el nombre del costo. Cámbielas si no corresponden.",
+    "en": "Nature and category suggested from the cost name. Change them if they are not right."
+  },
+  "c1acd7ffc1": {
+    "es": "Costos variables — {name}",
+    "en": "Variable costs — {name}"
+  },
+  "82667875cd": {
+    "es": "Elija cómo vende la impresión de esta máquina.",
+    "en": "Choose how you sell this machine's printing."
+  },
+  "34992e4794": {
+    "es": "Indique cómo vende la impresión de esta máquina y qué papeles usa.",
+    "en": "Say how you sell this machine's printing and which papers it uses."
+  },
+  "052596d494": {
+    "es": "Para vender el color y el blanco y negro con valores separados, la máquina necesita dos configuraciones productivas. Registre la que falta en Configuraciones productivas.",
+    "en": "To sell colour and black and white at separate prices, the machine needs two production setups. Add the missing one under Production setups."
+  },
+  "6399819f98": {
+    "es": "Configuración de la impresión",
+    "en": "Printing setup"
+  },
+  "acb7cbfaa0": {
+    "es": "Elija la configuración productiva de esta máquina que trae el costo de esta impresión.",
+    "en": "Choose the production setup of this machine that carries the cost of this printing."
+  },
+  "f5f33e1fa8": {
+    "es": "Elija la configuración",
+    "en": "Choose the setup"
+  },
+  "e1b99856b5": {
+    "es": "Elija la configuración productiva de esta máquina que trae el costo de la impresión solo en negro.",
+    "en": "Choose the production setup of this machine that carries the cost of black-only printing."
+  },
+  "0e262ab013": {
+    "es": "Marque cómo vende la impresión de esta máquina.",
+    "en": "Tick how you sell this machine's printing."
+  },
+  "252fcf310d": {
+    "es": "Color (4x0, 4x4)",
+    "en": "Colour (4x0, 4x4)"
+  },
+  "f29c1fdefc": {
+    "es": "Impresión en color, frente o frente y dorso.",
+    "en": "Colour printing, one side or both sides."
+  },
+  "5e6eed58c4": {
+    "es": "Blanco y negro (1x0, 1x1)",
+    "en": "Black and white (1x0, 1x1)"
+  },
+  "a6b51e13a6": {
+    "es": "Impresión solo en negro, frente o frente y dorso.",
+    "en": "Black-only printing, one side or both sides."
+  },
+  "f7c326677a": {
+    "es": "Marque según lo que su empresa cobra, y no según lo que la máquina es capaz de hacer. Puede marcar los dos.",
+    "en": "Tick according to what your company charges for, not what the machine can do. You can tick both."
+  },
+  "19b349ca44": {
+    "es": "Cada uno tiene su valor de venta.",
+    "en": "Each one has its own selling price."
+  },
+  "d9b9e0a4fd": {
+    "es": "La impresión tiene un solo valor. Marque también el blanco y negro si tiene otro valor.",
+    "en": "Printing has a single price. Also tick black and white if it has a different price."
+  },
+  "23dd6b9b5e": {
+    "es": "Registre primero las configuraciones productivas de esta máquina (por ejemplo, &quot;Print colorido&quot; y &quot;Print preto&quot;), en la pestaña Configuraciones productivas. Después vuelva aquí para indicar cómo vende la impresión.",
+    "en": "First register this machine's production setups (for example, &quot;Print colorido&quot; and &quot;Print preto&quot;) on the Production setups tab. Then come back here to say how you sell its printing."
+  },
+  "ba99eb81ef": {
+    "es": "Indique cómo vende la impresión de esta máquina.",
+    "en": "Say how you sell this machine's printing."
+  },
+  "46f82b2e52": {
+    "es": "Los productos que se imprimen en ella pasan a ofrecer solo esos colores. Los papeles se eligen en cada producto, en la composición.",
+    "en": "Products printed on it will offer only those colors. Paper stocks are chosen in each product, in its build-up."
+  },
+  "1af24725a0": {
+    "es": "Tipo de material",
+    "en": "Material type"
+  },
+  "6be206f5a1": {
+    "es": "Ningún recurso con esa búsqueda. Limpie la búsqueda o el filtro.",
+    "en": "No resource matches this search. Clear the search or the filter."
+  },
+  "da9618d110": {
+    "es": "El vendedor elige uno de estos papeles en la venta. Cada papel entra en la tabla de papel y colores de este producto.",
+    "en": "The seller picks one of these paper stocks at the sale. Each one goes into this product's paper and colors table."
+  },
+  "eb13a6bfc3": {
+    "es": "Agregar papeles",
+    "en": "Add paper stocks"
+  },
+  "16c71ab446": {
+    "es": "Elija la impresora para empezar. Después agregue los papeles en la composición.",
+    "en": "Choose the printer to start. Then add the paper stocks in the build-up."
+  },
+  "02cff924ef": {
+    "es": "Cada papel de la composición entra con los colores que la impresora vende. Desmarque la combinación que este producto no vende.",
+    "en": "Each paper stock in the build-up comes with the colors the printer sells. Untick the combination this product does not sell."
+  },
+  "b7750075f0": {
+    "es": "La impresora {name} aún no indica cómo vende la impresión. Configure en la sección Impresión de la máquina: ",
+    "en": "The printer {name} does not yet say how its printing is sold. Set it up in the machine's Printing section: "
+  },
+  "106ceb3c41": {
+    "es": "Ninguna máquina está configurada como impresora digital. Configure en la sección Impresión de la máquina, en",
+    "en": "No machine is set up as a digital printer. Set it up in the machine's Printing section, in"
+  },
+  "643ed22ce3": {
+    "es": ", y vuelva aquí.",
+    "en": ", then come back here."
+  },
+  "4d41e664ea": {
+    "es": "La etapa de impresión entra en la composición con los prints. Los papeles se agregan en ella, en Agregar › Material.",
+    "en": "The printing step goes into the build-up with the prints. You add the paper stocks to it, under Add › Material."
+  },
+  "8b7289eced": {
+    "es": "Agregue los papeles de este producto en la etapa de impresión de la composición, en Agregar › Material. La tabla aparece aquí.",
+    "en": "Add this product's paper stocks in the printing step of the build-up, under Add › Material. The table shows up here."
+  },
+  "ed83897012": {
+    "es": "Salió de la composición. Desmarque para quitarlo de la tabla.",
+    "en": "No longer in the build-up. Untick to remove it from the table."
+  },
+  "9c8dd12c9c": {
+    "es": "{name} · {label}",
+    "en": "{name} · {label}"
+  },
+  "ed47f37dd4": {
+    "es": "1 print",
+    "en": "1 print"
+  },
+  "38e819aa0b": {
+    "es": "{prints} prints",
+    "en": "{prints} prints"
+  },
+  "eb9e624a1b": {
+    "es": "Los prints son por hoja. El costo y el valor de cada combinación están en la tabla de valores.",
+    "en": "Prints are per sheet. The cost and price of each combination are in the price table."
+  },
+  "31dcd4851e": {
+    "es": "g/m²",
+    "en": "g/m²"
+  },
+  "4013b6ab52": {
+    "es": "{name} {value}",
+    "en": "{name} {value}"
+  },
+  "71c099aacf": {
+    "es": "Vender {name} en {value}",
+    "en": "Sell {name} in {value}"
+  },
+  "59059f8199": {
+    "es": "Quitar {name} de este producto",
+    "en": "Remove {name} from this product"
+  },
+  "664ad6621f": {
+    "es": "Precio de venta por {unit}: {label}",
+    "en": "Sale price per {unit}: {label}"
+  },
+  "5260b7a228": {
+    "es": "No vender en esta combinación",
+    "en": "Do not sell this combination"
+  },
+  "6f1d4343b6": {
+    "es": "No vender en esta combinación: {label}",
+    "en": "Do not sell this combination: {label}"
+  },
+  "00052b357e": {
+    "es": "Registre los papeles en Registros › Papeles, con el nombre, el gramaje y el formato. Después vuelva aquí para marcar en cuáles se vende este producto.",
+    "en": "Register the paper stocks under Records › Paper stocks, with name, weight and format. Then come back here to tick the ones this product is sold in."
+  },
+  "a530d8607d": {
+    "es": "Marque los formatos, los colores y los papeles en que se vende este producto. Cada combinación entra en la tabla de precios.",
+    "en": "Tick the formats, colors and paper stocks this product is sold in. Each combination goes into the price table."
+  },
+  "2c9cf3b33a": {
+    "es": "Escriba el precio de venta de cada combinación. La que quede en blanco usa el valor del producto; sin él, no queda a la venta.",
+    "en": "Type the sale price of each combination. A blank one uses the product's price; without it, it is not for sale."
+  },
+  "f568a8b407": {
+    "es": "En la cotización, el vendedor elige el papel y los colores al agregar el ítem.",
+    "en": "In the quote, the salesperson picks the paper stock and the colors when adding the item."
+  },
+  "6f013f4c05": {
+    "es": "Tabla de precios: 1 combinación",
+    "en": "Price table: 1 combination"
+  },
+  "46b2ea037c": {
+    "es": "Tabla de precios: {combinations} combinaciones",
+    "en": "Price table: {combinations} combinations"
+  },
+  "3e028c26e6": {
+    "es": "Otras variantes",
+    "en": "Other variants"
+  },
+  "94af565f7e": {
+    "es": "Todos los papeles de estos formatos ya están en la tabla.",
+    "en": "All paper stocks in these formats are already in the table."
+  },
+  "8f7dc14ebf": {
+    "es": "Precio por cantidad de {name} (ya tabulado)",
+    "en": "Quantity pricing for {name} (already set)"
+  },
+  "21ced61736": {
+    "es": "Precio por cantidad de {name}",
+    "en": "Quantity pricing for {name}"
+  },
+  "e6321521f7": {
+    "es": "Elija el formato",
+    "en": "Choose the format"
+  },
+  "76a0cd18a4": {
+    "es": "Elija el formato, el papel y los colores para el precio y el nombre del ítem.",
+    "en": "Choose the format, the paper stock and the colors for the item's price and name."
+  },
+  "ff49e85676": {
+    "es": "Por debajo de {valor}: el valor de venta de la variante.",
+    "en": "Below {valor}: the variant's sale price."
+  },
+  "c15d421678": {
+    "es": "Por debajo de {valor}: el valor de venta del producto.",
+    "en": "Below {valor}: the product's sale price."
+  },
+  "de6e26a917": {
+    "es": "A partir de {from}: {unitPrice} por unidad de venta.",
+    "en": "From {from}: {unitPrice} per sale unit."
+  },
+  "187ae90084": {
+    "es": "La pieza tiene la medida del papel, como en la impresión A4 o A3.",
+    "en": "The piece is the size of the paper stock, as in A4 or A3 printing."
+  },
+  "5281f0142a": {
+    "es": "Impresión personalizada",
+    "en": "Custom-size print"
+  },
+  "2a9e73714f": {
+    "es": "La pieza tiene otra medida, como la tarjeta de presentación o el volante.",
+    "en": "The piece has another size, such as a business card or a flyer."
+  },
+  "c1d465730f": {
+    "es": "Tamaño de la pieza",
+    "en": "Piece size"
+  },
+  "10e973ac86": {
+    "es": "Elija Hoja entera cuando la pieza es el propio papel, como en la impresión A4 o A3.",
+    "en": "Choose Whole sheet when the piece is the paper stock itself, as in A4 or A3 printing."
+  },
+  "f04529403b": {
+    "es": "Elija Impresión personalizada cuando la pieza tiene otra medida e informe el ancho y el alto de la pieza terminada, después del corte.",
+    "en": "Choose Custom-size print when the piece has another size, and enter the width and height of the finished piece, after trimming."
+  },
+  "01cdcc1869": {
+    "es": "Si el tamaño cambia en cada pedido, deje la medida en blanco: el vendedor la informa en la cotización.",
+    "en": "If the size changes with each order, leave the size blank: the salesperson enters it in the quote."
+  },
+  "24b30e85d8": {
+    "es": "Ej.: 90",
+    "en": "E.g. 90"
+  },
+  "24301b8d10": {
+    "es": "Ej.: 50",
+    "en": "E.g. 50"
+  },
+  "463c183281": {
+    "es": "La pieza tiene siempre esta medida. La cotización no pide ancho ni alto.",
+    "en": "The piece always has this size. The quote does not ask for width or height."
+  },
+  "affc7c4352": {
+    "es": "En blanco, el tamaño cambia en cada pedido: el vendedor informa el ancho y el alto en la cotización.",
+    "en": "Left blank, the size changes with each order: the salesperson enters the width and height in the quote."
+  },
+  "430469732c": {
+    "es": "Tamaño",
+    "en": "Size"
+  },
+  "43ba1dc2b3": {
+    "es": "Del papel",
+    "en": "From the paper stock"
+  },
+  "ae6a1b46df": {
+    "es": "Ver tabla de precios",
+    "en": "View price table"
+  },
+  "c077910943": {
+    "es": "Tabla de precios",
+    "en": "Price table"
+  },
+  "a756b45c9d": {
+    "es": "{productName}: el precio de venta de cada papel y color. El lápiz de la línea abre el precio por cantidad de ese papel.",
+    "en": "{productName}: the sale price of each paper stock and color. The pencil on the row opens the quantity pricing for that paper stock."
+  },
+  "bc29f133ac": {
+    "es": "Marque los papeles de este producto en su registro, en Papeles y colores, o agréguelos en la etapa de impresión, en Agregar › Material. La tabla aparece aquí.",
+    "en": "Tick this product's paper stocks in its record, under Papers and colors, or add them in the printing step, under Add › Material. The table shows up here."
+  },
+  "0e24cb909a": {
+    "es": "Costo {unitCost} · Sugerido {suggested}",
+    "en": "Cost {unitCost} · Suggested {suggested}"
+  },
+  "7f83ead808": {
+    "es": "No fue posible abrir el complemento.",
+    "en": "Could not open the add-on."
+  },
+  "d15f6f84b9": {
+    "es": "Guarde el producto para agregar sus complementos: acabados, servicios adicionales o gastos cobrados aparte.",
+    "en": "Save the product to add its add-ons: finishing, extra services or expenses charged separately."
+  },
+  "c793741bb9": {
+    "es": "Metro cuadrado (m²)",
+    "en": "Square meter (m²)"
+  },
+  "c1ca887e5d": {
+    "es": "Metro lineal (m)",
+    "en": "Linear meter (m)"
+  },
+  "8dfbd14a19": {
+    "es": "Dé un nombre al complemento.",
+    "en": "Give the add-on a name."
+  },
+  "799cab885b": {
+    "es": "Elija el sector del complemento.",
+    "en": "Choose the add-on's department."
+  },
+  "0352e06a6f": {
+    "es": "Informe el precio de venta del complemento.",
+    "en": "Enter the add-on's sale price."
+  },
+  "6bbc394f1a": {
+    "es": "Complemento actualizado",
+    "en": "Add-on updated"
+  },
+  "6c15a936b5": {
+    "es": "Lo que se puede agregar a este producto después de incluido en el pedido: un acabado, un servicio adicional, un gasto cobrado aparte.",
+    "en": "What can be added to this product after it is entered in the order: a finishing, an extra service, an expense charged separately."
+  },
+  "f6c0485a0e": {
+    "es": "Cree el complemento aquí o agregue uno que ya existe. El mismo complemento sirve a varios productos, y su precio es uno solo.",
+    "en": "Create the add-on here or add an existing one. The same add-on serves several products, and it has a single price."
+  },
+  "5a63f594c8": {
+    "es": "En el pedido, al concluir el ítem, el vendedor marca los complementos que quiere.",
+    "en": "In the order, when the item is finished, the salesperson ticks the add-ons wanted."
+  },
+  "cf6de7c913": {
+    "es": "· con precio por cantidad",
+    "en": "· quantity pricing set"
+  },
+  "4f0a4e0d75": {
+    "es": "· en {usedIn} productos",
+    "en": "· in {usedIn} products"
+  },
+  "5000985152": {
+    "es": "Elija los complementos ya registrados",
+    "en": "Choose existing add-ons"
+  },
+  "dd2f86bd46": {
+    "es": "Nuevo complemento",
+    "en": "New add-on"
+  },
+  "3c0036cbae": {
+    "es": "Editar complemento",
+    "en": "Edit add-on"
+  },
+  "caf603f1c7": {
+    "es": "El cambio vale para todos los productos que ofrecen este complemento.",
+    "en": "The change applies to every product that offers this add-on."
+  },
+  "723e308f15": {
+    "es": "Queda guardado para agregarlo también en otros productos.",
+    "en": "It is saved so you can add it to other products too."
+  },
+  "b51e97c5e7": {
+    "es": "Ej.: Laminado mate, Ojales, Peaje",
+    "en": "E.g. Matte lamination, Eyelets, Toll"
+  },
+  "3869eaf297": {
+    "es": "Cómo se cobra",
+    "en": "How it is charged"
+  },
+  "c9f29fbc03": {
+    "es": "Precio de venta por {unitKind}",
+    "en": "Sale price per {unitKind}"
+  },
+  "fb07cceb86": {
+    "es": "Usar la medida y la cantidad del ítem",
+    "en": "Use the item's size and quantity"
+  },
+  "bc13608637": {
+    "es": "Medida y cantidad del ítem",
+    "en": "Item size and quantity"
+  },
+  "3c865eaf39": {
+    "es": "Activado, el complemento entra con la misma medida y la misma cantidad del ítem al que se agregó.",
+    "en": "When on, the add-on takes the same size and quantity as the item it was added to."
+  },
+  "a1dba7fde9": {
+    "es": "Desactívelo cuando el vendedor informa la cantidad en el pedido, como en un peaje o una diaria.",
+    "en": "Turn it off when the salesperson enters the quantity in the order, as with a toll or a daily rate."
+  },
+  "e15c25d2be": {
+    "es": "Guardar complemento",
+    "en": "Save add-on"
+  },
+  "6b1b48a2c5": {
+    "es": "Crear complemento",
+    "en": "Create add-on"
+  },
+  "5831d9104f": {
+    "es": "No pasa por producción",
+    "en": "Does not go to production"
+  },
+  "25dcd25a21": {
+    "es": "Etapa de producción",
+    "en": "Production step"
+  },
+  "d50db8a44b": {
+    "es": "Elija el sector que hace este complemento. En el pedido aprobado, entra en la producción de ese sector.",
+    "en": "Choose the department that does this add-on. In the approved order, it goes into that department's production."
+  },
+  "dca0f78bcf": {
+    "es": "Elija No pasa por producción cuando es solo un cobro, como un peaje o un hospedaje.",
+    "en": "Choose Does not go to production when it is only a charge, such as a toll or lodging."
+  },
+  "85b06ca406": {
+    "es": "Complementos: {valor}",
+    "en": "Add-ons: {valor}"
+  },
+  "b6702e6919": {
+    "es": "{name}: {message}",
+    "en": "{name}: {message}"
+  },
+  "b53630be9e": {
+    "es": "Marque lo que quiere agregar a {itemName}. El valor se suma al ítem.",
+    "en": "Tick what to add to {itemName}. The amount is added to the item."
+  },
+  "137548a93b": {
+    "es": "Cantidad informada aquí",
+    "en": "Quantity entered here"
+  },
+  "c35c48241e": {
+    "es": "Cantidad ({complement})",
+    "en": "Quantity ({complement})"
+  },
+  "1e5a947265": {
+    "es": "Complementos marcados: {total}",
+    "en": "Ticked add-ons: {total}"
+  },
+  "d3de714289": {
+    "es": "Papeles: {valor}",
+    "en": "Paper stocks: {valor}"
+  },
+  "010e4f0896": {
+    "es": "Abrir tabla de precios",
+    "en": "Open price table"
+  },
+  "720902c970": {
+    "es": "Guarde el producto para completar los precios.",
+    "en": "Save the product to fill in the prices."
+  },
+  "429d877e22": {
+    "es": "El precio de venta de cada papel y color. Los precios se guardan cuando guarde el producto.",
+    "en": "The sale price of each paper stock and color. Prices are saved when you save the product."
+  },
+  "b962251d18": {
+    "es": "Informe la medida con la que este producto suele venderse: el tiempo, el ancho y el alto, el largo, el peso, según la unidad comercial.",
+    "en": "Enter the size this product is usually sold in: the time, the width and height, the length, the weight, according to the sale unit."
+  },
+  "27bb8246c2": {
+    "es": "La cotización ya abre con esa medida, y el vendedor la cambia cuando el pedido sea diferente.",
+    "en": "The quote opens with that size, and the salesperson changes it when the order is different."
+  },
+  "9bebf2e747": {
+    "es": "El valor al lado sirve para verificar el precio del producto en esa medida.",
+    "en": "The amount beside it lets you check the product's price at that size."
+  },
+  "ffda39c1ca": {
+    "es": "Tabular valores",
+    "en": "Set price table"
+  },
+  "a664b419de": {
+    "es": "Papel y colores",
+    "en": "Paper and colors"
+  },
+  "456ddcf7b5": {
+    "es": "Precio único",
+    "en": "Single price"
+  },
+  "ec026182db": {
+    "es": "Impreso en hoja: el producto recibe formato, papel, colores y la tabla de precios.",
+    "en": "Sheet-printed: the product gets format, paper stock, colors and the price table."
+  },
+  "c8bc202d3d": {
+    "es": "El producto de un solo valor, sin papel.",
+    "en": "The single-price product, with no paper stock."
+  },
+  "b3ab574042": {
+    "es": "Un valor por unidad, m², metro u hora. Para servicio y producto sin papel.",
+    "en": "One price per unit, m², meter or hour. For services and products with no paper stock."
+  },
+  "3fc884036d": {
+    "es": "Formato, papel y colores, con la tabla de precios de cada combinación.",
+    "en": "Format, paper stock and colors, with the price table for each combination."
+  },
+  "6698ec23f1": {
+    "es": "Formato, papel y colores, con la tabla de precios y el costo por la impresora.",
+    "en": "Format, paper stock and colors, with the price table and the cost from the printer."
+  },
+  "3dadb45099": {
+    "es": "Elija cómo se vende este producto: el registro abre solo los campos del tipo. Precio único es un solo valor, por unidad, m², metro u hora. Papel y colores pide formato, papel y colores, y el precio viene de la tabla. El Alquiler pide los días del período; el Tercerizado pide proveedor y costo.",
+    "en": "Choose how this product is sold: the record opens only the fields for that type. Single price is one price, per unit, m², meter or hour. Paper and colors asks for format, paper stock and colors, and the price comes from the table. Rental asks for the days in the period; Outsourced asks for supplier and cost."
+  },
+  "39fd67a6f8": {
+    "es": "Cada tipo tiene su estructura: el registro abre solo sus campos. El Alquiler pide los días del período; el Tercerizado pide proveedor y costo. La mayoría de los productos de comunicación visual es Estándar.",
+    "en": "Each type has its own structure: the record opens only its fields. Rental asks for the days in the period; Outsourced asks for supplier and cost. Most visual communication products are Standard."
+  },
+  "57239d3c75": {
+    "es": "Impresión en hoja: tarjeta de visita, volante, impresión A4. Habilita el registro de Papeles y el tipo Papel y colores en el producto, con papel, sangrado, hojas de ajuste y el conteo de hojas.",
+    "en": "Sheet printing: business cards, flyers, A4 prints. Unlocks the Paper stock register and the Paper and colors type on the product, with paper stock, bleed, make-ready sheets and the sheet count."
+  },
+  "4f83eede01": {
+    "es": "Marque al menos un papel y un color en Papeles y colores antes de guardar.",
+    "en": "Select at least one paper stock and one color under Paper and colors before saving."
+  },
+  "baee4b574c": {
+    "es": "Impresión en hoja: tarjeta de visita, volante, impresión A4. Habilita el registro de Papeles y el tipo Producto de imprenta, con papel, sangrado, hojas de ajuste y el conteo de hojas.",
+    "en": "Sheet printing: business cards, flyers, A4 prints. Unlocks the Paper stock register and the Print product type, with paper stock, bleed, make-ready sheets and the sheet count."
+  },
+  "43714feaaa": {
+    "es": "Producto de imprenta",
+    "en": "Print product"
+  },
+  "d5efeba27b": {
+    "es": "Elija cómo se vende este producto: el registro abre solo los campos del tipo. El Estándar tiene un solo valor, por unidad, m², metro u hora. El Producto de imprenta pide formato, papel y colores, y el precio viene de la tabla. El Alquiler pide los días del período; el Tercerizado pide proveedor y costo.",
+    "en": "Choose how this product is sold: the record opens only the fields for that type. Standard has one price, per unit, m², meter or hour. Print product asks for format, paper stock and colors, and the price comes from the table. Rental asks for the days in the period; Outsourced asks for supplier and cost."
+  },
+  "d290100bbc": {
+    "es": "{name} · {sector} {valor}{valor2}",
+    "en": "{name} · {sector} {valor}{valor2}"
+  },
+  "24d6c318ec": {
+    "es": "{name} quedó dos veces en el ítem. Quite la línea anterior.",
+    "en": "{name} is on the item twice. Remove the old line."
+  },
+  "5fd7876f82": {
+    "es": "{name} actualizado",
+    "en": "{name} updated"
+  },
+  "251d972e80": {
+    "es": "Cambie la cantidad de este complemento. El valor del ítem se recalcula.",
+    "en": "Change the quantity of this add-on. The item total is recalculated."
+  },
+  "55e83fed14": {
+    "es": "Cambiar la cantidad de {name}",
+    "en": "Change the quantity of {name}"
+  },
+  "c66dd92d80": {
+    "es": "Informar el área útil",
+    "en": "Enter the printable area"
+  },
+  "aea5246384": {
+    "es": "La hoja entera. Active si la impresora deja un borde sin imprimir.",
+    "en": "The whole sheet. Turn on if the printer leaves an unprinted border."
+  },
+  "fb8cb8cd97": {
+    "es": "La parte de la hoja que la impresora realmente imprime. Active si deja un borde sin imprimir; desactivado, vale la hoja entera.",
+    "en": "The part of the sheet the printer actually prints. Turn on if it leaves an unprinted border; when off, the whole sheet is used."
+  },
+  "df8661cfd1": {
+    "es": "Configurar precio por cantidad",
+    "en": "Set up quantity pricing"
+  },
+  "ffd3049c86": {
+    "es": "Variantes, precio por cantidad, cantidad mínima e impresión en hoja.",
+    "en": "Variants, quantity pricing, minimum quantity and sheet printing."
+  },
+  "43c7b027fb": {
+    "es": "Variantes, precio por cantidad y cantidad mínima.",
+    "en": "Variants, quantity pricing and minimum quantity."
+  },
+  "04040579bd": {
+    "es": "El asistente de IA no está disponible en este momento",
+    "en": "The AI assistant is unavailable right now"
+  },
+  "60cf94a126": {
+    "es": "Tabla de precios guardada",
+    "en": "Price table saved"
   }
 }

@@ -90,6 +90,7 @@ import {
   type LineValues,
 } from './AssemblyDialogs'
 import { PriceTiersCard } from './PriceTiersCard'
+import { PrintVariationsCard } from './PrintVariationsCard'
 import { NextStepDialog, LinkStageDialog } from './NextStepDialog'
 import {
   FlowCanvas,
@@ -153,7 +154,7 @@ import {
 } from '@/actions/assembly'
 
 // Actions (cadastro)
-import { getItemOld } from '@/actions/_cruds'
+import { getItem, getItemOld } from '@/actions/_cruds'
 import { convertRawToUnitCost } from '@/components/common/form/global-inputs/products/UnitCostInput'
 
 // Hooks / Store / Consts
@@ -504,13 +505,22 @@ function LineMark({ Icon, text }: { Icon: typeof IconPinned; text: string }) {
   )
 }
 
+// A linha de papel da etapa (20/12/2026): o material que escolhe a folha
+const paperLineOf = (block: ComputedBlock) =>
+  block.lines.find(
+    (line) => line.kind === 'MATERIAL' && line.formula === 'SHEET_YIELD',
+  )
+
 function AssemblyEditorBody({
   productId,
   embedded = false,
   topbar,
   variantTabs,
   topbarExtra,
+  printProduct = false,
 }: EditorProps & {
+  // O produto do tipo Gráfica (19/12/2026): só ele tem impressão
+  printProduct?: boolean
   // As abas de variação e o botão "+ Variação", desenhados pelo invólucro
   variantTabs?: ReactNode
   topbarExtra?: ReactNode
@@ -653,8 +663,20 @@ function AssemblyEditorBody({
     }
   }, [assembly, measure])
 
-  const refresh = () =>
-    queryClient.invalidateQueries({ queryKey: ['assembly', productId] })
+  const refresh = () => {
+    // A tabela de papel e cores acompanha as linhas da composição
+    // (20/12/2026): o quadro relê os papéis e as combinações
+    for (const key of [
+      'product-digital-print',
+      'product-variations',
+      'product-variants',
+      'price-table',
+      'price-grid',
+    ]) {
+      queryClient.invalidateQueries({ queryKey: [key, productId] })
+    }
+    return queryClient.invalidateQueries({ queryKey: ['assembly', productId] })
+  }
 
   // Toda gravação passa por aqui: toast de erro ou atualização da tela
   const run = async (
@@ -814,6 +836,17 @@ function AssemblyEditorBody({
   // Com mais de uma cobrança (Adesivo por m² e Instalação por hora), cada
   // etapa diz qual delas a paga, e o custo e o sugerido são de cada linha.
   // A variação segue com o preço único dela
+  // Impresso da gráfica rápida (18/12/2026): a medida vem do cadastro e a
+  // quantidade parte de 1, então a simulação por medida sai da tela. O custo
+  // de cada combinação em cada quantidade está na tabela de valores
+  const isPrint =
+    printProduct ||
+    assembly.blocks.some((block) =>
+      block.lines.some(
+        (line) =>
+          line.formula === 'PRINT_COLOR' || line.formula === 'PRINT_BLACK',
+      ),
+    )
   const manyCharges = !inVariation && assembly.charges.length > 1
   // O preço do produto na medida simulada é a soma do que cada linha cobra
   const chargesPrice = assembly.charges.reduce(
@@ -2051,7 +2084,9 @@ function AssemblyEditorBody({
         >
           <TabsList>
             <TabsTrigger value="composition">Composição</TabsTrigger>
-            <TabsTrigger value="simulation">Simulação</TabsTrigger>
+            {!isPrint && (
+              <TabsTrigger value="simulation">Simulação</TabsTrigger>
+            )}
             <TabsTrigger value="sale">Dados de venda</TabsTrigger>
             <TabsTrigger value="description">Descritivo técnico</TabsTrigger>
           </TabsList>
@@ -2427,6 +2462,7 @@ function AssemblyEditorBody({
               <div className="mt-5 border-t border-gray-100 pt-5">
                 <ProductFields
                   bare
+                  print={isPrint}
                   productId={productId}
                   fields={assembly.fields}
                 />
@@ -2440,7 +2476,7 @@ function AssemblyEditorBody({
           composição tem etapa com custo, custo, preço, sugerido e margem
           nessa medida. O mesmo desenho da Simulação do processo. A medida
           padrão do produto só muda pelo "Salvar como padrão" */}
-      {(embedded || pageTab === 'simulation') && (
+      {!isPrint && (embedded || pageTab === 'simulation') && (
         <SimulationCard
           className={cn(embedded && 'order-first')}
           idPrefix="measure"
@@ -2674,6 +2710,7 @@ function AssemblyEditorBody({
               <div className="border-b border-gray-100 pb-5">
                 <ProductFields
                   bare
+                  print={isPrint}
                   productId={productId}
                   fields={assembly.fields}
                 />
@@ -3140,6 +3177,22 @@ function AssemblyEditorBody({
       <NewLineDialog
         block={dialog?.kind === 'newLine' ? dialog.block : undefined}
         initialKind={dialog?.kind === 'newLine' ? dialog.lineKind : undefined}
+        allowPrint={isPrint}
+        paperFirst={
+          isPrint &&
+          dialog?.kind === 'newLine' &&
+          !paperLineOf(dialog.block) &&
+          dialog.block.lines.some((line) =>
+            ['PRINT_COLOR', 'PRINT_BLACK'].includes(line.formula),
+          )
+        }
+        takenIds={
+          dialog?.kind === 'newLine'
+            ? (paperLineOf(dialog.block)?.options ?? []).map(
+                (option) => option.resourceId || option.id,
+              )
+            : []
+        }
         resources={resources?.resources || []}
         fields={assembly.fields}
         formulas={assembly.formulas}
@@ -3151,9 +3204,32 @@ function AssemblyEditorBody({
           if (dialog?.kind !== 'newLine') return
           const target = dialog.block
           setDialog(null)
+          // Os papéis a mais entram na linha de papel que a etapa já tem
+          const paper =
+            values.formula === 'SHEET_YIELD' ? paperLineOf(target) : undefined
+          if (paper && paper.mode === 'CHOOSE') {
+            run(
+              (async () => {
+                for (const resourceId of values.optionIds) {
+                  const res = await addLineOption({
+                    productId,
+                    blockId: target.id,
+                    lineId: paper.id,
+                    resourceId,
+                  })
+                  if (!res.success) return res
+                }
+                return { success: true, message: '' }
+              })(),
+              'Papéis acrescentados à etapa',
+            )
+            return
+          }
           run(
             addAssemblyLine({ productId, blockId: target.id, values }),
-            'Recurso acrescentado à etapa',
+            values.formula === 'SHEET_YIELD'
+              ? 'Papéis acrescentados à etapa'
+              : 'Recurso acrescentado à etapa',
           )
         }}
       />
@@ -3322,20 +3398,41 @@ export function AssemblyEditor(props: EditorProps) {
     </button>
   )
 
-  const addButton = canEdit ? (
-    <Button
-      type="button"
-      size="md"
-      variant="neutralOutline"
-      LeftIcon={IconPlus}
-      onClick={() => {
-        setVariantName('')
-        setVariantDialog({ kind: 'new' })
-      }}
-    >
-      Variação
-    </Button>
-  ) : null
+  // No impresso da gráfica rápida as variações são as combinações de papel e
+  // cores, que não têm composição própria (18/12/2026): o botão de criar uma
+  // variação com cópia da composição só confundiria. Quem já tem alguma
+  // continua vendo
+  const { data: printerOffer } = useQuery({
+    queryKey: ['product-digital-print', productId],
+    queryFn: async () => {
+      const res = await getItem({
+        route: `/product/${productId}/digital-print`,
+      })
+      return res.success
+        ? (res.data as { hasPrintLine?: boolean; printProduct?: boolean })
+        : null
+    },
+  })
+  // O tipo Gráfica é o impresso, mesmo antes de escolher a impressora
+  const printedProduct =
+    (!!printerOffer?.hasPrintLine || !!printerOffer?.printProduct) &&
+    variants.length === 0
+
+  const addButton =
+    canEdit && !printedProduct ? (
+      <Button
+        type="button"
+        size="md"
+        variant="neutralOutline"
+        LeftIcon={IconPlus}
+        onClick={() => {
+          setVariantName('')
+          setVariantDialog({ kind: 'new' })
+        }}
+      >
+        Variação
+      </Button>
+    ) : null
 
   // Sem variação, não há abas: a tela fica como sempre foi
   const tabs =
@@ -3384,7 +3481,24 @@ export function AssemblyEditor(props: EditorProps) {
         key={activeId}
         {...props}
         productId={activeId}
-        variantTabs={tabs}
+        printProduct={!!printerOffer?.printProduct}
+        variantTabs={
+          <>
+            {tabs}
+            {/* Gráfica rápida no PRO (18/12/2026): papéis, cores e a tabela
+                de valores, na composição padrão */}
+            {activeId === productId && (
+              <PrintVariationsCard
+                productId={productId}
+                onChanged={() =>
+                  queryClient.invalidateQueries({
+                    queryKey: ['assembly', productId],
+                  })
+                }
+              />
+            )}
+          </>
+        }
         topbarExtra={addButton}
       />
       <Dialog

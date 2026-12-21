@@ -49,7 +49,8 @@ export function AiQuotationDraftButton({
 }) {
   const router = useRouter()
   const queryClient = useQueryClient()
-  const { visible, exceeded, access, setQuotaExceeded, refetch } = useAiAccess()
+  const { visible, exceeded, unavailable, access, setQuotaExceeded, refetch } =
+    useAiAccess()
   const [open, setOpen] = useState(false)
   const [text, setText] = useState('')
   const [loading, setLoading] = useState(false)
@@ -84,6 +85,12 @@ export function AiQuotationDraftButton({
         type="button"
         variant="neutralOutline"
         LeftIcon={IconSparkles}
+        disabled={unavailable}
+        title={
+          unavailable
+            ? 'O assistente de IA está indisponível no momento'
+            : undefined
+        }
         onClick={() => setOpen(true)}
       >
         Montar com IA

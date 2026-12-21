@@ -29,6 +29,34 @@ export const PRINT_COLORS: { value: string; label: string }[] = [
   { value: '1x1', label: '1x1 · preto frente e verso' },
 ]
 
+// O formato na ordem do pedido (Maicol, 20/12/2026): formato, papel, cores
+const FORMAT_ORDER = ['A4', 'A3', 'SRA3', 'A3_PLUS', 'CUSTOM']
+const FORMAT_LABEL: { [key: string]: string } = {
+  A4: 'A4',
+  A3: 'A3',
+  SRA3: 'Super A3',
+  A3_PLUS: 'A3+',
+  CUSTOM: 'Outro tamanho',
+}
+const formatOf = (paper?: { sheetFormat?: string | null } | null) =>
+  paper?.sheetFormat || 'CUSTOM'
+
+/**
+ * O nome do papel sem o formato no fim ("Couché 115 g · A4" vira "Couché
+ * 115 g"), quando o formato já foi escolhido na caixa ao lado.
+ */
+export const paperNameWithoutFormat = (name: string, format: string) => {
+  const endings = [FORMAT_LABEL[format], format === 'SRA3' ? 'SRA3' : null]
+  for (const ending of endings) {
+    if (!ending) continue
+    const cut = name.match(
+      new RegExp(`^(.+?)\\s*[·\\-–|/]?\\s*${ending.replace('+', '\\+')}$`, 'i'),
+    )
+    if (cut && cut[1].trim()) return cut[1].trim()
+  }
+  return name
+}
+
 export const printColorsLabel = (value?: string | null) =>
   PRINT_COLORS.find((item) => item.value === value)?.label ?? value ?? ''
 
@@ -49,29 +77,56 @@ interface Props {
   variations: ProductVariationItem[]
   variationId: string | null
   onChoose: (variationId: string) => void
+  // A escolha ficou incompleta (trocou o formato ou o papel): o item não
+  // pode continuar com o preço da combinação anterior
+  onClear?: () => void
 }
 
 export function PaperColorsPicker({
   variations,
   variationId,
   onChoose,
+  onClear,
 }: Props) {
   const chosen = variations.find((item) => item.id === variationId)
   const [paperId, setPaperId] = useState<string | undefined>(chosen?.paper?.id)
   const [colors, setColors] = useState<string | undefined>(
     chosen?.colors ?? undefined,
   )
+  // O formato só é perguntado quando o produto vende em mais de um
+  const formats = FORMAT_ORDER.filter((item) =>
+    variations.some((variation) => formatOf(variation.paper) === item),
+  )
+  const askFormat = formats.length > 1
+  const [format, setFormat] = useState<string | undefined>(
+    chosen ? formatOf(chosen.paper) : undefined,
+  )
 
   // O item reaberto ou zerado volta ao que a variação escolhida diz
   useEffect(() => {
-    setPaperId(chosen?.paper?.id)
-    setColors(chosen?.colors ?? undefined)
+    // Sem variação escolhida, o que a pessoa já marcou continua na tela
+    if (!chosen) return
+    setPaperId(chosen.paper?.id)
+    setColors(chosen.colors ?? undefined)
+    setFormat(formatOf(chosen.paper))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variationId])
 
+  const activeFormat = askFormat ? format : formats[0]
+  // Os papéis do formato escolhido, sem repetir o formato no nome
   const papers = Array.from(
     new Map(
-      variations.map((item) => [item.paper!.id, item.paper!.name] as const),
+      variations
+        .filter((item) => !askFormat || formatOf(item.paper) === activeFormat)
+        .map(
+          (item) =>
+            [
+              item.paper!.id,
+              askFormat && activeFormat
+                ? paperNameWithoutFormat(item.paper!.name, activeFormat)
+                : item.paper!.name,
+            ] as const,
+        ),
     ).entries(),
   )
   // As cores que o papel escolhido tem; sem papel, todas as do produto
@@ -87,10 +142,63 @@ export function PaperColorsPicker({
       (item) => item.paper?.id === nextPaper && item.colors === nextColors,
     )
     if (match) onChoose(match.id)
+    else onClear?.()
   }
 
   return (
-    <div className="grid w-full gap-4 sm:grid-cols-2">
+    <div
+      className={
+        askFormat
+          ? 'grid w-full gap-4 sm:grid-cols-3'
+          : 'grid w-full gap-4 sm:grid-cols-2'
+      }
+    >
+      {askFormat && (
+        <div className="space-y-1.5">
+          <label
+            htmlFor="item-format"
+            className="text-sm font-medium text-gray-700"
+          >
+            Formato
+          </label>
+          <Select
+            value={format ?? ''}
+            onValueChange={(value) => {
+              setFormat(value)
+              // O papel de outro formato sai da escolha; com um papel só no
+              // formato, ele já entra
+              const inFormat = Array.from(
+                new Set(
+                  variations
+                    .filter((item) => formatOf(item.paper) === value)
+                    .map((item) => item.paper!.id),
+                ),
+              )
+              const nextPaper = inFormat.length === 1 ? inFormat[0] : undefined
+              setPaperId(nextPaper)
+              const keeps =
+                !!nextPaper &&
+                variations.some(
+                  (item) =>
+                    item.paper?.id === nextPaper && item.colors === colors,
+                )
+              if (!keeps) setColors(undefined)
+              resolve(nextPaper, keeps ? colors : undefined)
+            }}
+          >
+            <SelectTrigger id="item-format">
+              <SelectValue placeholder="Escolha o formato" />
+            </SelectTrigger>
+            <SelectContent>
+              {formats.map((item) => (
+                <SelectItem key={item} value={item}>
+                  {FORMAT_LABEL[item]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
       <div className="space-y-1.5">
         <label
           htmlFor="item-paper"
@@ -99,7 +207,7 @@ export function PaperColorsPicker({
           Papel
         </label>
         <Select
-          value={paperId}
+          value={paperId ?? ''}
           onValueChange={(value) => {
             setPaperId(value)
             // As cores que o papel novo não tem saem da escolha
@@ -116,7 +224,7 @@ export function PaperColorsPicker({
             resolve(value, nextColors)
           }}
         >
-          <SelectTrigger id="item-paper">
+          <SelectTrigger id="item-paper" disabled={askFormat && !format}>
             <SelectValue placeholder="Escolha o papel" />
           </SelectTrigger>
           <SelectContent>
@@ -136,7 +244,7 @@ export function PaperColorsPicker({
           Cores
         </label>
         <Select
-          value={colors}
+          value={colors ?? ''}
           onValueChange={(value) => {
             setColors(value)
             resolve(paperId, value)
@@ -155,8 +263,16 @@ export function PaperColorsPicker({
         </Select>
       </div>
       {!variationId && (
-        <p className="text-xs text-gray sm:col-span-2">
-          Escolha o papel e as cores para o preço e o nome do item.
+        <p
+          className={
+            askFormat
+              ? 'text-xs text-gray sm:col-span-3'
+              : 'text-xs text-gray sm:col-span-2'
+          }
+        >
+          {askFormat
+            ? 'Escolha o formato, o papel e as cores para o preço e o nome do item.'
+            : 'Escolha o papel e as cores para o preço e o nome do item.'}
         </p>
       )}
     </div>

@@ -351,7 +351,9 @@ export function GeneralInfoTab({ type, context = 'client', lookupRef }: Props) {
         )}
         <FormInput
           name="general.name"
-          labelSuffix={mark}
+          // O nome é o que impede salvar: leva o asterisco do obrigatório,
+          // no lugar da marca do regularizado (18/12/2026)
+          requiredMark
           label={type === 'PERSON' ? 'Nome' : 'Nome fantasia'}
           placeholder="Digite aqui"
           className="col-span-2"

@@ -460,6 +460,14 @@ function TimePrecisionPicker({
   )
 }
 
+// Os tipos de material, com os nomes da lista de Materiais
+const MATERIAL_TYPES: { value: string; label: string }[] = [
+  { value: 'papel', label: 'Papéis' },
+  { value: 'chapa', label: 'Chapas e bobinas' },
+  { value: 'perfil', label: 'Perfis e barras' },
+  { value: 'outros', label: 'Outros' },
+]
+
 const emptyLine = (kind: ResourceKind): NewLineValues => ({
   name: '',
   kind,
@@ -585,11 +593,22 @@ export function NewLineDialog({
   testVars = {},
   onCreateFormula,
   initialKind = 'LABOR',
+  allowPrint = true,
+  paperFirst = false,
+  takenIds = [],
   onOpenChange,
   onSave,
 }: {
   block?: ComputedBlock
   resources: AssemblyResource[]
+  // O produto do tipo Gráfica acrescenta os papéis pelo Material (Maicol,
+  // 20/12/2026): com a impressora na etapa e sem papel, a lista já abre nos
+  // papéis. Os que a etapa já tem não aparecem de novo
+  paperFirst?: boolean
+  takenIds?: string[]
+  // Só o produto do tipo Gráfica tem impressão (19/12/2026); no processo,
+  // que serve a vários produtos, o tipo de cálculo continua à vista
+  allowPrint?: boolean
   // Os campos do orçamento do produto, para a fórmula que lê um campo
   fields?: QuoteField[]
   // As fórmulas escritas no produto (IP-2) e como criar uma nova daqui
@@ -605,6 +624,7 @@ export function NewLineDialog({
 }) {
   const [search, setSearch] = useState('')
   const [unitFilter, setUnitFilter] = useState('')
+  const [typeFilter, setTypeFilter] = useState('')
   const [formulaOpen, setFormulaOpen] = useState(false)
   const [values, setValues] = useState<NewLineValues>(emptyLine(initialKind))
   // O recurso que falta é cadastrado daqui, sem sair da composição
@@ -632,7 +652,9 @@ export function NewLineDialog({
       // não pode esconder a mão de obra na próxima
       setSearch('')
       setUnitFilter('')
+      setTypeFilter(paperFirst && initialKind === 'MATERIAL' ? 'papel' : '')
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [block, initialKind])
 
   const set = <K extends keyof NewLineValues>(
@@ -642,7 +664,7 @@ export function NewLineDialog({
 
   // A mão de obra do próprio setor aparece primeiro
   const available = resources
-    .filter((item) => item.kind === values.kind)
+    .filter((item) => item.kind === values.kind && !takenIds.includes(item.id))
     .sort((a, b) =>
       a.name.includes(block?.sector || '#')
         ? -1
@@ -660,9 +682,30 @@ export function NewLineDialog({
   )
   // Filtro só vale se a unidade existe nesta lista
   const activeUnit = units.includes(unitFilter) ? unitFilter : ''
+  // O tipo do material, como na lista de Materiais (20/12/2026): na gráfica
+  // é o papel; na comunicação visual, a chapa ou a lona; na serralheria, o
+  // perfil
+  const types = MATERIAL_TYPES.filter((type) =>
+    available.some((item) => item.materialType === type.value),
+  )
+  // No produto do tipo Gráfica não há "Todos": o papel entra sempre pelo
+  // tipo Papéis, que já grava a linha do jeito que a tabela precisa
+  const typeFallback = allowPrint
+    ? (types.find((type) => type.value !== 'papel') ?? types[0])?.value || ''
+    : ''
+  const activeType =
+    values.kind !== 'MATERIAL'
+      ? ''
+      : types.some((type) => type.value === typeFilter)
+        ? typeFilter
+        : typeFallback
+  // Papel no produto do tipo Gráfica: a pessoa só marca os papéis. O
+  // vendedor escolhe um na venda e a quantidade sai das folhas
+  const paperPick = allowPrint && activeType === 'papel'
   const visible = available.filter(
     (item) =>
       (!activeUnit || item.unit === activeUnit) &&
+      (!activeType || item.materialType === activeType) &&
       item.name.toLowerCase().includes(search.trim().toLowerCase()),
   )
   // Mão de obra é tempo: o consumo e o mínimo entram em h:mm, com o relógio,
@@ -679,7 +722,7 @@ export function NewLineDialog({
   // (a lona, a impressora) e a pessoa edita se quiser. Se ela já escreveu
   // um nome seu, a escolha não o apaga
   const toggle = (id: string) => {
-    if (values.mode === 'SINGLE') {
+    if (values.mode === 'SINGLE' && !paperPick) {
       const picked = available.find((item) => item.id === id)
       const previous = chosen[0]?.name || ''
       const keepsOwnName =
@@ -734,12 +777,13 @@ export function NewLineDialog({
   const finalName = values.name.trim() || singleName
   // A fórmula que lê um campo precisa saber qual
   const usesField = !list && formulaUsesField(values.formula)
-  const valid =
-    finalName &&
-    values.optionIds.length > 0 &&
-    !mixedUnits &&
-    (values.mode !== 'CHOOSE' || values.optionIds.length > 1) &&
-    (!usesField || !!values.fieldName?.trim())
+  const valid = paperPick
+    ? values.optionIds.length > 0
+    : finalName &&
+      values.optionIds.length > 0 &&
+      !mixedUnits &&
+      (values.mode !== 'CHOOSE' || values.optionIds.length > 1) &&
+      (!usesField || !!values.fieldName?.trim())
 
   return (
     <Dialog open={!!block} onOpenChange={onOpenChange}>
@@ -760,7 +804,7 @@ export function NewLineDialog({
         </DialogHeader>
         <DialogBody className="space-y-4">
           <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
-            <div className="flex flex-col">
+            <div className={paperPick ? 'hidden' : 'flex flex-col'}>
               <Label htmlFor="new-line-title" className="mb-2">
                 {values.mode === 'SINGLE'
                   ? 'Nome'
@@ -799,32 +843,72 @@ export function NewLineDialog({
             />
           </div>
 
-          <SelectBasic
-            name="new-line-mode"
-            label="Como funciona"
-            options={toOptions(lineModeObj)}
-            value={values.mode}
-            onChange={(value) =>
-              setValues((current) => ({
-                ...current,
-                mode: value as LineMode,
-                optionIds:
-                  value === 'SINGLE'
-                    ? current.optionIds.slice(0, 1)
-                    : current.optionIds,
-              }))
-            }
-          />
-          <p className="-mt-2 text-sm text-gray">
-            {values.mode === 'SINGLE'
-              ? 'Um recurso, sempre o mesmo: a impressora, a lona, a hora do setor.'
-              : values.mode === 'CHOOSE'
-                ? 'Um grupo com várias opções de mesma unidade, e o vendedor escolhe uma no orçamento: o grupo "Papel" com couché 150 g, couché 300 g e offset 90 g. Entra no custo só a escolhida.'
-                : 'O vendedor informa no orçamento quanto usou de cada item (o metalon de uma base de ACM).'}
-          </p>
+          {!paperPick && (
+            <>
+              <SelectBasic
+                name="new-line-mode"
+                label="Como funciona"
+                options={toOptions(lineModeObj)}
+                value={values.mode}
+                onChange={(value) =>
+                  setValues((current) => ({
+                    ...current,
+                    mode: value as LineMode,
+                    optionIds:
+                      value === 'SINGLE'
+                        ? current.optionIds.slice(0, 1)
+                        : current.optionIds,
+                  }))
+                }
+              />
+              <p className="-mt-2 text-sm text-gray">
+                {values.mode === 'SINGLE'
+                  ? 'Um recurso, sempre o mesmo: a impressora, a lona, a hora do setor.'
+                  : values.mode === 'CHOOSE'
+                    ? 'Um grupo com várias opções de mesma unidade, e o vendedor escolhe uma no orçamento: o grupo "Papel" com couché 150 g, couché 300 g e offset 90 g. Entra no custo só a escolhida.'
+                    : 'O vendedor informa no orçamento quanto usou de cada item (o metalon de uma base de ACM).'}
+              </p>
+            </>
+          )}
 
           <div className="space-y-2">
-            <Label>{values.mode === 'SINGLE' ? 'Recurso' : 'Recursos'}</Label>
+            <Label>
+              {paperPick
+                ? 'Papéis'
+                : values.mode === 'SINGLE'
+                  ? 'Recurso'
+                  : 'Recursos'}
+            </Label>
+            {types.length > 1 && values.kind === 'MATERIAL' && (
+              <div
+                role="group"
+                aria-label="Tipo de material"
+                className="flex flex-wrap items-center gap-1"
+              >
+                <span className="mr-1 text-sm text-gray-500">Tipo</span>
+                {[
+                  ...(allowPrint ? [] : [{ value: '', label: 'Todos' }]),
+                  ...types,
+                ].map((type) => (
+                  <Button
+                    key={type.value || 'all'}
+                    type="button"
+                    size="sm"
+                    variant={
+                      activeType === type.value ? 'default' : 'neutralOutline'
+                    }
+                    aria-pressed={activeType === type.value}
+                    onClick={() => {
+                      setTypeFilter(type.value)
+                      // A escolha de um tipo não vale para o outro
+                      set('optionIds', [])
+                    }}
+                  >
+                    {type.label}
+                  </Button>
+                ))}
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-2">
               <Input
                 aria-label="Buscar recurso"
@@ -886,7 +970,11 @@ export function NewLineDialog({
                   >
                     <span className="flex items-center gap-3">
                       <input
-                        type={values.mode === 'SINGLE' ? 'radio' : 'checkbox'}
+                        type={
+                          values.mode === 'SINGLE' && !paperPick
+                            ? 'radio'
+                            : 'checkbox'
+                        }
                         name="new-line-resource"
                         className="accent-brand-600"
                         checked={values.optionIds.includes(item.id)}
@@ -901,7 +989,7 @@ export function NewLineDialog({
                 <div className="space-y-2 p-2">
                   <p className="text-sm text-gray">
                     {available.length
-                      ? 'Nenhum recurso com essa busca. Limpe a busca ou o filtro de unidade.'
+                      ? 'Nenhum recurso com essa busca. Limpe a busca ou o filtro.'
                       : 'Nenhum recurso deste tipo na Base de custos.'}
                   </p>
                   {canRegister && (
@@ -936,7 +1024,13 @@ export function NewLineDialog({
             )}
           </div>
 
-          {!list && (
+          {paperPick && (
+            <p className="text-sm text-gray">
+              O vendedor escolhe um destes papéis na venda. Cada papel entra na
+              tabela de papel e cores deste produto.
+            </p>
+          )}
+          {!list && !paperPick && (
             <>
               {/* O campo do orçamento entra pelo nome no tipo de cálculo
                   ("Perímetro ÷ distância entre ilhoses") e, no fim, as
@@ -945,7 +1039,19 @@ export function NewLineDialog({
                 name="new-line-formula"
                 label="Tipo de cálculo"
                 options={[
-                  ...formulaOptionsFor(fields, formulas),
+                  // A impressão entra uma vez (18/12/2026): pela configuração
+                  // escolhida o servidor acerta cor ou preto e cria a outra
+                  ...formulaOptionsFor(fields, formulas)
+                    .filter(
+                      (option) =>
+                        option.value !== 'PRINT_BLACK' &&
+                        (allowPrint || option.value !== 'PRINT_COLOR'),
+                    )
+                    .map((option) =>
+                      option.value === 'PRINT_COLOR'
+                        ? { ...option, label: 'Prints da folha' }
+                        : option,
+                    ),
                   ...(onCreateFormula
                     ? [
                         {
@@ -1042,7 +1148,16 @@ export function NewLineDialog({
                 </div>
                 {!isTime && (
                   <div className="space-y-2">
-                    <Label htmlFor="new-line-loss">Perda (%)</Label>
+                    <div className="flex items-center gap-1.5">
+                      <Label htmlFor="new-line-loss">Perda (%)</Label>
+                      <InfoHint title="Perda">
+                        <p>
+                          Informe quanto do material se perde, em média, no
+                          corte e nas sobras.
+                        </p>
+                        <p>Comece com um número aproximado e ajuste depois.</p>
+                      </InfoHint>
+                    </div>
                     <Input
                       id="new-line-loss"
                       type="number"
@@ -1056,11 +1171,20 @@ export function NewLineDialog({
                   </div>
                 )}
                 <div className="space-y-2">
-                  <Label htmlFor="new-line-minimum">
-                    {isTime
-                      ? 'Tempo mínimo'
-                      : `Mínimo${unit && !hoursUnit ? ` (${unit})` : ''}`}
-                  </Label>
+                  <div className="flex items-center gap-1.5">
+                    <Label htmlFor="new-line-minimum">
+                      {isTime
+                        ? 'Tempo mínimo'
+                        : `Mínimo${unit && !hoursUnit ? ` (${unit})` : ''}`}
+                    </Label>
+                    <InfoHint title="Mínimo">
+                      <p>
+                        Informe o menor consumo ou tempo a considerar, para a
+                        peça pequena não sair com valor irreal.
+                      </p>
+                      <p>Se não quiser mínimo, deixe vazio.</p>
+                    </InfoHint>
+                  </div>
                   {timeField ? (
                     <DurationInput
                       unit={hoursUnit ? 'h' : 'min'}
@@ -1110,13 +1234,15 @@ export function NewLineDialog({
               )}
             </>
           )}
-          <OptionalFields
-            optional={values.optional}
-            optionalDefault={values.optionalDefault}
-            onChange={(next) =>
-              setValues((current) => ({ ...current, ...next }))
-            }
-          />
+          {!paperPick && (
+            <OptionalFields
+              optional={values.optional}
+              optionalDefault={values.optionalDefault}
+              onChange={(next) =>
+                setValues((current) => ({ ...current, ...next }))
+              }
+            />
+          )}
         </DialogBody>
         <DialogFooter>
           <Button
@@ -1129,9 +1255,23 @@ export function NewLineDialog({
           <Button
             type="button"
             disabled={!valid}
-            onClick={() => onSave({ ...values, name: finalName })}
+            onClick={() =>
+              onSave(
+                paperPick
+                  ? {
+                      ...emptyLine('MATERIAL'),
+                      name: 'Papel',
+                      mode: 'CHOOSE',
+                      formula: 'SHEET_YIELD',
+                      optionIds: values.optionIds,
+                    }
+                  : { ...values, name: finalName },
+              )
+            }
           >
-            Adicionar {resourceKindObj[values.kind].toLowerCase()}
+            {paperPick
+              ? 'Adicionar papéis'
+              : `Adicionar ${resourceKindObj[values.kind].toLowerCase()}`}
           </Button>
         </DialogFooter>
         {/* O cadastro do material abre por cima; salvo, ele volta escolhido */}
@@ -1471,9 +1611,17 @@ export function LineDialog({
                 </p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="line-sheet-margin">
-                      Margem da folha (mm)
-                    </Label>
+                    <div className="flex items-center gap-1.5">
+                      <Label htmlFor="line-sheet-margin">
+                        Margem da folha (mm)
+                      </Label>
+                      <InfoHint title="Margem da folha">
+                        <p>
+                          Informe a borda da folha que não é aproveitada, em
+                          cada lado.
+                        </p>
+                      </InfoHint>
+                    </div>
                     <Input
                       id="line-sheet-margin"
                       type="number"
@@ -1490,9 +1638,17 @@ export function LineDialog({
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="line-sheet-gap">
-                      Espaçamento entre peças (mm)
-                    </Label>
+                    <div className="flex items-center gap-1.5">
+                      <Label htmlFor="line-sheet-gap">
+                        Espaçamento entre peças (mm)
+                      </Label>
+                      <InfoHint title="Espaçamento entre peças">
+                        <p>
+                          Informe o vão deixado entre uma peça e outra na folha,
+                          para o corte.
+                        </p>
+                      </InfoHint>
+                    </div>
                     <Input
                       id="line-sheet-gap"
                       type="number"
@@ -1815,6 +1971,12 @@ export function RulesDialog({
           <SelectBasic
             name="rules-task-type"
             label="Tipo de tarefa na produção"
+            labelSuffix={
+              <InfoHint title="Tipo de tarefa na produção">
+                <p>Escolha o tipo de tarefa que esta etapa gera na produção.</p>
+                <p>Os tipos são cadastrados em Configurações › Produção.</p>
+              </InfoHint>
+            }
             options={taskTypes.options.map((item) => ({
               value: item,
               label: item,
@@ -1882,6 +2044,15 @@ export function RulesDialog({
             <SelectBasic
               name="rules-quantity"
               label="Quantidade"
+              labelSuffix={
+                <InfoHint title="Quantidade">
+                  <p>
+                    Escolha de onde vem a quantidade desta etapa no orçamento:
+                    sempre uma, a que o vendedor digitar ou quantas cabem na
+                    base.
+                  </p>
+                </InfoHint>
+              }
               options={toOptions(quantityModeObj)}
               value={rules.quantityMode}
               onChange={(value) => set('quantityMode', value as QuantityMode)}
@@ -1889,6 +2060,18 @@ export function RulesDialog({
             <SelectBasic
               name="rules-follows"
               label="Em relação à base"
+              labelSuffix={
+                <InfoHint title="Em relação à base">
+                  <p>
+                    <strong>Acompanha a quantidade da base:</strong> 10 unidades
+                    do produto pedem 10 vezes esta etapa.
+                  </p>
+                  <p>
+                    <strong>Uma vez por pedido:</strong> a etapa entra uma vez
+                    só, qualquer que seja a quantidade, como uma taxa de arte.
+                  </p>
+                </InfoHint>
+              }
               options={[
                 { value: 'yes', label: 'Acompanha a quantidade da base' },
                 { value: 'no', label: 'Uma vez por pedido' },
@@ -1899,6 +2082,14 @@ export function RulesDialog({
             <SelectBasic
               name="rules-dimension"
               label="Medida"
+              labelSuffix={
+                <InfoHint title="Medida">
+                  <p>
+                    Escolha qual medida o orçamento usa nesta etapa: nenhuma, a
+                    que o vendedor digitar, uma medida fixa ou a mesma da base.
+                  </p>
+                </InfoHint>
+              }
               options={dimensionRuleOptions}
               value={rules.dimension}
               onChange={(value) => set('dimension', value as DimensionRule)}
@@ -1906,7 +2097,15 @@ export function RulesDialog({
             {/* O campo extra da etapa saiu (03/10/2026): a linha aponta para
                 um campo do orçamento do produto (IP-4) */}
             <label className="flex items-center justify-between gap-4 rounded-lg border border-gray-200 px-4 py-3">
-              <span className="text-sm font-medium">Campo tempo</span>
+              <span className="flex items-center gap-1.5 text-sm font-medium">
+                Campo tempo
+                <InfoHint title="Campo tempo">
+                  <p>
+                    Ligado, o orçamento pede ao vendedor o tempo desta etapa,
+                    como as horas de uma instalação.
+                  </p>
+                </InfoHint>
+              </span>
               <Switch
                 checked={rules.timeField}
                 onCheckedChange={(checked) => set('timeField', checked)}
@@ -1915,7 +2114,17 @@ export function RulesDialog({
             </label>
             {rules.timeField && (
               <div className="space-y-2">
-                <Label htmlFor="rules-time-default">Tempo padrão (hh:mm)</Label>
+                <div className="flex items-center gap-1.5">
+                  <Label htmlFor="rules-time-default">
+                    Tempo padrão (hh:mm)
+                  </Label>
+                  <InfoHint title="Tempo padrão">
+                    <p>
+                      O tempo que já vem preenchido no orçamento. O vendedor
+                      pode trocar.
+                    </p>
+                  </InfoHint>
+                </div>
                 <DurationInput
                   id="rules-time-default"
                   value={rules.timeFieldDefault || 0}
@@ -2079,9 +2288,8 @@ export function OptionsDialog({
             />
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="option-config-name">
+                <Label htmlFor="option-config-name" requiredMark={repeated}>
                   Nome da configuração
-                  {repeated ? '' : ' (opcional)'}
                 </Label>
                 <Input
                   id="option-config-name"

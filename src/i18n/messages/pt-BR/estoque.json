@@ -107,7 +107,7 @@
     "itemNsSemVinculo": "{valor} item(ns) sem vínculo",
     "prontaParaEntrada": "Pronta para entrada",
     "itemNaNota": "Item na nota",
-    "materialInterno": "Material interno",
+    "internalMaterial": "Material interno",
     "gtin": "· GTIN {gtin}",
     "texto1NaUnidadeDoMaterial": "1 {supplierUnit} = {conversionFactor} na unidade do material",
     "semVinculo": "sem vínculo",

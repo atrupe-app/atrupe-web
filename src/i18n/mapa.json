@@ -45607,6 +45607,16 @@
    "src/app/(app-sidebar)/estoque/entrada-de-nota/components/InvoiceEntry.tsx:132 (jsx)"
   ]
  },
+ "estoque.entradaDeNota.internalMaterial": {
+  "pt": "Material interno",
+  "marcas": [
+   "fiscal-br"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/estoque/entrada-de-nota/components/InvoiceEntry.tsx:192 (jsx)",
+   "src/app/(app-sidebar)/estoque/entrada-de-nota/components/MatchItemModal.tsx:118 (atributo:label)"
+  ]
+ },
  "estoque.entradaDeNota.inventoryReceipt": {
   "pt": "Entrada no estoque",
   "usos": [
@@ -45650,16 +45660,6 @@
   "pt": "Vincular item",
   "usos": [
    "src/app/(app-sidebar)/estoque/entrada-de-nota/components/MatchItemModal.tsx:169 (jsx)"
-  ]
- },
- "estoque.entradaDeNota.materialInterno": {
-  "pt": "Material interno",
-  "marcas": [
-   "fiscal-br"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/estoque/entrada-de-nota/components/InvoiceEntry.tsx:192 (jsx)",
-   "src/app/(app-sidebar)/estoque/entrada-de-nota/components/MatchItemModal.tsx:118 (atributo:label)"
   ]
  },
  "estoque.entradaDeNota.nenhumaNotaAguardandoEntradaImporte": {
@@ -52422,6 +52422,15 @@
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/SupplierSelect.tsx:234 (atributo:heading)"
   ]
  },
+ "notaFiscal.emitir.freightTerms": {
+  "pt": "Modalidade do frete",
+  "marcas": [
+   "fiscal-br"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceTransport.tsx:188 (jsx)"
+  ]
+ },
  "notaFiscal.emitir.frete": {
   "pt": "Frete",
   "marcas": [
@@ -52703,15 +52712,6 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceTransport.tsx:302 (jsx)"
-  ]
- },
- "notaFiscal.emitir.modalidadeDoFrete": {
-  "pt": "Modalidade do frete",
-  "marcas": [
-   "fiscal-br"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceTransport.tsx:188 (jsx)"
   ]
  },
  "notaFiscal.emitir.motivoDaRejeicaoSefaz": {

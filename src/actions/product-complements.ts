@@ -1,0 +1,154 @@
+// Complementos do produto (Maicol, 20/12/2026): o que se acrescenta a um item
+// depois de lançado (acabamento, pedágio, hospedagem). O complemento é criado
+// dentro de um produto, fica salvo e serve a outros; é um registro só, com um
+// preço só. Por baixo usa o cadastro de produto, para ter a mesma tabela de
+// preço; não aparece na lista de produtos.
+
+import {
+  createItemNew,
+  getItem,
+  putItemNew,
+  updateItemNew,
+} from '@/actions/_cruds'
+
+export type Complement = {
+  id: string
+  name: string
+  code: string
+  isActive: boolean
+  sectorId: string
+  sector: string
+  // A etapa de produção do complemento; nula, não passa pela produção
+  stageSectorId: string | null
+  stage: string | null
+  unitKind: string
+  // Centavos por unidade comercial (m², metro, unidade, hora)
+  unitPrice: number | null
+  // Usa a medida e a quantidade do item em que entra
+  followsItem: boolean
+  hasTiers: boolean
+  // Em quantos produtos este complemento é oferecido
+  usedIn: number
+}
+
+export type ComplementValues = {
+  name: string
+  // O setor do cadastro: o da etapa, ou o do produto em que ele nasce
+  sectorId: string
+  // A etapa de produção para onde o complemento vai; nula, nenhuma
+  stageSectorId: string | null
+  unitKind: string
+  // O preço como a API guarda (por mm², mm… conforme a unidade)
+  rawUnitCost: number
+  followsItem: boolean
+}
+
+const listOf = (res: { success: boolean; data?: unknown }): Complement[] =>
+  res.success ? ((res.data as { data?: Complement[] })?.data ?? []) : []
+
+/** Os complementos que o produto oferece. */
+export const getProductComplements = async (productId: string) =>
+  listOf(await getItem({ route: `/product/${productId}/complement` }))
+
+/** Todos os complementos da empresa, para acrescentar a um produto. */
+export const getAllComplements = async () =>
+  listOf(await getItem({ route: '/product-complement' }))
+
+export const saveProductComplements = async ({
+  productId,
+  complementIds,
+}: {
+  productId: string
+  complementIds: string[]
+}) =>
+  putItemNew({
+    route: `/product/${productId}/complement`,
+    data: { complementIds },
+  })
+
+// O código do complemento: as letras do nome e um número, para não repetir
+const codeOf = (name: string) =>
+  `${
+    name
+      .normalize('NFD')
+      .replace(/[^A-Za-z0-9 ]/g, '')
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((word) => word.slice(0, 3))
+      .join('')
+      .toUpperCase()
+      .slice(0, 8) || 'COMP'
+  }-${Date.now().toString(36).slice(-4).toUpperCase()}`
+
+/** Cria o complemento no grupo de produtos do produto em que ele nasce. */
+export const createComplement = async ({
+  values,
+  categoryId,
+}: {
+  values: ComplementValues
+  categoryId: string
+}) =>
+  createItemNew({
+    route: '/product',
+    data: {
+      name: values.name,
+      code: codeOf(values.name),
+      structure: 'STANDARD',
+      isOutsourced: false,
+      isComplement: true,
+      complementFollowsItem: values.followsItem,
+      categoryId,
+      sectorId: values.sectorId,
+      technicalDescription: '',
+      allowEditValues: false,
+      allowEditDescription: false,
+      items: [
+        {
+          name: values.name,
+          unitKind: values.unitKind,
+          unitCost: values.rawUnitCost,
+          salePrice: values.rawUnitCost,
+          sectorId: values.stageSectorId,
+        },
+      ],
+      productionStages: [],
+    },
+  })
+
+/** Muda o nome, o setor, a forma de cobrar ou o preço do complemento. */
+export const updateComplement = async ({
+  id,
+  values,
+}: {
+  id: string
+  values: ComplementValues
+}) => {
+  // A unidade de venda do complemento, para alterar a mesma linha
+  const current = await getItem({ route: `/product/${id}` })
+  const item = current.success
+    ? (current.data as { items?: { id: string }[] })?.items?.[0]
+    : undefined
+  if (!item) {
+    return {
+      success: false,
+      message: 'Não foi possível abrir o complemento.',
+    }
+  }
+  return updateItemNew({
+    route: `/product/${id}`,
+    data: {
+      name: values.name,
+      sectorId: values.sectorId,
+      complementFollowsItem: values.followsItem,
+      items: [
+        {
+          id: item.id,
+          name: values.name,
+          unitKind: values.unitKind,
+          unitCost: values.rawUnitCost,
+          sectorId: values.stageSectorId,
+        },
+      ],
+    },
+  })
+}

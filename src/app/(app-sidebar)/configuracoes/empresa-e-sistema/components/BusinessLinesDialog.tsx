@@ -55,7 +55,7 @@ const LINES: {
     key: 'worksWithQuickPrint',
     title: 'Gráfica rápida',
     description:
-      'Impressão em folha: cartão de visita, panfleto, impressão A4. Libera o cadastro de Papéis e o tipo Gráfica no produto, com papel, sangria, folhas de acerto e a contagem de folhas.',
+      'Impressão em folha: cartão de visita, panfleto, impressão A4. Libera o cadastro de Papéis e o tipo Produto de gráfica, com papel, sangria, folhas de acerto e a contagem de folhas.',
   },
   // A offset é do PRO: o cálculo usa a Base de custos (28/11/2026)
   {
@@ -185,7 +185,9 @@ export function BusinessLinesDialog() {
               />
             </label>
           ))}
-          {data?.worksWithQuickPrint && (
+          {/* No PRO o padrão da gráfica fica onde é usado: na engrenagem do
+              quadro Papéis e cores do produto (Maicol, 19/12/2026) */}
+          {data?.worksWithQuickPrint && !hasFeature('cost_base') && (
             <div className="space-y-3 rounded-lg border border-gray-200 p-4">
               <div>
                 <p className="text-sm font-semibold text-gray-800">

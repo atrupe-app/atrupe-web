@@ -55,8 +55,8 @@ export const assetLifeStatusObj: { [key in AssetLifeStatus]: BadgeType } = {
 // As três naturezas de custo confirmadas pelo time (P-6)
 export const costNatureObj: { [key in CostNature]: string } = {
   FIXED: 'Custos fixos',
-  MACHINE_VARIABLE: 'Máquina — custos variáveis',
-  SETUP_VARIABLE: 'Configuração produtiva — custos variáveis',
+  MACHINE_VARIABLE: 'Custos variáveis — toda a máquina',
+  SETUP_VARIABLE: 'Custos variáveis — configuração produtiva',
 }
 
 export const costNatureOptions = (

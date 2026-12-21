@@ -29,10 +29,13 @@ interface Props {
   basePriceCents: number
   minQuantity: number | null
   onSaved?: (minQuantity: number | null) => void
+  // Abre a tabela ao montar
+  defaultOpen?: boolean
 }
 
 export function PriceTableButton(props: Props) {
-  const [open, setOpen] = useState(false)
+  // O produto novo salvo pelo botão Tabelar valores já abre na tabela
+  const [open, setOpen] = useState(!!props.defaultOpen)
   const { data: res } = useQuery({
     queryKey: [PRICE_TABLE_QUERY_KEY, props.productId],
     queryFn: () => getPriceTable({ productId: props.productId }),
@@ -74,11 +77,19 @@ export function PriceTableButton(props: Props) {
             LeftIcon={IconTable}
             onClick={() => setOpen(true)}
           >
-            Tabelar por quantidade
+            Configurar preço por quantidade
           </Button>
         )}
       </div>
-      <PriceTableDialog open={open} onOpenChange={setOpen} {...props} />
+      <PriceTableDialog
+        open={open}
+        onOpenChange={setOpen}
+        productId={props.productId}
+        productName={props.productName}
+        basePriceCents={props.basePriceCents}
+        minQuantity={props.minQuantity}
+        onSaved={props.onSaved}
+      />
     </PermissionGate>
   )
 }

@@ -43,6 +43,7 @@ import { formatCurrencyToBrl } from '@/lib/utils'
 import { defaultCommissionValues, calculatePercentCommission } from './utils'
 import { FormInput } from '@/components/common/form/FormInput'
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { InfoHint } from '@/components/common/InfoHint'
 
 const transferOptions = [
   { value: 'SINGLE', label: 'Parcela única' },
@@ -296,6 +297,14 @@ export function CommissionDialog({ paymentConditionsForm, disabled }: Props) {
 
               <SupplierSelector
                 name="supplier"
+                labelSuffix={
+                  <InfoHint title="Quem recebe a comissão">
+                    <p>
+                      Escolha quem indicou a venda: arquiteto, agência,
+                      parceiro. Ele precisa estar cadastrado como fornecedor.
+                    </p>
+                  </InfoHint>
+                }
                 label="Fornecedor"
                 width="w-full"
                 additionalOnChange={() => {
@@ -314,6 +323,14 @@ export function CommissionDialog({ paymentConditionsForm, disabled }: Props) {
               </PermissionGate>
               <FormSelect
                 name="transferMethod"
+                labelSuffix={
+                  <InfoHint title="Forma de repasse">
+                    <p>
+                      Escolha como a comissão é paga: de uma vez, ou aos poucos,
+                      conforme o cliente for pagando.
+                    </p>
+                  </InfoHint>
+                }
                 label="Forma de repasse"
                 options={transferOptions}
                 width="flex-[1_0_200px]"

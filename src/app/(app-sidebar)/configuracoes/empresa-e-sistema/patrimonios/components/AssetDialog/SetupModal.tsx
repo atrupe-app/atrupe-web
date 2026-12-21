@@ -1,12 +1,18 @@
 'use client'
 
 // React / Next
+import {
+  SetupAbbreviationHint,
+  SetupTimeHint,
+  SetupVolumeHint,
+} from '../AssetHints'
 import { InfoHint } from '@/components/common/InfoHint'
 import { useEffect, useState } from 'react'
 
 // UI
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { RequiredMark } from '@/components/ui/label'
 import {
   Dialog,
   DialogBody,
@@ -143,6 +149,7 @@ export function SetupModal({
             <div className="space-y-1.5">
               <label htmlFor="setup-name" className="text-sm font-medium">
                 Nome
+                <RequiredMark />
               </label>
               <Input
                 id="setup-name"
@@ -152,9 +159,12 @@ export function SetupModal({
               />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="setup-abbr" className="text-sm font-medium">
-                Abreviatura
-              </label>
+              <div className="flex items-center gap-1.5">
+                <label htmlFor="setup-abbr" className="text-sm font-medium">
+                  Abreviatura
+                </label>
+                <SetupAbbreviationHint />
+              </div>
               <Input
                 id="setup-abbr"
                 value={abbreviation}
@@ -163,9 +173,12 @@ export function SetupModal({
               />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="setup-minutes" className="text-sm font-medium">
-                Tempo por {unit}
-              </label>
+              <div className="flex items-center gap-1.5">
+                <label htmlFor="setup-minutes" className="text-sm font-medium">
+                  Tempo por {unit}
+                </label>
+                <SetupTimeHint />
+              </div>
               <Input
                 id="setup-minutes"
                 type="number"
@@ -177,12 +190,16 @@ export function SetupModal({
               />
             </div>
             <div className="space-y-1.5">
-              <label
-                htmlFor="setup-productivity"
-                className="text-sm font-medium"
-              >
-                Volume mensal previsto ({unit}/mês)
-              </label>
+              <div className="flex items-center gap-1.5">
+                <label
+                  htmlFor="setup-productivity"
+                  className="text-sm font-medium"
+                >
+                  Volume mensal previsto ({unit}/mês)
+                </label>
+                <RequiredMark />
+                <SetupVolumeHint />
+              </div>
               <Input
                 id="setup-productivity"
                 type="number"

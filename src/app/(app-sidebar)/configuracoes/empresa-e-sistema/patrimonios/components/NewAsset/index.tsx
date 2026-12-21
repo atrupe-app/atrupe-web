@@ -1,14 +1,26 @@
 'use client'
 
-// React / Next
-import { InfoHint } from '@/components/common/InfoHint'
-import Image from 'next/image'
-import { useRef, useState } from 'react'
+// "Novo patrimônio" como no desenho original do PRO (Figma "Empresas e
+// Sistemas", telas 03.05 a 03.10; Maicol, 19/12/2026): um cadastro curto em
+// que o Tipo vem primeiro e muda os campos. Sempre Tipo, Nome, Setor, Data e
+// Valor da aquisição; a média mensal entra conforme o tipo (impressão, km,
+// horas), e um aviso diz como aquele bem vende. O tipo define o
+// agrupamento, o detalhamento e a unidade, que não são mais perguntados.
+// Depreciação, custos, qualidades e impressão ficam na tela do patrimônio,
+// que abre em seguida.
+//
+// O tipo não é gravado: é uma pergunta de entrada que escolhe os campos. A
+// impressora gráfica pergunta também o processo (gráfica rápida ou offset),
+// que não existia no desenho original.
 
-// UI
+import { useState } from 'react'
+import { toast } from 'sonner'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { IconPlus } from '@tabler/icons-react'
+
 import { Input } from '@/components/ui/input'
-import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
+import { RequiredMark } from '@/components/ui/label'
 import {
   Dialog,
   DialogBody,
@@ -19,256 +31,239 @@ import {
   DialogContent,
   DialogDescription,
 } from '@/components/ui/dialog'
-
-// Components
 import { SelectBasic } from '@/components/common/form/FormSelect'
-
-// Types
-import type {
-  AssetKind,
-  AssetRecord,
-  AssetUnit,
-  AssetFormValues,
-} from '../../types'
-
-// Actions
+import { getItem } from '@/actions/_cruds'
 import { createAsset } from '@/actions/asset'
 
-// Hooks / Store / Consts
-import { useUploadFile } from '@/hooks/use-upload-file'
-import { useImageCompression } from '@/hooks/use-image-compression'
+import type { AssetKind, AssetRecord, AssetUnit } from '../../types'
+import type { GroupMemberRef } from '../../group-affinity'
 import {
-  assetKindOptions,
-  assetUnitShort,
-  assetUnitOptions,
-} from '@/consts/assets'
+  SectorHint,
+  AcquisitionDateHint,
+  AcquisitionValueHint,
+  VolumeHint,
+} from '../AssetHints'
 
-// Third-party
-import { toast } from 'sonner'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-// Components
-
-// Icons
-import { IconPlus, IconPhoto, IconX } from '@tabler/icons-react'
-import { ICON_SIZE, ICON_STROKE } from '@/components/ui/icon'
+export type PrintProcess = 'quickPrint' | 'offset'
 
 interface Props {
   // Os setores ativos da empresa, pelo id
   sectors: { value: string; label: string }[]
-  groups: {
+  // Os grupos de bens equivalentes: o bem entra num grupo pela edição
+  groups?: {
     value: string
     label: string
     unit: AssetUnit
     sectorId: string | null
+    members: GroupMemberRef[]
   }[]
-  // Cadastrado, o bem abre na janela dele para seguir a montagem (28/10/2026)
-  onCreated?: (asset: AssetRecord) => void
+  // Cadastrado, o bem abre na tela dele para seguir a montagem (28/10/2026).
+  // `process` diz o processo escolhido para a impressora gráfica
+  onCreated?: (asset: AssetRecord, process?: PrintProcess) => void
 }
 
-// Cadastro rápido em duas etapas (P-12): aqui só o essencial; vida útil,
-// residual, custos e configurações ficam na janela do bem, que abre em
-// seguida. Editar é só na janela do bem (28/10/2026, design.md §19).
-export function NewAssetModal({ sectors, groups, onCreated }: Props) {
+// Os tipos são os do PRO antigo e do desenho original. Carro, moto e
+// caminhão viraram um só (Veículo): o cadastro dos três é igual
+type AssetType = 'common' | 'cnc' | 'visual' | 'graphic' | 'vehicle'
+const TYPES: {
+  value: AssetType
+  label: string
+  kind: AssetKind
+  detailed: boolean
+  unit: AssetUnit
+  // O rótulo da média mensal; sem ele, o tipo não pede volume
+  caption?: string
+  description: string
+}[] = [
+  {
+    value: 'common',
+    label: 'Patrimônio genérico',
+    kind: 'FURNITURE',
+    detailed: false,
+    unit: 'HR',
+    description:
+      'Cadastre aqui os equipamentos da sua empresa que não são impressoras, equipamentos de CNC nem veículos: móveis, computadores, ferramentas. Informe o setor a que ele pertence para a depreciação entrar no custo desse setor.',
+  },
+  {
+    value: 'cnc',
+    label: 'Equipamento CNC',
+    kind: 'MACHINES',
+    detailed: true,
+    unit: 'HR',
+    caption: 'Média mensal de horas',
+    description:
+      'Laser CO2, router, fiber e recorte. Depois de cadastrar, o equipamento fica disponível para as configurações, os custos e a venda por hora.',
+  },
+  {
+    value: 'visual',
+    label: 'Impressora de comunicação visual',
+    kind: 'MACHINES',
+    detailed: true,
+    unit: 'M2',
+    caption: 'Média mensal de impressão (m²)',
+    description:
+      'Solvente, UV, sublimática. Depois de cadastrar, a impressora fica disponível para as configurações, os custos e a venda por m².',
+  },
+  {
+    value: 'graphic',
+    label: 'Impressora gráfica',
+    kind: 'MACHINES',
+    detailed: true,
+    unit: 'UN',
+    caption: 'Média mensal de impressão (unidades)',
+    description:
+      'Depois de cadastrar, a impressora fica disponível para as configurações, os custos e a venda por unidade.',
+  },
+  {
+    value: 'vehicle',
+    label: 'Veículo',
+    kind: 'VEHICLES',
+    detailed: true,
+    unit: 'KM',
+    caption: 'Média mensal de km rodado',
+    description:
+      'Carro, moto ou caminhão. Depois de cadastrar, o veículo fica disponível para os custos e a venda por km.',
+  },
+]
+
+const PROCESSES: { value: PrintProcess; label: string }[] = [
+  { value: 'quickPrint', label: 'Gráfica rápida' },
+  { value: 'offset', label: 'Offset' },
+]
+
+const toNumber = (value: string) => Number(String(value).replace(',', '.')) || 0
+
+export function NewAssetModal({ sectors, onCreated }: Props) {
   const queryClient = useQueryClient()
-  const fileInput = useRef<HTMLInputElement>(null)
   const [open, setOpen] = useState(false)
-  const [detailed, setDetailed] = useState(true)
+  const [type, setType] = useState<AssetType | ''>('')
+  const [process, setProcess] = useState<PrintProcess | ''>('')
   const [name, setName] = useState('')
-  const [kind, setKind] = useState<AssetKind>('MACHINES')
   const [sectorId, setSectorId] = useState('')
-  const [groupId, setGroupId] = useState('none')
-  const [unit, setUnit] = useState<AssetUnit>('HR')
-  const [imageUrl, setImageUrl] = useState('')
   const [productivity, setProductivity] = useState('')
   const [acquisitionDate, setAcquisitionDate] = useState('')
   const [acquisitionValue, setAcquisitionValue] = useState('')
-  const { compressImage, isCompressing } = useImageCompression()
-  const { handleUpload, isUploading } = useUploadFile()
-  const uploading = isCompressing || isUploading
 
-  const sectorOptions = sectors
-
-  // O grupo tem a mesma unidade e o mesmo setor do bem (P-5.2); os de
-  // veículo nascem sem setor e ficam com o do primeiro bem
-  const groupOptions = groups
-    .filter(
-      (group) =>
-        group.unit === unit && (!group.sectorId || group.sectorId === sectorId),
-    )
-    .map((group) => ({ value: group.value, label: group.label }))
+  // O que a empresa ligou em O que a empresa faz: só então a impressora
+  // gráfica entra na lista, e com as duas ligadas ela pergunta o processo
+  const { data: lines } = useQuery({
+    enabled: open,
+    staleTime: 60_000,
+    queryKey: ['company-business-lines'],
+    queryFn: async () => {
+      const res = await getItem({ route: '/company/business-lines' })
+      return res.success
+        ? (res.data as {
+            worksWithQuickPrint?: boolean
+            worksWithOffset?: boolean
+          })
+        : null
+    },
+  })
+  const processes = PROCESSES.filter((item) =>
+    item.value === 'quickPrint'
+      ? lines?.worksWithQuickPrint
+      : lines?.worksWithOffset,
+  )
+  const types = TYPES.filter(
+    (item) => item.value !== 'graphic' || processes.length > 0,
+  )
+  const current = TYPES.find((item) => item.value === type) ?? null
+  const asksProcess = type === 'graphic' && processes.length > 1
+  const chosenProcess: PrintProcess | undefined =
+    type !== 'graphic'
+      ? undefined
+      : processes.length === 1
+        ? processes[0].value
+        : process || undefined
 
   const reset = () => {
+    setType('')
+    setProcess('')
     setName('')
     setSectorId('')
-    setGroupId('none')
     setProductivity('')
     setAcquisitionDate('')
     setAcquisitionValue('')
-    setImageUrl('')
-    setDetailed(true)
-  }
-
-  // A foto sobe pelo upload de arquivos e entra pela URL: a API recusa data
-  // URL (ALT-16). Comprimida antes, pelo limite de 1 MB do upload
-  const pickImage = async (file?: File | null) => {
-    if (fileInput.current) fileInput.current.value = ''
-    if (!file) return
-
-    try {
-      const compressed = await compressImage(file, 'large')
-      const uploaded = await handleUpload([compressed])
-      const url = typeof uploaded === 'string' ? uploaded : uploaded?.url
-
-      if (url) setImageUrl(url)
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : 'Erro ao enviar a foto',
-      )
-    }
   }
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async () => {
-      const values: AssetFormValues = {
+    mutationFn: async () =>
+      createAsset({
         name,
-        kind,
+        kind: current!.kind,
         sectorId,
-        detailed,
-        imageUrl: imageUrl || null,
-        // Só o detalhado tem grupo, e só um grupo que combine com ele
-        groupId:
-          detailed && groupOptions.some((group) => group.value === groupId)
-            ? groupId
-            : null,
-        unit: detailed ? unit : null,
-        monthlyProductivity: detailed ? Number(productivity) || null : null,
+        detailed: current!.detailed,
+        imageUrl: null,
+        groupId: null,
+        unit: current!.detailed ? current!.unit : null,
+        monthlyProductivity: current!.detailed
+          ? toNumber(productivity) || null
+          : null,
         acquisitionDate: acquisitionDate || null,
-        acquisitionValue: Math.round(Number(acquisitionValue || 0) * 100),
-      }
-
-      return createAsset(values)
-    },
+        acquisitionValue: Math.round(toNumber(acquisitionValue) * 100),
+      }),
     onSuccess: (response) => {
       if (!response.success) return toast.error(response.message)
 
       toast.success('Patrimônio cadastrado')
       queryClient.invalidateQueries({ queryKey: ['assets'] })
+      const picked = chosenProcess
       reset()
       setOpen(false)
-      if (response.data) onCreated?.(response.data)
+      if (response.data) onCreated?.(response.data, picked)
     },
     onError: () => toast.error('Erro ao cadastrar o patrimônio'),
   })
 
+  const ready =
+    !!current &&
+    !!name.trim() &&
+    !!sectorId &&
+    toNumber(acquisitionValue) > 0 &&
+    (!asksProcess || !!process)
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(value) => {
+        setOpen(value)
+        if (!value) reset()
+      }}
+    >
       <Button LeftIcon={IconPlus} onClick={() => setOpen(true)}>
         Novo patrimônio
       </Button>
-      <DialogContent className="sm:max-w-[640px]">
+      <DialogContent className="sm:max-w-[760px]">
         <DialogHeader>
-          <div className="flex items-center gap-4">
-            <DialogTitle>Novo patrimônio</DialogTitle>
-            <DialogDescription className="sr-only">
-              Cadastro rápido do bem. Depreciação, configurações e custos são
-              detalhados na janela do patrimônio, que abre em seguida.
-            </DialogDescription>
-          </div>
+          <DialogTitle>Novo patrimônio</DialogTitle>
+          <DialogDescription className="sr-only">
+            Cadastro rápido do bem. A depreciação, os custos e as configurações
+            produtivas ficam na tela do patrimônio, que abre em seguida.
+          </DialogDescription>
         </DialogHeader>
-        <DialogBody className="space-y-5">
-          <div className="flex items-start justify-between gap-4 rounded-lg border border-gray-200 p-3">
-            <div>
-              <div className="flex items-center gap-1.5">
-                <p className="text-sm font-medium">Detalhar custos deste bem</p>
-                <InfoHint title="Cadastro detalhado">
-                  <p>
-                    Ligado, o bem ganha unidade, volume mensal previsto e
-                    configurações produtivas. É o caso das máquinas que
-                    produzem.
-                  </p>
-                  <p>
-                    Desligado, o bem entra no custo do setor só pela
-                    depreciação. É o caso de móveis e equipamentos que não
-                    produzem.
-                  </p>
-                </InfoHint>
-              </div>
-            </div>
-            <Switch
-              checked={detailed}
-              onCheckedChange={setDetailed}
-              aria-label="Detalhar custos deste bem"
+        <DialogBody className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <SelectBasic
+              name="asset-type"
+              label="Tipo"
+              requiredMark
+              placeholder="Selecione"
+              value={type}
+              onChange={(value) => {
+                setType(value as AssetType)
+                setProcess('')
+                setProductivity('')
+              }}
+              options={types.map((item) => ({
+                value: item.value,
+                label: item.label,
+              }))}
             />
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
-              {imageUrl ? (
-                <Image
-                  fill
-                  unoptimized
-                  src={imageUrl}
-                  alt={name || 'Foto do patrimônio'}
-                  className="object-cover"
-                />
-              ) : (
-                <div className="flex h-full items-center justify-center text-gray-400">
-                  <IconPhoto
-                    aria-hidden
-                    size={ICON_SIZE.lg}
-                    stroke={ICON_STROKE.lg}
-                  />
-                </div>
-              )}
-            </div>
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5">
-                <p className="text-sm font-medium">Foto do patrimônio</p>
-                <InfoHint title="Apelido">
-                  <p>
-                    Um nome curto para reconhecer o equipamento na lista e na
-                    produção, como &quot;Plotter grande&quot; ou &quot;Router
-                    2&quot;.
-                  </p>
-                </InfoHint>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button
-                  size="sm"
-                  type="button"
-                  variant="outline"
-                  isLoading={uploading}
-                  onClick={() => fileInput.current?.click()}
-                >
-                  {imageUrl ? 'Trocar foto' : 'Adicionar foto'}
-                </Button>
-                {imageUrl && (
-                  <Button
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                    LeftIcon={IconX}
-                    onClick={() => setImageUrl('')}
-                  >
-                    Remover
-                  </Button>
-                )}
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  ref={fileInput}
-                  onChange={(event) => pickImage(event.target.files?.[0])}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label htmlFor="asset-name" className="text-sm font-medium">
                 Nome
+                <RequiredMark />
               </label>
               <Input
                 id="asset-name"
@@ -277,98 +272,97 @@ export function NewAssetModal({ sectors, groups, onCreated }: Props) {
                 onChange={(event) => setName(event.target.value)}
               />
             </div>
-            <SelectBasic
-              name="kind"
-              label="Agrupamento"
-              value={kind}
-              onChange={(value) => setKind(value as AssetKind)}
-              options={assetKindOptions}
-            />
-            <SelectBasic
-              name="sector"
-              label="Setor"
-              value={sectorId}
-              onChange={setSectorId}
-              options={sectorOptions}
-              emptyMessage="Nenhum setor ativo"
-            />
-            <div className="space-y-1.5">
-              <label htmlFor="asset-date" className="text-sm font-medium">
-                Data da aquisição
-              </label>
-              <Input
-                id="asset-date"
-                type="date"
-                value={acquisitionDate}
-                onChange={(event) => setAcquisitionDate(event.target.value)}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label htmlFor="asset-value" className="text-sm font-medium">
-                Valor da aquisição
-              </label>
-              <Input
-                id="asset-value"
-                type="number"
-                min={0}
-                step="0.01"
-                startAdornment={<span className="text-sm">R$</span>}
-                value={acquisitionValue}
-                onChange={(event) => setAcquisitionValue(event.target.value)}
-              />
-            </div>
-
-            {detailed && (
-              <>
-                <SelectBasic
-                  name="unit"
-                  label="Unidade"
-                  value={unit}
-                  onChange={(value) => setUnit(value as AssetUnit)}
-                  options={assetUnitOptions}
-                />
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="asset-productivity"
-                    className="text-sm font-medium"
-                  >
-                    Volume mensal previsto ({assetUnitShort[unit]}/mês)
-                  </label>
-                  <Input
-                    id="asset-productivity"
-                    type="number"
-                    min={0}
-                    value={productivity}
-                    placeholder="Digite"
-                    onChange={(event) => setProductivity(event.target.value)}
+          </div>
+          {current && (
+            <>
+              <div className="flex flex-wrap items-end gap-4">
+                {asksProcess && (
+                  <div className="w-[180px]">
+                    <SelectBasic
+                      name="asset-process"
+                      label="Processo"
+                      requiredMark
+                      placeholder="Selecione"
+                      value={process}
+                      onChange={(value) => setProcess(value as PrintProcess)}
+                      options={processes}
+                    />
+                  </div>
+                )}
+                <div className="min-w-[180px] flex-1">
+                  <SelectBasic
+                    name="sector"
+                    label="Setor"
+                    requiredMark
+                    labelSuffix={<SectorHint />}
+                    placeholder="Selecione"
+                    value={sectorId}
+                    onChange={setSectorId}
+                    options={sectors}
+                    emptyMessage="Nenhum setor ativo"
                   />
                 </div>
-                <SelectBasic
-                  name="group"
-                  label="Grupo de bens equivalentes (opcional)"
-                  value={groupId}
-                  onChange={setGroupId}
-                  options={[
-                    { value: 'none', label: 'Sem grupo' },
-                    ...groupOptions,
-                  ]}
-                />
-              </>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1.5 text-xs text-gray">
-            Vida útil e valor residual
-            <InfoHint title="Vida útil e valor residual">
-              <p>
-                Entram com os padrões do sistema: 60 meses de vida útil e 30% de
-                valor residual.
+                <div className="w-[160px] space-y-1.5">
+                  <div className="flex items-center gap-1.5">
+                    <label htmlFor="asset-date" className="text-sm font-medium">
+                      Data da aquisição
+                    </label>
+                    <AcquisitionDateHint />
+                  </div>
+                  <Input
+                    id="asset-date"
+                    type="date"
+                    value={acquisitionDate}
+                    onChange={(event) => setAcquisitionDate(event.target.value)}
+                  />
+                </div>
+                <div className="w-[160px] space-y-1.5">
+                  <div className="flex items-center gap-1.5">
+                    <label
+                      htmlFor="asset-value"
+                      className="text-sm font-medium"
+                    >
+                      Valor da aquisição
+                      <RequiredMark />
+                    </label>
+                    <AcquisitionValueHint />
+                  </div>
+                  <Input
+                    id="asset-value"
+                    inputMode="decimal"
+                    startAdornment={<span className="text-sm">R$</span>}
+                    value={acquisitionValue}
+                    onChange={(event) =>
+                      setAcquisitionValue(event.target.value)
+                    }
+                  />
+                </div>
+                {current.caption && (
+                  <div className="w-[240px] space-y-1.5">
+                    <div className="flex items-center gap-1.5">
+                      <label
+                        htmlFor="asset-productivity"
+                        className="text-sm font-medium"
+                      >
+                        {current.caption}
+                      </label>
+                      <VolumeHint />
+                    </div>
+                    <Input
+                      id="asset-productivity"
+                      inputMode="decimal"
+                      value={productivity}
+                      placeholder="Digite"
+                      onChange={(event) => setProductivity(event.target.value)}
+                    />
+                  </div>
+                )}
+              </div>
+              <p className="rounded-lg border border-warning-200 bg-warning-25 px-3 py-2 text-sm text-gray-700">
+                {current.description}
               </p>
-              <p>
-                Dá para revisar na aba Patrimônio, que abre depois de cadastrar.
-              </p>
-            </InfoHint>
-          </div>
+            </>
+          )}
         </DialogBody>
         <DialogFooter>
           <DialogClose asChild>
@@ -378,10 +372,10 @@ export function NewAssetModal({ sectors, groups, onCreated }: Props) {
           </DialogClose>
           <Button
             isLoading={isPending}
-            disabled={!name || !sectorId || !acquisitionValue || uploading}
+            disabled={!ready}
             onClick={() => mutate()}
           >
-            Cadastrar patrimônio
+            Salvar
           </Button>
         </DialogFooter>
       </DialogContent>

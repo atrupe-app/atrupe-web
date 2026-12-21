@@ -52,6 +52,7 @@ import type { QuotationType } from '@/types/sales/quotation'
 import { type QuotationFormType, quotationSchema } from './schema'
 
 import { QUOTATION_DATA_QUERY_KEY } from '../[quotationId]/components/Quotation'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props {
   editMode?: boolean
@@ -299,7 +300,8 @@ export function NewQuotationModal({
               >
                 <ClientSelector
                   name="clientId"
-                  label={isQuickSale ? 'Cliente (opcional)' : 'Cliente'}
+                  label="Cliente"
+                  requiredMark={!isQuickSale}
                   width="w-full"
                   additionalOnChange={() => {
                     // Limpar seleção de contato quando cliente mudar
@@ -314,12 +316,31 @@ export function NewQuotationModal({
                 {/* Em edição só o admin troca a série, porque a troca renumera */}
                 <SelectSerieField
                   name="seriesId"
+                  labelSuffix={
+                    <InfoHint title="Série">
+                      <p>
+                        Escolha o tipo de venda. A série define a numeração, a
+                        validade da proposta e o prazo de entrega que já vêm
+                        preenchidos.
+                      </p>
+                      <p>Na dúvida, fique com a que já veio escolhida.</p>
+                    </InfoHint>
+                  }
                   label="Série"
                   width="flex-[1_0_300px]"
                   disabled={editMode && !session?.user?.isAdmin}
                 />
                 <SelectContactSourceField<QuotationFormType>
                   name="contactSourceId"
+                  labelSuffix={
+                    <InfoHint title="Atendimento">
+                      <p>
+                        Escolha por onde o cliente chegou: balcão, WhatsApp,
+                        indicação, site.
+                      </p>
+                      <p>Ajuda a saber de onde vêm as vendas.</p>
+                    </InfoHint>
+                  }
                   label="Atendimento"
                   width="flex-[1_0_300px]"
                 />

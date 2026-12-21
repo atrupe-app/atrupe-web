@@ -14,6 +14,8 @@ export type QuotationItemLineView = {
   measure: { quantity: number; width: number; height: number } | null
   processId: string | null
   productId: string | null
+  // A linha que é um complemento do produto do item (20/12/2026)
+  product?: { isComplement?: boolean } | null
 }
 
 export type QuotationItemType = {

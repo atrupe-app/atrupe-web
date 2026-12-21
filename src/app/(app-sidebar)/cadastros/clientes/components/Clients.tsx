@@ -170,15 +170,18 @@ export function Clients({ searchParams }: SearchParamsType) {
         countsLoading={isLoading}
         primaryCta={
           <TooltipProvider>
-            <PermissionGate permissions={['register:client:export']}>
-              <ExportDataButton
-                columns={CLIENT_EXPORT_COLUMNS}
-                fileName="clientes"
-                getData={getExportClients}
-                sheetName="Clientes"
-                emptyMessage="Nenhum cliente disponível para exportação"
-              />
-            </PermissionGate>
+            {/* Exportar só aparece com o que exportar (18/12/2026) */}
+            {(totals?.todos ?? 0) > 0 && (
+              <PermissionGate permissions={['register:client:export']}>
+                <ExportDataButton
+                  columns={CLIENT_EXPORT_COLUMNS}
+                  fileName="clientes"
+                  getData={getExportClients}
+                  sheetName="Clientes"
+                  emptyMessage="Nenhum cliente disponível para exportação"
+                />
+              </PermissionGate>
+            )}
             <PermissionGate permissions={['register:client:edit']}>
               <ActionButton
                 tooltip="Grupos de clientes"

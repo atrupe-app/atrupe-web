@@ -482,9 +482,7 @@ export function AccountDialog({
               )}
               {draft.kind === 'CREDIT' && (
                 <div className="space-y-2">
-                  <Label htmlFor="account-credit-limit">
-                    Limite (opcional)
-                  </Label>
+                  <Label htmlFor="account-credit-limit">Limite</Label>
                   <BrlInput
                     id="account-credit-limit"
                     value={draft.creditLimit ?? 0}

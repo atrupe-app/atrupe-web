@@ -83,6 +83,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 // Icons
 import { IconPlus, IconTrash } from '@tabler/icons-react'
 import { Icon } from '@/components/ui/icon'
+import { InfoHint } from '@/components/common/InfoHint'
 
 const tabs = [
   { value: 'PENDING_DELIVERY', label: 'Entrega pendente' },
@@ -667,7 +668,16 @@ function OrderDialog({
               </p>
               <SelectBasic
                 name="order-invoice"
-                label="Nota do fornecedor (opcional)"
+                labelSuffix={
+                  <InfoHint title="Nota do fornecedor">
+                    <p>
+                      Se a nota desta compra já foi importada, escolha-a aqui.
+                      Os valores da nota entram na conferência.
+                    </p>
+                    <p>Sem a nota, pode seguir em branco.</p>
+                  </InfoHint>
+                }
+                label="Nota do fornecedor"
                 placeholder="Sem nota"
                 value={invoiceId || order.invoiceId || '__none'}
                 options={[

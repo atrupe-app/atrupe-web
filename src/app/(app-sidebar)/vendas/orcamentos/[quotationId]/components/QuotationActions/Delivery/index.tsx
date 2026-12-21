@@ -57,6 +57,7 @@ import {
   deliveryModalityOptions,
 } from '@/consts/quotations'
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props {
   quotationData: QuotationType
@@ -247,6 +248,14 @@ export function DeliveryDialog({ quotationData }: Props) {
             >
               <FormSelect
                 name="deliveryType"
+                labelSuffix={
+                  <InfoHint title="Tipo de entrega">
+                    <p>
+                      Escolha como o pedido chega ao cliente: você entrega ou
+                      instala, vai por transportadora ou o cliente retira.
+                    </p>
+                  </InfoHint>
+                }
                 label="Tipo de entrega"
                 options={deliveryTypeOptions}
                 width="flex-[1_0_200px]"
@@ -380,6 +389,16 @@ export function DeliveryDialog({ quotationData }: Props) {
               )}
               <FormSelect
                 name="modality"
+                labelSuffix={
+                  <InfoHint title="Modalidade do frete">
+                    <p>
+                      Escolha quem leva e quem paga o frete: veículo próprio,
+                      por sua conta (CIF), por conta do cliente (FOB) ou
+                      retirada.
+                    </p>
+                    <p>Essa informação vai na nota fiscal.</p>
+                  </InfoHint>
+                }
                 label="Modalidade frete"
                 options={deliveryModalityOptions}
                 width="flex-[1_0_200px]"
@@ -394,12 +413,29 @@ export function DeliveryDialog({ quotationData }: Props) {
                 <PermissionGate permissions={['values:values:create']}>
                   <FormBrlInput
                     name="cost"
+                    labelSuffix={
+                      <InfoHint title="Custo do frete">
+                        <p>
+                          Informe quanto você paga pelo frete: o valor da
+                          transportadora ou o gasto da entrega própria.
+                        </p>
+                      </InfoHint>
+                    }
                     label="Custo"
                     startAdornment={<>R$</>}
                     width="flex-[1_0_200px]"
                   />
                   <FormBrlInput
                     name="value"
+                    labelSuffix={
+                      <InfoHint title="Valor do frete">
+                        <p>
+                          Informe quanto você cobra do cliente pela entrega.
+                          Pode ser diferente do custo, ou zero se o frete é
+                          cortesia.
+                        </p>
+                      </InfoHint>
+                    }
                     label="Valor"
                     startAdornment={<>R$</>}
                     width="flex-[1_0_200px]"

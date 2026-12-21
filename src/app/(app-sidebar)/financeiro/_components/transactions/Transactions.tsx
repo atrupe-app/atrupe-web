@@ -121,7 +121,7 @@ export function Transactions({ type, searchParams }: Props) {
             <>
               {/* Os filtros do Fluxo financeiro: período, conta, status e
                   forma de pagamento (LITE part3, item 2) */}
-              <TableFiltersHeader searchParams={searchParams}>
+              <TableFiltersHeader searchParams={searchParams} narrowSearch>
                 <FinancialFlowFilter
                   searchParams={searchParams}
                   permissions={viewPermissions}

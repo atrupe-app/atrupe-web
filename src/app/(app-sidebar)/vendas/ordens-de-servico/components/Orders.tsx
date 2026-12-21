@@ -273,15 +273,18 @@ export function Orders({ searchParams }: SearchParamsType) {
           primaryCta={
             <TooltipProvider>
               <div className="flex gap-3">
-                <PermissionGate permissions={['sale:order:export']}>
-                  <ExportDataButton
-                    columns={exportColumns}
-                    fileName="ordens-de-servico"
-                    getData={getExportOrders}
-                    sheetName="Ordens"
-                    emptyMessage="Nenhuma ordem de serviço disponível para exportação"
-                  />
-                </PermissionGate>
+                {/* Exportar só aparece com o que exportar (18/12/2026) */}
+                {(totals?.todas ?? 0) > 0 && (
+                  <PermissionGate permissions={['sale:order:export']}>
+                    <ExportDataButton
+                      columns={exportColumns}
+                      fileName="ordens-de-servico"
+                      getData={getExportOrders}
+                      sheetName="Ordens"
+                      emptyMessage="Nenhuma ordem de serviço disponível para exportação"
+                    />
+                  </PermissionGate>
+                )}
                 <NewQuotationTriggerButton
                   onOpenChange={(open) => setOpenDialog(open ? 'new' : '')}
                 />

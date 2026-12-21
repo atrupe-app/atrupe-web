@@ -12,6 +12,9 @@ interface Props {
   width?: string
   value?: string
   additionalOnChange?: (value: string) => void
+  // O asterisco do campo obrigatório e o (i) ao lado do rótulo
+  requiredMark?: boolean
+  labelSuffix?: React.ReactNode
   // Os inativos só entram onde se consulta o que passou (filtro de relatório)
   includeInactive?: boolean
 }
@@ -26,12 +29,16 @@ export function SupplierSelector({
   width,
   placeholder = 'Selecione um fornecedor',
   additionalOnChange,
+  requiredMark,
+  labelSuffix,
   includeInactive = false,
 }: Props) {
   return (
     <FormAsyncSelect
       name={name}
       label={label}
+      requiredMark={requiredMark}
+      labelSuffix={labelSuffix}
       width={width}
       placeholder={placeholder}
       route="/supplier"

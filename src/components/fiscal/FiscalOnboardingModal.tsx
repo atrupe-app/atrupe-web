@@ -508,7 +508,7 @@ export function FiscalOnboardingModal({
               <div className="space-y-4">
                 <div className="space-y-2 pb-2 border-b border-gray-100">
                   <h3 className="type-card-title flex items-center gap-2">
-                    Certificado Digital (opcional)
+                    Certificado Digital
                   </h3>
                 </div>
                 <p className="text-sm text-gray">

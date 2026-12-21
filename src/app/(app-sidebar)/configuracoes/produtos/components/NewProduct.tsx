@@ -2,7 +2,7 @@
 
 // React
 import { InfoHint } from '@/components/common/InfoHint'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { AiContextButton } from '@/components/ai/AiContextButton'
 
 // UI
@@ -28,6 +28,10 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 
 // Components
 import { ProductVariations } from './ProductVariations'
+import { ProductComplements } from './ProductComplements'
+import { PrintTableDialog } from './PrintTableDialog'
+import { SHOW_CHARGE_STAGES } from '@/consts/chargeStages'
+import { PieceSizeField, pieceSizeBody, type PieceSize } from './PieceSizeField'
 import { ProductPrintSettings } from './ProductPrintSettings'
 import {
   ProductRentalSettings,
@@ -59,9 +63,13 @@ import { OutsourcedProductFields } from './OutsourcedProductFields'
 import { ProductStructureField } from './ProductStructureField'
 import { NewGroupInline } from './NewGroupInline'
 import { PriceTableButton } from './PriceTableButton'
+import { PriceTableDialog } from './PriceTableDialog'
+import {
+  getProductVariations,
+  saveProductVariations,
+} from '@/actions/product-variations'
 import { ProductionStagesSection } from './ProductionStagesSection'
 import { ProductFormAccordion } from './ProductFormAccordion'
-import { saveProductVariations } from '@/actions/product-variations'
 import { saveRentalSettings } from '@/actions/rental'
 import type { UnitKind } from '../[id]/composicao/assembly'
 import { unitSymbol } from '../[id]/composicao/assembly'
@@ -85,6 +93,7 @@ import {
 import {
   IconPackage,
   IconPlus,
+  IconTable,
   IconTruckDelivery,
   IconCircleCheck,
   IconPencil,
@@ -156,8 +165,12 @@ interface Props {
   // Valores já preenchidos ao criar (o nome e o descritivo de um item da
   // biblioteca de produtos, 03/10/2026)
   initialValues?: Partial<NewProductsFormType>
+  // O que fazer depois de criar: 'table' abre o produto na tabela de valores
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onSuccess?: (product: any) => void
+  onSuccess?: (product: any, intent?: 'table') => void
+  // Na edição, a tabela de valores já abre (o produto acabou de ser criado
+  // pelo botão do preço por quantidade)
+  autoOpenTable?: boolean
 }
 
 const defaultItemFields = [
@@ -196,6 +209,7 @@ function NewProductModal({
   initialTab = 'general',
   initialValues,
   onSuccess,
+  autoOpenTable,
 }: Props) {
   const queryClient = useQueryClient()
   const {
@@ -212,6 +226,9 @@ function NewProductModal({
   )
 
   const [insertAnother, setInsertAnother] = useState(false)
+  // O botão do preço por quantidade do produto novo (Maicol, 20/12/2026): salva e
+  // reabre o produto na tabela, sem a pessoa ter de abrir de novo
+  const afterSave = useRef<'table' | null>(null)
   const [activeTab, setActiveTab] = useState<ProductTab>(initialTab)
   // Inativar com "onde é usado" (PAD-7, 05/10/2026): o diálogo lista os
   // produtos em que este é parte e os orçamentos abertos que o têm
@@ -226,7 +243,20 @@ function NewProductModal({
   const [pendingRental, setPendingRental] = useState<PendingRental | null>(null)
   // Cada cadastro novo começa com o bloco da locação vazio
   const [rentalRound, setRentalRound] = useState(0)
-  const [advancedSaleOpen, setAdvancedSaleOpen] = useState(false)
+  // Quem salvou pelo botão do preço por quantidade volta com a sanfona aberta
+  const [advancedSaleOpen, setAdvancedSaleOpen] = useState(!!autoOpenTable)
+  // A tabela de preços da gráfica abre numa janela (20/12/2026)
+  // Quem salvou pelo botão Tabelar valores volta com a tabela aberta
+  const [printTableOpen, setPrintTableOpen] = useState(!!autoOpenTable)
+  // Quantas combinações de papel e cor já têm preço: muda o botão da tabela
+  const [pricedCombos, setPricedCombos] = useState(0)
+  // O tamanho da peça do produto de gráfica rápida no LITE (20/12/2026):
+  // folha inteira, medida fixa ou medida informada a cada pedido
+  const [pieceSize, setPieceSize] = useState<PieceSize>({
+    mode: 'sheet',
+    width: '',
+    height: '',
+  })
   // No produto novo o código é uma sugestão (30/11/2026): acompanha o nome
   // até a pessoa digitar o dela
   const [ownCode, setOwnCode] = useState(false)
@@ -247,6 +277,20 @@ function NewProductModal({
   const hasLiteProducts = hasFeature(FEATURES.PRODUCTS.PRODUCT_COMPOSITION)
   const showVariations = hasLiteProducts && !showCompositionTab
   const showMinQuantity = hasLiteProducts
+
+  // No PRO, o produto com combinações de papel e cores é vendido pela tabela
+  // de valores: o preço único do cadastro não é o que a venda usa
+  const [priceTableOpen, setPriceTableOpen] = useState(false)
+  const { data: variationsOfProduct } = useQuery({
+    enabled: open && editMode && !!productId && showCompositionTab,
+    queryKey: ['product-variations', productId],
+    queryFn: () => getProductVariations({ productId: productId! }),
+  })
+  const soldByTable =
+    showCompositionTab &&
+    (variationsOfProduct?.data || []).some(
+      (variation) => variation.paper?.id && variation.colors,
+    )
 
   useEffect(() => {
     if (open) setActiveTab(initialTab)
@@ -383,11 +427,30 @@ function NewProductModal({
   // Com a composição aprovada (PRO), a contagem de folhas vem da linha de
   // papel dela, e a sangria e as folhas de acerto do produto não valem
   // (18/11/2026): o cartão sai
+  useEffect(() => {
+    if (!open) return
+    const first = (
+      product as { items?: { width?: number; height?: number }[] } | undefined
+    )?.items?.[0]
+    const fixed = Number(first?.width) > 0 && Number(first?.height) > 0
+    const free = !!(product as { freePieceSize?: boolean } | undefined)
+      ?.freePieceSize
+    setPieceSize({
+      mode: editMode && (fixed || free) ? 'custom' : 'sheet',
+      width: editMode && fixed ? String(first?.width).replace('.', ',') : '',
+      height: editMode && fixed ? String(first?.height).replace('.', ',') : '',
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, product?.id])
   const structure = watch('structure') || 'STANDARD'
   const isOutsourced = structure === 'OUTSOURCED'
+  // No PRO o tipo Gráfica é o impresso da aba Composição (Maicol,
+  // 19/12/2026): papéis, cores e o padrão da gráfica ficam lá, e o bloco de
+  // sangria e folhas de acerto do produto não aparece
   const passesSheetPrinting =
     (structure === 'SHEET' || structure === 'OFFSET') &&
-    product?.compositionStatus !== 'RELEASED'
+    product?.compositionStatus !== 'RELEASED' &&
+    !(structure === 'SHEET' && hasFeature(FEATURES.COSTS.COST_BASE))
   const hasPaperRegister = hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER)
   // Configurações avançadas de venda (16/11/2026): variações, quantidade
   // mínima, preço por quantidade e a impressão em folha, numa sanfona
@@ -398,9 +461,55 @@ function NewProductModal({
   // produto de locação
   const hasRental = hasFeature(FEATURES.PRODUCTS.RENTAL)
   const showRental = hasRental && structure === 'RENTAL'
+  // No PRO o produto de gráfica rápida continua com o que o LITE tem
+  // (Maicol, 20/12/2026: "manter o que construímos aqui e agregar os
+  // recursos do PRO"): a escolha de formatos, cores e papéis, a tabela de
+  // preços e o tamanho da peça. A composição entra a mais, na aba dela
+  const printTable =
+    hasLiteProducts && hasPaperRegister && structure === 'SHEET'
+  const showVariationsBlock = showVariations || printTable
+  // No LITE, o Produto de gráfica vende só pela tabela: sem unidade comercial
+  // nem preço único na tela, e sempre por unidade
+  const tableOnlyPrice = printTable && !showCompositionTab
+  useEffect(() => {
+    if (!open || !tableOnlyPrice) return
+    if (form.getValues('items.0.unitKind') !== 'UNITY') {
+      form.setValue('items.0.unitKind', 'UNITY', { shouldValidate: true })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, tableOnlyPrice])
+  // A quantidade mínima (27/10/2026), na unidade do produto, do LITE em
+  // diante: abaixo dela o item é cobrado pelo mínimo (0,5 m² a R$ 100 o m² =
+  // R$ 50). No PRO é também a base mínima dos materiais
+  const minQuantityField = (
+    <FormInput
+      name="minQuantity"
+      label={`Quantidade mínima (${
+        unitSymbol[(watch('items.0.unitKind') as UnitKind) || 'UNITY'] || 'un'
+      })`}
+      labelSuffix={
+        <InfoHint title="Quantidade mínima">
+          <p>
+            O menor tamanho que a empresa cobra por este produto, mesmo que o
+            pedido seja menor.
+          </p>
+          <p>
+            <MinimumExample
+              unitKind={(watch('items.0.unitKind') as UnitKind) || 'UNITY'}
+            />
+          </p>
+        </InfoHint>
+      }
+      type="number"
+      step="0.001"
+      width="flex-[1_0_160px]"
+    />
+  )
   const showAdvancedSale =
     items?.fields?.length === 1 &&
-    (showVariations || showMinQuantity || showSheetPrinting)
+    ((showVariationsBlock && !printTable) ||
+      showMinQuantity ||
+      showSheetPrinting)
   useEffect(() => {
     if (!open) setAdvancedSaleOpen(false)
   }, [open])
@@ -467,6 +576,15 @@ function NewProductModal({
       if (code !== data.code) form.setValue('code', code)
       data = { ...data, code }
     }
+    // O Produto de gráfica novo precisa de pelo menos um papel com uma
+    // cor marcada (Maicol, 20/12/2026): sem isso ele nasce sem nada a vender
+    if (!editMode && printTable && !pendingVariations.length) {
+      afterSave.current = null
+      toast.error(
+        'Marque pelo menos um papel e uma cor em Papéis e cores antes de salvar.',
+      )
+      return
+    }
     // Produto terceirizado (T-5): fornecedor e custo são obrigatórios
     const outsourced = data.structure === 'OUTSOURCED'
     if (outsourced) {
@@ -498,8 +616,16 @@ function NewProductModal({
           supplierIds: (data.suppliers || []).map((supplier) => supplier.id),
         }
       : {}
+    // O tamanho da peça do impresso do LITE vai na primeira unidade de venda
+    const piece =
+      data.structure === 'SHEET' &&
+      hasFeature(FEATURES.PRODUCTS.PRODUCT_COMPOSITION) &&
+      hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER)
+        ? pieceSizeBody(pieceSize)
+        : null
     const body = {
       structure: data.structure || 'STANDARD',
+      ...(piece ? { freePieceSize: piece.freePieceSize } : {}),
       isOutsourced: outsourced,
       ...outsourcedBlock,
       name: data.name,
@@ -512,15 +638,24 @@ function NewProductModal({
       ...minimums,
       imageUrl: data.imageUrl || null,
       imageSize: data.imageSize || null,
-      items: data.items?.map((item) => ({
+      items: data.items?.map((item, itemIndex) => ({
         id: editMode ? item.id : undefined,
         name: item.name,
         unitKind: item.unitKind,
         unitCost: item.unitCost,
         salePrice: item.salePrice,
         // ✅ Valores brutos das dimensões (enviados conforme preenchidos pelo usuário)
-        width: item.unitKind === 'AREA' ? item.width || null : null, // mm
-        height: item.unitKind === 'AREA' ? item.height || null : null, // mm
+        // No impresso (tipo Gráfica) a largura e a altura são o tamanho da
+        // peça, que conta as folhas: este cadastro não mexe nelas
+        // (19/12/2026). Antes, salvar o produto por unidade apagava a medida
+        ...(piece && itemIndex === 0 && item.unitKind !== 'AREA'
+          ? { width: piece.width, height: piece.height }
+          : data.structure === 'SHEET' && item.unitKind !== 'AREA'
+            ? {}
+            : {
+                width: item.unitKind === 'AREA' ? item.width || null : null, // mm
+                height: item.unitKind === 'AREA' ? item.height || null : null, // mm
+              }),
         length: item.unitKind === 'LENGTH' ? item.length || null : null, // mm
         weight: item.unitKind === 'WEIGHT' ? item.weight || null : null, // mg
         volume: item.unitKind === 'CAPACITY' ? item.volume || null : null, // ml
@@ -676,9 +811,11 @@ function NewProductModal({
         }
       }
 
-      if (!insertAnother) {
+      const intent = afterSave.current
+      afterSave.current = null
+      if (!insertAnother || intent) {
         if (onSuccess && createdProduct) {
-          onSuccess(createdProduct)
+          onSuccess(createdProduct, intent ?? undefined)
         }
         handleCleanForm()
         handleToggleModal()
@@ -713,6 +850,7 @@ function NewProductModal({
   // DOM enquanto "Dados fiscais" está aberta e um submit nativo não encontraria
   // o formulário. Disparar o handleSubmit direto salva a partir de qualquer aba.
   const handleSave = handleSubmit(onSubmit, () => {
+    afterSave.current = null
     // Os campos inválidos estão na aba Produto — traz o usuário até eles
     setActiveTab('general')
     toast.error('Verifique os campos obrigatórios do produto.')
@@ -828,6 +966,7 @@ function NewProductModal({
                         saved={editMode ? savedStructure : undefined}
                         sheetAvailable={hasPaperRegister}
                         rentalAvailable={hasRental}
+                        printByComposition={showCompositionTab}
                         offsetAvailable={
                           hasFeature(FEATURES.COSTS.COST_BASE) &&
                           !!businessLines?.worksWithOffset
@@ -848,12 +987,14 @@ function NewProductModal({
                           <SelectSectorField
                             name="sectorId"
                             label="Setor"
+                            requiredMark
                             width="flex-[1_0_190px]"
                           />
                           <div className="flex flex-[1_0_190px] gap-2">
                             <SelectProductGroupWithSectorField
                               name="categoryId"
                               label="Grupo de produtos"
+                              requiredMark
                               width="flex-1"
                               selectedSectorId={watch('sectorId')}
                             />
@@ -871,6 +1012,7 @@ function NewProductModal({
                           <FormInput
                             name="name"
                             label="Nome do produto"
+                            requiredMark
                             width="flex-[1_0_100%] sm:flex-[1_0_400px]"
                             additionalOnChange={(value) => {
                               if (items?.fields?.length === 1) {
@@ -932,24 +1074,53 @@ function NewProductModal({
                       {items?.fields?.length === 1 && (
                         <>
                           {/* Primeira linha: Seletor de unidade comercial e valor unitário */}
-                          <div className="flex flex-wrap gap-4 w-full h-20">
+                          {/* No Produto de gráfica do LITE o preço vem da
+                              tabela e a venda é por unidade: a linha do
+                              preço único não aparece (Maicol, 20/12/2026) */}
+                          <div
+                            className={
+                              tableOnlyPrice
+                                ? 'hidden'
+                                : 'flex flex-wrap gap-4 w-full h-20'
+                            }
+                          >
                             <UnitOfMeasureField
                               name="items.0.unitKind"
+                              requiredMark
                               width="flex-[1_0_225px]"
                             />
-                            <UnitCostInput
-                              name="items.0.unitCost"
-                              width="flex-[1_0_140px]"
-                              index={0}
-                            />
+                            {soldByTable ? (
+                              // O impresso do PRO é vendido pela tabela de
+                              // valores (18/12/2026): no lugar do preço
+                              // único, o aviso e o atalho para a tabela
+                              <div className="flex flex-[1_0_140px] flex-col">
+                                <p className="mb-2 text-sm font-medium">
+                                  Preço de venda
+                                </p>
+                                {/* Um botão só, com o nome do que abre
+                                    (Maicol, 18/12/2026) */}
+                                <Button
+                                  type="button"
+                                  variant="neutralOutline"
+                                  LeftIcon={IconTable}
+                                  className="w-full justify-center"
+                                  onClick={() => setPriceTableOpen(true)}
+                                >
+                                  Tabela de valores
+                                </Button>
+                              </div>
+                            ) : (
+                              <UnitCostInput
+                                name="items.0.unitCost"
+                                width="flex-[1_0_140px]"
+                                index={0}
+                              />
+                            )}
                           </div>
-                          {/* Preço por quantidade (Maicol, 15/12/2026): um
-                              botão ao lado do preço, só depois que o produto
-                              existe. Saiu do meio do cadastro; a tabela
-                              inteira abre numa tela só. No PRO as faixas
-                              continuam na aba Composição */}
-                          {showVariations && editMode && productId && (
-                            <PriceTableButton
+                          {soldByTable && productId && (
+                            <PriceTableDialog
+                              open={priceTableOpen}
+                              onOpenChange={setPriceTableOpen}
                               productId={productId}
                               productName={watch('name') || ''}
                               basePriceCents={Math.round(
@@ -958,24 +1129,34 @@ function NewProductModal({
                                   Number(watch('items.0.unitCost')) || 0,
                                 ),
                               )}
-                              minQuantity={
-                                Number(watch('minQuantity')) > 0
-                                  ? Number(watch('minQuantity'))
-                                  : null
-                              }
-                              onSaved={(value) =>
-                                form.setValue('minQuantity', value)
-                              }
                             />
                           )}
-
                           {/* Seção "Padrão de medidas do produto" */}
                           {watch('items.0.unitKind') &&
                             watch('items.0.unitKind') !== 'UNITY' && (
                               <div className="w-full">
-                                <h4 className="type-card-title mb-2">
-                                  Padrão de medidas do produto
-                                </h4>
+                                <div className="mb-2 flex items-center gap-1.5">
+                                  <h4 className="type-card-title">
+                                    Padrão de medidas do produto
+                                  </h4>
+                                  <InfoHint title="Padrão de medidas do produto">
+                                    <p>
+                                      Informe a medida com que este produto
+                                      costuma ser vendido: o tempo, a largura e
+                                      a altura, o comprimento, o peso, conforme
+                                      a unidade comercial.
+                                    </p>
+                                    <p>
+                                      O orçamento já abre com essa medida, e o
+                                      vendedor muda quando o pedido for
+                                      diferente.
+                                    </p>
+                                    <p>
+                                      O valor ao lado serve para você conferir o
+                                      preço do produto nessa medida.
+                                    </p>
+                                  </InfoHint>
+                                </div>
                                 <div className="flex flex-wrap gap-3 p-6 bg-blue-light-50 rounded-xl border border-blue-light-300">
                                   <MeasurementInput
                                     control={control}
@@ -1017,6 +1198,7 @@ function NewProductModal({
                               <FormInput
                                 name={`items.${index}.name`}
                                 label="Nome da unidade de venda"
+                                requiredMark
                                 width="flex-[2_0_240px]"
                               />
                               <UnitSectorField index={index} />
@@ -1062,52 +1244,61 @@ function NewProductModal({
                               )}
                           </div>
                         ))}
-                      {canAddComposition && (
-                        <div className="w-full">
-                          <Button
-                            type="button"
-                            variant="none"
-                            className="flex justify-center items-center mx-auto gap-3 py-8"
-                            onClick={handleAppendProductItems}
-                          >
-                            <FeaturedIcon tone="brand" Icon={IconPlus} />
-                            <p className="text-sm text-gray-600 font-medium">
-                              Adicionar outra unidade de venda
-                            </p>
-                          </Button>
-                        </div>
-                      )}
+                      {/* No PRO o produto cresce pela composição, e não por
+                          outra unidade de venda (Maicol, 18/12/2026). As que
+                          vieram do LITE continuam aparecendo acima */}
+                      {SHOW_CHARGE_STAGES &&
+                        canAddComposition &&
+                        !showCompositionTab && (
+                          <div className="w-full">
+                            <Button
+                              type="button"
+                              variant="none"
+                              className="flex justify-center items-center mx-auto gap-3 py-8"
+                              onClick={handleAppendProductItems}
+                            >
+                              <FeaturedIcon tone="brand" Icon={IconPlus} />
+                              <p className="text-sm text-gray-600 font-medium">
+                                Adicionar outra unidade de venda
+                              </p>
+                            </Button>
+                          </div>
+                        )}
                       {isOutsourced && <OutsourcedProductFields />}
-                      <FormTextarea
-                        name="technicalDescription"
-                        label="Descritivo técnico"
-                        placeholder="Digite aqui."
-                      />
-                      {/* O assistente escreve o descritivo do produto já
-                          cadastrado (IA-5, seção 9) */}
-                      {productId && (
-                        <AiContextButton
-                          label="Escrever descritivo com IA"
-                          message="Escreva o descritivo técnico deste produto."
-                          context={{ productId }}
-                        />
+                      {!printTable && (
+                        <>
+                          <FormTextarea
+                            name="technicalDescription"
+                            label="Descritivo técnico"
+                            placeholder="Digite aqui."
+                          />
+                          {/* O assistente escreve o descritivo do produto já
+                            cadastrado (IA-5, seção 9) */}
+                          {productId && (
+                            <AiContextButton
+                              label="Escrever descritivo com IA"
+                              message="Escreva o descritivo técnico deste produto."
+                              context={{ productId }}
+                            />
+                          )}
+                          <div className="flex gap-6">
+                            <div className="flex items-center gap-1.5">
+                              <FormSwitch
+                                name="allowEditValues"
+                                label="Permitir editar valor"
+                              />
+                              <AllowEditValueHint />
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <FormSwitch
+                                name="allowEditDescription"
+                                label="Permitir editar descrição"
+                              />
+                              <AllowEditDescriptionHint />
+                            </div>
+                          </div>
+                        </>
                       )}
-                      <div className="flex gap-6">
-                        <div className="flex items-center gap-1.5">
-                          <FormSwitch
-                            name="allowEditValues"
-                            label="Permitir editar valor"
-                          />
-                          <AllowEditValueHint />
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <FormSwitch
-                            name="allowEditDescription"
-                            label="Permitir editar descrição"
-                          />
-                          <AllowEditDescriptionHint />
-                        </div>
-                      </div>
                       {/* Configurações avançadas de venda (16/11/2026): o
                           produto é composto acima (dados e unidades de
                           venda); numa sanfona ficam o terceirizado e as
@@ -1126,12 +1317,159 @@ function NewProductModal({
                           onLocalChange={setPendingRental}
                         />
                       )}
+                      {/* Na gráfica rápida, os papéis, as cores e o tamanho da
+                          peça são o próprio produto (Maicol, 20/12/2026):
+                          ficam à vista, fora das configurações avançadas. Ordem
+                          pedida por ele em 21/12/2026: papéis e cores, tamanho
+                          da peça e só então o descritivo */}
+                      {printTable && (
+                        <>
+                          <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
+                            <ProductVariations
+                              productId={editMode ? (productId ?? null) : null}
+                              unitKind={watch('items.0.unitKind')}
+                              onLocalChange={setPendingVariations}
+                              showPaper
+                              printGrid
+                              // No PRO o impresso já tem o botão Tabela de
+                              // valores ao lado da unidade; aqui fica o
+                              // Abrir tabela de preços, como estava
+                              hideTableButton={!soldByTable}
+                              onOpenTable={() => setPrintTableOpen(true)}
+                              onPricedChange={setPricedCombos}
+                            />
+                            {editMode && productId && printTableOpen && (
+                              <PrintTableDialog
+                                open
+                                onOpenChange={setPrintTableOpen}
+                                productId={productId}
+                                productName={watch('name') || ''}
+                                unitKind={watch('items.0.unitKind') || 'UNITY'}
+                              />
+                            )}
+                          </div>
+                          <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
+                            <PieceSizeField
+                              value={pieceSize}
+                              onChange={setPieceSize}
+                            />
+                          </div>
+                          {/* Tabelar valores (Maicol, 21/12/2026): salva o que
+                              foi preenchido e abre a tabela; com preço
+                              digitado, vira "Tabela de valores" e a pessoa
+                              segue no cadastro até salvar */}
+                          {!soldByTable && (
+                            <PermissionGate
+                              requireAll
+                              permissions={[
+                                'product_settings:products:edit',
+                                'values:values:view',
+                              ]}
+                            >
+                              <div className="w-full">
+                                <Button
+                                  type="button"
+                                  variant={
+                                    pricedCombos > 0
+                                      ? 'successLight'
+                                      : 'default'
+                                  }
+                                  LeftIcon={IconTable}
+                                  disabled={form.formState?.isSubmitting}
+                                  onClick={() => {
+                                    if (editMode && productId) {
+                                      setPrintTableOpen(true)
+                                      return
+                                    }
+                                    afterSave.current = 'table'
+                                    handleSave()
+                                  }}
+                                >
+                                  {pricedCombos > 0
+                                    ? 'Tabela de valores'
+                                    : 'Tabelar valores'}
+                                </Button>
+                              </div>
+                            </PermissionGate>
+                          )}
+                        </>
+                      )}
+                      {printTable && (
+                        <>
+                          <FormTextarea
+                            name="technicalDescription"
+                            label="Descritivo técnico"
+                            placeholder="Digite aqui."
+                          />
+                          {/* O assistente escreve o descritivo do produto já
+                            cadastrado (IA-5, seção 9) */}
+                          {productId && (
+                            <AiContextButton
+                              label="Escrever descritivo com IA"
+                              message="Escreva o descritivo técnico deste produto."
+                              context={{ productId }}
+                            />
+                          )}
+                          <div className="flex gap-6">
+                            <div className="flex items-center gap-1.5">
+                              <FormSwitch
+                                name="allowEditValues"
+                                label="Permitir editar valor"
+                              />
+                              <AllowEditValueHint />
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <FormSwitch
+                                name="allowEditDescription"
+                                label="Permitir editar descrição"
+                              />
+                              <AllowEditDescriptionHint />
+                            </div>
+                          </div>
+                        </>
+                      )}
+                      {/* Complementos (Maicol, 20/12/2026): o que se
+                          acrescenta ao item depois de lançado, em qualquer
+                          produto do LITE em diante. O produto precisa existir
+                          para receber os dele */}
+                      {hasLiteProducts &&
+                        !(product as { isComplement?: boolean } | undefined)
+                          ?.isComplement && (
+                          <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
+                            {editMode && productId ? (
+                              <ProductComplements
+                                productId={productId}
+                                categoryId={watch('categoryId') || ''}
+                                sectorId={watch('sectorId') || ''}
+                              />
+                            ) : (
+                              <div className="space-y-1">
+                                <h4 className="type-card-title">
+                                  Complementos
+                                </h4>
+                                <p className="text-xs text-gray">
+                                  Salve o produto para acrescentar os
+                                  complementos dele: acabamentos, serviços a
+                                  mais ou despesas cobradas à parte.
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      {/* As etapas de produção do produto são só do LITE
+                          (Maicol, 25/11/2026). Do PRO em diante quem diz por
+                          onde o produto passa é a composição */}
+                      {canShowProductionStages && !showCompositionTab && (
+                        <ProductionStagesSection />
+                      )}
+                      {/* As configurações avançadas de venda ficam por último
+                          (Maicol, 20/12/2026) */}
                       {showAdvancedSale && (
                         <ProductFormAccordion
                           title="Configurações avançadas de venda"
                           description={
                             <AdvancedSaleDescription
-                              variations={showVariations}
+                              variations={showVariationsBlock && !printTable}
                               minQuantity={showMinQuantity}
                               sheetPrinting={showSheetPrinting}
                             />
@@ -1144,7 +1482,7 @@ function NewProductModal({
                             {/* Variações do LITE em diante (PV-6, 05/10/2026;
                               plano revisto em 27/10/2026). No PRO elas vivem
                               na aba Composição */}
-                            {showVariations && (
+                            {showVariationsBlock && !printTable && (
                               <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
                                 <ProductVariations
                                   productId={
@@ -1152,72 +1490,105 @@ function NewProductModal({
                                   }
                                   unitKind={watch('items.0.unitKind')}
                                   onLocalChange={setPendingVariations}
-                                  showPaper={passesSheetPrinting}
+                                  showPaper={passesSheetPrinting || printTable}
+                                  printGrid={structure === 'SHEET'}
                                 />
+                              </div>
+                            )}
+                            {/* Preço por quantidade do produto Padrão (Maicol,
+                                21/12/2026): é uma configuração, fica aqui no
+                                avançado e não ao lado do preço. Na gráfica a
+                                tabela cruza formato, papel e cores e tem o
+                                bloco próprio. No PRO as faixas continuam na
+                                aba Composição */}
+                            {showVariations && !printTable && (
+                              <div className="flex w-full flex-col gap-2 rounded-xl border border-gray-200 bg-white p-4">
+                                <p className="type-card-title">
+                                  Preço por quantidade
+                                </p>
+                                {showVariations && !editMode && !printTable && (
+                                  <PermissionGate
+                                    requireAll
+                                    permissions={[
+                                      'product_settings:products:edit',
+                                      'values:values:view',
+                                    ]}
+                                  >
+                                    <div className="w-full">
+                                      <Button
+                                        type="button"
+                                        size="sm"
+                                        variant="neutralOutline"
+                                        LeftIcon={IconTable}
+                                        disabled={form.formState?.isSubmitting}
+                                        onClick={() => {
+                                          afterSave.current = 'table'
+                                          handleSave()
+                                        }}
+                                      >
+                                        Configurar preço por quantidade
+                                      </Button>
+                                    </div>
+                                  </PermissionGate>
+                                )}
+                                {showVariations &&
+                                  editMode &&
+                                  productId &&
+                                  !printTable && (
+                                    <PriceTableButton
+                                      defaultOpen={autoOpenTable}
+                                      productId={productId}
+                                      productName={watch('name') || ''}
+                                      basePriceCents={Math.round(
+                                        convertRawToUnitCost(
+                                          watch('items.0.unitKind') || 'UNITY',
+                                          Number(watch('items.0.unitCost')) ||
+                                            0,
+                                        ),
+                                      )}
+                                      minQuantity={
+                                        Number(watch('minQuantity')) > 0
+                                          ? Number(watch('minQuantity'))
+                                          : null
+                                      }
+                                      onSaved={(value) =>
+                                        form.setValue('minQuantity', value)
+                                      }
+                                    />
+                                  )}
                               </div>
                             )}
                             {/* Impressão da gráfica rápida (12/11/2026):
                               sangria e folhas de acerto, com Papéis no plano.
                               Só no produto que passa por um setor de impressão
                               em folha (17/11/2026): a letra caixa não vê */}
-                            {showSheetPrinting &&
-                              (editMode && productId ? (
-                                <ProductPrintSettings productId={productId} />
-                              ) : (
-                                <p className="w-full text-xs text-gray">
-                                  Salve o produto para configurar a impressão:
-                                  sangria e folhas de acerto.
-                                </p>
-                              ))}
-                            {/* Quantidade mínima (27/10/2026), na unidade do
-                              produto, do LITE em diante: abaixo dela o item é
-                              cobrado pelo mínimo (0,5 m² a R$ 100 o m² = R$ 50).
-                              No PRO é também a base mínima dos materiais */}
-                            {showMinQuantity && (
-                              <div className="w-full space-y-4 rounded-xl border border-gray-200 bg-white p-4">
-                                <div className="flex items-center gap-1.5">
-                                  <h4 className="type-card-title">
-                                    Quantidade mínima
-                                  </h4>
-                                  <InfoHint title="Quantidade mínima">
-                                    <p>
-                                      O menor tamanho que a empresa cobra por
-                                      este produto, mesmo que o pedido seja
-                                      menor.
-                                    </p>
-                                    <p>
-                                      <MinimumExample
-                                        unitKind={
-                                          (watch(
-                                            'items.0.unitKind',
-                                          ) as UnitKind) || 'UNITY'
-                                        }
-                                      />
-                                    </p>
-                                  </InfoHint>
-                                </div>
-                                <FormInput
-                                  name="minQuantity"
-                                  label={`Quantidade mínima (${
-                                    unitSymbol[
-                                      (watch('items.0.unitKind') as UnitKind) ||
-                                        'UNITY'
-                                    ] || 'un'
-                                  })`}
-                                  type="number"
-                                  step="0.001"
-                                  width="flex-[1_0_160px]"
-                                />
-                              </div>
+                            {/* Na gráfica rápida, a sangria, as folhas de
+                              acerto e a quantidade mínima ocupam uma linha só
+                              (Maicol, 20/12/2026) */}
+                            {showSheetPrinting && editMode && productId ? (
+                              <ProductPrintSettings
+                                productId={productId}
+                                extra={
+                                  showMinQuantity ? minQuantityField : undefined
+                                }
+                              />
+                            ) : (
+                              <>
+                                {showSheetPrinting && (
+                                  <p className="w-full text-xs text-gray">
+                                    Salve o produto para configurar a impressão:
+                                    sangria e folhas de acerto.
+                                  </p>
+                                )}
+                                {showMinQuantity && (
+                                  <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
+                                    {minQuantityField}
+                                  </div>
+                                )}
+                              </>
                             )}
                           </>
                         </ProductFormAccordion>
-                      )}
-                      {/* As etapas de produção do produto são só do LITE
-                          (Maicol, 25/11/2026). Do PRO em diante quem diz por
-                          onde o produto passa é a composição */}
-                      {canShowProductionStages && !showCompositionTab && (
-                        <ProductionStagesSection />
                       )}
                     </form>
                   </Form>
@@ -1416,8 +1787,13 @@ function AdvancedSaleDescription({
   sheetPrinting: boolean
 }) {
   if (variations && sheetPrinting)
-    return <>Variações, quantidade mínima e impressão em folha.</>
-  if (variations) return <>Variações e quantidade mínima.</>
+    return (
+      <>
+        Variações, preço por quantidade, quantidade mínima e impressão em folha.
+      </>
+    )
+  if (variations)
+    return <>Variações, preço por quantidade e quantidade mínima.</>
   if (minQuantity && sheetPrinting)
     return <>Quantidade mínima e impressão em folha.</>
   if (minQuantity) return <>Quantidade mínima.</>
