@@ -40,14 +40,14 @@ const PROVIDERS = [
 
 export function SsoButtons({ divider }: { divider: string }) {
   return (
-    <div className="mb-6 flex flex-col gap-3">
+    <div className="mb-5 flex flex-col gap-2.5">
       {PROVIDERS.map(({ id, label, Mark }) => (
         <button
           key={id}
           type="button"
           disabled
           aria-describedby="sso-em-breve"
-          className="flex h-[46px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 opacity-60 shadow-xs"
+          className="flex h-[42px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 opacity-60 shadow-xs"
         >
           <span className="grayscale">
             <Mark />
