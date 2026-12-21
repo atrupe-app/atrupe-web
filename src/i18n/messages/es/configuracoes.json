@@ -798,8 +798,6 @@
     "thePayrollToPayIs": "La nómina a pagar es menor que el costo porque la provisión de vacaciones, aguinaldo y FGTS es costo ahora y se paga después.",
     "sheet": "Hoja",
     "youDonTHavePermission4": "Usted no tiene permiso para ver la configuración de nómina.",
-    "usePointOfSale": "Usar punto de venta",
-    "use": "Usar",
     "creditLimit": "Límite de crédito",
     "defaultCreditLimitUpdated": "Límite de crédito predeterminado actualizado",
     "errorUpdatingTheCreditLimit": "Error al actualizar el límite de crédito, intente de nuevo",

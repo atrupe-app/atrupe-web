@@ -986,7 +986,7 @@
     "salvandoATelaDeEntrada": "Salvando a tela de entrada...",
     "telaDeEntradaAtualizadaPara": "Tela de entrada atualizada para todas as contas.",
     "imagemAoLadoDoLogin": "Imagem ao lado do login",
-    "apareceNoLoginNoCadastro": "Aparece no login, no cadastro, na recuperação de senha e no convite. O quadro é quadrado: prefira uma imagem quadrada, em JPG, com pelo menos 840 × 840 pixels e até 1 MB.",
+    "apareceNoLoginNoCadastro": "Aparece no login, no cadastro, na recuperação de senha e no convite. O quadro é um pouco mais largo que alto (738 × 705): prefira uma imagem em JPG com 1476 × 1410 pixels e até 1 MB. No celular a imagem não aparece, só os avisos.",
     "queParteDaImagemAparece": "Que parte da imagem aparece",
     "descricaoDaImagemOpcional": "Descrição da imagem (opcional)",
     "paraQuemUsaLeitorDe": "Para quem usa leitor de tela",

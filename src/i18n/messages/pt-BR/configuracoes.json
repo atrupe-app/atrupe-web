@@ -823,8 +823,6 @@
     "thePayrollToPayIs": "A folha a pagar é menor que o custo porque a provisão de férias, 13º e FGTS é custo agora e é paga depois.",
     "sheet": "Folha de pagamento - Config.",
     "youDonTHavePermission4": "Você não tem permissão para visualizar as configurações de folha de pagamento.",
-    "usePointOfSale": "Usar frente de caixa",
-    "use": "Usar",
     "creditLimit": "Limite de Crédito",
     "defaultCreditLimitUpdated": "Limite de crédito padrão atualizado",
     "errorUpdatingTheCreditLimit": "Erro ao atualizar limite de crédito, tente novamente",
