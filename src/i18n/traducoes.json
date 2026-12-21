@@ -27206,5 +27206,9 @@
   "ab66906f5a": {
     "es": "Entra dentro de {name}, por el precio de la tabla",
     "en": "Goes inside {name}, at the price table rate"
+  },
+  "05feb24049": {
+    "es": "Precio por cantidad y cantidad mínima.",
+    "en": "Price by quantity and minimum quantity."
   }
 }

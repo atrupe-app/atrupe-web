@@ -444,6 +444,11 @@ function NewProductModal({
   }, [open, product?.id])
   const structure = watch('structure') || 'STANDARD'
   const isOutsourced = structure === 'OUTSOURCED'
+  // O preço por quantidade fica nas configurações avançadas. No PRO as
+  // faixas vivem na aba Composição, mas o terceirizado é comprado pronto e
+  // também tem preço por quantidade (Maicol, 21/12/2026): para ele ficam aqui
+  const showPriceTiers =
+    hasLiteProducts && (!showCompositionTab || isOutsourced)
   // No PRO o tipo Gráfica é o impresso da aba Composição (Maicol,
   // 19/12/2026): papéis, cores e o padrão da gráfica ficam lá, e o bloco de
   // sangria e folhas de acerto do produto não aparece
@@ -1470,6 +1475,7 @@ function NewProductModal({
                           description={
                             <AdvancedSaleDescription
                               variations={showVariationsBlock && !printTable}
+                              priceTiers={showPriceTiers && !printTable}
                               minQuantity={showMinQuantity}
                               sheetPrinting={showSheetPrinting}
                             />
@@ -1501,12 +1507,12 @@ function NewProductModal({
                                 tabela cruza formato, papel e cores e tem o
                                 bloco próprio. No PRO as faixas continuam na
                                 aba Composição */}
-                            {showVariations && !printTable && (
+                            {showPriceTiers && !printTable && (
                               <div className="flex w-full flex-col gap-2 rounded-xl border border-gray-200 bg-white p-4">
                                 <p className="type-card-title">
                                   Preço por quantidade
                                 </p>
-                                {showVariations && !editMode && !printTable && (
+                                {showPriceTiers && !editMode && !printTable && (
                                   <PermissionGate
                                     requireAll
                                     permissions={[
@@ -1531,7 +1537,7 @@ function NewProductModal({
                                     </div>
                                   </PermissionGate>
                                 )}
-                                {showVariations &&
+                                {showPriceTiers &&
                                   editMode &&
                                   productId &&
                                   !printTable && (
@@ -1779,10 +1785,12 @@ function MinimumExample({ unitKind }: { unitKind: UnitKind }) {
 // nesta estrutura (18/11/2026). Em JSX para a biblioteca de idiomas (IN-7)
 function AdvancedSaleDescription({
   variations,
+  priceTiers,
   minQuantity,
   sheetPrinting,
 }: {
   variations: boolean
+  priceTiers: boolean
   minQuantity: boolean
   sheetPrinting: boolean
 }) {
@@ -1794,6 +1802,7 @@ function AdvancedSaleDescription({
     )
   if (variations)
     return <>Variações, preço por quantidade e quantidade mínima.</>
+  if (priceTiers) return <>Preço por quantidade e quantidade mínima.</>
   if (minQuantity && sheetPrinting)
     return <>Quantidade mínima e impressão em folha.</>
   if (minQuantity) return <>Quantidade mínima.</>

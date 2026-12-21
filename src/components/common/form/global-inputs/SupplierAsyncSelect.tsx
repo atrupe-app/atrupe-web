@@ -17,6 +17,8 @@ interface Props {
   labelSuffix?: React.ReactNode
   // Os inativos só entram onde se consulta o que passou (filtro de relatório)
   includeInactive?: boolean
+  // Vários fornecedores: os nomes ficam dentro da caixa
+  isMulti?: boolean
 }
 
 /**
@@ -32,6 +34,7 @@ export function SupplierSelector({
   requiredMark,
   labelSuffix,
   includeInactive = false,
+  isMulti,
 }: Props) {
   return (
     <FormAsyncSelect
@@ -47,6 +50,7 @@ export function SupplierSelector({
       emptyMessage="Nenhum fornecedor encontrado"
       loadingMessage="Buscando fornecedores..."
       additionalOnChange={additionalOnChange}
+      isMulti={isMulti}
       // Fornecedor inativo não entra em lançamento novo (relatório do START,
       // 02/12/2026)
       filters={includeInactive ? undefined : ACTIVE_ONLY}

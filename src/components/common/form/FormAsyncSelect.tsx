@@ -134,6 +134,21 @@ const classNames = {
   placeholder: () => 'text-gray',
 }
 
+// Com vários escolhidos, os nomes ficam dentro da caixa, cada um com o seu
+// "x", e a caixa cresce com eles (Maicol, 21/12/2026)
+const multiClassNames = {
+  ...classNames,
+  control: ({ isFocused }: { isFocused: boolean }) =>
+    cn(
+      'flex min-h-8 items-center w-full text-left rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 py-1 text-sm pl-9',
+      isFocused ? 'ring-1 ring-brand border-brand' : '',
+    ),
+  valueContainer: () => 'flex flex-wrap gap-1 px-0',
+  multiValue: () =>
+    'inline-flex items-center gap-1 rounded bg-gray-100 pl-2 pr-1 text-sm text-gray-900',
+  multiValueRemove: () => 'rounded p-0.5 text-gray-600 hover:bg-gray-200',
+}
+
 interface Props<T extends EntityBase = EntityBase> {
   name: string
   label: string
@@ -152,6 +167,8 @@ interface Props<T extends EntityBase = EntityBase> {
   filters?: Record<string, string>
   emptyMessage?: string // Mensagem quando não há resultados
   loadingMessage?: string // Mensagem durante o carregamento
+  // Vários escolhidos: o valor do campo é a lista de opções
+  isMulti?: boolean
 }
 
 export function FormAsyncSelect<T extends EntityBase = EntityBase>({
@@ -170,6 +187,7 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
   loadingMessage = 'Buscando...',
   additionalOnChange,
   filters,
+  isMulti = false,
 }: Props<T>) {
   const form = useFormContext()
   const { control } = form
@@ -225,7 +243,13 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
                 }
                 loadingMessage={() => loadingMessage}
                 placeholder={placeholder}
-                classNames={classNames}
+                classNames={
+                  (isMulti ? multiClassNames : classNames) as typeof classNames
+                }
+                // O tipo do componente fixa "um só"; com vários, o valor é a
+                // lista de opções
+                isMulti={isMulti as false}
+                isClearable={false}
                 unstyled
                 // O menu sai da área com rolagem da janela (DialogBody), que o
                 // cortava embaixo; fica por cima da janela (z-50) e recebe o
@@ -259,7 +283,7 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
                 }}
                 onChange={(newValue) => {
                   field.onChange(newValue)
-                  handleChange(newValue as SelectOption | null)
+                  if (!isMulti) handleChange(newValue as SelectOption | null)
                 }}
                 value={field.value}
                 onBlur={field.onBlur}
