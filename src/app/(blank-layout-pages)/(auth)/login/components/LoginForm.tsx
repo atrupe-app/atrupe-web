@@ -316,7 +316,7 @@ export function LoginForm({
       <form
         onSubmit={handleSubmit(onSubmit)}
         method="post"
-        className="flex flex-col gap-6 w-full"
+        className="flex flex-col gap-5 w-full"
         noValidate
       >
         {welcomeToBeta && (
@@ -418,7 +418,7 @@ export function LoginForm({
           Entrar
         </Button>
       </form>
-      <div className="flex justify-center items-center mt-6 w-full gap-1">
+      <div className="flex justify-center items-center mt-5 w-full gap-1">
         <span className="text-sm text-gray-500">Não tem uma conta?</span>
         <Link
           href={

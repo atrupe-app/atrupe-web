@@ -60,7 +60,7 @@ const PROVIDERS = [
 ] as const
 
 const BUTTON =
-  'flex h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 shadow-xs'
+  'flex h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 shadow-xs'
 
 export function SsoButtons({
   divider,
@@ -98,7 +98,7 @@ export function SsoButtons({
   const algumEmBreve = PROVIDERS.some(({ id }) => !provedores?.[id])
 
   return (
-    <div className="mb-6 flex flex-col gap-3">
+    <div className="mb-5 flex flex-col gap-2.5">
       {PROVIDERS.map(({ id, authId, label, Mark }) =>
         provedores?.[id] ? (
           <button
