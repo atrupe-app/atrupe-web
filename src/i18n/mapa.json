@@ -20521,7 +20521,7 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:170 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:174 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:1287 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/SectorScreen.tsx:270 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/SectorScreen.tsx:338 (jsx)",
@@ -24522,8 +24522,8 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/ChangeStatusDialog/index.tsx:265 (jsx)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/EditClientDialog/index.tsx:207 (jsx)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/ResetPasswordDialog/index.tsx:203 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:163 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:241 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:167 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:243 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/OwnershipSection.tsx:335 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/OwnershipSection.tsx:392 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:391 (jsx)",
@@ -25228,7 +25228,7 @@
  "configuracoes.empresaESistema.additionalFeedback": {
   "pt": "Feedback adicional",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:145 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:149 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.additionalUser": {
@@ -25575,8 +25575,8 @@
  "configuracoes.empresaESistema.cancelSubscription": {
   "pt": "Cancelar assinatura",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:118 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:250 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:122 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:252 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/SubscriptionManagementClient.tsx:137 (jsx)"
   ]
  },
@@ -25596,8 +25596,8 @@
  "configuracoes.empresaESistema.cancelar": {
   "pt": "CANCELAR",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:220 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:226 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:224 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:230 (atributo:placeholder)"
   ]
  },
  "configuracoes.empresaESistema.carMotorcycleOrTruckOnce": {
@@ -25833,13 +25833,13 @@
  "configuracoes.empresaESistema.confirmCancellation": {
   "pt": "Confirmar cancelamento",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:180 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:184 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.confirmYourExportsBeforeCanceling": {
   "pt": "Confirme as exportações antes de cancelar.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:78 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:82 (aviso)"
   ]
  },
  "configuracoes.empresaESistema.contractHistory": {
@@ -26401,7 +26401,7 @@
  "configuracoes.empresaESistema.errorCancelingTheSubscription": {
   "pt": "Erro ao cancelar assinatura.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:104 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:108 (aviso)"
   ]
  },
  "configuracoes.empresaESistema.errorCreatingTheGroup": {
@@ -26690,7 +26690,7 @@
  "configuracoes.empresaESistema.helpUsImproveSelectThe": {
   "pt": "Nos ajude a melhorar! Selecione o motivo do cancelamento.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:122 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:126 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.helpsYouRecogniseTheEquipment": {
@@ -26779,7 +26779,7 @@
  "configuracoes.empresaESistema.iHaveMadeTheExports": {
   "pt": "Fiz as exportações que considero necessárias e estou ciente de que os dados deixam de estar disponíveis após o cancelamento.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:213 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:217 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.iUnderstandThatIWill": {
@@ -28479,7 +28479,7 @@
    "selectedReason"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:193 (frase)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:197 (frase)"
   ]
  },
  "configuracoes.empresaESistema.sell": {
@@ -28721,7 +28721,7 @@
  "configuracoes.empresaESistema.subscriptionCanceled": {
   "pt": "Assinatura cancelada.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:100 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:104 (aviso)"
   ]
  },
  "configuracoes.empresaESistema.subscriptionPaymentsWillAppearHere": {
@@ -28791,7 +28791,7 @@
  "configuracoes.empresaESistema.tellUsMoreAboutYour": {
   "pt": "Conte-nos mais sobre sua experiência...",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:150 (atributo:placeholder)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:154 (atributo:placeholder)"
   ]
  },
  "configuracoes.empresaESistema.templateName": {
@@ -28833,7 +28833,7 @@
    "feedback"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:197 (frase)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:201 (frase)"
   ]
  },
  "configuracoes.empresaESistema.texto2": {
@@ -29179,7 +29179,7 @@
  "configuracoes.empresaESistema.thisActionIsIrreversibleAccess": {
   "pt": "Esta ação é irreversível. O acesso ao sistema é encerrado ao confirmar, sem restituição proporcional do ciclo em andamento. Depois do cancelamento, o ambiente não fica disponível para exportar dados.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:184 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:188 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.thisAssetDoesNotProduce": {
@@ -29318,7 +29318,7 @@
  "configuracoes.empresaESistema.toConfirm": {
   "pt": "para confirmar",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:220 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:224 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.toDeactivateOrSellThe": {
@@ -29416,7 +29416,7 @@
  "configuracoes.empresaESistema.type": {
   "pt": "Digite",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:220 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:224 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/NewAsset/index.tsx:271 (atributo:placeholder)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/NewAsset/index.tsx:355 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:357 (atributo:placeholder)"
@@ -29439,7 +29439,7 @@
  "configuracoes.empresaESistema.typeCancelarToConfirm": {
   "pt": "Digite CANCELAR para confirmar.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:74 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:78 (aviso)"
   ]
  },
  "configuracoes.empresaESistema.uploadTheLogoAlongWith": {
