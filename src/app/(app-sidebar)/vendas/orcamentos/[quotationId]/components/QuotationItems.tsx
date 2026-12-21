@@ -647,33 +647,28 @@ export function QuotationItems({ data }: Props) {
                                   do item, à vista na linha (Maicol,
                                   21/12/2026, "por enquanto"): a mesma janela
                                   do "Adicionar item", só que o escolhido
-                                  entra neste item */}
-                              <FeatureGate
-                                features={[
-                                  FEATURES.PRODUCTS.PRODUCT_COMPOSITION,
-                                ]}
+                                  entra neste item. Em todos os planos,
+                                  o START inclusive (Maicol, 21/12/2026) */}
+                              <PermissionGate
+                                permissions={['sale:quotation:edit']}
                               >
-                                <PermissionGate
-                                  permissions={['sale:quotation:edit']}
-                                >
-                                  <ActionButton
-                                    Icon={IconLayoutGridAdd}
-                                    tooltip="Adicionar produto ou serviço dentro deste item"
-                                    onClick={() => {
-                                      setAccordionValue((current = []) =>
-                                        current.includes(key)
-                                          ? current
-                                          : [...current, key],
-                                      )
-                                      openAddInto({
-                                        id: item.id,
-                                        name: item.description,
-                                      })
-                                    }}
-                                    disabled={actionDisabled('edit', status)}
-                                  />
-                                </PermissionGate>
-                              </FeatureGate>
+                                <ActionButton
+                                  Icon={IconLayoutGridAdd}
+                                  tooltip="Adicionar produto ou serviço dentro deste item"
+                                  onClick={() => {
+                                    setAccordionValue((current = []) =>
+                                      current.includes(key)
+                                        ? current
+                                        : [...current, key],
+                                    )
+                                    openAddInto({
+                                      id: item.id,
+                                      name: item.description,
+                                    })
+                                  }}
+                                  disabled={actionDisabled('edit', status)}
+                                />
+                              </PermissionGate>
                               <PermissionGate
                                 permissions={['sale:quotation:edit']}
                               >
