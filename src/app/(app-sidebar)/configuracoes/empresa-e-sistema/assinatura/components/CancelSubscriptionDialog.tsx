@@ -57,6 +57,10 @@ export function CancelSubscriptionDialog({
   const [confirmText, setConfirmText] = useState('')
   const [exportsConfirmed, setExportsConfirmed] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  // O campo guarda o texto já em maiúsculas: o que aparece nele é o que se
+  // confere. Antes só o CSS deixava "cancelar" com cara de CANCELAR, e o
+  // botão não ligava.
+  const confirmed = confirmText.trim() === 'CANCELAR'
 
   const queryClient = useQueryClient()
 
@@ -70,7 +74,7 @@ export function CancelSubscriptionDialog({
   }
 
   const handleSubmit = async () => {
-    if (confirmText !== 'CANCELAR') {
+    if (!confirmed) {
       toast.error('Digite CANCELAR para confirmar.')
       return
     }
@@ -222,10 +226,8 @@ export function CancelSubscriptionDialog({
                 <Input
                   id="cancel-confirm"
                   value={confirmText}
-                  onChange={(e) => setConfirmText(e.target.value)}
+                  onChange={(e) => setConfirmText(e.target.value.toUpperCase())}
                   placeholder="CANCELAR"
-                  // eslint-disable-next-line no-restricted-syntax -- confirmação digitada em maiúsculas
-                  className="uppercase"
                 />
               </div>
             </DialogBody>
@@ -243,7 +245,7 @@ export function CancelSubscriptionDialog({
                 <Button
                   variant="error"
                   onClick={handleSubmit}
-                  disabled={confirmText !== 'CANCELAR' || !exportsConfirmed}
+                  disabled={!confirmed || !exportsConfirmed}
                   isLoading={isSubmitting}
                   RightIcon={IconCircleCheck}
                 >
