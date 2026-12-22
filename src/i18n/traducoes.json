@@ -27222,5 +27222,13 @@
   "e89a165566": {
     "es": "Venta en su caja",
     "en": "Sale in your register"
+  },
+  "8d97688061": {
+    "es": "Es un punto fijo: valla, panel o placa",
+    "en": "It is a fixed location: billboard, panel or sign"
+  },
+  "2e521179c9": {
+    "es": "Active para informar la dirección, la cara, la medida del arte y si es iluminado. Van en la propuesta y en el contrato.",
+    "en": "Turn on to enter the address, the face, the artwork size and whether it is lit. They go into the proposal and the contract."
   }
 }
