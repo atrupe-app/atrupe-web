@@ -366,7 +366,7 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
                         type="button"
                         aria-haspopup="listbox"
                         aria-expanded={pickerOpen}
-                        className="flex h-8 w-full items-center justify-between gap-2 rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 text-left text-sm"
+                        className="flex h-[var(--campo-h)] w-full items-center justify-between gap-2 rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 text-left text-[length:var(--campo-texto)]"
                       >
                         <span
                           className={

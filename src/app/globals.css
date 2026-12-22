@@ -48,11 +48,10 @@
 
   :root {
     color-scheme: light;
-    /* A altura e o texto dos campos (Maicol, 19 e 22/12/2026): 32 px nos
-       cadastros e configurações; 40 px nas telas do dia a dia, onde se
-       preenche (Vendas e Financeiro). Quem escolhe é <CamposPorTela /> */
-    --campo-h: 2rem;
-    --campo-texto: 0.875rem;
+    /* A altura e o texto dos campos (Maicol, 22/12/2026): 40 px e texto
+       de 16 px em todo o sistema; os de 32 px eram pequenos demais */
+    --campo-h: 2.5rem;
+    --campo-texto: 1rem;
     --surface: rgba(255, 255, 255, 1); /* cartão, barra lateral, campo (bg-white) */
     --surface-raised: rgba(255, 255, 255, 1); /* menu, modal, aviso: no claro é branco também */
     --on-primary: rgba(255, 255, 255, 1); /* tinta sobre a primária */
@@ -979,11 +978,4 @@
   .fluent-tab[data-state='active']::after {
     background-color: var(--brand-500);
   }
-}
-
-/* As telas do dia a dia: campos de 40 px e texto de 16 px, também nas
-   janelas abertas a partir delas (22/12/2026) */
-html[data-campos='grandes'] {
-  --campo-h: 2.5rem;
-  --campo-texto: 1rem;
 }

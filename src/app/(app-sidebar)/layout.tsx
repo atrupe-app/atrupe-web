@@ -1,7 +1,6 @@
 // Components
 import { Sidebar } from '@/components/layout/Sidebar'
 import { MobileHeader } from '@/components/layout/MobileHeader'
-import { CamposPorTela } from '@/components/layout/CamposPorTela'
 import { TrialExpiredAlert } from '@/components/TrialExpiredAlert'
 import { PartialBlockAlert } from '@/components/PartialBlockAlert'
 import { BillingPendingAlert } from '@/components/BillingPendingAlert'
@@ -38,8 +37,6 @@ export default async function AppLayout({ children }: PropsWithChildren) {
         <TrialWatch />
         {/* O aviso e os links que só quem lê a página por programa encontra (SEG-4, 14/12/2026) */}
         <ScreenTrap />
-        {/* Campos maiores em Vendas e Financeiro (22/12/2026) */}
-        <CamposPorTela />
         <MobileHeader />
         {/* O gradiente cobre o menu e a área de trabalho; o menu fica à
             frente, translúcido, e deixa o fundo passar (26/11/2026) */}
