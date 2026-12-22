@@ -12,6 +12,7 @@
 // couché 300 e em reciclado é o mesmo produto, e o orçamento conta as folhas
 // do papel escolhido (12/11/2026).
 
+import { PrintDefaultsButton } from '../[id]/composicao/components/PrintDefaultsButton'
 import { InfoHint } from '@/components/common/InfoHint'
 import { useEffect, useRef, useState, type MutableRefObject } from 'react'
 
@@ -268,7 +269,11 @@ export function ProductVariations({
                   o item.
                 </p>
               </InfoHint>
-            ) : (
+            ) : null}
+            {/* O padrão da gráfica (sangria e folhas de acerto) fica onde é
+                usado, também no LITE (Maicol, 19 e 21/12/2026) */}
+            {grid ? <PrintDefaultsButton /> : null}
+            {grid ? null : (
               <InfoHint title="Variações">
                 <p>
                   O mesmo produto em versões diferentes, como os tamanhos P, M e
