@@ -337,6 +337,7 @@ export function PayrollItems({ data }: Props) {
               <FeaturedIcon
                 tone={data?.status === 'CLOSED' ? 'neutral' : 'brand'}
                 Icon={IconPlus}
+                size="lg"
               />
               <p className="text-sm text-gray-600 font-medium">
                 Adicionar item
