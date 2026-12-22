@@ -67,7 +67,7 @@ export function NewClientModal({
   prefilledData,
 }: Props) {
   const queryClient = useQueryClient()
-  const { hasFinancialModule } = usePlanFeatures()
+  const { hasFinancialModule, hasFeature } = usePlanFeatures()
   const { notifyActionError } = usePlanErrorToast()
 
   const [activeTab, setActiveTab] = useState('general')
@@ -89,8 +89,15 @@ export function NewClientModal({
       }),
   })
 
-  const personPaymentMethods = paymentConditions?.person || []
-  const companyPaymentMethods = paymentConditions?.company || []
+  // Limite de crédito desligado na empresa (22/12/2026): o cliente novo não
+  // recebe o valor padrão, nasce sem limite (0 = sem limite)
+  const creditLimitOn = hasFeature('credit_limit_enforcement')
+  const withoutLimit = (defaults: any) =>
+    creditLimitOn || !defaults
+      ? defaults || []
+      : { ...defaults, minValue: 0, maxValue: 0 }
+  const personPaymentMethods = withoutLimit(paymentConditions?.person)
+  const companyPaymentMethods = withoutLimit(paymentConditions?.company)
 
   const transformClientData = (apiData: any): NewClientFormType => {
     if (!apiData) return defaultPersonValues
