@@ -16,7 +16,7 @@ export function CamposPorTela() {
 
   useEffect(() => {
     const grandes = TELAS_DO_DIA_A_DIA.some(
-      (inicio) => pathname === inicio || pathname?.startsWith(`${inicio}/`),
+      (inicio) => pathname === inicio || pathname?.startsWith(inicio + '/'),
     )
     if (grandes) document.documentElement.dataset.campos = 'grandes'
     else delete document.documentElement.dataset.campos
