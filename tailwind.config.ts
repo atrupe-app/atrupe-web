@@ -411,9 +411,10 @@ const config = {
         // Título de página (27/11/2026): 32 px com linha de 32 px, a altura
         // dos botões da direita (h-8). A faixa do título não passa da altura
         // dos botões e não rouba altura da tela. Antes: 40/52. Em 22/12/2026
-        // desceu para 30 px: o Maicol achou o 32 desproporcional
+        // desceu para 30 px e depois para 28 px, o tamanho do número de
+        // destaque: o Maicol achou o 32 desproporcional
         'display-lg': [
-          '30px',
+          '28px',
           { lineHeight: '32px', letterSpacing: '-0.015em' },
         ],
         'display-md': [
