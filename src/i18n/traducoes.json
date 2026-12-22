@@ -27210,5 +27210,17 @@
   "05feb24049": {
     "es": "Precio por cantidad y cantidad mínima.",
     "en": "Price by quantity and minimum quantity."
+  },
+  "cdd2f2ac86": {
+    "es": "La venta va a su caja y se bloquea, para que usted cobre ahora: el punto de caja se abre a continuación. Si algo cambia después, agregue un ítem nuevo o cancele y haga otra venta.",
+    "en": "The sale goes to your register and locks so you can take payment now: the register screen opens next. If something changes later, add a new item or cancel and make another sale."
+  },
+  "d36856e0ae": {
+    "es": "Enviar y cobrar",
+    "en": "Send and receive"
+  },
+  "e89a165566": {
+    "es": "Venta en su caja",
+    "en": "Sale in your register"
   }
 }
