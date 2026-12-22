@@ -919,6 +919,8 @@
     "errorUpdatingTheCreditLimit": "Error updating the credit limit, try again",
     "theLimitSetHereIs": "The limit set here is what each new customer gets when registered, by type: individual or company.",
     "existingCustomersDoNotChange": "Existing customers do not change, except through the advanced options, which apply the default to the chosen customers.",
+    "useCreditLimit": "Use credit limit",
+    "turnItOnToCheck": "Turn it on to check each client's limit when approving a credit sale. When off, no sale is blocked by the limit.",
     "individual": "Individual",
     "company": "Company",
     "enterTheAmountFromWhich": "Enter the amount from which credit sales are accepted for new customers of this type.",

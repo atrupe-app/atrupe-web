@@ -919,6 +919,8 @@
     "errorUpdatingTheCreditLimit": "Error al actualizar el límite de crédito, intente de nuevo",
     "theLimitSetHereIs": "El límite registrado aquí es el que recibe cada cliente nuevo al registrarse, según el tipo: persona física o jurídica.",
     "existingCustomersDoNotChange": "Los clientes que ya existen no cambian, salvo por las opciones avanzadas, que aplican el predeterminado a los clientes elegidos.",
+    "useCreditLimit": "Usar límite de crédito",
+    "turnItOnToCheck": "Actívelo para verificar el límite de cada cliente al aprobar una venta a plazo. Desactivado, ninguna venta queda bloqueada por el límite.",
     "individual": "Persona física",
     "company": "Persona jurídica",
     "enterTheAmountFromWhich": "Indique a partir de qué valor se acepta la venta a plazo para clientes nuevos de este tipo.",

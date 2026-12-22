@@ -948,6 +948,8 @@
     "errorUpdatingTheCreditLimit": "Erro ao atualizar limite de crédito, tente novamente",
     "theLimitSetHereIs": "O limite cadastrado aqui é o que cada cliente novo recebe ao ser cadastrado, conforme o tipo: pessoa física ou jurídica.",
     "existingCustomersDoNotChange": "Os clientes que já existem não mudam, a não ser pelas opções avançadas, que aplicam o padrão aos clientes escolhidos.",
+    "useCreditLimit": "Usar limite de crédito",
+    "turnItOnToCheck": "Ligue para conferir o limite de cada cliente ao aprovar uma venda a prazo. Desligado, nenhuma venda é barrada pelo limite.",
     "individual": "Pessoa Física",
     "company": "Pessoa Jurídica",
     "enterTheAmountFromWhich": "Informe a partir de qual valor a venda a prazo é aceita para clientes novos deste tipo.",
