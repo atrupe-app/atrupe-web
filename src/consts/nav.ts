@@ -80,6 +80,8 @@ export interface MainNavigationType {
   // ela. A receber e A pagar (Maicol, 11/12/2026): o normal é trabalhar no
   // fluxo financeiro; as telas separadas são para quem a empresa limita
   onlyWithPermission?: boolean
+  /** Ver `adminPermission` em components/layout/navAccess.ts */
+  adminPermission?: string
   // Módulo contratado à parte necessário para exibir o item (hoje só
   // nota_fiscal); recurso de plano vai em requiredFeature
   requiredModule?: string
@@ -165,6 +167,7 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: ['financial:receivable:view', 'values:values:view'],
         requireAllPermissions: true,
         onlyWithPermission: true,
+        adminPermission: 'financial:receivable:view',
         requiredFeature: 'accounts_receivable',
       },
       {
@@ -174,6 +177,7 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: ['financial:payable:view', 'values:values:view'],
         requireAllPermissions: true,
         onlyWithPermission: true,
+        adminPermission: 'financial:payable:view',
         requiredFeature: 'accounts_payable',
       },
       {

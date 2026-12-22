@@ -8,10 +8,18 @@ interface NavPermissionItem {
   requireAllPermissions?: boolean
   /** Nem o administrador vê sem a permissão (consts/nav.ts) */
   onlyWithPermission?: boolean
+  /**
+   * A permissão que, marcada no cargo de administrador (Cargos ›
+   * Administrador › Permissões), mostra o item `onlyWithPermission` para ele
+   * (22/12/2026)
+   */
+  adminPermission?: string
 }
 
 interface PermissionChecks {
   isAdmin?: boolean
+  /** As permissões gravadas no cargo, sem o "acesso total" do administrador */
+  grantedPermissions?: string[]
   hasAnyPermission: (permissions: string[]) => boolean
   hasAllPermissions: (permissions: string[]) => boolean
 }
@@ -19,13 +27,25 @@ interface PermissionChecks {
 /** O item de menu passa pela permissão do cargo (o administrador vê tudo). */
 export function navPermissionAllowed(
   item: NavPermissionItem,
-  { isAdmin, hasAnyPermission, hasAllPermissions }: PermissionChecks,
+  {
+    isAdmin,
+    grantedPermissions = [],
+    hasAnyPermission,
+    hasAllPermissions,
+  }: PermissionChecks,
 ) {
-  const { permission, requireAllPermissions, onlyWithPermission } = item
+  const {
+    permission,
+    requireAllPermissions,
+    onlyWithPermission,
+    adminPermission,
+  } = item
   if (!permission) return true
-  // O administrador não tem como receber a permissão (o cargo dele vem com
-  // tudo e não se edita): o item não é para ele
-  if (onlyWithPermission && isAdmin) return false
+  // O cargo de administrador vem com tudo: o item só aparece para ele com a
+  // permissão marcada no cargo dele (Cargos › Administrador › Permissões)
+  if (onlyWithPermission && isAdmin) {
+    return !!adminPermission && grantedPermissions.includes(adminPermission)
+  }
   if (isAdmin) return true
 
   const permissions = Array.isArray(permission) ? permission : [permission]

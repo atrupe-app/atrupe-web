@@ -131,6 +131,7 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
   const checkPermission = (item: NavigationItem) =>
     navPermissionAllowed(item, {
       isAdmin: session.user.isAdmin,
+      grantedPermissions: session.user.permissions,
       hasAnyPermission,
       hasAllPermissions,
     })

@@ -184,9 +184,17 @@ const PERMISSION_FEATURES: Record<string, string[]> = {
   'stock.lot': ['purchasing'],
 }
 
+/**
+ * O cargo de administrador passa em tudo; nele só se marcam estas, que
+ * mostram no menu dele A receber e A pagar (Maicol, 22/12/2026). A API aceita
+ * só estas no cargo de administrador.
+ */
+const ADMIN_OPTIONAL_PERMISSIONS = ['financial.receivable', 'financial.payable']
+
 export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
   const queryClient = useQueryClient()
-  const { data: session } = useSession()
+  const { data: session, update: updateSession } = useSession()
+  const isAdminRole = !!rowData?.isAdmin
   const { hasAnyFeature } = usePlanFeatures()
   const { getAvailableFrom } = usePlanCatalog()
 
@@ -203,6 +211,13 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
 
   // Só aparece a permissão de uma tela que o plano da empresa inclui.
   const _shouldShowPermission = (section: string, item: string) => {
+    if (
+      isAdminRole &&
+      !ADMIN_OPTIONAL_PERMISSIONS.includes(`${section}.${item}`)
+    ) {
+      return false
+    }
+
     const features = PERMISSION_FEATURES[`${section}.${item}`]
     if (features && !hasAnyFeature(features)) return false
 
@@ -305,7 +320,11 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
   const mutation = useMutation({
     mutationFn: (data: string[]) =>
       updateItem('roleRoute', `${rowData?.id}`, { permissions: data }),
-    onSuccess: () => {
+    onSuccess: async (_result, data) => {
+      // O administrador marcou no próprio cargo: o menu dele muda na hora
+      if (isAdminRole && session?.user?.isAdmin) {
+        await updateSession({ user: { permissions: ['*', ...data] } })
+      }
       queryClient.invalidateQueries({
         queryKey: ['role-permissions', rowData?.id],
       })
@@ -409,7 +428,9 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
               </div>
             </DialogTitle>
             <DialogDescription>
-              A etiqueta ao lado da permissão mostra o plano que a liberou.
+              {isAdminRole
+                ? 'O administrador já tem acesso a tudo. Aqui você escolhe se A receber e A pagar aparecem no menu dele.'
+                : 'A etiqueta ao lado da permissão mostra o plano que a liberou.'}
             </DialogDescription>
           </DialogHeader>
           <DialogBody>
@@ -477,73 +498,86 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
                                   />
                                 </TableCell>
                                 <TableCell className="text-center">
-                                  <CheckboxBasic
-                                    name={`check-edit-${section.key}`}
-                                    className="flex-none mx-auto"
-                                    checked={
-                                      filteredItems.length > 0 &&
-                                      filteredItems.every((item) =>
-                                        form.watch(
-                                          `${section.key}:${item.key}.edit` as FieldPath<FormType>,
-                                        ),
-                                      )
-                                    }
-                                    onCheckedChange={(checked) =>
-                                      handleCheckAllColumnInSection(
-                                        section.key,
-                                        filteredItems,
-                                        'edit',
-                                        checked as boolean,
-                                      )
-                                    }
-                                  />
+                                  {isAdminRole ? (
+                                    <span className="text-gray-300">-</span>
+                                  ) : (
+                                    <CheckboxBasic
+                                      name={`check-edit-${section.key}`}
+                                      className="flex-none mx-auto"
+                                      checked={
+                                        filteredItems.length > 0 &&
+                                        filteredItems.every((item) =>
+                                          form.watch(
+                                            `${section.key}:${item.key}.edit` as FieldPath<FormType>,
+                                          ),
+                                        )
+                                      }
+                                      onCheckedChange={(checked) =>
+                                        handleCheckAllColumnInSection(
+                                          section.key,
+                                          filteredItems,
+                                          'edit',
+                                          checked as boolean,
+                                        )
+                                      }
+                                    />
+                                  )}
                                 </TableCell>
                                 <TableCell className="text-center">
-                                  <CheckboxBasic
-                                    name={`check-create-${section.key}`}
-                                    className="flex-none mx-auto"
-                                    checked={
-                                      filteredItems.length > 0 &&
-                                      filteredItems.every((item) =>
-                                        form.watch(
-                                          `${section.key}:${item.key}.create` as FieldPath<FormType>,
-                                        ),
-                                      )
-                                    }
-                                    onCheckedChange={(checked) =>
-                                      handleCheckAllColumnInSection(
-                                        section.key,
-                                        filteredItems,
-                                        'create',
-                                        checked as boolean,
-                                      )
-                                    }
-                                  />
+                                  {isAdminRole ? (
+                                    <span className="text-gray-300">-</span>
+                                  ) : (
+                                    <CheckboxBasic
+                                      name={`check-create-${section.key}`}
+                                      className="flex-none mx-auto"
+                                      checked={
+                                        filteredItems.length > 0 &&
+                                        filteredItems.every((item) =>
+                                          form.watch(
+                                            `${section.key}:${item.key}.create` as FieldPath<FormType>,
+                                          ),
+                                        )
+                                      }
+                                      onCheckedChange={(checked) =>
+                                        handleCheckAllColumnInSection(
+                                          section.key,
+                                          filteredItems,
+                                          'create',
+                                          checked as boolean,
+                                        )
+                                      }
+                                    />
+                                  )}
                                 </TableCell>
                                 <TableCell className="text-center">
-                                  <CheckboxBasic
-                                    name={`check-delete-${section.key}`}
-                                    className="flex-none mx-auto"
-                                    checked={
-                                      filteredItems.length > 0 &&
-                                      filteredItems.every((item) =>
-                                        form.watch(
-                                          `${section.key}:${item.key}.delete` as FieldPath<FormType>,
-                                        ),
-                                      )
-                                    }
-                                    onCheckedChange={(checked) =>
-                                      handleCheckAllColumnInSection(
-                                        section.key,
-                                        filteredItems,
-                                        'delete',
-                                        checked as boolean,
-                                      )
-                                    }
-                                  />
+                                  {isAdminRole ? (
+                                    <span className="text-gray-300">-</span>
+                                  ) : (
+                                    <CheckboxBasic
+                                      name={`check-delete-${section.key}`}
+                                      className="flex-none mx-auto"
+                                      checked={
+                                        filteredItems.length > 0 &&
+                                        filteredItems.every((item) =>
+                                          form.watch(
+                                            `${section.key}:${item.key}.delete` as FieldPath<FormType>,
+                                          ),
+                                        )
+                                      }
+                                      onCheckedChange={(checked) =>
+                                        handleCheckAllColumnInSection(
+                                          section.key,
+                                          filteredItems,
+                                          'delete',
+                                          checked as boolean,
+                                        )
+                                      }
+                                    />
+                                  )}
                                 </TableCell>
                                 <TableCell className="text-center">
-                                  {exportableItems.length > 0 ? (
+                                  {exportableItems.length > 0 &&
+                                  !isAdminRole ? (
                                     <CheckboxBasic
                                       name={`check-export-${section.key}`}
                                       className="flex-none mx-auto"
@@ -594,46 +628,73 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
                                     />
                                   </TableCell>
                                   <TableCell className="text-center">
-                                    <FormCheckbox<FormType>
-                                      name={`${baseKey}.edit`}
-                                      label=""
-                                      onChange={(checked) => {
-                                        if (checked) {
-                                          form.setValue(`${baseKey}.view`, true)
-                                        }
-                                      }}
-                                    />
+                                    {isAdminRole ? (
+                                      <span className="text-gray-300">-</span>
+                                    ) : (
+                                      <FormCheckbox<FormType>
+                                        name={`${baseKey}.edit`}
+                                        label=""
+                                        onChange={(checked) => {
+                                          if (checked) {
+                                            form.setValue(
+                                              `${baseKey}.view`,
+                                              true,
+                                            )
+                                          }
+                                        }}
+                                      />
+                                    )}
                                   </TableCell>
                                   <TableCell className="text-center">
-                                    <FormCheckbox<FormType>
-                                      name={`${baseKey}.create`}
-                                      label=""
-                                      onChange={(checked) => {
-                                        if (checked) {
-                                          form.setValue(`${baseKey}.view`, true)
-                                          form.setValue(`${baseKey}.edit`, true)
-                                        }
-                                      }}
-                                    />
+                                    {isAdminRole ? (
+                                      <span className="text-gray-300">-</span>
+                                    ) : (
+                                      <FormCheckbox<FormType>
+                                        name={`${baseKey}.create`}
+                                        label=""
+                                        onChange={(checked) => {
+                                          if (checked) {
+                                            form.setValue(
+                                              `${baseKey}.view`,
+                                              true,
+                                            )
+                                            form.setValue(
+                                              `${baseKey}.edit`,
+                                              true,
+                                            )
+                                          }
+                                        }}
+                                      />
+                                    )}
                                   </TableCell>
                                   <TableCell className="text-center">
-                                    <FormCheckbox<FormType>
-                                      name={`${baseKey}.delete`}
-                                      label=""
-                                      onChange={(checked) => {
-                                        if (checked) {
-                                          form.setValue(`${baseKey}.view`, true)
-                                          form.setValue(`${baseKey}.edit`, true)
-                                          form.setValue(
-                                            `${baseKey}.create`,
-                                            true,
-                                          )
-                                        }
-                                      }}
-                                    />
+                                    {isAdminRole ? (
+                                      <span className="text-gray-300">-</span>
+                                    ) : (
+                                      <FormCheckbox<FormType>
+                                        name={`${baseKey}.delete`}
+                                        label=""
+                                        onChange={(checked) => {
+                                          if (checked) {
+                                            form.setValue(
+                                              `${baseKey}.view`,
+                                              true,
+                                            )
+                                            form.setValue(
+                                              `${baseKey}.edit`,
+                                              true,
+                                            )
+                                            form.setValue(
+                                              `${baseKey}.create`,
+                                              true,
+                                            )
+                                          }
+                                        }}
+                                      />
+                                    )}
                                   </TableCell>
                                   <TableCell className="text-center">
-                                    {item.exportable ? (
+                                    {item.exportable && !isAdminRole ? (
                                       <FormCheckbox<FormType>
                                         name={`${baseKey}.export`}
                                         label=""

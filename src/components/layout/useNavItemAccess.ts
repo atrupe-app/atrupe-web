@@ -36,6 +36,7 @@ export function useNavItemAccess() {
     if (
       !navPermissionAllowed(item, {
         isAdmin: session?.user?.isAdmin,
+        grantedPermissions: session?.user?.permissions,
         hasAnyPermission,
         hasAllPermissions,
       })

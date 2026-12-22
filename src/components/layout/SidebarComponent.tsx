@@ -136,6 +136,7 @@ export function SidebarComponent(props: Props) {
   const checkPermission = (item: MainNavigationType) =>
     navPermissionAllowed(item, {
       isAdmin: session.user.isAdmin,
+      grantedPermissions: session.user.permissions,
       hasAnyPermission,
       hasAllPermissions,
     })

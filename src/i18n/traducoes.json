@@ -27247,6 +27247,10 @@
     "es": "Abrir Configuración de finanzas",
     "en": "Open finance settings"
   },
+  "2c0dc2c211": {
+    "es": "El administrador ya tiene acceso a todo. Aquí elige si Cuentas por cobrar y Cuentas por pagar aparecen en su menú.",
+    "en": "The administrator already has access to everything. Here you choose whether Receivables and Payables appear in their menu."
+  },
   "35ef06ca0b": {
     "es": "Más filtros",
     "en": "More filters"
