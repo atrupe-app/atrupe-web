@@ -1018,22 +1018,26 @@ export function QuotationProdDetailModal({
                       disabled
                     />
                   )}
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-4">
-                {items?.fields?.length > 1 && (
-                  <>
+                  {/* Produto com mais de uma parte: a quantidade do item fica
+                      aqui em cima, ao lado da imagem, e não numa linha só
+                      dela (Maicol, 22/12/2026) */}
+                  {items?.fields?.length > 1 && (
                     <FormInput<ProductsFormType>
                       name="quantity"
                       label="Quantidade do item"
                       type="number"
                       min={1}
-                      width="max-sm:basis-full flex-[1_0_160px]"
+                      width="w-full sm:max-w-[200px]"
                     />
-                    <div className="border-b border-1 border-gray-300 h-0 w-full" />
-                  </>
+                  )}
+                </div>
+              </div>
+              <div
+                className={cn(
+                  'flex flex-wrap',
+                  items?.fields?.length > 1 ? 'gap-3' : 'gap-4',
                 )}
-
+              >
                 {items?.fields?.map((item, index) => {
                   // Os três campos entram em ordens diferentes conforme a
                   // medida do item (abaixo); por isso ficam prontos aqui
@@ -1043,7 +1047,7 @@ export function QuotationProdDetailModal({
                     items.fields.length === 1 ? null : (
                       <UnitOfMeasureField
                         name={`items.${index}.unitKind`}
-                        width="max-sm:basis-full flex-[1_0_200px]"
+                        width="max-sm:basis-full flex-[1_0_160px]"
                         disabled
                       />
                     )
@@ -1192,14 +1196,22 @@ export function QuotationProdDetailModal({
                   )
                   return (
                     <div
-                      className="relative flex w-full min-w-0 flex-wrap gap-4"
+                      className={cn(
+                        'relative flex w-full min-w-0 flex-wrap',
+                        // Com mais de uma parte, cada uma num quadro, com os
+                        // campos juntos (Maicol, 22/12/2026)
+                        items.fields.length > 1
+                          ? 'gap-x-3 gap-y-2 rounded-lg border border-gray-200 p-3'
+                          : 'gap-4',
+                      )}
                       key={item.id}
                     >
                       {/* Com um item só, o nome repete o título e a
                           descrição: no celular sai, para sobrar espaço */}
                       <span
                         className={cn(
-                          'text-sm font-semibold text-gray-700 leading-4 w-[100%] my-2',
+                          'text-sm font-semibold text-gray-700 leading-4 w-[100%]',
+                          items.fields.length > 1 ? 'mb-1' : 'my-2',
                           // Com um item só, o nome repete o título e a descrição
                           items.fields.length === 1 && 'hidden',
                         )}
@@ -1239,6 +1251,13 @@ export function QuotationProdDetailModal({
                             {quantityField}
                             {measureField}
                           </div>
+                        </>
+                      ) : items.fields.length > 1 ? (
+                        // Várias partes: unidade, quantidade e os preços
+                        // seguem na mesma linha
+                        <>
+                          {unitField}
+                          {quantityField}
                         </>
                       ) : (
                         <div className="flex w-full flex-wrap gap-4">
