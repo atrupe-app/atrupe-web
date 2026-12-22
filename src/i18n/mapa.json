@@ -287,16 +287,6 @@
    "src/app/(app-sidebar)/admin/academy/page.tsx:352 (jsx)"
   ]
  },
- "admin.academy.ordem": {
-  "pt": "Ordem",
-  "marcas": [
-   "interno"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/admin/academy/page.tsx:426 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsFilter.tsx:79 (atributo:label)"
-  ]
- },
  "admin.academy.ordemDeveSerMaiorOu": {
   "pt": "Ordem deve ser maior ou igual a 1",
   "marcas": [
@@ -355,7 +345,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Table/Filter.tsx:33 (propriedade:label)",
    "src/app/(app-sidebar)/admin/sistema/novidades/page.tsx:89 (propriedade:label)",
    "src/app/(app-sidebar)/admin/sistema/planos/components/ComparisonEditor.tsx:33 (propriedade:label)",
-   "src/consts/nav.ts:582 (propriedade:title)"
+   "src/consts/nav.ts:586 (propriedade:title)"
   ]
  },
  "admin.academy.tituloDoBotao": {
@@ -1142,7 +1132,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/atendimento/grupos/page.tsx:15 (atributo:title)",
-   "src/consts/nav.ts:689 (propriedade:title)"
+   "src/consts/nav.ts:693 (propriedade:title)"
   ]
  },
  "admin.atendimento.gruposDoWhatsapp": {
@@ -1599,7 +1589,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/atendimento/lacunas/page.tsx:13 (atributo:title)",
-   "src/consts/nav.ts:684 (propriedade:title)"
+   "src/consts/nav.ts:688 (propriedade:title)"
   ]
  },
  "admin.atendimento.oQueORoboPode": {
@@ -1720,7 +1710,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/atendimento/page.tsx:19 (atributo:title)",
-   "src/consts/nav.ts:669 (propriedade:title)"
+   "src/consts/nav.ts:673 (propriedade:title)"
   ]
  },
  "admin.atendimento.palavrasQueChamamAEquipe": {
@@ -2508,7 +2498,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/avaliacao/cadastros-incompletos/components/Main.tsx:18 (atributo:title)",
    "src/app/(app-sidebar)/admin/avaliacao/cadastros-incompletos/page.tsx:9 (propriedade:title)",
-   "src/consts/nav.ts:617 (propriedade:title)"
+   "src/consts/nav.ts:621 (propriedade:title)"
   ]
  },
  "admin.avaliacao.celularEObrigatorio": {
@@ -2621,7 +2611,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/avaliacao/contas-em-analise/components/Main.tsx:76 (atributo:title)",
    "src/app/(app-sidebar)/admin/avaliacao/contas-em-analise/page.tsx:9 (propriedade:title)",
-   "src/consts/nav.ts:627 (propriedade:title)"
+   "src/consts/nav.ts:631 (propriedade:title)"
   ]
  },
  "admin.avaliacao.contasTrial": {
@@ -3577,7 +3567,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/acessos/components/Main.tsx:113 (atributo:title)",
-   "src/consts/nav.ts:644 (propriedade:title)"
+   "src/consts/nav.ts:648 (propriedade:title)"
   ]
  },
  "admin.clientes.acoesDaConta": {
@@ -4234,7 +4224,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Main.tsx:107 (atributo:title)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/page.tsx:9 (propriedade:title)",
-   "src/consts/nav.ts:639 (propriedade:title)"
+   "src/consts/nav.ts:643 (propriedade:title)"
   ]
  },
  "admin.clientes.get": {
@@ -4408,7 +4398,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Table/Filter.tsx:101 (atributo:label)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/[companyId]/components/AccountDetails.tsx:343 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:426 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:447 (jsx)"
   ]
  },
  "admin.clientes.modulos": {
@@ -4732,7 +4722,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/billing.ts:76 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:193 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:201 (propriedade:label)"
   ]
  },
  "admin.clientes.origemDoCadastro": {
@@ -5999,7 +5989,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/acessos-bloqueados/page.tsx:29 (atributo:title)",
-   "src/consts/nav.ts:717 (propriedade:title)"
+   "src/consts/nav.ts:721 (propriedade:title)"
   ]
  },
  "admin.sistema.acessosBloqueadosSistema": {
@@ -8897,7 +8887,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/registro/page.tsx:30 (atributo:title)",
-   "src/consts/nav.ts:729 (propriedade:title)"
+   "src/consts/nav.ts:733 (propriedade:title)"
   ]
  },
  "admin.sistema.registroDoSuperAdminSistema": {
@@ -9456,7 +9446,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/tela-de-entrada/page.tsx:18 (atributo:title)",
-   "src/consts/nav.ts:723 (propriedade:title)"
+   "src/consts/nav.ts:727 (propriedade:title)"
   ]
  },
  "admin.sistema.telaDeEntradaAtualizadaPara": {
@@ -14771,7 +14761,7 @@
  "comum.components.closeMenu": {
   "pt": "Fechar menu",
   "usos": [
-   "src/components/layout/MobileSidebar.tsx:248 (atributo:aria-label)"
+   "src/components/layout/MobileSidebar.tsx:249 (atributo:aria-label)"
   ]
  },
  "comum.components.closeSearch": {
@@ -14840,8 +14830,8 @@
  "comum.components.collapseMenu": {
   "pt": "Recolher menu",
   "usos": [
-   "src/components/layout/SidebarComponent.tsx:334 (atributo:aria-label)",
-   "src/components/layout/SidebarComponent.tsx:349 (jsx)"
+   "src/components/layout/SidebarComponent.tsx:335 (atributo:aria-label)",
+   "src/components/layout/SidebarComponent.tsx:350 (jsx)"
   ]
  },
  "comum.components.comCstEClassificacaoIbs": {
@@ -14856,9 +14846,9 @@
  "comum.components.companyLogo": {
   "pt": "logo empresa",
   "usos": [
-   "src/components/layout/SidebarComponent.tsx:269 (atributo:alt)",
-   "src/components/layout/SidebarComponent.tsx:286 (atributo:alt)",
-   "src/components/layout/SidebarComponent.tsx:300 (atributo:alt)"
+   "src/components/layout/SidebarComponent.tsx:270 (atributo:alt)",
+   "src/components/layout/SidebarComponent.tsx:287 (atributo:alt)",
+   "src/components/layout/SidebarComponent.tsx:301 (atributo:alt)"
   ]
  },
  "comum.components.completarCadastro": {
@@ -15522,8 +15512,8 @@
  "comum.components.expandMenu": {
   "pt": "Expandir menu",
   "usos": [
-   "src/components/layout/SidebarComponent.tsx:334 (atributo:aria-label)",
-   "src/components/layout/SidebarComponent.tsx:349 (jsx)"
+   "src/components/layout/SidebarComponent.tsx:335 (atributo:aria-label)",
+   "src/components/layout/SidebarComponent.tsx:350 (jsx)"
   ]
  },
  "comum.components.expectedBalanceReceivablePayable": {
@@ -17160,7 +17150,7 @@
   "pt": "Sistema",
   "usos": [
    "src/components/layout/theme-options.ts:26 (propriedade:label)",
-   "src/consts/nav.ts:701 (propriedade:title)"
+   "src/consts/nav.ts:705 (propriedade:title)"
   ]
  },
  "comum.components.technicalDescription": {
@@ -17214,12 +17204,12 @@
    "path"
   ],
   "usos": [
-   "src/components/layout/MobileSidebar.tsx:313 (validacao)",
-   "src/components/layout/MobileSidebar.tsx:323 (validacao)",
-   "src/components/layout/MobileSidebar.tsx:331 (validacao)",
-   "src/components/layout/MobileSidebar.tsx:395 (validacao)",
-   "src/components/layout/MobileSidebar.tsx:412 (validacao)",
-   "src/components/layout/SidebarComponent.tsx:393 (validacao)"
+   "src/components/layout/MobileSidebar.tsx:314 (validacao)",
+   "src/components/layout/MobileSidebar.tsx:324 (validacao)",
+   "src/components/layout/MobileSidebar.tsx:332 (validacao)",
+   "src/components/layout/MobileSidebar.tsx:396 (validacao)",
+   "src/components/layout/MobileSidebar.tsx:413 (validacao)",
+   "src/components/layout/SidebarComponent.tsx:394 (validacao)"
   ]
  },
  "comum.components.texto13": {
@@ -17900,7 +17890,7 @@
  "comum.consts.bot": {
   "pt": "Robô",
   "usos": [
-   "src/consts/nav.ts:674 (propriedade:title)"
+   "src/consts/nav.ts:678 (propriedade:title)"
   ]
  },
  "comum.consts.byTheTimeEachPiece": {
@@ -17984,7 +17974,7 @@
  "comum.consts.costsAndPricing": {
   "pt": "Custos e preços",
   "usos": [
-   "src/consts/nav.ts:236 (propriedade:title)"
+   "src/consts/nav.ts:240 (propriedade:title)"
   ]
  },
  "comum.consts.couldNotCreateTheSales": {
@@ -18167,13 +18157,13 @@
  "comum.consts.dfc": {
   "pt": "DFC",
   "usos": [
-   "src/consts/nav.ts:493 (propriedade:title)"
+   "src/consts/nav.ts:497 (propriedade:title)"
   ]
  },
  "comum.consts.discountCoupons": {
   "pt": "Cupons de desconto",
   "usos": [
-   "src/consts/nav.ts:734 (propriedade:title)"
+   "src/consts/nav.ts:738 (propriedade:title)"
   ]
  },
  "comum.consts.distribution": {
@@ -18228,7 +18218,7 @@
  "comum.consts.evaluation": {
   "pt": "Avaliação",
   "usos": [
-   "src/consts/nav.ts:612 (propriedade:title)"
+   "src/consts/nav.ts:616 (propriedade:title)"
   ]
  },
  "comum.consts.expectedTransaction": {
@@ -18388,7 +18378,7 @@
  "comum.consts.integrations": {
   "pt": "Integrações",
   "usos": [
-   "src/consts/nav.ts:706 (propriedade:title)"
+   "src/consts/nav.ts:710 (propriedade:title)"
   ]
  },
  "comum.consts.invalidCompany": {
@@ -18430,7 +18420,7 @@
  "comum.consts.legacyMigration": {
   "pt": "Migração do legado",
   "usos": [
-   "src/consts/nav.ts:744 (propriedade:title)"
+   "src/consts/nav.ts:748 (propriedade:title)"
   ]
  },
  "comum.consts.logisticsAndTransport": {
@@ -18565,8 +18555,8 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/consts/nav.ts:330 (propriedade:title)",
-   "src/consts/nav.ts:541 (propriedade:title)"
+   "src/consts/nav.ts:334 (propriedade:title)",
+   "src/consts/nav.ts:545 (propriedade:title)"
   ]
  },
  "comum.consts.onHold": {
@@ -18626,7 +18616,7 @@
  "comum.consts.page": {
   "pt": "Page",
   "usos": [
-   "src/consts/nav.ts:764 (propriedade:title)"
+   "src/consts/nav.ts:768 (propriedade:title)"
   ]
  },
  "comum.consts.painting": {
@@ -18686,7 +18676,7 @@
  "comum.consts.pointOfSalePos": {
   "pt": "Frente de caixa (PDV)",
   "usos": [
-   "src/consts/nav.ts:197 (propriedade:title)"
+   "src/consts/nav.ts:201 (propriedade:title)"
   ]
  },
  "comum.consts.preRegistration": {
@@ -18752,7 +18742,7 @@
  "comum.consts.reports": {
   "pt": "Relatórios",
   "usos": [
-   "src/consts/nav.ts:452 (propriedade:title)"
+   "src/consts/nav.ts:456 (propriedade:title)"
   ]
  },
  "comum.consts.restart": {
@@ -18795,7 +18785,7 @@
  "comum.consts.secondaryNavigation": {
   "pt": "Navegação secundária",
   "usos": [
-   "src/consts/nav.ts:759 (propriedade:title)"
+   "src/consts/nav.ts:763 (propriedade:title)"
   ]
  },
  "comum.consts.setByTheSalesperson": {
@@ -18825,13 +18815,13 @@
  "comum.consts.stockBalance": {
   "pt": "Saldo do estoque",
   "usos": [
-   "src/consts/nav.ts:414 (propriedade:title)"
+   "src/consts/nav.ts:418 (propriedade:title)"
   ]
  },
  "comum.consts.suggestions": {
   "pt": "Sugestões",
   "usos": [
-   "src/consts/nav.ts:679 (propriedade:title)"
+   "src/consts/nav.ts:683 (propriedade:title)"
   ]
  },
  "comum.consts.supplierNotFound": {
@@ -18849,7 +18839,7 @@
  "comum.consts.taxParameters": {
   "pt": "Parâmetros fiscais",
   "usos": [
-   "src/consts/nav.ts:711 (propriedade:title)"
+   "src/consts/nav.ts:715 (propriedade:title)"
   ]
  },
  "comum.consts.templateNotFound": {
@@ -18981,7 +18971,7 @@
  "comum.consts.trialAccounts": {
   "pt": "Contas trials",
   "usos": [
-   "src/consts/nav.ts:622 (propriedade:title)"
+   "src/consts/nav.ts:626 (propriedade:title)"
   ]
  },
  "comum.consts.unauthorized": {
@@ -19160,9 +19150,9 @@
   "usos": [
    "src/app/(app-sidebar)/academy/[planName]/page.tsx:144 (jsx)",
    "src/app/(app-sidebar)/admin/academy/page.tsx:347 (atributo:title)",
-   "src/consts/nav.ts:577 (propriedade:title)",
-   "src/consts/nav.ts:651 (propriedade:title)",
-   "src/consts/nav.ts:656 (propriedade:title)"
+   "src/consts/nav.ts:581 (propriedade:title)",
+   "src/consts/nav.ts:655 (propriedade:title)",
+   "src/consts/nav.ts:660 (propriedade:title)"
   ]
  },
  "comum.geral.accountsPayable": {
@@ -19336,9 +19326,9 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Table/Filter.tsx:41 (propriedade:label)",
    "src/app/(app-sidebar)/admin/components/OrigemDoCadastro.tsx:181 (propriedade:label)",
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:86 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:192 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:222 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:237 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:200 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:258 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:273 (propriedade:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/shared.tsx:44 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:90 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:224 (atributo:placeholder)",
@@ -19779,7 +19769,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/ReduceUsersDialog.tsx:240 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/RemoveModuleDialog.tsx:109 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Delete/index.tsx:92 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:731 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:792 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:155 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/InactiveEmployee/index.tsx:106 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/InactiveUser/index.tsx:105 (jsx)",
@@ -20003,7 +19993,7 @@
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:57 (propriedade:text)",
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:64 (propriedade:text)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:301 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:197 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:205 (propriedade:label)",
    "src/consts/financial.ts:9 (propriedade:text)",
    "src/consts/productionManager.ts:93 (propriedade:text)",
    "src/consts/receivables.ts:57 (propriedade:text)"
@@ -20034,7 +20024,7 @@
    "src/app/sandbox/estados-de-plano/page.tsx:62 (propriedade:title)",
    "src/app/sandbox/estados-de-plano/page.tsx:71 (propriedade:title)",
    "src/app/sandbox/estados-de-plano/page.tsx:100 (propriedade:title)",
-   "src/consts/nav.ts:188 (propriedade:title)"
+   "src/consts/nav.ts:192 (propriedade:title)"
   ]
  },
  "comum.geral.category": {
@@ -20227,8 +20217,8 @@
    "src/app/(app-sidebar)/cadastros/clientes/page.tsx:10 (propriedade:title)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/avulsa/components/ClientSelect.tsx:360 (atributo:heading)",
    "src/app/sandbox/nav-menu/page.tsx:291 (propriedade:label)",
-   "src/consts/nav.ts:342 (propriedade:title)",
-   "src/consts/nav.ts:634 (propriedade:title)"
+   "src/consts/nav.ts:346 (propriedade:title)",
+   "src/consts/nav.ts:638 (propriedade:title)"
   ]
  },
  "comum.geral.cnae": {
@@ -20374,7 +20364,7 @@
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:196 (atributo:alt)",
    "src/app/sandbox/locacao/components/RentalContract.tsx:276 (atributo:alt)",
-   "src/components/layout/MobileSidebar.tsx:225 (atributo:alt)"
+   "src/components/layout/MobileSidebar.tsx:226 (atributo:alt)"
   ]
  },
  "comum.geral.complemento": {
@@ -20444,7 +20434,7 @@
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Table/Data.tsx:378 (jsx)",
    "src/app/sandbox/modal/page.tsx:472 (jsx)",
    "src/app/sandbox/nav-menu/page.tsx:305 (propriedade:label)",
-   "src/consts/nav.ts:509 (propriedade:title)"
+   "src/consts/nav.ts:513 (propriedade:title)"
   ]
  },
  "comum.geral.configurandoModuloFiscal": {
@@ -20476,9 +20466,9 @@
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/EmissorListItem.tsx:495 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/Main.tsx:185 (atributo:tooltip)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceItems.tsx:221 (jsx)",
-   "src/components/layout/MobileSidebar.tsx:346 (jsx)",
-   "src/components/layout/SidebarComponent.tsx:429 (jsx)",
-   "src/components/layout/SidebarComponent.tsx:604 (jsx)"
+   "src/components/layout/MobileSidebar.tsx:347 (jsx)",
+   "src/components/layout/SidebarComponent.tsx:430 (jsx)",
+   "src/components/layout/SidebarComponent.tsx:605 (jsx)"
   ]
  },
  "comum.geral.configurarDepois": {
@@ -20618,7 +20608,7 @@
    "src/app/(app-sidebar)/base-de-custos/layout.tsx:55 (atributo:title)",
    "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:159 (jsx)",
    "src/app/sandbox/estados-de-plano/page.tsx:80 (propriedade:title)",
-   "src/consts/nav.ts:243 (propriedade:title)"
+   "src/consts/nav.ts:247 (propriedade:title)"
   ]
  },
  "comum.geral.couldnTGenerateThePdf": {
@@ -20709,7 +20699,7 @@
    "src/app/sandbox/tabs/page.tsx:213 (jsx)",
    "src/app/sandbox/tabs/page.tsx:240 (jsx)",
    "src/app/sandbox/tabs/page.tsx:272 (jsx)",
-   "src/components/layout/MobileSidebar.tsx:219 (atributo:aria-label)"
+   "src/components/layout/MobileSidebar.tsx:220 (atributo:aria-label)"
   ]
  },
  "comum.geral.data": {
@@ -20812,7 +20802,7 @@
    "src/app/(app-sidebar)/producao/setores/components/SectorsHome.tsx:43 (atributo:title)",
    "src/app/(app-sidebar)/producao/setores/page.tsx:8 (propriedade:title)",
    "src/app/(app-sidebar)/producao/setores/page.tsx:24 (propriedade:title)",
-   "src/consts/nav.ts:287 (propriedade:title)"
+   "src/consts/nav.ts:291 (propriedade:title)"
   ]
  },
  "comum.geral.desconto": {
@@ -21229,7 +21219,7 @@
    "src/app/(app-sidebar)/cadastros/clientes/components/ClientsTable/ClientsData.tsx:282 (atributo:tooltip)",
    "src/app/(app-sidebar)/cadastros/components/Categories/index.tsx:85 (propriedade:confirmLabel)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Delete/index.tsx:99 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:172 (atributo:tooltip)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:171 (atributo:tooltip)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetReadingsCard.tsx:99 (propriedade:confirmLabel)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetTabs.tsx:100 (propriedade:confirmLabel)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetTabs.tsx:302 (propriedade:confirmLabel)",
@@ -21259,7 +21249,7 @@
    "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:26 (propriedade:label)",
    "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:124 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:330 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:224 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:260 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:55 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:294 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:81 (jsx)",
@@ -21392,9 +21382,9 @@
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:86 (jsx)",
    "src/app/sandbox/locacao/page.tsx:119 (jsx)",
    "src/app/sandbox/nav-menu/page.tsx:264 (propriedade:label)",
-   "src/consts/nav.ts:157 (propriedade:title)",
-   "src/consts/nav.ts:479 (propriedade:title)",
-   "src/consts/nav.ts:527 (propriedade:title)",
+   "src/consts/nav.ts:159 (propriedade:title)",
+   "src/consts/nav.ts:483 (propriedade:title)",
+   "src/consts/nav.ts:531 (propriedade:title)",
    "src/consts/plans.ts:46 (propriedade:title)"
   ]
  },
@@ -21414,7 +21404,7 @@
    "src/app/(app-sidebar)/configuracoes/financeiro/FinanceSettingsClient.tsx:81 (propriedade:title)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/FixedExpenses.tsx:295 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/page.tsx:10 (propriedade:title)",
-   "src/consts/nav.ts:206 (propriedade:title)"
+   "src/consts/nav.ts:210 (propriedade:title)"
   ]
  },
  "comum.geral.folhaInteira": {
@@ -21662,7 +21652,7 @@
    "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:233 (propriedade:label)",
    "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:25 (propriedade:label)",
    "src/app/(app-sidebar)/dashboard/components/RevenueExpenseChart.tsx:120 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:223 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:259 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:51 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/dfc/components/ChartsSection.tsx:290 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:81 (jsx)",
@@ -22353,6 +22343,17 @@
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/ImportOrder/ImportOrderModal.tsx:333 (jsx)"
   ]
  },
+ "comum.geral.ordem": {
+  "pt": "Ordem",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/academy/page.tsx:426 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsFilter.tsx:79 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:228 (atributo:label)"
+  ]
+ },
  "comum.geral.order": {
   "pt": "Pedido",
   "usos": [
@@ -22413,7 +22414,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:196 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:204 (propriedade:label)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryBoard.tsx:230 (jsx)",
    "src/app/sandbox/icones/page.tsx:112 (jsx)"
   ]
@@ -22493,7 +22494,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:465 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:877 (jsx)",
    "src/components/common/PaperPicker.tsx:114 (atributo:aria-label)",
-   "src/consts/nav.ts:362 (propriedade:title)"
+   "src/consts/nav.ts:366 (propriedade:title)"
   ]
  },
  "comum.geral.passwordConfirmationIsRequired": {
@@ -22539,7 +22540,7 @@
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:145 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:286 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:21 (propriedade:label)",
-   "src/consts/nav.ts:172 (propriedade:title)"
+   "src/consts/nav.ts:175 (propriedade:title)"
   ]
  },
  "comum.geral.paymentDate": {
@@ -22547,6 +22548,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/PaymentsTable.tsx:101 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:196 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:217 (propriedade:label)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/NewItem/index.tsx:186 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:74 (propriedade:label)"
   ]
@@ -22603,9 +22605,9 @@
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:232 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/NfeAvulsaSection.tsx:150 (propriedade:label)",
    "src/app/sandbox/tema/page.tsx:350 (jsx)",
-   "src/components/layout/MobileSidebar.tsx:346 (jsx)",
-   "src/components/layout/SidebarComponent.tsx:429 (jsx)",
-   "src/components/layout/SidebarComponent.tsx:603 (jsx)",
+   "src/components/layout/MobileSidebar.tsx:347 (jsx)",
+   "src/components/layout/SidebarComponent.tsx:430 (jsx)",
+   "src/components/layout/SidebarComponent.tsx:604 (jsx)",
    "src/consts/financial.ts:8 (propriedade:text)"
   ]
  },
@@ -22633,7 +22635,7 @@
    "src/app/(app-sidebar)/admin/atendimento/_components/LacunasRobo.tsx:44 (atributo:label)",
    "src/app/(app-sidebar)/dashboard/components/DashboardPeriodFilter.tsx:27 (atributo:aria-label)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/DatePicker.tsx:105 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:166 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:174 (atributo:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/GeneralViews.tsx:121 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/FiltersBar.tsx:74 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/dfc/components/FiltersBar.tsx:56 (atributo:label)",
@@ -22688,7 +22690,7 @@
    "src/app/(blank-layout-pages)/assinatura/concluir/page.tsx:351 (atributo:title)",
    "src/app/(blank-layout-pages)/assinatura/contratacao/components/ContractingFlow.tsx:445 (atributo:title)",
    "src/app/(blank-layout-pages)/assinatura/contratacao/components/EvolutionFlow.tsx:253 (atributo:title)",
-   "src/components/layout/SidebarComponent.tsx:676 (atributo:title)"
+   "src/components/layout/SidebarComponent.tsx:677 (atributo:title)"
   ]
  },
  "comum.geral.planos": {
@@ -22700,7 +22702,7 @@
    "src/app/(app-sidebar)/admin/sistema/planos/page.tsx:39 (atributo:title)",
    "src/app/(blank-layout-pages)/assinatura/components/trail/EvolutionHub.tsx:189 (atributo:title)",
    "src/app/(blank-layout-pages)/assinatura/components/trail/PlanTrail.tsx:184 (atributo:title)",
-   "src/consts/nav.ts:739 (propriedade:title)"
+   "src/consts/nav.ts:743 (propriedade:title)"
   ]
  },
  "comum.geral.pleaseSelectCsvFilesOnly": {
@@ -22759,7 +22761,7 @@
    "src/app/(app-sidebar)/precificacao/layout.tsx:39 (propriedade:title)",
    "src/app/(app-sidebar)/precificacao/layout.tsx:47 (atributo:title)",
    "src/app/(app-sidebar)/relatorios/vendas/components/BreakEvenCard.tsx:165 (jsx)",
-   "src/consts/nav.ts:251 (propriedade:title)"
+   "src/consts/nav.ts:255 (propriedade:title)"
   ]
  },
  "comum.geral.print": {
@@ -22815,8 +22817,8 @@
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:476 (jsx)",
    "src/app/sandbox/locacao/page.tsx:121 (jsx)",
    "src/components/common/fiscal/FiscalEnvironmentBadge.tsx:74 (jsx)",
-   "src/consts/nav.ts:261 (propriedade:title)",
-   "src/consts/nav.ts:561 (propriedade:title)",
+   "src/consts/nav.ts:265 (propriedade:title)",
+   "src/consts/nav.ts:565 (propriedade:title)",
    "src/consts/sectors.ts:129 (propriedade:text)"
   ]
  },
@@ -22858,8 +22860,8 @@
    "src/app/(app-sidebar)/nota-fiscal/components/ProductSelector.tsx:232 (atributo:heading)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/avulsa/nfe/components/ProductSelector.tsx:228 (atributo:heading)",
    "src/app/sandbox/nav-menu/page.tsx:310 (propriedade:label)",
-   "src/consts/nav.ts:384 (propriedade:title)",
-   "src/consts/nav.ts:472 (propriedade:title)",
+   "src/consts/nav.ts:388 (propriedade:title)",
+   "src/consts/nav.ts:476 (propriedade:title)",
    "src/consts/plans.ts:57 (propriedade:title)",
    "src/consts/pricing.ts:13 (propriedade:label)"
   ]
@@ -22871,7 +22873,7 @@
    "src/app/(app-sidebar)/estoque/compras/page.tsx:9 (propriedade:title)",
    "src/app/(app-sidebar)/estoque/compras/page.tsx:24 (propriedade:title)",
    "src/app/(app-sidebar)/relatorios/vendas/components/InactiveClientsTable.tsx:70 (jsx)",
-   "src/consts/nav.ts:436 (propriedade:title)"
+   "src/consts/nav.ts:440 (propriedade:title)"
   ]
  },
  "comum.geral.quantidade": {
@@ -22932,7 +22934,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:439 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/Quotations.tsx:385 (atributo:title)",
    "src/components/common/QuickSaleBadge.tsx:14 (jsx)",
-   "src/consts/nav.ts:126 (propriedade:title)"
+   "src/consts/nav.ts:128 (propriedade:title)"
   ]
  },
  "comum.geral.quote": {
@@ -22975,7 +22977,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/page.tsx:10 (propriedade:title)",
    "src/app/sandbox/icones/page.tsx:107 (jsx)",
    "src/app/sandbox/nav-menu/page.tsx:243 (propriedade:label)",
-   "src/consts/nav.ts:134 (propriedade:title)"
+   "src/consts/nav.ts:136 (propriedade:title)"
   ]
  },
  "comum.geral.r": {
@@ -23131,7 +23133,7 @@
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:271 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:286 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:15 (propriedade:label)",
-   "src/consts/nav.ts:163 (propriedade:title)"
+   "src/consts/nav.ts:165 (propriedade:title)"
   ]
  },
  "comum.geral.received": {
@@ -23501,9 +23503,9 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:241 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:298 (jsx)",
    "src/app/sandbox/nav-menu/page.tsx:237 (propriedade:label)",
-   "src/consts/nav.ts:116 (propriedade:title)",
-   "src/consts/nav.ts:465 (propriedade:title)",
-   "src/consts/nav.ts:548 (propriedade:title)",
+   "src/consts/nav.ts:118 (propriedade:title)",
+   "src/consts/nav.ts:469 (propriedade:title)",
+   "src/consts/nav.ts:552 (propriedade:title)",
    "src/consts/plans.ts:41 (propriedade:title)"
   ]
  },
@@ -23549,7 +23551,7 @@
    "src/app/(app-sidebar)/cadastros/components/Categories/NewItem/index.tsx:155 (jsx)",
    "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:247 (jsx)",
    "src/app/(app-sidebar)/cadastros/papeis/components/PaperDialog.tsx:452 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:740 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:801 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:164 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:400 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/NewUser/index.tsx:302 (jsx)",
@@ -23666,8 +23668,8 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/NewAsset/index.tsx:298 (atributo:placeholder)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/ProductFiscalTab.tsx:199 (atributo:placeholder)",
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:548 (atributo:placeholder)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:219 (atributo:placeholder)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:234 (atributo:placeholder)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:255 (atributo:placeholder)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:270 (atributo:placeholder)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:753 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/RejectQuotation.tsx:156 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/OrdersTable/CancelOrderButton.tsx:214 (atributo:placeholder)",
@@ -23770,7 +23772,7 @@
    "src/app/(app-sidebar)/configuracoes/vendas/venda-rapida/components/QuickSaleSettingsForm.tsx:247 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:336 (atributo:title)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewQuotation.tsx:344 (atributo:label)",
-   "src/consts/nav.ts:664 (propriedade:title)"
+   "src/consts/nav.ts:668 (propriedade:title)"
   ]
  },
  "comum.geral.sheet": {
@@ -23784,7 +23786,7 @@
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollDetail.tsx:50 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollDetail.tsx:88 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/page.tsx:11 (propriedade:title)",
-   "src/consts/nav.ts:213 (propriedade:title)"
+   "src/consts/nav.ts:217 (propriedade:title)"
   ]
  },
  "comum.geral.sim": {
@@ -23894,7 +23896,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2017 (atributo:aria-label)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/NewItem/index.tsx:134 (atributo:label)",
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:170 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:188 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:196 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/components/Payroll.tsx:193 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:73 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:194 (jsx)",
@@ -23968,7 +23970,7 @@
    "src/app/(app-sidebar)/cadastros/fornecedores/components/Suppliers.tsx:178 (atributo:title)",
    "src/app/(app-sidebar)/cadastros/fornecedores/page.tsx:10 (propriedade:title)",
    "src/app/sandbox/nav-menu/page.tsx:292 (propriedade:label)",
-   "src/consts/nav.ts:349 (propriedade:title)"
+   "src/consts/nav.ts:353 (propriedade:title)"
   ]
  },
  "comum.geral.talkToSupport": {
@@ -24105,7 +24107,7 @@
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:781 (atributo:label)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:323 (atributo:title)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:330 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:218 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:254 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollItems.tsx:213 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceEmissionConfigSection.tsx:234 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceConfigSection.tsx:34 (propriedade:label)",
@@ -24166,7 +24168,7 @@
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:93 (propriedade:label)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:93 (propriedade:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:434 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:171 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:179 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceFilter.tsx:33 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceFilter.tsx:109 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:900 (jsx)",
@@ -24459,7 +24461,7 @@
    "src/app/(app-sidebar)/producao/veiculos/components/Vehicles.tsx:111 (atributo:title)",
    "src/app/(app-sidebar)/producao/veiculos/page.tsx:9 (propriedade:title)",
    "src/app/(app-sidebar)/producao/veiculos/page.tsx:29 (propriedade:title)",
-   "src/consts/nav.ts:311 (propriedade:title)"
+   "src/consts/nav.ts:315 (propriedade:title)"
   ]
  },
  "comum.geral.vencimento": {
@@ -24588,7 +24590,7 @@
    "src/app/(app-sidebar)/cadastros/clientes/[id]/layout.tsx:86 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/components/Orders.tsx:268 (atributo:title)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/page.tsx:10 (propriedade:title)",
-   "src/consts/nav.ts:140 (propriedade:title)"
+   "src/consts/nav.ts:142 (propriedade:title)"
   ]
  },
  "comum.hooks.companyNotFoundSignIn": {
@@ -25251,7 +25253,7 @@
  "configuracoes.empresaESistema.advancedPermissions": {
   "pt": "Permissões avançadas",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:662 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:723 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.alAlagoas": {
@@ -25908,7 +25910,7 @@
  "configuracoes.empresaESistema.create": {
   "pt": "Cria",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:429 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:450 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.createTheFirstPosition": {
@@ -25988,7 +25990,7 @@
  "configuracoes.empresaESistema.delete": {
   "pt": "Exclui",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:430 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:451 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.delete2": {
@@ -26177,7 +26179,7 @@
  "configuracoes.empresaESistema.edit": {
   "pt": "Edita",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:428 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:449 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.editAsset": {
@@ -26513,7 +26515,7 @@
  "configuracoes.empresaESistema.export": {
   "pt": "Exporta",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:431 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:452 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.facebook": {
@@ -27725,7 +27727,7 @@
  "configuracoes.empresaESistema.permissionsSaved": {
   "pt": "Permissões salvas",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:313 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:332 (aviso)"
   ]
  },
  "configuracoes.empresaESistema.personalDetails": {
@@ -27815,7 +27817,7 @@
  "configuracoes.empresaESistema.positionPermissions": {
   "pt": "Permissões do cargo",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:408 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:427 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:157 (atributo:tooltip)"
   ]
  },
@@ -27974,7 +27976,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/processos/page.tsx:28 (propriedade:title)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/page.tsx:24 (propriedade:title)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:2008 (jsx)",
-   "src/consts/nav.ts:377 (propriedade:title)"
+   "src/consts/nav.ts:381 (propriedade:title)"
   ]
  },
  "configuracoes.empresaESistema.processesAndBuildUpsUse": {
@@ -28298,7 +28300,7 @@
  "configuracoes.empresaESistema.restrictedActionsOutsideTheDay": {
   "pt": "Ações restritas, fora do dia a dia",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:664 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:725 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.resubscribeToPlan": {
@@ -28810,6 +28812,16 @@
   ]
  },
  "configuracoes.empresaESistema.texto3": {
+  "pt": "{section}.{item}",
+  "vars": [
+   "section",
+   "item"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:216 (validacao)"
+  ]
+ },
+ "configuracoes.empresaESistema.texto4": {
   "pt": "{ASK_PRINCIPAL_ADMIN}",
   "vars": [
    "ASK_PRINCIPAL_ADMIN"
@@ -28818,7 +28830,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/UsersQuotaNotice.tsx:60 (jsx)"
   ]
  },
- "configuracoes.empresaESistema.texto4": {
+ "configuracoes.empresaESistema.texto5": {
   "pt": "ª",
   "marcas": [
    "vitrine"
@@ -28828,7 +28840,7 @@
    "src/app/sandbox/locacao/components/RentalContract.tsx:485 (jsx)"
   ]
  },
- "configuracoes.empresaESistema.texto5": {
+ "configuracoes.empresaESistema.texto6": {
   "pt": "{valor} {unit}",
   "vars": [
    "valor",
@@ -28838,7 +28850,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetAccountSection.tsx:99 (jsx)"
   ]
  },
- "configuracoes.empresaESistema.texto6": {
+ "configuracoes.empresaESistema.texto7": {
   "pt": "{unitCost} / {unit}",
   "vars": [
    "unitCost",
@@ -28848,7 +28860,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetAccountSection.tsx:107 (jsx)"
   ]
  },
- "configuracoes.empresaESistema.texto7": {
+ "configuracoes.empresaESistema.texto8": {
   "pt": "{salePrice} / {unit}",
   "vars": [
    "salePrice",
@@ -28858,13 +28870,19 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetAccountSection.tsx:112 (jsx)"
   ]
  },
- "configuracoes.empresaESistema.texto8": {
+ "configuracoes.empresaESistema.texto9": {
   "pt": "({unitLabel})",
   "vars": [
    "unitLabel"
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetReadingsCard.tsx:144 (jsx)"
+  ]
+ },
+ "configuracoes.empresaESistema.theAdministratorAlreadyHasAccess": {
+  "pt": "O administrador já tem acesso a tudo. Aqui você escolhe se A receber e A pagar aparecem no menu dele.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:432 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.theAmountIsSpreadOver": {
@@ -29082,7 +29100,7 @@
  "configuracoes.empresaESistema.theTagNextToThe": {
   "pt": "A etiqueta ao lado da permissão mostra o plano que a liberou.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:412 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:433 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.theTimePerUnitIn": {
@@ -29513,7 +29531,7 @@
  "configuracoes.empresaESistema.view": {
   "pt": "Visualiza",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:427 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:448 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.viewAgreement": {
@@ -30708,7 +30726,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:308 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:475 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:130 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:78 (atributo:tooltip)"
   ]
  },
  "configuracoes.financeiro.howTheFeeIsCharged": {
@@ -31398,7 +31416,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:308 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:475 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:130 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:78 (atributo:tooltip)"
   ]
  },
  "configuracoes.financeiro.show2": {
@@ -32013,7 +32031,7 @@
   "pt": "Importações",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/importacoes/page.tsx:7 (propriedade:title)",
-   "src/consts/nav.ts:569 (propriedade:title)"
+   "src/consts/nav.ts:573 (propriedade:title)"
   ]
  },
  "configuracoes.importacoes.youDonTHavePermission": {
@@ -36361,7 +36379,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettings.tsx:553 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Main.tsx:114 (jsx)",
-   "src/components/layout/MobileSidebar.tsx:457 (jsx)"
+   "src/components/layout/MobileSidebar.tsx:458 (jsx)"
   ]
  },
  "configuracoes.producao.saturday": {
@@ -39504,7 +39522,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/components/ProcessEditor.tsx:472 (propriedade:confirmLabel)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:889 (propriedade:confirmLabel)",
-   "src/components/layout/MobileSidebar.tsx:479 (jsx)",
+   "src/components/layout/MobileSidebar.tsx:480 (jsx)",
    "src/components/layout/UserDropdown.tsx:123 (jsx)"
   ]
  },
@@ -39736,7 +39754,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/Materials.tsx:169 (atributo:title)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/page.tsx:12 (propriedade:title)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/page.tsx:28 (propriedade:title)",
-   "src/consts/nav.ts:370 (propriedade:title)",
+   "src/consts/nav.ts:374 (propriedade:title)",
    "src/consts/pricing.ts:12 (propriedade:label)"
   ]
  },
@@ -46448,7 +46466,7 @@
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:216 (jsx)",
    "src/app/(app-sidebar)/dashboard/page.tsx:6 (propriedade:title)",
-   "src/components/layout/MobileSidebar.tsx:219 (atributo:aria-label)",
+   "src/components/layout/MobileSidebar.tsx:220 (atributo:aria-label)",
    "src/consts/sectors.ts:139 (propriedade:text)"
   ]
  },
@@ -47482,7 +47500,7 @@
   "pt": "Solicitações",
   "usos": [
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:128 (jsx)",
-   "src/consts/nav.ts:429 (propriedade:title)"
+   "src/consts/nav.ts:433 (propriedade:title)"
   ]
  },
  "estoque.compras.rollWidthLength": {
@@ -47882,7 +47900,7 @@
    "src/app/(app-sidebar)/estoque/entrada-de-nota/components/InvoiceEntry.tsx:111 (atributo:title)",
    "src/app/(app-sidebar)/estoque/entrada-de-nota/page.tsx:9 (propriedade:title)",
    "src/app/(app-sidebar)/estoque/entrada-de-nota/page.tsx:25 (propriedade:title)",
-   "src/consts/nav.ts:421 (propriedade:title)"
+   "src/consts/nav.ts:425 (propriedade:title)"
   ]
  },
  "estoque.inicio.inStockMinimum": {
@@ -47903,7 +47921,7 @@
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:109 (atributo:title)",
    "src/app/(app-sidebar)/estoque/page.tsx:12 (propriedade:title)",
    "src/app/(app-sidebar)/estoque/page.tsx:28 (propriedade:title)",
-   "src/consts/nav.ts:398 (propriedade:title)",
+   "src/consts/nav.ts:402 (propriedade:title)",
    "src/consts/sectors.ts:154 (propriedade:text)"
   ]
  },
@@ -48181,7 +48199,7 @@
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:126 (atributo:title)",
    "src/app/(app-sidebar)/estoque/lotes/page.tsx:9 (propriedade:title)",
    "src/app/(app-sidebar)/estoque/lotes/page.tsx:24 (propriedade:title)",
-   "src/consts/nav.ts:443 (propriedade:title)"
+   "src/consts/nav.ts:447 (propriedade:title)"
   ]
  },
  "estoque.lotes.materialSupplierColor": {
@@ -49448,7 +49466,7 @@
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:252 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/conciliacao/page.tsx:11 (propriedade:title)",
    "src/app/(app-sidebar)/financeiro/conciliacao/page.tsx:27 (propriedade:title)",
-   "src/consts/nav.ts:222 (propriedade:title)"
+   "src/consts/nav.ts:226 (propriedade:title)"
   ]
  },
  "financeiro.conciliacao.cameFromAccount": {
@@ -50054,7 +50072,7 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:613 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:668 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:161 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:109 (atributo:tooltip)"
   ]
  },
  "financeiro.conciliacao.transferBetweenCompanyAccounts": {
@@ -50167,7 +50185,6 @@
   "pt": "Ordenação crescente",
   "usos": [
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:613 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:96 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:342 (atributo:tooltip)"
   ]
  },
@@ -50327,7 +50344,6 @@
   "pt": "Ordenação decrescente",
   "usos": [
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:612 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:95 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:341 (atributo:tooltip)"
   ]
  },
@@ -50912,6 +50928,7 @@
   "pt": "Data de vencimento",
   "usos": [
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:161 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:216 (propriedade:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:227 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:365 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:72 (propriedade:label)"
@@ -51118,13 +51135,13 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlow.tsx:252 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/page.tsx:10 (propriedade:title)",
-   "src/consts/nav.ts:181 (propriedade:title)"
+   "src/consts/nav.ts:185 (propriedade:title)"
   ]
  },
  "financeiro.fluxoFinanceiro.customPeriod": {
   "pt": "Período personalizado",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:179 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:187 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/dfc/components/FiltersBar.tsx:66 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FiltersBar.tsx:84 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/FiltersBar.tsx:50 (atributo:label)",
@@ -51151,7 +51168,7 @@
  "financeiro.fluxoFinanceiro.entriesWithoutACategory": {
   "pt": "Lançamentos sem categoria",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:140 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:88 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:105 (jsx)"
   ]
  },
@@ -51214,6 +51231,12 @@
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:144 (jsx)"
   ]
  },
+ "financeiro.fluxoFinanceiro.newestFirst": {
+  "pt": "Mais recente primeiro",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:231 (propriedade:label)"
+  ]
+ },
  "financeiro.fluxoFinanceiro.noEntriesWithoutACategory": {
   "pt": "Nenhum lançamento sem categoria.",
   "usos": [
@@ -51223,7 +51246,7 @@
  "financeiro.fluxoFinanceiro.noFinancialTransactionsAvailableTo": {
   "pt": "Nenhuma movimentacao financeira disponível para exportação",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlow.tsx:292 (atributo:emptyMessage)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlow.tsx:282 (atributo:emptyMessage)"
   ]
  },
  "financeiro.fluxoFinanceiro.noPaymentInThePeriod": {
@@ -51252,16 +51275,23 @@
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:145 (jsx)"
   ]
  },
+ "financeiro.fluxoFinanceiro.oldestFirst": {
+  "pt": "Mais antigo primeiro",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:232 (propriedade:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:180 (atributo:tooltip)"
+  ]
+ },
  "financeiro.fluxoFinanceiro.onlyThoseThatReleaseA": {
   "pt": "⚠️ Só as que liberam venda",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:238 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:274 (propriedade:label)"
   ]
  },
  "financeiro.fluxoFinanceiro.paid": {
   "pt": "Pago",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:194 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:202 (propriedade:label)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:156 (jsx)",
    "src/components/common/PrintQuotation/GeneratePdf.tsx:1855 (jsx)",
    "src/consts/financial.ts:12 (propriedade:text)"
@@ -51270,13 +51300,13 @@
  "financeiro.fluxoFinanceiro.paymentHolds": {
   "pt": "Pendências",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:233 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:269 (atributo:label)"
   ]
  },
  "financeiro.fluxoFinanceiro.provisioned": {
   "pt": "Provisionado",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:195 (propriedade:label)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:203 (propriedade:label)",
    "src/consts/receivables.ts:36 (propriedade:text)"
   ]
  },
@@ -51320,13 +51350,13 @@
  "financeiro.fluxoFinanceiro.selectAPaymentMethod": {
   "pt": "Selecione uma forma de pagamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:255 (atributo:placeholder)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:291 (atributo:placeholder)"
   ]
  },
  "financeiro.fluxoFinanceiro.selectAnAccount": {
   "pt": "Selecione uma conta",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:207 (atributo:placeholder)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:243 (atributo:placeholder)"
   ]
  },
  "financeiro.fluxoFinanceiro.selectInstallmentsWithTheSame": {
@@ -51342,8 +51372,8 @@
  "financeiro.fluxoFinanceiro.selectThePeriod": {
   "pt": "Selecione o período",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:167 (atributo:placeholder)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:180 (atributo:placeholder)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:175 (atributo:placeholder)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:188 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/comissoes/components/FiltersBar.tsx:75 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/dfc/components/FiltersBar.tsx:57 (atributo:placeholder)",
    "src/app/(app-sidebar)/relatorios/dfc/components/FiltersBar.tsx:67 (atributo:placeholder)",
@@ -51361,7 +51391,7 @@
  "financeiro.fluxoFinanceiro.selectTheStatus": {
   "pt": "Selecione o status",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:189 (atributo:placeholder)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:197 (atributo:placeholder)"
   ]
  },
  "financeiro.fluxoFinanceiro.selected": {
@@ -51369,18 +51399,6 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:509 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:446 (jsx)"
-  ]
- },
- "financeiro.fluxoFinanceiro.show": {
-  "pt": "Mostrar por data de vencimento",
-  "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:113 (atributo:tooltip)"
-  ]
- },
- "financeiro.fluxoFinanceiro.show2": {
-  "pt": "Mostrar por data de pagamento",
-  "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:114 (atributo:tooltip)"
   ]
  },
  "financeiro.fluxoFinanceiro.showingTheMostRecentOf": {
@@ -51441,6 +51459,12 @@
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:428 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:144 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:363 (atributo:tooltip)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.viewBy": {
+  "pt": "Ver por",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:213 (atributo:label)"
   ]
  },
  "financeiro.fluxoFinanceiro.whenAnIncomeOrExpense": {
@@ -57908,7 +57932,7 @@
   "usos": [
    "src/app/(app-sidebar)/novidades/components/ReleaseNotesPage.tsx:37 (atributo:title)",
    "src/app/(app-sidebar)/novidades/page.tsx:8 (propriedade:title)",
-   "src/consts/nav.ts:751 (propriedade:title)"
+   "src/consts/nav.ts:755 (propriedade:title)"
   ]
  },
  "novidades.inicio.whenAnUpdateIsReleased": {
@@ -58684,7 +58708,7 @@
   "usos": [
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:140 (atributo:title)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/page.tsx:10 (propriedade:title)",
-   "src/consts/nav.ts:277 (propriedade:title)"
+   "src/consts/nav.ts:281 (propriedade:title)"
   ]
  },
  "producao.agendaDeEntrega.deliveryScheduleDate": {
@@ -60119,7 +60143,7 @@
    "src/app/(app-sidebar)/producao/gerenciador/page.tsx:9 (propriedade:title)",
    "src/app/(app-sidebar)/producao/gerenciador/page.tsx:28 (propriedade:title)",
    "src/app/(app-sidebar)/producao/gerenciador/[id]/page.tsx:30 (propriedade:title)",
-   "src/consts/nav.ts:294 (propriedade:title)"
+   "src/consts/nav.ts:298 (propriedade:title)"
   ]
  },
  "producao.gerenciador.productionNote": {
@@ -60819,7 +60843,7 @@
    "src/app/(app-sidebar)/producao/produtividade/components/Productivity.tsx:191 (jsx)",
    "src/app/(app-sidebar)/producao/produtividade/page.tsx:9 (propriedade:title)",
    "src/app/(app-sidebar)/producao/produtividade/page.tsx:25 (propriedade:title)",
-   "src/consts/nav.ts:321 (propriedade:title)"
+   "src/consts/nav.ts:325 (propriedade:title)"
   ]
  },
  "producao.produtividade.productivityPerPersonIsVisible": {
@@ -61088,7 +61112,7 @@
    "src/app/(app-sidebar)/producao/projetos/components/Projects.tsx:105 (atributo:title)",
    "src/app/(app-sidebar)/producao/projetos/components/Projects.tsx:124 (jsx)",
    "src/app/(app-sidebar)/producao/projetos/components/Projects.tsx:125 (atributo:title)",
-   "src/consts/nav.ts:302 (propriedade:title)"
+   "src/consts/nav.ts:306 (propriedade:title)"
   ]
  },
  "producao.projetos.projectsInProduction": {
@@ -61868,7 +61892,7 @@
   "pt": "Comissões",
   "usos": [
    "src/app/(app-sidebar)/relatorios/comissoes/components/ComissionReport.tsx:19 (atributo:title)",
-   "src/consts/nav.ts:500 (propriedade:title)"
+   "src/consts/nav.ts:504 (propriedade:title)"
   ]
  },
  "relatorios.comissoes.commissions2": {
@@ -62560,7 +62584,7 @@
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:82 (jsx)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:96 (jsx)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowReport.tsx:38 (atributo:title)",
-   "src/consts/nav.ts:486 (propriedade:title)"
+   "src/consts/nav.ts:490 (propriedade:title)"
   ]
  },
  "relatorios.projecaoDeCaixa.cashProjection2": {
@@ -62685,7 +62709,7 @@
   "pt": "Resultado por setor",
   "usos": [
    "src/app/(app-sidebar)/relatorios/resultado-por-setor/page.tsx:10 (propriedade:title)",
-   "src/consts/nav.ts:458 (propriedade:title)"
+   "src/consts/nav.ts:462 (propriedade:title)"
   ]
  },
  "relatorios.resultadoPorSetor.resultsByDepartment": {
@@ -66594,7 +66618,7 @@
   ],
   "usos": [
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:532 (jsx)",
-   "src/consts/nav.ts:148 (propriedade:title)"
+   "src/consts/nav.ts:150 (propriedade:title)"
   ]
  },
  "sandbox.locacao.rescisao": {
@@ -68356,7 +68380,7 @@
   ],
   "usos": [
    "src/app/sandbox/nav-menu/page.tsx:309 (propriedade:label)",
-   "src/consts/nav.ts:514 (propriedade:title)",
+   "src/consts/nav.ts:518 (propriedade:title)",
    "src/consts/plans.ts:29 (propriedade:title)"
   ]
  },
@@ -68540,7 +68564,7 @@
   ],
   "usos": [
    "src/app/sandbox/nav-menu/page.tsx:287 (propriedade:label)",
-   "src/consts/nav.ts:337 (propriedade:title)",
+   "src/consts/nav.ts:341 (propriedade:title)",
    "src/consts/plans.ts:62 (propriedade:title)"
   ]
  },
@@ -71018,7 +71042,7 @@
   ],
   "usos": [
    "src/app/sandbox/tema/page.tsx:431 (jsx)",
-   "src/components/layout/MobileSidebar.tsx:248 (atributo:aria-label)"
+   "src/components/layout/MobileSidebar.tsx:249 (atributo:aria-label)"
   ]
  },
  "sandbox.tema.orcamentoSalvo": {
@@ -71127,7 +71151,7 @@
   ],
   "usos": [
    "src/app/sandbox/tema/page.tsx:212 (jsx)",
-   "src/components/layout/MobileSidebar.tsx:464 (jsx)",
+   "src/components/layout/MobileSidebar.tsx:465 (jsx)",
    "src/components/layout/ThemeToggleGroup.tsx:28 (atributo:aria-label)",
    "src/components/layout/UserDropdown.tsx:97 (jsx)"
   ]
@@ -73738,12 +73762,6 @@
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:188 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/OffsetPlanPanel.tsx:189 (atributo:title)"
-  ]
- },
- "vendas.orcamentos.oldestFirst": {
-  "pt": "Mais antigo primeiro",
-  "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsFilter.tsx:180 (atributo:tooltip)"
   ]
  },
  "vendas.orcamentos.on": {

@@ -566,7 +566,6 @@
     "last": "Último: {at} · {valor}",
     "stage2": "Fase",
     "newestFirst": "Más nuevo primero",
-    "oldestFirst": "Más antiguo primero",
     "chooseStatus": "Elegir estado",
     "removeStatus": "Quitar estado",
     "quoteCompanyNotIdentified": "empresa de la cotización no identificada",
