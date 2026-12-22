@@ -27251,6 +27251,14 @@
     "es": "El administrador ya tiene acceso a todo. Aquí elige si Cuentas por cobrar y Cuentas por pagar aparecen en su menú.",
     "en": "The administrator already has access to everything. Here you choose whether Receivables and Payables appear in their menu."
   },
+  "8fdb824b1b": {
+    "es": "Ver por",
+    "en": "View by"
+  },
+  "edb7d9854f": {
+    "es": "Más reciente primero",
+    "en": "Newest first"
+  },
   "35ef06ca0b": {
     "es": "Más filtros",
     "en": "More filters"

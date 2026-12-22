@@ -126,16 +126,24 @@ export function FinancialFlowFilter({
 
   // Os filtros que ficam dentro de "Mais filtros" (Maicol, 22/12/2026): à
   // vista, só o período, o status e a busca
+  // A data que a lista usa e a ordem saíram dos ícones do cabeçalho e vieram
+  // para cá (Maicol, 22/12/2026): só contam quando fogem do padrão
+  // (vencimento, mais recente primeiro)
   const MORE_KEYS = [
+    'dateType',
+    'sort',
     'bankAccountId',
     'type',
     'pendency',
     'subCompanyId',
     'paymentConditionId',
   ]
-  const moreActive = MORE_KEYS.filter((key) =>
-    searchParamsObject.get(key),
-  ).length
+  const moreActive = MORE_KEYS.filter((key) => {
+    const value = searchParamsObject.get(key)
+    if (key === 'dateType') return value === 'paidDate'
+    if (key === 'sort') return value === 'asc'
+    return !!value
+  }).length
   const clearMore = () => {
     MORE_KEYS.forEach((key) => params.delete(key))
     params.delete('page')
@@ -200,6 +208,34 @@ export function FinancialFlowFilter({
           onChange={(value) => handleFilter('status', value)}
         />
         <MoreFilters activeCount={moreActive} onClear={clearMore}>
+          <SelectBasic
+            name="dateType"
+            label="Ver por"
+            className={FILTER_WIDTH_WIDE}
+            options={[
+              { value: 'dueDate', label: 'Data de vencimento' },
+              { value: 'paidDate', label: 'Data de pagamento' },
+            ]}
+            value={
+              searchParams?.dateType === 'paidDate' ? 'paidDate' : 'dueDate'
+            }
+            onChange={(value) =>
+              handleFilter('dateType', value === 'paidDate' ? value : '')
+            }
+          />
+          <SelectBasic
+            name="sort"
+            label="Ordem"
+            className={FILTER_WIDTH_WIDE}
+            options={[
+              { value: 'desc', label: 'Mais recente primeiro' },
+              { value: 'asc', label: 'Mais antigo primeiro' },
+            ]}
+            value={searchParams?.sort === 'asc' ? 'asc' : 'desc'}
+            onChange={(value) =>
+              handleFilter('sort', value === 'asc' ? value : '')
+            }
+          />
           {canCreateBankAccount() && (
             <InUseBankAccountsSelectField
               noForm
