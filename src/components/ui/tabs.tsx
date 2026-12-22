@@ -135,8 +135,7 @@ const TabsTrigger = React.forwardRef<
         'data-[state=active]:font-semibold data-[state=active]:text-gray-900',
         // Abas sublinhadas maiores: texto de 16 px e ícone de 20 px ao lado do
         // texto, não em cima (Maicol, 22/12/2026)
-        variant === 'underline' &&
-          'h-12 px-3 text-base [&_svg]:size-icon-md',
+        variant === 'underline' && 'h-12 px-3 text-base [&_svg]:size-icon-md',
         variant === 'pill' && sizing === 'sm'
           ? 'h-7 px-2.5'
           : variant === 'pill' && 'h-9 px-3',
