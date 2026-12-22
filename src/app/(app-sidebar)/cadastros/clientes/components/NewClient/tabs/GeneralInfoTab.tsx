@@ -427,7 +427,6 @@ export function GeneralInfoTab({ type, context = 'client', lookupRef }: Props) {
         <FormCheckbox
           name="general.isBranch"
           label="Filial (Não validar CPF / CNPJ)"
-          className="my-4"
         />
 
         <div className="col-span-2">

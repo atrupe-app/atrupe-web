@@ -355,7 +355,7 @@ export function NewClientModal({
             <DialogDescription className="sr-only"></DialogDescription>
           </div>
         </DialogHeader>
-        <DialogBody className="h-[calc(100vh-200px)]">
+        <DialogBody className="max-h-[calc(100vh-200px)]">
           <FormProvider {...form}>
             <form
               onSubmit={handleFormSubmit}

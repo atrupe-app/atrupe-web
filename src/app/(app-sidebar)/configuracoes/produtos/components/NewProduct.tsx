@@ -925,7 +925,14 @@ function NewProductModal({
               onValueChange={(value) => setActiveTab(value as ProductTab)}
               className="flex flex-col h-full"
             >
-              <div className="px-6 pt-4 border-b border-gray-100">
+              {/* Só a aba Produto: a barra de abas sai e não sobra a linha
+                  com uma aba sozinha (Maicol, 22/12/2026) */}
+              <div
+                className={cn(
+                  'px-6 pt-4 border-b border-gray-100',
+                  !showCompositionTab && !showFiscalTab && 'hidden',
+                )}
+              >
                 <TabsList>
                   <TabsTrigger value="general">
                     <IconPackage
@@ -1018,7 +1025,7 @@ function NewProductModal({
                             name="name"
                             label="Nome do produto"
                             requiredMark
-                            width="flex-[1_0_100%] sm:flex-[1_0_400px]"
+                            width="flex-[1_0_100%] sm:flex-[2_0_260px]"
                             additionalOnChange={(value) => {
                               if (items?.fields?.length === 1) {
                                 form.setValue('items.0.name', String(value))
@@ -1054,7 +1061,7 @@ function NewProductModal({
                                 </InfoHint>
                               </span>
                             }
-                            width="flex-[1_0_250px]"
+                            width="flex-[1_0_160px]"
                             placeholder={
                               editMode ? undefined : 'Sugerido pelo nome'
                             }
