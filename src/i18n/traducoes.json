@@ -27230,5 +27230,9 @@
   "2e521179c9": {
     "es": "Active para informar la dirección, la cara, la medida del arte y si es iluminado. Van en la propuesta y en el contrato.",
     "en": "Turn on to enter the address, the face, the artwork size and whether it is lit. They go into the proposal and the contract."
+  },
+  "afa9bd5952": {
+    "es": "PNG o JPG · 4:3",
+    "en": "PNG or JPG · 4:3"
   }
 }
