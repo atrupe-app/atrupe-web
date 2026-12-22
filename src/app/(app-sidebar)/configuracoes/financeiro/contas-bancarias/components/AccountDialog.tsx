@@ -320,10 +320,17 @@ export function AccountDialog({
             banco.
           </DialogDescription>
         </DialogHeader>
-        <DialogBody className="space-y-8">
+        <DialogBody className="space-y-6">
           {/* 1. Que conta é */}
           <section className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-2">
+            {/* Os tipos numa linha só: o Cartão de crédito não fica
+                sozinho embaixo (Maicol, 22/12/2026) */}
+            <div
+              className={cn(
+                'grid gap-3',
+                visibleKinds.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2',
+              )}
+            >
               {visibleKinds.map(({ value, icon: Icon, text }) => (
                 <button
                   key={value}

@@ -266,7 +266,7 @@ export function FormImageUploadBigSmall<T extends FieldValues>({
                           Adicionar imagem
                         </span>
                         <span className="text-xs text-gray-500">
-                          PNG ou JPG - proporção 4:3
+                          PNG ou JPG · 4:3
                         </span>
                       </button>
                     )}
