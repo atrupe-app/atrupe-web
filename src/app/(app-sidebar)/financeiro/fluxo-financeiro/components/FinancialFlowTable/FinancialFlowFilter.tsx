@@ -15,6 +15,7 @@ import type { SearchParamsType } from '@/types/coreTypes'
 import { InUsePaymentConditionsSelectField } from '@/components/common/form/global-inputs/InUsePaymentConditionsSelectField'
 import { InUseBankAccountsSelectField } from '@/components/common/form/global-inputs/InUseBankAccountsSelectField'
 import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
+import { MoreFilters } from '@/components/common/MoreFilters'
 
 // Utils
 import {
@@ -123,6 +124,24 @@ export function FinancialFlowFilter({
     router.push(`?${params.toString()}`)
   }
 
+  // Os filtros que ficam dentro de "Mais filtros" (Maicol, 22/12/2026): à
+  // vista, só o período, o status e a busca
+  const MORE_KEYS = [
+    'bankAccountId',
+    'type',
+    'pendency',
+    'subCompanyId',
+    'paymentConditionId',
+  ]
+  const moreActive = MORE_KEYS.filter((key) =>
+    searchParamsObject.get(key),
+  ).length
+  const clearMore = () => {
+    MORE_KEYS.forEach((key) => params.delete(key))
+    params.delete('page')
+    router.push(`?${params.toString()}`)
+  }
+
   const handleDateRangeChange = (range: DateRange | undefined) => {
     params.set('period', 'custom')
 
@@ -164,46 +183,6 @@ export function FinancialFlowFilter({
             onChange={handleDateRangeChange}
           />
         )}
-        {canCreateBankAccount() && (
-          <InUseBankAccountsSelectField
-            noForm
-            name="bankAccountId"
-            placeholder="Selecione uma conta"
-            value={searchParams?.bankAccountId || 'all'}
-            additionalOnChange={(value) => handleFilter('bankAccountId', value)}
-            width={FILTER_WIDTH}
-          />
-        )}
-        {showType && (
-          <SelectBasic
-            name="type"
-            label="Tipo"
-            placeholder="Selecione"
-            className={FILTER_WIDTH}
-            options={[
-              { value: 'all', label: 'Todas' },
-              { value: 'receivable', label: 'Receitas' },
-              { value: 'payable', label: 'Despesas' },
-            ]}
-            value={searchParams?.type || 'all'}
-            onChange={(value) => handleFilter('type', value)}
-          />
-        )}
-        {showType && (
-          <SelectBasic
-            name="type"
-            label="Tipo"
-            placeholder="Selecione"
-            className="w-full sm:w-[220px]"
-            options={[
-              { value: 'all', label: 'Todas' },
-              { value: 'receivable', label: 'Receitas' },
-              { value: 'payable', label: 'Despesas' },
-            ]}
-            value={searchParams?.type || 'all'}
-            onChange={(value) => handleFilter('type', value)}
-          />
-        )}
         <SelectBasic
           name="status"
           label="Status"
@@ -220,38 +199,67 @@ export function FinancialFlowFilter({
           value={searchParams?.status || 'all'}
           onChange={(value) => handleFilter('status', value)}
         />
-        {showPendency && (
-          <SelectBasic
-            name="pendency"
-            label="Pendências"
-            placeholder="Selecione"
-            className={FILTER_WIDTH_WIDE}
-            options={[
-              { value: 'all', label: 'Todas' },
-              { value: 'true', label: '⚠️ Só as que liberam venda' },
-            ]}
-            value={searchParams?.pendency || 'all'}
-            onChange={(value) => handleFilter('pendency', value)}
+        <MoreFilters activeCount={moreActive} onClear={clearMore}>
+          {canCreateBankAccount() && (
+            <InUseBankAccountsSelectField
+              noForm
+              name="bankAccountId"
+              placeholder="Selecione uma conta"
+              value={searchParams?.bankAccountId || 'all'}
+              additionalOnChange={(value) =>
+                handleFilter('bankAccountId', value)
+              }
+              width={FILTER_WIDTH}
+            />
+          )}
+          {showType && (
+            <SelectBasic
+              name="type"
+              label="Tipo"
+              placeholder="Selecione"
+              className={FILTER_WIDTH}
+              options={[
+                { value: 'all', label: 'Todas' },
+                { value: 'receivable', label: 'Receitas' },
+                { value: 'payable', label: 'Despesas' },
+              ]}
+              value={searchParams?.type || 'all'}
+              onChange={(value) => handleFilter('type', value)}
+            />
+          )}
+          {showPendency && (
+            <SelectBasic
+              name="pendency"
+              label="Pendências"
+              placeholder="Selecione"
+              className={FILTER_WIDTH_WIDE}
+              options={[
+                { value: 'all', label: 'Todas' },
+                { value: 'true', label: '⚠️ Só as que liberam venda' },
+              ]}
+              value={searchParams?.pendency || 'all'}
+              onChange={(value) => handleFilter('pendency', value)}
+            />
+          )}
+          {showCompany && (
+            <AccountCompanySelect
+              withAll
+              className={FILTER_WIDTH}
+              value={searchParams?.subCompanyId as string | undefined}
+              onChange={(value) => handleFilter('subCompanyId', value)}
+            />
+          )}
+          <InUsePaymentConditionsSelectField
+            noForm
+            name="paymentConditionId"
+            placeholder="Selecione uma forma de pagamento"
+            value={searchParams?.paymentConditionId || 'all'}
+            additionalOnChange={(value) =>
+              handleFilter('paymentConditionId', value)
+            }
+            width={FILTER_WIDTH_WIDE}
           />
-        )}
-        {showCompany && (
-          <AccountCompanySelect
-            withAll
-            className={FILTER_WIDTH}
-            value={searchParams?.subCompanyId as string | undefined}
-            onChange={(value) => handleFilter('subCompanyId', value)}
-          />
-        )}
-        <InUsePaymentConditionsSelectField
-          noForm
-          name="paymentConditionId"
-          placeholder="Selecione uma forma de pagamento"
-          value={searchParams?.paymentConditionId || 'all'}
-          additionalOnChange={(value) =>
-            handleFilter('paymentConditionId', value)
-          }
-          width={FILTER_WIDTH_WIDE}
-        />
+        </MoreFilters>
       </>
     </PermissionGate>
   )

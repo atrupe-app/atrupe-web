@@ -3,6 +3,7 @@
 // React
 import { FILTER_FLEX } from '@/components/common/TableHeader'
 import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
+import { MoreFilters } from '@/components/common/MoreFilters'
 import { useRouter } from '@/hooks/useRouter'
 import type { DateRange } from 'react-day-picker'
 
@@ -92,6 +93,18 @@ export function QuotationsFilter({ searchParams }: SearchParamsType) {
     router.push(`?${params.toString()}`)
   }
 
+  // Dentro de "Mais filtros" (Maicol, 22/12/2026): à vista, só o período,
+  // o vendedor e a busca. A ordem conta como em uso quando sai do padrão
+  const MORE_KEYS = ['serieId', 'tagId', 'subCompanyId', 'orderBy', 'sort']
+  const moreActive = MORE_KEYS.filter((key) =>
+    searchParamsObject.get(key),
+  ).length
+  const clearMore = () => {
+    MORE_KEYS.forEach((key) => params.delete(key))
+    params.delete('page')
+    router.push(`?${params.toString()}`)
+  }
+
   const handleDateRangeChange = (range: DateRange | undefined) => {
     if (range?.from && range?.to) {
       params.set('startDate', formatDateToISO(range.from))
@@ -110,18 +123,10 @@ export function QuotationsFilter({ searchParams }: SearchParamsType) {
     <>
       <DateRangePickerBasic
         label="Período"
-        placeholder="Selecione o período"
-        className="w-full sm:w-[200px]"
+        placeholder="Todos"
+        className={FILTER_FLEX.wide}
         value={defaultDateRange}
         onChange={handleDateRangeChange}
-      />
-      <SelectSerieField
-        name="serie"
-        label="Série"
-        width={FILTER_FLEX.md}
-        noForm
-        value={searchParams?.serieId || 'all'}
-        onChange={(value) => handleFilter('serieId', value)}
       />
       <SelectSellerField
         name="seller"
@@ -131,55 +136,67 @@ export function QuotationsFilter({ searchParams }: SearchParamsType) {
         value={searchParams?.sellerId || 'all'}
         onChange={(value) => handleFilter('sellerId', value)}
       />
-      {showTagFilter ? (
-        <SelectBasic
-          name="tag"
-          label="Fase"
-          className={FILTER_FLEX.md}
-          options={[{ value: 'all', label: 'Todos' }, ...tagOptions]}
-          value={searchParams?.tagId || 'all'}
-          onChange={(value) => handleFilter('tagId', value)}
+      <MoreFilters activeCount={moreActive} onClear={clearMore}>
+        <SelectSerieField
+          name="serie"
+          label="Série"
+          width={FILTER_FLEX.md}
+          noForm
+          value={searchParams?.serieId || 'all'}
+          onChange={(value) => handleFilter('serieId', value)}
         />
-      ) : null}
-      {/* Ordenação (27/10/2026): pela data de criação ou pela do próximo
+        {showTagFilter ? (
+          <SelectBasic
+            name="tag"
+            label="Fase"
+            className={FILTER_FLEX.md}
+            options={[{ value: 'all', label: 'Todos' }, ...tagOptions]}
+            value={searchParams?.tagId || 'all'}
+            onChange={(value) => handleFilter('tagId', value)}
+          />
+        ) : null}
+        {/* Ordenação (27/10/2026): pela data de criação ou pela do próximo
           contato, crescente ou decrescente; os grupos da lista seguem */}
-      <div className="flex items-end gap-2">
-        <SelectBasic
-          name="orderBy"
-          label="Ordenar por"
-          className="w-full sm:w-[200px]"
-          options={[
-            { value: 'createdAt', label: 'Data de criação' },
-            // Pelo próximo contato só com o acompanhamento (CRM-7)
-            ...(hasFeature(FEATURES.SALES.SALES_FOLLOW_UP)
-              ? [{ value: 'nextContactAt', label: 'Próximo contato' }]
-              : []),
-          ]}
-          value={orderBy}
-          onChange={(value) =>
-            handleFilter('orderBy', value === 'createdAt' ? '' : value)
-          }
-        />
-        <TooltipProvider>
-          <ActionButton
-            tooltip={
-              sort === 'asc' ? 'Mais novo primeiro' : 'Mais antigo primeiro'
-            }
-            size="iconMd"
-            variant="neutralOutline"
-            Icon={sort === 'asc' ? IconSortDescending : IconSortAscending}
-            onClick={() =>
-              handleFilter('sort', sort === 'asc' ? 'desc' : 'asc')
+        <div className="flex items-end gap-2">
+          <SelectBasic
+            name="orderBy"
+            label="Ordenar por"
+            className="w-full sm:w-[200px]"
+            options={[
+              { value: 'createdAt', label: 'Data de criação' },
+              // Pelo próximo contato só com o acompanhamento (CRM-7)
+              ...(hasFeature(FEATURES.SALES.SALES_FOLLOW_UP)
+                ? [{ value: 'nextContactAt', label: 'Próximo contato' }]
+                : []),
+            ]}
+            value={orderBy}
+            onChange={(value) =>
+              handleFilter('orderBy', value === 'createdAt' ? '' : value)
             }
           />
-        </TooltipProvider>
-      </div>
-      {/* A empresa (CNPJ), na conta com duas ou mais (LL-1) */}
-      <AccountCompanySelect
-        withAll
-        value={searchParams?.subCompanyId as string | undefined}
-        onChange={(value) => handleFilter('subCompanyId', value)}
-      />
+          <TooltipProvider>
+            <ActionButton
+              tooltip={
+                sort === 'asc' ? 'Mais novo primeiro' : 'Mais antigo primeiro'
+              }
+              size="iconMd"
+              // Da altura do campo ao lado (22/12/2026)
+              className="h-[var(--campo-h)] w-[var(--campo-h)]"
+              variant="neutralOutline"
+              Icon={sort === 'asc' ? IconSortDescending : IconSortAscending}
+              onClick={() =>
+                handleFilter('sort', sort === 'asc' ? 'desc' : 'asc')
+              }
+            />
+          </TooltipProvider>
+        </div>
+        {/* A empresa (CNPJ), na conta com duas ou mais (LL-1) */}
+        <AccountCompanySelect
+          withAll
+          value={searchParams?.subCompanyId as string | undefined}
+          onChange={(value) => handleFilter('subCompanyId', value)}
+        />
+      </MoreFilters>
     </>
   )
 }
