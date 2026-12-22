@@ -237,7 +237,7 @@ export function NewTransaction({ type }: Props) {
                 startAdornment={<p className="text-2xl">R$</p>}
                 width="w-full [&_.form-message]:ml-auto [&_.form-message]:mr-6 [&_.form-message]:pb-2"
                 className={cn(
-                  'border-0 focus-within:ring-0 rounded-sm border-b-2 text-6xl font-medium h-20 [&>input]:text-right px-3',
+                  'border-0 focus-within:ring-0 rounded-sm border-b-2 text-2xl font-medium h-20 [&>input]:text-right [&>input]:text-2xl [&>input]:font-medium px-3',
                   type === 'receivable'
                     ? 'text-success-800 border-success-600 bg-success-25 [&>input]:placeholder:text-success-800'
                     : 'text-error-700 border-error-600 focus-within:border-error-600 bg-error-25 [&>input]:placeholder:text-error-800',
