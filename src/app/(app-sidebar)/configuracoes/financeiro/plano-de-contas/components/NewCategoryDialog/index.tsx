@@ -237,14 +237,18 @@ export function NewCategoryDialog({
           </Form>
         </DialogBody>
         <DialogFooter className="sm:justify-between">
+          {/* Categoria nova ainda não existe: nada para inativar
+              (22/12/2026) */}
           <div>
-            <Button
-              type="button"
-              variant={isInactiveTab ? 'outline' : 'errorOutline'}
-              onClick={() => handleInactivate(rowData?.id || '')}
-            >
-              {isInactiveTab ? 'Ativar' : 'Inativar'}
-            </Button>
+            {editMode && (
+              <Button
+                type="button"
+                variant={isInactiveTab ? 'outline' : 'errorOutline'}
+                onClick={() => handleInactivate(rowData?.id || '')}
+              >
+                {isInactiveTab ? 'Ativar' : 'Inativar'}
+              </Button>
+            )}
           </div>
           <div className="space-x-4">
             <DialogTrigger asChild>
