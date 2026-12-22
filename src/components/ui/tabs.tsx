@@ -133,7 +133,10 @@ const TabsTrigger = React.forwardRef<
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1',
         'disabled:pointer-events-none disabled:opacity-50',
         'data-[state=active]:font-semibold data-[state=active]:text-gray-900',
-        variant === 'underline' && 'h-11 px-3',
+        // Abas sublinhadas maiores: texto de 16 px e ícone de 20 px ao lado do
+        // texto, não em cima (Maicol, 22/12/2026)
+        variant === 'underline' &&
+          'h-12 px-3 text-base [&_svg]:size-icon-md',
         variant === 'pill' && sizing === 'sm'
           ? 'h-7 px-2.5'
           : variant === 'pill' && 'h-9 px-3',
@@ -149,7 +152,8 @@ const TabsTrigger = React.forwardRef<
           {icon && (
             <span
               className={cn(
-                'flex-shrink-0 w-4 h-4 flex items-center justify-center',
+                'flex-shrink-0 flex items-center justify-center',
+                variant === 'underline' ? 'w-5 h-5' : 'w-4 h-4',
                 variant === 'underline' &&
                   'opacity-70 group-data-[state=active]:opacity-100', // If an SVG doesn't inherit currentColor use this
               )}
@@ -159,7 +163,7 @@ const TabsTrigger = React.forwardRef<
           )}
 
           {/* Text Slot */}
-          <span>{children}</span>
+          <span className="inline-flex items-center">{children}</span>
 
           {/* Badge Slot */}
           {badge && (

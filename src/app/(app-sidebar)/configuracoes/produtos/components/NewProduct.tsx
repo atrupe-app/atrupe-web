@@ -993,7 +993,7 @@ function NewProductModal({
                           sizeName="imageSize"
                           // Desce a altura do rótulo dos campos ao lado: o quadro
                           // alinha com as caixas, não com os rótulos
-                          className="sm:w-[240px] sm:shrink-0 sm:pt-[26px]"
+                          className="sm:w-[180px] sm:shrink-0 sm:pt-[26px]"
                         />
                         <div className="flex min-w-0 flex-1 flex-wrap content-start gap-4">
                           <SelectSectorField
