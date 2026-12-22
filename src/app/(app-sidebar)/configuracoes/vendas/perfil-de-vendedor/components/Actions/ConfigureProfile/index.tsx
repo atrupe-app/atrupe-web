@@ -54,7 +54,8 @@ export function ConfigureProfileDialog({ open, setOpen, rowData }: Props) {
     values: {
       name: rowData?.name || '',
       commission: rowData?.commission || 0,
-      maxDiscount: rowData?.maxDiscount || 0,
+      // Sem valor gravado, o padrão do perfil novo: 30% (22/12/2026)
+      maxDiscount: rowData?.maxDiscount ?? 30,
       minValue: rowData?.minValue || 0,
       canApprovePreRegistration: rowData?.canApprovePreRegistration || false,
       canCancelSale: rowData?.canCancelSale || false,
