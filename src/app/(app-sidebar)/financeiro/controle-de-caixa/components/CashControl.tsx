@@ -606,6 +606,7 @@ export function CashControl(_: SearchParamsType) {
                 <ActionButton
                   size="iconMd"
                   variant="neutralOutline"
+                  className="h-[var(--campo-h)] w-[var(--campo-h)]"
                   tooltip={
                     sort === 'asc'
                       ? 'Ordenação decrescente'

@@ -5,6 +5,7 @@ import { FeatureGate } from '@/components/common/FeatureGate'
 
 // Constants
 import { FEATURES } from '@/consts/features'
+import { CASH_FRONT_SWITCH } from '@/lib/plans/companySwitches'
 
 export function metadata() {
   return {
@@ -30,6 +31,8 @@ export default function PDVsPage() {
           title: 'Frente de caixa',
           description: 'Registre as vendas diretas no caixa (PDV).',
           pageTitle: true,
+          // No plano que já a inclui, a parede diz onde ligar (22/12/2026)
+          companySwitch: CASH_FRONT_SWITCH,
         }}
       >
         <PDV />

@@ -73,7 +73,7 @@ export function FiltersBar({ searchParams }: SearchParamsType) {
           name="period"
           label="Período"
           placeholder="Selecione o período"
-          className="lg:w-[200px] w-full"
+          className="w-full lg:w-auto lg:flex-1 lg:min-w-[260px] lg:max-w-[320px]"
           options={periodOptions}
           value={(searchParams?.period as string) || 'current_month'}
           onChange={(value) =>
@@ -83,7 +83,7 @@ export function FiltersBar({ searchParams }: SearchParamsType) {
         <DateRangePickerBasic
           label={commissionModeCopy[mode].dateLabel}
           placeholder="Selecione um período"
-          className="lg:w-[260px] w-full"
+          className="lg:w-[230px] w-full"
           value={defaultSaleDateRange}
           onChange={(range) => updateDateRangeParams(range, updateOptions)}
         />
@@ -92,7 +92,7 @@ export function FiltersBar({ searchParams }: SearchParamsType) {
             name="sellerId"
             label="Vendedor"
             placeholder="Selecione um vendedor"
-            className="lg:w-[200px] w-full"
+            className="lg:w-[160px] w-full"
             options={sellerSelectOptions}
             value={(searchParams?.sellerId as string) || 'all'}
             onChange={(value) =>

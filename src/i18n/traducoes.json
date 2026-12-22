@@ -27243,6 +27243,10 @@
     "es": "Actívelo para verificar el límite de cada cliente al aprobar una venta a plazo. Desactivado, ninguna venta queda bloqueada por el límite.",
     "en": "Turn it on to check each client's limit when approving a credit sale. When off, no sale is blocked by the limit."
   },
+  "4b4b34228f": {
+    "es": "Abrir Configuración de finanzas",
+    "en": "Open finance settings"
+  },
   "35ef06ca0b": {
     "es": "Más filtros",
     "en": "More filters"
