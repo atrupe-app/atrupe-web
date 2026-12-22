@@ -88,7 +88,7 @@ export function PaperPicker({
             aria-haspopup="listbox"
             aria-expanded={open}
             className={cn(
-              'flex h-8 w-full items-center justify-between gap-2 rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 text-left text-sm',
+              'flex h-[var(--campo-h)] w-full items-center justify-between gap-2 rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 text-left text-[length:var(--campo-texto)]',
               'focus-visible:outline-none focus-visible:border-b-brand-500 disabled:cursor-not-allowed disabled:opacity-50',
               count ? 'text-gray-900' : 'text-gray-500',
             )}

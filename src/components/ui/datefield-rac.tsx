@@ -62,7 +62,7 @@ function DateSegment({ className, ...props }: DateSegmentProps) {
 }
 
 const dateInputStyle =
-  'flex h-8 w-full rounded border border-gray-300 bg-white px-2.5 py-1 text-sm text-gray-900 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-500 focus-visible:outline-none border-b-gray-600 focus-visible:border-b-brand-500 focus-visible:shadow-[inset_0_-1px_0_0_var(--brand-500)] disabled:cursor-not-allowed disabled:opacity-50 transition-[color,background-color,border-color,box-shadow,opacity] duration-normal ease-easy-ease'
+  'flex h-[var(--campo-h)] w-full rounded border border-gray-300 bg-white px-2.5 py-1 text-[length:var(--campo-texto)] text-gray-900 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-500 focus-visible:outline-none border-b-gray-600 focus-visible:border-b-brand-500 focus-visible:shadow-[inset_0_-1px_0_0_var(--brand-500)] disabled:cursor-not-allowed disabled:opacity-50 transition-[color,background-color,border-color,box-shadow,opacity] duration-normal ease-easy-ease'
 // 'relative inline-flex h-9 w-full items-center overflow-hidden whitespace-nowrap rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] outline-none data-focus-within:border-gray-950 data-focus-within:ring-gray-950/50 data-focus-within:ring-[3px] data-focus-within:has-aria-invalid:ring-red-500/20 data-focus-within:has-aria-invalid:border-red-500'
 
 interface DateInputProps extends DateInputPropsRac {

@@ -153,6 +153,8 @@ export function TableFiltersHeader({
               type="submit"
               size="icon"
               variant="neutralOutline"
+              // A lupa acompanha a altura do campo (22/12/2026)
+              className="h-[var(--campo-h)] w-[var(--campo-h)]"
               title="Buscar"
               aria-label="Buscar"
               LeftIcon={IconSearch}

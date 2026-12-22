@@ -108,7 +108,7 @@ async function fetchEntities<T extends EntityBase>(
 const classNames = {
   control: ({ isFocused }: { isFocused: boolean }) =>
     cn(
-      'flex h-8 items-center w-full text-left rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 py-1 text-sm pl-9',
+      'flex h-[var(--campo-h)] items-center w-full text-left rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 py-1 text-[length:var(--campo-texto)] pl-9',
       'focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
       isFocused ? 'ring-1 ring-brand border-brand' : '',
     ),
@@ -140,7 +140,7 @@ const multiClassNames = {
   ...classNames,
   control: ({ isFocused }: { isFocused: boolean }) =>
     cn(
-      'flex min-h-8 items-center w-full text-left rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 py-1 text-sm pl-9',
+      'flex min-h-[var(--campo-h)] items-center w-full text-left rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 py-1 text-[length:var(--campo-texto)] pl-9',
       isFocused ? 'ring-1 ring-brand border-brand' : '',
     ),
   valueContainer: () => 'flex flex-wrap gap-1 px-0',
