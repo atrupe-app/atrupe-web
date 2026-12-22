@@ -14367,13 +14367,13 @@
  "comum.components.acceptAndJoinTheBeta": {
   "pt": "Aceitar e entrar no beta",
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:317 (jsx)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:305 (jsx)"
   ]
  },
  "comum.components.acceptUpdate": {
   "pt": "Aceitar atualização",
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:318 (jsx)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:306 (jsx)"
   ]
  },
  "comum.components.acceptanceIp": {
@@ -14759,7 +14759,7 @@
  "comum.components.closeAndStayOnThe": {
   "pt": "Fechar e continuar no endereço de sempre",
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:165 (atributo:aria-label)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:164 (atributo:aria-label)"
   ]
  },
  "comum.components.closeMenu": {
@@ -14967,7 +14967,7 @@
  "comum.components.contractTermsThatTakeEffect": {
   "pt": "Termos do contrato que passam a valer com o aceite",
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:257 (jsx)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:255 (jsx)"
   ]
  },
  "comum.components.corrigirEReemitir": {
@@ -16681,13 +16681,13 @@
    "name"
   ],
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:264 (jsx)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:262 (jsx)"
   ]
  },
  "comum.components.readTheFullContractBefore": {
   "pt": "Leia o contrato completo antes de aceitar.",
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:275 (jsx)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:273 (jsx)"
   ]
  },
  "comum.components.recebemosDe": {
@@ -16828,7 +16828,7 @@
  "comum.components.seeTheFullUpdateGuide": {
   "pt": "Ver o guia completo da atualização",
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:211 (jsx)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:209 (jsx)"
   ]
  },
  "comum.components.selectADepartment": {
@@ -17648,13 +17648,13 @@
  "comum.components.whatSNewInAtrupe": {
   "pt": "Novidades do Atrupe",
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:176 (jsx)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:174 (jsx)"
   ]
  },
  "comum.components.whatYouGet": {
   "pt": "O que você ganha",
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:199 (jsx)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:197 (jsx)"
   ]
  },
  "comum.components.whenPaidItReleasesSale": {
@@ -17669,7 +17669,7 @@
  "comum.components.whenYouAcceptYourCompany": {
   "pt": "Ao aceitar, sua empresa entra no beta do Atrupe na hora e já usa os novos recursos e melhorias: todos os usuários dela passam a entrar pelo endereço do beta,",
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:242 (jsx)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:240 (jsx)"
   ]
  },
  "comum.components.withTheAcceptanceTheCompany": {
@@ -17681,7 +17681,7 @@
  "comum.components.withTheSameUsernamePassword": {
   "pt": ", com o mesmo usuário e senha e os mesmos dados. Se preferir continuar no endereço de sempre por enquanto, feche esta janela; ela volta na próxima entrada.",
   "usos": [
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:245 (jsx)"
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:243 (jsx)"
   ]
  },
  "comum.components.xml": {
@@ -21340,7 +21340,7 @@
    "src/components/common/ContractHistory/index.tsx:264 (jsx)",
    "src/components/common/DuplicateQuotationButton.tsx:222 (jsx)",
    "src/components/common/fiscal/RejectionReasonAction.tsx:100 (jsx)",
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:166 (atributo:aria-label)",
+   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:165 (atributo:aria-label)",
    "src/components/fiscal/FiscalOnboardingModal.tsx:320 (jsx)",
    "src/components/ui/dialog.tsx:54 (jsx)",
    "src/components/ui/sheet.tsx:71 (jsx)"
@@ -39489,7 +39489,6 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/components/ProcessEditor.tsx:472 (propriedade:confirmLabel)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:889 (propriedade:confirmLabel)",
-   "src/components/common/ReleaseNotes/ReleaseAcceptanceGate.tsx:307 (jsx)",
    "src/components/layout/MobileSidebar.tsx:479 (jsx)",
    "src/components/layout/UserDropdown.tsx:123 (jsx)"
   ]
