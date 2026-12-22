@@ -353,11 +353,6 @@ export function ProductRentalSettings({
         )}
       </div>
 
-      {!productId && (
-        <p className="text-xs text-gray">
-          A locação é gravada junto com o produto.
-        </p>
-      )}
       {productId && (
         <PermissionGate permissions={EDIT}>
           <div className="flex justify-end">
