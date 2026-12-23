@@ -48,6 +48,7 @@ import {
   convertUnitCostToRaw,
 } from '@/components/common/form/global-inputs/products/UnitCostInput'
 import { PriceTableDialog } from './PriceTableDialog'
+import { ComplementFormatPriceDialog } from './ComplementFormatPriceDialog'
 
 // Actions / Hooks
 import {
@@ -59,6 +60,8 @@ import {
   type Complement,
 } from '@/actions/product-complements'
 import { useSector } from '@/hooks/queries/useSector'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 
 // Libs
 import { formatCurrencyToBrl } from '@/lib/utils'
@@ -72,6 +75,7 @@ import {
   IconChevronDown,
   IconPencil,
   IconPlus,
+  IconDimensions,
   IconTable,
   IconTrash,
 } from '@tabler/icons-react'
@@ -154,6 +158,10 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
   const [form, setForm] = useState<Form | null>(null)
   const [saving, setSaving] = useState(false)
   const [tableOf, setTableOf] = useState<Complement | null>(null)
+  // O preço por tamanho da folha (23/12/2026): só onde há cadastro de papéis
+  const [formatOf, setFormatOf] = useState<Complement | null>(null)
+  const { hasFeature } = usePlanFeatures()
+  const hasPapers = hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER)
 
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ['product-complements'] })
@@ -305,6 +313,9 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
                       {priceText(complement)}
                     </PermissionGate>
                     {complement.hasTiers ? ' · tabelado por quantidade' : ''}
+                    {complement.hasFormatPrices
+                      ? ' · tabelado por tamanho'
+                      : ''}
                     {complement.usedIn > 1
                       ? ` · em ${complement.usedIn} produtos`
                       : ''}
@@ -318,6 +329,14 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
                       tooltip={`Preço por quantidade de ${complement.name}`}
                       onClick={() => setTableOf(complement)}
                     />
+                    {hasPapers && (
+                      <ActionButton
+                        Icon={IconDimensions}
+                        variant="ghost"
+                        tooltip={`Preço por tamanho da folha de ${complement.name}`}
+                        onClick={() => setFormatOf(complement)}
+                      />
+                    )}
                     <ActionButton
                       Icon={IconPencil}
                       variant="ghost"
@@ -589,6 +608,21 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
               ? 0
               : convertRawToUnitCost('UNITY', tableOf.unitPrice)
           }
+        />
+      )}
+      {formatOf && (
+        <ComplementFormatPriceDialog
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setFormatOf(null)
+              refresh()
+            }
+          }}
+          complementId={formatOf.id}
+          complementName={formatOf.name}
+          basePriceCents={formatOf.unitPrice}
+          unit={unitShort(formatOf.unitKind)}
         />
       )}
     </TooltipProvider>

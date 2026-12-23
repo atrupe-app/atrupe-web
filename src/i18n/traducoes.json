@@ -27458,5 +27458,45 @@
   "889f964eec": {
     "es": "Para verlo en el documento, use Vista previa de la propuesta, abajo.",
     "en": "To see it on the document, use Preview proposal below."
+  },
+  "796bd8596d": {
+    "es": "Revise el precio del tamaño {label}.",
+    "en": "Check the price for size {label}."
+  },
+  "4f90e9ce0d": {
+    "es": "Precios por tamaño guardados",
+    "en": "Prices by size saved"
+  },
+  "889da5c7e7": {
+    "es": "Precio por tamaño de la hoja",
+    "en": "Price by sheet size"
+  },
+  "ff14daca57": {
+    "es": "{complementName}: un precio para cada tamaño de papel. En el pedido, vale el tamaño del papel del ítem.",
+    "en": "{complementName}: one price for each paper size. In the order, the size of the item's paper applies."
+  },
+  "7a9e7a5aa9": {
+    "es": "Aún no hay papeles registrados. Registre los papeles en Registros, Papeles, y sus tamaños aparecerán aquí.",
+    "en": "No papers registered yet. Register the papers under Records, Papers, and their sizes will show up here."
+  },
+  "b0e1b29034": {
+    "es": "Precio por {unit}. El tamaño en blanco queda sin precio propio.",
+    "en": "Price per {unit}. A blank size has no price of its own."
+  },
+  "802d4c8e10": {
+    "es": "Precio por {unit}. El tamaño en blanco usa el precio del registro, {basePriceCents}.",
+    "en": "Price per {unit}. A blank size uses the registered price, {basePriceCents}."
+  },
+  "4374f8a08d": {
+    "es": "Este complemento tiene precio por cantidad. Al guardar un precio por tamaño, el precio por cantidad deja de valer.",
+    "en": "This add-on has a price by quantity. Saving a price by size makes the price by quantity stop applying."
+  },
+  "f9579c0098": {
+    "es": "· tabulado por tamaño",
+    "en": "· priced by size"
+  },
+  "1a2d385b2d": {
+    "es": "Precio por tamaño de la hoja de {name}",
+    "en": "Price by sheet size for {name}"
   }
 }

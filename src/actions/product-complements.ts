@@ -27,6 +27,8 @@ export type Complement = {
   // Usa a medida e a quantidade do item em que entra
   followsItem: boolean
   hasTiers: boolean
+  // Tem preço por tamanho da folha
+  hasFormatPrices?: boolean
   // Em quantos produtos este complemento é oferecido
   usedIn: number
 }
@@ -152,3 +154,41 @@ export const updateComplement = async ({
     },
   })
 }
+
+// Preço do complemento por tamanho da folha (Maicol, 23/12/2026): a
+// plastificação custa um valor no A4 e outro no A3. O tamanho vem do papel do
+// item; o tamanho sem preço usa o preço do cadastro.
+export type ComplementFormatPrices = {
+  id: string
+  name: string
+  // Tem preço por quantidade: ao gravar por tamanho, ele deixa de valer
+  hasTiers: boolean
+  rows: {
+    // "A4", "A3_PLUS" ou a medida em mm ("330x480")
+    format: string
+    label: string
+    // Centavos por unidade comercial; nulo, vale o do cadastro
+    unitPrice: number | null
+  }[]
+}
+
+export const getComplementFormatPrices = async (complementId: string) => {
+  const res = await getItem({
+    route: `/product-complement/${complementId}/format-price`,
+  })
+  return res.success
+    ? ((res.data as { data?: ComplementFormatPrices })?.data ?? null)
+    : null
+}
+
+export const saveComplementFormatPrices = async ({
+  complementId,
+  rows,
+}: {
+  complementId: string
+  rows: { format: string; unitPrice: number | null }[]
+}) =>
+  putItemNew({
+    route: `/product-complement/${complementId}/format-price`,
+    data: { rows },
+  })
