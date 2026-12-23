@@ -14508,7 +14508,7 @@
  "comum.components.andDelivered": {
   "pt": "e entregue",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1855 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1869 (jsx)"
   ]
  },
  "comum.components.applied": {
@@ -14552,7 +14552,7 @@
    "remaining"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1848 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1862 (frase)"
   ]
  },
  "comum.components.bankAccountsWillBeCreated": {
@@ -14688,7 +14688,7 @@
    "change"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1837 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1851 (frase)"
   ]
  },
  "comum.components.changePaymentMethod": {
@@ -14939,7 +14939,7 @@
  "comum.components.continueAnyway": {
   "pt": "Continuar mesmo assim",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:542 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:541 (jsx)"
   ]
  },
  "comum.components.continueWithGoogle": {
@@ -15176,7 +15176,7 @@
  "comum.components.deliveryAndPaymentTermsWill": {
   "pt": "*Entrega e condições de pagamento serão definidas posteriormente e poderão impactar o valor final desta proposta.",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1937 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1951 (jsx)"
   ]
  },
  "comum.components.deliveryOn": {
@@ -15186,7 +15186,7 @@
    "timePart"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1768 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1782 (frase)"
   ]
  },
  "comum.components.deposit": {
@@ -15195,7 +15195,7 @@
    "valor"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1891 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1905 (frase)"
   ]
  },
  "comum.components.descrevaACorrecaoASer": {
@@ -15234,20 +15234,20 @@
  "comum.components.detailedWithValues": {
   "pt": "Detalhado com valores",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:83 (propriedade:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:84 (propriedade:label)"
   ]
  },
  "comum.components.detailedWithoutValues": {
   "pt": "Detalhado sem valores",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:78 (propriedade:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:79 (propriedade:label)"
   ]
  },
  "comum.components.details": {
   "pt": "DETALHAMENTO",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:936 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:972 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:946 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:982 (jsx)"
   ]
  },
  "comum.components.devolverNfE": {
@@ -15268,7 +15268,7 @@
  "comum.components.discount": {
   "pt": "DESCONTO",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1001 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1011 (jsx)"
   ]
  },
  "comum.components.discoverExploreAndTurnOur": {
@@ -15454,8 +15454,8 @@
  "comum.components.errorPrintingTheQuote": {
   "pt": "Erro ao imprimir orçamento",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:329 (aviso)",
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:350 (aviso)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:328 (aviso)",
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:349 (aviso)"
   ]
  },
  "comum.components.estaNfEJaUtilizou": {
@@ -15620,7 +15620,7 @@
  "comum.components.finalPrice": {
   "pt": "VALOR FINAL",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1011 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1021 (jsx)"
   ]
  },
  "comum.components.firstContract": {
@@ -15738,7 +15738,7 @@
  "comum.components.howSaleItemsAreDisplayed": {
   "pt": "Exibição dos itens da venda",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:411 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:410 (jsx)"
   ]
  },
  "comum.components.identificacaoDoEmitente": {
@@ -15795,13 +15795,13 @@
  "comum.components.inconsistenciesDetectedInTheTotals": {
   "pt": "Inconsistências Detectadas nos Totais",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:512 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:511 (jsx)"
   ]
  },
  "comum.components.inconsistenciesWereDetectedInThe": {
   "pt": "Foram detectadas inconsistências nos cálculos dos totais do orçamento:",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:516 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:515 (jsx)"
   ]
  },
  "comum.components.indicadorIe": {
@@ -15863,7 +15863,7 @@
  "comum.components.invalidQuoteData": {
   "pt": "Dados do orçamento inválidos",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:299 (aviso)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:298 (aviso)"
   ]
  },
  "comum.components.ip": {
@@ -15912,7 +15912,7 @@
    "createdAt"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:868 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:878 (frase)"
   ]
  },
  "comum.components.itemDescricao": {
@@ -15927,19 +15927,19 @@
  "comum.components.itemDetailLevel": {
   "pt": "Nível de detalhe dos itens",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:460 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:459 (jsx)"
   ]
  },
  "comum.components.itemQty": {
   "pt": "QTD. ITEM",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:921 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:931 (jsx)"
   ]
  },
  "comum.components.itemsSubtotal": {
   "pt": "Subtotal itens",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1678 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1692 (jsx)"
   ]
  },
  "comum.components.jobTitleIsRequired": {
@@ -16261,13 +16261,13 @@
  "comum.components.noDetails": {
   "pt": "Sem detalhes",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:73 (propriedade:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:74 (propriedade:label)"
   ]
  },
  "comum.components.noDetailsItemNameTechnical": {
   "pt": "Sem detalhes: nome do item, descritivo técnico e preço final. O detalhamento dos itens faz parte de outro plano.",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:473 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:472 (jsx)"
   ]
  },
  "comum.components.noEmployeesFound": {
@@ -16438,7 +16438,7 @@
  "comum.components.otherSaleInformation": {
   "pt": "Outras informações da venda",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:437 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:436 (jsx)"
   ]
  },
  "comum.components.ourEvolution": {
@@ -16522,7 +16522,7 @@
  "comum.components.pdfGeneratedWithInconsistenciesIn": {
   "pt": "PDF gerado com inconsistências nos totais",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:347 (aviso)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:346 (aviso)"
   ]
  },
  "comum.components.pdfXmlEnviadosPorE": {
@@ -16633,13 +16633,13 @@
  "comum.components.preparedFor": {
   "pt": "Destinado a",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:788 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:798 (jsx)"
   ]
  },
  "comum.components.printQuote": {
   "pt": "Imprimir orçamento",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:403 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:402 (jsx)"
   ]
  },
  "comum.components.product": {
@@ -16736,7 +16736,7 @@
  "comum.components.rentalPeriod": {
   "pt": "Período da locação:",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:508 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:513 (jsx)"
   ]
  },
  "comum.components.reservadoAoFisco": {
@@ -16781,7 +16781,7 @@
    "discount"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1842 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1856 (frase)"
   ]
  },
  "comum.components.row": {
@@ -16800,7 +16800,7 @@
    "name"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:876 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:886 (frase)"
   ]
  },
  "comum.components.searchAgain": {
@@ -17032,13 +17032,13 @@
  "comum.components.showFinalItemPrice": {
   "pt": "Exibir valor final do item",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:429 (atributo:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:428 (atributo:label)"
   ]
  },
  "comum.components.showImages": {
   "pt": "Exibir imagens",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:415 (atributo:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:414 (atributo:label)"
   ]
  },
  "comum.components.showPassword": {
@@ -17050,25 +17050,25 @@
  "comum.components.showPaymentAndDeliveryDetails": {
   "pt": "Exibir especificações de pagamento e entrega",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:447 (atributo:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:446 (atributo:label)"
   ]
  },
  "comum.components.showProposalTotals": {
   "pt": "Exibir valores totais da proposta",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:442 (atributo:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:441 (atributo:label)"
   ]
  },
  "comum.components.showSizes": {
   "pt": "Exibir medidas",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:419 (atributo:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:418 (atributo:label)"
   ]
  },
  "comum.components.showUnitPrice": {
   "pt": "Exibir valor unitário",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:425 (atributo:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:424 (atributo:label)"
   ]
  },
  "comum.components.signingInWithGoogleOr": {
@@ -17086,7 +17086,7 @@
  "comum.components.sincerely": {
   "pt": "Atenciosamente",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1955 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1969 (jsx)"
   ]
  },
  "comum.components.somenteNumeros": {
@@ -17156,8 +17156,8 @@
  "comum.components.technicalDescription": {
   "pt": "Descritivo técnico:",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1341 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1647 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1351 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1660 (jsx)"
   ]
  },
  "comum.components.texto": {
@@ -17185,7 +17185,7 @@
    "help"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:468 (propriedade:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:467 (propriedade:label)"
   ]
  },
  "comum.components.texto11": {
@@ -17312,7 +17312,7 @@
    "valor"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:512 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:517 (jsx)"
   ]
  },
  "comum.components.texto7": {
@@ -17321,8 +17321,8 @@
    "price"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:539 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:549 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:544 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:558 (jsx)"
   ]
  },
  "comum.components.texto8": {
@@ -17331,7 +17331,7 @@
    "count"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:566 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:575 (jsx)"
   ]
  },
  "comum.components.texto9": {
@@ -17341,7 +17341,7 @@
    "valor2"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1565 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1578 (jsx)"
   ]
  },
  "comum.components.texto9NaoContribuinte": {
@@ -17392,7 +17392,7 @@
  "comum.components.thePdfWillBeGenerated": {
   "pt": "O PDF será gerado com os valores corretos calculados automaticamente. Deseja continuar?",
   "usos": [
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:529 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:528 (jsx)"
   ]
  },
  "comum.components.theQuoteOpensWithoutA": {
@@ -17461,8 +17461,8 @@
  "comum.components.toBeAgreed": {
   "pt": "*A Combinar",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1738 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1930 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1752 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1944 (jsx)"
   ]
  },
  "comum.components.today": {
@@ -17477,8 +17477,8 @@
  "comum.components.totalQty": {
   "pt": "QTD. TOTAL",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:945 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:981 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:955 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:991 (jsx)"
   ]
  },
  "comum.components.transportadorVolumesTransportados": {
@@ -17499,7 +17499,7 @@
  "comum.components.unitPrice": {
   "pt": "VALOR UN.",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:991 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1001 (jsx)"
   ]
  },
  "comum.components.upToDays": {
@@ -17509,7 +17509,7 @@
    "timePart"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1780 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1794 (frase)"
   ]
  },
  "comum.components.upToXOnThe": {
@@ -17518,7 +17518,7 @@
    "totalInstallments"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1900 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1914 (frase)"
   ]
  },
  "comum.components.updateAccepted": {
@@ -17593,7 +17593,7 @@
    "validityDate"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:872 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:882 (frase)"
   ]
  },
  "comum.components.valueSInOptionalFields": {
@@ -19982,8 +19982,8 @@
    "src/components/common/form/global-inputs/PaymentMethodsSelectField.tsx:211 (jsx)",
    "src/components/common/GenericDialog.tsx:50 (jsx)",
    "src/components/common/import/ImportReviewDialog.tsx:165 (jsx)",
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:488 (jsx)",
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:536 (jsx)",
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:487 (jsx)",
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:535 (jsx)",
    "src/consts/deliverySchedule.ts:206 (propriedade:text)"
   ]
  },
@@ -20352,7 +20352,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/Commission.tsx:341 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/Commission.tsx:373 (atributo:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:194 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1699 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1713 (jsx)"
   ]
  },
  "comum.geral.companyLogo": {
@@ -20741,8 +20741,8 @@
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:297 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/Delivery.tsx:58 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:255 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1737 (jsx)",
    "src/components/common/PrintQuotation/GeneratePdf.tsx:1751 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1765 (jsx)",
    "src/consts/sectors.ts:74 (propriedade:text)"
   ]
  },
@@ -20828,7 +20828,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:476 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:145 (jsx)",
    "src/components/common/fiscal/preview/CupomPreviewPdf.tsx:194 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1689 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1703 (jsx)",
    "src/consts/payroll.ts:16 (propriedade:text)"
   ]
  },
@@ -21720,7 +21720,7 @@
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:320 (jsx)",
    "src/app/sandbox/locacao/components/RentalContract.tsx:395 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1879 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1893 (jsx)"
   ]
  },
  "comum.geral.installments": {
@@ -22465,7 +22465,7 @@
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoicePayment.tsx:203 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:133 (jsx)",
    "src/app/(blank-layout-pages)/assinatura/contratacao/components/PaymentStep.tsx:80 (atributo:title)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1822 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1836 (jsx)"
   ]
  },
  "comum.geral.paper": {
@@ -22779,7 +22779,7 @@
    "src/app/(app-sidebar)/producao/projetos/[id]/ficha/components/ProductionSheet.tsx:72 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:501 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:288 (jsx)",
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:497 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:496 (jsx)"
   ]
  },
  "comum.geral.printing": {
@@ -22950,7 +22950,7 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/page.tsx:12 (propriedade:title)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/page.tsx:13 (propriedade:description)",
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:548 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:857 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:867 (jsx)"
   ]
  },
  "comum.geral.quoteItem": {
@@ -24208,7 +24208,7 @@
    "src/app/(blank-layout-pages)/assinatura/contratacao/components/RegularizationFlow.tsx:212 (jsx)",
    "src/app/sandbox/locacao/components/RentalContract.tsx:371 (jsx)",
    "src/app/sandbox/locacao/components/RentalStartSimple.tsx:133 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1717 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1731 (jsx)"
   ]
  },
  "comum.geral.totalAmount": {
@@ -51293,7 +51293,7 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:202 (propriedade:label)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:156 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1855 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1869 (jsx)",
    "src/consts/financial.ts:12 (propriedade:text)"
   ]
  },
@@ -51510,7 +51510,7 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollPdf.tsx:412 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/ReceiptPdf.tsx:264 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1961 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1975 (jsx)"
   ]
  },
  "financeiro.folhaDePagamento.allSelectedPayrollsWereOpened": {
@@ -51743,7 +51743,7 @@
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollActions.tsx:141 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/BulkPrintReceiptButton.tsx:95 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:112 (jsx)",
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:399 (jsx)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:398 (jsx)"
   ]
  },
  "financeiro.folhaDePagamento.printPayroll": {
@@ -51766,8 +51766,8 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollPdf.tsx:321 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/ReceiptPdf.tsx:224 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:908 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:961 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:918 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:971 (jsx)"
   ]
  },
  "financeiro.folhaDePagamento.reopenPayroll": {
@@ -51818,7 +51818,7 @@
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollActions.tsx:154 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/BulkPrintReceiptButton.tsx:108 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:125 (jsx)",
-   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:451 (atributo:label)"
+   "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:450 (atributo:label)"
   ]
  },
  "financeiro.folhaDePagamento.teamMemberPayrollDetails": {
@@ -54709,7 +54709,7 @@
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceItemEditDialog.tsx:636 (atributo:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceItems.tsx:152 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceTotalsSection.tsx:87 (propriedade:label)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1708 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1722 (jsx)"
   ]
  },
  "notaFiscal.emitir.gerar": {
@@ -74381,7 +74381,7 @@
   "pt": "Venda cancelada no caixa",
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuickSaleCheckout.tsx:574 (propriedade:title)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1829 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1843 (jsx)"
   ]
  },
  "vendas.orcamentos.saleClosed": {
@@ -75384,7 +75384,7 @@
   "pt": "A definir",
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/TypeAndBilling.tsx:13 (propriedade:label)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1920 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1934 (jsx)",
    "src/consts/quotations.ts:37 (propriedade:text)"
   ]
  },
@@ -75576,7 +75576,7 @@
   "pt": "Variação:",
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:968 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:502 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:507 (jsx)"
   ]
  },
  "vendas.orcamentos.vehicleKm": {

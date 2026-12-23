@@ -58,7 +58,8 @@ import { useSession } from 'next-auth/react'
 import { companyIdByCnpj, documentBrand } from '@/lib/theme/document'
 import { useCompany } from '@/hooks/queries/useCompany'
 
-// O nível de detalhe da proposta (IP-12, decisão de 05/10/2026): o padrão é
+// O nível de detalhe da proposta (IP-12, decisão de 05/10/2026; desde
+// 23/12/2026 o padrão é "Sem detalhes"). Era
 // "detalhado com valores"; sem valores é a ficha de produção. Quem imprime
 // pode trocar; o nível com valores só existe para quem vê valores (SEG-6)
 export type ProposalDetailLevel = 'resumo' | 'lista' | 'valores'
@@ -76,12 +77,12 @@ export const PROPOSAL_DETAIL_LEVELS: {
   {
     value: 'lista',
     label: 'Detalhado sem valores',
-    help: 'O que compõe cada item, sem preço por parte.',
+    help: 'O que compõe cada item, sem valores.',
   },
   {
     value: 'valores',
     label: 'Detalhado com valores',
-    help: 'O que compõe cada item, com o preço de cada parte.',
+    help: 'O que compõe cada item, com valores.',
   },
 ]
 
@@ -150,11 +151,9 @@ export function PrintQuotationDialog({
       level.value === 'resumo' ||
       (canDetail && (level.value !== 'valores' || hasValuesPermission)),
   )
-  const defaultLevel: ProposalDetailLevel = !canDetail
-    ? 'resumo'
-    : hasValuesPermission
-      ? 'valores'
-      : 'lista'
+  // O detalhamento nasce desligado (Maicol, 23/12/2026): a proposta sai só com
+  // o item e o preço; quem quer as partes escolhe o nível ao imprimir
+  const defaultLevel: ProposalDetailLevel = 'resumo'
 
   const form = useForm<PrintOptionsType>({
     defaultValues: {
@@ -164,7 +163,7 @@ export function PrintQuotationDialog({
       showFinalValue: hasValuesPermission,
       showTotalValue: hasValuesPermission,
       showPaymentDelivery: true,
-      showItemsDetails: canDetail,
+      showItemsDetails: false,
       showDetailValues: hasValuesPermission,
       showSignature: true,
       detailLevel: defaultLevel,
@@ -406,7 +405,7 @@ export function PrintQuotationDialog({
           <DialogBody>
             <Form {...form}>
               <form id="print-quotation" onSubmit={handleSubmit(onSubmit)}>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <p className="font-semibold text-gray-700">
                     Exibição dos itens da venda
                   </p>
@@ -431,8 +430,8 @@ export function PrintQuotationDialog({
                     </>
                   )}
                 </div>
-                <Separator className="my-5" />
-                <div className="space-y-4">
+                <Separator className="my-3" />
+                <div className="space-y-2">
                   <p className="font-semibold text-gray-700">
                     Outras informações da venda
                   </p>
@@ -451,18 +450,18 @@ export function PrintQuotationDialog({
                     label="Exibir assinatura digital"
                   />
                 </div>
-                <Separator className="my-5" />
-                {/* O nível de detalhe (IP-12): padrão "detalhado com valores"
-                    para quem vê valores. O detalhamento usa o nome de venda
+                <Separator className="my-3" />
+                {/* O nível de detalhe (IP-12): padrão "Sem detalhes" (23/12/2026)
+                    para todos. O detalhamento usa o nome de venda
                     de cada parte, nunca nomes internos */}
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <p className="font-semibold text-gray-700">
                     Nível de detalhe dos itens
                   </p>
                   {levels.length > 1 ? (
                     <FormRadio<PrintOptionsType>
                       name="detailLevel"
-                      className="[&_[role=radiogroup]]:flex-col [&_[role=radiogroup]]:items-start [&_[role=radiogroup]]:gap-3"
+                      className="[&_[role=radiogroup]]:flex-col [&_[role=radiogroup]]:items-start [&_[role=radiogroup]]:gap-2"
                       items={levels.map((level) => ({
                         value: level.value,
                         label: `${level.label} · ${level.help}`,
