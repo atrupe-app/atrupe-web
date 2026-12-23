@@ -27446,5 +27446,17 @@
   "4b02ab6e74": {
     "es": "Todos registrados",
     "en": "All already added"
+  },
+  "b2f3b28f70": {
+    "es": "Encabezado de los documentos",
+    "en": "Document header"
+  },
+  "1f977718e2": {
+    "es": "Sin imagen, las propuestas, los recibos y los informes usan la franja automática, con el logotipo, los datos y las redes sociales de la empresa. Si lo prefiere, envíe una imagen creada por usted: ocupa toda la franja.",
+    "en": "Without an image, proposals, receipts and reports use the automatic band, with the company logo, details and social media. If you prefer, upload an image you designed: it fills the whole band."
+  },
+  "889f964eec": {
+    "es": "Para verlo en el documento, use Vista previa de la propuesta, abajo.",
+    "en": "To see it on the document, use Preview proposal below."
   }
 }

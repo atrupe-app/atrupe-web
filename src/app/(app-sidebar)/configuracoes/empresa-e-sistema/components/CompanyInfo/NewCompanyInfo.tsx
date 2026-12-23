@@ -242,6 +242,7 @@ export function NewCompany({
       personalization: {
         logoUrl: company?.personalization?.logoUrl ?? '',
         logoDarkUrl: company?.personalization?.logoDarkUrl ?? '',
+        headerImageUrl: company?.personalization?.headerImageUrl ?? '',
         favIconUrl: company?.personalization?.favIconUrl ?? '',
         textsBeforeItems: company?.personalization?.textsBeforeItems ?? '',
         textsAfterItems: company?.personalization?.textsAfterItems ?? '',
