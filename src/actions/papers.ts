@@ -106,3 +106,38 @@ export const updatePaper = async ({
   }
   return { success: true, data: toPaper(res.data), message: '' }
 }
+
+// A biblioteca de papéis (23/12/2026): papéis prontos para importar
+export type LibraryPaper = {
+  code: string
+  name: string
+  sector: string
+  grammage: number
+  sheetFormat: Paper['sheetFormat']
+  sheetWidth: number | null
+  sheetHeight: number | null
+  taken: boolean
+}
+
+export const getPaperLibrary = async () => {
+  const res = await getItem({ route: '/material/paper-library' })
+  if (!res.success) {
+    return { success: false, data: [] as LibraryPaper[], message: res.message }
+  }
+  return { success: true, data: res.data as LibraryPaper[], message: '' }
+}
+
+export const importPaperLibrary = async (codes: string[]) => {
+  const res = await createItemNew({
+    route: '/material/paper-library',
+    data: { codes },
+  })
+  if (!res.success) {
+    return { success: false, created: 0, message: res.message }
+  }
+  return {
+    success: true,
+    created: (res.data?.created as number) ?? 0,
+    message: '',
+  }
+}

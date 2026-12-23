@@ -27410,5 +27410,33 @@
   "cbcb0c1700": {
     "es": "Pase a Materiales lo que se registró como producto y es materia prima.",
     "en": "Move to Materials what was added as a product but is raw material."
+  },
+  "713c5ed9de": {
+    "es": "Importar de la biblioteca",
+    "en": "Import from library"
+  },
+  "8ed2663707": {
+    "es": "Biblioteca de papeles",
+    "en": "Paper library"
+  },
+  "b29c8ee6b1": {
+    "es": "Papeles listos, con gramaje y hoja. Marque los que usa su empresa: entran en su registro y puede editarlos después.",
+    "en": "Ready-made papers, with weight and sheet size. Check the ones your company uses: they are added to your records and you can edit them later."
+  },
+  "117d516147": {
+    "es": "Cargando la biblioteca...",
+    "en": "Loading the library..."
+  },
+  "7ee8747b47": {
+    "es": "Importar 1 papel",
+    "en": "Import 1 paper"
+  },
+  "986a36b8d8": {
+    "es": "Importar {valor} papeles",
+    "en": "Import {valor} papers"
+  },
+  "7033b359f2": {
+    "es": "Registre el primer papel o importe los papeles listos de la biblioteca",
+    "en": "Add your first paper or import ready-made papers from the library"
   }
 }

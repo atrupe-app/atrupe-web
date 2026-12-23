@@ -23,6 +23,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 
 // Components
 import { PaperDialog } from './PaperDialog'
+import { PaperLibraryDialog } from './PaperLibraryDialog'
 import { Topbar, type TabNavType } from '@/components/common/Topbar'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { FetchingRegion } from '@/components/common/FetchingRegion'
@@ -85,6 +86,11 @@ export function Papers({ searchParams }: SearchParamsType) {
           tabs={tabs}
           activeTab={status}
           paramName="status"
+          secondaryCta={
+            <PermissionGate permissions={['product_settings:products:edit']}>
+              <PaperLibraryDialog />
+            </PermissionGate>
+          }
           primaryCta={
             <PermissionGate permissions={['product_settings:products:edit']}>
               <PaperDialog />
@@ -104,7 +110,14 @@ export function Papers({ searchParams }: SearchParamsType) {
                 <ListDataTotalEmpty
                   icon={IconFiles}
                   title="Nenhum papel cadastrado"
-                  description="Cadastre o primeiro papel: nome, gramatura e a folha"
+                  description="Cadastre o primeiro papel ou importe os papéis prontos da biblioteca"
+                  cta={
+                    <PermissionGate
+                      permissions={['product_settings:products:edit']}
+                    >
+                      <PaperLibraryDialog variant="primary" />
+                    </PermissionGate>
+                  }
                 />
               )
             ) : (
