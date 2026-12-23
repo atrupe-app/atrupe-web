@@ -34,10 +34,15 @@ import { IconBooks } from '@tabler/icons-react'
 
 export function PaperLibraryDialog({
   variant = 'neutralOutline',
+  startOpen = false,
+  onClose,
 }: {
   variant?: 'neutralOutline' | 'primary'
+  /** Abre sozinha, sem o botão (ao ativar o setor Gráfica Rápida). */
+  startOpen?: boolean
+  onClose?: () => void
 }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(startOpen)
   const [selected, setSelected] = useState<string[] | null>(null)
   const [saving, setSaving] = useState(false)
   const queryClient = useQueryClient()
@@ -81,7 +86,10 @@ export function PaperLibraryDialog({
   const handleOpenChange = (value: boolean) => {
     if (saving) return
     setOpen(value)
-    if (!value) setSelected(null)
+    if (!value) {
+      setSelected(null)
+      onClose?.()
+    }
   }
 
   const confirm = async () => {
@@ -101,24 +109,28 @@ export function PaperLibraryDialog({
     queryClient.invalidateQueries({ queryKey: ['paper-library'] })
     setOpen(false)
     setSelected(null)
+    onClose?.()
   }
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <Button
-        type="button"
-        variant={variant}
-        LeftIcon={IconBooks}
-        onClick={() => setOpen(true)}
-      >
-        Importar da biblioteca
-      </Button>
+      {!startOpen && (
+        <Button
+          type="button"
+          variant={variant}
+          LeftIcon={IconBooks}
+          onClick={() => setOpen(true)}
+        >
+          Importar da biblioteca
+        </Button>
+      )}
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Biblioteca de papéis</DialogTitle>
           <DialogDescription>
-            Papéis prontos, com gramatura e folha. Marque os que a sua empresa
-            usa: eles entram no seu cadastro e você pode editar depois.
+            {startOpen
+              ? 'Quer também os papéis da gráfica rápida? Marque os que a sua empresa usa: eles entram em Cadastros › Papéis e você pode editar depois.'
+              : 'Papéis prontos, com gramatura e folha. Marque os que a sua empresa usa: eles entram no seu cadastro e você pode editar depois.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -199,7 +211,7 @@ export function PaperLibraryDialog({
             onClick={() => handleOpenChange(false)}
             disabled={saving}
           >
-            Cancelar
+            {startOpen ? 'Agora não' : 'Cancelar'}
           </Button>
           <Button
             type="button"

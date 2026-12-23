@@ -27438,5 +27438,13 @@
   "7033b359f2": {
     "es": "Registre el primer papel o importe los papeles listos de la biblioteca",
     "en": "Add your first paper or import ready-made papers from the library"
+  },
+  "595e82160a": {
+    "es": "¿Quiere también los papeles de la imprenta rápida? Marque los que usa su empresa: entran en Registros › Papeles y puede editarlos después.",
+    "en": "Would you also like the quick print papers? Check the ones your company uses: they are added to Records › Papers and you can edit them later."
+  },
+  "4b02ab6e74": {
+    "es": "Todos registrados",
+    "en": "All already added"
   }
 }
