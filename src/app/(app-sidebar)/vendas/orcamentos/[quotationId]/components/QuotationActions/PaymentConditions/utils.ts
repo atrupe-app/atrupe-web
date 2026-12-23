@@ -70,6 +70,20 @@ export function calculateScheduledTotal(quotationData: QuotationType) {
   return downPaymentAmount + installmentsTotal
 }
 
+/**
+ * Dias até o primeiro vencimento, e entre uma parcela e outra.
+ *
+ * O intervalo é o do cadastro da condição. Vazio (condição migrada do sistema
+ * antigo) e sem parcelamento é à vista, como o cadastro mostra: vence hoje.
+ * Vazio e parcelada, vence de 30 em 30 dias.
+ */
+export function dueIntervalDays(condition: {
+  dayInterval?: number | null
+  acceptInstallments?: boolean
+}): number {
+  return condition.dayInterval ?? (condition.acceptInstallments ? 30 : 0)
+}
+
 export function defaultValues(quotationData: QuotationType) {
   if (!quotationData) return {}
 
