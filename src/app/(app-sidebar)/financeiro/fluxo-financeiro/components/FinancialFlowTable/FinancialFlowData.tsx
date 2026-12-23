@@ -94,8 +94,10 @@ export function FinancialFlowData({ searchParams, showTotals }: Props) {
 
   const filters = { ...searchParams }
 
+  // A lista busca de novo ao abrir a tela e ao voltar a um filtro já visto
+  // (23/12/2026): guardada para sempre, a venda aprovada em outro computador
+  // só aparecia depois de recarregar a página
   const { data, isLoading, isPlaceholderData } = useQuery({
-    staleTime: Infinity,
     // Filtro, busca e página mantêm a lista anterior até a nova chegar
     placeholderData: keepPreviousData,
     queryKey: ['financial-flow-list', searchParams],

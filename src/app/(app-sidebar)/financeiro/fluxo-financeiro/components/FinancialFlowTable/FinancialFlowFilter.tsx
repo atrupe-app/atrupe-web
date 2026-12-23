@@ -30,6 +30,7 @@ const PERIOD_OPTIONS = [
   { value: 'last_month', label: 'Mês passado' },
   { value: 'next_7_days', label: 'Próximos 7 dias' },
   { value: 'next_30_days', label: 'Próximos 30 dias' },
+  { value: 'next_month', label: 'Próximo mês' },
   { value: 'custom', label: 'Personalizado' },
 ]
 

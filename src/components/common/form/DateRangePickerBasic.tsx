@@ -18,6 +18,7 @@ import {
 import { cn } from '@/lib/utils'
 
 import { IconCalendarWeek } from '@tabler/icons-react'
+import { toast } from 'sonner'
 
 function formatDate(date: Date | undefined) {
   if (!date) {
@@ -51,56 +52,33 @@ function isValidDate(date: Date | undefined) {
   return !isNaN(date.getTime())
 }
 
-function parseDate(value: string): Date | null {
-  // Remove qualquer caractere que não seja número
-  const numbers = value.replace(/\D/g, '')
+// Uma data digitada: 01/01/2027, 1-1-27, 01.01.2027 ou 01012027
+const TYPED_DATE =
+  /(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})|(\d{2})(\d{2})(\d{4})/g
 
-  // Tenta diferentes formatos
-  if (numbers.length === 8) {
-    // Formato: ddmmyyyy
-    const day = parseInt(numbers.substring(0, 2), 10)
-    const month = parseInt(numbers.substring(2, 4), 10) - 1 // Mês é 0-indexed
-    const year = parseInt(numbers.substring(4, 8), 10)
-
-    const date = new Date(year, month, day, 12, 0, 0, 0)
-    if (isValidDate(date)) {
-      return date
-    }
-  }
-
-  // Tenta formato dd/mm/yyyy ou dd-mm-yyyy
-  const parts = value.split(/[/-]/)
-  if (parts.length === 3) {
-    const day = parseInt(parts[0], 10)
-    const month = parseInt(parts[1], 10) - 1
-    const year = parseInt(parts[2], 10)
-
-    const date = new Date(year, month, day, 12, 0, 0, 0)
-    if (isValidDate(date)) {
-      return date
-    }
-  }
-
-  return null
+function toDate(match: RegExpMatchArray): Date | null {
+  const [day, month, rawYear] = (
+    match[1] ? match.slice(1, 4) : match.slice(4, 7)
+  ).map((part) => parseInt(part, 10))
+  const year = rawYear < 100 ? 2000 + rawYear : rawYear
+  const date = new Date(year, month - 1, day, 12, 0, 0, 0)
+  // 31/02 não vira 03/03: o dia que não existe não é data
+  return isValidDate(date) &&
+    date.getDate() === day &&
+    date.getMonth() === month - 1
+    ? date
+    : null
 }
 
+// As duas primeiras datas do texto, com qualquer coisa entre elas: " - ",
+// "-", " a ", " até " (23/12/2026: sem os espaços em volta do traço o campo
+// mostrava as datas e não filtrava, sem avisar). Uma data só é a inicial
 function parseDateRange(value: string): { from: Date | null; to: Date | null } {
-  // Tenta separar por " - " (com espaços)
-  const parts = value.split(' - ')
-
-  if (parts.length === 2) {
-    const from = parseDate(parts[0].trim())
-    const to = parseDate(parts[1].trim())
-    return { from, to }
+  const dates = Array.from(value.matchAll(TYPED_DATE)).map(toDate)
+  if (!dates.length || dates.slice(0, 2).some((date) => !date)) {
+    return { from: null, to: null }
   }
-
-  // Se não houver separador, tenta parsear como uma única data (será a data inicial)
-  const singleDate = parseDate(value)
-  if (singleDate) {
-    return { from: singleDate, to: null }
-  }
-
-  return { from: null, to: null }
+  return { from: dates[0], to: dates[1] ?? null }
 }
 
 interface Props {
@@ -150,16 +128,27 @@ export function DateRangePickerBasic({
     const parsedRange = parseDateRange(inputVal)
 
     if (parsedRange.from || parsedRange.to) {
+      // Digitadas ao contrário, valem na ordem certa
+      const [first, second] =
+        parsedRange.from && parsedRange.to && parsedRange.from > parsedRange.to
+          ? [parsedRange.to, parsedRange.from]
+          : [parsedRange.from, parsedRange.to]
       const dateRange: DateRange = {
-        from: parsedRange.from || undefined,
-        to: parsedRange.to || undefined,
+        from: first || undefined,
+        to: second || undefined,
       }
       onChange?.(dateRange)
       setMonth(parsedRange.from || parsedRange.to || undefined)
       setInputValue(formatDateRange(dateRange.from, dateRange.to))
-    } else if (inputVal === '') {
+    } else if (inputVal.trim() === '') {
       onChange?.(undefined)
       setInputValue('')
+    } else {
+      // O que não é data não fica no campo como se tivesse filtrado
+      toast.error(
+        'Não entendi o período. Digite as duas datas, como 01/01/2027 - 31/01/2027.',
+      )
+      setInputValue(formatDateRange(externalValue?.from, externalValue?.to))
     }
   }
 
