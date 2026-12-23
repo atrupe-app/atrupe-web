@@ -138,7 +138,8 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   itemTitle: {
-    fontSize: 9,
+    // 8 (23/12/2026): com 9, o nome do item quebrava cedo ao lado da imagem
+    fontSize: 8,
     fontWeight: 'bold',
     color: '#111827',
     marginBottom: 2,
@@ -478,12 +479,16 @@ const extraQuantity = (quantity: number | null, unit: string) =>
 function ItemExtras({
   item,
   marginLeft = 0,
+  showLines = true,
 }: {
   item: PdfItemExtras
   marginLeft?: number
+  // O que foi acrescentado dentro do item só sai no detalhamento (23/12/2026);
+  // sem ele, o valor já está somado no item
+  showLines?: boolean
 }) {
   const stages = item.stages ?? []
-  const lines = item.lines ?? []
+  const lines = showLines ? (item.lines ?? []) : []
   const counts = item.sheetCounts ?? []
   const rental = item.rental?.start && item.rental.end ? item.rental : null
   if (
@@ -543,8 +548,12 @@ function ItemExtras({
       <SheetCountLines counts={counts} />
       {lines.map((line, index) => (
         <Text key={`linha-${index}`} style={styles.itemTechnicalDescription}>
-          <Text style={styles.itemTechnicalLabel}>Acrescentado: </Text>
-          {[line.name, ...(line.tags ?? [])].join(' · ')}
+          {/* Como as etapas do PRO: "Criação de arte: 1 un — R$ 100,00" */}
+          <Text style={styles.itemTechnicalLabel}>
+            {line.name}
+            {': '}
+          </Text>
+          {(line.tags ?? []).join(' · ')}
           {line.price !== undefined
             ? ` — ${formatCurrencyToBrl(line.price)}`
             : ''}
@@ -711,14 +720,16 @@ export function GeneratePdf({ data, printOptions, type, accent }: Props) {
     }
 
     // Larguras base quando todas as colunas estão visíveis
+    // As colunas de números com a mesma distância entre si; a sobra vai
+    // toda para a referência, onde está o nome do item (23/12/2026)
     const baseWidths = {
       reference: 38 - numberWidth,
-      qtyItem: 8,
-      details: 12,
-      qtyTotal: 11,
-      unitValue: 8,
-      discount: 8,
-      finalValue: 9,
+      qtyItem: 7,
+      details: 10,
+      qtyTotal: 10,
+      unitValue: 10,
+      discount: 9,
+      finalValue: 13,
     }
 
     // Calcular total de largura utilizada
@@ -735,15 +746,14 @@ export function GeneratePdf({ data, printOptions, type, accent }: Props) {
     const distributeExtra = remainingSpace > 0
 
     // Função para ajustar largura
-    const adjustWidth = (baseWidth: number, canGrow: boolean = true) => {
+    const adjustWidth = (baseWidth: number, canGrow: boolean = false) => {
       if (!distributeExtra || !canGrow) return `${baseWidth}%`
-      const proportion = baseWidth / totalWidth
-      return `${baseWidth + remainingSpace * proportion}%`
+      return `${baseWidth + remainingSpace}%`
     }
 
     return {
       number: `${numberWidth}%`,
-      reference: adjustWidth(baseWidths.reference),
+      reference: adjustWidth(baseWidths.reference, true),
       qtyItem: adjustWidth(baseWidths.qtyItem),
       details: adjustWidth(baseWidths.details),
       qtyTotal: printOptions.showDimensions
@@ -1199,7 +1209,7 @@ export function GeneratePdf({ data, printOptions, type, accent }: Props) {
                             <Text
                               style={[
                                 styles.columnNumberText,
-                                { width: 18, marginBottom: 2 },
+                                { width: 11, marginBottom: 2 },
                               ]}
                             >
                               {index + 1}.
@@ -1344,7 +1354,10 @@ export function GeneratePdf({ data, printOptions, type, accent }: Props) {
                             </Text>
                           </View>
                         )}
-                        <ItemExtras item={item as PdfItemExtras} />
+                        <ItemExtras
+                          item={item as PdfItemExtras}
+                          showLines={printOptions.showItemsDetails}
+                        />
                       </View>
                     </View>
 
@@ -1653,6 +1666,7 @@ export function GeneratePdf({ data, printOptions, type, accent }: Props) {
                   {!isProduction && (
                     <ItemExtras
                       item={item as PdfItemExtras}
+                      showLines={printOptions.showItemsDetails}
                       marginLeft={showSmallImage ? 113 : 22}
                     />
                   )}

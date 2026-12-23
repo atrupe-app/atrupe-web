@@ -58,7 +58,8 @@ import { useSession } from 'next-auth/react'
 import { companyIdByCnpj, documentBrand } from '@/lib/theme/document'
 import { useCompany } from '@/hooks/queries/useCompany'
 
-// O nível de detalhe da proposta (IP-12, decisão de 05/10/2026): o padrão é
+// O nível de detalhe da proposta (IP-12, decisão de 05/10/2026; desde
+// 23/12/2026 o padrão é "Sem detalhes"). Era
 // "detalhado com valores"; sem valores é a ficha de produção. Quem imprime
 // pode trocar; o nível com valores só existe para quem vê valores (SEG-6)
 export type ProposalDetailLevel = 'resumo' | 'lista' | 'valores'
@@ -150,11 +151,9 @@ export function PrintQuotationDialog({
       level.value === 'resumo' ||
       (canDetail && (level.value !== 'valores' || hasValuesPermission)),
   )
-  const defaultLevel: ProposalDetailLevel = !canDetail
-    ? 'resumo'
-    : hasValuesPermission
-      ? 'valores'
-      : 'lista'
+  // O detalhamento nasce desligado (Maicol, 23/12/2026): a proposta sai só com
+  // o item e o preço; quem quer as partes escolhe o nível ao imprimir
+  const defaultLevel: ProposalDetailLevel = 'resumo'
 
   const form = useForm<PrintOptionsType>({
     defaultValues: {
@@ -164,7 +163,7 @@ export function PrintQuotationDialog({
       showFinalValue: hasValuesPermission,
       showTotalValue: hasValuesPermission,
       showPaymentDelivery: true,
-      showItemsDetails: canDetail,
+      showItemsDetails: false,
       showDetailValues: hasValuesPermission,
       showSignature: true,
       detailLevel: defaultLevel,
