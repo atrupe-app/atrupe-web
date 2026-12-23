@@ -77,12 +77,12 @@ export const PROPOSAL_DETAIL_LEVELS: {
   {
     value: 'lista',
     label: 'Detalhado sem valores',
-    help: 'O que compõe cada item, sem preço por parte.',
+    help: 'O que compõe cada item, sem valores.',
   },
   {
     value: 'valores',
     label: 'Detalhado com valores',
-    help: 'O que compõe cada item, com o preço de cada parte.',
+    help: 'O que compõe cada item, com valores.',
   },
 ]
 
@@ -405,7 +405,7 @@ export function PrintQuotationDialog({
           <DialogBody>
             <Form {...form}>
               <form id="print-quotation" onSubmit={handleSubmit(onSubmit)}>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <p className="font-semibold text-gray-700">
                     Exibição dos itens da venda
                   </p>
@@ -430,8 +430,8 @@ export function PrintQuotationDialog({
                     </>
                   )}
                 </div>
-                <Separator className="my-5" />
-                <div className="space-y-4">
+                <Separator className="my-3" />
+                <div className="space-y-2">
                   <p className="font-semibold text-gray-700">
                     Outras informações da venda
                   </p>
@@ -450,18 +450,18 @@ export function PrintQuotationDialog({
                     label="Exibir assinatura digital"
                   />
                 </div>
-                <Separator className="my-5" />
-                {/* O nível de detalhe (IP-12): padrão "detalhado com valores"
-                    para quem vê valores. O detalhamento usa o nome de venda
+                <Separator className="my-3" />
+                {/* O nível de detalhe (IP-12): padrão "Sem detalhes" (23/12/2026)
+                    para todos. O detalhamento usa o nome de venda
                     de cada parte, nunca nomes internos */}
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <p className="font-semibold text-gray-700">
                     Nível de detalhe dos itens
                   </p>
                   {levels.length > 1 ? (
                     <FormRadio<PrintOptionsType>
                       name="detailLevel"
-                      className="[&_[role=radiogroup]]:flex-col [&_[role=radiogroup]]:items-start [&_[role=radiogroup]]:gap-3"
+                      className="[&_[role=radiogroup]]:flex-col [&_[role=radiogroup]]:items-start [&_[role=radiogroup]]:gap-2"
                       items={levels.map((level) => ({
                         value: level.value,
                         label: `${level.label} · ${level.help}`,
