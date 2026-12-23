@@ -134,10 +134,31 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>
 
+// O que a lista de produtos traz a mais do tipo Gráfica
+type SheetProduct = {
+  structure?: string
+  variations?: { unitPrice: number | null }[]
+}
+
 const ALL = 'todos'
 
 export function QuotationItemsModal({ open }: { open: boolean }) {
-  const { updateQuotationData, openChangeModal } = useQuotation()
+  const { updateQuotationData, openChangeModal, targetItem } = useQuotation()
+  // Dentro de um item só entram produto do catálogo e terceirizado avulso:
+  // a composição e o material de venda direta criam item próprio
+  const into = targetItem ? `Entra dentro de ${targetItem.name}` : null
+  // Chave que nenhum plano tem: esconde a Composição quando há item de destino
+  const composeFeatures = targetItem
+    ? ['sem-composicao-dentro-do-item']
+    : [FEATURES.COSTS.COST_BASE]
+  const pickOutsourced = () => {
+    if (!targetItem) return openChangeModal(true, 'outsourcedItem')
+    const itemId = targetItem.id
+    openChangeModal(false)
+    window.dispatchEvent(
+      new CustomEvent('atrupe:add-loose-into', { detail: { itemId } }),
+    )
+  }
 
   const { data: sectorsRes, isLoading: loadingSectors } =
     useSectorWithProducts()
@@ -159,6 +180,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
   // Primeiro a grade de setores; escolhido o setor, a lista dele
   const [step, setStep] = useState<'sectors' | 'list'>('sectors')
   const { hasFeature } = usePlanFeatures()
+  const printByTable = hasFeature(FEATURES.COSTS.COST_BASE)
 
   // Revalida a lista de produtos e volta à grade sempre que o modal abrir
   useEffect(() => {
@@ -204,7 +226,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
   // nome, não o id). Com um grupo de produtos escolhido, não há material
   const materials = useMemo(() => {
     const list = materialsRes?.data || []
-    if (categoryId) return []
+    if (categoryId || targetItem) return []
     return list.filter(
       (material) =>
         (sectorId === ALL ||
@@ -214,7 +236,14 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
           normalize(material.name).includes(term) ||
           normalize(material.code).includes(term)),
     )
-  }, [materialsRes, sectorId, categoryId, term, currentSector?.name])
+  }, [
+    materialsRes,
+    sectorId,
+    categoryId,
+    term,
+    currentSector?.name,
+    targetItem,
+  ])
 
   const handleSelectProduct = (product: IProduct) => {
     updateQuotationData({
@@ -308,6 +337,11 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
               <span className="w-full text-center text-lg font-semibold text-gray-900">
                 Qual item deseja adicionar?
               </span>
+              {into && (
+                <span className="w-full text-center text-sm font-normal text-gray-600">
+                  {into}
+                </span>
+              )}
             </DialogTitle>
             <DialogDescription className="sr-only">
               Escolha o setor do item
@@ -357,7 +391,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                     com processos e materiais, cadastros do PRO (decisão do
                     dono do produto, 23/10/2026). Nas cores do ícone do modal,
                     para se distinguir dos setores */}
-                <FeatureGate features={[FEATURES.COSTS.COST_BASE]}>
+                <FeatureGate features={composeFeatures}>
                   <Button
                     type="button"
                     variant="neutralOutline"
@@ -381,7 +415,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                     variant="neutralOutline"
                     className={`${tileSize} flex-col overflow-hidden rounded-xl border border-dashed border-brand-200 bg-brand-50 p-2 text-brand-600 shadow-none hover:bg-brand-100 [&_svg]:!size-10`}
                     title="Serviço contratado de fornecedor só para esta venda"
-                    onClick={() => openChangeModal(true, 'outsourcedItem')}
+                    onClick={pickOutsourced}
                   >
                     <Icon
                       icon={IconTruckDelivery}
@@ -406,6 +440,11 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
           <DialogTitle>
             <div className="flex items-center gap-4">
               <span>Qual item deseja adicionar?</span>
+              {into && (
+                <span className="text-sm font-normal text-gray-600">
+                  {into}
+                </span>
+              )}
             </div>
           </DialogTitle>
           <DialogDescription className="sr-only">
@@ -511,6 +550,15 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                 <TableBody>
                   {products.map((item) => {
                     const price = getDisplayPrice(item)
+                    // O impresso do PRO é vendido pela tabela de valores
+                    // (19/12/2026): o preço único do cadastro não vale para
+                    // ele, e o preço certo aparece ao escolher papel e cores
+                    const byTable =
+                      printByTable &&
+                      (item as SheetProduct).structure === 'SHEET' &&
+                      ((item as SheetProduct).variations || []).some(
+                        (variation) => variation.unitPrice !== null,
+                      )
                     return (
                       <TableRow
                         key={item.id}
@@ -533,9 +581,19 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                           </Badge>
                         </TableCell>
                         <TableCell className="w-[22%] whitespace-nowrap text-start">
-                          {parseCurrencyToBrl(price.value)}
-                          {price.unit && (
-                            <span className="text-gray-500">{price.unit}</span>
+                          {byTable ? (
+                            <span className="text-gray-600">
+                              Tabela de valores
+                            </span>
+                          ) : (
+                            <>
+                              {parseCurrencyToBrl(price.value)}
+                              {price.unit && (
+                                <span className="text-gray-500">
+                                  {price.unit}
+                                </span>
+                              )}
+                            </>
                           )}
                         </TableCell>
                       </TableRow>
@@ -614,7 +672,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
             >
               Voltar
             </Button>
-            <FeatureGate features={[FEATURES.COSTS.COST_BASE]}>
+            <FeatureGate features={composeFeatures}>
               <Button
                 type="button"
                 variant="neutralOutline"

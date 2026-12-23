@@ -623,9 +623,7 @@ export function FiscalSetupModal() {
 
                     {/* Certificado */}
                     <div className="space-y-3">
-                      <h3 className="type-body-strong">
-                        Certificado Digital (opcional)
-                      </h3>
+                      <h3 className="type-body-strong">Certificado Digital</h3>
                       <div
                         {...getRootProps()}
                         className={`border-2 border-dashed rounded-lg p-5 text-center cursor-pointer transition-colors ${isDragActive ? 'border-primary bg-primary/5' : certificateFile ? 'border-green-500 bg-green-50' : 'border-muted-foreground/25 hover:border-primary'}`}

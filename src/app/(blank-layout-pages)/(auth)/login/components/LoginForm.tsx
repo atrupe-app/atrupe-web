@@ -30,6 +30,7 @@ import { type LoginType, loginSchema } from './schema'
 import { cn } from '@/lib/utils'
 import { safeRedirectPath } from '@/lib/safeRedirect'
 import { SsoButtons } from '@/components/auth/SsoButtons'
+import type { ProvedoresAtivos } from '@/lib/provedores-de-entrada'
 import { AUTH_BUTTON, AUTH_FIELD } from '@/components/auth/estilos'
 import {
   type Channel,
@@ -47,10 +48,28 @@ import { ICON_SIZE } from '@/lib/icon-sizes'
 const BLOCKED_MESSAGE =
   'Acesso bloqueado por atividade suspeita. Fale com o suporte do Atrupe para explicar o que aconteceu.'
 
+/**
+ * O motivo de a entrada pelo Google ou pela Microsoft não ter aberto a sessão
+ * (17/12/2026), vindo no endereço (`?provedor=`). O formulário de e-mail e
+ * senha segue disponível logo abaixo.
+ */
+const PROVIDER_MESSAGE: Record<string, string> = {
+  colaborador:
+    'Entre com o e-mail e a senha que o administrador da sua empresa cadastrou.',
+  'email-nao-verificado':
+    'Não foi possível confirmar o seu e-mail com o provedor. Cadastre-se com e-mail e senha.',
+  transferido:
+    'O ambiente desta conta foi transferido para outra empresa, e ela não tem mais acesso a ele. Seu histórico continua lá, no seu nome.',
+  recusado:
+    'Não foi possível abrir o teste com este e-mail. Fale com o suporte do Atrupe.',
+  invalido: 'Dados de acesso inválidos',
+  erro: 'Não foi possível entrar agora. Tente de novo ou entre com e-mail e senha.',
+}
+
 const noSubscription = () => () => {}
 
 /** Por onde a pessoa chegou ao beta, para a saudação acima do formulário. */
-type BetaWelcome = 'aceite' | 'cadastro'
+type BetaWelcome = 'aceite' | 'cadastro' | 'provedor'
 
 /**
  * Liga o Academy na entrada do usuário que acabou de entrar, como o fim do
@@ -71,7 +90,15 @@ async function rememberAcademyOnLogin() {
   localStorage.setItem('academyPreferences', JSON.stringify(academyPrefs))
 }
 
-export function LoginForm() {
+export function LoginForm({
+  provedores,
+  emailSemConta = null,
+}: {
+  /** Os provedores (Google, Microsoft) configurados no ambiente. */
+  provedores?: ProvedoresAtivos
+  /** O e-mail do provedor que ainda não tem conta no Atrupe. */
+  emailSemConta?: string | null
+}) {
   const [errorState, setErrorState] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   // O token do Turnstile vale um envio; a `key` nova gera outro.
@@ -99,16 +126,29 @@ export function LoginForm() {
   const blockedOnArrival = searchParams.has('bloqueado')
   // Veio do endereço de sempre, e o ingresso já tinha vencido
   const ticketExpired = searchParams.get('acesso') === 'expirado'
+  // A entrada pelo Google ou pela Microsoft voltou sem sessão
+  const provedor = searchParams.get('provedor')
+  const [semConta, setSemConta] = useState(
+    provedor === 'sem-conta' && !!emailSemConta,
+  )
+  const [providerMessage, setProviderMessage] = useState<string | null>(
+    (provedor && PROVIDER_MESSAGE[provedor]) || null,
+  )
   // Chegou de um cadastro terminado no endereço de sempre, que põe a conta
   // nova no beta (09/12/2026): ela entra com a senha que acabou de criar.
   // Desde 11/12/2026 o cadastro é feito aqui, e só chega assim quem já estava
   // no meio dele
   const arrivedFromSignup = IS_BETA_APP && searchParams.get('cadastro') === '1'
+  // O mesmo, de quem criou a conta pelo Google ou pela Microsoft (17/12/2026):
+  // ela entra pelo mesmo botão, e não com senha
+  const arrivedFromProviderSignup =
+    IS_BETA_APP && searchParams.get('cadastro') === 'provedor'
   // Chegou do aceite da entrada no beta (caixa de aviso do endereço de
   // sempre): a empresa já está aqui, e a pessoa entra com o mesmo usuário
   const [welcomeToBeta, setWelcomeToBeta] = useState<BetaWelcome | null>(() => {
     if (IS_BETA_APP && searchParams.get('aceite') === '1') return 'aceite'
     if (arrivedFromSignup) return 'cadastro'
+    if (arrivedFromProviderSignup) return 'provedor'
     return null
   })
 
@@ -148,6 +188,8 @@ export function LoginForm() {
     setErrorState(null)
     setChannel(null)
     setWelcomeToBeta(null)
+    setSemConta(false)
+    setProviderMessage(null)
 
     const res = await signIn('credentials', {
       username: formValues.username,
@@ -248,7 +290,29 @@ export function LoginForm() {
 
   return (
     <Form {...form}>
-      <SsoButtons divider="ou entre com e-mail" />
+      {semConta && (
+        <div className="mb-6 flex flex-col items-center gap-3 rounded-lg border border-brand-200 bg-brand-50 p-4 text-center">
+          <span className="text-sm font-medium text-gray-800">
+            Não encontramos uma conta com o e-mail {emailSemConta}. Quer criar
+            uma conta grátis?
+          </span>
+          <Button
+            type="button"
+            variant="default"
+            className="w-full"
+            onClick={() => window.location.assign('/cadastro/dados-da-empresa')}
+          >
+            Criar conta
+          </Button>
+        </div>
+      )}
+      <SsoButtons
+        divider="ou entre com e-mail"
+        origem="login"
+        provedores={provedores}
+        redirectTo={redirectUrl}
+        novo={arrivedFromProviderSignup}
+      />
       <form
         onSubmit={handleSubmit(onSubmit)}
         method="post"
@@ -257,7 +321,13 @@ export function LoginForm() {
       >
         {welcomeToBeta && (
           <div className="rounded-lg border border-brand-200 bg-brand-50 p-4 text-center text-sm font-medium text-gray-800">
-            {welcomeToBeta === 'cadastro' ? (
+            {welcomeToBeta === 'provedor' ? (
+              <>
+                Sua conta foi criada e já começa no beta do Atrupe. Para entrar,
+                clique no mesmo botão que você usou no cadastro: Google ou
+                Microsoft.
+              </>
+            ) : welcomeToBeta === 'cadastro' ? (
               <>
                 Sua conta foi criada e já começa no beta do Atrupe. Entre com o
                 e-mail e a senha que você acabou de cadastrar.
@@ -291,6 +361,11 @@ export function LoginForm() {
         {!errorState && blockedOnArrival && (
           <span className="text-sm font-medium text-error text-center">
             {BLOCKED_MESSAGE}
+          </span>
+        )}
+        {!errorState && providerMessage && (
+          <span className="text-sm font-medium text-error text-center">
+            {providerMessage}
           </span>
         )}
         {!errorState && ticketExpired && (

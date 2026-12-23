@@ -213,7 +213,7 @@ export function FormImageUploadBigSmall<T extends FieldValues>({
                         (pequena ou grande) é perguntado quando a pessoa vai
                         adicionar (Maicol, 17/12/2026) */}
                     {choosing || isLoading ? (
-                      <div className="flex min-h-[196px] w-full flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-brand-300 bg-white p-3 text-center">
+                      <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-brand-300 bg-white p-3 text-center">
                         <p className="text-sm font-semibold text-brand-700">
                           Selecione o tamanho para adicionar arquivo
                         </p>
@@ -260,13 +260,13 @@ export function FormImageUploadBigSmall<T extends FieldValues>({
                       <button
                         type="button"
                         onClick={() => setChoosing(true)}
-                        className="group flex min-h-[196px] w-full flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-brand-300 bg-white p-3 text-center hover:bg-brand-25"
+                        className="group flex aspect-[4/3] w-full flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-brand-300 bg-white p-3 text-center hover:bg-brand-25"
                       >
                         <span className="text-sm font-semibold text-brand-700">
                           Adicionar imagem
                         </span>
                         <span className="text-xs text-gray-500">
-                          PNG ou JPG - proporção 4:3
+                          PNG ou JPG · 4:3
                         </span>
                       </button>
                     )}

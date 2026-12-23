@@ -326,6 +326,15 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                   </div>
                   <SelectBasic
                     name="sector-sale-unit"
+                    labelSuffix={
+                      <InfoHint title="Como o setor vende">
+                        <p>
+                          Escolha como o trabalho deste setor é cobrado: pela
+                          hora das pessoas, pelo que a máquina produz (m²,
+                          metro, unidade) ou pelo quilômetro rodado.
+                        </p>
+                      </InfoHint>
+                    }
                     label="Como o setor vende"
                     options={saleUnitOptions}
                     value={saleUnit}
@@ -341,6 +350,16 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                           className="text-sm font-medium"
                         >
                           Custo da hora
+                          <InfoHint title="Custo da hora">
+                            <p>
+                              Informe quanto custa para a empresa uma hora de
+                              trabalho neste setor.
+                            </p>
+                            <p>
+                              Um valor aproximado serve para começar. Dá para
+                              corrigir depois.
+                            </p>
+                          </InfoHint>
                         </label>
                         <Input
                           id="sector-hour-cost"
@@ -358,6 +377,12 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                           className="text-sm font-medium"
                         >
                           Hora vendida
+                          <InfoHint title="Hora vendida">
+                            <p>
+                              Informe quanto você cobra do cliente por uma hora
+                              de trabalho deste setor.
+                            </p>
+                          </InfoHint>
                         </label>
                         <Input
                           id="sector-hour-sale"

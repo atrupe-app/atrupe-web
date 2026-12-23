@@ -313,67 +313,72 @@ export function Stock({ searchParams }: SearchParamsType) {
           </FetchingRegion>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-1.5">
-              <CardTitle>Últimas movimentações</CardTitle>
-              <InfoHint title="Últimas movimentações">
-                <p>
-                  Entrada pela nota, consumo pela produção e ajustes de
-                  inventário.
-                </p>
-              </InfoHint>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <Table className="min-w-[720px]">
-              <TableHeader>
-                <TableRow className="bg-gray-50">
-                  <TableHead className="w-[14%]">Data</TableHead>
-                  <TableHead className="w-[16%]">Tipo</TableHead>
-                  <TableHead className="w-[30%]">Material</TableHead>
-                  <TableHead numeric className="w-[14%]">
-                    Quantidade
-                  </TableHead>
-                  <TableHead className="w-[26%]">Origem</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {isLoadingMovements ? (
-                  <TableSkeletonRows cols={5} rows={5} />
-                ) : (
-                  movements.map((movement) => (
-                    <TableRow key={movement.id}>
-                      <TableCell className="text-sm">
-                        {formatDate(movement.date)}
-                      </TableCell>
-                      <TableCell>
-                        <Badge
-                          variant={stockMovementObj[movement.kind].variant}
+        {/* Sem movimentação ainda, o bloco não aparece (18/12/2026) */}
+        {(isLoadingMovements || movements.length > 0) && (
+          <Card>
+            <CardHeader>
+              <div className="flex items-center gap-1.5">
+                <CardTitle>Últimas movimentações</CardTitle>
+                <InfoHint title="Últimas movimentações">
+                  <p>
+                    Entrada pela nota, consumo pela produção e ajustes de
+                    inventário.
+                  </p>
+                </InfoHint>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Table className="min-w-[720px]">
+                <TableHeader>
+                  <TableRow className="bg-gray-50">
+                    <TableHead className="w-[14%]">Data</TableHead>
+                    <TableHead className="w-[16%]">Tipo</TableHead>
+                    <TableHead className="w-[30%]">Material</TableHead>
+                    <TableHead numeric className="w-[14%]">
+                      Quantidade
+                    </TableHead>
+                    <TableHead className="w-[26%]">Origem</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {isLoadingMovements ? (
+                    <TableSkeletonRows cols={5} rows={5} />
+                  ) : (
+                    movements.map((movement) => (
+                      <TableRow key={movement.id}>
+                        <TableCell className="text-sm">
+                          {formatDate(movement.date)}
+                        </TableCell>
+                        <TableCell>
+                          <Badge
+                            variant={stockMovementObj[movement.kind].variant}
+                          >
+                            {stockMovementObj[movement.kind].text}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-sm">
+                          {movement.name}
+                        </TableCell>
+                        <TableCell
+                          className={cn(
+                            'text-right font-medium',
+                            movement.quantity < 0 && 'text-gray-900',
+                          )}
                         >
-                          {stockMovementObj[movement.kind].text}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-sm">{movement.name}</TableCell>
-                      <TableCell
-                        className={cn(
-                          'text-right font-medium',
-                          movement.quantity < 0 && 'text-gray-900',
-                        )}
-                      >
-                        {movement.quantity > 0 ? '+' : ''}
-                        {movement.quantity} {movement.unit}
-                      </TableCell>
-                      <TableCell className="text-sm text-gray">
-                        {movement.origin}
-                      </TableCell>
-                    </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+                          {movement.quantity > 0 ? '+' : ''}
+                          {movement.quantity} {movement.unit}
+                        </TableCell>
+                        <TableCell className="text-sm text-gray">
+                          {movement.origin}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        )}
 
         <StockItemDialog
           item={editing?.item}

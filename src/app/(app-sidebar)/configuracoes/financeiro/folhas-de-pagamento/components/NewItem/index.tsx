@@ -37,6 +37,7 @@ import { createItemNew } from '@/actions/_cruds'
 
 // Types
 import { behaviorFields, behaviorOptions } from '../../types'
+import { InfoHint } from '@/components/common/InfoHint'
 
 // O item novo entra na folha de todos os colaboradores com o valor padrão;
 // o valor de cada um se ajusta depois, na linha dele
@@ -114,6 +115,15 @@ export function NewItemDialog() {
                 />
                 <FormSelect<FormType>
                   name="behavior"
+                  labelSuffix={
+                    <InfoHint title="Comportamento na folha">
+                      <p>
+                        Escolha o que este item faz no pagamento do funcionário:
+                        soma, desconta, os dois ou fica reservado para depois
+                        (férias, 13º).
+                      </p>
+                    </InfoHint>
+                  }
                   label="Comportamento na folha"
                   options={behaviorOptions()}
                   width="flex-[1_0_300px]"

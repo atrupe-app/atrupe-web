@@ -56,10 +56,13 @@ import {
 
 // Actions
 import {
+  claimSale,
+  getCashFront,
   sendQuickSaleToCash,
   chargeQuickSaleNow,
   getQuickSaleCheckout,
 } from '@/actions/cash-front'
+import { useRouter } from '@/hooks/useRouter'
 import { getQuickSaleSettings } from '@/actions/quick-sale'
 
 // Third-party
@@ -331,12 +334,25 @@ export function QuickSaleCheckoutButton({
 
   const empty = sale.itemCount === 0 || sale.total <= 0
 
-  const sendToCash = () =>
+  // Quem vende e tem o próprio caixa aberto recebe em seguida (Maicol,
+  // 21/12/2026: a gráfica com um caixa por vendedor): a venda já sai puxada
+  // para o caixa dele e a frente de caixa abre no recebimento dela. Sem
+  // caixa aberto, fica como sempre: a venda vai para a fila e o caixa recebe
+  const router = useRouter()
+  const [checking, setChecking] = useState(false)
+  const sendToCash = async () => {
+    setChecking(true)
+    const front = await getCashFront()
+    setChecking(false)
+    const session = front.data.session
+    const ownCash = session?.status === 'OPEN' && !session.stale
+
     alertDialog.open({
       title: `Enviar ${money(sale.total)} ao caixa?`,
-      description:
-        'A venda entra na fila da frente de caixa e trava: quem recebe e escolhe a forma de pagamento é o caixa. Se algo mudar depois, lance um item novo ou cancele e faça outra venda.',
-      confirmLabel: 'Enviar ao caixa',
+      description: ownCash
+        ? 'A venda vai para o seu caixa e trava, para você receber agora: a frente de caixa abre em seguida. Se algo mudar depois, lance um item novo ou cancele e faça outra venda.'
+        : 'A venda entra na fila da frente de caixa e trava: quem recebe e escolhe a forma de pagamento é o caixa. Se algo mudar depois, lance um item novo ou cancele e faça outra venda.',
+      confirmLabel: ownCash ? 'Enviar e receber' : 'Enviar ao caixa',
       cancelLabel: 'Cancelar',
       onConfirm: async () => {
         const res = await sendQuickSaleToCash(sale.origin)
@@ -344,12 +360,24 @@ export function QuickSaleCheckoutButton({
         if (!res.success) throw new Error(res.message)
 
         await refresh()
+        if (!ownCash) return
+        // A venda recém-enviada, na fila: puxa para este caixa e abre nela.
+        // Se não der para puxar, ela fica na fila e a tela segue aqui
+        const queue = await getCashFront()
+        const sent = queue.data.sales.find(
+          (item) => item.quotationId === sale.origin.quotationId,
+        )
+        if (!sent) return
+        await claimSale(sent.id)
+        await refresh()
+        router.push(`/financeiro/frente-de-caixa?aba=receber&venda=${sent.id}`)
       },
       toastMsg: {
-        success: 'Venda enviada ao caixa',
+        success: ownCash ? 'Venda no seu caixa' : 'Venda enviada ao caixa',
         error: 'Erro ao enviar a venda ao caixa',
       },
     })
+  }
 
   // O gesto da série (VR-10): enviar ao caixa ou cobrar à vista agora
   return (
@@ -374,6 +402,7 @@ export function QuickSaleCheckoutButton({
             disabled={empty || sale.blocked}
             title={empty ? 'Adicione um item para continuar' : undefined}
             RightIcon={IconCashRegister}
+            isLoading={checking}
             onClick={sendToCash}
           >
             {`Enviar ${money(sale.total)} ao caixa`}

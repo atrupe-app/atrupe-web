@@ -136,9 +136,15 @@ type ApiRecord = ApiItem & {
     salePrice?: number | null
   })[]
   processes?: { id: string; name: string; taskType?: string }[]
+  products?: { id: string; name: string }[]
 }
 
-type ApiGroup = Omit<AssetGroupRow, 'averageCost' | 'inconsistent'> & {
+type ApiGroup = Omit<
+  AssetGroupRow,
+  'averageCost' | 'inconsistent' | 'modes' | 'members'
+> & {
+  modes?: AssetGroupRow['modes']
+  members?: AssetGroupRow['members']
   averageCost?: number | null
   inconsistent?: boolean
 }
@@ -219,6 +225,7 @@ const toRecord = (record: ApiRecord): AssetRecord => ({
     name: process.name,
     ...(process.taskType ? { taskType: process.taskType } : {}),
   })),
+  products: record.products ?? [],
 })
 
 const toGroup = (group: ApiGroup): AssetGroupRow => ({
@@ -229,6 +236,8 @@ const toGroup = (group: ApiGroup): AssetGroupRow => ({
   sectorId: group.sectorId ?? null,
   assetCount: group.assetCount ?? 0,
   averageCost: group.averageCost ?? null,
+  modes: group.modes ?? [],
+  members: group.members ?? [],
   totalProductivity: group.totalProductivity ?? 0,
   inconsistent: group.inconsistent ?? !group.assetCount,
 })
@@ -661,6 +670,7 @@ export const getAssetAccounts = async ({
       id: account.id,
       code: account.code ?? '',
       description: account.description ?? '',
+      group: account.group ?? '',
       label:
         account.label ??
         [account.code, account.description].filter(Boolean).join(' — '),

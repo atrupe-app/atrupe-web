@@ -486,9 +486,7 @@ export default function ConfigurarFiscalPage() {
 
               {/* Certificado Digital */}
               <div className="space-y-4">
-                <h3 className="type-body-strong">
-                  Certificado Digital (opcional)
-                </h3>
+                <h3 className="type-body-strong">Certificado Digital</h3>
                 <p className="text-sm text-muted-foreground">
                   Se você possui um certificado digital A1, envie agora para
                   agilizar a ativação. Caso contrário, você poderá configurar

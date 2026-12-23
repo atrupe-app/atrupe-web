@@ -37,6 +37,7 @@ import { updateItem } from '@/actions/_cruds'
 import { FormSwitch } from '@/components/common/form/FormSwitch'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props extends SearchParamsType {
   open?: boolean
@@ -53,7 +54,8 @@ export function ConfigureProfileDialog({ open, setOpen, rowData }: Props) {
     values: {
       name: rowData?.name || '',
       commission: rowData?.commission || 0,
-      maxDiscount: rowData?.maxDiscount || 0,
+      // Sem valor gravado, o padrão do perfil novo: 30% (22/12/2026)
+      maxDiscount: rowData?.maxDiscount ?? 30,
       minValue: rowData?.minValue || 0,
       canApprovePreRegistration: rowData?.canApprovePreRegistration || false,
       canCancelSale: rowData?.canCancelSale || false,
@@ -113,6 +115,14 @@ export function ConfigureProfileDialog({ open, setOpen, rowData }: Props) {
               <FormInput<FormType>
                 type="number"
                 name="commission"
+                labelSuffix={
+                  <InfoHint title="Comissão">
+                    <p>
+                      Informe a porcentagem de comissão dos vendedores deste
+                      perfil.
+                    </p>
+                  </InfoHint>
+                }
                 label="Comissão"
                 width="flex-[1_0_140px]"
                 endAdornment={<>%</>}
@@ -120,12 +130,34 @@ export function ConfigureProfileDialog({ open, setOpen, rowData }: Props) {
               <FormInput<FormType>
                 type="number"
                 name="maxDiscount"
+                labelSuffix={
+                  <InfoHint title="Desconto máximo">
+                    <p>
+                      Informe até quanto de desconto o vendedor deste perfil
+                      pode dar sozinho numa venda.
+                    </p>
+                    <p>
+                      Comece com um número conservador. Dá para ajustar quando
+                      quiser.
+                    </p>
+                  </InfoHint>
+                }
                 label="Desconto máximo"
                 width="flex-[1_0_140px]"
                 endAdornment={<>%</>}
               />
               <FormBrlInput<FormType>
                 name="minValue"
+                labelSuffix={
+                  <InfoHint title="Valor mínimo">
+                    <p>
+                      Informe o menor valor de venda que o vendedor deste perfil
+                      pode concluir sozinho. Abaixo dele, o sistema avisa e não
+                      conclui.
+                    </p>
+                    <p>Se não quer esse limite, deixe zero.</p>
+                  </InfoHint>
+                }
                 label="Valor mínimo"
                 width="flex-[1_0_140px]"
                 startAdornment={<>R$</>}
@@ -147,6 +179,14 @@ export function ConfigureProfileDialog({ open, setOpen, rowData }: Props) {
                 {hasFeature(FEATURES.FINANCIAL.PDV_SCREEN) && (
                   <FormSwitch<FormType>
                     name="onlySendToCash"
+                    labelSuffix={
+                      <InfoHint title="Somente enviar ao caixa">
+                        <p>
+                          Ligue se o vendedor só monta a venda e manda para o
+                          caixa. A forma de pagamento fica com quem recebe.
+                        </p>
+                      </InfoHint>
+                    }
                     label="Somente enviar ao caixa"
                     className="w-full"
                   />

@@ -195,6 +195,8 @@
     "usableArea": "Área útil",
     "thePartOfTheSheet": "A parte da folha que a impressora imprime de verdade. Muitas impressoras não imprimem uma borda de alguns milímetros.",
     "theQuoteUsesThePrintable": "O orçamento usa a área útil para contar quantas peças cabem na folha. Deixe vazia para usar a folha inteira.",
+    "enterThePrintableArea": "Informar a área útil",
+    "theWholeSheetTurnOn": "A folha inteira. Ligue se a impressora deixa uma borda sem imprimir.",
     "usableWidthMm": "Largura útil (mm)",
     "usableHeightMm": "Altura útil (mm)",
     "enterBothTheWidthAnd": "Informe a largura e a altura da área útil, ou deixe as duas vazias.",

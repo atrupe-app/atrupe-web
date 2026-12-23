@@ -27,9 +27,9 @@ type Structure = 'STANDARD' | 'SHEET'
 const OPTIONS: { value: Structure; label: string; description: string }[] = [
   {
     value: 'SHEET',
-    label: 'Gráfica',
+    label: 'Produto de gráfica',
     description:
-      'Impresso em folha: o produto ganha papel, sangria, folhas de acerto e a contagem de folhas.',
+      'Impresso em folha: o produto ganha formato, papel, cores e a tabela de preços.',
   },
   {
     value: 'STANDARD',

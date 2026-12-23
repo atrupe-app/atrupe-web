@@ -149,7 +149,7 @@ export function DurationInput({
   return (
     <div
       className={cn(
-        'flex h-8 items-center rounded border border-gray-300 border-b-gray-600 bg-white text-sm transition-[color,background-color,border-color,box-shadow,opacity] duration-normal ease-easy-ease focus-within:border-b-brand-500 focus-within:shadow-[inset_0_-1px_0_0_var(--brand-500)] data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50',
+        'flex h-[var(--campo-h)] items-center rounded border border-gray-300 border-b-gray-600 bg-white text-[length:var(--campo-texto)] transition-[color,background-color,border-color,box-shadow,opacity] duration-normal ease-easy-ease focus-within:border-b-brand-500 focus-within:shadow-[inset_0_-1px_0_0_var(--brand-500)] data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50',
         formField?.error &&
           'border-error-300 focus-within:border-error-300 focus-within:ring-error-100',
         className,

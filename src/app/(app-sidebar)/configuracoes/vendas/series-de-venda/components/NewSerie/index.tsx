@@ -34,6 +34,7 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { billingOptions } from '../EditItem'
 import { ProposalTextsFields } from '../ProposalTextsFields'
+import { InfoHint } from '@/components/common/InfoHint'
 
 const schema = z.object({
   code: z.string().min(1, 'Informe o código da série'),
@@ -159,6 +160,14 @@ export function NewSerieDialog({ open, setOpen }: Props) {
                 />
                 <FormInput<FormType>
                   name="title"
+                  labelSuffix={
+                    <InfoHint title="Nomenclatura">
+                      <p>
+                        Informe como o documento se chama para o cliente:
+                        Orçamento, Proposta, Pedido. É o nome que sai no PDF.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Nomenclatura"
                   placeholder="Ex: Orçamento"
                   width="flex-[1_0_200px]"
@@ -181,6 +190,15 @@ export function NewSerieDialog({ open, setOpen }: Props) {
                 </p>
                 <FormSelect<FormType>
                   name="billing"
+                  labelSuffix={
+                    <InfoHint title="Faturamento">
+                      <p>
+                        Escolha em que momento a venda desta série vira
+                        cobrança: na aprovação, na entrega, no caixa, ou se o
+                        vendedor decide a cada venda.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Faturamento"
                   width="flex-[1_0_250px]"
                   options={filteredBillingOptions}
@@ -197,6 +215,15 @@ export function NewSerieDialog({ open, setOpen }: Props) {
                     />
                     <FormSelect<FormType>
                       name="productionStatus"
+                      labelSuffix={
+                        <InfoHint title="Status de produção">
+                          <p>
+                            Escolha se a venda desta série passa pelo
+                            gerenciador de produção ou se já nasce pronta (venda
+                            de balcão, produto de prateleira).
+                          </p>
+                        </InfoHint>
+                      }
                       label="Status de produção"
                       width="flex-[1_0_250px]"
                       options={productionStatusOptions}

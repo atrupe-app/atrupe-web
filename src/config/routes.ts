@@ -10,6 +10,7 @@ export const GUEST_ROUTES = [
   'cadastro/inicio',
   'cadastro/verificar-email',
   'cadastro/nova-senha',
+  'cadastro/dados-da-empresa',
   'validar-cadastro',
   'aviso-de-privacidade',
   'esqueci-minha-senha',

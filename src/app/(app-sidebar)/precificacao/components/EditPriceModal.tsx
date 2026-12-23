@@ -12,6 +12,7 @@
 // cadastro, por `onSave`.
 
 // React / Next
+import { InfoHint } from '@/components/common/InfoHint'
 import { useEffect, useRef, useState } from 'react'
 
 // UI
@@ -317,6 +318,18 @@ export function EditPriceModal({
             <div className="space-y-5">
               {/* A regra: variável calcula o preço pelo lucro, fixo calcula o
                   lucro pelo preço (PR-2) */}
+              <div className="flex items-center gap-1.5 text-xs text-gray">
+                Preço variável ou fixo
+                <InfoHint title="Preço variável ou fixo">
+                  <p>
+                    <strong>Variável:</strong> você informa a margem que quer e
+                    o sistema sugere o preço.
+                  </p>
+                  <p>
+                    <strong>Fixo:</strong> você informa o preço que quer cobrar.
+                  </p>
+                </InfoHint>
+              </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {options.map(({ value, label, Icon }) => {
                   const selected = rule === value
@@ -380,9 +393,15 @@ export function EditPriceModal({
                 <div className="flex flex-col">
                   {/* Volume mensal (17/11/2026, P-21): o mesmo número do
                       patrimônio, aqui só para simular o mês; não grava */}
-                  <Label htmlFor="pricing-volume" className="mb-2">
-                    Volume mensal
-                  </Label>
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <Label htmlFor="pricing-volume">Volume mensal</Label>
+                    <InfoHint title="Volume mensal">
+                      <p>
+                        Informe um volume para simular o resultado do mês nesta
+                        janela. Não é gravado.
+                      </p>
+                    </InfoHint>
+                  </div>
                   <Input
                     id="pricing-volume"
                     type="number"
@@ -403,9 +422,18 @@ export function EditPriceModal({
                 <div className="flex flex-col">
                   {/* Margem desejada no preço variável; no fixo, a margem
                       que o preço dá (17/11/2026). "Lucro" fica para o R$ */}
-                  <Label htmlFor="pricing-profit" className="mb-2">
-                    {rule === 'FIXED' ? 'Margem atual' : 'Margem desejada'}
-                  </Label>
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <Label htmlFor="pricing-profit">
+                      {rule === 'FIXED' ? 'Margem atual' : 'Margem desejada'}
+                    </Label>
+                    <InfoHint title="Margem">
+                      <p>Informe quanto você quer que sobre do preço, em %.</p>
+                      <p>
+                        No preço fixo, o campo só mostra a margem do preço
+                        informado.
+                      </p>
+                    </InfoHint>
+                  </div>
                   <Input
                     id="pricing-profit"
                     type="number"

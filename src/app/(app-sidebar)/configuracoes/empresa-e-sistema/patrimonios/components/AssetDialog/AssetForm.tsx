@@ -6,6 +6,20 @@
 // depreciação). Não tem botão próprio: o Salvar do rodapé grava (PAD-5).
 
 // React / Next
+import { hasGroupAffinity, type GroupMemberRef } from '../../group-affinity'
+import {
+  PhotoHint,
+  KindHint,
+  SectorHint,
+  UnitHint,
+  GroupHint,
+  AcquisitionDateHint,
+  AcquisitionValueHint,
+  UsefulLifeHint,
+  ResidualHint,
+  VolumeHint,
+  DepreciationHint,
+} from '../AssetHints'
 import { InfoHint } from '@/components/common/InfoHint'
 import Image from 'next/image'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -14,6 +28,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
+import { RequiredMark } from '@/components/ui/label'
 
 // Components
 import { SelectBasic } from '@/components/common/form/FormSelect'
@@ -61,6 +76,8 @@ interface Props {
     label: string
     unit: AssetUnit
     sectorId: string | null
+    // Quem já está no grupo e como trabalha: a afinidade (18/12/2026)
+    members: GroupMemberRef[]
   }[]
   canEdit: boolean
   onSaveHandle: (handle: AssetSaveHandle) => void
@@ -96,6 +113,8 @@ export function AssetForm({
   // As composições que perdem o custo da máquina ao simplificar (P-16): a API
   // recusa e a tela pede a confirmação no próximo Salvar
   const [conflict, setConflict] = useState<AssetComposition[]>()
+  // O motivo do pedido de confirmação (entrar no grupo, simplificar…)
+  const [conflictMessage, setConflictMessage] = useState<string>()
   const { compressImage, isCompressing } = useImageCompression()
   const { handleUpload, isUploading } = useUploadFile()
   const uploading = isCompressing || isUploading
@@ -117,12 +136,14 @@ export function AssetForm({
       ? [...sectors, { value: asset.sectorId, label: asset.sector || '-' }]
       : sectors
 
-  // O grupo tem a mesma unidade e o mesmo setor do bem (P-5.2)
+  // O grupo tem a mesma unidade e o mesmo setor do bem (P-5.2) e, desde
+  // 18/12/2026, trabalha do mesmo jeito: só aparece o grupo com afinidade
   const groupOptions = groups
     .filter(
       (group) =>
         group.unit === form.unit &&
-        (!group.sectorId || group.sectorId === form.sectorId),
+        (!group.sectorId || group.sectorId === form.sectorId) &&
+        hasGroupAffinity({ id: asset.id, setups: asset.setups }, group.members),
     )
     .map((group) => ({ value: group.value, label: group.label }))
 
@@ -179,6 +200,7 @@ export function AssetForm({
       })
       if (response.compositions.length) {
         setConflict(response.compositions)
+        setConflictMessage(response.message || undefined)
         return false
       }
       if (!response.success) {
@@ -274,13 +296,7 @@ export function AssetForm({
         <div className="space-y-1.5">
           <div className="flex items-center gap-1.5">
             <p className="text-sm font-medium">Foto do patrimônio</p>
-            <InfoHint title="Apelido">
-              <p>
-                Um nome curto para reconhecer o equipamento na lista e na
-                produção, como &quot;Plotter grande&quot; ou &quot;Router
-                2&quot;.
-              </p>
-            </InfoHint>
+            <PhotoHint />
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -318,6 +334,7 @@ export function AssetForm({
         <div className="space-y-1.5">
           <label htmlFor="asset-name" className="text-sm font-medium">
             Nome
+            <RequiredMark />
           </label>
           <Input
             id="asset-name"
@@ -328,6 +345,7 @@ export function AssetForm({
         <SelectBasic
           name="kind"
           label="Agrupamento"
+          labelSuffix={<KindHint />}
           value={form.kind}
           onChange={(value) => set('kind', value as AssetKind)}
           options={assetKindOptions}
@@ -335,6 +353,8 @@ export function AssetForm({
         <SelectBasic
           name="sector"
           label="Setor"
+          requiredMark
+          labelSuffix={<SectorHint />}
           value={form.sectorId}
           onChange={(value) => set('sectorId', value)}
           options={sectorOptions}
@@ -348,9 +368,12 @@ export function AssetForm({
         </p>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="space-y-1.5">
-            <label htmlFor="asset-date" className="text-sm font-medium">
-              Data da aquisição
-            </label>
+            <div className="flex items-center gap-1.5">
+              <label htmlFor="asset-date" className="text-sm font-medium">
+                Data da aquisição
+              </label>
+              <AcquisitionDateHint />
+            </div>
             <Input
               id="asset-date"
               type="date"
@@ -359,9 +382,13 @@ export function AssetForm({
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="asset-value" className="text-sm font-medium">
-              Valor da aquisição
-            </label>
+            <div className="flex items-center gap-1.5">
+              <label htmlFor="asset-value" className="text-sm font-medium">
+                Valor da aquisição
+                <RequiredMark />
+              </label>
+              <AcquisitionValueHint />
+            </div>
             <Input
               id="asset-value"
               type="number"
@@ -373,9 +400,12 @@ export function AssetForm({
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="asset-life" className="text-sm font-medium">
-              Vida útil
-            </label>
+            <div className="flex items-center gap-1.5">
+              <label htmlFor="asset-life" className="text-sm font-medium">
+                Vida útil
+              </label>
+              <UsefulLifeHint />
+            </div>
             <Input
               id="asset-life"
               type="number"
@@ -386,9 +416,12 @@ export function AssetForm({
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="asset-residual" className="text-sm font-medium">
-              Valor residual
-            </label>
+            <div className="flex items-center gap-1.5">
+              <label htmlFor="asset-residual" className="text-sm font-medium">
+                Valor residual
+              </label>
+              <ResidualHint />
+            </div>
             <Input
               id="asset-residual"
               type="number"
@@ -403,14 +436,14 @@ export function AssetForm({
             </p>
           </div>
           <div className="space-y-1.5 md:col-span-2">
-            <p className="text-sm font-medium">Depreciação mensal</p>
+            <div className="flex items-center gap-1.5">
+              <p className="text-sm font-medium">Depreciação mensal</p>
+              <DepreciationHint />
+            </div>
             <p className="text-lg font-semibold text-gray-900">
               {depreciation === null
                 ? 'Não calculada'
                 : formatCurrencyToBrl(depreciation)}
-            </p>
-            <p className="text-sm text-gray">
-              (aquisição − residual) ÷ vida útil.
             </p>
           </div>
         </div>
@@ -423,17 +456,21 @@ export function AssetForm({
             <SelectBasic
               name="unit"
               label="Unidade"
+              labelSuffix={<UnitHint />}
               value={form.unit}
               onChange={(value) => set('unit', value as AssetUnit)}
               options={assetUnitOptions}
             />
             <div className="space-y-1.5">
-              <label
-                htmlFor="asset-productivity"
-                className="text-sm font-medium"
-              >
-                Volume mensal previsto ({assetUnitShort[form.unit]}/mês)
-              </label>
+              <div className="flex items-center gap-1.5">
+                <label
+                  htmlFor="asset-productivity"
+                  className="text-sm font-medium"
+                >
+                  Volume mensal previsto ({assetUnitShort[form.unit]}/mês)
+                </label>
+                <VolumeHint />
+              </div>
               <Input
                 id="asset-productivity"
                 type="number"
@@ -448,18 +485,35 @@ export function AssetForm({
                 </p>
               )}
             </div>
-            <SelectBasic
-              name="group"
-              label="Grupo de bens equivalentes (opcional)"
-              value={form.groupId}
-              onChange={(value) => set('groupId', value)}
-              options={[{ value: 'none', label: 'Sem grupo' }, ...groupOptions]}
-            />
+            {/* Só aparece com grupo em que o bem cabe, ou se ele já está em
+                um (18/12/2026) */}
+            {(groupOptions.length > 0 || form.groupId !== 'none') && (
+              <SelectBasic
+                name="group"
+                label="Grupo de bens equivalentes"
+                labelSuffix={<GroupHint />}
+                value={form.groupId}
+                onChange={(value) => {
+                  set('groupId', value)
+                  // Outro grupo, outra confirmação
+                  setConflict(undefined)
+                }}
+                options={[
+                  { value: 'none', label: 'Sem grupo' },
+                  ...groupOptions,
+                ]}
+              />
+            )}
           </div>
         </div>
       )}
 
-      {conflict && <CompositionsWarning compositions={conflict} />}
+      {conflict && (
+        <CompositionsWarning
+          compositions={conflict}
+          message={conflictMessage}
+        />
+      )}
     </fieldset>
   )
 }

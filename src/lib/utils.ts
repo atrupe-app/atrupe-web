@@ -395,7 +395,23 @@ export function formatMoney(value?: number | null) {
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,
+    ...smallValueDigits(amount),
   }).format(amount / 100)
+}
+
+/**
+ * O valor pequeno com fração de centavo aparece com três casas (Maicol,
+ * 18/12/2026): R$ 0,00932 sai como R$ 0,009, e não como R$ 0,01 nem R$ 0,00.
+ * Vale abaixo de R$ 1,00 e só quando há fração de centavo: o custo por
+ * cartão, por print, por minuto. Abaixo de um décimo de centavo, quatro
+ * casas, para não virar zero. O resto continua com duas casas.
+ */
+export function smallValueDigits(cents: number) {
+  const size = Math.abs(cents)
+  const hasFraction = Math.abs(size - Math.round(size)) > 1e-6
+  if (!(size > 0 && size < 100 && hasFraction)) return {}
+  const digits = size < 0.05 ? 4 : 3
+  return { minimumFractionDigits: digits, maximumFractionDigits: digits }
 }
 
 declare global {

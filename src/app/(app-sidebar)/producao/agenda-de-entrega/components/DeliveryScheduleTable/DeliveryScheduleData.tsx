@@ -934,6 +934,14 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                             <div className="flex gap-2">
                                               <TooltipProvider>
                                                 {item.stages.map((stage) => {
+                                                  // O que o setor faz a mais
+                                                  // neste item (20/12/2026)
+                                                  const list = (
+                                                    stage.complements ?? []
+                                                  ).join(', ')
+                                                  const done = list
+                                                    ? `Complementos: ${list}`
+                                                    : ''
                                                   const button = (
                                                     <ActionButton
                                                       key={stage.id}
@@ -951,7 +959,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                             )
                                                           : IconQuestionMark)
                                                       }
-                                                      tooltip={`${stage.name} · ${stage.sector} ${stageStatus[stage.status]?.tooltip || ''}`}
+                                                      tooltip={`${stage.name} · ${stage.sector} ${stageStatus[stage.status]?.tooltip || ''}${done ? ` · ${done}` : ''}`}
                                                       variant="neutralLight"
                                                       className={cn(
                                                         'p-2',

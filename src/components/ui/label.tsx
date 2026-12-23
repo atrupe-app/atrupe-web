@@ -13,17 +13,31 @@ const labelVariants = cva(
   'block type-label peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
 )
 
+// O asterisco do campo obrigatório, para o rótulo montado à mão
+const RequiredMark = () => (
+  <span aria-hidden="true" className="ml-0.5 text-error-600">
+    *
+  </span>
+)
+
 const Label = React.forwardRef<
   React.ElementRef<typeof LabelPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root> &
-    VariantProps<typeof labelVariants>
->(({ className, ...props }, ref) => (
+    VariantProps<typeof labelVariants> & {
+      // Campo que impede salvar quando vazio (18/12/2026): leva o asterisco.
+      // Fica fora do texto para não ir junto para o placeholder
+      requiredMark?: boolean
+    }
+>(({ className, requiredMark, children, ...props }, ref) => (
   <LabelPrimitive.Root
     ref={ref}
     className={cn(labelVariants(), className)}
     {...props}
-  />
+  >
+    {children}
+    {requiredMark ? <RequiredMark /> : null}
+  </LabelPrimitive.Root>
 ))
 Label.displayName = LabelPrimitive.Root.displayName
 
-export { Label }
+export { Label, RequiredMark }

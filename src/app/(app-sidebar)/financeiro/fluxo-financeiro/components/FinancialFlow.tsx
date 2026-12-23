@@ -250,16 +250,6 @@ export function FinancialFlow({ searchParams }: Props) {
     <div className="space-y-5">
       <Topbar
         title="Fluxo financeiro"
-        badge={{
-          text:
-            searchParams.dateType === 'paidDate'
-              ? 'Data de pagamento'
-              : 'Data de vencimento',
-          variant:
-            searchParams.dateType === 'paidDate'
-              ? 'successLight'
-              : 'warningLight',
-        }}
         primaryCta={
           <>
             <PermissionGate
@@ -304,7 +294,7 @@ export function FinancialFlow({ searchParams }: Props) {
       <div>
         <Card>
           {/* Filtro */}
-          <TableFiltersHeader searchParams={searchParams}>
+          <TableFiltersHeader searchParams={searchParams} narrowSearch>
             <FinancialFlowFilter
               searchParams={searchParams}
               showCompany

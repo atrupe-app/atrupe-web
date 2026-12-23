@@ -10,6 +10,9 @@ import type { Path, FieldValues } from 'react-hook-form'
 import { useSerie } from '@/hooks/queries/useSerie'
 
 interface Props<T extends FieldValues> {
+  // O asterisco do campo obrigatório e o (i) ao lado do rótulo
+  requiredMark?: boolean
+  labelSuffix?: React.ReactNode
   name: Path<T>
   label?: string
   placeholder?: string

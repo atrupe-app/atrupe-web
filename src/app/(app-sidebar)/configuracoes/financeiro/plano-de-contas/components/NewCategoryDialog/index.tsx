@@ -39,6 +39,7 @@ import type { NatureType } from '@/types/settings/accountsPlan'
 
 // Actions
 import { createItem, updateItem } from '@/actions/_cruds'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props extends SearchParamsType {
   editMode?: boolean
@@ -164,6 +165,14 @@ export function NewCategoryDialog({
             >
               <FormSelect
                 name="level1"
+                labelSuffix={
+                  <InfoHint title="Nível 1">
+                    <p>
+                      Escolha se a categoria é de receita (dinheiro que entra)
+                      ou de despesa (dinheiro que sai).
+                    </p>
+                  </InfoHint>
+                }
                 label="Nível 1"
                 options={[
                   { value: '01', label: '01 - Receita' },
@@ -174,6 +183,15 @@ export function NewCategoryDialog({
 
               <FormSelect
                 name="level2"
+                labelSuffix={
+                  <InfoHint title="Nível 2">
+                    <p>
+                      Escolha o grupo em que a categoria fica nos relatórios: do
+                      dia a dia da operação, da administração ou fora da
+                      atividade da empresa.
+                    </p>
+                  </InfoHint>
+                }
                 label="Nível 2"
                 options={[
                   { value: '01', label: '01 - Administrativo' },
@@ -186,6 +204,15 @@ export function NewCategoryDialog({
               <FormInput
                 name="code"
                 inputMode="numeric"
+                labelSuffix={
+                  <InfoHint title="Código">
+                    <p>
+                      Informe um número para a categoria dentro do grupo. Serve
+                      para ordenar a lista.
+                    </p>
+                    <p>Use o próximo número livre.</p>
+                  </InfoHint>
+                }
                 label="Código"
                 width="flex-[1_1_130px]"
                 additionalOnChange={(value) => {
@@ -210,14 +237,18 @@ export function NewCategoryDialog({
           </Form>
         </DialogBody>
         <DialogFooter className="sm:justify-between">
+          {/* Categoria nova ainda não existe: nada para inativar
+              (22/12/2026) */}
           <div>
-            <Button
-              type="button"
-              variant={isInactiveTab ? 'outline' : 'errorOutline'}
-              onClick={() => handleInactivate(rowData?.id || '')}
-            >
-              {isInactiveTab ? 'Ativar' : 'Inativar'}
-            </Button>
+            {editMode && (
+              <Button
+                type="button"
+                variant={isInactiveTab ? 'outline' : 'errorOutline'}
+                onClick={() => handleInactivate(rowData?.id || '')}
+              >
+                {isInactiveTab ? 'Ativar' : 'Inativar'}
+              </Button>
+            )}
           </div>
           <div className="space-x-4">
             <DialogTrigger asChild>

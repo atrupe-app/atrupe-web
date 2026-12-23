@@ -8,6 +8,8 @@
 // as ações do bem (vender, inativar) no rodapé, como no processo.
 
 // React
+import type { GroupMemberRef } from '../../group-affinity'
+import { InconsistencyHint } from '../AssetHints'
 import { InfoHint } from '@/components/common/InfoHint'
 import { useEffect, useState } from 'react'
 
@@ -15,9 +17,7 @@ import { useEffect, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   Popover,
   PopoverContent,
@@ -38,6 +38,8 @@ import { AssetForm, type AssetSaveHandle } from './AssetForm'
 import { SetupsTab, CostsTab } from './AssetTabs'
 import { SellAssetModal } from './SellAssetModal'
 import { AssetReadingsCard } from './AssetReadingsCard'
+import { AssetPrintingTab } from './AssetPrintingTab'
+import { AssetAccountSection, AssetUsageSection } from './AssetAccountSection'
 import { PermissionGate } from '@/components/common/PermissionGate'
 
 // Types
@@ -45,6 +47,7 @@ import type { AssetRecord, AssetUnit } from '../../types'
 
 // Actions
 import { getAsset, setAssetActive } from '@/actions/asset'
+import { getItem } from '@/actions/_cruds'
 
 // Hooks / Store / Consts
 import { formatCurrencyToBrl } from '@/lib/utils'
@@ -60,6 +63,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   IconBan,
   IconGauge,
+  IconPrinter,
   IconReceipt,
   IconRestore,
   IconAdjustments,
@@ -67,9 +71,15 @@ import {
   IconCurrencyReal,
   IconBuildingWarehouse,
 } from '@tabler/icons-react'
-import { ICON_SIZE } from '@/components/ui/icon'
 
-export type AssetTab = 'asset' | 'setups' | 'costs' | 'readings'
+export type AssetTab =
+  | 'asset'
+  | 'setups'
+  | 'costs'
+  | 'readings'
+  | 'print'
+  | 'account'
+  | 'usage'
 
 const EDIT = ['cost:base:edit']
 
@@ -79,18 +89,43 @@ interface Props {
   onOpenChange: (open: boolean) => void
   // Depois de cadastrar, o bem detalhado reabre nas configurações
   initialTab?: AssetTab
+  // O processo escolhido ao cadastrar a impressora gráfica
+  printProcess?: 'quickPrint' | 'offset'
   sectors: { value: string; label: string }[]
   groups: {
     value: string
     label: string
     unit: AssetUnit
     sectorId: string | null
+    // Quem já está no grupo e como trabalha: a afinidade (18/12/2026)
+    members: GroupMemberRef[]
   }[]
 }
 
-// Os processos que usam o bem, como consulta (como o "Usado em" do processo)
-function UsedInLine({ processes }: { processes: AssetRecord['processes'] }) {
-  if (!processes.length) return <span>Ainda não é usado em processos.</span>
+// Onde o bem é usado, como consulta: os processos e, desde 18/12/2026, os
+// produtos cuja composição usa o bem direto (antes a linha dizia "ainda não
+// é usado" para a máquina que estava em vários produtos)
+function UsedInLine({
+  processes,
+  products,
+}: {
+  processes: AssetRecord['processes']
+  products: AssetRecord['products']
+}) {
+  const total = processes.length + products.length
+  if (!total) return <span>Ainda não é usado em composições.</span>
+  const parts = [
+    processes.length === 1
+      ? '1 processo'
+      : processes.length
+        ? `${processes.length} processos`
+        : '',
+    products.length === 1
+      ? '1 produto'
+      : products.length
+        ? `${products.length} produtos`
+        : '',
+  ].filter(Boolean)
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -98,17 +133,18 @@ function UsedInLine({ processes }: { processes: AssetRecord['processes'] }) {
           type="button"
           className="underline-offset-2 hover:text-brand-700 hover:underline"
         >
-          {processes.length === 1
-            ? 'Usado em 1 processo · ver lista'
-            : `Usado em ${processes.length} processos · ver lista`}
+          {`Usado em ${parts.join(' e ')} · ver lista`}
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-[320px] space-y-2" align="start">
         <div className="flex items-center gap-1.5 text-xs text-gray">
           Sobre esta lista
-          <InfoHint title="Processos do bem">
-            <p>Os processos que usam este equipamento.</p>
-            <p>O processo é criado em Cadastros › Processos, não aqui.</p>
+          <InfoHint title="Onde o bem é usado">
+            <p>Os processos e os produtos que usam este equipamento.</p>
+            <p>
+              Para inativar ou vender o equipamento, ele precisa sair dessas
+              composições antes.
+            </p>
           </InfoHint>
         </div>
         <ul className="max-h-[240px] space-y-1 overflow-y-auto">
@@ -118,9 +154,18 @@ function UsedInLine({ processes }: { processes: AssetRecord['processes'] }) {
               className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm text-gray-800"
             >
               <span>{process.name}</span>
-              {process.taskType && (
-                <Badge variant="neutralLight">{process.taskType}</Badge>
-              )}
+              <Badge variant="neutralLight">
+                {process.taskType || 'Processo'}
+              </Badge>
+            </li>
+          ))}
+          {products.map((product) => (
+            <li
+              key={product.id}
+              className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm text-gray-800"
+            >
+              <span>{product.name}</span>
+              <Badge variant="neutralLight">Produto</Badge>
             </li>
           ))}
         </ul>
@@ -129,11 +174,41 @@ function UsedInLine({ processes }: { processes: AssetRecord['processes'] }) {
   )
 }
 
+// Uma seção da tela do patrimônio: o título e o conteúdo, em cartão
+function AssetSection({
+  id,
+  title,
+  Icon,
+  children,
+}: {
+  id: AssetTab
+  title: string
+  Icon: typeof IconGauge
+  children: React.ReactNode
+}) {
+  return (
+    <section
+      id={`asset-section-${id}`}
+      className="scroll-mt-4 rounded-lg border border-gray-200 bg-white"
+    >
+      {/* Título e ícone maiores: teste de layout só no patrimônio (Maicol,
+          20/12/2026) */}
+      {/* eslint-disable-next-line no-restricted-syntax -- 18 px fora da escala de propósito: teste de layout */}
+      <h3 className="flex items-center gap-2.5 border-b border-gray-100 px-5 py-3.5 text-[18px] leading-6 font-semibold text-gray-900">
+        <Icon aria-hidden size={18} className="text-gray-600" />
+        {title}
+      </h3>
+      <div className="p-5">{children}</div>
+    </section>
+  )
+}
+
 export function AssetDialog({
   assetId,
   open,
   onOpenChange,
   initialTab = 'asset',
+  printProcess,
   sectors,
   groups,
 }: Props) {
@@ -142,6 +217,17 @@ export function AssetDialog({
   const { hasAnyPermission } = usePermissions()
   const canEdit = hasAnyPermission(EDIT)
   const [tab, setTab] = useState<AssetTab>(initialTab)
+  // A empresa trabalha com gráfica rápida: a máquina ganha a aba da impressão
+  const { data: businessLines } = useQuery({
+    staleTime: 60_000,
+    queryKey: ['company-business-lines'],
+    queryFn: async () => {
+      const res = await getItem({ route: '/company/business-lines' })
+      return res.success ? res.data : null
+    },
+  })
+  const quickPrint = !!businessLines?.worksWithQuickPrint
+  const offsetPrint = !!businessLines?.worksWithOffset
   const [selling, setSelling] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveHandle, setSaveHandle] = useState<AssetSaveHandle | null>(null)
@@ -232,20 +318,48 @@ export function AssetDialog({
       ].join(' · ')
     : ''
 
-  const tabs: { value: AssetTab; label: string; Icon: typeof IconGauge }[] = [
-    { value: 'asset', label: 'Patrimônio', Icon: IconBuildingWarehouse },
-    ...(asset?.detailed
-      ? ([
-          {
-            value: 'setups',
-            label: 'Configurações produtivas',
-            Icon: IconAdjustments,
-          },
-          { value: 'costs', label: 'Custos', Icon: IconReceipt },
-          { value: 'readings', label: 'Leituras', Icon: IconGauge },
-        ] as const)
-      : []),
-  ]
+  // A seção Impressão é da impressora gráfica (19/12/2026): a máquina por
+  // unidade, que é como a impressora gráfica vende. A guilhotina (por hora)
+  // e a impressora de lona (por m²) não veem
+  const showPrinting =
+    !!asset &&
+    asset.kind === 'MACHINES' &&
+    (quickPrint || offsetPrint) &&
+    (asset.unit === 'UN' || asset.unit === null)
+
+  // A seção pedida ao abrir (a impressão, as configurações) rola para a vista
+  const loadedId = asset?.id
+  useEffect(() => {
+    if (!open || !loadedId || tab === 'asset') return
+    const timer = setTimeout(() => {
+      document
+        .getElementById(`asset-section-${tab}`)
+        ?.scrollIntoView({ block: 'start' })
+    }, 150)
+    return () => clearTimeout(timer)
+  }, [open, loadedId, tab])
+
+  // Os atalhos no alto da janela: a tela é longa, e o centro de custos fica
+  // abaixo do resumo (Maicol não achou os custos, 19/12/2026)
+  const shortcuts: { id: AssetTab; label: string }[] = asset
+    ? [
+        { id: 'asset', label: 'Resumo' },
+        ...(showPrinting ? [{ id: 'print' as const, label: 'Impressão' }] : []),
+        ...(asset.detailed
+          ? [
+              { id: 'costs' as const, label: 'Centro de custos' },
+              { id: 'setups' as const, label: 'Configurações produtivas' },
+              { id: 'account' as const, label: 'Conta do patrimônio' },
+              { id: 'readings' as const, label: 'Leituras' },
+            ]
+          : []),
+        { id: 'usage', label: 'Utilização' },
+      ]
+    : []
+  const goTo = (id: AssetTab) =>
+    document
+      .getElementById(`asset-section-${id}`)
+      ?.scrollIntoView({ block: 'start', behavior: 'smooth' })
 
   return (
     <Dialog open={open} onOpenChange={(value) => (value ? null : close())}>
@@ -265,13 +379,17 @@ export function AssetDialog({
                     {assetLifeStatusObj[asset.status].text}
                   </Badge>
                 )}
+                {asset?.status === 'INCONSISTENT' && <InconsistencyHint />}
               </div>
             </DialogTitle>
             {asset ? (
               <DialogDescription asChild>
                 <div className="flex flex-wrap items-center gap-x-1 text-sm text-gray">
                   <span>{summary} ·</span>
-                  <UsedInLine processes={asset.processes} />
+                  <UsedInLine
+                    processes={asset.processes}
+                    products={asset.products}
+                  />
                 </div>
               </DialogDescription>
             ) : (
@@ -285,59 +403,109 @@ export function AssetDialog({
                 <Skeleton className="h-40 w-full" />
               </div>
             ) : (
-              <Tabs
-                value={tab}
-                onValueChange={(value) => setTab(value as AssetTab)}
-                className="flex h-full flex-col"
-              >
-                <div className="border-b border-gray-100 px-6 pt-4">
-                  <TabsList>
-                    {tabs.map(({ value, label, Icon }) => (
-                      <TabsTrigger key={value} value={value}>
-                        <Icon
-                          aria-hidden
-                          size={ICON_SIZE.sm}
-                          className="mr-1.5"
+              // A tela do patrimônio em sequência, como no desenho
+              // original (Figma 03.04; Maicol, 19/12/2026): Resumo, Centro de
+              // custos, Configurações produtivas, Impressão e Leituras, uma
+              // seção abaixo da outra, no lugar das abas
+              <>
+                <nav
+                  aria-label="Seções do patrimônio"
+                  className="flex flex-wrap gap-2 border-b border-gray-200 bg-white px-4 py-2"
+                >
+                  {shortcuts.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => goTo(item.id)}
+                      className="rounded-md border border-gray-200 px-3 py-1 text-sm text-gray-700 hover:border-primary hover:text-primary"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </nav>
+                {/* Rolagem própria com a barra sempre à vista: a área de rolagem
+                    do Radix não rolava com altura máxima (Maicol, 20/12/2026) */}
+                <div className="scrollbar-visible max-h-[calc(100dvh-290px)] overflow-y-scroll">
+                  <div className="space-y-4 bg-gray-50 p-4">
+                    <AssetSection
+                      id="asset"
+                      title="Resumo"
+                      Icon={IconBuildingWarehouse}
+                    >
+                      <AssetForm
+                        asset={asset}
+                        sectors={sectors}
+                        groups={groups}
+                        canEdit={canEdit && !isInactive}
+                        onSaveHandle={setSaveHandle}
+                      />
+                    </AssetSection>
+                    {showPrinting && (
+                      <AssetSection
+                        id="print"
+                        title="Impressão"
+                        Icon={IconPrinter}
+                      >
+                        <AssetPrintingTab
+                          asset={asset}
+                          canEdit={canEdit && !isInactive}
+                          quickPrint={quickPrint}
+                          offsetPrint={offsetPrint}
+                          initialKind={
+                            printProcess === 'quickPrint'
+                              ? 'digital'
+                              : printProcess === 'offset'
+                                ? 'offset'
+                                : undefined
+                          }
                         />
-                        {label}
-                      </TabsTrigger>
-                    ))}
-                  </TabsList>
+                      </AssetSection>
+                    )}
+                    {asset.detailed && (
+                      <>
+                        <AssetSection
+                          id="costs"
+                          title="Centro de custos"
+                          Icon={IconReceipt}
+                        >
+                          <CostsTab asset={asset} isInactive={isInactive} />
+                        </AssetSection>
+                        <AssetSection
+                          id="setups"
+                          title="Configurações produtivas"
+                          Icon={IconAdjustments}
+                        >
+                          <SetupsTab asset={asset} isInactive={isInactive} />
+                        </AssetSection>
+                        <AssetSection
+                          id="account"
+                          title="Conta do patrimônio"
+                          Icon={IconReceipt}
+                        >
+                          <AssetAccountSection asset={asset} />
+                        </AssetSection>
+                        <AssetSection
+                          id="readings"
+                          title="Leituras"
+                          Icon={IconGauge}
+                        >
+                          <AssetReadingsCard
+                            assetId={asset.id}
+                            unit={asset.unit}
+                          />
+                        </AssetSection>
+                      </>
+                    )}
+                    <AssetSection
+                      id="usage"
+                      title="Utilização"
+                      Icon={IconAdjustments}
+                    >
+                      <AssetUsageSection asset={asset} />
+                    </AssetSection>
+                  </div>
                 </div>
-                <ScrollArea className="max-h-[calc(100vh-280px)] flex-1">
-                  {/* A aba Patrimônio fica montada mesmo inativa: o que foi
-                      digitado sobrevive à troca de aba até o Salvar */}
-                  <TabsContent
-                    value="asset"
-                    forceMount
-                    className="mt-0 p-6 data-[state=inactive]:hidden"
-                  >
-                    <AssetForm
-                      asset={asset}
-                      sectors={sectors}
-                      groups={groups}
-                      canEdit={canEdit && !isInactive}
-                      onSaveHandle={setSaveHandle}
-                    />
-                  </TabsContent>
-                  {asset.detailed && (
-                    <>
-                      <TabsContent value="setups" className="mt-0 p-6">
-                        <SetupsTab asset={asset} isInactive={isInactive} />
-                      </TabsContent>
-                      <TabsContent value="costs" className="mt-0 p-6">
-                        <CostsTab asset={asset} isInactive={isInactive} />
-                      </TabsContent>
-                      <TabsContent value="readings" className="mt-0 p-6">
-                        <AssetReadingsCard
-                          assetId={asset.id}
-                          unit={asset.unit}
-                        />
-                      </TabsContent>
-                    </>
-                  )}
-                </ScrollArea>
-              </Tabs>
+              </>
             )}
           </DialogBody>
           <DialogFooter className="sm:justify-between">

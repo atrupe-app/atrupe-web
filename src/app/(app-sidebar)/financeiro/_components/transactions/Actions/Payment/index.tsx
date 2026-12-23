@@ -60,6 +60,7 @@ import { usePlanErrorToast } from '@/hooks/usePlanErrorToast'
 // Lib
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
 import { accountsForMethod } from '@/lib/accountsForMethod'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props {
   open: boolean
@@ -453,6 +454,18 @@ export function PaymentDialog({
                   </p>
                   <SupplierSelector
                     name="feeSupplierId"
+                    labelSuffix={
+                      <InfoHint title="Fornecedor que fica com a taxa">
+                        <p>
+                          Escolha a operadora do cartão ou do boleto, cadastrada
+                          como fornecedor.
+                        </p>
+                        <p>
+                          Se ainda não existe, cadastre em Cadastros ›
+                          Fornecedores e volte aqui.
+                        </p>
+                      </InfoHint>
+                    }
                     label="Fornecedor que fica com a taxa"
                     width="w-full"
                   />

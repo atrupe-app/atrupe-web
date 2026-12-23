@@ -24,6 +24,8 @@ export type WorkItem = {
   client: string | null
   description: string | null
   item: string
+  // Os complementos do item que este setor faz (20/12/2026)
+  complements?: string[]
   measure: string
   // O fluxo inteiro do item, só para ver: a etapa desta linha é a current
   flow: {

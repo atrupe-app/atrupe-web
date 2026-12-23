@@ -31,8 +31,27 @@
     }
   }
 
+  /* Barra de rolagem sempre à vista, para telas longas dentro de janela */
+  body div.scrollbar-visible {
+    scrollbar-color: auto;
+    scrollbar-gutter: stable;
+  }
+  body div.scrollbar-visible::-webkit-scrollbar {
+    width: 12px;
+  }
+  body div.scrollbar-visible::-webkit-scrollbar-thumb {
+    background-color: rgba(150, 150, 150, 1);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
   :root {
     color-scheme: light;
+    /* A altura e o texto dos campos (Maicol, 22/12/2026): 40 px e texto
+       de 16 px em todo o sistema; os de 32 px eram pequenos demais */
+    --campo-h: 2.5rem;
+    --campo-texto: 1rem;
     --surface: rgba(255, 255, 255, 1); /* cartão, barra lateral, campo (bg-white) */
     --surface-raised: rgba(255, 255, 255, 1); /* menu, modal, aviso: no claro é branco também */
     --on-primary: rgba(255, 255, 255, 1); /* tinta sobre a primária */

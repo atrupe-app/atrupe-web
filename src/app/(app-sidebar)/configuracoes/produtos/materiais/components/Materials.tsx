@@ -207,7 +207,10 @@ export function Materials({ searchParams }: SearchParamsType) {
               )
             ) : (
               <>
-                <TableFiltersHeader searchParams={searchParams || {}}>
+                <TableFiltersHeader
+                  searchParams={searchParams || {}}
+                  narrowSearch
+                >
                   <MaterialsFilter searchParams={searchParams} />
                 </TableFiltersHeader>
                 <CardContent>

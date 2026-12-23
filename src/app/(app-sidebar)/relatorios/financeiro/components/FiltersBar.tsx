@@ -61,7 +61,7 @@ export function FiltersBar({ searchParams, tab }: FiltersBarProps) {
           placeholder={
             isReceitas ? 'Todos os clientes' : 'Todos os fornecedores'
           }
-          width="lg:w-[260px] w-full"
+          width="w-full lg:w-auto lg:flex-1 lg:min-w-[200px] lg:max-w-[260px] [&_label]:whitespace-nowrap"
           minChars={1}
           value={selectedEntity}
           onChange={(option) => {
@@ -73,7 +73,7 @@ export function FiltersBar({ searchParams, tab }: FiltersBarProps) {
           name="period"
           label="Período"
           placeholder="Selecione o período"
-          className="lg:w-[200px] w-full"
+          className="w-full lg:w-auto lg:flex-1 lg:min-w-[200px] lg:max-w-[260px] [&_label]:whitespace-nowrap"
           options={periodOptions}
           value={(searchParams?.period as string) || 'thisMonth'}
           onChange={(value) =>
@@ -83,7 +83,7 @@ export function FiltersBar({ searchParams, tab }: FiltersBarProps) {
         <DateRangePickerBasic
           label="Período personalizado"
           placeholder="Selecione o período"
-          className="lg:w-[260px] w-full"
+          className="w-full lg:w-auto lg:flex-1 lg:min-w-[200px] lg:max-w-[260px] [&_label]:whitespace-nowrap"
           value={defaultDateRange}
           onChange={(range) => updateDateRangeParams(range, updateOptions)}
         />

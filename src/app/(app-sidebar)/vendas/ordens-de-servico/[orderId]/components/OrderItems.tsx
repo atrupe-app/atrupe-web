@@ -556,7 +556,7 @@ export function OrderItems({ data }: Props) {
             className="flex justify-center items-center h-full w-full gap-3 py-8 disabled:bg-transparent disabled:opacity-50"
             disabled
           >
-            <FeaturedIcon tone="neutral" Icon={IconPlus} />
+            <FeaturedIcon tone="neutral" Icon={IconPlus} size="lg" />
             <p className="text-sm text-gray-600 font-medium">Adicionar item</p>
           </Button>
         </CardFooter>

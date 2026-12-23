@@ -33,6 +33,8 @@ import { FEATURES } from '@/consts/features'
 // UI
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
+import { FormProvider, useForm } from 'react-hook-form'
+import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -107,6 +109,9 @@ type CatalogProduct = {
   unit: string
   // Uma linha de cobrança só: valem variação, faixa e mínimo
   single: boolean
+  // O produto de gráfica vendido pela tabela de papel e cores: o preço vem
+  // da variação, e o do cadastro é zero (21/12/2026)
+  byTable: boolean
 }
 
 const num = (value: number) => String(value).replace('.', ',')
@@ -160,7 +165,13 @@ export function AddToItem({
   const [width, setWidth] = useState(num(measure.width))
   const [height, setHeight] = useState(num(measure.height))
   const [quantity, setQuantity] = useState(num(measure.quantity))
-  const [supplier, setSupplier] = useState('')
+  // O fornecedor do terceirizado vem do cadastro, como no terceirizado como
+  // item: é ele que a conta a pagar da aprovação leva (Maicol, 21/12/2026).
+  // O seletor padrão trabalha dentro de um formulário, daí este
+  const supplierForm = useForm<{
+    supplier: { value: string; label: string } | null
+  }>({ defaultValues: { supplier: null } })
+  const supplierId = supplierForm.watch('supplier')?.value || undefined
   const [description, setDescription] = useState('')
   const [cost, setCost] = useState('')
   const [price, setPrice] = useState('')
@@ -180,6 +191,12 @@ export function AddToItem({
       ),
     [listRes],
   )
+  // Sem processo cadastrado (o LITE, ou o PRO que ainda não cadastrou), a
+  // aba Processo some e o acréscimo abre no catálogo (21/12/2026)
+  const noProcesses = !loadingProcesses && processes.length === 0
+  useEffect(() => {
+    if (noProcesses && mode === 'process') setMode('catalog')
+  }, [noProcesses, mode])
 
   // Um clique (item 5): o setor com um processo só já abre nele
   const [autoPicked, setAutoPicked] = useState(false)
@@ -224,6 +241,13 @@ export function AddToItem({
           unitPrice: Math.round(unitPrice),
           unit: UNIT_LABEL[kind] || 'un',
           single: (product.items?.length ?? 0) === 1,
+          byTable: (
+            (
+              product as {
+                variations?: { unitPrice: number | null }[]
+              }
+            ).variations || []
+          ).some((variation) => variation.unitPrice !== null),
         }
       })
   }, [apiProducts, apiSectors])
@@ -308,7 +332,7 @@ export function AddToItem({
         ? {
             kind: 'LOOSE',
             description: description.trim() || 'Terceirizado',
-            supplier: supplier.trim() || undefined,
+            supplierId,
             cost: costCents,
           }
         : null
@@ -378,7 +402,7 @@ export function AddToItem({
       {
         kind: 'LOOSE',
         description: description.trim(),
-        supplier: supplier.trim() || undefined,
+        supplierId,
         cost: costCents,
         // O preço digitado só vale de quem vê valores; o servidor confere
         price: canSeeValues ? priceCents : undefined,
@@ -390,6 +414,7 @@ export function AddToItem({
     setCost('')
     setPrice('')
     setPriceEdited(false)
+    supplierForm.reset({ supplier: null })
   }
 
   const resetPick = () => {
@@ -565,7 +590,9 @@ export function AddToItem({
           onValueChange={(value) => changeMode(value as Mode)}
         >
           <TabsList>
-            <TabsTrigger value="process">Processo</TabsTrigger>
+            {!noProcesses && (
+              <TabsTrigger value="process">Processo</TabsTrigger>
+            )}
             <TabsTrigger value="catalog">Produto do catálogo</TabsTrigger>
             <TabsTrigger value="loose">Terceirizado avulso</TabsTrigger>
           </TabsList>
@@ -721,16 +748,14 @@ export function AddToItem({
       ) : mode === 'loose' ? (
         <div className="space-y-3">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="space-y-1.5">
-              <label htmlFor="loose-supplier" className="text-sm font-medium">
-                Fornecedor
-              </label>
-              <Input
-                id="loose-supplier"
-                value={supplier}
-                onChange={(event) => setSupplier(event.target.value)}
+            <FormProvider {...supplierForm}>
+              <SupplierSelector
+                name="supplier"
+                label="Fornecedor"
+                requiredMark
+                width="w-full"
               />
-            </div>
+            </FormProvider>
             <div className="space-y-1.5">
               <label htmlFor="loose-what" className="text-sm font-medium">
                 O que está sendo terceirizado
@@ -811,7 +836,9 @@ export function AddToItem({
               // Enquanto a prévia do novo custo não volta, o preço na tela é
               // o do custo anterior (keepPreviousData): gravar agora levaria
               // o preço errado
-              disabled={!description.trim() || !costCents || isFetching}
+              disabled={
+                !supplierId || !description.trim() || !costCents || isFetching
+              }
               onClick={addLoose}
             >
               Acrescentar ao item
@@ -874,8 +901,13 @@ export function AddToItem({
                     <PermissionGate permissions={['values:values:view']}>
                       <span>
                         {' '}
-                        · {formatCurrencyToBrl(option.unitPrice)}
-                        {option.unit !== 'un' && `/${option.unit}`}
+                        ·{' '}
+                        {option.byTable
+                          ? 'Tabela de valores'
+                          : formatCurrencyToBrl(option.unitPrice)}
+                        {!option.byTable &&
+                          option.unit !== 'un' &&
+                          `/${option.unit}`}
                       </span>
                     </PermissionGate>
                   )}

@@ -1,4 +1,5 @@
 // React
+import { RequiredMark } from '@/components/ui/label'
 import { useState } from 'react'
 
 // UI component Imports
@@ -32,6 +33,7 @@ interface Props<T extends FieldValues>
   label?: string
   // Vai depois do texto do rótulo (ex.: a marca de obrigatório com dica)
   labelSuffix?: React.ReactNode
+  requiredMark?: boolean
   startAdornment?: JSX.Element
   endAdornment?: JSX.Element
   showPasswordToggle?: boolean
@@ -45,6 +47,7 @@ export function FormInput<T extends FieldValues>({
   name,
   label,
   labelSuffix,
+  requiredMark,
   startAdornment,
   endAdornment,
   showPasswordToggle = true,
@@ -70,7 +73,12 @@ export function FormInput<T extends FieldValues>({
             {label ? (
               <FormLabel>
                 {label}
-                {labelSuffix}
+                {requiredMark ? <RequiredMark /> : null}
+                {labelSuffix ? (
+                  <span className="ml-1 inline-flex align-middle">
+                    {labelSuffix}
+                  </span>
+                ) : null}
               </FormLabel>
             ) : null}
             <FormControl>

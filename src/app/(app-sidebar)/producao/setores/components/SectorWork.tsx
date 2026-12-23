@@ -187,6 +187,13 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                       <div className="flex items-center gap-2">
                         <div className="min-w-0">
                           <p className="text-gray-900">{work.item || '-'}</p>
+                          {/* O que este setor faz a mais neste item: os
+                              complementos da etapa dele (20/12/2026) */}
+                          {work.complements?.length ? (
+                            <p className="text-xs text-gray-600">
+                              {`Complementos: ${work.complements.join(', ')}`}
+                            </p>
+                          ) : null}
                           <p className="text-xs text-gray">{work.measure}</p>
                         </div>
                         {work.flow.length > 1 && <FlowButton work={work} />}

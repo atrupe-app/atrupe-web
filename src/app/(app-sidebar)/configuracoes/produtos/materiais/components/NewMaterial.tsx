@@ -1,6 +1,7 @@
 'use client'
 
 // React / Next
+import { currentCountry } from '@/consts/country'
 import { InfoHint } from '@/components/common/InfoHint'
 import { useEffect, useMemo, useState } from 'react'
 
@@ -9,6 +10,7 @@ import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
+import { Label } from '@/components/ui/label'
 import {
   Dialog,
   DialogBody,
@@ -63,6 +65,10 @@ const splitList = (value: string) =>
     .map((item) => item.trim())
     .filter(Boolean)
 
+// O valor da opção "Não é papel" na caixa do formato da folha
+const NOT_PAPER = 'none'
+
+const PAPER_SUBCATEGORY = 'Papéis'
 const subcategories = [
   'Lonas',
   'Vinis',
@@ -71,6 +77,8 @@ const subcategories = [
   'Tintas',
   'Acabamentos',
   'Brindes',
+  // O papel da gráfica tem a sua subcategoria (18/12/2026)
+  PAPER_SUBCATEGORY,
 ].map((item) => ({ value: item, label: item }))
 
 // Configuração avançada (MT-10.1): o formato diz quais referências o
@@ -94,14 +102,55 @@ const weightUnitLabel: { [key: string]: string } = {
   HR: 'hora',
 }
 
+const BAD_COST = {
+  success: false as const,
+  message: 'Confira o custo: use só números, com vírgula ou ponto.',
+  data: null,
+}
+
 const numberOrNull = (value: string) =>
   value.trim() === '' ? null : Number(value.replace(',', '.'))
-// Reais digitados para centavos; em branco fica sem valor (e não zero)
+// O separador decimal do país (vírgula no Brasil): é com ele que o valor
+// fica escrito, digite a pessoa vírgula ou ponto (18/12/2026)
+const DECIMAL =
+  new Intl.NumberFormat(currentCountry().locale)
+    .formatToParts(1.5)
+    .find((part) => part.type === 'decimal')?.value || ','
+const GROUP = DECIMAL === ',' ? '.' : ','
+
+// O custo digitado aceita vírgula ou ponto: "0,58" e "0.58" valem. Com os
+// dois juntos ("1.234,50"), o do país é o decimal e o outro, o de milhar
+const moneyOrNull = (value: string) => {
+  const clean = value.trim().replace(/\s|[A-Za-z$]/g, '')
+  if (!clean) return null
+  const normal =
+    clean.includes(DECIMAL) && clean.includes(GROUP)
+      ? clean.split(GROUP).join('').replace(DECIMAL, '.')
+      : clean.replace(',', '.')
+  const number = Number(normal)
+  return Number.isFinite(number) && number >= 0 ? number : NaN
+}
+// Reais digitados para centavos, com até duas casas de fração de centavo (a
+// folha de R$ 0,045 vira 4,5); em branco fica sem valor (e não zero)
 const centsOrNull = (value: string) => {
-  const number = numberOrNull(value)
-  return number === null || !Number.isFinite(number)
+  const number = moneyOrNull(value)
+  return number === null || Number.isNaN(number)
     ? null
-    : Math.round(number * 100)
+    : Math.round(number * 10000) / 100
+}
+// Centavos para o campo: com vírgula, duas casas quando o valor é redondo e
+// até quatro quando tem fração de centavo
+const moneyText = (cents: number | null | undefined) => {
+  if (cents === null || cents === undefined) return ''
+  const reais = cents / 100
+  const whole = Math.abs(cents - Math.round(cents)) < 1e-6
+  const out = whole ? reais.toFixed(2) : reais.toFixed(4).replace(/0{1,2}$/, '')
+  return out.replace('.', DECIMAL)
+}
+// "0.045" digitado com ponto vira "0,045"; o que não é número fica como está
+const tidyMoney = (value: string) => {
+  const cents = centsOrNull(value)
+  return cents === null ? value : moneyText(cents)
 }
 const text = (value: number | null | undefined) =>
   value === null || value === undefined ? '' : String(value)
@@ -169,7 +218,7 @@ export function NewMaterialModal({
   )
   const [unit, setUnit] = useState<MaterialUnit>(material?.unit || 'M2')
   const [cost, setCost] = useState(
-    material?.cost ? String(material.cost / 100) : '',
+    material?.cost ? moneyText(material.cost) : '',
   )
   const [directSale, setDirectSale] = useState(material?.directSale ?? false)
   const [productionMaterial, setProductionMaterial] = useState(
@@ -204,10 +253,16 @@ export function NewMaterialModal({
     width: text(material?.usableWidth),
     height: text(material?.usableHeight),
   })
+  // A área útil só aparece para quem informa (Maicol, 21/12/2026)
+  const [usableOn, setUsableOn] = useState(
+    !!(material?.usableWidth || material?.usableHeight),
+  )
   const preset = sheetFormat ? sheetFormatObj[sheetFormat] : null
   const presetSize = !!preset?.width
   const pickFormat = (value: SheetFormat | '') => {
     setSheetFormat(value)
+    // Com formato de folha o material é papel: vai para a subcategoria dele
+    if (value) setSubcategory(PAPER_SUBCATEGORY)
     const size = value ? sheetFormatObj[value] : null
     if (size?.width)
       setAdv((current) => ({
@@ -240,6 +295,10 @@ export function NewMaterialModal({
 
   const { mutate, isPending } = useMutation({
     mutationFn: () => {
+      // Custo digitado que não é número: avisa, em vez de gravar em branco
+      if (Number.isNaN(moneyOrNull(cost))) {
+        return Promise.resolve(BAD_COST)
+      }
       const values = {
         name,
         sectorId,
@@ -330,11 +389,14 @@ export function NewMaterialModal({
           </div>
         </DialogHeader>
         <DialogBody className="space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label htmlFor="material-name" className="text-sm font-medium">
+          {/* Os campos usam o mesmo rótulo e se alinham pela base (Maicol,
+              20/12/2026): o asterisco e o rótulo montado à mão deixavam
+              Setor e Unidade fora da linha dos vizinhos */}
+          <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-2">
+            <div className="flex flex-col md:col-span-2">
+              <Label htmlFor="material-name" className="mb-2" requiredMark>
                 Nome
-              </label>
+              </Label>
               <Input
                 id="material-name"
                 value={name}
@@ -345,6 +407,7 @@ export function NewMaterialModal({
             <SelectBasic
               name="sector"
               label="Setor"
+              requiredMark
               placeholder="Escolha o setor"
               value={sectorId}
               onChange={setSectorId}
@@ -364,24 +427,26 @@ export function NewMaterialModal({
               onChange={(value) => setUnit(value as MaterialUnit)}
               options={assetUnitOptions}
             />
-            <div className="space-y-1.5">
-              <label htmlFor="material-cost" className="text-sm font-medium">
-                Custo por unidade
-              </label>
+            <div className="flex flex-col">
+              <Label htmlFor="material-cost" className="mb-2">
+                {/* O papel é comprado e contado por folha (18/12/2026) */}
+                {sheetFormat ? 'Custo por folha' : 'Custo por unidade'}
+              </Label>
               <Input
                 id="material-cost"
-                type="number"
-                min={0}
-                step="0.01"
+                inputMode="decimal"
+                placeholder="0,00"
                 startAdornment={<span className="text-sm">R$</span>}
                 value={cost}
                 onChange={(event) => setCost(event.target.value)}
+                // Ao sair do campo, o valor fica escrito do jeito certo
+                onBlur={() => setCost((current) => tidyMoney(current))}
               />
             </div>
           </div>
 
           <div className="space-y-3">
-            <div className="flex items-start justify-between gap-4 rounded-lg border border-gray-200 p-3">
+            <div className="flex items-center justify-between gap-4 rounded-lg border border-gray-200 px-4 py-3">
               <div className="flex items-center gap-1.5">
                 <p className="text-sm font-medium">Venda direta</p>
                 <InfoHint title="Venda direta">
@@ -398,7 +463,7 @@ export function NewMaterialModal({
                 aria-label="Venda direta"
               />
             </div>
-            <div className="flex items-start justify-between gap-4 rounded-lg border border-gray-200 p-3">
+            <div className="flex items-center justify-between gap-4 rounded-lg border border-gray-200 px-4 py-3">
               <div className="flex items-center gap-1.5">
                 <p className="text-sm font-medium">Material de produção</p>
                 <InfoHint title="Material de produção">
@@ -420,14 +485,8 @@ export function NewMaterialModal({
               medida do catálogo e Y a segunda; a fórmula da composição lê
               "linha · X" e "linha · Y" do material escolhido. O peso é por
               unidade de venda do material */}
-          <div className="space-y-3 rounded-lg border border-gray-200 p-3">
-            <label className="flex items-start gap-3">
-              <Switch
-                className="mt-0.5"
-                checked={showAdvanced}
-                onCheckedChange={setShowAdvanced}
-                aria-label="Configuração avançada"
-              />
+          <div className="!mt-3 space-y-3 rounded-lg border border-gray-200 px-4 py-3">
+            <div className="flex items-center justify-between gap-4">
               <span className="flex items-center gap-1.5">
                 <span className="block text-sm font-medium">
                   Configuração avançada
@@ -444,9 +503,14 @@ export function NewMaterialModal({
                   </p>
                 </InfoHint>
               </span>
-            </label>
+              <Switch
+                checked={showAdvanced}
+                onCheckedChange={setShowAdvanced}
+                aria-label="Configuração avançada"
+              />
+            </div>
             {showAdvanced && (
-              <div className="space-y-3 pl-12">
+              <div className="space-y-3">
                 <SelectBasic
                   name="shape"
                   label="Formato"
@@ -529,13 +593,19 @@ export function NewMaterialModal({
                         <SelectBasic
                           name="sheet-format"
                           label="Formato da folha (papel)"
+                          // A opção vazia quebrava a janela: a caixa de
+                          // escolha não aceita valor em branco (18/12/2026)
                           options={[
-                            { value: '', label: 'Não é papel' },
+                            { value: NOT_PAPER, label: 'Não é papel' },
                             ...sheetFormatOptions,
                           ]}
-                          value={sheetFormat}
+                          value={sheetFormat || NOT_PAPER}
                           onChange={(value) =>
-                            pickFormat((value ?? '') as SheetFormat | '')
+                            pickFormat(
+                              !value || value === NOT_PAPER
+                                ? ''
+                                : (value as SheetFormat),
+                            )
                           }
                         />
                         <div className="space-y-1.5">
@@ -559,41 +629,76 @@ export function NewMaterialModal({
                         </div>
                       </div>
                     )}
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="space-y-1.5">
-                        <label htmlFor="adv-w" className="text-sm font-medium">
-                          Largura (mm)
-                        </label>
-                        <Input
-                          id="adv-w"
-                          type="number"
-                          min={0}
-                          disabled={presetSize}
-                          value={adv.width}
-                          onChange={(event) =>
-                            setAdvField('width', event.target.value)
-                          }
-                        />
+                    {/* No papel de formato padrão a medida já está no
+                        formato: os campos só aparecem no personalizado e na
+                        chapa (Maicol, 20/12/2026) */}
+                    {!presetSize && (
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor="adv-w"
+                            className="text-sm font-medium"
+                          >
+                            Largura (mm)
+                          </label>
+                          <Input
+                            id="adv-w"
+                            type="number"
+                            min={0}
+                            disabled={presetSize}
+                            value={adv.width}
+                            onChange={(event) =>
+                              setAdvField('width', event.target.value)
+                            }
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor="adv-h"
+                            className="text-sm font-medium"
+                          >
+                            Altura (mm)
+                          </label>
+                          <Input
+                            id="adv-h"
+                            type="number"
+                            min={0}
+                            disabled={presetSize}
+                            value={adv.height}
+                            onChange={(event) =>
+                              setAdvField('height', event.target.value)
+                            }
+                          />
+                        </div>
                       </div>
-                      <div className="space-y-1.5">
-                        <label htmlFor="adv-h" className="text-sm font-medium">
-                          Altura (mm)
-                        </label>
-                        <Input
-                          id="adv-h"
-                          type="number"
-                          min={0}
-                          disabled={presetSize}
-                          value={adv.height}
-                          onChange={(event) =>
-                            setAdvField('height', event.target.value)
-                          }
-                        />
-                      </div>
-                    </div>
+                    )}
                     {/* GR-2: a área útil do papel, descontada a borda que a
                         impressora não imprime; vazia = a folha inteira */}
                     {sheetFormat && (
+                      <label className="flex items-start justify-between gap-4">
+                        <span className="flex items-center gap-1.5">
+                          <span className="block text-sm font-medium">
+                            Área útil
+                          </span>
+                          <InfoHint title="Área útil">
+                            <p>
+                              A parte da folha que a impressora imprime de
+                              verdade. Ligue se ela deixa uma borda sem
+                              imprimir; desligado, vale a folha inteira.
+                            </p>
+                          </InfoHint>
+                        </span>
+                        <Switch
+                          aria-label="Informar a área útil"
+                          checked={usableOn}
+                          onCheckedChange={(next) => {
+                            setUsableOn(next)
+                            if (!next) setUsable({ width: '', height: '' })
+                          }}
+                        />
+                      </label>
+                    )}
+                    {sheetFormat && usableOn && (
                       <div className="grid grid-cols-2 gap-3">
                         <div className="space-y-1.5">
                           <label
@@ -666,7 +771,9 @@ export function NewMaterialModal({
                     </label>
                   </>
                 )}
-                {unit !== 'KG' && (
+                {/* O papel não usa peso: some para não pedir o que não se
+                    usa (18/12/2026) */}
+                {unit !== 'KG' && !sheetFormat && (
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
                       <label
@@ -756,12 +863,14 @@ export function NewMaterialModal({
                   </label>
                   <Input
                     id="variation-cost"
-                    type="number"
-                    min={0}
-                    step="0.01"
+                    inputMode="decimal"
+                    placeholder="0,00"
                     startAdornment={<span className="text-sm">R$</span>}
                     value={variationCost}
                     onChange={(event) => setVariationCost(event.target.value)}
+                    onBlur={() =>
+                      setVariationCost((current) => tidyMoney(current))
+                    }
                   />
                 </div>
               </div>

@@ -165,6 +165,16 @@ export function Products({ searchParams }: SearchParamsType) {
     }, 500)
   }
 
+  // O botão Tabelar valores do produto novo (Maicol, 20/12/2026): o produto
+  // é salvo e reabre na tabela de valores
+  const openTableAfterCreate = (product: { id: string; name: string }) => {
+    setTimeout(() => {
+      setSelectedProductId(product.id)
+      setSelectedProductName(product.name)
+      setOpenDialog('table-product')
+    }, 500)
+  }
+
   // EC-26: sem a permissão "Valores", a planilha sai sem as colunas de preço
   const canSeeValues = hasAllPermissions(['values:values:view'])
 
@@ -233,17 +243,20 @@ export function Products({ searchParams }: SearchParamsType) {
           countsLoading={isLoading}
           primaryCta={
             <TooltipProvider>
-              <PermissionGate
-                permissions={['product_settings:products:export']}
-              >
-                <ExportDataButton
-                  columns={exportColumns}
-                  fileName="produtos"
-                  getData={getExportProducts}
-                  sheetName="Produtos"
-                  emptyMessage="Nenhum produto disponível para exportação"
-                />
-              </PermissionGate>
+              {/* Exportar só aparece com o que exportar (18/12/2026) */}
+              {(totals?.todos ?? 0) > 0 && (
+                <PermissionGate
+                  permissions={['product_settings:products:export']}
+                >
+                  <ExportDataButton
+                    columns={exportColumns}
+                    fileName="produtos"
+                    getData={getExportProducts}
+                    sheetName="Produtos"
+                    emptyMessage="Nenhum produto disponível para exportação"
+                  />
+                </PermissionGate>
+              )}
               <ActionButton
                 tooltip="Grupos de produtos"
                 size="iconMd"
@@ -287,7 +300,7 @@ export function Products({ searchParams }: SearchParamsType) {
                 />
               ) : (
                 <>
-                  <TableFiltersHeader searchParams={searchParams}>
+                  <TableFiltersHeader searchParams={searchParams} narrowSearch>
                     <ProductsFilter searchParams={searchParams} />
                   </TableFiltersHeader>
                   <ProductsData searchParams={searchParams} tabs={tabs} />
@@ -302,8 +315,9 @@ export function Products({ searchParams }: SearchParamsType) {
                   <NewProduct
                     open={openDialog === 'new-product'}
                     onOpenChange={() => setOpenDialog('')}
-                    onSuccess={(product) => {
-                      if (canCompose || canConfigureProductFiscalData) {
+                    onSuccess={(product, intent) => {
+                      if (intent === 'table') openTableAfterCreate(product)
+                      else if (canCompose || canConfigureProductFiscalData) {
                         openAfterCreate(product)
                       }
                     }}
@@ -316,8 +330,9 @@ export function Products({ searchParams }: SearchParamsType) {
         <NewProduct
           open={openDialog === 'new-product'}
           onOpenChange={() => setOpenDialog('')}
-          onSuccess={(product) => {
-            if (canCompose || canConfigureProductFiscalData) {
+          onSuccess={(product, intent) => {
+            if (intent === 'table') openTableAfterCreate(product)
+            else if (canCompose || canConfigureProductFiscalData) {
               openAfterCreate(product)
             }
           }}
@@ -328,8 +343,9 @@ export function Products({ searchParams }: SearchParamsType) {
           open={openDialog === 'new-outsourced'}
           initialValues={{ structure: 'OUTSOURCED' }}
           onOpenChange={() => setOpenDialog('')}
-          onSuccess={(product) => {
-            if (canCompose || canConfigureProductFiscalData) {
+          onSuccess={(product, intent) => {
+            if (intent === 'table') openTableAfterCreate(product)
+            else if (canCompose || canConfigureProductFiscalData) {
               openAfterCreate(product)
             }
           }}
@@ -339,6 +355,19 @@ export function Products({ searchParams }: SearchParamsType) {
           editMode
           productId={selectedProductId}
           initialTab="composition"
+          onOpenChange={(open) => {
+            if (!open) {
+              setOpenDialog('')
+              setSelectedProductId('')
+              setSelectedProductName('')
+            }
+          }}
+        />
+        <NewProduct
+          open={openDialog === 'table-product'}
+          editMode
+          autoOpenTable
+          productId={selectedProductId}
           onOpenChange={(open) => {
             if (!open) {
               setOpenDialog('')

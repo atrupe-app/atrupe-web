@@ -29,6 +29,8 @@ export type ItemLineInput =
   | {
       kind: 'LOOSE'
       description: string
+      // O fornecedor do cadastro: vai na conta a pagar da aprovação
+      supplierId?: string
       supplier?: string
       cost: number
       price?: number

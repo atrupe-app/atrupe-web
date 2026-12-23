@@ -622,9 +622,7 @@ export function TaskDetailDialog({
                 </p>
                 <div className="flex flex-wrap items-end gap-3">
                   <div className="space-y-1">
-                    <Label htmlFor="release-qty">
-                      Quantidade pronta (opcional)
-                    </Label>
+                    <Label htmlFor="release-qty">Quantidade pronta</Label>
                     <Input
                       id="release-qty"
                       type="number"

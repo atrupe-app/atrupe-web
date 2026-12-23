@@ -55,6 +55,7 @@ import { getItem, createItemNew, updateItemNew } from '@/actions/_cruds'
 // Libs
 import { cn } from '@/lib/utils'
 import { recurringTypeOptions } from '@/consts/fixedExpenses'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props {
   editMode?: boolean
@@ -234,6 +235,14 @@ function NewFixedExpenseModal({
                     />
                     <FormSelect<FixedExpensesFormType>
                       name="recurringType"
+                      labelSuffix={
+                        <InfoHint title="Se repete">
+                          <p>
+                            Escolha de quanto em quanto tempo esta despesa
+                            volta: todo mês, a cada trimestre, uma vez por ano.
+                          </p>
+                        </InfoHint>
+                      }
                       label="Se repete"
                       width="flex-[1_0_300px]"
                       options={recurringTypeOptions}

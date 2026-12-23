@@ -2,7 +2,7 @@
 
 // React / Next
 import Link from 'next/link'
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 
 // UI
 import {
@@ -22,6 +22,11 @@ import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Topbar } from '@/components/common/Topbar'
 import Image from 'next/image'
 import { NewAssetModal } from './NewAsset'
+import { TableFiltersHeader } from '@/components/common/TableHeader'
+import { SelectBasic } from '@/components/common/form/FormSelect'
+import { updateFilterParam } from '@/lib/filter-utils'
+import { useSearchParams } from 'next/navigation'
+import { useRouter } from '@/hooks/useRouter'
 import { AssetDialog, type AssetTab } from './AssetDialog'
 import { ActionButton } from '@/components/common/ActionButton'
 import { TableSkeletonRows } from '@/components/common/TableSkeleton'
@@ -64,6 +69,9 @@ const kindOrder: AssetKind[] = ['MACHINES', 'FURNITURE', 'VEHICLES']
 const formatValue = (value: number | null) =>
   value === null ? '-' : formatCurrencyToBrl(value)
 
+// Classe do título da página no teste de layout (não é texto de tela)
+const PAGE_TITLE_TEST = { title: ['!text-[26px]'].join('') }
+
 export function Assets({ searchParams }: SearchParamsType) {
   // Os setores do cadastro da empresa (os ativos), e não uma lista fixa: o bem
   // grava o setor pelo id
@@ -77,6 +85,8 @@ export function Assets({ searchParams }: SearchParamsType) {
   const [openAsset, setOpenAsset] = useState<{
     id: string
     tab: AssetTab
+    // O processo escolhido ao cadastrar a impressora gráfica
+    process?: 'quickPrint' | 'offset'
   } | null>(null)
   const linked =
     typeof searchParams?.patrimonio === 'string' ? searchParams.patrimonio : ''
@@ -99,13 +109,34 @@ export function Assets({ searchParams }: SearchParamsType) {
   })
 
   const assets = data?.data || []
+  const router = useRouter()
+  const params = useSearchParams()
+  const filtered = !!searchParams?.search || !!searchParams?.sectorId
+  const hasAny = assets.length > 0
   // O grupo leva unidade e setor: o bem só entra em grupo igual (P-5.2)
   const groups = (groupsData?.data || []).map((group) => ({
     value: group.id,
     label: group.name,
     unit: group.unit,
     sectorId: group.sectorId,
+    members: group.members,
   }))
+
+  // "Grupos de bens" só aparece quando há o que agrupar (18/12/2026): um
+  // grupo já com bens, ou dois bens detalhados de mesma unidade e setor.
+  // Depois que apareceu, fica: a busca não esconde o botão
+  const pairKey = (asset: (typeof assets)[number]) =>
+    asset.detailed && asset.unit && !asset.inactivatedAt
+      ? `${asset.unit}:${asset.sectorId ?? ''}`
+      : null
+  const pairKeys = assets.map(pairKey).filter(Boolean)
+  const canGroupNow =
+    groups.some((group) => group.members.length > 0) ||
+    assets.some((asset) => asset.groupId) ||
+    new Set(pairKeys).size < pairKeys.length
+  const canGroupRef = useRef(false)
+  if (canGroupNow) canGroupRef.current = true
+  const canGroup = canGroupRef.current
 
   const grouped = kindOrder
     .map((kind) => ({
@@ -119,27 +150,39 @@ export function Assets({ searchParams }: SearchParamsType) {
       <div className="space-y-5">
         <Topbar
           title="Patrimônios"
+          // Título 2 px menor: teste de layout só no patrimônio (Maicol,
+          // 20/12/2026)
+          classNames={PAGE_TITLE_TEST}
           previousPage="/configuracoes/empresa-e-sistema"
           supportText="Máquinas, equipamentos, móveis e veículos da empresa"
           primaryCta={
             <div className="flex flex-wrap gap-2">
-              <Button
-                variant="neutralOutline"
-                LeftIcon={IconLayersLinked}
-                asChild
-              >
-                <Link href="/configuracoes/empresa-e-sistema/patrimonios/grupos">
-                  Grupos de bens
-                </Link>
-              </Button>
+              {canGroup && (
+                <Button
+                  variant="neutralOutline"
+                  LeftIcon={IconLayersLinked}
+                  asChild
+                >
+                  <Link href="/configuracoes/empresa-e-sistema/patrimonios/grupos">
+                    Grupos de bens
+                  </Link>
+                </Button>
+              )}
               <PermissionGate permissions={['cost:base:edit']}>
                 <NewAssetModal
                   sectors={sectors}
                   groups={groups}
-                  onCreated={(asset) =>
+                  onCreated={(asset, process) =>
                     setOpenAsset({
                       id: asset.id,
-                      tab: asset.detailed ? 'setups' : 'asset',
+                      // A impressora gráfica segue pela impressão; os outros
+                      // bens detalhados, pelas configurações produtivas
+                      tab: process
+                        ? 'print'
+                        : asset.detailed
+                          ? 'setups'
+                          : 'asset',
+                      process,
                     })
                   }
                 />
@@ -148,9 +191,32 @@ export function Assets({ searchParams }: SearchParamsType) {
           }
         />
         <Card>
+          {/* A busca e o filtro de setor (19/12/2026): a lista já aceitava a
+              busca pelo endereço, mas não tinha onde digitar. Ficam fora do
+              estado vazio: quem buscou e não achou precisa limpar a busca.
+              Somem na empresa sem nenhum patrimônio */}
+          {(hasAny || filtered) && (
+            <TableFiltersHeader searchParams={searchParams || {}}>
+              {sectors.length > 1 && (
+                <SelectBasic
+                  name="setor"
+                  label="Setor"
+                  className="w-full sm:w-[220px]"
+                  options={[{ value: 'all', label: 'Todos' }, ...sectors]}
+                  value={searchParams?.sectorId || 'all'}
+                  onChange={(value) =>
+                    updateFilterParam('sectorId', String(value), {
+                      router,
+                      params,
+                    })
+                  }
+                />
+              )}
+            </TableFiltersHeader>
+          )}
           <FetchingRegion isFetching={isPlaceholderData}>
             {!isLoading && !assets.length ? (
-              searchParams?.search ? (
+              filtered ? (
                 <FilteredDataEmpty description="Nenhum patrimônio encontrado." />
               ) : (
                 <ListDataTotalEmpty
@@ -289,6 +355,7 @@ export function Assets({ searchParams }: SearchParamsType) {
         assetId={openAsset?.id ?? null}
         open={!!openAsset}
         initialTab={openAsset?.tab}
+        printProcess={openAsset?.process}
         onOpenChange={(open) => !open && setOpenAsset(null)}
         sectors={sectors}
         groups={groups}

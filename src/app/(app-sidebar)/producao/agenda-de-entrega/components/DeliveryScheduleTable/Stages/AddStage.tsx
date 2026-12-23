@@ -4,6 +4,7 @@
 // ícone livre, como a Criação que não se cobra ou o Acabamento. Entra antes
 // da Entrega e vale para os itens do pedido.
 
+import { SHOW_FREE_STAGE } from '@/consts/chargeStages'
 import { useRouter } from '@/hooks/useRouter'
 import { toast } from 'sonner'
 import { useQueryClient } from '@tanstack/react-query'
@@ -59,7 +60,7 @@ export function AddStageButton({
     toast.success(`${name} acrescentada ao pedido`)
   }
 
-  if (!options.length) return null
+  if (!SHOW_FREE_STAGE || !options.length) return null
 
   return (
     <DropdownMenu>

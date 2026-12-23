@@ -51,6 +51,7 @@ import { useQuery } from '@tanstack/react-query'
 
 // Utils
 import { formatCurrencyToBrl } from '@/lib/utils'
+import { InfoHint } from '@/components/common/InfoHint'
 
 const money = (cents: number) => formatCurrencyToBrl(cents)
 const brDate = (day: string) => day.split('-').reverse().join('/')
@@ -350,6 +351,14 @@ export function MatchLineDialog({
       {options.length > 0 && (
         <SelectBasic
           name="line-target"
+          labelSuffix={
+            <InfoHint title="Lançamento do sistema">
+              <p>
+                Escolha o lançamento que já existe no sistema e corresponde a
+                esta linha do extrato.
+              </p>
+            </InfoHint>
+          }
           label="Lançamento do sistema, do mesmo valor"
           value={targetId}
           onChange={(value) => {
@@ -427,6 +436,15 @@ export function MatchLineDialog({
           <div className="grid gap-4 sm:grid-cols-2">
             <SelectBasic
               name="line-difference-nature"
+              labelSuffix={
+                <InfoHint title="Natureza da diferença">
+                  <p>
+                    Quando o valor do extrato é diferente do título, escolha
+                    onde lançar a diferença: juros, multa, tarifa do banco ou
+                    desconto.
+                  </p>
+                </InfoHint>
+              }
               label="Natureza da diferença"
               placeholder="Escolha a natureza"
               options={(Array.isArray(natures) ? natures : []).map(
@@ -526,6 +544,14 @@ export function LiquidateCardDialog({
       />
       <MoneyInput
         id="line-gross"
+        labelSuffix={
+          <InfoHint title="Valor das vendas">
+            <p>
+              Informe o total das vendas no cartão que este depósito está
+              pagando, antes da taxa. O valor está no extrato da operadora.
+            </p>
+          </InfoHint>
+        }
         label="Valor das vendas"
         value={gross}
         onChange={setGross}

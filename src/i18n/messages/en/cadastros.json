@@ -185,6 +185,8 @@
     "usableArea": "Usable area",
     "thePartOfTheSheet": "The part of the sheet the printer actually prints. Many printers leave a border of a few millimeters unprinted.",
     "theQuoteUsesThePrintable": "The quote uses the printable area to count how many pieces fit on the sheet. Leave it empty to use the whole sheet.",
+    "enterThePrintableArea": "Enter the printable area",
+    "theWholeSheetTurnOn": "The whole sheet. Turn on if the printer leaves an unprinted border.",
     "usableWidthMm": "Usable width (mm)",
     "usableHeightMm": "Usable height (mm)",
     "enterBothTheWidthAnd": "Enter both the width and the height of the usable area, or leave both empty.",

@@ -6,9 +6,6 @@ import { useSession } from 'next-auth/react'
 import { CompanyInfo } from '../components/CompanyInfo'
 import { BusinessLinesDialog } from '../components/BusinessLinesDialog'
 import { RentalContractModelsDialog } from '../components/RentalContractModelsDialog'
-import { OffsetMachinesDialog } from '../components/OffsetMachinesDialog'
-import { useQuery } from '@tanstack/react-query'
-import { getItem } from '@/actions/_cruds'
 
 // Hooks / Consts
 import { FEATURES } from '@/consts/features'
@@ -57,14 +54,6 @@ export function CompanySettingsClient() {
   const peopleTotals = useSettingPayload('employeeTotalsRoute')
   const { data: session } = useSession()
   const isAdmin = !!session?.user?.isAdmin
-  // O que a empresa faz: a offset liga as máquinas offset
-  const { data: lines } = useQuery({
-    queryKey: ['company-business-lines'],
-    queryFn: async () => {
-      const res = await getItem({ route: '/company/business-lines' })
-      return res.success ? (res.data as { worksWithOffset?: boolean }) : null
-    },
-  })
 
   const settings: CompanySettingsType[] = [
     {
@@ -115,20 +104,6 @@ export function CompanySettingsClient() {
                 description:
                   'Ligue a gráfica se a sua empresa imprime em folha, e a locação se ela aluga outdoor, painel ou estruturas. O que fica desligado não aparece nos cadastros.',
                 cta: <BusinessLinesDialog />,
-                permission: 'company_settings:company:edit',
-              },
-            ]
-          : []),
-        // As máquinas offset (OF-7): no PRO, com a Gráfica offset ligada em O
-        // que a empresa faz
-        ...(hasFeature(FEATURES.COSTS.COST_BASE) && lines?.worksWithOffset
-          ? [
-              {
-                title: 'Máquinas offset',
-                icon: IconPrinter,
-                description:
-                  'Informe o formato da folha, a pinça, as torres, o acerto e a chapa de cada impressora offset.',
-                cta: <OffsetMachinesDialog />,
                 permission: 'company_settings:company:edit',
               },
             ]

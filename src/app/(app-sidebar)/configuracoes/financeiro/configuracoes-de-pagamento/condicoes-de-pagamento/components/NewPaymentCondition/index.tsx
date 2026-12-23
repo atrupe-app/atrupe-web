@@ -284,6 +284,15 @@ export function NewPaymentCondition({
 
               <FormSwitch
                 name="acceptInstallments"
+                labelSuffix={
+                  <InfoHint title="Aceita parcelamento">
+                    <p>
+                      Ligue se esta forma de pagamento pode ser dividida em
+                      parcelas, como o cartão de crédito.
+                    </p>
+                    <p>Para dinheiro e PIX, deixe desligado.</p>
+                  </InfoHint>
+                }
                 label="Aceita parcelamento"
                 className="w-full"
                 additionalOnChange={(value) => {
@@ -296,6 +305,19 @@ export function NewPaymentCondition({
               {canManageTaxInput && (
                 <FormSelect
                   name="costType"
+                  labelSuffix={
+                    <InfoHint title="Como a taxa é cobrada">
+                      <p>
+                        Escolha como a operadora cobra: uma porcentagem da venda
+                        (cartão, link de pagamento) ou um valor fixo por parcela
+                        (boleto).
+                      </p>
+                      <p>
+                        A informação está no contrato ou no extrato da
+                        operadora.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Como a taxa é cobrada"
                   width="w-full"
                   options={[
@@ -475,6 +497,16 @@ export function NewPaymentCondition({
 
                   <FormSwitch
                     name="generateInvoice"
+                    labelSuffix={
+                      <InfoHint title="Nota fiscal automática">
+                        <p>
+                          Ligue se toda venda aprovada com esta forma de
+                          pagamento deve sair com nota fiscal, sem ninguém
+                          precisar emitir à mão.
+                        </p>
+                        <p>Escolha ao lado o tipo de nota.</p>
+                      </InfoHint>
+                    }
                     label="Gerar NF automaticamente ao aprovar"
                     className="w-full"
                   />
@@ -494,7 +526,19 @@ export function NewPaymentCondition({
                 </>
               )}
 
-              <p className="w-full font-semibold">Recebimento</p>
+              <div className="flex w-full items-center gap-1.5">
+                <p className="font-semibold">Recebimento</p>
+                <InfoHint title="Recebimento">
+                  <p>
+                    Escolha como o dinheiro chega até você: parcela por parcela,
+                    tudo antecipado pela operadora ou de uma vez só.
+                  </p>
+                  <p>
+                    Veja no contrato da operadora. Se mudar depois, é só voltar
+                    aqui.
+                  </p>
+                </InfoHint>
+              </div>
 
               <FormRadio
                 name="receivingType"

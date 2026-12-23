@@ -1,0 +1,548 @@
+'use client'
+
+// Os complementos do item no pedido (Maicol, 20/12/2026). É a lógica do
+// legado: lançou o item, ao concluir a tela abre para acrescentar o que o
+// complementa (um acabamento, um pedágio na instalação). Aparecem só os
+// complementos cadastrados no produto daquele item. Cada um entra com a
+// medida e a quantidade do item, ou com a quantidade informada aqui, pelo
+// preço tabelado dele. O valor soma no item.
+
+import { useEffect, useMemo, useState } from 'react'
+
+// UI
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Skeleton } from '@/components/ui/skeleton'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+
+// Components
+import { PermissionGate } from '@/components/common/PermissionGate'
+
+// Actions
+import {
+  getProductComplements,
+  type Complement,
+} from '@/actions/product-complements'
+import {
+  addItemLine,
+  previewItemLine,
+  removeItemLine,
+  type ItemLineInput,
+} from '@/actions/quotation-lines'
+
+// Libs
+import { formatCurrencyToBrl } from '@/lib/utils'
+
+// Third-party
+import { toast } from 'sonner'
+import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
+
+import type { QuotationItemLineView } from '@/types/sales/quotation'
+
+// Icons
+import { IconPlus } from '@tabler/icons-react'
+
+import { QUOTATION_DATA_QUERY_KEY } from './Quotation'
+
+const UNIT: Record<string, string> = {
+  UNITY: 'un',
+  AREA: 'm²',
+  LENGTH: 'm',
+  DURATION: 'h',
+  DISTANCE: 'km',
+  WEIGHT: 'kg',
+  CAPACITY: 'l',
+}
+const unitOf = (complement: Complement) => UNIT[complement.unitKind] ?? 'un'
+const measured = (complement: Complement) =>
+  complement.unitKind === 'AREA' || complement.unitKind === 'LENGTH'
+
+const toNumber = (text: string) => Number(text.trim().replace(',', '.')) || 0
+
+/** O que o produto oferece: a chave serve também ao botão do item. */
+export const useItemComplements = (productId?: string | null) =>
+  useQuery({
+    enabled: !!productId,
+    staleTime: 60_000,
+    queryKey: ['product-complements', productId],
+    queryFn: () => getProductComplements(productId as string),
+  })
+
+interface Props {
+  open: boolean
+  onClose: () => void
+  quotationId: string
+  itemId: string
+  itemName: string
+  productId: string
+  // A medida do item, em metros, e a quantidade vendida
+  measure: { quantity: number; width: number; height: number }
+  // Quantas vezes cada complemento já está no item (pelo nome da linha)
+  addedNames: string[]
+}
+
+export function ItemComplements({
+  open,
+  onClose,
+  quotationId,
+  itemId,
+  itemName,
+  productId,
+  measure,
+  addedNames,
+}: Props) {
+  const queryClient = useQueryClient()
+  const { data: complements = [], isLoading } = useItemComplements(productId)
+  const active = useMemo(
+    () => complements.filter((complement) => complement.isActive),
+    [complements],
+  )
+
+  const [picked, setPicked] = useState<string[]>([])
+  // A quantidade (ou a largura e a altura) de quem não usa a medida do item
+  const [own, setOwn] = useState<{
+    [id: string]: { quantity: string; width: string; height: string }
+  }>({})
+  const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    if (open) {
+      setPicked([])
+      setOwn({})
+    }
+  }, [open, itemId])
+
+  const ownOf = (id: string) =>
+    own[id] ?? { quantity: '1', width: '', height: '' }
+
+  const lineOf = (complement: Complement): ItemLineInput | null => {
+    const values = ownOf(complement.id)
+    if (measured(complement)) {
+      if (complement.followsItem) {
+        return { kind: 'PART', productId: complement.id, followsBase: true }
+      }
+      const width = toNumber(values.width)
+      const height =
+        complement.unitKind === 'LENGTH' ? 1 : toNumber(values.height)
+      const quantity = toNumber(values.quantity) || 1
+      if (!(width > 0) || !(height > 0)) return null
+      return {
+        kind: 'PART',
+        productId: complement.id,
+        followsBase: false,
+        measure: { quantity, width, height },
+      }
+    }
+    const quantity = complement.followsItem
+      ? measure.quantity
+      : toNumber(values.quantity)
+    if (!(quantity > 0)) return null
+    return {
+      kind: 'PART',
+      productId: complement.id,
+      followsBase: complement.followsItem || undefined,
+      measure: { quantity, width: 0, height: 0 },
+    }
+  }
+
+  // O preço de cada complemento marcado, pelo servidor
+  const chosen = active.filter((complement) => picked.includes(complement.id))
+  const previews = useQueries({
+    queries: chosen.map((complement) => {
+      const line = lineOf(complement)
+      return {
+        enabled: open && !!line,
+        queryKey: ['line-preview', quotationId, itemId, line],
+        queryFn: () =>
+          previewItemLine({ quotationId, itemId, line: line as ItemLineInput }),
+      }
+    }),
+  })
+  const priceOf = (id: string) => {
+    const index = chosen.findIndex((complement) => complement.id === id)
+    const res = index >= 0 ? previews[index]?.data : undefined
+    return res?.success ? (res.data?.price ?? null) : null
+  }
+  const errorOf = (id: string) => {
+    const index = chosen.findIndex((complement) => complement.id === id)
+    const res = index >= 0 ? previews[index]?.data : undefined
+    return res && !res.success ? res.message : null
+  }
+  const total = chosen.reduce(
+    (sum, complement) => sum + (priceOf(complement.id) ?? 0),
+    0,
+  )
+  const ready =
+    chosen.length > 0 &&
+    chosen.every((complement) => !!lineOf(complement)) &&
+    !chosen.some((complement) => errorOf(complement.id))
+
+  const add = async () => {
+    setSaving(true)
+    const names: string[] = []
+    for (const complement of chosen) {
+      const line = lineOf(complement)
+      if (!line) continue
+      const res = await addItemLine({ quotationId, itemId, line })
+      if (!res.success) {
+        toast.error(`${complement.name}: ${res.message}`)
+        break
+      }
+      names.push(complement.name)
+    }
+    setSaving(false)
+    queryClient.invalidateQueries({ queryKey: [QUOTATION_DATA_QUERY_KEY] })
+    if (!names.length) return
+    toast.success(
+      names.length === 1
+        ? `${names[0]} acrescentado a ${itemName}`
+        : `${names.length} complementos acrescentados a ${itemName}`,
+    )
+    onClose()
+  }
+
+  // O produto sem complemento não abre a tela
+  useEffect(() => {
+    if (open && !isLoading && active.length === 0) onClose()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, isLoading, active.length])
+
+  const setOwnField = (
+    id: string,
+    field: 'quantity' | 'width' | 'height',
+    value: string,
+  ) =>
+    setOwn((current) => ({
+      ...current,
+      [id]: { ...ownOf(id), [field]: value },
+    }))
+
+  return (
+    <Dialog
+      open={open && (isLoading || active.length > 0)}
+      onOpenChange={(next) => !next && onClose()}
+    >
+      <DialogContent className="sm:max-w-[680px]">
+        <DialogHeader>
+          <DialogTitle>Complementos</DialogTitle>
+          <DialogDescription>
+            {`Marque o que acrescentar a ${itemName}. O valor soma no item.`}
+          </DialogDescription>
+        </DialogHeader>
+        <DialogBody className="space-y-2">
+          {isLoading ? (
+            <Skeleton className="h-24 w-full" />
+          ) : (
+            active.map((complement) => {
+              const on = picked.includes(complement.id)
+              const count = addedNames.filter(
+                (name) => name === complement.name,
+              ).length
+              const price = priceOf(complement.id)
+              const error = errorOf(complement.id)
+              const values = ownOf(complement.id)
+              return (
+                <div
+                  key={complement.id}
+                  className={
+                    on
+                      ? 'rounded-lg border border-brand-300 bg-brand-50 px-4 py-3'
+                      : 'rounded-lg border border-gray-200 px-4 py-3'
+                  }
+                >
+                  <label className="flex cursor-pointer items-center gap-3">
+                    <Checkbox
+                      checked={on}
+                      onCheckedChange={(next) =>
+                        setPicked((current) =>
+                          next
+                            ? [...current, complement.id]
+                            : current.filter((id) => id !== complement.id),
+                        )
+                      }
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium text-gray-900">
+                        {complement.name}
+                      </span>
+                      <span className="block text-xs text-gray">
+                        {complement.followsItem
+                          ? measured(complement)
+                            ? 'Na medida do item'
+                            : `Na quantidade do item: ${String(measure.quantity).replace('.', ',')} ${unitOf(complement)}`
+                          : 'Quantidade informada aqui'}
+                        {count > 0
+                          ? count === 1
+                            ? ' · já acrescentado uma vez'
+                            : ` · já acrescentado ${count} vezes`
+                          : ''}
+                      </span>
+                    </span>
+                    <PermissionGate permissions={['values:values:view']}>
+                      <span className="text-sm font-medium text-gray-800">
+                        {on && price !== null
+                          ? formatCurrencyToBrl(price)
+                          : complement.unitPrice === null
+                            ? ''
+                            : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitOf(complement)}`}
+                      </span>
+                    </PermissionGate>
+                  </label>
+                  {on && !complement.followsItem && (
+                    <div className="mt-3 flex flex-wrap items-end gap-3 pl-7">
+                      <div className="flex w-[120px] flex-col gap-1.5">
+                        <label
+                          htmlFor={`complement-qty-${complement.id}`}
+                          className="text-sm font-medium text-gray-700"
+                        >
+                          {measured(complement)
+                            ? 'Quantidade'
+                            : `Quantidade (${unitOf(complement)})`}
+                        </label>
+                        <Input
+                          id={`complement-qty-${complement.id}`}
+                          inputMode="decimal"
+                          value={values.quantity}
+                          onChange={(event) =>
+                            setOwnField(
+                              complement.id,
+                              'quantity',
+                              event.target.value,
+                            )
+                          }
+                        />
+                      </div>
+                      {measured(complement) && (
+                        <div className="flex w-[130px] flex-col gap-1.5">
+                          <label
+                            htmlFor={`complement-w-${complement.id}`}
+                            className="text-sm font-medium text-gray-700"
+                          >
+                            {complement.unitKind === 'LENGTH'
+                              ? 'Comprimento (m)'
+                              : 'Largura (m)'}
+                          </label>
+                          <Input
+                            id={`complement-w-${complement.id}`}
+                            inputMode="decimal"
+                            value={values.width}
+                            onChange={(event) =>
+                              setOwnField(
+                                complement.id,
+                                'width',
+                                event.target.value,
+                              )
+                            }
+                          />
+                        </div>
+                      )}
+                      {complement.unitKind === 'AREA' && (
+                        <div className="flex w-[130px] flex-col gap-1.5">
+                          <label
+                            htmlFor={`complement-h-${complement.id}`}
+                            className="text-sm font-medium text-gray-700"
+                          >
+                            Altura (m)
+                          </label>
+                          <Input
+                            id={`complement-h-${complement.id}`}
+                            inputMode="decimal"
+                            value={values.height}
+                            onChange={(event) =>
+                              setOwnField(
+                                complement.id,
+                                'height',
+                                event.target.value,
+                              )
+                            }
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {on && error && (
+                    <p className="mt-2 pl-7 text-sm text-error-700">{error}</p>
+                  )}
+                </div>
+              )
+            })
+          )}
+        </DialogBody>
+        <DialogFooter className="items-center sm:justify-between">
+          <PermissionGate
+            permissions={['values:values:view']}
+            fallback={<span />}
+          >
+            <p className="text-sm text-gray-700">
+              {chosen.length > 0
+                ? `Complementos marcados: ${formatCurrencyToBrl(total)}`
+                : ''}
+            </p>
+          </PermissionGate>
+          <div className="flex gap-2">
+            <Button type="button" variant="outline" onClick={onClose}>
+              {chosen.length ? 'Cancelar' : 'Agora não'}
+            </Button>
+            <Button
+              type="button"
+              LeftIcon={IconPlus}
+              disabled={!ready}
+              isLoading={saving}
+              onClick={add}
+            >
+              Acrescentar ao item
+            </Button>
+          </div>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+const toText = (value: number) => String(value).replace('.', ',')
+
+/**
+ * A quantidade (ou a medida) de um complemento já lançado no item. Só o
+ * complemento de quantidade informada: o que acompanha o item muda com ele.
+ * O novo entra antes de o antigo sair: se o novo for recusado, nada muda.
+ */
+export function ComplementLineEdit({
+  line,
+  onClose,
+  quotationId,
+  itemId,
+  productId,
+}: {
+  line: QuotationItemLineView | null
+  onClose: () => void
+  quotationId: string
+  itemId: string
+  productId: string
+}) {
+  const queryClient = useQueryClient()
+  const { data: complements = [] } = useItemComplements(productId)
+  const complement = complements.find((row) => row.id === line?.productId)
+  const [values, setValues] = useState({ quantity: '1', width: '', height: '' })
+  const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    if (!line) return
+    setValues({
+      quantity: toText(line.measure?.quantity ?? 1),
+      width: line.measure?.width ? toText(line.measure.width / 1000) : '',
+      height: line.measure?.height ? toText(line.measure.height / 1000) : '',
+    })
+  }, [line])
+
+  const area = complement?.unitKind === 'AREA'
+  const length = complement?.unitKind === 'LENGTH'
+  const quantity = toNumber(values.quantity)
+  const width = area || length ? toNumber(values.width) : 0
+  const height = area ? toNumber(values.height) : length ? 1 : 0
+  const valid =
+    !!complement &&
+    quantity > 0 &&
+    (!(area || length) || (width > 0 && height > 0))
+
+  const save = async () => {
+    if (!line || !complement || !valid) return
+    setSaving(true)
+    const added = await addItemLine({
+      quotationId,
+      itemId,
+      line: {
+        kind: 'PART',
+        productId: complement.id,
+        followsBase: area || length ? false : undefined,
+        measure: { quantity, width, height },
+      },
+    })
+    if (!added.success) {
+      setSaving(false)
+      toast.error(added.message)
+      return
+    }
+    const removed = await removeItemLine({
+      quotationId,
+      itemId,
+      lineId: line.id,
+    })
+    setSaving(false)
+    queryClient.invalidateQueries({ queryKey: [QUOTATION_DATA_QUERY_KEY] })
+    if (!removed.success) {
+      toast.error(
+        `${line.name} ficou duas vezes no item. Retire a linha antiga.`,
+      )
+    } else {
+      toast.success(`${line.name} atualizado`)
+    }
+    onClose()
+  }
+
+  const field = (key: 'quantity' | 'width' | 'height', label: string) => (
+    <div className="flex w-[140px] flex-col gap-1.5">
+      <label
+        htmlFor={`complement-edit-${key}`}
+        className="text-sm font-medium text-gray-700"
+      >
+        {label}
+      </label>
+      <Input
+        id={`complement-edit-${key}`}
+        inputMode="decimal"
+        value={values[key]}
+        onChange={(event) =>
+          setValues((current) => ({ ...current, [key]: event.target.value }))
+        }
+      />
+    </div>
+  )
+
+  return (
+    <Dialog open={!!line} onOpenChange={(next) => !next && onClose()}>
+      <DialogContent className="sm:max-w-[520px]">
+        <DialogHeader>
+          <DialogTitle>{line?.name ?? 'Complemento'}</DialogTitle>
+          <DialogDescription>
+            Altere a quantidade deste complemento. O valor do item é refeito.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogBody>
+          <div className="flex flex-wrap items-end gap-3">
+            {field(
+              'quantity',
+              area || length || !complement
+                ? 'Quantidade'
+                : `Quantidade (${unitOf(complement)})`,
+            )}
+            {(area || length) &&
+              field('width', length ? 'Comprimento (m)' : 'Largura (m)')}
+            {area && field('height', 'Altura (m)')}
+          </div>
+        </DialogBody>
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>
+            Cancelar
+          </Button>
+          <Button
+            type="button"
+            disabled={!valid}
+            isLoading={saving}
+            onClick={save}
+          >
+            Salvar
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}

@@ -102,6 +102,10 @@ export function ProductRentalSettings({
   const [days, setDays] = useState('')
   const [single, setSingle] = useState(false)
   const [spot, setSpot] = useState<RentalSpot>(EMPTY_SPOT)
+  // Os dados do ponto só aparecem para quem diz que o produto é um ponto
+  // fixo (Maicol, 21/12/2026): no box truss e no que não tem endereço, os
+  // campos confundiam. O produto que já tem algum dado abre ligado
+  const [hasSpot, setHasSpot] = useState(false)
   const [variationDays, setVariationDays] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
 
@@ -117,6 +121,15 @@ export function ProductRentalSettings({
     setDays(settings.days === null ? '' : String(settings.days))
     setSingle(settings.single)
     setSpot(settings.spot ?? EMPTY_SPOT)
+    setHasSpot(
+      !!settings.spot &&
+        !!(
+          settings.spot.address ||
+          settings.spot.face ||
+          settings.spot.artSize ||
+          settings.spot.lit
+        ),
+    )
     setVariationDays(
       Object.fromEntries(
         settings.variations.map((variation) => [
@@ -264,70 +277,82 @@ export function ProductRentalSettings({
       </div>
 
       <div className="space-y-3">
-        <div>
-          <p className="text-sm font-medium">Dados do ponto</p>
-          <p className="text-xs text-gray">
-            Opcional. Entram na proposta e no contrato.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <div className="flex flex-col gap-1.5 md:col-span-2">
-            <label htmlFor="rental-address" className="text-sm font-medium">
-              Endereço do ponto
+        <div className="flex items-start gap-3">
+          <Switch
+            id="rental-has-spot"
+            className="mt-0.5"
+            checked={hasSpot}
+            onCheckedChange={(checked) => {
+              setHasSpot(checked)
+              // Desligado, o produto fica sem dados do ponto
+              if (!checked) setSpot(EMPTY_SPOT)
+            }}
+          />
+          <div>
+            <label htmlFor="rental-has-spot" className="text-sm font-medium">
+              É um ponto fixo: outdoor, painel ou placa
             </label>
-            <Input
-              id="rental-address"
-              maxLength={300}
-              value={spot.address}
-              onChange={(event) =>
-                setSpot({ ...spot, address: event.target.value })
-              }
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="rental-face" className="text-sm font-medium">
-              Face e sentido
-            </label>
-            <Input
-              id="rental-face"
-              maxLength={200}
-              value={spot.face}
-              onChange={(event) =>
-                setSpot({ ...spot, face: event.target.value })
-              }
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="rental-art" className="text-sm font-medium">
-              Medida da arte
-            </label>
-            <Input
-              id="rental-art"
-              maxLength={200}
-              value={spot.artSize}
-              onChange={(event) =>
-                setSpot({ ...spot, artSize: event.target.value })
-              }
-            />
-          </div>
-          <div className="flex items-center gap-3">
-            <Switch
-              id="rental-lit"
-              checked={spot.lit}
-              onCheckedChange={(lit) => setSpot({ ...spot, lit })}
-            />
-            <label htmlFor="rental-lit" className="text-sm font-medium">
-              Iluminado
-            </label>
+            <p className="text-xs text-gray">
+              Ligue para informar o endereço, a face, a medida da arte e se é
+              iluminado. Entram na proposta e no contrato.
+            </p>
           </div>
         </div>
+        {hasSpot && (
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="flex flex-col gap-1.5 md:col-span-2">
+              <label htmlFor="rental-address" className="text-sm font-medium">
+                Endereço do ponto
+              </label>
+              <Input
+                id="rental-address"
+                maxLength={300}
+                value={spot.address}
+                onChange={(event) =>
+                  setSpot({ ...spot, address: event.target.value })
+                }
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="rental-face" className="text-sm font-medium">
+                Face e sentido
+              </label>
+              <Input
+                id="rental-face"
+                maxLength={200}
+                value={spot.face}
+                onChange={(event) =>
+                  setSpot({ ...spot, face: event.target.value })
+                }
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="rental-art" className="text-sm font-medium">
+                Medida da arte
+              </label>
+              <Input
+                id="rental-art"
+                maxLength={200}
+                value={spot.artSize}
+                onChange={(event) =>
+                  setSpot({ ...spot, artSize: event.target.value })
+                }
+              />
+            </div>
+            <div className="flex items-center gap-3">
+              <Switch
+                id="rental-lit"
+                checked={spot.lit}
+                onCheckedChange={(lit) => setSpot({ ...spot, lit })}
+              />
+              <label htmlFor="rental-lit" className="text-sm font-medium">
+                Iluminado
+              </label>
+            </div>
+          </div>
+        )}
       </div>
 
-      {!productId && (
-        <p className="text-xs text-gray">
-          A locação é gravada junto com o produto.
-        </p>
-      )}
       {productId && (
         <PermissionGate permissions={EDIT}>
           <div className="flex justify-end">

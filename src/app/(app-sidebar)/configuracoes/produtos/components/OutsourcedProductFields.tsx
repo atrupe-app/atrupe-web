@@ -8,13 +8,10 @@
 // 18/11/2026 o bloco abre pela estrutura Terceirizado (EP-1), sem a chave.
 
 import { InfoHint } from '@/components/common/InfoHint'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { useQuery } from '@tanstack/react-query'
-import { IconX } from '@tabler/icons-react'
 
-import { Badge } from '@/components/ui/badge'
-import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import { FormBrlInput } from '@/components/common/form/FormBrlInput'
 import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
@@ -34,7 +31,10 @@ const UNIT_NAME: Record<string, string> = {
   DURATION: 'hora',
 }
 
-type Pick = { value?: string; label?: string } | null | undefined
+type Picked = { value: string; label?: string }[] | null | undefined
+
+const idsOf = (list: { id?: string; value?: string }[]) =>
+  list.map((item) => item.id ?? item.value).join(',')
 
 export function OutsourcedProductFields() {
   const form = useFormContext<NewProductsFormType>()
@@ -42,21 +42,41 @@ export function OutsourcedProductFields() {
   const suppliers = watch('suppliers') || []
   const cost = watch('outsourcedCost') || 0
   const unitKind = watch('items.0.unitKind') || 'UNITY'
-  const pick = watch('supplierPick') as Pick
+  const picked = (watch('supplierPick') as Picked) || []
 
-  // O fornecedor escolhido entra na lista e a busca volta vazia
+  // Os fornecedores ficam dentro da caixa, como o cliente no orçamento
+  // (Maicol, 21/12/2026). A caixa trabalha com opções e o produto guarda
+  // { id, name }: um acompanha o outro
+  const savedIds = idsOf(suppliers)
+  const pickedIds = idsOf(picked)
+  // Mudou o produto (carregado, trocado por fora): ele enche a caixa. Mudou
+  // só a caixa: ela vai para o produto
+  const last = useRef<{ saved: string | null; picked: string | null }>({
+    saved: null,
+    picked: null,
+  })
   useEffect(() => {
-    if (!pick?.value) return
-    if (!suppliers.some((supplier) => supplier.id === pick.value)) {
+    const savedChanged = savedIds !== last.current.saved
+    const pickedChanged = pickedIds !== last.current.picked
+    last.current = { saved: savedIds, picked: pickedIds }
+    if (savedIds === pickedIds) return
+    if (savedChanged || !pickedChanged) {
       setValue(
-        'suppliers',
-        [...suppliers, { id: pick.value, name: pick.label || '' }],
-        { shouldDirty: true },
+        'supplierPick',
+        suppliers.map((supplier) => ({
+          value: supplier.id,
+          label: supplier.name,
+        })),
       )
+      return
     }
-    setValue('supplierPick', null)
+    setValue(
+      'suppliers',
+      picked.map((option) => ({ id: option.value, name: option.label || '' })),
+      { shouldDirty: true },
+    )
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pick?.value])
+  }, [savedIds, pickedIds])
 
   // O acréscimo da empresa, para sugerir o preço (quem não configura
   // vendas não vê a sugestão)
@@ -102,38 +122,19 @@ export function OutsourcedProductFields() {
           <SupplierSelector
             name="supplierPick"
             label="Fornecedor"
+            requiredMark
+            isMulti
             width="flex-[1_0_280px]"
           />
           <FormBrlInput<NewProductsFormType>
             name="outsourcedCost"
             label={`Custo do fornecedor por ${unit}`}
+            requiredMark
             startAdornment={<>R$</>}
             width="flex-[1_0_200px]"
           />
         </div>
-        {suppliers.length ? (
-          <div className="flex flex-wrap gap-2">
-            {suppliers.map((supplier) => (
-              <Badge key={supplier.id} variant="neutralLight">
-                {supplier.name}
-                <button
-                  type="button"
-                  aria-label={`Retirar ${supplier.name}`}
-                  className="ml-1 inline-flex"
-                  onClick={() =>
-                    setValue(
-                      'suppliers',
-                      suppliers.filter((item) => item.id !== supplier.id),
-                      { shouldDirty: true },
-                    )
-                  }
-                >
-                  <Icon icon={IconX} size="sm" />
-                </button>
-              </Badge>
-            ))}
-          </div>
-        ) : (
+        {!suppliers.length && (
           <p className="text-xs text-error">
             Escolha pelo menos um fornecedor.
           </p>

@@ -53,6 +53,7 @@ import { updateItemNew } from '@/actions/_cruds'
 // Hooks
 import { useBankAccount } from '@/hooks/queries/useBankAccount'
 import { useBankFilterCondition } from '@/hooks/queries/useBankFilterCondition'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props {
   open: boolean
@@ -258,6 +259,14 @@ export function CompensateDialog({
               />
               <FormDatePickerInput
                 name="compensateDate"
+                labelSuffix={
+                  <InfoHint title="Data da compensação">
+                    <p>
+                      Informe o dia em que o dinheiro caiu de verdade na conta,
+                      como aparece no extrato.
+                    </p>
+                  </InfoHint>
+                }
                 label="Data da compensação"
                 width="flex-[1_0_150px]"
               />
@@ -302,6 +311,14 @@ export function CompensateDialog({
                 <FormBrlInput
                   name="deposited"
                   placeholder="0,00"
+                  labelSuffix={
+                    <InfoHint title="Valor que caiu na conta">
+                      <p>
+                        Informe o valor que aparece no extrato do banco, já sem
+                        a taxa da operadora.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Valor que caiu na conta"
                   startAdornment={<>R$</>}
                   width="flex-[1_0_250px]"

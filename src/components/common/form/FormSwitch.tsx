@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react'
 // UI component Imports
+import { RequiredMark } from '@/components/ui/label'
 import {
   FormItem,
   FormField,
@@ -20,6 +22,8 @@ import type { Path, FieldValues } from 'react-hook-form'
 interface Props<T extends FieldValues> {
   name: Path<T>
   label: string
+  labelSuffix?: ReactNode
+  requiredMark?: boolean
   className?: string
   checked?: boolean
   additionalOnChange?: (value: boolean) => void
@@ -28,6 +32,8 @@ interface Props<T extends FieldValues> {
 export function FormSwitch<T extends FieldValues>({
   name,
   label,
+  labelSuffix,
+  requiredMark,
   className,
   additionalOnChange,
 }: Props<T>) {
@@ -49,7 +55,15 @@ export function FormSwitch<T extends FieldValues>({
                 }}
               />
             </FormControl>
-            <FormLabel>{label}</FormLabel>
+            <FormLabel>
+              {label}
+              {requiredMark ? <RequiredMark /> : null}
+              {labelSuffix ? (
+                <span className="ml-1 inline-flex align-middle">
+                  {labelSuffix}
+                </span>
+              ) : null}
+            </FormLabel>
           </div>
           <FormMessage />
         </FormItem>

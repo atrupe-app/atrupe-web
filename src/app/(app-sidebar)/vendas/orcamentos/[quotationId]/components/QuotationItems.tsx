@@ -3,7 +3,7 @@ import { errorReason } from '@/lib/error-reason'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { PriceExplanationLink } from './PriceExplanationLink'
 import { SheetCountBadges } from '@/components/common/SheetCountBadges'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 
 // UI
@@ -46,6 +46,7 @@ import {
   IconSearch,
   IconCopy,
   IconCurrencyReal,
+  IconLayoutGridAdd,
   IconChevronRight,
   IconPhoto,
   IconTrash,
@@ -58,7 +59,11 @@ import {
 import { ICON_SIZE } from '@/components/ui/icon'
 
 // Type
-import { QuotationType, QuotationItemType } from '@/types/sales/quotation'
+import type {
+  QuotationType,
+  QuotationItemType,
+  QuotationItemLineView,
+} from '@/types/sales/quotation'
 
 // Third-party
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -79,6 +84,11 @@ import {
 import { createItem, deleteItemNew } from '@/actions/_cruds'
 import { removeItemLine } from '@/actions/quotation-lines'
 import { AddToItem } from './AddToItem'
+import {
+  ComplementLineEdit,
+  ItemComplements,
+  useItemComplements,
+} from './ItemComplements'
 import { SectorAddBar, type AddPick } from './SectorAddBar'
 import { QuotationOutsourcedModal } from '../../components/QuotationItems/QuotationOutsourcedModal'
 import { ItemStageLines } from './ItemStageLines'
@@ -111,12 +121,54 @@ interface Props {
   data: QuotationType
 }
 
+// A medida do item, em metros, e a quantidade vendida: no produto de uma
+// linha a quantidade fica na linha (500 cartões), e o item vale 1
+const itemMeasure = (item: QuotationItemType) => {
+  const parts = item.product?.compositions || []
+  const single = parts.length === 1 ? parts[0] : null
+  return {
+    quantity: !parts[0]?.quantity
+      ? item.product?.quantity || 1
+      : parts.length > 1
+        ? parts[0].quantity * (item.product?.quantity || 1)
+        : parts[0].quantity,
+    width: single?.width ? single.width / 1000 : 1,
+    height: single?.height ? single.height / 1000 : 1,
+  }
+}
+
+// O botão só aparece no item cujo produto tem complemento cadastrado
+function ItemComplementsButton({
+  productId,
+  disabled,
+  onClick,
+}: {
+  productId?: string | null
+  disabled?: boolean
+  onClick: () => void
+}) {
+  const { data = [] } = useItemComplements(productId)
+  if (!data.some((complement) => complement.isActive)) return null
+  return (
+    <Button
+      type="button"
+      size="sm"
+      variant="neutralOutline"
+      LeftIcon={IconPlus}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      Complementos
+    </Button>
+  )
+}
+
 export function QuotationItems({ data }: Props) {
   const [openDialog, setOpenDialog] = useState('')
   const [rowData, setRowData] = useState<QuotationItemType>()
   const [accordionValue, setAccordionValue] = useState<string[]>()
 
-  const { openChangeModal, modalType } = useQuotation()
+  const { openChangeModal, openAddInto, modalType } = useQuotation()
   // O "Por que este preço?" é do plano com a Base de custos (IA-4)
   const { hasFeature } = usePlanFeatures()
 
@@ -231,6 +283,12 @@ export function QuotationItems({ data }: Props) {
     itemId: string
     pick: AddPick
   } | null>(null)
+  // O complemento lançado cuja quantidade está sendo alterada
+  const [editingLine, setEditingLine] = useState<{
+    itemId: string
+    productId: string
+    line: QuotationItemLineView
+  } | null>(null)
   const removeLine = (item: QuotationItemType, lineId: string, name: string) =>
     alertDialog.open({
       title: `Retirar ${name}?`,
@@ -314,6 +372,51 @@ export function QuotationItems({ data }: Props) {
       item.origin !== 'COMPOSED' &&
       item.origin !== 'OUTSOURCED',
   )
+
+  // Os complementos do item (Maicol, 20/12/2026): ao concluir o item, a tela
+  // abre sozinha quando o produto dele tem complemento. A janela do item
+  // avisa qual produto acabou de entrar; o item novo é o que não estava aqui
+  const [complementsOf, setComplementsOf] = useState<string | null>(null)
+  const [awaiting, setAwaiting] = useState<{
+    productId: string
+    before: string[]
+  } | null>(null)
+  const itemIds = useRef<string[]>([])
+  itemIds.current = (data?.quotationItems ?? []).map((item) => item.id)
+  // O "Terceirizado" da janela, com item de destino, abre o terceirizado
+  // avulso dentro do item
+  useEffect(() => {
+    const onLoose = (event: Event) => {
+      const itemId = (event as CustomEvent<{ itemId?: string }>).detail?.itemId
+      if (itemId) setAddingTo({ itemId, pick: { mode: 'loose' } })
+    }
+    window.addEventListener('atrupe:add-loose-into', onLoose)
+    return () => window.removeEventListener('atrupe:add-loose-into', onLoose)
+  }, [])
+  useEffect(() => {
+    const onAdded = (event: Event) => {
+      const productId = (event as CustomEvent<{ productId?: string }>).detail
+        ?.productId
+      if (productId) setAwaiting({ productId, before: itemIds.current })
+    }
+    window.addEventListener('atrupe:item-added', onAdded)
+    return () => window.removeEventListener('atrupe:item-added', onAdded)
+  }, [])
+  useEffect(() => {
+    if (!awaiting) return
+    const fresh = (data?.quotationItems ?? []).find(
+      (item) =>
+        !awaiting.before.includes(item.id) &&
+        item.product?.originalProductId === awaiting.productId,
+    )
+    if (!fresh) return
+    setAwaiting(null)
+    setComplementsOf(fresh.id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data?.quotationItems, awaiting])
+  const complementsItem = complementsOf
+    ? (data?.quotationItems ?? []).find((item) => item.id === complementsOf)
+    : undefined
 
   return (
     <>
@@ -540,6 +643,32 @@ export function QuotationItems({ data }: Props) {
                         <TableCell className="py-4">
                           <div className="flex justify-end gap-1">
                             <TooltipProvider>
+                              {/* Acrescentar outro produto ou serviço dentro
+                                  do item, à vista na linha (Maicol,
+                                  21/12/2026, "por enquanto"): a mesma janela
+                                  do "Adicionar item", só que o escolhido
+                                  entra neste item. Em todos os planos,
+                                  o START inclusive (Maicol, 21/12/2026) */}
+                              <PermissionGate
+                                permissions={['sale:quotation:edit']}
+                              >
+                                <ActionButton
+                                  Icon={IconLayoutGridAdd}
+                                  tooltip="Adicionar produto ou serviço dentro deste item"
+                                  onClick={() => {
+                                    setAccordionValue((current = []) =>
+                                      current.includes(key)
+                                        ? current
+                                        : [...current, key],
+                                    )
+                                    openAddInto({
+                                      id: item.id,
+                                      name: item.description,
+                                    })
+                                  }}
+                                  disabled={actionDisabled('edit', status)}
+                                />
+                              </PermissionGate>
                               <PermissionGate
                                 permissions={['sale:quotation:edit']}
                               >
@@ -646,9 +775,11 @@ export function QuotationItems({ data }: Props) {
                                     >
                                       {line.kind === 'LOOSE'
                                         ? 'Terceirizado'
-                                        : line.kind === 'PART'
-                                          ? 'Item pronto'
-                                          : line.sector || 'Processo'}
+                                        : line.product?.isComplement
+                                          ? 'Complemento'
+                                          : line.kind === 'PART'
+                                            ? 'Item pronto'
+                                            : line.sector || 'Processo'}
                                     </Badge>
                                     <span className="font-medium text-gray-800">
                                       {line.name}
@@ -688,6 +819,33 @@ export function QuotationItems({ data }: Props) {
                                       permissions={['sale:quotation:edit']}
                                     >
                                       <TooltipProvider>
+                                        {/* A quantidade do complemento que
+                                            não acompanha o item se altera
+                                            aqui (20/12/2026) */}
+                                        {line.product?.isComplement &&
+                                          line.followsBase !== true &&
+                                          item.product?.originalProductId && (
+                                            <ActionButton
+                                              Icon={IconPencil}
+                                              variant="ghost"
+                                              size="iconSm"
+                                              tooltip={`Alterar a quantidade de ${line.name}`}
+                                              onClick={() =>
+                                                setEditingLine({
+                                                  itemId: item.id,
+                                                  productId: String(
+                                                    item.product
+                                                      .originalProductId,
+                                                  ),
+                                                  line,
+                                                })
+                                              }
+                                              disabled={actionDisabled(
+                                                'edit',
+                                                status,
+                                              )}
+                                            />
+                                          )}
                                         <ActionButton
                                           Icon={IconTrash}
                                           variant="errorGhost"
@@ -851,6 +1009,15 @@ export function QuotationItems({ data }: Props) {
                               </FeatureGate>
 
                               <div className="flex flex-wrap gap-2">
+                                <PermissionGate
+                                  permissions={['sale:quotation:edit']}
+                                >
+                                  <ItemComplementsButton
+                                    productId={item.product?.originalProductId}
+                                    disabled={actionDisabled('edit', status)}
+                                    onClick={() => setComplementsOf(item.id)}
+                                  />
+                                </PermissionGate>
                                 <PermissionGate
                                   permissions={['sale:quotation:edit']}
                                 >
@@ -1099,6 +1266,7 @@ export function QuotationItems({ data }: Props) {
               <FeaturedIcon
                 tone={actionDisabled('addItem', status) ? 'neutral' : 'brand'}
                 Icon={IconPlus}
+                size="lg"
               />
               <p className="text-sm text-gray-600 font-medium">
                 Adicionar item
@@ -1119,6 +1287,27 @@ export function QuotationItems({ data }: Props) {
           setMaterialTarget(null)
         }}
       />
+      {complementsItem?.product?.originalProductId && (
+        <ItemComplements
+          open
+          onClose={() => setComplementsOf(null)}
+          quotationId={String(data?.id)}
+          itemId={complementsItem.id}
+          itemName={complementsItem.description}
+          productId={complementsItem.product.originalProductId}
+          measure={itemMeasure(complementsItem)}
+          addedNames={linesOf(complementsItem).map((line) => line.name)}
+        />
+      )}
+      {editingLine && (
+        <ComplementLineEdit
+          line={editingLine.line}
+          onClose={() => setEditingLine(null)}
+          quotationId={String(data?.id)}
+          itemId={editingLine.itemId}
+          productId={editingLine.productId}
+        />
+      )}
       <QuotationProdDetailModal open={modalType === 'productDetail'} />
       <QuotationProdDetailModal
         open={modalType === 'productDetailEdit'}

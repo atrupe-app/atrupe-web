@@ -1,6 +1,7 @@
 'use client'
 
 // React / Next
+import { SaleAccountHint } from '../AssetHints'
 import { useState } from 'react'
 
 // UI
@@ -227,6 +228,7 @@ export function SellAssetModal({ asset, open, onOpenChange }: Props) {
               <SelectBasic
                 name="account"
                 label="Conta do plano de contas"
+                labelSuffix={<SaleAccountHint />}
                 value={financialNatureId}
                 onChange={setAccount}
                 options={accounts}
@@ -235,7 +237,7 @@ export function SellAssetModal({ asset, open, onOpenChange }: Props) {
 
               <SelectBasic
                 name="bank-account"
-                label="Conta bancária (opcional)"
+                label="Conta bancária"
                 value={bankAccountId}
                 onChange={setBankAccountId}
                 options={banks}

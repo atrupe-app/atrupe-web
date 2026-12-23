@@ -409,6 +409,7 @@ export function UnitCostInput({
             virava 100 px de altura e abria um vão abaixo dos preços */}
         <FormBrlInput
           width="w-full"
+          showFraction
           name={`items.${index}.visualUnitCost`}
           placeholder={placeholder}
           className={className}
