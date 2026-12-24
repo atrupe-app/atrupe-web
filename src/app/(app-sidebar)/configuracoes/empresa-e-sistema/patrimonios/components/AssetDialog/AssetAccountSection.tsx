@@ -11,15 +11,14 @@ import { useState } from 'react'
 
 import { Skeleton } from '@/components/ui/skeleton'
 import { EditPriceModal } from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
-import { PricingTable } from '@/app/(app-sidebar)/precificacao/components/PricingTable'
+import { PermissionGate } from '@/components/common/PermissionGate'
 
 import { getPricingItemsByIds } from '@/actions/pricing'
-import { formatMoney } from '@/lib/utils'
+import { cn, formatMoney } from '@/lib/utils'
 
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import type { AssetRecord } from '../../types'
-import type { PricingItem } from '@/app/(app-sidebar)/precificacao/types'
 
 const sumOf = (asset: AssetRecord, nature: string) =>
   asset.costs
@@ -33,7 +32,7 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
   const setupVariable = sumOf(asset, 'SETUP_VARIABLE')
   const month = (depreciation ?? 0) + fixed + machineVariable + setupVariable
   const queryClient = useQueryClient()
-  const [pricing, setPricing] = useState<PricingItem>()
+  const [pickedId, setPickedId] = useState<string>()
   const grouped = !!asset.groupId
 
   const setupIds = asset.setups.map((setup) => `setup:${setup.id}`)
@@ -49,6 +48,14 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
       return res.success ? res.data : []
     },
   })
+
+  const current = items.find((item) => item.id === pickedId) ?? items[0]
+  const refresh = () => {
+    queryClient.invalidateQueries({ queryKey: ['asset-pricing'] })
+    queryClient.invalidateQueries({ queryKey: ['asset', asset.id] })
+    queryClient.invalidateQueries({ queryKey: ['assets'] })
+    queryClient.invalidateQueries({ queryKey: ['pricing-items'] })
+  }
 
   const rows: [string, number | null][] = [
     ['Depreciação', depreciation],
@@ -79,43 +86,76 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
         </dl>
       </div>
       <div>
-        <p className="mb-2 text-sm font-medium text-gray-800">
-          Tabela de precificação
-        </p>
+        <p className="mb-2 text-sm font-medium text-gray-800">Precificação</p>
         {isLoading ? (
-          <Skeleton className="h-16 w-full" />
-        ) : items.length === 0 ? (
+          <Skeleton className="h-40 w-full" />
+        ) : !current ? (
           <p className="text-sm text-gray">
             {asset.setups.length === 0
               ? 'Este patrimônio ainda não tem configuração produtiva. O custo por unidade e o preço aparecem depois de cadastrar a primeira.'
               : 'Ainda não há custo calculado para precificar este patrimônio.'}
           </p>
         ) : (
-          // A tabela padrão de precificação, a mesma da tela Precificação
-          <div className="overflow-x-auto rounded-lg border border-gray-200">
-            <PricingTable group="machines" items={items} onPrice={setPricing} />
+          <div className="space-y-3">
+            {/* Uma configuração por vez: o quadro é o mesmo "Editar
+                precificação" da tela Precificação, desenhado aqui dentro */}
+            {items.length > 1 && (
+              <div
+                role="tablist"
+                aria-label="Configuração a precificar"
+                className="flex flex-wrap gap-2"
+              >
+                {items.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={item.id === current.id}
+                    onClick={() => setPickedId(item.id)}
+                    className={cn(
+                      'rounded-md border px-3 py-1 text-sm',
+                      item.id === current.id
+                        ? 'border-brand-500 bg-brand-50 text-brand-700'
+                        : 'border-gray-200 text-gray-700 hover:border-gray-300',
+                    )}
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+            )}
+            <PermissionGate
+              permissions={['cost:pricing:edit']}
+              fallback={
+                <p className="text-sm text-gray">
+                  {current.price === null
+                    ? 'Sem preço.'
+                    : `Preço praticado: ${formatMoney(current.price)} por ${current.unit}.`}
+                </p>
+              }
+            >
+              <EditPriceModal
+                inline
+                open
+                key={current.id}
+                group="machines"
+                item={current}
+                initialVolume={
+                  asset.setups.find(
+                    (setup) => `setup:${setup.id}` === current.id,
+                  )?.monthlyProductivity
+                }
+                onOpenChange={refresh}
+              />
+            </PermissionGate>
+            <p className="text-sm text-gray">
+              {grouped
+                ? 'Este bem está num grupo de bens equivalentes: o preço é o do grupo, e vale para todos os bens dele. É o mesmo da Precificação.'
+                : 'O preço é o mesmo da Precificação: alterado aqui, muda lá também.'}
+            </p>
           </div>
         )}
-        {items.length > 0 && (
-          <p className="mt-2 text-sm text-gray">
-            {grouped
-              ? 'Este bem está num grupo de bens equivalentes: o preço é o do grupo, e vale para todos os bens dele. É o mesmo da Precificação.'
-              : 'O preço é o mesmo da Precificação: alterado aqui, muda lá também.'}
-          </p>
-        )}
       </div>
-      <EditPriceModal
-        group="machines"
-        item={pricing}
-        open={!!pricing}
-        onOpenChange={() => {
-          setPricing(undefined)
-          queryClient.invalidateQueries({ queryKey: ['asset-pricing'] })
-          queryClient.invalidateQueries({ queryKey: ['asset', asset.id] })
-          queryClient.invalidateQueries({ queryKey: ['assets'] })
-          queryClient.invalidateQueries({ queryKey: ['pricing-items'] })
-        }}
-      />
     </div>
   )
 }

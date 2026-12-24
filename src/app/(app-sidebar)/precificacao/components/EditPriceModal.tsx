@@ -57,6 +57,12 @@ import {
 import { ICON_SIZE } from '@/components/ui/icon'
 
 interface Props {
+  // Desenha o quadro dentro da tela, sem a janela (a seção Precificação do
+  // patrimônio)
+  inline?: boolean
+  // O volume do mês já conhecido (a carga de produção da configuração): a
+  // estimativa do mês abre preenchida
+  initialVolume?: number
   group: PricingGroup
   item?: PricingItem
   open: boolean
@@ -86,6 +92,8 @@ export function EditPriceModal({
   onOpenChange,
   onSave,
   priceTiers,
+  inline,
+  initialVolume,
 }: Props) {
   const queryClient = useQueryClient()
   const [rule, setRule] = useState<PriceRule>('VARIABLE')
@@ -145,8 +153,15 @@ export function EditPriceModal({
             ? parameters.desiredMargin / 10
             : 0
     setProfit(currentProfit.toFixed(1))
-    setVolume('')
-  }, [item, open, chargesTenths, parameters, isLoadingParameters])
+    setVolume(initialVolume ? String(initialVolume) : '')
+  }, [
+    item,
+    open,
+    chargesTenths,
+    parameters,
+    isLoadingParameters,
+    initialVolume,
+  ])
 
   // Preço variável: preço = custo ÷ (1 − encargos − lucro), o método divisor,
   // na mesma ordem de contas da API (ela confere o preço com 1 centavo de
@@ -282,6 +297,291 @@ export function EditPriceModal({
 
   const unit = item?.unit || ''
 
+  const body = (
+    <>
+      {/* Sem os parâmetros a simulação segue sem encargos, como era antes
+              de eles existirem: quem confere o preço é o servidor, ao salvar */}
+      {parametersError && (
+        <p className="mb-5 rounded-lg border border-warning-200 bg-warning-50 p-3 text-sm text-warning-800">
+          Não foi possível ler os parâmetros da precificação ({parametersError}
+          ). A simulação abaixo está sem os encargos; o preço é conferido ao
+          salvar.
+        </p>
+      )}
+      {isLoadingParameters && (
+        <Skeleton className="h-[320px] w-full rounded-lg" />
+      )}
+      <div
+        className={cn(
+          'grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]',
+          isLoadingParameters && 'hidden',
+        )}
+      >
+        <div className="space-y-5">
+          {/* A regra: variável calcula o preço pelo lucro, fixo calcula o
+                  lucro pelo preço (PR-2) */}
+          <div className="flex items-center gap-1.5 text-xs text-gray">
+            Preço variável ou fixo
+            <InfoHint title="Preço variável ou fixo">
+              <p>
+                <strong>Variável:</strong> você informa a margem que quer e o
+                sistema sugere o preço.
+              </p>
+              <p>
+                <strong>Fixo:</strong> você informa o preço que quer cobrar.
+              </p>
+            </InfoHint>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {options.map(({ value, label, Icon }) => {
+              const selected = rule === value
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setRule(value)}
+                  className={cn(
+                    'flex items-center gap-3 rounded-lg border bg-white p-3 text-left transition-colors',
+                    selected
+                      ? 'border-brand bg-success-25'
+                      : 'border-gray-200 hover:border-gray-300',
+                  )}
+                >
+                  <FeaturedIcon
+                    tone={selected ? 'brand' : 'neutral'}
+                    size="sm"
+                    Icon={Icon}
+                  />
+                  <span className="flex-1 text-sm font-medium text-gray-900">
+                    {label}
+                  </span>
+                  {selected ? (
+                    <IconCircleCheckFilled
+                      size={ICON_SIZE.md}
+                      className="text-brand-600"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <IconCircle
+                      size={ICON_SIZE.md}
+                      className="text-gray-300"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="flex flex-col">
+            <Label htmlFor="pricing-sector" className="mb-2">
+              Setor
+            </Label>
+            <Input id="pricing-sector" value={item?.sector || '-'} disabled />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="flex flex-col">
+              <Label htmlFor="pricing-unit" className="mb-2">
+                Unidade comercial
+              </Label>
+              <Input id="pricing-unit" value={unit} disabled />
+            </div>
+            <div className="flex flex-col">
+              {/* Volume mensal (17/11/2026, P-21): o mesmo número do
+                      patrimônio, aqui só para simular o mês; não grava */}
+              <div className="flex items-center gap-1.5 mb-2">
+                <Label htmlFor="pricing-volume">Volume mensal</Label>
+                <InfoHint title="Volume mensal">
+                  <p>
+                    Informe um volume para simular o resultado do mês nesta
+                    janela. Não é gravado.
+                  </p>
+                </InfoHint>
+              </div>
+              <Input
+                id="pricing-volume"
+                type="number"
+                min={0}
+                step="0.01"
+                inputMode="decimal"
+                placeholder="para simular o mês"
+                endAdornment={<span className="text-sm text-gray">{unit}</span>}
+                value={volume}
+                onChange={(event) => setVolume(event.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="flex flex-col">
+              {/* Margem desejada no preço variável; no fixo, a margem
+                      que o preço dá (17/11/2026). "Lucro" fica para o R$ */}
+              <div className="flex items-center gap-1.5 mb-2">
+                <Label htmlFor="pricing-profit">
+                  {rule === 'FIXED' ? 'Margem atual' : 'Margem desejada'}
+                </Label>
+                <InfoHint title="Margem">
+                  <p>Informe quanto você quer que sobre do preço, em %.</p>
+                  <p>
+                    No preço fixo, o campo só mostra a margem do preço
+                    informado.
+                  </p>
+                </InfoHint>
+              </div>
+              <Input
+                id="pricing-profit"
+                type="number"
+                min={0}
+                step="0.1"
+                inputMode="decimal"
+                endAdornment={<span className="text-sm text-gray">%</span>}
+                disabled={rule === 'FIXED'}
+                value={
+                  rule === 'FIXED'
+                    ? profitValue !== null && effectivePrice
+                      ? ((profitValue / effectivePrice) * 100).toFixed(1)
+                      : ''
+                    : profit
+                }
+                onChange={(event) => setProfit(event.target.value)}
+              />
+            </div>
+            <div className="flex flex-col">
+              <Label htmlFor="pricing-price" className="mb-2">
+                Preço de venda
+              </Label>
+              <Input
+                id="pricing-price"
+                type="number"
+                min={0}
+                step="0.01"
+                inputMode="decimal"
+                startAdornment={<span className="text-sm">R$</span>}
+                disabled={rule === 'VARIABLE'}
+                placeholder="0,00"
+                value={
+                  rule === 'VARIABLE'
+                    ? variablePrice === null
+                      ? ''
+                      : (variablePrice / 100).toFixed(2)
+                    : price
+                }
+                onChange={(event) => setPrice(event.target.value)}
+              />
+            </div>
+          </div>
+
+          {cost === null && (
+            <p className="text-sm text-gray">
+              {needsCost
+                ? 'Este item ainda não tem custo calculado. O preço pode ser definido quando o custo aparecer.'
+                : rule === 'VARIABLE'
+                  ? 'Sem custo não há como calcular o preço pela margem desejada. Use o preço fixo, ou monte a composição para o custo aparecer.'
+                  : 'Sem custo, o resumo não mostra a margem. O preço fixo pode ser gravado mesmo assim.'}
+            </p>
+          )}
+          {variableProblem && (
+            <p className="text-sm text-error-700">{variableProblem}</p>
+          )}
+        </div>
+
+        <div className="space-y-4">
+          {/* O resumo decompõe o preço nos quatro parâmetros oficiais
+                  (PR-4), em % do preço e em R$ */}
+          <div className="overflow-hidden rounded-lg border border-gray-200">
+            <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
+              Resumo de precificação
+            </p>
+            {rows.map((row, index) => (
+              <div
+                key={row.label}
+                className={cn(
+                  'flex items-center justify-between gap-3 px-4 py-2.5 text-sm',
+                  index < rows.length - 1 && 'border-b border-gray-100',
+                )}
+              >
+                <span className="text-gray-900">{row.label}</span>
+                <span className="flex items-center gap-4">
+                  <span className="w-14 text-right text-gray">
+                    {percentText(row.percent)}
+                  </span>
+                  <span className={cn('w-24 text-right font-medium', row.tone)}>
+                    {row.value === null ? '-' : formatCurrencyToBrl(row.value)}
+                  </span>
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Custo e venda do mês pela média de venda (PT-12) */}
+          <div className="overflow-hidden rounded-lg border border-gray-200">
+            <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
+              Estimativa do mês
+            </p>
+            <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 text-sm">
+              <span className="text-gray-900">Custo</span>
+              <span className="font-medium text-warning-600">
+                {monthlyCost === null ? '-' : formatCurrencyToBrl(monthlyCost)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between px-4 py-2.5 text-sm">
+              <span className="text-gray-900">Venda</span>
+              <span className="font-medium text-blue-600">
+                {monthlySale === null ? '-' : formatCurrencyToBrl(monthlySale)}
+              </span>
+            </div>
+            {!monthly && (
+              <p className="border-t border-gray-100 px-4 py-2 text-xs text-gray">
+                Informe a média de venda do mês para ver a estimativa.
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+      {priceTiers && (
+        <div className="mt-6 border-t border-gray-100 pt-5">
+          <ProductPriceTiers
+            productId={priceTiers.productId}
+            unitKind={priceTiers.unitKind}
+            basePriceCents={effectivePrice || 0}
+          />
+        </div>
+      )}
+    </>
+  )
+  const saveButton = (
+    <Button
+      type="button"
+      RightIcon={IconCircleCheck}
+      isLoading={isPending}
+      disabled={
+        isLoadingParameters ||
+        !effectivePrice ||
+        needsCost ||
+        !!variableProblem ||
+        (rule === 'VARIABLE' && cost === null)
+      }
+      onClick={() => mutate()}
+    >
+      Salvar
+    </Button>
+  )
+
+  // Dentro de outra tela (a seção Precificação do patrimônio, 24/12/2026): o
+  // mesmo quadro, sem a janela em volta
+  if (inline) {
+    return (
+      <div className="rounded-lg border border-gray-200 bg-white">
+        <div className="p-5">{body}</div>
+        <div className="flex justify-end border-t border-gray-100 px-5 py-3">
+          {saveButton}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[960px]">
@@ -296,293 +596,14 @@ export function EditPriceModal({
             </div>
           </div>
         </DialogHeader>
-        <DialogBody>
-          {/* Sem os parâmetros a simulação segue sem encargos, como era antes
-              de eles existirem: quem confere o preço é o servidor, ao salvar */}
-          {parametersError && (
-            <p className="mb-5 rounded-lg border border-warning-200 bg-warning-50 p-3 text-sm text-warning-800">
-              Não foi possível ler os parâmetros da precificação (
-              {parametersError}). A simulação abaixo está sem os encargos; o
-              preço é conferido ao salvar.
-            </p>
-          )}
-          {isLoadingParameters && (
-            <Skeleton className="h-[320px] w-full rounded-lg" />
-          )}
-          <div
-            className={cn(
-              'grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]',
-              isLoadingParameters && 'hidden',
-            )}
-          >
-            <div className="space-y-5">
-              {/* A regra: variável calcula o preço pelo lucro, fixo calcula o
-                  lucro pelo preço (PR-2) */}
-              <div className="flex items-center gap-1.5 text-xs text-gray">
-                Preço variável ou fixo
-                <InfoHint title="Preço variável ou fixo">
-                  <p>
-                    <strong>Variável:</strong> você informa a margem que quer e
-                    o sistema sugere o preço.
-                  </p>
-                  <p>
-                    <strong>Fixo:</strong> você informa o preço que quer cobrar.
-                  </p>
-                </InfoHint>
-              </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {options.map(({ value, label, Icon }) => {
-                  const selected = rule === value
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setRule(value)}
-                      className={cn(
-                        'flex items-center gap-3 rounded-lg border bg-white p-3 text-left transition-colors',
-                        selected
-                          ? 'border-brand bg-success-25'
-                          : 'border-gray-200 hover:border-gray-300',
-                      )}
-                    >
-                      <FeaturedIcon
-                        tone={selected ? 'brand' : 'neutral'}
-                        size="sm"
-                        Icon={Icon}
-                      />
-                      <span className="flex-1 text-sm font-medium text-gray-900">
-                        {label}
-                      </span>
-                      {selected ? (
-                        <IconCircleCheckFilled
-                          size={ICON_SIZE.md}
-                          className="text-brand-600"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <IconCircle
-                          size={ICON_SIZE.md}
-                          className="text-gray-300"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </button>
-                  )
-                })}
-              </div>
-
-              <div className="flex flex-col">
-                <Label htmlFor="pricing-sector" className="mb-2">
-                  Setor
-                </Label>
-                <Input
-                  id="pricing-sector"
-                  value={item?.sector || '-'}
-                  disabled
-                />
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col">
-                  <Label htmlFor="pricing-unit" className="mb-2">
-                    Unidade comercial
-                  </Label>
-                  <Input id="pricing-unit" value={unit} disabled />
-                </div>
-                <div className="flex flex-col">
-                  {/* Volume mensal (17/11/2026, P-21): o mesmo número do
-                      patrimônio, aqui só para simular o mês; não grava */}
-                  <div className="flex items-center gap-1.5 mb-2">
-                    <Label htmlFor="pricing-volume">Volume mensal</Label>
-                    <InfoHint title="Volume mensal">
-                      <p>
-                        Informe um volume para simular o resultado do mês nesta
-                        janela. Não é gravado.
-                      </p>
-                    </InfoHint>
-                  </div>
-                  <Input
-                    id="pricing-volume"
-                    type="number"
-                    min={0}
-                    step="0.01"
-                    inputMode="decimal"
-                    placeholder="para simular o mês"
-                    endAdornment={
-                      <span className="text-sm text-gray">{unit}</span>
-                    }
-                    value={volume}
-                    onChange={(event) => setVolume(event.target.value)}
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col">
-                  {/* Margem desejada no preço variável; no fixo, a margem
-                      que o preço dá (17/11/2026). "Lucro" fica para o R$ */}
-                  <div className="flex items-center gap-1.5 mb-2">
-                    <Label htmlFor="pricing-profit">
-                      {rule === 'FIXED' ? 'Margem atual' : 'Margem desejada'}
-                    </Label>
-                    <InfoHint title="Margem">
-                      <p>Informe quanto você quer que sobre do preço, em %.</p>
-                      <p>
-                        No preço fixo, o campo só mostra a margem do preço
-                        informado.
-                      </p>
-                    </InfoHint>
-                  </div>
-                  <Input
-                    id="pricing-profit"
-                    type="number"
-                    min={0}
-                    step="0.1"
-                    inputMode="decimal"
-                    endAdornment={<span className="text-sm text-gray">%</span>}
-                    disabled={rule === 'FIXED'}
-                    value={
-                      rule === 'FIXED'
-                        ? profitValue !== null && effectivePrice
-                          ? ((profitValue / effectivePrice) * 100).toFixed(1)
-                          : ''
-                        : profit
-                    }
-                    onChange={(event) => setProfit(event.target.value)}
-                  />
-                </div>
-                <div className="flex flex-col">
-                  <Label htmlFor="pricing-price" className="mb-2">
-                    Preço de venda
-                  </Label>
-                  <Input
-                    id="pricing-price"
-                    type="number"
-                    min={0}
-                    step="0.01"
-                    inputMode="decimal"
-                    startAdornment={<span className="text-sm">R$</span>}
-                    disabled={rule === 'VARIABLE'}
-                    placeholder="0,00"
-                    value={
-                      rule === 'VARIABLE'
-                        ? variablePrice === null
-                          ? ''
-                          : (variablePrice / 100).toFixed(2)
-                        : price
-                    }
-                    onChange={(event) => setPrice(event.target.value)}
-                  />
-                </div>
-              </div>
-
-              {cost === null && (
-                <p className="text-sm text-gray">
-                  {needsCost
-                    ? 'Este item ainda não tem custo calculado. O preço pode ser definido quando o custo aparecer.'
-                    : rule === 'VARIABLE'
-                      ? 'Sem custo não há como calcular o preço pela margem desejada. Use o preço fixo, ou monte a composição para o custo aparecer.'
-                      : 'Sem custo, o resumo não mostra a margem. O preço fixo pode ser gravado mesmo assim.'}
-                </p>
-              )}
-              {variableProblem && (
-                <p className="text-sm text-error-700">{variableProblem}</p>
-              )}
-            </div>
-
-            <div className="space-y-4">
-              {/* O resumo decompõe o preço nos quatro parâmetros oficiais
-                  (PR-4), em % do preço e em R$ */}
-              <div className="overflow-hidden rounded-lg border border-gray-200">
-                <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
-                  Resumo de precificação
-                </p>
-                {rows.map((row, index) => (
-                  <div
-                    key={row.label}
-                    className={cn(
-                      'flex items-center justify-between gap-3 px-4 py-2.5 text-sm',
-                      index < rows.length - 1 && 'border-b border-gray-100',
-                    )}
-                  >
-                    <span className="text-gray-900">{row.label}</span>
-                    <span className="flex items-center gap-4">
-                      <span className="w-14 text-right text-gray">
-                        {percentText(row.percent)}
-                      </span>
-                      <span
-                        className={cn('w-24 text-right font-medium', row.tone)}
-                      >
-                        {row.value === null
-                          ? '-'
-                          : formatCurrencyToBrl(row.value)}
-                      </span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Custo e venda do mês pela média de venda (PT-12) */}
-              <div className="overflow-hidden rounded-lg border border-gray-200">
-                <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
-                  Estimativa do mês
-                </p>
-                <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 text-sm">
-                  <span className="text-gray-900">Custo</span>
-                  <span className="font-medium text-warning-600">
-                    {monthlyCost === null
-                      ? '-'
-                      : formatCurrencyToBrl(monthlyCost)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between px-4 py-2.5 text-sm">
-                  <span className="text-gray-900">Venda</span>
-                  <span className="font-medium text-blue-600">
-                    {monthlySale === null
-                      ? '-'
-                      : formatCurrencyToBrl(monthlySale)}
-                  </span>
-                </div>
-                {!monthly && (
-                  <p className="border-t border-gray-100 px-4 py-2 text-xs text-gray">
-                    Informe a média de venda do mês para ver a estimativa.
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-          {priceTiers && (
-            <div className="mt-6 border-t border-gray-100 pt-5">
-              <ProductPriceTiers
-                productId={priceTiers.productId}
-                unitKind={priceTiers.unitKind}
-                basePriceCents={effectivePrice || 0}
-              />
-            </div>
-          )}
-        </DialogBody>
+        <DialogBody>{body}</DialogBody>
         <DialogFooter>
           <DialogClose asChild>
             <Button type="button" variant="neutralOutline">
               Cancelar
             </Button>
           </DialogClose>
-          <Button
-            type="button"
-            RightIcon={IconCircleCheck}
-            isLoading={isPending}
-            disabled={
-              isLoadingParameters ||
-              !effectivePrice ||
-              needsCost ||
-              !!variableProblem ||
-              (rule === 'VARIABLE' && cost === null)
-            }
-            onClick={() => mutate()}
-          >
-            Salvar
-          </Button>
+          {saveButton}
         </DialogFooter>
       </DialogContent>
     </Dialog>

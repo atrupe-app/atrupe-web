@@ -27658,5 +27658,21 @@
   "1c735671c1": {
     "es": "Volumen mensual previsto (",
     "en": "Planned monthly volume ("
+  },
+  "2d1a8cec50": {
+    "es": "Configuración a precificar",
+    "en": "Setup to price"
+  },
+  "389553a1e0": {
+    "es": "Sin precio.",
+    "en": "No price."
+  },
+  "3a79ab8fc4": {
+    "es": "Precio practicado: {price} por {unit}.",
+    "en": "Current price: {price} per {unit}."
+  },
+  "eba36987aa": {
+    "es": "No fue posible leer los parámetros de la precificación ({parametersError} ). La simulación de abajo está sin los cargos; el precio se verifica al guardar.",
+    "en": "Could not read the pricing parameters ({parametersError} ). The simulation below has no charges; the price is checked on save."
   }
 }
