@@ -326,9 +326,7 @@ export function EditPriceModal({
               de eles existirem: quem confere o preço é o servidor, ao salvar */}
       {parametersError && (
         <p className="mb-5 rounded-lg border border-warning-200 bg-warning-50 p-3 text-sm text-warning-800">
-          Não foi possível ler os parâmetros da precificação ({parametersError}
-          ). A simulação abaixo está sem os encargos; o preço é conferido ao
-          salvar.
+          {`Não foi possível ler os parâmetros da precificação (${parametersError}). A simulação abaixo está sem os encargos; o preço é conferido ao salvar.`}
         </p>
       )}
       {isLoadingParameters && (
