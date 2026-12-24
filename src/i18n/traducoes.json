@@ -27786,5 +27786,13 @@
   "11ceae8ea5": {
     "es": "Confirmar y desvincular",
     "en": "Confirm and unlink"
+  },
+  "113249d9c7": {
+    "es": "Equipos vinculados",
+    "en": "Machines linked"
+  },
+  "42dc032a50": {
+    "es": "{name} desvinculado",
+    "en": "{name} unlinked"
   }
 }
