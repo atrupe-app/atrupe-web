@@ -11,7 +11,7 @@
 import type { GroupMemberRef } from '../../group-affinity'
 import { InconsistencyHint } from '../AssetHints'
 import { InfoHint } from '@/components/common/InfoHint'
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 
 // UI
 import { Badge } from '@/components/ui/badge'
@@ -50,7 +50,7 @@ import { getAsset, setAssetActive } from '@/actions/asset'
 import { getItem } from '@/actions/_cruds'
 
 // Hooks / Store / Consts
-import { formatCurrencyToBrl } from '@/lib/utils'
+import { cn, formatCurrencyToBrl } from '@/lib/utils'
 import { usePermissions } from '@/hooks/usePermissions'
 import { useAlertDialog } from '@/store/useAlertDialog'
 import {
@@ -67,6 +67,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   IconBan,
   IconGauge,
+  IconChevronDown,
   IconPrinter,
   IconReceipt,
   IconRestore,
@@ -75,6 +76,7 @@ import {
   IconCurrencyReal,
   IconBuildingWarehouse,
 } from '@tabler/icons-react'
+import { ICON_SIZE } from '@/components/ui/icon'
 
 export type AssetTab =
   | 'asset'
@@ -179,6 +181,14 @@ function UsedInLine({
 }
 
 // Uma seção da tela do patrimônio: o título e o conteúdo, em cartão
+// As seções em sanfona (Maicol, 23/12/2026): a janela é longa, e fechada
+// cada seção vira uma linha. O conteúdo continua montado com a seção
+// fechada, porque o resumo guarda o que ainda não foi salvo
+const SectionsContext = createContext<{
+  isOpen: (id: AssetTab) => boolean
+  toggle: (id: AssetTab) => void
+}>({ isOpen: () => true, toggle: () => {} })
+
 function AssetSection({
   id,
   title,
@@ -190,6 +200,8 @@ function AssetSection({
   Icon: typeof IconGauge
   children: React.ReactNode
 }) {
+  const { isOpen, toggle } = useContext(SectionsContext)
+  const sectionOpen = isOpen(id)
   return (
     <section
       id={`asset-section-${id}`}
@@ -198,11 +210,29 @@ function AssetSection({
       {/* Título e ícone maiores: teste de layout só no patrimônio (Maicol,
           20/12/2026) */}
       {/* eslint-disable-next-line no-restricted-syntax -- 18 px fora da escala de propósito: teste de layout */}
-      <h3 className="flex items-center gap-2.5 border-b border-gray-100 px-5 py-3.5 text-[18px] leading-6 font-semibold text-gray-900">
-        <Icon aria-hidden size={18} className="text-gray-600" />
-        {title}
+      <h3 className="text-[18px] leading-6 font-semibold text-gray-900">
+        <button
+          type="button"
+          aria-expanded={sectionOpen}
+          onClick={() => toggle(id)}
+          className={cn(
+            'flex w-full items-center gap-2.5 px-5 py-3.5 text-left',
+            sectionOpen && 'border-b border-gray-100',
+          )}
+        >
+          <Icon aria-hidden size={18} className="text-gray-600" />
+          <span className="flex-1">{title}</span>
+          <IconChevronDown
+            aria-hidden
+            size={ICON_SIZE.md}
+            className={cn(
+              'shrink-0 text-gray-500 transition-transform',
+              sectionOpen && 'rotate-180',
+            )}
+          />
+        </button>
       </h3>
-      <div className="p-5">{children}</div>
+      <div className={cn('p-5', !sectionOpen && 'hidden')}>{children}</div>
     </section>
   )
 }
@@ -221,6 +251,17 @@ export function AssetDialog({
   const { hasAnyPermission } = usePermissions()
   const canEdit = hasAnyPermission(EDIT)
   const [tab, setTab] = useState<AssetTab>(initialTab)
+  // O resumo abre a janela; as outras seções abrem pelo título ou pelo atalho
+  const [openSections, setOpenSections] = useState<AssetTab[]>(['asset'])
+  const openSection = (id: AssetTab) =>
+    setOpenSections((list) => (list.includes(id) ? list : [...list, id]))
+  const sections = {
+    isOpen: (id: AssetTab) => openSections.includes(id),
+    toggle: (id: AssetTab) =>
+      setOpenSections((list) =>
+        list.includes(id) ? list.filter((item) => item !== id) : [...list, id],
+      ),
+  }
   // A empresa trabalha com gráfica rápida: a máquina ganha a aba da impressão
   const { data: businessLines } = useQuery({
     staleTime: 60_000,
@@ -343,7 +384,10 @@ export function AssetDialog({
   // A seção pedida ao abrir (a impressão, as configurações) rola para a vista
   const loadedId = asset?.id
   useEffect(() => {
-    if (!open || !loadedId || tab === 'asset') return
+    if (!open || !loadedId) return
+    // Outro bem: só o resumo e a seção pedida ficam abertos
+    setOpenSections(tab === 'asset' ? ['asset'] : ['asset', tab])
+    if (tab === 'asset') return
     const timer = setTimeout(() => {
       document
         .getElementById(`asset-section-${tab}`)
@@ -369,10 +413,17 @@ export function AssetDialog({
         { id: 'usage', label: 'Utilização' },
       ]
     : []
-  const goTo = (id: AssetTab) =>
-    document
-      .getElementById(`asset-section-${id}`)
-      ?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  const goTo = (id: AssetTab) => {
+    openSection(id)
+    // Depois de a seção abrir, para a rolagem parar no lugar certo
+    setTimeout(
+      () =>
+        document
+          .getElementById(`asset-section-${id}`)
+          ?.scrollIntoView({ block: 'start', behavior: 'smooth' }),
+      50,
+    )
+  }
 
   return (
     <Dialog open={open} onOpenChange={(value) => (value ? null : close())}>
@@ -439,84 +490,86 @@ export function AssetDialog({
                 {/* Rolagem própria com a barra sempre à vista: a área de rolagem
                     do Radix não rolava com altura máxima (Maicol, 20/12/2026) */}
                 <div className="scrollbar-visible max-h-[calc(100dvh-290px)] overflow-y-scroll">
-                  <div className="space-y-4 bg-gray-50 p-4">
-                    <AssetSection
-                      id="asset"
-                      title="Resumo"
-                      Icon={IconBuildingWarehouse}
-                    >
-                      <AssetForm
-                        asset={asset}
-                        sectors={sectors}
-                        groups={groups}
-                        canEdit={canEdit && !isInactive}
-                        onSaveHandle={setSaveHandle}
-                      />
-                    </AssetSection>
-                    {showPrinting && (
+                  <SectionsContext.Provider value={sections}>
+                    <div className="space-y-4 bg-gray-50 p-4">
                       <AssetSection
-                        id="print"
-                        title="Impressão"
-                        Icon={IconPrinter}
+                        id="asset"
+                        title="Resumo"
+                        Icon={IconBuildingWarehouse}
                       >
-                        <AssetPrintingTab
+                        <AssetForm
                           asset={asset}
+                          sectors={sectors}
+                          groups={groups}
                           canEdit={canEdit && !isInactive}
-                          quickPrint={quickPrint}
-                          offsetPrint={offsetPrint}
-                          initialKind={
-                            printProcess === 'quickPrint'
-                              ? 'digital'
-                              : printProcess === 'offset'
-                                ? 'offset'
-                                : undefined
-                          }
+                          onSaveHandle={setSaveHandle}
                         />
                       </AssetSection>
-                    )}
-                    {asset.detailed && (
-                      <>
+                      {showPrinting && (
                         <AssetSection
-                          id="costs"
-                          title="Centro de custos"
-                          Icon={IconReceipt}
+                          id="print"
+                          title="Impressão"
+                          Icon={IconPrinter}
                         >
-                          <CostsTab asset={asset} isInactive={isInactive} />
-                        </AssetSection>
-                        <AssetSection
-                          id="setups"
-                          title="Configurações produtivas"
-                          Icon={IconAdjustments}
-                        >
-                          <SetupsTab asset={asset} isInactive={isInactive} />
-                        </AssetSection>
-                        <AssetSection
-                          id="account"
-                          title="Conta do patrimônio"
-                          Icon={IconReceipt}
-                        >
-                          <AssetAccountSection asset={asset} />
-                        </AssetSection>
-                        <AssetSection
-                          id="readings"
-                          title="Leituras"
-                          Icon={IconGauge}
-                        >
-                          <AssetReadingsCard
-                            assetId={asset.id}
-                            unit={asset.unit}
+                          <AssetPrintingTab
+                            asset={asset}
+                            canEdit={canEdit && !isInactive}
+                            quickPrint={quickPrint}
+                            offsetPrint={offsetPrint}
+                            initialKind={
+                              printProcess === 'quickPrint'
+                                ? 'digital'
+                                : printProcess === 'offset'
+                                  ? 'offset'
+                                  : undefined
+                            }
                           />
                         </AssetSection>
-                      </>
-                    )}
-                    <AssetSection
-                      id="usage"
-                      title="Utilização"
-                      Icon={IconAdjustments}
-                    >
-                      <AssetUsageSection asset={asset} />
-                    </AssetSection>
-                  </div>
+                      )}
+                      {asset.detailed && (
+                        <>
+                          <AssetSection
+                            id="costs"
+                            title="Centro de custos"
+                            Icon={IconReceipt}
+                          >
+                            <CostsTab asset={asset} isInactive={isInactive} />
+                          </AssetSection>
+                          <AssetSection
+                            id="setups"
+                            title="Configurações produtivas"
+                            Icon={IconAdjustments}
+                          >
+                            <SetupsTab asset={asset} isInactive={isInactive} />
+                          </AssetSection>
+                          <AssetSection
+                            id="account"
+                            title="Conta do patrimônio"
+                            Icon={IconReceipt}
+                          >
+                            <AssetAccountSection asset={asset} />
+                          </AssetSection>
+                          <AssetSection
+                            id="readings"
+                            title="Leituras"
+                            Icon={IconGauge}
+                          >
+                            <AssetReadingsCard
+                              assetId={asset.id}
+                              unit={asset.unit}
+                            />
+                          </AssetSection>
+                        </>
+                      )}
+                      <AssetSection
+                        id="usage"
+                        title="Utilização"
+                        Icon={IconAdjustments}
+                      >
+                        <AssetUsageSection asset={asset} />
+                      </AssetSection>
+                    </div>
+                  </SectionsContext.Provider>
                 </div>
               </>
             )}
