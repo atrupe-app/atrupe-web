@@ -25,6 +25,7 @@ import Image from 'next/image'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 // UI
+import { BrlInput } from '@/components/common/BrlInput'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
@@ -392,15 +393,11 @@ export function AssetForm({
                   </label>
                   <AcquisitionValueHint />
                 </div>
-                <Input
+                <BrlInput
                   id="asset-value"
-                  type="number"
-                  min={0}
-                  step="0.01"
-                  startAdornment={<span className="text-sm">R$</span>}
-                  value={form.acquisitionValue}
-                  onChange={(event) =>
-                    set('acquisitionValue', event.target.value)
+                  value={Math.round(Number(form.acquisitionValue || 0) * 100)}
+                  onChange={(cents) =>
+                    set('acquisitionValue', cents ? String(cents / 100) : '')
                   }
                 />
               </div>

@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { useEffect, useState } from 'react'
 
 // UI
+import { BrlInput } from '@/components/common/BrlInput'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { RequiredMark } from '@/components/ui/label'
@@ -362,14 +363,12 @@ export function CostModal({
                 Valor
                 <RequiredMark />
               </label>
-              <Input
+              <BrlInput
                 id="cost-value"
-                type="number"
-                min={0}
-                step="0.01"
-                startAdornment={<span className="text-sm">R$</span>}
-                value={unitCost}
-                onChange={(event) => setUnitCost(event.target.value)}
+                value={Math.round(Number(unitCost || 0) * 100)}
+                onChange={(cents) =>
+                  setUnitCost(cents ? String(cents / 100) : '')
+                }
               />
             </div>
             <div className="space-y-1.5">

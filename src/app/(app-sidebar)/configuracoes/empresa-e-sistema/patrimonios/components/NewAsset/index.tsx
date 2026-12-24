@@ -18,6 +18,7 @@ import { toast } from 'sonner'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { IconPlus } from '@tabler/icons-react'
 
+import { BrlInput } from '@/components/common/BrlInput'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { RequiredMark } from '@/components/ui/label'
@@ -366,13 +367,11 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
                     </label>
                     <AcquisitionValueHint />
                   </div>
-                  <Input
+                  <BrlInput
                     id="asset-value"
-                    inputMode="decimal"
-                    startAdornment={<span className="text-sm">R$</span>}
-                    value={acquisitionValue}
-                    onChange={(event) =>
-                      setAcquisitionValue(event.target.value)
+                    value={Math.round(Number(acquisitionValue || 0) * 100)}
+                    onChange={(cents) =>
+                      setAcquisitionValue(cents ? String(cents / 100) : '')
                     }
                   />
                 </div>
