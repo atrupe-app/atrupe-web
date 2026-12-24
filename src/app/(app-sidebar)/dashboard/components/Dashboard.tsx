@@ -11,6 +11,7 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 import { FeatureGate } from '@/components/common/FeatureGate'
 import { FEATURES } from '@/consts/features'
 import { usePermissions } from '@/hooks/usePermissions'
+import { useSession } from 'next-auth/react'
 
 import {
   DashboardValuesProvider,
@@ -39,6 +40,7 @@ import {
 import { FinanceWeek } from './FinanceWeek'
 import { Deliveries, DeliveriesSummary } from './Deliveries'
 import { Attention } from './Attention'
+import { SuspiciousActions } from './SuspiciousActions'
 import { Shortcuts } from './Shortcuts'
 import { KpiGroupHeader } from './KpiCard'
 import { RevenueExpenseChart } from './RevenueExpenseChart'
@@ -164,6 +166,8 @@ function FinanceBlocks({
 function DashboardContent() {
   const [period, setPeriod] = useState<DashboardPeriod>('current_month')
   const { hasPermission, hasAnyPermission } = usePermissions()
+  const { data: session } = useSession()
+  const isAdmin = !!session?.user?.isAdmin
 
   const filters = useMemo(() => {
     const { startDate, endDate } = getDashboardDateRange(period)
@@ -223,6 +227,9 @@ function DashboardContent() {
           <ReleaseNotesBell />
         </div>
       </div>
+
+      {/* As ações a conferir: só do administrador (24/12/2026) */}
+      {isAdmin && <SuspiciousActions />}
 
       {/* Sem nenhum bloco do painel marcado no cargo, a entrada são os
           atalhos das telas que a pessoa pode abrir, em vez de uma tela vazia

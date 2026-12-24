@@ -27802,5 +27802,101 @@
   "1513ab5380": {
     "es": "Total vencido y no pagado de la cuenta. Es solo un aviso: no entra en los promedios, que consideran lo que se pagó.",
     "en": "Total overdue and unpaid amount of the account. It is only a warning: it is not included in the averages, which consider what was paid."
+  },
+  "07e39efddc": {
+    "es": "¿Es normal que {who} registre una cuenta por pagar con fecha {date}?",
+    "en": "Is it normal for {who} to enter a payable dated {date}?"
+  },
+  "86a2ad9512": {
+    "es": "¿Es normal que {who} registre una cuenta por cobrar con fecha {date}?",
+    "en": "Is it normal for {who} to enter a receivable dated {date}?"
+  },
+  "15982f2c1a": {
+    "es": "¿Es normal que {who} registre una cuenta por pagar para {date}?",
+    "en": "Is it normal for {who} to enter a payable for {date}?"
+  },
+  "497dea4cfe": {
+    "es": "¿Es normal que {who} registre una cuenta por cobrar para {date}?",
+    "en": "Is it normal for {who} to enter a receivable for {date}?"
+  },
+  "9d723a0c92": {
+    "es": "¿Es normal que {who} registre un pago con fecha {date}?",
+    "en": "Is it normal for {who} to settle a payment dated {date}?"
+  },
+  "fa8aa5fbee": {
+    "es": "¿Es normal que {who} registre un cobro con fecha {date}?",
+    "en": "Is it normal for {who} to settle a receipt dated {date}?"
+  },
+  "4ec5b5c9f9": {
+    "es": "¿Es normal que {who} pague a un proveedor el mismo día en que fue registrado?",
+    "en": "Is it normal for {who} to pay a supplier on the same day it was registered?"
+  },
+  "a45f6e54f2": {
+    "es": "¿Es normal que {who} registre un gasto y lo pague en efectivo el mismo día?",
+    "en": "Is it normal for {who} to enter an expense and pay it in cash on the same day?"
+  },
+  "44c6fe4005": {
+    "es": "¿Es normal que {who} deshaga el registro de un pago?",
+    "en": "Is it normal for {who} to undo a settled payment?"
+  },
+  "b18cd442b0": {
+    "es": "¿Es normal que {who} deshaga el registro de un cobro?",
+    "en": "Is it normal for {who} to undo a settled receipt?"
+  },
+  "0fbe3db204": {
+    "es": "¿Es normal que {who} cancele una cuenta por pagar que ya tenía pago?",
+    "en": "Is it normal for {who} to cancel a payable that already had a payment?"
+  },
+  "2d7d25f5a7": {
+    "es": "¿Es normal que {who} cancele una cuenta por cobrar que ya tenía cobro?",
+    "en": "Is it normal for {who} to cancel a receivable that already had a receipt?"
+  },
+  "78065b7f5d": {
+    "es": "{at} a las {at2} · {detail}",
+    "en": "{at} at {at2} · {detail}"
+  },
+  "2c1ce85c07": {
+    "es": "Respondido por",
+    "en": "Answered by"
+  },
+  "26bc694fc2": {
+    "es": "Es normal",
+    "en": "It is normal"
+  },
+  "335d092f85": {
+    "es": "No es normal",
+    "en": "It is not normal"
+  },
+  "5b9592cba4": {
+    "es": "Acciones para revisar",
+    "en": "Actions to review"
+  },
+  "cc690c8414": {
+    "es": "Registros financieros que se salieron de lo común en los últimos 60 días. Es solo un aviso: nada fue bloqueado.",
+    "en": "Financial entries that were out of the ordinary in the last 60 days. It is only a warning: nothing was blocked."
+  },
+  "7a4cdd6500": {
+    "es": "Por revisar ({openCount})",
+    "en": "To review ({openCount})"
+  },
+  "f1c7816d53": {
+    "es": "Respondidas ({valor})",
+    "en": "Answered ({valor})"
+  },
+  "09cb9335e1": {
+    "es": "Nada para revisar ahora.",
+    "en": "Nothing to review right now."
+  },
+  "158e6e2d01": {
+    "es": "Ninguna respuesta todavía.",
+    "en": "No answers yet."
+  },
+  "fab231f807": {
+    "es": "Mostrando las {valor} más recientes.",
+    "en": "Showing the {valor} most recent."
+  },
+  "8528a2cd95": {
+    "es": "Para ver el registro, búsquelo por la descripción en",
+    "en": "To see the entry, search for its description in"
   }
 }
