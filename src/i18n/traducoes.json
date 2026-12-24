@@ -27698,5 +27698,9 @@
   "cd4ba61d7f": {
     "es": "Usar el precio sugerido",
     "en": "Use the suggested price"
+  },
+  "5a161e716c": {
+    "es": "No fue posible leer los parámetros de la precificación ({parametersError}). La simulación de abajo está sin los cargos; el precio se verifica al guardar.",
+    "en": "Could not read the pricing parameters ({parametersError}). The simulation below has no charges; the price is checked on save."
   }
 }
