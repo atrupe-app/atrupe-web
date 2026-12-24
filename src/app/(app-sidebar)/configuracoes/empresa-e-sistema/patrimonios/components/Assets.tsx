@@ -1,8 +1,7 @@
 'use client'
 
 // React / Next
-import Link from 'next/link'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 
 // UI
 import {
@@ -14,7 +13,6 @@ import {
   TableHeader,
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 
@@ -57,11 +55,7 @@ import {
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
 
 // Icons
-import {
-  IconPencil,
-  IconLayersLinked,
-  IconBuildingWarehouse,
-} from '@tabler/icons-react'
+import { IconPencil, IconBuildingWarehouse } from '@tabler/icons-react'
 
 const kindOrder: AssetKind[] = ['MACHINES', 'FURNITURE', 'VEHICLES']
 
@@ -122,21 +116,8 @@ export function Assets({ searchParams }: SearchParamsType) {
     members: group.members,
   }))
 
-  // "Grupos de bens" só aparece quando há o que agrupar (18/12/2026): um
-  // grupo já com bens, ou dois bens detalhados de mesma unidade e setor.
-  // Depois que apareceu, fica: a busca não esconde o botão
-  const pairKey = (asset: (typeof assets)[number]) =>
-    asset.detailed && asset.unit && !asset.inactivatedAt
-      ? `${asset.unit}:${asset.sectorId ?? ''}`
-      : null
-  const pairKeys = assets.map(pairKey).filter(Boolean)
-  const canGroupNow =
-    groups.some((group) => group.members.length > 0) ||
-    assets.some((asset) => asset.groupId) ||
-    new Set(pairKeys).size < pairKeys.length
-  const canGroupRef = useRef(false)
-  if (canGroupNow) canGroupRef.current = true
-  const canGroup = canGroupRef.current
+  // O botão "Grupos de bens" saiu daqui (Maicol, 24/12/2026): ligar dois
+  // equipamentos é feito no próprio bem ("Ligado a") ou ao duplicar
 
   const grouped = kindOrder
     .map((kind) => ({
@@ -157,17 +138,6 @@ export function Assets({ searchParams }: SearchParamsType) {
           supportText="Máquinas, equipamentos, móveis e veículos da empresa"
           primaryCta={
             <div className="flex flex-wrap gap-2">
-              {canGroup && (
-                <Button
-                  variant="neutralOutline"
-                  LeftIcon={IconLayersLinked}
-                  asChild
-                >
-                  <Link href="/configuracoes/empresa-e-sistema/patrimonios/grupos">
-                    Grupos de bens
-                  </Link>
-                </Button>
-              )}
               <PermissionGate permissions={['cost:base:edit']}>
                 <NewAssetModal
                   sectors={sectors}
