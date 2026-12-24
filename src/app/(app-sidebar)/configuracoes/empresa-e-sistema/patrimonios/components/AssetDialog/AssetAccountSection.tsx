@@ -7,10 +7,27 @@
 // de cada configuração produtiva, com o volume e o preço. São os números que
 // o sistema já calcula: nada é calculado nesta tela.
 
+// O preço de cada configuração é editado aqui também (Maicol, 23/12/2026):
+// é o mesmo registro da Precificação > Máquinas, aberto pela mesma janela.
+// Mudou num lugar, mudou no outro.
+
+import { useState } from 'react'
+import Link from 'next/link'
+
+import { ActionButton } from '@/components/common/ActionButton'
+import { PermissionGate } from '@/components/common/PermissionGate'
+import { EditPriceModal } from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
+
+import { getPricingItem } from '@/actions/pricing'
 import { assetUnitShort } from '@/consts/assets'
 import { formatMoney } from '@/lib/utils'
 
+import { toast } from 'sonner'
+import { useQueryClient } from '@tanstack/react-query'
+import { IconPencil } from '@tabler/icons-react'
+
 import type { AssetRecord } from '../../types'
+import type { PricingItem } from '@/app/(app-sidebar)/precificacao/types'
 
 const sumOf = (asset: AssetRecord, nature: string, setupId?: string) =>
   asset.costs
@@ -26,6 +43,26 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
   const machineVariable = sumOf(asset, 'MACHINE_VARIABLE')
   const setupVariable = sumOf(asset, 'SETUP_VARIABLE')
   const month = (depreciation ?? 0) + fixed + machineVariable + setupVariable
+  const queryClient = useQueryClient()
+  const [pricing, setPricing] = useState<PricingItem>()
+  const [loadingId, setLoadingId] = useState<string>()
+  // O bem de um grupo de equivalentes tem o preço do grupo, na Precificação
+  const grouped = !!asset.groupId
+
+  const openPrice = async (setupId: string) => {
+    setLoadingId(setupId)
+    const response = await getPricingItem({
+      group: 'machines',
+      id: `setup:${setupId}`,
+    })
+    setLoadingId(undefined)
+    if (!response.success || !response.data) {
+      return toast.error(
+        'Não foi possível abrir o preço desta configuração. Tente pela Precificação, em Máquinas.',
+      )
+    }
+    setPricing(response.data)
+  }
   const rows: [string, number | null][] = [
     ['Depreciação', depreciation],
     ['Custos fixos', fixed],
@@ -82,6 +119,7 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
                   <th className="pb-1.5 text-right font-medium">
                     Preço de venda
                   </th>
+                  {!grouped && <th className="w-10 pb-1.5" />}
                 </tr>
               </thead>
               <tbody className="text-gray-800">
@@ -111,6 +149,18 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
                           ? 'Sem preço'
                           : `${formatMoney(setup.salePrice)} / ${unit}`}
                       </td>
+                      {!grouped && (
+                        <td className="py-1 text-right">
+                          <PermissionGate permissions={['cost:pricing:edit']}>
+                            <ActionButton
+                              Icon={IconPencil}
+                              tooltip={`Editar o preço de ${setup.name}`}
+                              disabled={loadingId === setup.id}
+                              onClick={() => openPrice(setup.id)}
+                            />
+                          </PermissionGate>
+                        </td>
+                      )}
                     </tr>
                   )
                 })}
@@ -118,7 +168,37 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
             </table>
           </div>
         )}
+        {asset.setups.length > 0 && (
+          <p className="mt-2 text-sm text-gray">
+            {grouped ? (
+              <>
+                Este bem está num grupo de bens equivalentes: o preço é o do
+                grupo e é editado em{' '}
+                <Link
+                  href="/precificacao/maquinas"
+                  className="font-medium text-brand-700 hover:underline"
+                >
+                  Precificação
+                </Link>
+                .
+              </>
+            ) : (
+              'O preço é o mesmo da Precificação: alterado aqui, muda lá também.'
+            )}
+          </p>
+        )}
       </div>
+      <EditPriceModal
+        group="machines"
+        item={pricing}
+        open={!!pricing}
+        onOpenChange={() => {
+          setPricing(undefined)
+          queryClient.invalidateQueries({ queryKey: ['asset', asset.id] })
+          queryClient.invalidateQueries({ queryKey: ['assets'] })
+          queryClient.invalidateQueries({ queryKey: ['pricing-items'] })
+        }}
+      />
     </div>
   )
 }

@@ -27518,5 +27518,17 @@
   "072b3a2405": {
     "es": "Guillotina, laminadora, encuadernadora, plegadora. Después de registrarlo, el equipo queda disponible para las configuraciones, los costos y la venta por la unidad elegida.",
     "en": "Guillotine, laminator, binder, folder. Once registered, the equipment is available for setups, costs and sale by the chosen unit."
+  },
+  "ca326c6291": {
+    "es": "No fue posible abrir el precio de esta configuración. Inténtelo desde Precificación, en Máquinas.",
+    "en": "Could not open the price of this setup. Try from Pricing, under Machines."
+  },
+  "b4abeabf26": {
+    "es": "Editar el precio de {name}",
+    "en": "Edit the price of {name}"
+  },
+  "b97907935f": {
+    "es": "Este bien está en un grupo de bienes equivalentes: el precio es el del grupo y se edita en",
+    "en": "This asset is in a group of equivalent assets: the price is the group's and is edited in"
   }
 }
