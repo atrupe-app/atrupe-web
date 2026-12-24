@@ -390,6 +390,46 @@ export const createAsset = async (values: AssetFormValues) => {
   return ok<AssetRecord | null>(toRecord(res.data))
 }
 
+// Os equipamentos ligados a este e os equivalentes que dá para ligar
+// (24/12/2026): mesmo tipo, setor, unidade de venda e modos de trabalho
+export type AssetLinks = {
+  linked: { id: string; name: string }[]
+  candidates: { id: string; name: string }[]
+}
+export const getAssetLinks = async (id: string) => {
+  const res: ApiResult = await getItem({ route: `/asset/${seg(id)}/link` })
+  const empty: AssetLinks = { linked: [], candidates: [] }
+  if (!res.success) return fail<AssetLinks>(res, empty)
+  return ok<AssetLinks>({
+    linked: res.data?.linked ?? [],
+    candidates: res.data?.candidates ?? [],
+  })
+}
+
+// Liga dois equipamentos: um custo e um preço só. Com composições, a API
+// recusa com 409 e a lista delas, e a tela manda de novo com `confirmed`
+export const linkAsset = async ({
+  id,
+  otherId,
+  confirmed,
+}: {
+  id: string
+  otherId: string
+  confirmed?: boolean
+}) => {
+  const res = await withCompositions('post', `/asset/${seg(id)}/link`, {
+    otherId,
+    ...(confirmed ? { confirmed: true } : {}),
+  })
+  return res.success
+    ? { success: true, message: '', compositions: [] as AssetComposition[] }
+    : {
+        success: false,
+        message: res.message ?? 'Erro ao ligar os equipamentos',
+        compositions: res.compositions ?? [],
+      }
+}
+
 // Duplica o bem, com os custos e as configurações (24/12/2026). Com `link`,
 // a cópia fica ligada ao original (um custo e um preço só); se o original
 // é usado em composições, a API recusa com 409 e a lista delas, e a tela

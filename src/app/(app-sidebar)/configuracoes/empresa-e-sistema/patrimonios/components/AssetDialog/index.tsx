@@ -34,7 +34,8 @@ import {
 } from '@/components/ui/dialog'
 
 // Components
-import { AssetForm, OTHER_SLOT_ID, type AssetSaveHandle } from './AssetForm'
+import { AssetForm, type AssetSaveHandle } from './AssetForm'
+import { AssetLinksBlock } from './AssetLinks'
 import { SetupsTab, CostsTab } from './AssetTabs'
 import { SellAssetModal } from './SellAssetModal'
 import { DuplicateAssetModal } from './DuplicateAssetModal'
@@ -47,7 +48,7 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 import type { AssetRecord, AssetUnit } from '../../types'
 
 // Actions
-import { getAsset, setAssetActive } from '@/actions/asset'
+import { getAsset, getAssetLinks, setAssetActive } from '@/actions/asset'
 import { getItem } from '@/actions/_cruds'
 
 // Hooks / Store / Consts
@@ -262,9 +263,15 @@ export function AssetDialog({
   const { hasAnyPermission } = usePermissions()
   const canEdit = hasAnyPermission(EDIT)
   const [tab, setTab] = useState<AssetTab>(initialTab)
-  // Outras configurações (24/12/2026): hoje, o grupo de bens equivalentes,
-  // que só aparece com grupo em que o bem caiba. O formulário avisa
-  const [hasOther, setHasOther] = useState(false)
+  // Outras configurações (24/12/2026): a ligação com outros equipamentos,
+  // que só aparece a partir do segundo equipamento equivalente
+  const { data: linksData } = useQuery({
+    enabled: open && !!assetId,
+    queryKey: ['asset-links', assetId],
+    queryFn: () => getAssetLinks(assetId as string),
+  })
+  const links = linksData?.data ?? { linked: [], candidates: [] }
+  const hasOther = links.linked.length > 0 || links.candidates.length > 0
   // O resumo abre a janela; as outras seções abrem pelo título ou pelo atalho
   const [openSections, setOpenSections] = useState<AssetTab[]>(['asset'])
   const openSection = (id: AssetTab) =>
@@ -527,7 +534,6 @@ export function AssetDialog({
                           groups={groups}
                           canEdit={canEdit && !isInactive}
                           onSaveHandle={setSaveHandle}
-                          onOtherVisible={setHasOther}
                         />
                       </AssetSection>
                       {showPrinting && (
@@ -584,15 +590,19 @@ export function AssetDialog({
                               onPriceHandle={setPriceHandle}
                             />
                           </AssetSection>
-                          <AssetSection
-                            id="other"
-                            title="Outras configurações"
-                            Icon={IconAdjustments}
-                            // Sem grupo em que o bem caiba, a seção some
-                            className="[&:has(#asset-other-slot:empty)]:hidden"
-                          >
-                            <div id={OTHER_SLOT_ID} />
-                          </AssetSection>
+                          {hasOther && (
+                            <AssetSection
+                              id="other"
+                              title="Outras configurações"
+                              Icon={IconAdjustments}
+                            >
+                              <AssetLinksBlock
+                                asset={asset}
+                                links={links}
+                                canEdit={canEdit && !isInactive}
+                              />
+                            </AssetSection>
+                          )}
                           <AssetSection
                             id="readings"
                             title="Leituras"

@@ -27742,5 +27742,49 @@
   "13aa9e958c": {
     "es": "Estas composiciones usan {name} y pasan a usar los dos equipos juntos. Confirme para duplicar y vincular:",
     "en": "These compositions use {name} and will use the two machines together. Confirm to duplicate and link:"
+  },
+  "9773390b4e": {
+    "es": "Estas composiciones pasan a usar los equipos vinculados, juntos. Confirme para vincular:",
+    "en": "These compositions will use the linked machines together. Confirm to link:"
+  },
+  "f0b16c72d2": {
+    "es": "Estas composiciones cambian con la salida de este equipo. Confirme para desvincular:",
+    "en": "These compositions change when this machine leaves. Confirm to unlink:"
+  },
+  "2da42aa852": {
+    "es": "Vinculado a",
+    "en": "Linked to"
+  },
+  "fe03cc36fb": {
+    "es": "Los equipos vinculados tienen un solo costo y un solo precio, y el trabajo se vende sin elegir la máquina.",
+    "en": "Linked machines share a single cost and a single price, and the work is sold without choosing the machine."
+  },
+  "16ea2e804e": {
+    "es": "Desvincular este equipo",
+    "en": "Unlink this machine"
+  },
+  "96746ebf0f": {
+    "es": "Este equipo no está vinculado a ningún otro.",
+    "en": "This machine is not linked to any other."
+  },
+  "8e248219ce": {
+    "es": "Vincular a un equipo más",
+    "en": "Link to one more machine"
+  },
+  "f29be82d59": {
+    "es": "Vincular a otro equipo",
+    "en": "Link to another machine"
+  },
+  "8dfb09be6f": {
+    "es": "Vincular",
+    "en": "Link"
+  },
+  "34c883adf2": {
+    "es": "Confirmar y vincular",
+    "en": "Confirm and link"
+  },
+  "11ceae8ea5": {
+    "es": "Confirmar y desvincular",
+    "en": "Confirm and unlink"
   }
 }
