@@ -33,6 +33,7 @@ import { RequiredMark } from '@/components/ui/label'
 // Components
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { CompositionsWarning } from '../CompositionsWarning'
+import { ProductFormAccordion } from '@/app/(app-sidebar)/configuracoes/produtos/components/ProductFormAccordion'
 
 // Types
 import type {
@@ -110,6 +111,7 @@ export function AssetForm({
   const queryClient = useQueryClient()
   const fileInput = useRef<HTMLInputElement>(null)
   const [form, setForm] = useState(() => fromAsset(asset))
+  const [advancedOpen, setAdvancedOpen] = useState(false)
   // As composições que perdem o custo da máquina ao simplificar (P-16): a API
   // recusa e a tela pede a confirmação no próximo Salvar
   const [conflict, setConflict] = useState<AssetComposition[]>()
@@ -332,7 +334,7 @@ export function AssetForm({
         </div>
         <div className="min-w-0 flex-1 space-y-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 md:col-span-2">
               <label htmlFor="asset-name" className="text-sm font-medium">
                 Nome
                 <RequiredMark />
@@ -343,14 +345,6 @@ export function AssetForm({
                 onChange={(event) => set('name', event.target.value)}
               />
             </div>
-            <SelectBasic
-              name="kind"
-              label="Agrupamento"
-              labelSuffix={<KindHint />}
-              value={form.kind}
-              onChange={(value) => set('kind', value as AssetKind)}
-              options={assetKindOptions}
-            />
             <SelectBasic
               name="sector"
               label="Setor"
@@ -519,6 +513,25 @@ export function AssetForm({
           </div>
         </div>
       )}
+
+      {/* O agrupamento é configuração avançada (Maicol, 23/12/2026): fica
+          na mesma sanfona do cadastro de produto, fechada */}
+      <ProductFormAccordion
+        title="Configurações avançadas"
+        description="O agrupamento do bem na lista de patrimônios."
+        open={advancedOpen}
+        onOpenChange={setAdvancedOpen}
+        contentClassName="grid grid-cols-1 gap-4 md:grid-cols-3"
+      >
+        <SelectBasic
+          name="kind"
+          label="Agrupamento"
+          labelSuffix={<KindHint />}
+          value={form.kind}
+          onChange={(value) => set('kind', value as AssetKind)}
+          options={assetKindOptions}
+        />
+      </ProductFormAccordion>
 
       {conflict && (
         <CompositionsWarning

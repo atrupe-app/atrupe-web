@@ -27502,5 +27502,13 @@
   "3b951fca06": {
     "es": "No entendí el período. Escriba las dos fechas, como 01/01/2027 - 31/01/2027.",
     "en": "Could not read the period. Type both dates, like 01/01/2027 - 31/01/2027."
+  },
+  "c4043d474f": {
+    "es": "Configuraciones avanzadas",
+    "en": "Advanced settings"
+  },
+  "a37f4cc590": {
+    "es": "La agrupación del bien en la lista de activos.",
+    "en": "How the asset is grouped in the asset list."
   }
 }
