@@ -46,7 +46,6 @@
     "costUpdatedOn": "Custo atualizado em",
     "priceType": "Tipo de preço",
     "priceCharged": "Preço praticado",
-    "select": "Marcar {name}",
     "theProductPriceIsSet": "O preço do produto é definido no cadastro do produto",
     "theCostComes2": "O custo vem",
     "andIsnTEditedHere": "e não é editado aqui.",

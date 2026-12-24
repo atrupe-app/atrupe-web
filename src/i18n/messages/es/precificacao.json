@@ -46,7 +46,6 @@
     "costUpdatedOn": "Costo actualizado el",
     "priceType": "Tipo de precio",
     "priceCharged": "Precio aplicado",
-    "select": "Marcar {name}",
     "theProductPriceIsSet": "El precio del producto se define en el registro del producto",
     "theCostComes2": "El costo viene",
     "andIsnTEditedHere": "y no se edita aquí.",
