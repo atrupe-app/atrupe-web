@@ -273,8 +273,10 @@ export function AssetForm({
         />
       </div>
 
+      {/* O quadro da foto tem o tamanho e a proporção (4:3) do cadastro de
+          produto (Maicol, 23/12/2026) */}
       <div className="flex items-center gap-4">
-        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+        <div className="relative aspect-[4/3] w-[163px] shrink-0 overflow-hidden rounded-lg border border-gray-300 bg-gray-50">
           {form.imageUrl ? (
             <Image
               fill
