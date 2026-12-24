@@ -27706,5 +27706,17 @@
   "08ae59c83c": {
     "es": "Composición del costo",
     "en": "Cost breakdown"
+  },
+  "3ac1f3693c": {
+    "es": "Cargos",
+    "en": "Charges"
+  },
+  "78ff95c5c8": {
+    "es": "Composición del precio",
+    "en": "Price breakdown"
+  },
+  "261bcef1a4": {
+    "es": "Aparece cuando la configuración tiene costo y precio.",
+    "en": "Shown when the setup has a cost and a price."
   }
 }

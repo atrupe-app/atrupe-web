@@ -352,6 +352,70 @@ export function EditPriceModal({
     </div>
   )
 
+  // Do que o preço é feito, numa barra (o "Composição do preço sugerido" do
+  // Figma): custo, encargos e lucro, nas cores do resumo. Só na tela que
+  // desenha a estimativa fora do quadro (o patrimônio, 24/12/2026)
+  const barParts = [
+    { label: 'Custo', percent: rows[1].percent, color: 'bg-warning-500' },
+    {
+      label: 'Encargos',
+      percent: effectivePrice ? chargesTenths / 10 : null,
+      color: 'bg-error-400',
+    },
+    {
+      label: 'Lucro',
+      percent: rows[5].percent,
+      color: 'bg-success-500',
+    },
+  ].filter(
+    (part): part is { label: string; percent: number; color: string } =>
+      part.percent !== null && part.percent > 0,
+  )
+  const priceBar = (
+    <div className="overflow-hidden rounded-lg border border-gray-200">
+      <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
+        Composição do preço
+      </p>
+      {effectivePrice && barParts.length ? (
+        <div className="space-y-3 px-4 py-4">
+          <div
+            role="img"
+            aria-label={barParts
+              .map((part) => `${part.label} ${percentText(part.percent)}`)
+              .join(', ')}
+            className="flex h-3 w-full gap-0.5 overflow-hidden rounded-full"
+          >
+            {barParts.map((part) => (
+              <span
+                key={part.label}
+                className={cn('h-full', part.color)}
+                style={{ width: `${part.percent}%` }}
+              />
+            ))}
+          </div>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {barParts.map((part) => (
+              <li key={part.label} className="flex items-center gap-1.5">
+                <span
+                  aria-hidden
+                  className={cn('h-2.5 w-2.5 rounded-sm', part.color)}
+                />
+                <span className="text-gray-700">{part.label}</span>
+                <span className="font-medium tabular-nums text-gray-900">
+                  {percentText(part.percent)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="px-4 py-3 text-sm text-gray">
+          Aparece quando a configuração tem custo e preço.
+        </p>
+      )}
+    </div>
+  )
+
   const body = (
     <>
       {/* Sem os parâmetros a simulação segue sem encargos, como era antes
@@ -573,7 +637,13 @@ export function EditPriceModal({
           </div>
 
           {estimateSlot
-            ? createPortal(estimateCard, estimateSlot)
+            ? createPortal(
+                <div className="space-y-4">
+                  {estimateCard}
+                  {priceBar}
+                </div>,
+                estimateSlot,
+              )
             : estimateCard}
         </div>
       </div>
