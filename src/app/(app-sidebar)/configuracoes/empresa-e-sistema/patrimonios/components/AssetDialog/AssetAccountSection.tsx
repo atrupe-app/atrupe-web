@@ -138,14 +138,13 @@ export function AssetAccountSection({
             </span>
           </div>
         </div>
-        {/* Com configuração produtiva, o volume de cada uma já está no
-            quadro de precificação dela: aqui ele não repete */}
-        {asset.setups.length === 0 && (
-          <div className="overflow-hidden rounded-lg border border-gray-200">
-            <p className={CARD_TITLE}>Carga de produção</p>
-            <div id={PRODUCTION_SLOT_ID} className="px-4 py-3 empty:hidden" />
-          </div>
-        )}
+        {/* O volume do bem sem configuração (e a unidade do equipamento
+            de acabamento): o formulário do resumo desenha aqui, e o Salvar
+            do rodapé grava. Sem nada a mostrar, o quadro some */}
+        <div className="overflow-hidden rounded-lg border border-gray-200 [&:has(#asset-production-slot:empty)]:hidden">
+          <p className={CARD_TITLE}>Carga de produção</p>
+          <div id={PRODUCTION_SLOT_ID} className="px-4 py-3" />
+        </div>
       </div>
       <div>
         <p className="mb-2 text-sm font-medium text-gray-800">Precificação</p>

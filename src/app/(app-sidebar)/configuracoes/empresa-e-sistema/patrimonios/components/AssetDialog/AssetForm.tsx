@@ -291,6 +291,8 @@ export function AssetForm({
     </div>
   )
 
+  // Nada a mostrar: o bem com configuração e a unidade vinda do tipo
+  const hasProductionBlock = unitEditable || !hasSetups
   const productionBlock = (
     <div>
       {/* O título é o do quadro "Carga de produção", na seção Precificação */}
@@ -313,27 +315,29 @@ export function AssetForm({
             }
           />
         )}
-        <div className="flex flex-col">
-          <div className="mb-2 flex items-center gap-1.5">
-            <label htmlFor="asset-productivity" className="text-sm font-medium">
-              Volume mensal previsto ({assetUnitShort[form.unit]}/mês)
-            </label>
-            <VolumeHint />
+        {/* Com configuração produtiva, o volume é a soma delas e já
+            aparece no quadro de precificação de cada uma: aqui não
+            repete (Maicol, 24/12/2026) */}
+        {!hasSetups && (
+          <div className="flex flex-col">
+            <div className="mb-2 flex items-center gap-1.5">
+              <label
+                htmlFor="asset-productivity"
+                className="text-sm font-medium"
+              >
+                Volume mensal previsto ({assetUnitShort[form.unit]}/mês)
+              </label>
+              <VolumeHint />
+            </div>
+            <Input
+              id="asset-productivity"
+              type="number"
+              min={0}
+              value={form.productivity}
+              onChange={(event) => set('productivity', event.target.value)}
+            />
           </div>
-          <Input
-            id="asset-productivity"
-            type="number"
-            min={0}
-            value={form.productivity}
-            disabled={hasSetups}
-            onChange={(event) => set('productivity', event.target.value)}
-          />
-          {hasSetups && (
-            <p className="mt-1.5 text-sm text-gray">
-              Soma das configurações produtivas.
-            </p>
-          )}
-        </div>
+        )}
       </div>
     </div>
   )
@@ -554,6 +558,7 @@ export function AssetForm({
           vão para a Conta do patrimônio, perto do custo e do preço que eles
           mudam. Sem a seção (o bem ainda não detalhado), ficam aqui */}
       {form.detailed &&
+        hasProductionBlock &&
         (productionSlot
           ? createPortal(
               <fieldset disabled={!canEdit}>{productionBlock}</fieldset>,
