@@ -273,34 +273,34 @@ export function AssetForm({
         />
       </div>
 
-      {/* O quadro da foto tem o tamanho e a proporção (4:3) do cadastro de
-          produto (Maicol, 23/12/2026) */}
-      <div className="flex items-center gap-4">
-        <div className="relative aspect-[4/3] w-[163px] shrink-0 overflow-hidden rounded-lg border border-gray-300 bg-gray-50">
-          {form.imageUrl ? (
-            <Image
-              fill
-              unoptimized
-              src={form.imageUrl}
-              alt={form.name || 'Foto do patrimônio'}
-              className="object-cover"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center text-gray-400">
-              <IconPhoto
-                aria-hidden
-                size={ICON_SIZE.lg}
-                stroke={ICON_STROKE.lg}
-              />
-            </div>
-          )}
-        </div>
-        <div className="space-y-1.5">
+      {/* A foto fica à esquerda, no quadro 4:3 do cadastro de produto, e os
+          campos do bem ao lado dela (Maicol, 23/12/2026) */}
+      <div className="flex flex-col gap-6 md:flex-row md:items-start">
+        <div className="w-[163px] shrink-0 space-y-1.5">
           <div className="flex items-center gap-1.5">
             <p className="text-sm font-medium">Foto do patrimônio</p>
             <PhotoHint />
           </div>
-          <div className="flex items-center gap-2">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-gray-300 bg-gray-50">
+            {form.imageUrl ? (
+              <Image
+                fill
+                unoptimized
+                src={form.imageUrl}
+                alt={form.name || 'Foto do patrimônio'}
+                className="object-cover"
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center text-gray-400">
+                <IconPhoto
+                  aria-hidden
+                  size={ICON_SIZE.lg}
+                  stroke={ICON_STROKE.lg}
+                />
+              </div>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
             <Button
               size="sm"
               type="button"
@@ -330,123 +330,133 @@ export function AssetForm({
             />
           </div>
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="space-y-1.5">
-          <label htmlFor="asset-name" className="text-sm font-medium">
-            Nome
-            <RequiredMark />
-          </label>
-          <Input
-            id="asset-name"
-            value={form.name}
-            onChange={(event) => set('name', event.target.value)}
-          />
-        </div>
-        <SelectBasic
-          name="kind"
-          label="Agrupamento"
-          labelSuffix={<KindHint />}
-          value={form.kind}
-          onChange={(value) => set('kind', value as AssetKind)}
-          options={assetKindOptions}
-        />
-        <SelectBasic
-          name="sector"
-          label="Setor"
-          requiredMark
-          labelSuffix={<SectorHint />}
-          value={form.sectorId}
-          onChange={(value) => set('sectorId', value)}
-          options={sectorOptions}
-          emptyMessage="Nenhum setor ativo"
-        />
-      </div>
-
-      <div className="space-y-2">
-        <p className="text-sm font-medium text-gray-800">
-          Aquisição e depreciação
-        </p>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-1.5">
-              <label htmlFor="asset-date" className="text-sm font-medium">
-                Data da aquisição
-              </label>
-              <AcquisitionDateHint />
-            </div>
-            <Input
-              id="asset-date"
-              type="date"
-              value={form.acquisitionDate}
-              onChange={(event) => set('acquisitionDate', event.target.value)}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-1.5">
-              <label htmlFor="asset-value" className="text-sm font-medium">
-                Valor da aquisição
+        <div className="min-w-0 flex-1 space-y-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="space-y-1.5">
+              <label htmlFor="asset-name" className="text-sm font-medium">
+                Nome
                 <RequiredMark />
               </label>
-              <AcquisitionValueHint />
+              <Input
+                id="asset-name"
+                value={form.name}
+                onChange={(event) => set('name', event.target.value)}
+              />
             </div>
-            <Input
-              id="asset-value"
-              type="number"
-              min={0}
-              step="0.01"
-              startAdornment={<span className="text-sm">R$</span>}
-              value={form.acquisitionValue}
-              onChange={(event) => set('acquisitionValue', event.target.value)}
+            <SelectBasic
+              name="kind"
+              label="Agrupamento"
+              labelSuffix={<KindHint />}
+              value={form.kind}
+              onChange={(value) => set('kind', value as AssetKind)}
+              options={assetKindOptions}
+            />
+            <SelectBasic
+              name="sector"
+              label="Setor"
+              requiredMark
+              labelSuffix={<SectorHint />}
+              value={form.sectorId}
+              onChange={(value) => set('sectorId', value)}
+              options={sectorOptions}
+              emptyMessage="Nenhum setor ativo"
             />
           </div>
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-1.5">
-              <label htmlFor="asset-life" className="text-sm font-medium">
-                Vida útil
-              </label>
-              <UsefulLifeHint />
-            </div>
-            <Input
-              id="asset-life"
-              type="number"
-              min={1}
-              value={form.usefulLife}
-              endAdornment={<span className="text-sm">meses</span>}
-              onChange={(event) => set('usefulLife', event.target.value)}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-1.5">
-              <label htmlFor="asset-residual" className="text-sm font-medium">
-                Valor residual
-              </label>
-              <ResidualHint />
-            </div>
-            <Input
-              id="asset-residual"
-              type="number"
-              min={0}
-              max={99}
-              value={form.residualPercent}
-              endAdornment={<span className="text-sm">%</span>}
-              onChange={(event) => set('residualPercent', event.target.value)}
-            />
-            <p className="text-sm text-gray">
-              {formatCurrencyToBrl(residualValue)}
+
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-gray-800">
+              Aquisição e depreciação
             </p>
-          </div>
-          <div className="space-y-1.5 md:col-span-2">
-            <div className="flex items-center gap-1.5">
-              <p className="text-sm font-medium">Depreciação mensal</p>
-              <DepreciationHint />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5">
+                  <label htmlFor="asset-date" className="text-sm font-medium">
+                    Data da aquisição
+                  </label>
+                  <AcquisitionDateHint />
+                </div>
+                <Input
+                  id="asset-date"
+                  type="date"
+                  value={form.acquisitionDate}
+                  onChange={(event) =>
+                    set('acquisitionDate', event.target.value)
+                  }
+                />
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5">
+                  <label htmlFor="asset-value" className="text-sm font-medium">
+                    Valor da aquisição
+                    <RequiredMark />
+                  </label>
+                  <AcquisitionValueHint />
+                </div>
+                <Input
+                  id="asset-value"
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  startAdornment={<span className="text-sm">R$</span>}
+                  value={form.acquisitionValue}
+                  onChange={(event) =>
+                    set('acquisitionValue', event.target.value)
+                  }
+                />
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5">
+                  <label htmlFor="asset-life" className="text-sm font-medium">
+                    Vida útil
+                  </label>
+                  <UsefulLifeHint />
+                </div>
+                <Input
+                  id="asset-life"
+                  type="number"
+                  min={1}
+                  value={form.usefulLife}
+                  endAdornment={<span className="text-sm">meses</span>}
+                  onChange={(event) => set('usefulLife', event.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5">
+                  <label
+                    htmlFor="asset-residual"
+                    className="text-sm font-medium"
+                  >
+                    Valor residual
+                  </label>
+                  <ResidualHint />
+                </div>
+                <Input
+                  id="asset-residual"
+                  type="number"
+                  min={0}
+                  max={99}
+                  value={form.residualPercent}
+                  endAdornment={<span className="text-sm">%</span>}
+                  onChange={(event) =>
+                    set('residualPercent', event.target.value)
+                  }
+                />
+                <p className="text-sm text-gray">
+                  {formatCurrencyToBrl(residualValue)}
+                </p>
+              </div>
+              <div className="space-y-1.5 md:col-span-2">
+                <div className="flex items-center gap-1.5">
+                  <p className="text-sm font-medium">Depreciação mensal</p>
+                  <DepreciationHint />
+                </div>
+                <p className="text-lg font-semibold text-gray-900">
+                  {depreciation === null
+                    ? 'Não calculada'
+                    : formatCurrencyToBrl(depreciation)}
+                </p>
+              </div>
             </div>
-            <p className="text-lg font-semibold text-gray-900">
-              {depreciation === null
-                ? 'Não calculada'
-                : formatCurrencyToBrl(depreciation)}
-            </p>
           </div>
         </div>
       </div>
