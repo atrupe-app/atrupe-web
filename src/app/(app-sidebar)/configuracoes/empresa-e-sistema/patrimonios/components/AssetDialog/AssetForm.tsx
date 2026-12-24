@@ -84,9 +84,12 @@ interface Props {
   }[]
   canEdit: boolean
   onSaveHandle: (handle: AssetSaveHandle) => void
+  // Avisa se há o que mostrar em Outras configurações (o grupo de bens)
+  onOtherVisible?: (visible: boolean) => void
 }
 
 export const PRODUCTION_SLOT_ID = 'asset-production-slot'
+export const OTHER_SLOT_ID = 'asset-other-slot'
 
 const fromAsset = (asset: AssetRecord) => ({
   detailed: asset.detailed,
@@ -111,6 +114,7 @@ export function AssetForm({
   groups,
   canEdit,
   onSaveHandle,
+  onOtherVisible,
 }: Props) {
   const queryClient = useQueryClient()
   const fileInput = useRef<HTMLInputElement>(null)
@@ -118,8 +122,10 @@ export function AssetForm({
   const [advancedOpen, setAdvancedOpen] = useState(false)
   // O lugar da carga de produção, dentro da seção Conta do patrimônio
   const [productionSlot, setProductionSlot] = useState<HTMLElement | null>(null)
+  const [otherSlot, setOtherSlot] = useState<HTMLElement | null>(null)
   useEffect(() => {
     setProductionSlot(document.getElementById(PRODUCTION_SLOT_ID))
+    setOtherSlot(document.getElementById(OTHER_SLOT_ID))
   }, [asset.id, asset.detailed])
   const typed = !!asset.registerType
   const unitEditable = !typed || asset.registerType === 'FINISHING'
@@ -256,6 +262,35 @@ export function AssetForm({
     }
   }
 
+  // O grupo de bens equivalentes é configuração de depois (Maicol,
+  // 24/12/2026): fica em "Outras configurações", abaixo da precificação
+  // Só com grupo em que o bem cabe, ou se ele já está em um (18/12/2026)
+  const showGroup = groupOptions.length > 0 || form.groupId !== 'none'
+  useEffect(() => {
+    onOtherVisible?.(form.detailed && showGroup)
+  }, [onOtherVisible, form.detailed, showGroup])
+
+  const groupBlock = (
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {/* Só aparece com grupo em que o bem cabe, ou se ele já está em
+                um (18/12/2026) */}
+      {showGroup && (
+        <SelectBasic
+          name="group"
+          label="Grupo de bens equivalentes"
+          labelSuffix={<GroupHint />}
+          value={form.groupId}
+          onChange={(value) => {
+            set('groupId', value)
+            // Outro grupo, outra confirmação
+            setConflict(undefined)
+          }}
+          options={[{ value: 'none', label: 'Sem grupo' }, ...groupOptions]}
+        />
+      )}
+    </div>
+  )
+
   const productionBlock = (
     <div className="space-y-2">
       <p className="text-sm font-medium text-gray-800">Carga de produção</p>
@@ -299,22 +334,6 @@ export function AssetForm({
             </p>
           )}
         </div>
-        {/* Só aparece com grupo em que o bem cabe, ou se ele já está em
-                um (18/12/2026) */}
-        {(groupOptions.length > 0 || form.groupId !== 'none') && (
-          <SelectBasic
-            name="group"
-            label="Grupo de bens equivalentes"
-            labelSuffix={<GroupHint />}
-            value={form.groupId}
-            onChange={(value) => {
-              set('groupId', value)
-              // Outro grupo, outra confirmação
-              setConflict(undefined)
-            }}
-            options={[{ value: 'none', label: 'Sem grupo' }, ...groupOptions]}
-          />
-        )}
       </div>
     </div>
   )
@@ -541,6 +560,14 @@ export function AssetForm({
               productionSlot,
             )
           : productionBlock)}
+      {form.detailed &&
+        showGroup &&
+        (otherSlot
+          ? createPortal(
+              <fieldset disabled={!canEdit}>{groupBlock}</fieldset>,
+              otherSlot,
+            )
+          : groupBlock)}
 
       {/* O agrupamento vem do tipo de cadastro; no bem sem tipo, fica nas
           configurações avançadas (Maicol, 23/12/2026) */}

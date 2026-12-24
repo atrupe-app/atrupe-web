@@ -36,6 +36,7 @@ import {
 // Components
 import {
   AssetForm,
+  OTHER_SLOT_ID,
   PRODUCTION_SLOT_ID,
   type AssetSaveHandle,
 } from './AssetForm'
@@ -84,6 +85,7 @@ import { ICON_SIZE } from '@/components/ui/icon'
 
 export type AssetTab =
   | 'asset'
+  | 'other'
   | 'setups'
   | 'costs'
   | 'readings'
@@ -198,7 +200,9 @@ function AssetSection({
   title,
   Icon,
   children,
+  className,
 }: {
+  className?: string
   id: AssetTab
   title: string
   Icon: typeof IconGauge
@@ -209,7 +213,10 @@ function AssetSection({
   return (
     <section
       id={`asset-section-${id}`}
-      className="scroll-mt-4 rounded-lg border border-gray-200 bg-white"
+      className={cn(
+        'scroll-mt-4 rounded-lg border border-gray-200 bg-white',
+        className,
+      )}
     >
       {/* Título e ícone maiores: teste de layout só no patrimônio (Maicol,
           20/12/2026) */}
@@ -255,6 +262,9 @@ export function AssetDialog({
   const { hasAnyPermission } = usePermissions()
   const canEdit = hasAnyPermission(EDIT)
   const [tab, setTab] = useState<AssetTab>(initialTab)
+  // Outras configurações (24/12/2026): hoje, o grupo de bens equivalentes,
+  // que só aparece com grupo em que o bem caiba. O formulário avisa
+  const [hasOther, setHasOther] = useState(false)
   // O resumo abre a janela; as outras seções abrem pelo título ou pelo atalho
   const [openSections, setOpenSections] = useState<AssetTab[]>(['asset'])
   const openSection = (id: AssetTab) =>
@@ -411,7 +421,10 @@ export function AssetDialog({
           ? [
               { id: 'costs' as const, label: 'Centro de custos' },
               { id: 'setups' as const, label: 'Configurações produtivas' },
-              { id: 'account' as const, label: 'Conta do patrimônio' },
+              { id: 'account' as const, label: 'Precificação' },
+              ...(hasOther
+                ? [{ id: 'other' as const, label: 'Outras configurações' }]
+                : []),
               { id: 'readings' as const, label: 'Leituras' },
             ]
           : []),
@@ -508,6 +521,7 @@ export function AssetDialog({
                           groups={groups}
                           canEdit={canEdit && !isInactive}
                           onSaveHandle={setSaveHandle}
+                          onOtherVisible={setHasOther}
                         />
                       </AssetSection>
                       {showPrinting && (
@@ -556,7 +570,7 @@ export function AssetDialog({
                           </AssetSection>
                           <AssetSection
                             id="account"
-                            title="Conta do patrimônio"
+                            title="Precificação"
                             Icon={IconReceipt}
                           >
                             {/* A carga de produção e o grupo de bens: o
@@ -566,6 +580,15 @@ export function AssetDialog({
                               className="mb-5 border-b border-gray-100 pb-5 empty:hidden"
                             />
                             <AssetAccountSection asset={asset} />
+                          </AssetSection>
+                          <AssetSection
+                            id="other"
+                            title="Outras configurações"
+                            Icon={IconAdjustments}
+                            // Sem grupo em que o bem caiba, a seção some
+                            className="[&:has(#asset-other-slot:empty)]:hidden"
+                          >
+                            <div id={OTHER_SLOT_ID} />
                           </AssetSection>
                           <AssetSection
                             id="readings"
