@@ -120,6 +120,10 @@ type ApiLine = {
   sale?: number | null
 }
 
+// O processo de um complemento (PRO, 23/12/2026): o produto que ele
+// representa e se o complemento já vende pela conta do processo
+export type ProcessComplement = { productId: string; approved: boolean }
+
 type ApiDetail = {
   id: string
   name: string
@@ -130,6 +134,7 @@ type ApiDetail = {
   taskType: string
   sellerInstructions: string
   isActive: boolean
+  complement?: ProcessComplement | null
   category: string
   rules: SaleRules
   measure: { quantity: number; width: number; height: number }
@@ -346,6 +351,7 @@ type ApiListItem = {
   kinds: ResourceKind[]
   incomplete: boolean
   isActive: boolean
+  complement?: ProcessComplement | null
   usedIn: number
 }
 
@@ -362,6 +368,7 @@ const listItem = (item: ApiListItem) => ({
   kinds: item.kinds,
   incomplete: item.incomplete,
   active: item.isActive,
+  complement: item.complement ?? null,
   usedIn: item.usedIn,
 })
 
@@ -446,7 +453,24 @@ export const getProcessDetail = async ({
     resourceSummary: detail.resourceSummary.map(toSummary),
     measure: measureOf(detail.measure),
     usedIn: detail.usedIn,
+    complement: detail.complement ?? null,
   })
+}
+
+// Aprova o processo do complemento para a venda, ou volta atrás
+export const setComplementApproval = async ({
+  processId,
+  approved,
+}: {
+  processId: string
+  approved: boolean
+}) => {
+  const res: ApiResult = await updateItemNew({
+    route: `/process/${idOf(processId)}/complement-approval`,
+    data: { approved },
+  })
+  if (!res.success) return fail(res, null)
+  return ok(null)
 }
 
 export const createProcessDef = async ({

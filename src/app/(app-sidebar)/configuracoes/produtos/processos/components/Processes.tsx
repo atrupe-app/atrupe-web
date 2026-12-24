@@ -155,6 +155,16 @@ export function Processes({ searchParams }: SearchParamsType) {
                                   <p className="text-sm text-gray">
                                     {process.category}
                                   </p>
+                                  {process.complement && (
+                                    <Badge
+                                      variant="blueLight"
+                                      className="mt-1 mr-1"
+                                    >
+                                      {process.complement.approved
+                                        ? 'Complemento · vende pelo processo'
+                                        : 'Complemento · vende pelo cadastro'}
+                                    </Badge>
+                                  )}
                                   {process.incomplete && (
                                     <Badge
                                       variant="warningLight"

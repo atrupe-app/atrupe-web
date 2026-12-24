@@ -27530,5 +27530,29 @@
   "b97907935f": {
     "es": "Este bien está en un grupo de bienes equivalentes: el precio es el del grupo y se edita en",
     "en": "This asset is in a group of equivalent assets: the price is the group's and is edited in"
+  },
+  "7f56917f81": {
+    "es": "Aprobado: el complemento se vende por el cálculo de este proceso.",
+    "en": "Approved: the add-on sells by this process's calculation."
+  },
+  "63818959f4": {
+    "es": "En montaje: el complemento sigue vendiéndose por el precio de su registro.",
+    "en": "In assembly: the add-on keeps selling by its registered price."
+  },
+  "d7c4ca961d": {
+    "es": "Volver a vender por el registro",
+    "en": "Go back to selling by the register"
+  },
+  "97ddeb2787": {
+    "es": "Aprobar para la venta",
+    "en": "Approve for sale"
+  },
+  "9d17565bc7": {
+    "es": "Complemento · se vende por el proceso",
+    "en": "Add-on · sells by the process"
+  },
+  "b1a4b77702": {
+    "es": "Complemento · se vende por el registro",
+    "en": "Add-on · sells by the register"
   }
 }
