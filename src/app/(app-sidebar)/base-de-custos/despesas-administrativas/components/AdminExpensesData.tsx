@@ -82,17 +82,39 @@ export function AdminExpensesData({
         <Table className="min-w-[1040px]">
           <TableHeader>
             <TableRow className="bg-gray-50">
-              <TableHead className="w-[26%] min-w-[200px]">Conta</TableHead>
+              <TableHead className="w-[22%] min-w-[180px]">Conta</TableHead>
               {valueColumns.map((column) => (
                 <TableHead
                   key={column.key}
-                  className="w-[10%] px-3 text-right whitespace-nowrap"
+                  className="w-[9%] px-3 text-right whitespace-nowrap"
                 >
                   {column.label}
                 </TableHead>
               ))}
-              <TableHead className="w-[12%]">Critério</TableHead>
-              <TableHead className="w-[16%] text-right">
+              <TableHead className="w-[10%] px-3 text-right">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                  Vencido
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        aria-label="O que é o vencido"
+                        className="text-gray-400 hover:text-gray-600"
+                      >
+                        <IconInfoCircle aria-hidden size={ICON_SIZE.sm} />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                      <p>
+                        Total vencido e não pago da conta. É só um aviso: não
+                        entra nas médias, que consideram o que foi pago.
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                </span>
+              </TableHead>
+              <TableHead className="w-[11%]">Critério</TableHead>
+              <TableHead className="w-[15%] text-right">
                 <span className="inline-flex items-center gap-1">
                   Custo mensal de referência
                   <Tooltip>
@@ -115,12 +137,12 @@ export function AdminExpensesData({
                   </Tooltip>
                 </span>
               </TableHead>
-              <TableHead className="w-[8%]" />
+              <TableHead className="w-[6%]" />
             </TableRow>
           </TableHeader>
           <TableBody>
             {isLoading ? (
-              <TableSkeletonRows cols={8} />
+              <TableSkeletonRows cols={9} />
             ) : (
               accounts.map((account) => (
                 <TableRow key={account.id}>
@@ -145,6 +167,18 @@ export function AdminExpensesData({
                       {formatValue(account[column.key])}
                     </TableCell>
                   ))}
+                  <TableCell
+                    className={cn(
+                      'px-3 text-right whitespace-nowrap',
+                      account.overdue
+                        ? 'text-warning-700 font-medium'
+                        : 'text-gray',
+                    )}
+                  >
+                    {account.overdue
+                      ? formatCurrencyToBrl(account.overdue)
+                      : '-'}
+                  </TableCell>
                   <TableCell>
                     <Badge
                       variant={costCriterionObj[account.criterion].variant}

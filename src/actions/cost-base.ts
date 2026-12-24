@@ -93,6 +93,7 @@ const toAccount = (account: ApiRow): AdminExpenseAccount => ({
   avg3: numOrNull(account.avg3),
   avg6: numOrNull(account.avg6),
   avg12: numOrNull(account.avg12),
+  overdue: num(account.overdue),
   criterion: account.criterion as CostCriterion,
   manualValue: numOrNull(account.manualValue),
   referenceValue: numOrNull(account.referenceValue),

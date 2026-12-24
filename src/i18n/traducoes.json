@@ -27794,5 +27794,13 @@
   "42dc032a50": {
     "es": "{name} desvinculado",
     "en": "{name} unlinked"
+  },
+  "b558ee366a": {
+    "es": "Qué es lo vencido",
+    "en": "What overdue means"
+  },
+  "1513ab5380": {
+    "es": "Total vencido y no pagado de la cuenta. Es solo un aviso: no entra en los promedios, que consideran lo que se pagó.",
+    "en": "Total overdue and unpaid amount of the account. It is only a warning: it is not included in the averages, which consider what was paid."
   }
 }
