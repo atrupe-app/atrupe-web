@@ -245,9 +245,9 @@ export function SidebarComponent(props: Props) {
           <div className="border-b border-gray-200">
             <div
               className={cn(
-                // 16 px acima e abaixo do logo, a mesma distância dos botões
-                // à lateral (Maicol, 18/12/2026)
-                'relative flex h-[76px] items-center transition-all ease-decelerate-mid duration-gentle',
+                // Caixa e logo maiores (Maicol, 24/12/2026): logo de até
+                // 168 × 48 px, com 20 px acima e abaixo
+                'relative flex h-[88px] items-center transition-all ease-decelerate-mid duration-gentle',
                 collapsed ? 'justify-center px-2' : 'justify-between px-4',
               )}
             >
@@ -259,7 +259,7 @@ export function SidebarComponent(props: Props) {
                     // min-h e não h: com altura fixa, o h-full das imagens
                     // passaria a valer e logos mais altos cresceriam
                     className={cn(
-                      'relative flex min-h-11 shrink-0 items-center rounded px-1 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1',
+                      'relative flex min-h-12 shrink-0 items-center rounded px-1 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1',
                       collapsed ? 'w-10' : 'min-w-16',
                     )}
                   >
@@ -269,10 +269,10 @@ export function SidebarComponent(props: Props) {
                       src={companyLogo || logo}
                       alt="logo empresa"
                       aria-hidden
-                      width={124}
-                      height={30}
+                      width={168}
+                      height={41}
                       className={cn(
-                        'min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
+                        'min-w-[168px] max-h-12 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
                         collapsed
                           ? 'pointer-events-none -ml-44 opacity-0'
                           : 'ml-0',
@@ -286,10 +286,10 @@ export function SidebarComponent(props: Props) {
                         src={darkLogo}
                         alt="logo empresa"
                         aria-hidden
-                        width={124}
-                        height={30}
+                        width={168}
+                        height={41}
                         className={cn(
-                          'hidden dark:block min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
+                          'hidden dark:block min-w-[168px] max-h-12 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
                           collapsed
                             ? 'pointer-events-none -ml-44 opacity-0'
                             : 'ml-0',
