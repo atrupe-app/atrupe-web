@@ -285,6 +285,8 @@ export function AssetDialog({
   const [selling, setSelling] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveHandle, setSaveHandle] = useState<AssetSaveHandle | null>(null)
+  // O preço alterado na seção Precificação: o mesmo Salvar grava (24/12/2026)
+  const [priceHandle, setPriceHandle] = useState<AssetSaveHandle | null>(null)
 
   useEffect(() => {
     if (open) setTab(initialTab)
@@ -303,11 +305,11 @@ export function AssetDialog({
 
   // Fechar com o cadastro alterado avisa, como no processo
   const close = () => {
-    if (!saveHandle?.dirty) return onOpenChange(false)
+    if (!saveHandle?.dirty && !priceHandle?.dirty) return onOpenChange(false)
     alertDialog.open({
       title: 'Descartar alterações',
       description:
-        'O que mudou na aba Patrimônio ainda não foi salvo. Fechar descarta essas alterações.',
+        'O que mudou no cadastro ou no preço ainda não foi salvo. Fechar descarta essas alterações.',
       confirmLabel: 'Descartar',
       confirmVariant: 'error',
       onConfirm: () => onOpenChange(false),
@@ -318,9 +320,12 @@ export function AssetDialog({
     if (!saveHandle) return onOpenChange(false)
     setSaving(true)
     const ok = await saveHandle.save()
+    // O cadastro primeiro; depois o preço que mudou na seção Precificação
+    const priced = ok && priceHandle?.dirty ? await priceHandle.save() : ok
     setSaving(false)
-    if (ok) onOpenChange(false)
-    else setTab('asset')
+    if (ok && priced) onOpenChange(false)
+    else if (!ok) setTab('asset')
+    else goTo('account')
   }
 
   // Registro com histórico é inativado, não excluído: o patrimônio tem
@@ -568,7 +573,10 @@ export function AssetDialog({
                             title="Precificação"
                             Icon={IconReceipt}
                           >
-                            <AssetAccountSection asset={asset} />
+                            <AssetAccountSection
+                              asset={asset}
+                              onPriceHandle={setPriceHandle}
+                            />
                           </AssetSection>
                           <AssetSection
                             id="other"

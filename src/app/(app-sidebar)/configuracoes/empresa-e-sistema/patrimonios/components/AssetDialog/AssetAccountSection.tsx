@@ -7,10 +7,13 @@
 // mudou num lugar, mudou no outro. O bem de um grupo de equivalentes mostra
 // as linhas do grupo, que é onde o preço dele mora.
 
-import { useState } from 'react'
+import { useRef } from 'react'
 
 import { Skeleton } from '@/components/ui/skeleton'
-import { EditPriceModal } from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
+import {
+  EditPriceModal,
+  type PriceEditHandle,
+} from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
 import { PermissionGate } from '@/components/common/PermissionGate'
 
 import { getPricingItemsByIds } from '@/actions/pricing'
@@ -18,7 +21,6 @@ import { cn, formatMoney } from '@/lib/utils'
 
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
-import { assetUnitShort } from '@/consts/assets'
 import { PRODUCTION_SLOT_ID } from './AssetForm'
 
 import type { AssetRecord } from '../../types'
@@ -32,14 +34,20 @@ const sumOf = (asset: AssetRecord, nature: string) =>
     .filter((cost) => cost.nature === nature)
     .reduce((sum, cost) => sum + (cost.monthlyCost || 0), 0)
 
-export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
+export function AssetAccountSection({
+  asset,
+  onPriceHandle,
+}: {
+  asset: AssetRecord
+  // O preço alterado nos quadros, para o Salvar da janela gravar junto
+  onPriceHandle?: (handle: PriceEditHandle | null) => void
+}) {
   const depreciation = asset.monthlyDepreciation
   const fixed = sumOf(asset, 'FIXED')
   const machineVariable = sumOf(asset, 'MACHINE_VARIABLE')
   const setupVariable = sumOf(asset, 'SETUP_VARIABLE')
   const month = (depreciation ?? 0) + fixed + machineVariable + setupVariable
   const queryClient = useQueryClient()
-  const [pickedId, setPickedId] = useState<string>()
   const grouped = !!asset.groupId
 
   const setupIds = asset.setups.map((setup) => `setup:${setup.id}`)
@@ -56,7 +64,40 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
     },
   })
 
-  const current = items.find((item) => item.id === pickedId) ?? items[0]
+  // O que cada quadro tem para gravar; a janela do bem junta tudo no
+  // Salvar dela
+  const handles = useRef(new Map<string, PriceEditHandle>())
+  const setters = useRef(
+    new Map<string, (handle: PriceEditHandle | null) => void>(),
+  )
+  const report = () => {
+    const pending = Array.from(handles.current.values()).filter(
+      (handle) => handle.dirty,
+    )
+    onPriceHandle?.(
+      pending.length
+        ? {
+            dirty: true,
+            save: async () => {
+              for (const handle of pending) {
+                if (!(await handle.save())) return false
+              }
+              return true
+            },
+          }
+        : null,
+    )
+  }
+  const handleOf = (id: string) => {
+    if (!setters.current.has(id)) {
+      setters.current.set(id, (handle) => {
+        if (handle) handles.current.set(id, handle)
+        else handles.current.delete(id)
+        report()
+      })
+    }
+    return setters.current.get(id)!
+  }
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ['asset-pricing'] })
     queryClient.invalidateQueries({ queryKey: ['asset', asset.id] })
@@ -97,90 +138,64 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
             </span>
           </div>
         </div>
-        <div className="overflow-hidden rounded-lg border border-gray-200">
-          <p className={CARD_TITLE}>Carga de produção</p>
-          {/* O volume mensal: o formulário do resumo desenha aqui, e ele é
-              gravado pelo Salvar do rodapé */}
-          <div id={PRODUCTION_SLOT_ID} className="px-4 py-3 empty:hidden" />
-          {asset.setups.map((setup) => (
-            <div
-              key={setup.id}
-              className={cn(CARD_ROW, 'border-t border-gray-100')}
-            >
-              <span className="text-gray-900">
-                Custo por {assetUnitShort[setup.unit]}
-                {asset.setups.length > 1 ? ` · ${setup.name}` : ''}
-              </span>
-              <span className="font-medium tabular-nums text-gray-800">
-                {setup.unitCost === null ? '-' : formatMoney(setup.unitCost)}
-              </span>
-            </div>
-          ))}
-        </div>
+        {/* Com configuração produtiva, o volume de cada uma já está no
+            quadro de precificação dela: aqui ele não repete */}
+        {asset.setups.length === 0 && (
+          <div className="overflow-hidden rounded-lg border border-gray-200">
+            <p className={CARD_TITLE}>Carga de produção</p>
+            <div id={PRODUCTION_SLOT_ID} className="px-4 py-3 empty:hidden" />
+          </div>
+        )}
       </div>
       <div>
         <p className="mb-2 text-sm font-medium text-gray-800">Precificação</p>
         {isLoading ? (
           <Skeleton className="h-40 w-full" />
-        ) : !current ? (
+        ) : items.length === 0 ? (
           <p className="text-sm text-gray">
             {asset.setups.length === 0
               ? 'Este patrimônio ainda não tem configuração produtiva. O custo por unidade e o preço aparecem depois de cadastrar a primeira.'
               : 'Ainda não há custo calculado para precificar este patrimônio.'}
           </p>
         ) : (
-          <div className="space-y-3">
-            {/* Uma configuração por vez: o quadro é o mesmo "Editar
-                precificação" da tela Precificação, desenhado aqui dentro */}
-            {items.length > 1 && (
-              <div
-                role="tablist"
-                aria-label="Configuração a precificar"
-                className="flex flex-wrap gap-2"
-              >
-                {items.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={item.id === current.id}
-                    onClick={() => setPickedId(item.id)}
-                    className={cn(
-                      'rounded-md border px-3 py-1 text-sm',
-                      item.id === current.id
-                        ? 'border-brand-500 bg-brand-50 text-brand-700'
-                        : 'border-gray-200 text-gray-700 hover:border-gray-300',
-                    )}
-                  >
+          <div className="space-y-4">
+            {/* Um quadro por configuração (Maicol, 24/12/2026): 4 passes e 6
+                passes são dois produtos, cada um com o preço dele. É o mesmo
+                "Editar precificação" da tela Precificação, desenhado aqui; o
+                preço é gravado pelo Salvar do rodapé da janela */}
+            {items.map((item) => (
+              <div key={item.id} className="space-y-2">
+                {items.length > 1 && (
+                  <p className="text-sm font-semibold text-gray-900">
                     {item.name}
-                  </button>
-                ))}
+                  </p>
+                )}
+                <PermissionGate
+                  permissions={['cost:pricing:edit']}
+                  fallback={
+                    <p className="text-sm text-gray">
+                      {item.price === null
+                        ? 'Sem preço.'
+                        : `Preço praticado: ${formatMoney(item.price)} por ${item.unit}.`}
+                    </p>
+                  }
+                >
+                  <EditPriceModal
+                    inline
+                    open
+                    group="machines"
+                    item={item}
+                    initialVolume={
+                      asset.setups.find(
+                        (setup) => `setup:${setup.id}` === item.id,
+                      )?.monthlyProductivity
+                    }
+                    onInlineHandle={handleOf(item.id)}
+                    onOpenChange={refresh}
+                  />
+                </PermissionGate>
               </div>
-            )}
-            <PermissionGate
-              permissions={['cost:pricing:edit']}
-              fallback={
-                <p className="text-sm text-gray">
-                  {current.price === null
-                    ? 'Sem preço.'
-                    : `Preço praticado: ${formatMoney(current.price)} por ${current.unit}.`}
-                </p>
-              }
-            >
-              <EditPriceModal
-                inline
-                open
-                key={current.id}
-                group="machines"
-                item={current}
-                initialVolume={
-                  asset.setups.find(
-                    (setup) => `setup:${setup.id}` === current.id,
-                  )?.monthlyProductivity
-                }
-                onOpenChange={refresh}
-              />
-            </PermissionGate>
+            ))}
             <p className="text-sm text-gray">
               {grouped
                 ? 'Este bem está num grupo de bens equivalentes: o preço é o do grupo, e vale para todos os bens dele. É o mesmo da Precificação.'

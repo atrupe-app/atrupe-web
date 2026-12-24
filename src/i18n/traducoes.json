@@ -27682,5 +27682,21 @@
   "5ad81edd0f": {
     "es": "Costo por",
     "en": "Cost per"
+  },
+  "b7ad6b75f0": {
+    "es": "Lo que cambió en el registro o en el precio aún no se guardó. Cerrar descarta esos cambios.",
+    "en": "What changed in the register or in the price has not been saved yet. Closing discards those changes."
+  },
+  "a49c7095b6": {
+    "es": "Este precio se guardará al guardar.",
+    "en": "This price will be saved when you save."
+  },
+  "d3796546df": {
+    "es": "Aún sin precio guardado: el valor de arriba es la sugerencia.",
+    "en": "No price saved yet: the value above is the suggestion."
+  },
+  "cd4ba61d7f": {
+    "es": "Usar el precio sugerido",
+    "en": "Use the suggested price"
   }
 }

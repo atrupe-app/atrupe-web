@@ -56,6 +56,11 @@ import {
 } from '@tabler/icons-react'
 import { ICON_SIZE } from '@/components/ui/icon'
 
+export type PriceEditHandle = {
+  dirty: boolean
+  save: () => Promise<boolean>
+}
+
 interface Props {
   // Desenha o quadro dentro da tela, sem a janela (a seção Precificação do
   // patrimônio)
@@ -63,6 +68,9 @@ interface Props {
   // O volume do mês já conhecido (a carga de produção da configuração): a
   // estimativa do mês abre preenchida
   initialVolume?: number
+  // Dentro de outra tela que tem o Salvar dela (o patrimônio): o quadro não
+  // mostra botão próprio e entrega o que mudou e como gravar
+  onInlineHandle?: (handle: PriceEditHandle | null) => void
   group: PricingGroup
   item?: PricingItem
   open: boolean
@@ -94,6 +102,7 @@ export function EditPriceModal({
   priceTiers,
   inline,
   initialVolume,
+  onInlineHandle,
 }: Props) {
   const queryClient = useQueryClient()
   const [rule, setRule] = useState<PriceRule>('VARIABLE')
@@ -101,6 +110,14 @@ export function EditPriceModal({
   const [price, setPrice] = useState('')
   const [profit, setProfit] = useState('')
   const [volume, setVolume] = useState('')
+  // O que o quadro abriu mostrando, para saber se a pessoa mudou algo; e o
+  // "usar o preço sugerido" do item que ainda não tem preço
+  const initial = useRef({
+    rule: 'VARIABLE' as PriceRule,
+    price: '',
+    profit: '',
+  })
+  const [accepted, setAccepted] = useState(false)
 
   // Só os parâmetros (a rota aceita também quem edita produto), e só com o
   // modal aberto: fechado, ele continua montado nas listas
@@ -153,6 +170,12 @@ export function EditPriceModal({
             ? parameters.desiredMargin / 10
             : 0
     setProfit(currentProfit.toFixed(1))
+    initial.current = {
+      rule: item.price ? item.rule : 'VARIABLE',
+      price: item.price ? (item.price / 100).toFixed(2) : '',
+      profit: currentProfit.toFixed(1),
+    }
+    setAccepted(false)
     setVolume(initialVolume ? String(initialVolume) : '')
   }, [
     item,
@@ -252,7 +275,7 @@ export function EditPriceModal({
   const invalidate = (...keys: string[]) =>
     keys.forEach((key) => queryClient.invalidateQueries({ queryKey: [key] }))
 
-  const { mutate, isPending } = useMutation({
+  const { mutate, mutateAsync, isPending } = useMutation({
     mutationFn: () =>
       onSave
         ? onSave({
@@ -551,6 +574,35 @@ export function EditPriceModal({
       )}
     </>
   )
+  const canSave =
+    !isLoadingParameters &&
+    !!effectivePrice &&
+    !needsCost &&
+    !variableProblem &&
+    !(rule === 'VARIABLE' && cost === null)
+  const dirty =
+    accepted ||
+    rule !== initial.current.rule ||
+    (rule === 'VARIABLE'
+      ? profit !== initial.current.profit
+      : price !== initial.current.price)
+  useEffect(() => {
+    if (!onInlineHandle) return
+    onInlineHandle({
+      dirty: dirty && canSave,
+      save: async () => {
+        try {
+          const response = await mutateAsync()
+          return !!response.success
+        } catch {
+          return false
+        }
+      },
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onInlineHandle, dirty, canSave, rule, price, profit])
+  useEffect(() => () => onInlineHandle?.(null), [onInlineHandle])
+
   const saveButton = (
     <Button
       type="button"
@@ -575,9 +627,34 @@ export function EditPriceModal({
     return (
       <div className="rounded-lg border border-gray-200 bg-white">
         <div className="p-5">{body}</div>
-        <div className="flex justify-end border-t border-gray-100 px-5 py-3">
-          {saveButton}
-        </div>
+        {onInlineHandle ? (
+          // O preço é gravado pelo Salvar da tela em volta. O item ainda sem
+          // preço mostra a sugestão: só grava se a pessoa aceitar ou mexer
+          item?.price === null &&
+          canSave && (
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 px-5 py-3">
+              <p className="text-sm text-gray">
+                {dirty
+                  ? 'Este preço será gravado ao salvar.'
+                  : 'Ainda sem preço gravado: o valor acima é a sugestão.'}
+              </p>
+              {!dirty && (
+                <Button
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                  onClick={() => setAccepted(true)}
+                >
+                  Usar o preço sugerido
+                </Button>
+              )}
+            </div>
+          )
+        ) : (
+          <div className="flex justify-end border-t border-gray-100 px-5 py-3">
+            {saveButton}
+          </div>
+        )}
       </div>
     )
   }
