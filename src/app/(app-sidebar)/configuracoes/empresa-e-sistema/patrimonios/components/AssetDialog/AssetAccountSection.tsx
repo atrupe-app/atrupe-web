@@ -7,9 +7,15 @@
 // mudou num lugar, mudou no outro. O bem de um grupo de equivalentes mostra
 // as linhas do grupo, que é onde o preço dele mora.
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
 import { Skeleton } from '@/components/ui/skeleton'
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from '@/components/ui/chart'
 import {
   EditPriceModal,
   type PriceEditHandle,
@@ -20,10 +26,13 @@ import { getPricingItemsByIds } from '@/actions/pricing'
 import { cn, formatMoney } from '@/lib/utils'
 
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Cell, Pie, PieChart } from 'recharts'
 
 import { PRODUCTION_SLOT_ID } from './AssetForm'
 
 import type { AssetRecord } from '../../types'
+
+const COST_CHART = {} satisfies ChartConfig
 
 const CARD_TITLE =
   'border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700'
@@ -66,6 +75,10 @@ export function AssetAccountSection({
 
   // O que cada quadro tem para gravar; a janela do bem junta tudo no
   // Salvar dela
+  const [pickedId, setPickedId] = useState<string>()
+  const currentId = items.some((item) => item.id === pickedId)
+    ? pickedId
+    : items[0]?.id
   const handles = useRef(new Map<string, PriceEditHandle>())
   const setters = useRef(
     new Map<string, (handle: PriceEditHandle | null) => void>(),
@@ -105,6 +118,26 @@ export function AssetAccountSection({
     queryClient.invalidateQueries({ queryKey: ['pricing-items'] })
   }
 
+  // As partes do custo que têm valor, para o gráfico
+  const parts = [
+    {
+      name: 'Depreciação',
+      value: depreciation ?? 0,
+      color: 'var(--chart-blue)',
+    },
+    { name: 'Custos fixos', value: fixed, color: 'var(--chart-indigo)' },
+    {
+      name: 'Variáveis da máquina',
+      value: machineVariable,
+      color: 'var(--chart-orange)',
+    },
+    {
+      name: 'Variáveis das configurações',
+      value: setupVariable,
+      color: 'var(--chart-success)',
+    },
+  ].filter((part) => part.value > 0)
+
   const rows: [string, number | null][] = [
     ['Depreciação', depreciation],
     ['Custos fixos', fixed],
@@ -138,6 +171,62 @@ export function AssetAccountSection({
             </span>
           </div>
         </div>
+        {/* Do que o custo do mês é feito (Maicol, 24/12/2026): o gráfico
+            ocupa o espaço ao lado e mostra o peso de cada parte */}
+        {month > 0 && (
+          <div className="overflow-hidden rounded-lg border border-gray-200">
+            <p className={CARD_TITLE}>Composição do custo</p>
+            <div className="flex flex-wrap items-center justify-center gap-6 px-4 py-4">
+              <ChartContainer
+                config={COST_CHART}
+                className="h-[170px] w-[170px] shrink-0"
+              >
+                <PieChart>
+                  <ChartTooltip
+                    cursor={false}
+                    content={
+                      <ChartTooltipContent
+                        hideLabel
+                        formatter={(value, name) =>
+                          `${name}: ${formatMoney(Number(value))}`
+                        }
+                      />
+                    }
+                  />
+                  <Pie
+                    data={parts}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={48}
+                    outerRadius={82}
+                    paddingAngle={parts.length > 1 ? 2 : 0}
+                    dataKey="value"
+                    nameKey="name"
+                  >
+                    {parts.map((part) => (
+                      <Cell key={part.name} fill={part.color} stroke="none" />
+                    ))}
+                  </Pie>
+                </PieChart>
+              </ChartContainer>
+              <ul className="space-y-2 text-sm">
+                {parts.map((part) => (
+                  <li key={part.name} className="flex items-center gap-2">
+                    <span
+                      aria-hidden
+                      className="h-3 w-3 shrink-0 rounded-sm"
+                      style={{ backgroundColor: part.color }}
+                    />
+                    <span className="text-gray-700">{part.name}</span>
+                    <span className="font-medium tabular-nums text-gray-900">
+                      {`${((part.value / month) * 100).toFixed(1).replace('.', ',')}%`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
         {/* O volume do bem sem configuração (e a unidade do equipamento
             de acabamento): o formulário do resumo desenha aqui, e o Salvar
             do rodapé grava. Sem nada a mostrar, o quadro some */}
@@ -158,17 +247,43 @@ export function AssetAccountSection({
           </p>
         ) : (
           <div className="space-y-4">
-            {/* Um quadro por configuração (Maicol, 24/12/2026): 4 passes e 6
+            {/* Uma aba por configuração (Maicol, 24/12/2026): 4 passes e 6
                 passes são dois produtos, cada um com o preço dele. É o mesmo
                 "Editar precificação" da tela Precificação, desenhado aqui; o
                 preço é gravado pelo Salvar do rodapé da janela */}
-            {items.map((item) => (
-              <div key={item.id} className="space-y-2">
-                {items.length > 1 && (
-                  <p className="text-sm font-semibold text-gray-900">
+            {items.length > 1 && (
+              <div
+                role="tablist"
+                aria-label="Configuração a precificar"
+                className="flex flex-wrap gap-1 border-b border-gray-200"
+              >
+                {items.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={item.id === currentId}
+                    onClick={() => setPickedId(item.id)}
+                    className={cn(
+                      '-mb-px border-b-2 px-3 py-2 text-sm font-medium',
+                      item.id === currentId
+                        ? 'border-brand-500 text-brand-700'
+                        : 'border-transparent text-gray-600 hover:text-gray-900',
+                    )}
+                  >
                     {item.name}
-                  </p>
-                )}
+                  </button>
+                ))}
+              </div>
+            )}
+            {/* Todos os quadros ficam montados, só o da aba aparece: o que
+                foi mexido numa aba não se perde ao olhar a outra */}
+            {items.map((item) => (
+              <div
+                key={item.id}
+                role="tabpanel"
+                className={cn(item.id !== currentId && 'hidden')}
+              >
                 <PermissionGate
                   permissions={['cost:pricing:edit']}
                   fallback={

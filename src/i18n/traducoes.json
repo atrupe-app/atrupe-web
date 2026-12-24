@@ -27702,5 +27702,9 @@
   "5a161e716c": {
     "es": "No fue posible leer los parámetros de la precificación ({parametersError}). La simulación de abajo está sin los cargos; el precio se verifica al guardar.",
     "en": "Could not read the pricing parameters ({parametersError}). The simulation below has no charges; the price is checked on save."
+  },
+  "08ae59c83c": {
+    "es": "Composición del costo",
+    "en": "Cost breakdown"
   }
 }
