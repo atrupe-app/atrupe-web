@@ -517,7 +517,9 @@ export function AssetForm({
                   <p className="text-sm font-medium">Depreciação mensal</p>
                   <DepreciationHint />
                 </div>
-                <p className="text-lg font-semibold text-gray-900">
+                {/* Na altura do campo ao lado, para o valor ficar na mesma linha
+                    do percentual (Maicol, 24/12/2026) */}
+                <p className="flex h-[var(--campo-h)] items-center text-lg font-semibold text-gray-900">
                   {depreciation === null
                     ? 'Não calculada'
                     : formatCurrencyToBrl(depreciation)}
