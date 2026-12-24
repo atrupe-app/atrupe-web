@@ -19834,6 +19834,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/NewProcess.tsx:488 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/components/ProcessEditor.tsx:473 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/components/ProcessEditor.tsx:488 (propriedade:cancelLabel)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:187 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:204 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:405 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:1253 (jsx)",
@@ -20155,6 +20156,18 @@
    "src/components/fiscal/FiscalOnboardingModal.tsx:489 (jsx)",
    "src/components/fiscal/FiscalOnboardingModal.tsx:492 (atributo:placeholder)",
    "src/components/layout/MyProfile/index.tsx:241 (atributo:label)"
+  ]
+ },
+ "comum.geral.clear": {
+  "pt": "Limpar",
+  "marcas": [
+   "fiscal-br"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:331 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:522 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:459 (jsx)",
+   "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceTransport.tsx:169 (jsx)"
   ]
  },
  "comum.geral.clickToSelectTheCsv": {
@@ -20779,6 +20792,8 @@
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/NewProcess.tsx:343 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/NewProcess.tsx:345 (atributo:placeholder)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/components/ProcessEditor.tsx:701 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateFilter.tsx:79 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:268 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/NextStepDialog.tsx:297 (atributo:label)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:164 (jsx)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:552 (atributo:label)",
@@ -21448,6 +21463,8 @@
    "src/app/(app-sidebar)/cadastros/fornecedores/components/SuppliersTable/SuppliersFilter.tsx:34 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/grupos/components/AssetGroups.tsx:138 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsFilter.tsx:69 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateFilter.tsx:87 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:267 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/CompanyFields.tsx:77 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:75 (atributo:label)",
    "src/app/sandbox/microinteracoes/page.tsx:218 (jsx)"
@@ -22838,6 +22855,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsData.tsx:310 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/InactivateMaterialDialog.tsx:145 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/InactivateProcessDialog.tsx:125 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:254 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2180 (jsx)",
    "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:166 (jsx)",
    "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:61 (jsx)",
@@ -22857,6 +22875,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetAccountSection.tsx:153 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/Products.tsx:239 (atributo:title)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateMaterials.tsx:50 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/components/ProductSelector.tsx:232 (atributo:heading)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/avulsa/nfe/components/ProductSelector.tsx:228 (atributo:heading)",
    "src/app/sandbox/nav-menu/page.tsx:310 (propriedade:label)",
@@ -23708,6 +23727,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsData.tsx:313 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/Materials.tsx:240 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/VariationsModal.tsx:155 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:270 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2372 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2539 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2558 (propriedade:label)",
@@ -24163,6 +24183,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/MaterialsFilter.tsx:69 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/MaterialsFilter.tsx:83 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/MaterialsFilter.tsx:97 (propriedade:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateFilter.tsx:44 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyDialogs.tsx:890 (propriedade:label)",
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:69 (propriedade:label)",
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:93 (propriedade:label)",
@@ -24291,6 +24312,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:291 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/Materials.tsx:234 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/NewMaterial.tsx:425 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:269 (jsx)",
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:349 (atributo:aria-label)",
    "src/app/(app-sidebar)/estoque/entrada-de-nota/components/InvoiceEntry.tsx:184 (jsx)",
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:356 (jsx)",
@@ -36716,6 +36738,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/components/ProcessEditor.tsx:823 (jsx)"
   ]
  },
+ "configuracoes.produtos.aMaterialHasOneUnit": {
+  "pt": "Um material tem uma unidade e um preço. O produto com composição, com variações ou com mais de uma unidade de venda perderia dados ao virar material, então fica em Produtos.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:258 (jsx)"
+  ]
+ },
  "configuracoes.produtos.aMvaVemDeProtocolo": {
   "pt": "A MVA vem de protocolo entre estados e muda conforme o destino. Sem regra para a UF, valem os campos de ST acima como padrão.",
   "marcas": [
@@ -37135,6 +37163,18 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:275 (jsx)"
   ]
  },
+ "configuracoes.produtos.alreadyInMaterials": {
+  "pt": "Já em Materiais",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:99 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.alreadySeparated": {
+  "pt": "Já separados",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateMaterials.tsx:56 (propriedade:label)"
+  ]
+ },
  "configuracoes.produtos.alreadyThePrice": {
   "pt": "Já é o preço.",
   "usos": [
@@ -37254,6 +37294,24 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2072 (jsx)"
   ]
  },
+ "configuracoes.produtos.areAlreadyInMaterialsWith": {
+  "pt": "{known} já estão em Materiais com o mesmo nome e unidade. Fica um cadastro só de cada.",
+  "vars": [
+   "known"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:161 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.areOnOpenQuotesTo": {
+  "pt": "{quoted} estão em orçamentos abertos. Para aprovar esses orçamentos, será preciso trocar ou retirar os itens.",
+  "vars": [
+   "quoted"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:169 (jsx)"
+  ]
+ },
  "configuracoes.produtos.asksTheSalespersonForNothing": {
   "pt": "não pede nada ao vendedor; usa a medida e a quantidade da etapa anterior, como num acabamento (bainha, ilhós, laminação).",
   "usos": [
@@ -37331,6 +37389,12 @@
   "pt": "Abaixo dela, o item é cobrado pela quantidade mínima: a R$ 80,00 a hora com mínimo de 1 h, o item sai por R$ 80,00 mesmo com 30 minutos. O tempo digitado permanece, e o total aponta o mínimo em vermelho.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1772 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.besidesBuildUpsTheMaterial": {
+  "pt": "Além de entrar em composições, o material aparece na busca de itens do orçamento.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:174 (atributo:hint)"
   ]
  },
  "configuracoes.produtos.blankMeansTheLineS": {
@@ -38061,6 +38125,12 @@
   "pt": "Não foi possível carregar os setores.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/NewProcess.tsx:416 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.couldnTLoadTheProducts": {
+  "pt": "Não foi possível carregar os produtos",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:185 (atributo:title)"
   ]
  },
  "configuracoes.produtos.create": {
@@ -39113,6 +39183,16 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/PrintPriceGrid.tsx:560 (jsx)"
   ]
  },
+ "configuracoes.produtos.hereAreTheFirstOf": {
+  "pt": "Aqui estão os primeiros {valor} de {total}. Os outros aparecem quando estes saírem da lista.",
+  "vars": [
+   "valor",
+   "total"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:307 (frase)"
+  ]
+ },
  "configuracoes.produtos.hereAreTheStepsThat": {
   "pt": "Aqui ficam as etapas que costumam vir antes e depois deste processo, como sugestão ao montar o produto.",
   "usos": [
@@ -39213,6 +39293,15 @@
   "pt": "Em 1 delas ele é o único material da etapa. Ela fica sem material até você escolher outro.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/InactivateMaterialDialog.tsx:122 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.inMaterials": {
+  "pt": "{code} em Materiais",
+  "vars": [
+   "code"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:104 (jsx)"
   ]
  },
  "configuracoes.produtos.inOfThemItIs": {
@@ -39872,6 +39961,26 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/ProductFiscalTab.tsx:117 (atributo:label)"
   ]
  },
+ "configuracoes.produtos.moveBackToProducts": {
+  "pt": "Voltar para Produtos",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:190 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:340 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.moveToMaterials": {
+  "pt": "Passar para Materiais",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:190 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:340 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.moveToMaterialsWhatWas": {
+  "pt": "Passe para Materiais o que foi cadastrado como produto e é matéria-prima.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/page.tsx:31 (propriedade:description)"
+  ]
+ },
  "configuracoes.produtos.mva": {
   "pt": "MVA",
   "marcas": [
@@ -40068,6 +40177,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/Processes.tsx:112 (atributo:title)"
   ]
  },
+ "configuracoes.produtos.noActiveProducts": {
+  "pt": "Nenhum produto ativo",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:202 (atributo:title)"
+  ]
+ },
  "configuracoes.produtos.noBuildUp": {
   "pt": "Sem composição",
   "usos": [
@@ -40241,10 +40356,28 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/Products.tsx:256 (atributo:emptyMessage)"
   ]
  },
+ "configuracoes.produtos.noProductsMatchTheseFilters": {
+  "pt": "Nenhum produto com esses filtros.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:222 (jsx)"
+  ]
+ },
  "configuracoes.produtos.noProductsRegistered": {
   "pt": "Nenhum produto cadastrado",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/Products.tsx:312 (atributo:title)"
+  ]
+ },
+ "configuracoes.produtos.noProductsSeparated": {
+  "pt": "Nenhum produto separado",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:202 (atributo:title)"
+  ]
+ },
+ "configuracoes.produtos.noProductsWereMoved": {
+  "pt": "Nenhum produto mudou de lugar",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:110 (aviso)"
   ]
  },
  "configuracoes.produtos.noProductsWithStatus": {
@@ -40393,6 +40526,16 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/PrintVariationsCard.tsx:244 (jsx)"
   ]
  },
+ "configuracoes.produtos.ofProducts": {
+  "pt": "{rows} de {valor} produtos",
+  "vars": [
+   "rows",
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:301 (frase)"
+  ]
+ },
  "configuracoes.produtos.ofStagesUsedByThis": {
   "pt": "{active} de {valor} etapas usadas por este produto",
   "vars": [
@@ -40416,6 +40559,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:1692 (jsx)"
   ]
  },
+ "configuracoes.produtos.on1OpenQuote": {
+  "pt": "· em 1 orçamento aberto",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:109 (jsx)"
+  ]
+ },
  "configuracoes.produtos.onANewProductThe": {
   "pt": "No produto novo, o código é sugerido a partir do nome: as primeiras letras das palavras principais, com 5 letras. Você pode trocar antes de salvar. Se o sugerido já existir, ganha um número no fim.",
   "usos": [
@@ -40436,6 +40585,15 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductRentalSettings.tsx:272 (jsx)",
    "src/app/sandbox/locacao/components/RentalProductForm.tsx:288 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.onOpenQuotes": {
+  "pt": "· em {openQuotations} orçamentos abertos",
+  "vars": [
+   "openQuotations"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:110 (jsx)"
   ]
  },
  "configuracoes.produtos.onceCreatedAddTheResources": {
@@ -41252,6 +41410,15 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsFilter.tsx:96 (propriedade:label)"
   ]
  },
+ "configuracoes.produtos.productsSelected": {
+  "pt": "{valor} produtos marcados",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:321 (jsx)"
+  ]
+ },
  "configuracoes.produtos.produtoS": {
   "pt": "{incompativeis} produto(s)",
   "vars": [
@@ -41840,6 +42007,16 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsData.tsx:334 (atributo:aria-label)"
   ]
  },
+ "configuracoes.produtos.select2": {
+  "pt": "Marcar {name}",
+  "vars": [
+   "name"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:78 (atributo:aria-label)",
+   "src/app/(app-sidebar)/precificacao/components/PricingList.tsx:265 (atributo:aria-label)"
+  ]
+ },
  "configuracoes.produtos.selectACsvFileTo": {
   "pt": "Selecione um arquivo CSV para importar produtos em lote",
   "usos": [
@@ -41850,6 +42027,12 @@
   "pt": "Selecionar todos os",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsData.tsx:277 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.selectAllProductsInThe": {
+  "pt": "Marcar todos os produtos da lista",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:235 (atributo:aria-label)"
   ]
  },
  "configuracoes.produtos.selectAllProductsOnThis": {
@@ -41910,6 +42093,14 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/FiscalPendenciasAlert.tsx:122 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.separateMaterials": {
+  "pt": "Separar materiais",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateMaterials.tsx:44 (atributo:title)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/page.tsx:12 (propriedade:title)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/page.tsx:30 (propriedade:title)"
   ]
  },
  "configuracoes.produtos.sequencia": {
@@ -42111,6 +42302,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductsTable/ProductsFilter.tsx:97 (propriedade:label)"
   ]
  },
+ "configuracoes.produtos.showMore": {
+  "pt": "Mostrar mais",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:299 (jsx)"
+  ]
+ },
  "configuracoes.produtos.simulate": {
   "pt": "Simular",
   "usos": [
@@ -42233,7 +42430,8 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/MaterialsFilter.tsx:99 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/NewMaterial.tsx:451 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/NewMaterial.tsx:452 (atributo:title)",
-   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/NewMaterial.tsx:463 (atributo:aria-label)"
+   "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/NewMaterial.tsx:463 (atributo:aria-label)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:173 (atributo:label)"
   ]
  },
  "configuracoes.produtos.someRowsHaveNoResource": {
@@ -42622,6 +42820,16 @@
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/Processes.tsx:208 (jsx)"
   ]
  },
+ "configuracoes.produtos.texto13": {
+  "pt": "{name}: {valor}",
+  "vars": [
+   "name",
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:77 (atributo:aria-label)"
+  ]
+ },
  "configuracoes.produtos.texto1EstrangeiraImportacaoDireta": {
   "pt": "1 - Estrangeira: importação direta",
   "marcas": [
@@ -42638,6 +42846,18 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductFiscalData/schema.ts:157 (propriedade:label)"
+  ]
+ },
+ "configuracoes.produtos.texto1IsAlreadyInMaterials": {
+  "pt": "1 já está em Materiais com o mesmo nome e unidade. Fica um cadastro só.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:160 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.texto1IsOnAnOpen": {
+  "pt": "1 está em orçamento aberto. Para aprovar esse orçamento, será preciso trocar ou retirar o item.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:168 (jsx)"
   ]
  },
  "configuracoes.produtos.texto1OpenQuoteHasThis": {
@@ -42659,6 +42879,12 @@
   "pt": "1 linha do processo foi tirada deste produto.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:1896 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.texto1ProductSelected": {
+  "pt": "1 produto marcado",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:320 (jsx)"
   ]
  },
  "configuracoes.produtos.texto2": {
@@ -43053,6 +43279,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductComplements.tsx:462 (jsx)"
   ]
  },
+ "configuracoes.produtos.theCompanySActiveProducts": {
+  "pt": "Os produtos ativos da empresa aparecem aqui",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:206 (atributo:description)"
+  ]
+ },
  "configuracoes.produtos.theDaysInThePeriod": {
   "pt": "Os dias do período e os dados do ponto ficam guardados. Se o produto voltar a ser de locação, eles voltam.",
   "usos": [
@@ -43126,6 +43358,12 @@
   "pt": "O formato do material (chapa, rolo, folha, perfil), as medidas e o peso.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/NewMaterial.tsx:496 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.theMaterialHasNoCost": {
+  "pt": "O material entra sem custo. Preencha em Materiais, um por um ou com Importar lista.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:154 (jsx)"
   ]
  },
  "configuracoes.produtos.theMinimumTimeKeepsA": {
@@ -43245,6 +43483,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/components/ProcessEditor.tsx:1397 (jsx)"
   ]
  },
+ "configuracoes.produtos.theProductBecomesActiveAgain": {
+  "pt": "O produto volta a ficar ativo. O material fica inativo, a não ser que já esteja numa composição, num orçamento ou no estoque.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:146 (jsx)"
+  ]
+ },
  "configuracoes.produtos.theProductBecomesAvailableAgain": {
   "pt": "O produto fica disponível de novo para orçamentos e vendas, e as etapas em que ele é parte perdem a marca de produto inativo.",
   "usos": [
@@ -43315,6 +43559,12 @@
   "pt": "A faixa vale para o pedido inteiro: 150 unidades saem todas a R$ 1,50, não só as que passam de 100.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductPriceTiers.tsx:150 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.theRecordLeavesProductsAnd": {
+  "pt": "O cadastro sai de Produtos e entra em Materiais com o mesmo nome, setor, unidade e preço de venda. Os orçamentos e as ordens de serviço já feitos não mudam.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateDialog.tsx:147 (jsx)"
   ]
  },
  "configuracoes.produtos.theRegularSignageProductWith": {
@@ -43613,7 +43863,8 @@
  "configuracoes.produtos.tryAgain": {
   "pt": "Tentar de novo",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/produtos/processos/components/NewProcess.tsx:422 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/processos/components/NewProcess.tsx:422 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:189 (jsx)"
   ]
  },
  "configuracoes.produtos.turnItOffWhenThe": {
@@ -43987,6 +44238,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2836 (jsx)"
   ]
  },
+ "configuracoes.produtos.viewMaterials": {
+  "pt": "Ver Materiais",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateMaterials.tsx:65 (jsx)"
+  ]
+ },
  "configuracoes.produtos.viewPriceTable": {
   "pt": "Ver tabela de preços",
   "usos": [
@@ -44056,6 +44313,12 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ProductComplements.tsx:272 (jsx)"
   ]
  },
+ "configuracoes.produtos.whatCanTBeSelected": {
+  "pt": "Quem não pode ser marcado",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:256 (atributo:title)"
+  ]
+ },
  "configuracoes.produtos.whatTheDepartmentUsesIn": {
   "pt": "O que o setor de {valor} usa nesta etapa, e como a quantidade é calculada a partir da medida vendida.",
   "vars": [
@@ -44078,6 +44341,12 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/components/AssemblyEditor.tsx:2681 (frase)"
+  ]
+ },
+ "configuracoes.produtos.whatYouMoveToMaterials": {
+  "pt": "O que você passar para Materiais aparece aqui, e dá para voltar atrás",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:205 (atributo:description)"
   ]
  },
  "configuracoes.produtos.whenAMaterialHasVariants": {
@@ -44338,6 +44607,12 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/processos/page.tsx:21 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/[id]/page.tsx:18 (jsx)"
+  ]
+ },
+ "configuracoes.produtos.youDonTHavePermission6": {
+  "pt": "Você não tem permissão para editar produtos.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/page.tsx:24 (jsx)"
   ]
  },
  "configuracoes.produtos.yourSearchFoundNoResults": {
@@ -51205,17 +51480,6 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:506 (frase)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:443 (frase)"
-  ]
- },
- "financeiro.fluxoFinanceiro.limpar": {
-  "pt": "Limpar",
-  "marcas": [
-   "fiscal-br"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:522 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:459 (jsx)",
-   "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceTransport.tsx:169 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.month": {
@@ -58132,15 +58396,6 @@
   "pt": "Lucro",
   "usos": [
    "src/app/(app-sidebar)/precificacao/components/EditPriceModal.tsx:209 (propriedade:label)"
-  ]
- },
- "precificacao.inicio.select": {
-  "pt": "Marcar {name}",
-  "vars": [
-   "name"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/precificacao/components/PricingList.tsx:265 (atributo:aria-label)"
   ]
  },
  "precificacao.inicio.selectTheItemsOnThis": {

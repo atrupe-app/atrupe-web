@@ -1,6 +1,6 @@
 import { request, type APIRequestContext } from '@playwright/test'
 
-import { getTestCredentials } from './credentials'
+import { getTestCredentials, type TestPlan } from './credentials'
 
 /**
  * Fixture helper para semear/limpar estado fiscal real no backend durante os
@@ -27,8 +27,13 @@ export interface FiscalApiClient {
   dispose: () => Promise<void>
 }
 
-export async function createFiscalApiClient(): Promise<FiscalApiClient> {
-  const { email, password } = getTestCredentials()
+/** Sem plano, entra com a conta padrão; com o plano, com a conta dele. */
+export async function createFiscalApiClient(
+  plan?: TestPlan,
+): Promise<FiscalApiClient> {
+  const credentials = plan ? getTestCredentials(plan) : getTestCredentials()
+  if (!credentials) throw new Error(`[fiscal-api] sem a conta do plano ${plan}`)
+  const { email, password } = credentials
 
   const ctx = await request.newContext({ baseURL: API_URL })
   const res = await ctx.post('/auth/login', {

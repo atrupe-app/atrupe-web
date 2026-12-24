@@ -31,6 +31,10 @@
     "es": "Ningún contacto registrado. Los contactos se registran en el cotización, con el botón \"Registrar contacto\".",
     "en": "No contact logged. Contacts are logged on the quote, with the \"Log contact\" button."
   },
+  "2148835448": {
+    "es": "Registre primero las configuraciones productivas de esta máquina (por ejemplo, &quot;Print a color&quot; y &quot;Print negro&quot;), en la pestaña Configuraciones productivas. Después vuelva aquí para indicar cuál es cuál y agregar los papeles.",
+    "en": "First register this machine's production setups (for example, &quot;Color print&quot; and &quot;Black print&quot;) on the Production setups tab. Then come back here to say which is which and add the papers."
+  },
   "2239655102": {
     "es": "Ya existe una serie de venta con este código.",
     "en": "A sales series with this code already exists."
@@ -25647,10 +25651,6 @@
     "es": "Tabla de valores",
     "en": "Price table"
   },
-  "2148835448": {
-    "es": "Registre primero las configuraciones productivas de esta máquina (por ejemplo, &quot;Print a color&quot; y &quot;Print negro&quot;), en la pestaña Configuraciones productivas. Después vuelva aquí para indicar cuál es cuál y agregar los papeles.",
-    "en": "First register this machine's production setups (for example, &quot;Color print&quot; and &quot;Black print&quot;) on the Production setups tab. Then come back here to say which is which and add the papers."
-  },
   "995a7c0595": {
     "es": "Todos los papeles {text}",
     "en": "All {text} papers"
@@ -27266,5 +27266,149 @@
   "b52e2cae7d": {
     "es": "Limpiar estos filtros",
     "en": "Clear these filters"
+  },
+  "95e8415fa4": {
+    "es": "Ningún producto cambió de lugar",
+    "en": "No products were moved"
+  },
+  "21631f8244": {
+    "es": "El producto vuelve a estar activo. El material queda inactivo, a menos que ya esté en una composición, en una cotización o en el inventario.",
+    "en": "The product becomes active again. The material becomes inactive, unless it's already in a build-up, a quote, or the inventory."
+  },
+  "c024a1327a": {
+    "es": "El registro sale de Productos y entra en Materiales con el mismo nombre, sector, unidad y precio de venta. Las cotizaciones y las órdenes de trabajo ya hechas no cambian.",
+    "en": "The record leaves Products and goes to Materials with the same name, department, unit, and selling price. Existing quotes and work orders do not change."
+  },
+  "62e284a346": {
+    "es": "El material entra sin costo. Complételo en Materiales, uno por uno o con Importar lista.",
+    "en": "The material has no cost yet. Fill it in under Materials, one by one or with Import list."
+  },
+  "14a2cccdbd": {
+    "es": "1 ya está en Materiales con el mismo nombre y unidad. Queda un solo registro.",
+    "en": "1 is already in Materials with the same name and unit. Only one record is kept."
+  },
+  "7f74584eba": {
+    "es": "{known} ya están en Materiales con el mismo nombre y unidad. Queda un solo registro de cada uno.",
+    "en": "{known} are already in Materials with the same name and unit. Only one record of each is kept."
+  },
+  "4485433c6f": {
+    "es": "1 está en una cotización abierta. Para aprobar esa cotización, será necesario cambiar o quitar el ítem.",
+    "en": "1 is on an open quote. To approve that quote, you'll need to replace or remove the item."
+  },
+  "9190d85c52": {
+    "es": "{quoted} están en cotizaciones abiertas. Para aprobar esas cotizaciones, será necesario cambiar o quitar los ítems.",
+    "en": "{quoted} are on open quotes. To approve those quotes, you'll need to replace or remove the items."
+  },
+  "4bdd9b1aa4": {
+    "es": "Además de entrar en composiciones, el material aparece en la búsqueda de ítems de la cotización.",
+    "en": "Besides build-ups, the material shows in the quote item search."
+  },
+  "717031af57": {
+    "es": "Volver a Productos",
+    "en": "Move back to Products"
+  },
+  "e24622de49": {
+    "es": "Pasar a Materiales",
+    "en": "Move to Materials"
+  },
+  "00171b10a8": {
+    "es": "Separar materiales",
+    "en": "Separate materials"
+  },
+  "0d9cbf170d": {
+    "es": "Ya separados",
+    "en": "Already separated"
+  },
+  "f930865cdd": {
+    "es": "Ver Materiales",
+    "en": "View Materials"
+  },
+  "a09aa10853": {
+    "es": "{name}: {valor}",
+    "en": "{name}: {valor}"
+  },
+  "b3c1e371a2": {
+    "es": "Ya en Materiales",
+    "en": "Already in Materials"
+  },
+  "e4279bf246": {
+    "es": "{code} en Materiales",
+    "en": "{code} in Materials"
+  },
+  "468723d497": {
+    "es": "· en 1 cotización abierta",
+    "en": "· on 1 open quote"
+  },
+  "4db6ab755f": {
+    "es": "· en {openQuotations} cotizaciones abiertas",
+    "en": "· on {openQuotations} open quotes"
+  },
+  "ee8fe35410": {
+    "es": "No se pudieron cargar los productos",
+    "en": "Couldn't load the products"
+  },
+  "6b6632089a": {
+    "es": "Ningún producto separado",
+    "en": "No products separated"
+  },
+  "c8b4692ef7": {
+    "es": "Ningún producto activo",
+    "en": "No active products"
+  },
+  "a1dca12a8f": {
+    "es": "Lo que usted pase a Materiales aparece aquí, y se puede deshacer",
+    "en": "What you move to Materials shows here, and you can undo it"
+  },
+  "1070ca3055": {
+    "es": "Los productos activos de la empresa aparecen aquí",
+    "en": "The company's active products show here"
+  },
+  "25dcc7281e": {
+    "es": "Ningún producto con esos filtros.",
+    "en": "No products match these filters."
+  },
+  "3ab9c6c0e0": {
+    "es": "Marcar todos los productos de la lista",
+    "en": "Select all products in the list"
+  },
+  "191ef729b2": {
+    "es": "Qué no se puede marcar",
+    "en": "What can't be selected"
+  },
+  "27eb61bbc7": {
+    "es": "Un material tiene una unidad y un precio. El producto con composición, con variantes o con más de una unidad de venta perdería datos al pasar a material, por eso se queda en Productos.",
+    "en": "A material has one unit and one price. A product with a build-up, variants, or more than one sales unit would lose data as a material, so it stays in Products."
+  },
+  "d30954e0b4": {
+    "es": "Mostrar más",
+    "en": "Show more"
+  },
+  "e635e874ae": {
+    "es": "{rows} de {valor} productos",
+    "en": "{rows} of {valor} products"
+  },
+  "1dea66b40b": {
+    "es": "Aquí están los primeros {valor} de {total}. Los demás aparecen cuando estos salgan de la lista.",
+    "en": "Here are the first {valor} of {total}. The others show once these leave the list."
+  },
+  "684f1be424": {
+    "es": "1 producto marcado",
+    "en": "1 product selected"
+  },
+  "21b9144344": {
+    "es": "{valor} productos marcados",
+    "en": "{valor} products selected"
+  },
+  "765fbe39a2": {
+    "es": "Limpiar",
+    "en": "Clear"
+  },
+  "3f6a16a809": {
+    "es": "Usted no tiene permiso para editar productos.",
+    "en": "You don't have permission to edit products."
+  },
+  "cbcb0c1700": {
+    "es": "Pase a Materiales lo que se registró como producto y es materia prima.",
+    "en": "Move to Materials what was added as a product but is raw material."
   }
 }

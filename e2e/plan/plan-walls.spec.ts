@@ -88,6 +88,13 @@ const GATED_ROUTES: GatedRoute[] = [
     title: /^Materiais$/,
     inMenu: true,
   },
+  // Fora do menu: abre só pelo endereço
+  {
+    path: '/configuracoes/produtos/separemateriais',
+    feature: 'cost_base',
+    minPlan: 'PRO',
+    title: /^Separar materiais$/,
+  },
   {
     path: '/configuracoes/produtos/processos',
     feature: 'cost_base',
