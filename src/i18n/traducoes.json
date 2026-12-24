@@ -27634,5 +27634,29 @@
   "d0bd3fad32": {
     "es": "Otras configuraciones",
     "en": "Other settings"
+  },
+  "bfc916dfd7": {
+    "es": "Tabla de precificación",
+    "en": "Pricing table"
+  },
+  "896b55e509": {
+    "es": "Este activo aún no tiene configuración productiva. El costo por unidad y el precio aparecen después de registrar la primera.",
+    "en": "This asset has no production setup yet. The unit cost and the price appear after you register the first one."
+  },
+  "785c593749": {
+    "es": "Aún no hay costo calculado para precificar este activo.",
+    "en": "There is no calculated cost yet to price this asset."
+  },
+  "69f33ddc9c": {
+    "es": "Este bien está en un grupo de bienes equivalentes: el precio es el del grupo y vale para todos sus bienes. Es el mismo de Precificación.",
+    "en": "This asset is in a group of equivalent assets: the price is the group's and applies to all its assets. It is the same as in Pricing."
+  },
+  "7a47dc3abe": {
+    "es": "El precio es el mismo de Precificación: si se cambia aquí, cambia allí también.",
+    "en": "The price is the same as in Pricing: change it here and it changes there too."
+  },
+  "1c735671c1": {
+    "es": "Volumen mensual previsto (",
+    "en": "Planned monthly volume ("
   }
 }
