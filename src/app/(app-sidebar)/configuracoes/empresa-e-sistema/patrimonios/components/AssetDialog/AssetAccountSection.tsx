@@ -18,7 +18,14 @@ import { cn, formatMoney } from '@/lib/utils'
 
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
+import { assetUnitShort } from '@/consts/assets'
+import { PRODUCTION_SLOT_ID } from './AssetForm'
+
 import type { AssetRecord } from '../../types'
+
+const CARD_TITLE =
+  'border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700'
+const CARD_ROW = 'flex items-center justify-between gap-3 px-4 py-2.5 text-sm'
 
 const sumOf = (asset: AssetRecord, nature: string) =>
   asset.costs
@@ -66,24 +73,50 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
 
   return (
     <div className="space-y-6">
-      <div className="max-w-[420px]">
-        <p className="mb-2 text-sm font-medium text-gray-800">Custo por mês</p>
-        <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 text-sm text-gray-700">
+      {/* Os dois quadros de cima contam de onde o custo vem (Maicol,
+          24/12/2026): o que o bem custa por mês e a carga de produção que
+          divide esse custo. No mesmo desenho do resumo de precificação */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="overflow-hidden rounded-lg border border-gray-200">
+          <p className={CARD_TITLE}>Custo do mês</p>
           {rows.map(([label, value]) => (
-            <div key={label} className="contents">
-              <dt>{label}</dt>
-              <dd className="text-right tabular-nums">
+            <div
+              key={label}
+              className={cn(CARD_ROW, 'border-b border-gray-100')}
+            >
+              <span className="text-gray-900">{label}</span>
+              <span className="font-medium tabular-nums text-gray-800">
                 {value === null ? 'Não calculada' : formatMoney(value)}
-              </dd>
+              </span>
             </div>
           ))}
-          <dt className="border-t border-gray-200 pt-1.5 font-semibold text-gray-900">
-            Total do mês
-          </dt>
-          <dd className="border-t border-gray-200 pt-1.5 text-right font-semibold tabular-nums text-gray-900">
-            {formatMoney(month)}
-          </dd>
-        </dl>
+          <div className={CARD_ROW}>
+            <span className="font-semibold text-gray-900">Total do mês</span>
+            <span className="font-semibold tabular-nums text-gray-900">
+              {formatMoney(month)}
+            </span>
+          </div>
+        </div>
+        <div className="overflow-hidden rounded-lg border border-gray-200">
+          <p className={CARD_TITLE}>Carga de produção</p>
+          {/* O volume mensal: o formulário do resumo desenha aqui, e ele é
+              gravado pelo Salvar do rodapé */}
+          <div id={PRODUCTION_SLOT_ID} className="px-4 py-3 empty:hidden" />
+          {asset.setups.map((setup) => (
+            <div
+              key={setup.id}
+              className={cn(CARD_ROW, 'border-t border-gray-100')}
+            >
+              <span className="text-gray-900">
+                Custo por {assetUnitShort[setup.unit]}
+                {asset.setups.length > 1 ? ` · ${setup.name}` : ''}
+              </span>
+              <span className="font-medium tabular-nums text-gray-800">
+                {setup.unitCost === null ? '-' : formatMoney(setup.unitCost)}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
       <div>
         <p className="mb-2 text-sm font-medium text-gray-800">Precificação</p>

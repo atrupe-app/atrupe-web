@@ -292,9 +292,9 @@ export function AssetForm({
   )
 
   const productionBlock = (
-    <div className="space-y-2">
-      <p className="text-sm font-medium text-gray-800">Carga de produção</p>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div>
+      {/* O título é o do quadro "Carga de produção", na seção Precificação */}
+      <div className="grid grid-cols-1 gap-4">
         {/* A unidade vem do tipo; só o equipamento de acabamento
                 escolhe (hora ou unidade) */}
         {unitEditable && (

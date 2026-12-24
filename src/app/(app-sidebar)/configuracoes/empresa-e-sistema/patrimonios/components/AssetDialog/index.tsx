@@ -34,12 +34,7 @@ import {
 } from '@/components/ui/dialog'
 
 // Components
-import {
-  AssetForm,
-  OTHER_SLOT_ID,
-  PRODUCTION_SLOT_ID,
-  type AssetSaveHandle,
-} from './AssetForm'
+import { AssetForm, OTHER_SLOT_ID, type AssetSaveHandle } from './AssetForm'
 import { SetupsTab, CostsTab } from './AssetTabs'
 import { SellAssetModal } from './SellAssetModal'
 import { AssetReadingsCard } from './AssetReadingsCard'
@@ -573,12 +568,6 @@ export function AssetDialog({
                             title="Precificação"
                             Icon={IconReceipt}
                           >
-                            {/* A carga de produção e o grupo de bens: o
-                              formulário do resumo desenha aqui */}
-                            <div
-                              id={PRODUCTION_SLOT_ID}
-                              className="mb-5 border-b border-gray-100 pb-5 empty:hidden"
-                            />
                             <AssetAccountSection asset={asset} />
                           </AssetSection>
                           <AssetSection
