@@ -54,6 +54,7 @@ test.describe('Separar materiais (PRO)', () => {
       data: {
         name,
         code,
+        technicalDescription: '',
         sectorId: example.sectorId,
         categoryId: example.categoryId,
         items: [
