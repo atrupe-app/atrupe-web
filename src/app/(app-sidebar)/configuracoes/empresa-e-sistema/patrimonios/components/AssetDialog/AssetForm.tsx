@@ -356,7 +356,9 @@ export function AssetForm({
       {/* A foto fica à esquerda, no quadro 4:3 do cadastro de produto, e os
           campos do bem ao lado dela (Maicol, 23/12/2026) */}
       <div className="flex flex-col gap-6 md:flex-row md:items-start">
-        <div className="w-[163px] shrink-0 space-y-1.5">
+        {/* A foto maior ocupa a altura dos campos ao lado (Maicol,
+            24/12/2026) */}
+        <div className="w-[240px] shrink-0 space-y-1.5">
           <div className="flex items-center gap-1.5">
             <p className="text-sm font-medium">Foto do patrimônio</p>
             <PhotoHint />
@@ -436,9 +438,6 @@ export function AssetForm({
           </div>
 
           <div className="space-y-2">
-            <p className="text-sm font-medium text-gray-800">
-              Aquisição e depreciação
-            </p>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
