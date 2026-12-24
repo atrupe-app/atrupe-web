@@ -76,6 +76,7 @@ export function AssetAccountSection({
   // O que cada quadro tem para gravar; a janela do bem junta tudo no
   // Salvar dela
   const [pickedId, setPickedId] = useState<string>()
+  const [estimateSlot, setEstimateSlot] = useState<HTMLElement | null>(null)
   const currentId = items.some((item) => item.id === pickedId)
     ? pickedId
     : items[0]?.id
@@ -118,23 +119,24 @@ export function AssetAccountSection({
     queryClient.invalidateQueries({ queryKey: ['pricing-items'] })
   }
 
-  // As partes do custo que têm valor, para o gráfico
+  // As partes do custo que têm valor, para o gráfico. As cores são tons do
+  // laranja que o resumo de precificação usa para o custo
   const parts = [
     {
       name: 'Depreciação',
       value: depreciation ?? 0,
-      color: 'var(--chart-blue)',
+      color: 'var(--warning-700)',
     },
-    { name: 'Custos fixos', value: fixed, color: 'var(--chart-indigo)' },
+    { name: 'Custos fixos', value: fixed, color: 'var(--warning-500)' },
     {
       name: 'Variáveis da máquina',
       value: machineVariable,
-      color: 'var(--chart-orange)',
+      color: 'var(--warning-300)',
     },
     {
       name: 'Variáveis das configurações',
       value: setupVariable,
-      color: 'var(--chart-success)',
+      color: 'var(--warning-200)',
     },
   ].filter((part) => part.value > 0)
 
@@ -150,7 +152,7 @@ export function AssetAccountSection({
       {/* Os dois quadros de cima contam de onde o custo vem (Maicol,
           24/12/2026): o que o bem custa por mês e a carga de produção que
           divide esse custo. No mesmo desenho do resumo de precificação */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="overflow-hidden rounded-lg border border-gray-200">
           <p className={CARD_TITLE}>Custo do mês</p>
           {rows.map(([label, value]) => (
@@ -176,10 +178,10 @@ export function AssetAccountSection({
         {month > 0 && (
           <div className="overflow-hidden rounded-lg border border-gray-200">
             <p className={CARD_TITLE}>Composição do custo</p>
-            <div className="flex flex-wrap items-center justify-center gap-6 px-4 py-4">
+            <div className="flex flex-col items-center gap-3 px-4 py-4">
               <ChartContainer
                 config={COST_CHART}
-                className="h-[170px] w-[170px] shrink-0"
+                className="h-[130px] w-[130px] shrink-0"
               >
                 <PieChart>
                   <ChartTooltip
@@ -197,8 +199,8 @@ export function AssetAccountSection({
                     data={parts}
                     cx="50%"
                     cy="50%"
-                    innerRadius={48}
-                    outerRadius={82}
+                    innerRadius={38}
+                    outerRadius={62}
                     paddingAngle={parts.length > 1 ? 2 : 0}
                     dataKey="value"
                     nameKey="name"
@@ -227,6 +229,9 @@ export function AssetAccountSection({
             </div>
           </div>
         )}
+        {/* A estimativa do mês da configuração aberta sobe para cá (Maicol,
+            24/12/2026): o quadro de precificação desenha neste lugar */}
+        <div ref={setEstimateSlot} className="empty:hidden" />
         {/* O volume do bem sem configuração (e a unidade do equipamento
             de acabamento): o formulário do resumo desenha aqui, e o Salvar
             do rodapé grava. Sem nada a mostrar, o quadro some */}
@@ -305,6 +310,9 @@ export function AssetAccountSection({
                       )?.monthlyProductivity
                     }
                     onInlineHandle={handleOf(item.id)}
+                    estimateSlot={
+                      item.id === currentId ? estimateSlot : undefined
+                    }
                     onOpenChange={refresh}
                   />
                 </PermissionGate>

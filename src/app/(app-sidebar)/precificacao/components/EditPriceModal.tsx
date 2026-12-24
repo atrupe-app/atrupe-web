@@ -14,6 +14,7 @@
 // React / Next
 import { InfoHint } from '@/components/common/InfoHint'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 // UI
 import { Input } from '@/components/ui/input'
@@ -71,6 +72,9 @@ interface Props {
   // Dentro de outra tela que tem o Salvar dela (o patrimônio): o quadro não
   // mostra botão próprio e entrega o que mudou e como gravar
   onInlineHandle?: (handle: PriceEditHandle | null) => void
+  // Onde desenhar a "Estimativa do mês", quando a tela em volta a quer
+  // noutro lugar
+  estimateSlot?: HTMLElement | null
   group: PricingGroup
   item?: PricingItem
   open: boolean
@@ -103,6 +107,7 @@ export function EditPriceModal({
   inline,
   initialVolume,
   onInlineHandle,
+  estimateSlot,
 }: Props) {
   const queryClient = useQueryClient()
   const [rule, setRule] = useState<PriceRule>('VARIABLE')
@@ -320,6 +325,33 @@ export function EditPriceModal({
 
   const unit = item?.unit || ''
 
+  // Custo e venda do mês pela média de venda (PT-12). Dentro de outra tela,
+  // o quadro pode ser desenhado fora do corpo (no alto da seção do patrimônio)
+  const estimateCard = (
+    <div className="overflow-hidden rounded-lg border border-gray-200">
+      <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
+        Estimativa do mês
+      </p>
+      <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 text-sm">
+        <span className="text-gray-900">Custo</span>
+        <span className="font-medium text-warning-600">
+          {monthlyCost === null ? '-' : formatCurrencyToBrl(monthlyCost)}
+        </span>
+      </div>
+      <div className="flex items-center justify-between px-4 py-2.5 text-sm">
+        <span className="text-gray-900">Venda</span>
+        <span className="font-medium text-blue-600">
+          {monthlySale === null ? '-' : formatCurrencyToBrl(monthlySale)}
+        </span>
+      </div>
+      {!monthly && (
+        <p className="border-t border-gray-100 px-4 py-2 text-xs text-gray">
+          Informe a média de venda do mês para ver a estimativa.
+        </p>
+      )}
+    </div>
+  )
+
   const body = (
     <>
       {/* Sem os parâmetros a simulação segue sem encargos, como era antes
@@ -536,29 +568,9 @@ export function EditPriceModal({
             ))}
           </div>
 
-          {/* Custo e venda do mês pela média de venda (PT-12) */}
-          <div className="overflow-hidden rounded-lg border border-gray-200">
-            <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
-              Estimativa do mês
-            </p>
-            <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 text-sm">
-              <span className="text-gray-900">Custo</span>
-              <span className="font-medium text-warning-600">
-                {monthlyCost === null ? '-' : formatCurrencyToBrl(monthlyCost)}
-              </span>
-            </div>
-            <div className="flex items-center justify-between px-4 py-2.5 text-sm">
-              <span className="text-gray-900">Venda</span>
-              <span className="font-medium text-blue-600">
-                {monthlySale === null ? '-' : formatCurrencyToBrl(monthlySale)}
-              </span>
-            </div>
-            {!monthly && (
-              <p className="border-t border-gray-100 px-4 py-2 text-xs text-gray">
-                Informe a média de venda do mês para ver a estimativa.
-              </p>
-            )}
-          </div>
+          {estimateSlot
+            ? createPortal(estimateCard, estimateSlot)
+            : estimateCard}
         </div>
       </div>
       {priceTiers && (
