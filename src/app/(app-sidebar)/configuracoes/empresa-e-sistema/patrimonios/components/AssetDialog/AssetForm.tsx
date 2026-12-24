@@ -23,6 +23,7 @@ import {
 import { InfoHint } from '@/components/common/InfoHint'
 import Image from 'next/image'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 // UI
 import { BrlInput } from '@/components/common/BrlInput'
@@ -85,6 +86,8 @@ interface Props {
   onSaveHandle: (handle: AssetSaveHandle) => void
 }
 
+export const PRODUCTION_SLOT_ID = 'asset-production-slot'
+
 const fromAsset = (asset: AssetRecord) => ({
   detailed: asset.detailed,
   name: asset.name,
@@ -113,6 +116,11 @@ export function AssetForm({
   const fileInput = useRef<HTMLInputElement>(null)
   const [form, setForm] = useState(() => fromAsset(asset))
   const [advancedOpen, setAdvancedOpen] = useState(false)
+  // O lugar da carga de produção, dentro da seção Conta do patrimônio
+  const [productionSlot, setProductionSlot] = useState<HTMLElement | null>(null)
+  useEffect(() => {
+    setProductionSlot(document.getElementById(PRODUCTION_SLOT_ID))
+  }, [asset.id, asset.detailed])
   const typed = !!asset.registerType
   const unitEditable = !typed || asset.registerType === 'FINISHING'
   // As composições que perdem o custo da máquina ao simplificar (P-16): a API
@@ -248,6 +256,69 @@ export function AssetForm({
     }
   }
 
+  const productionBlock = (
+    <div className="space-y-2">
+      <p className="text-sm font-medium text-gray-800">Carga de produção</p>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {/* A unidade vem do tipo; só o equipamento de acabamento
+                escolhe (hora ou unidade) */}
+        {unitEditable && (
+          <SelectBasic
+            name="unit"
+            label="Unidade"
+            labelSuffix={<UnitHint />}
+            value={form.unit}
+            onChange={(value) => set('unit', value as AssetUnit)}
+            options={
+              typed
+                ? assetUnitOptions.filter(
+                    (option) => option.value === 'HR' || option.value === 'UN',
+                  )
+                : assetUnitOptions
+            }
+          />
+        )}
+        <div className="flex flex-col">
+          <div className="mb-2 flex items-center gap-1.5">
+            <label htmlFor="asset-productivity" className="text-sm font-medium">
+              Volume mensal previsto ({assetUnitShort[form.unit]}/mês)
+            </label>
+            <VolumeHint />
+          </div>
+          <Input
+            id="asset-productivity"
+            type="number"
+            min={0}
+            value={form.productivity}
+            disabled={hasSetups}
+            onChange={(event) => set('productivity', event.target.value)}
+          />
+          {hasSetups && (
+            <p className="mt-1.5 text-sm text-gray">
+              Soma das configurações produtivas.
+            </p>
+          )}
+        </div>
+        {/* Só aparece com grupo em que o bem cabe, ou se ele já está em
+                um (18/12/2026) */}
+        {(groupOptions.length > 0 || form.groupId !== 'none') && (
+          <SelectBasic
+            name="group"
+            label="Grupo de bens equivalentes"
+            labelSuffix={<GroupHint />}
+            value={form.groupId}
+            onChange={(value) => {
+              set('groupId', value)
+              // Outro grupo, outra confirmação
+              setConflict(undefined)
+            }}
+            options={[{ value: 'none', label: 'Sem grupo' }, ...groupOptions]}
+          />
+        )}
+      </div>
+    </div>
+  )
+
   return (
     <fieldset disabled={!canEdit} className="space-y-5">
       {/* Com o tipo de cadastro, o detalhe de custos vem dele (Maicol,
@@ -340,7 +411,7 @@ export function AssetForm({
           </div>
         </div>
         <div className="min-w-0 flex-1 space-y-4">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-3">
             <div className="space-y-1.5 md:col-span-2">
               <label htmlFor="asset-name" className="text-sm font-medium">
                 Nome
@@ -458,75 +529,17 @@ export function AssetForm({
         </div>
       </div>
 
-      {form.detailed && (
-        <div className="space-y-2">
-          <p className="text-sm font-medium text-gray-800">Produção</p>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {/* A unidade vem do tipo; só o equipamento de acabamento
-                escolhe (hora ou unidade) */}
-            {unitEditable && (
-              <SelectBasic
-                name="unit"
-                label="Unidade"
-                labelSuffix={<UnitHint />}
-                value={form.unit}
-                onChange={(value) => set('unit', value as AssetUnit)}
-                options={
-                  typed
-                    ? assetUnitOptions.filter(
-                        (option) =>
-                          option.value === 'HR' || option.value === 'UN',
-                      )
-                    : assetUnitOptions
-                }
-              />
-            )}
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5">
-                <label
-                  htmlFor="asset-productivity"
-                  className="text-sm font-medium"
-                >
-                  Volume mensal previsto ({assetUnitShort[form.unit]}/mês)
-                </label>
-                <VolumeHint />
-              </div>
-              <Input
-                id="asset-productivity"
-                type="number"
-                min={0}
-                value={form.productivity}
-                disabled={hasSetups}
-                onChange={(event) => set('productivity', event.target.value)}
-              />
-              {hasSetups && (
-                <p className="text-sm text-gray">
-                  Soma das configurações produtivas.
-                </p>
-              )}
-            </div>
-            {/* Só aparece com grupo em que o bem cabe, ou se ele já está em
-                um (18/12/2026) */}
-            {(groupOptions.length > 0 || form.groupId !== 'none') && (
-              <SelectBasic
-                name="group"
-                label="Grupo de bens equivalentes"
-                labelSuffix={<GroupHint />}
-                value={form.groupId}
-                onChange={(value) => {
-                  set('groupId', value)
-                  // Outro grupo, outra confirmação
-                  setConflict(undefined)
-                }}
-                options={[
-                  { value: 'none', label: 'Sem grupo' },
-                  ...groupOptions,
-                ]}
-              />
-            )}
-          </div>
-        </div>
-      )}
+      {/* A carga de produção e o grupo de bens equivalentes saem do resumo
+          (Maicol, 24/12/2026): o resumo fica com o que é fácil, e os dois
+          vão para a Conta do patrimônio, perto do custo e do preço que eles
+          mudam. Sem a seção (o bem ainda não detalhado), ficam aqui */}
+      {form.detailed &&
+        (productionSlot
+          ? createPortal(
+              <fieldset disabled={!canEdit}>{productionBlock}</fieldset>,
+              productionSlot,
+            )
+          : productionBlock)}
 
       {/* O agrupamento vem do tipo de cadastro; no bem sem tipo, fica nas
           configurações avançadas (Maicol, 23/12/2026) */}
