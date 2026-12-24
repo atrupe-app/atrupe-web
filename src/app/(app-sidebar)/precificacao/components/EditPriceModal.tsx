@@ -427,12 +427,16 @@ export function EditPriceModal({
             })}
           </div>
 
-          <div className="flex flex-col">
-            <Label htmlFor="pricing-sector" className="mb-2">
-              Setor
-            </Label>
-            <Input id="pricing-sector" value={item?.sector || '-'} disabled />
-          </div>
+          {/* Dentro do patrimônio o setor já está no cadastro do bem: aqui
+              ele não repete (Maicol, 24/12/2026) */}
+          {!inline && (
+            <div className="flex flex-col">
+              <Label htmlFor="pricing-sector" className="mb-2">
+                Setor
+              </Label>
+              <Input id="pricing-sector" value={item?.sector || '-'} disabled />
+            </div>
+          )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col">
