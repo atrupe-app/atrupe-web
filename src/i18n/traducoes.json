@@ -27622,5 +27622,13 @@
   "7e79ee1c44": {
     "es": "Todo rango empieza en un número a partir de 1.",
     "en": "Every tier starts at a number from 1 up."
+  },
+  "2bcd2e69f4": {
+    "es": "Impresión digital: impresión en color y en negro. Después de registrarla, la impresora queda disponible para las configuraciones, los costos y la venta por unidad.",
+    "en": "Digital printing: color and black prints. Once registered, the printer is available for setups, costs and sale per unit."
+  },
+  "430ac9653f": {
+    "es": "Impresión con planchas, ajuste y tirada. Después de registrarla, la máquina queda disponible para las configuraciones, los costos y la venta por unidad.",
+    "en": "Printing with plates, make-ready and run. Once registered, the machine is available for setups, costs and sale per unit."
   }
 }

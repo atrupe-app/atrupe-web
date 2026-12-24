@@ -379,10 +379,11 @@ export function AssetDialog({
   // Com o tipo de cadastro, vale ele (23/12/2026)
   const showPrinting =
     !!asset &&
-    (quickPrint || offsetPrint) &&
     (asset.registerType
-      ? asset.registerType === 'GRAPHIC_PRINTER'
-      : asset.kind === 'MACHINES' &&
+      ? (asset.registerType === 'GRAPHIC_PRINTER' && quickPrint) ||
+        (asset.registerType === 'OFFSET_PRINTER' && offsetPrint)
+      : (quickPrint || offsetPrint) &&
+        asset.kind === 'MACHINES' &&
         (asset.unit === 'UN' || asset.unit === null))
 
   // A seção pedida ao abrir (a impressão, as configurações) rola para a vista
@@ -520,6 +521,13 @@ export function AssetDialog({
                             canEdit={canEdit && !isInactive}
                             quickPrint={quickPrint}
                             offsetPrint={offsetPrint}
+                            fixedKind={
+                              asset.registerType === 'GRAPHIC_PRINTER'
+                                ? 'digital'
+                                : asset.registerType === 'OFFSET_PRINTER'
+                                  ? 'offset'
+                                  : undefined
+                            }
                             initialKind={
                               printProcess === 'quickPrint'
                                 ? 'digital'

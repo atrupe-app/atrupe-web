@@ -38,7 +38,8 @@ export const assetRegisterTypeObj: { [key in AssetRegisterType]: string } = {
   COMMON: 'Patrimônio genérico',
   CNC: 'Equipamento CNC',
   VISUAL_PRINTER: 'Impressora de comunicação visual',
-  GRAPHIC_PRINTER: 'Impressora gráfica',
+  GRAPHIC_PRINTER: 'Impressora de gráfica rápida',
+  OFFSET_PRINTER: 'Impressora offset',
   FINISHING: 'Equipamento de acabamento',
   VEHICLE: 'Veículo',
 }

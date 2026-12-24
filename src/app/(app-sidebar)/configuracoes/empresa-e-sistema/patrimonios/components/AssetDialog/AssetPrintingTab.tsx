@@ -40,7 +40,11 @@ export function AssetPrintingTab({
   quickPrint,
   offsetPrint,
   initialKind,
+  fixedKind,
 }: {
+  // O processo que vem do tipo do patrimônio (24/12/2026): com ele, a
+  // seção não pergunta. Só o bem de antes, sem tipo, ainda responde aqui
+  fixedKind?: Kind
   // O processo escolhido no cadastro da impressora gráfica
   initialKind?: Kind
   asset: AssetRecord
@@ -79,7 +83,7 @@ export function AssetPrintingTab({
   useEffect(() => {
     setPicked(initialKind ?? null)
   }, [asset.id, initialKind])
-  const kind = saved ?? only ?? picked
+  const kind = saved ?? fixedKind ?? only ?? picked
 
   if ((quickPrint && loadingDigital) || (offsetPrint && loadingOffset)) {
     return (
@@ -92,7 +96,7 @@ export function AssetPrintingTab({
 
   return (
     <div className="space-y-5">
-      {!only && (
+      {!only && !fixedKind && (
         <fieldset disabled={!canEdit || !!saved} className="space-y-2">
           <legend className="mb-2 text-sm font-medium text-gray-800">
             Esta máquina imprime em qual processo?

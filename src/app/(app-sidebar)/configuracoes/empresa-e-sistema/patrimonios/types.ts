@@ -21,6 +21,7 @@ export type AssetRegisterType =
   | 'CNC'
   | 'VISUAL_PRINTER'
   | 'GRAPHIC_PRINTER'
+  | 'OFFSET_PRINTER'
   | 'FINISHING'
   | 'VEHICLE'
 

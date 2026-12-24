@@ -75,6 +75,7 @@ type AssetType =
   | 'cnc'
   | 'visual'
   | 'graphic'
+  | 'offset'
   | 'finishing'
   | 'vehicle'
 const TYPES: {
@@ -123,13 +124,26 @@ const TYPES: {
   {
     value: 'graphic',
     registerType: 'GRAPHIC_PRINTER',
-    label: 'Impressora gráfica',
+    label: 'Impressora de gráfica rápida',
     kind: 'MACHINES',
     detailed: true,
     unit: 'UN',
     caption: 'Média mensal de impressão (unidades)',
     description:
-      'Depois de cadastrar, a impressora fica disponível para as configurações, os custos e a venda por unidade.',
+      'Impressão digital: print colorido e print preto. Depois de cadastrar, a impressora fica disponível para as configurações, os custos e a venda por unidade.',
+  },
+  {
+    // O processo é escolhido aqui, no tipo (Maicol, 24/12/2026): antes a
+    // pergunta ficava dentro do cadastro, na seção Impressão
+    value: 'offset',
+    registerType: 'OFFSET_PRINTER',
+    label: 'Impressora offset',
+    kind: 'MACHINES',
+    detailed: true,
+    unit: 'UN',
+    caption: 'Média mensal de impressão (unidades)',
+    description:
+      'Impressão com chapas, acerto e tiragem. Depois de cadastrar, a máquina fica disponível para as configurações, os custos e a venda por unidade.',
   },
   {
     // A unidade é escolhida na janela: por hora (guilhotina) ou por unidade
@@ -157,18 +171,12 @@ const TYPES: {
   },
 ]
 
-const PROCESSES: { value: PrintProcess; label: string }[] = [
-  { value: 'quickPrint', label: 'Gráfica rápida' },
-  { value: 'offset', label: 'Offset' },
-]
-
 const toNumber = (value: string) => Number(String(value).replace(',', '.')) || 0
 
 export function NewAssetModal({ sectors, onCreated }: Props) {
   const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
   const [type, setType] = useState<AssetType | ''>('')
-  const [process, setProcess] = useState<PrintProcess | ''>('')
   const [name, setName] = useState('')
   const [sectorId, setSectorId] = useState('')
   const [productivity, setProductivity] = useState('')
@@ -192,13 +200,12 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
         : null
     },
   })
-  const processes = PROCESSES.filter((item) =>
-    item.value === 'quickPrint'
-      ? lines?.worksWithQuickPrint
-      : lines?.worksWithOffset,
-  )
+  // A impressora de cada processo só entra na lista com o processo ligado
+  // em O que a empresa faz
   const types = TYPES.filter(
-    (item) => item.value !== 'graphic' || processes.length > 0,
+    (item) =>
+      (item.value !== 'graphic' || lines?.worksWithQuickPrint) &&
+      (item.value !== 'offset' || lines?.worksWithOffset),
   )
   const current = TYPES.find((item) => item.value === type) ?? null
   const unit: AssetUnit =
@@ -207,17 +214,11 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
     type === 'finishing' && finishingUnit === 'UN'
       ? 'Média mensal de unidades'
       : current?.caption
-  const asksProcess = type === 'graphic' && processes.length > 1
   const chosenProcess: PrintProcess | undefined =
-    type !== 'graphic'
-      ? undefined
-      : processes.length === 1
-        ? processes[0].value
-        : process || undefined
+    type === 'graphic' ? 'quickPrint' : type === 'offset' ? 'offset' : undefined
 
   const reset = () => {
     setType('')
-    setProcess('')
     setName('')
     setSectorId('')
     setProductivity('')
@@ -257,11 +258,7 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
   })
 
   const ready =
-    !!current &&
-    !!name.trim() &&
-    !!sectorId &&
-    toNumber(acquisitionValue) > 0 &&
-    (!asksProcess || !!process)
+    !!current && !!name.trim() && !!sectorId && toNumber(acquisitionValue) > 0
 
   return (
     <Dialog
@@ -292,7 +289,6 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
               value={type}
               onChange={(value) => {
                 setType(value as AssetType)
-                setProcess('')
                 setProductivity('')
               }}
               options={types.map((item) => ({
@@ -316,19 +312,6 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
           {current && (
             <>
               <div className="flex flex-wrap items-end gap-4">
-                {asksProcess && (
-                  <div className="w-[180px]">
-                    <SelectBasic
-                      name="asset-process"
-                      label="Processo"
-                      requiredMark
-                      placeholder="Selecione"
-                      value={process}
-                      onChange={(value) => setProcess(value as PrintProcess)}
-                      options={processes}
-                    />
-                  </div>
-                )}
                 <div className="min-w-[180px] flex-1">
                   <SelectBasic
                     name="sector"
