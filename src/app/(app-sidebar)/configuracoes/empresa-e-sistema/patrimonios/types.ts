@@ -14,6 +14,15 @@ export type AssetLifeStatus =
   | 'INACTIVE'
 
 export type AssetKind = 'MACHINES' | 'FURNITURE' | 'VEHICLES'
+// O tipo de cadastro (Maicol, 23/12/2026): escolhido antes do formulário,
+// define o que o cadastro do bem mostra, como o tipo de produto
+export type AssetRegisterType =
+  | 'COMMON'
+  | 'CNC'
+  | 'VISUAL_PRINTER'
+  | 'GRAPHIC_PRINTER'
+  | 'FINISHING'
+  | 'VEHICLE'
 
 export type CostNature = 'FIXED' | 'MACHINE_VARIABLE' | 'SETUP_VARIABLE'
 
@@ -89,6 +98,8 @@ export type AssetItem = {
   // Foto do bem pela URL do upload de arquivos (ALT-16)
   imageUrl: string | null
   kind: AssetKind
+  // Nulo só no bem de antes do tipo que a migração não leu
+  registerType: AssetRegisterType | null
   // O setor pelo nome (para exibir) e pelo id (para gravar e filtrar)
   sector: string | null
   sectorId: string | null
@@ -174,6 +185,7 @@ export type AssetFormValues = {
   name: string
   imageUrl: string | null
   kind: AssetKind
+  registerType?: AssetRegisterType
   sectorId: string
   detailed: boolean
   unit: AssetUnit | null

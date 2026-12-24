@@ -53,7 +53,11 @@ import { getItem } from '@/actions/_cruds'
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { usePermissions } from '@/hooks/usePermissions'
 import { useAlertDialog } from '@/store/useAlertDialog'
-import { assetUnitShort, assetLifeStatusObj } from '@/consts/assets'
+import {
+  assetUnitShort,
+  assetLifeStatusObj,
+  assetRegisterTypeObj,
+} from '@/consts/assets'
 
 // Third-party
 import { toast } from 'sonner'
@@ -308,10 +312,16 @@ export function AssetDialog({
 
   const summary = asset
     ? [
+        ...(asset.registerType
+          ? [assetRegisterTypeObj[asset.registerType]]
+          : []),
         asset.sector || 'Sem setor',
-        asset.detailed && asset.unit
-          ? assetUnitShort[asset.unit]
-          : 'cadastro simplificado',
+        // Com o tipo no começo da linha, o genérico não repete que é simples
+        ...(asset.detailed && asset.unit
+          ? [assetUnitShort[asset.unit]]
+          : asset.registerType
+            ? []
+            : ['cadastro simplificado']),
         asset.monthlyDepreciation === null
           ? 'depreciação não calculada'
           : `depreciação ${formatCurrencyToBrl(asset.monthlyDepreciation)}/mês`,
@@ -321,11 +331,14 @@ export function AssetDialog({
   // A seção Impressão é da impressora gráfica (19/12/2026): a máquina por
   // unidade, que é como a impressora gráfica vende. A guilhotina (por hora)
   // e a impressora de lona (por m²) não veem
+  // Com o tipo de cadastro, vale ele (23/12/2026)
   const showPrinting =
     !!asset &&
-    asset.kind === 'MACHINES' &&
     (quickPrint || offsetPrint) &&
-    (asset.unit === 'UN' || asset.unit === null)
+    (asset.registerType
+      ? asset.registerType === 'GRAPHIC_PRINTER'
+      : asset.kind === 'MACHINES' &&
+        (asset.unit === 'UN' || asset.unit === null))
 
   // A seção pedida ao abrir (a impressão, as configurações) rola para a vista
   const loadedId = asset?.id

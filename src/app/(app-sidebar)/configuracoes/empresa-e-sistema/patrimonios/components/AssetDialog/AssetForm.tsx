@@ -112,6 +112,8 @@ export function AssetForm({
   const fileInput = useRef<HTMLInputElement>(null)
   const [form, setForm] = useState(() => fromAsset(asset))
   const [advancedOpen, setAdvancedOpen] = useState(false)
+  const typed = !!asset.registerType
+  const unitEditable = !typed || asset.registerType === 'FINISHING'
   // As composições que perdem o custo da máquina ao simplificar (P-16): a API
   // recusa e a tela pede a confirmação no próximo Salvar
   const [conflict, setConflict] = useState<AssetComposition[]>()
@@ -247,33 +249,37 @@ export function AssetForm({
 
   return (
     <fieldset disabled={!canEdit} className="space-y-5">
-      <div className="flex items-start justify-between gap-4 rounded-lg border border-gray-200 p-3">
-        <div>
-          <div className="flex items-center gap-1.5">
-            <p className="text-sm font-medium">Detalhar custos deste bem</p>
-            <InfoHint title="Cadastro detalhado">
-              <p>
-                Ligado, o bem ganha unidade, volume mensal previsto,
-                configurações produtivas e custos próprios (manutenção,
-                energia). É o caso das máquinas que produzem.
-              </p>
-              <p>
-                Desligado, o bem entra no custo do setor só pela depreciação. É
-                o caso de móveis e equipamentos que não produzem.
-              </p>
-            </InfoHint>
+      {/* Com o tipo de cadastro, o detalhe de custos vem dele (Maicol,
+          23/12/2026); a chave fica só no bem sem tipo */}
+      {!typed && (
+        <div className="flex items-start justify-between gap-4 rounded-lg border border-gray-200 p-3">
+          <div>
+            <div className="flex items-center gap-1.5">
+              <p className="text-sm font-medium">Detalhar custos deste bem</p>
+              <InfoHint title="Cadastro detalhado">
+                <p>
+                  Ligado, o bem ganha unidade, volume mensal previsto,
+                  configurações produtivas e custos próprios (manutenção,
+                  energia). É o caso das máquinas que produzem.
+                </p>
+                <p>
+                  Desligado, o bem entra no custo do setor só pela depreciação.
+                  É o caso de móveis e equipamentos que não produzem.
+                </p>
+              </InfoHint>
+            </div>
           </div>
+          <Switch
+            checked={form.detailed}
+            disabled={!canEdit}
+            onCheckedChange={(value) => {
+              set('detailed', value)
+              setConflict(undefined)
+            }}
+            aria-label="Detalhar custos deste bem"
+          />
         </div>
-        <Switch
-          checked={form.detailed}
-          disabled={!canEdit}
-          onCheckedChange={(value) => {
-            set('detailed', value)
-            setConflict(undefined)
-          }}
-          aria-label="Detalhar custos deste bem"
-        />
-      </div>
+      )}
 
       {/* A foto fica à esquerda, no quadro 4:3 do cadastro de produto, e os
           campos do bem ao lado dela (Maicol, 23/12/2026) */}
@@ -459,14 +465,25 @@ export function AssetForm({
         <div className="space-y-2">
           <p className="text-sm font-medium text-gray-800">Produção</p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <SelectBasic
-              name="unit"
-              label="Unidade"
-              labelSuffix={<UnitHint />}
-              value={form.unit}
-              onChange={(value) => set('unit', value as AssetUnit)}
-              options={assetUnitOptions}
-            />
+            {/* A unidade vem do tipo; só o equipamento de acabamento
+                escolhe (hora ou unidade) */}
+            {unitEditable && (
+              <SelectBasic
+                name="unit"
+                label="Unidade"
+                labelSuffix={<UnitHint />}
+                value={form.unit}
+                onChange={(value) => set('unit', value as AssetUnit)}
+                options={
+                  typed
+                    ? assetUnitOptions.filter(
+                        (option) =>
+                          option.value === 'HR' || option.value === 'UN',
+                      )
+                    : assetUnitOptions
+                }
+              />
+            )}
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <label
@@ -514,24 +531,26 @@ export function AssetForm({
         </div>
       )}
 
-      {/* O agrupamento é configuração avançada (Maicol, 23/12/2026): fica
-          na mesma sanfona do cadastro de produto, fechada */}
-      <ProductFormAccordion
-        title="Configurações avançadas"
-        description="O agrupamento do bem na lista de patrimônios."
-        open={advancedOpen}
-        onOpenChange={setAdvancedOpen}
-        contentClassName="grid grid-cols-1 gap-4 md:grid-cols-3"
-      >
-        <SelectBasic
-          name="kind"
-          label="Agrupamento"
-          labelSuffix={<KindHint />}
-          value={form.kind}
-          onChange={(value) => set('kind', value as AssetKind)}
-          options={assetKindOptions}
-        />
-      </ProductFormAccordion>
+      {/* O agrupamento vem do tipo de cadastro; no bem sem tipo, fica nas
+          configurações avançadas (Maicol, 23/12/2026) */}
+      {!typed && (
+        <ProductFormAccordion
+          title="Configurações avançadas"
+          description="O agrupamento do bem na lista de patrimônios."
+          open={advancedOpen}
+          onOpenChange={setAdvancedOpen}
+          contentClassName="grid grid-cols-1 gap-4 md:grid-cols-3"
+        >
+          <SelectBasic
+            name="kind"
+            label="Agrupamento"
+            labelSuffix={<KindHint />}
+            value={form.kind}
+            onChange={(value) => set('kind', value as AssetKind)}
+            options={assetKindOptions}
+          />
+        </ProductFormAccordion>
+      )}
 
       {conflict && (
         <CompositionsWarning

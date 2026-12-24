@@ -27510,5 +27510,13 @@
   "a37f4cc590": {
     "es": "La agrupación del bien en la lista de activos.",
     "en": "How the asset is grouped in the asset list."
+  },
+  "ca149a2905": {
+    "es": "Equipo de acabado",
+    "en": "Finishing equipment"
+  },
+  "072b3a2405": {
+    "es": "Guillotina, laminadora, encuadernadora, plegadora. Después de registrarlo, el equipo queda disponible para las configuraciones, los costos y la venta por la unidad elegida.",
+    "en": "Guillotine, laminator, binder, folder. Once registered, the equipment is available for setups, costs and sale by the chosen unit."
   }
 }

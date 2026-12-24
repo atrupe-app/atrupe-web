@@ -158,6 +158,7 @@ const toItem = (item: ApiItem): AssetItem => ({
   name: item.name,
   imageUrl: item.imageUrl ?? null,
   kind: item.kind,
+  registerType: item.registerType ?? null,
   sector: item.sector ?? null,
   sectorId: item.sectorId ?? null,
   groupId: item.groupId ?? null,
@@ -253,6 +254,9 @@ const assetBody = (
   // A foto vai pela URL do upload; a API recusa data URL (ALT-16)
   ...(values.imageUrl !== undefined && { imageUrl: values.imageUrl || null }),
   ...(values.kind !== undefined && { kind: values.kind }),
+  ...(values.registerType !== undefined && {
+    registerType: values.registerType,
+  }),
   ...(values.sectorId !== undefined && { sectorId: values.sectorId }),
   ...(values.detailed !== undefined && { detailed: values.detailed }),
   ...(values.unit !== undefined && { unit: values.unit }),

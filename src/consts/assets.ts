@@ -2,6 +2,7 @@
 import type { BadgeType } from '@/types/coreTypes'
 import type {
   AssetKind,
+  AssetRegisterType,
   AssetUnit,
   CostNature,
   AssetLifeStatus,
@@ -31,6 +32,16 @@ export const assetUnitShort: { [key in AssetUnit]: string } = {
 export const assetUnitOptions = (Object.keys(assetUnitObj) as AssetUnit[]).map(
   (unit) => ({ value: unit, label: assetUnitObj[unit] }),
 )
+
+// O tipo de cadastro do bem (23/12/2026)
+export const assetRegisterTypeObj: { [key in AssetRegisterType]: string } = {
+  COMMON: 'Patrimônio genérico',
+  CNC: 'Equipamento CNC',
+  VISUAL_PRINTER: 'Impressora de comunicação visual',
+  GRAPHIC_PRINTER: 'Impressora gráfica',
+  FINISHING: 'Equipamento de acabamento',
+  VEHICLE: 'Veículo',
+}
 
 // Agrupamento da listagem, mantido depois que os tipos saíram (P-29)
 export const assetKindObj: { [key in AssetKind]: string } = {
