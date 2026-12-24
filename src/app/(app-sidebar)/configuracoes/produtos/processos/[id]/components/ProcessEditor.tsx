@@ -88,6 +88,7 @@ import {
   sellsByEquipment,
 } from '../../../[id]/composicao/assembly'
 import type { ResourceKind, DimensionRule } from '../../types'
+import { ClosedPriceDialog } from './ClosedPriceDialog'
 import { ResourceKindButtons } from '../../../[id]/composicao/components/ResourceKindButtons'
 import { SimulationCard } from '../../../[id]/composicao/components/SimulationCard'
 import { UsualStepsPicker } from './UsualStepsPicker'
@@ -296,6 +297,9 @@ export function ProcessEditor({
       })
     }
   }, [detail, measure])
+
+  // A janela do valor fechado por faixa do complemento (23/12/2026)
+  const [closedOpen, setClosedOpen] = useState(false)
 
   const refresh = () =>
     Promise.all([
@@ -833,6 +837,21 @@ export function ProcessEditor({
                 Quantidade, custo e venda das linhas calculados em {measureText}
                 .{embedded ? ' Para outra medida, use Simular.' : ''}
               </p>
+              {detail.complement && (
+                <ClosedPriceDialog
+                  open={closedOpen}
+                  onOpenChange={setClosedOpen}
+                  processId={id}
+                  processName={block.name}
+                  current={detail.complement.closedPrice ?? null}
+                  onSaved={() => {
+                    refresh()
+                    queryClient.invalidateQueries({
+                      queryKey: ['product-complements'],
+                    })
+                  }}
+                />
+              )}
               {/* O processo de um complemento (23/12/2026): enquanto não é
                   aprovado, o complemento vende pelo cadastro, como o produto
                   com a composição em montagem */}
@@ -840,11 +859,21 @@ export function ProcessEditor({
                 <div className="flex flex-wrap items-center gap-2 rounded-lg border border-blue-200 bg-blue-25 px-3 py-2">
                   <Badge variant="blueLight">Complemento</Badge>
                   <p className="min-w-0 flex-1 text-sm text-gray-700">
-                    {detail.complement.approved
-                      ? 'Aprovado: o complemento vende pela conta deste processo.'
-                      : 'Em montagem: o complemento continua vendendo pelo preço do cadastro dele.'}
+                    {detail.complement.closedPrice
+                      ? `Vende pelo valor por faixa de "${detail.complement.closedPrice.fieldName}".`
+                      : detail.complement.approved
+                        ? 'Aprovado: o complemento vende pela conta deste processo.'
+                        : 'Em montagem: o complemento continua vendendo pelo preço do cadastro dele.'}
                   </p>
                   <PermissionGate permissions={EDIT}>
+                    <Button
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                      onClick={() => setClosedOpen(true)}
+                    >
+                      Valor por faixa
+                    </Button>
                     <Button
                       size="sm"
                       type="button"

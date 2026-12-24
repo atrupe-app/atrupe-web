@@ -122,7 +122,19 @@ type ApiLine = {
 
 // O processo de um complemento (PRO, 23/12/2026): o produto que ele
 // representa e se o complemento já vende pela conta do processo
-export type ProcessComplement = { productId: string; approved: boolean }
+export type ClosedPrice = {
+  // O nome do campo pedido na venda ("Folhas por apostila")
+  fieldName: string
+  // O maior valor aceito no campo; nulo, sem limite
+  limit: number | null
+  // A faixa vale a partir de `from`; o preço é em centavos, por unidade
+  tiers: { from: number; price: number }[]
+}
+export type ProcessComplement = {
+  productId: string
+  approved: boolean
+  closedPrice?: ClosedPrice | null
+}
 
 type ApiDetail = {
   id: string
@@ -455,6 +467,22 @@ export const getProcessDetail = async ({
     usedIn: detail.usedIn,
     complement: detail.complement ?? null,
   })
+}
+
+// Grava o valor fechado por faixa do complemento; sem faixas, a tabela sai
+export const saveClosedPrice = async ({
+  processId,
+  values,
+}: {
+  processId: string
+  values: ClosedPrice
+}) => {
+  const res: ApiResult = await putItemNew({
+    route: `/process/${idOf(processId)}/closed-price`,
+    data: values,
+  })
+  if (!res.success) return fail(res, null)
+  return ok(null)
 }
 
 // Aprova o processo do complemento para a venda, ou volta atrás

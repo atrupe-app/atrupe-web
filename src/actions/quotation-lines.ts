@@ -25,6 +25,8 @@ export type ItemLineInput =
       variationId?: string
       followsBase?: boolean
       measure?: Measure
+      // O campo do valor fechado por faixa (folhas por apostila)
+      extra?: number
     }
   | {
       kind: 'LOOSE'

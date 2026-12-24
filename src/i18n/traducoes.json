@@ -27554,5 +27554,73 @@
   "b1a4b77702": {
     "es": "Complemento · se vende por el registro",
     "en": "Add-on · sells by the register"
+  },
+  "9143fb4ba4": {
+    "es": "Valor por rango",
+    "en": "Value by tier"
+  },
+  "8f554afbe7": {
+    "es": "El vendedor informa el campo de abajo y la cantidad. El valor del rango se cobra por unidad.",
+    "en": "The salesperson fills in the field below and the quantity. The tier value is charged per unit."
+  },
+  "083735bbcc": {
+    "es": "Campo que completa el vendedor",
+    "en": "Field the salesperson fills in"
+  },
+  "119a0ac800": {
+    "es": "Hojas por cuadernillo",
+    "en": "Sheets per booklet"
+  },
+  "8d0e04a61b": {
+    "es": "Límite del campo",
+    "en": "Field limit"
+  },
+  "033dbaacb2": {
+    "es": "Valor por unidad",
+    "en": "Value per unit"
+  },
+  "dcbd42d393": {
+    "es": "Rango {valor}: a partir de",
+    "en": "Tier {valor}: from"
+  },
+  "f5d017dd59": {
+    "es": "Rango {valor}: valor por unidad",
+    "en": "Tier {valor}: value per unit"
+  },
+  "9963f6f4b4": {
+    "es": "Quitar el rango",
+    "en": "Remove tier"
+  },
+  "5260fc27c5": {
+    "es": "Agregar rango",
+    "en": "Add tier"
+  },
+  "57ea0a24f6": {
+    "es": "Quitar la tabla",
+    "en": "Remove the table"
+  },
+  "9679849c58": {
+    "es": "Se vende por el valor por rango de \"{fieldName}\".",
+    "en": "Sells by the tier value of \"{fieldName}\"."
+  },
+  "55570e25c1": {
+    "es": "Valor por rango",
+    "en": "Value by tier"
+  },
+  "d6ba90ac0f": {
+    "es": "Valor por rango de {valor}",
+    "en": "Value by tier of {valor}"
+  },
+  "ba38a31aa3": {
+    "es": "Hasta {limit}",
+    "en": "Up to {limit}"
+  },
+  "3c653dd197": {
+    "es": "Informe el nombre del campo que completa el vendedor.",
+    "en": "Enter the name of the field the salesperson fills in."
+  },
+  "7e79ee1c44": {
+    "es": "Todo rango empieza en un número a partir de 1.",
+    "en": "Every tier starts at a number from 1 up."
   }
 }

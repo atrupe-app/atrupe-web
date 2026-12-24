@@ -29,6 +29,9 @@ export type Complement = {
   hasTiers: boolean
   // Tem preço por tamanho da folha
   hasFormatPrices?: boolean
+  // Valor fechado por faixa (PRO): o campo que a venda preenche, o limite
+  // dele e onde a tabela começa; nulo, o complemento não tem a tabela
+  closedField?: { name: string; limit: number | null; from: number } | null
   // Em quantos produtos este complemento é oferecido
   usedIn: number
 }
