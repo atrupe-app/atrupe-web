@@ -9,18 +9,14 @@
 
 import { useState } from 'react'
 
-import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ActionButton } from '@/components/common/ActionButton'
-import { PermissionGate } from '@/components/common/PermissionGate'
 import { EditPriceModal } from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
+import { PricingTable } from '@/app/(app-sidebar)/precificacao/components/PricingTable'
 
 import { getPricingItemsByIds } from '@/actions/pricing'
-import { priceRuleObj, pricingStatusObj } from '@/consts/pricing'
-import { cn, formatCurrencyToBrl, formatMoney } from '@/lib/utils'
+import { formatMoney } from '@/lib/utils'
 
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { IconCurrencyReal } from '@tabler/icons-react'
 
 import type { AssetRecord } from '../../types'
 import type { PricingItem } from '@/app/(app-sidebar)/precificacao/types'
@@ -29,12 +25,6 @@ const sumOf = (asset: AssetRecord, nature: string) =>
   asset.costs
     .filter((cost) => cost.nature === nature)
     .reduce((sum, cost) => sum + (cost.monthlyCost || 0), 0)
-
-const formatValue = (value: number | null) =>
-  value === null ? '-' : formatCurrencyToBrl(value)
-// Margem em % com uma casa, como a API manda
-const formatMargin = (margin: number | null) =>
-  margin === null ? '-' : `${margin.toFixed(1).replace('.', ',')}%`
 
 export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
   const depreciation = asset.monthlyDepreciation
@@ -101,71 +91,9 @@ export function AssetAccountSection({ asset }: { asset: AssetRecord }) {
               : 'Ainda não há custo calculado para precificar este patrimônio.'}
           </p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead>
-                <tr className="text-left text-gray-600">
-                  <th className="pb-1.5 font-medium">Item</th>
-                  <th className="pb-1.5 font-medium">Unidade</th>
-                  <th className="pb-1.5 text-right font-medium">Custo atual</th>
-                  <th className="pb-1.5 pl-4 font-medium">Tipo de preço</th>
-                  <th className="pb-1.5 text-right font-medium">
-                    Preço praticado
-                  </th>
-                  <th className="pb-1.5 text-right font-medium">
-                    Margem atual
-                  </th>
-                  <th className="pb-1.5 pl-4 font-medium">Status</th>
-                  <th className="w-10 pb-1.5" />
-                </tr>
-              </thead>
-              <tbody className="text-gray-800">
-                {items.map((item) => (
-                  <tr key={item.id} className="border-t border-gray-100">
-                    <td className="py-1.5 font-medium">{item.name}</td>
-                    <td className="py-1.5">{item.unit || '-'}</td>
-                    <td className="py-1.5 text-right tabular-nums">
-                      {formatValue(item.cost)}
-                    </td>
-                    <td className="py-1.5 pl-4">
-                      <Badge variant={priceRuleObj[item.rule].variant}>
-                        {priceRuleObj[item.rule].text}
-                      </Badge>
-                    </td>
-                    <td className="py-1.5 text-right font-medium tabular-nums">
-                      {formatValue(item.price)}
-                    </td>
-                    <td
-                      className={cn(
-                        'py-1.5 text-right tabular-nums',
-                        item.margin !== null &&
-                          item.margin < 0 &&
-                          'text-error-700',
-                      )}
-                    >
-                      {formatMargin(item.margin)}
-                    </td>
-                    <td className="py-1.5 pl-4">
-                      <Badge
-                        status
-                        variant={pricingStatusObj[item.status]?.variant}
-                      >
-                        {pricingStatusObj[item.status]?.text || '-'}
-                      </Badge>
-                    </td>
-                    <td className="py-1 text-right">
-                      <PermissionGate permissions={['cost:pricing:edit']}>
-                        <ActionButton
-                          Icon={IconCurrencyReal}
-                          tooltip={`Precificar ${item.name}`}
-                          onClick={() => setPricing(item)}
-                        />
-                      </PermissionGate>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          // A tabela padrão de precificação, a mesma da tela Precificação
+          <div className="overflow-x-auto rounded-lg border border-gray-200">
+            <PricingTable group="machines" items={items} onPrice={setPricing} />
           </div>
         )}
         {items.length > 0 && (
