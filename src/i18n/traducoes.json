@@ -83,6 +83,10 @@
     "es": "Aplica las reglas de la etapa: seguir la cantidad de la base, usar su medida y cuántas caben en ella.",
     "en": "Applies the step's rules: follow the base quantity, use its size and how many fit in it."
   },
+  "4096748477": {
+    "es": "Vincular los dos equipos",
+    "en": "Link the two machines"
+  },
   "4161790449": {
     "es": "Depreciado",
     "en": "Depreciated"
@@ -27718,5 +27722,25 @@
   "261bcef1a4": {
     "es": "Aparece cuando la configuración tiene costo y precio.",
     "en": "Shown when the setup has a cost and a price."
+  },
+  "a084416af2": {
+    "es": "El nuevo activo nace con el mismo registro, los mismos costos y las mismas configuraciones. La foto y las lecturas no se copian.",
+    "en": "The new asset starts with the same register, costs and setups. The photo and the readings are not copied."
+  },
+  "ef08048b2e": {
+    "es": "Nombre del nuevo activo",
+    "en": "Name of the new asset"
+  },
+  "8ec8b9a20b": {
+    "es": "Pasan a tener un solo costo y un solo precio, y el trabajo se vende sin elegir la máquina.",
+    "en": "They share a single cost and a single price, and the work is sold without choosing the machine."
+  },
+  "e1d532c94f": {
+    "es": "Confirmar y duplicar",
+    "en": "Confirm and duplicate"
+  },
+  "13aa9e958c": {
+    "es": "Estas composiciones usan {name} y pasan a usar los dos equipos juntos. Confirme para duplicar y vincular:",
+    "en": "These compositions use {name} and will use the two machines together. Confirm to duplicate and link:"
   }
 }

@@ -37,6 +37,7 @@ import {
 import { AssetForm, OTHER_SLOT_ID, type AssetSaveHandle } from './AssetForm'
 import { SetupsTab, CostsTab } from './AssetTabs'
 import { SellAssetModal } from './SellAssetModal'
+import { DuplicateAssetModal } from './DuplicateAssetModal'
 import { AssetReadingsCard } from './AssetReadingsCard'
 import { AssetPrintingTab } from './AssetPrintingTab'
 import { AssetAccountSection, AssetUsageSection } from './AssetAccountSection'
@@ -66,6 +67,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 // Icons
 import {
   IconBan,
+  IconCopy,
   IconGauge,
   IconChevronDown,
   IconPrinter,
@@ -98,6 +100,8 @@ interface Props {
   initialTab?: AssetTab
   // O processo escolhido ao cadastrar a impressora gráfica
   printProcess?: 'quickPrint' | 'offset'
+  // Abre outro bem nesta janela (o que acabou de ser duplicado)
+  onOpenOther?: (assetId: string) => void
   sectors: { value: string; label: string }[]
   groups: {
     value: string
@@ -249,6 +253,7 @@ export function AssetDialog({
   onOpenChange,
   initialTab = 'asset',
   printProcess,
+  onOpenOther,
   sectors,
   groups,
 }: Props) {
@@ -284,6 +289,7 @@ export function AssetDialog({
   const offsetPrint = !!businessLines?.worksWithOffset
   const [selling, setSelling] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [duplicating, setDuplicating] = useState(false)
   const [saveHandle, setSaveHandle] = useState<AssetSaveHandle | null>(null)
   // O preço alterado na seção Precificação: o mesmo Salvar grava (24/12/2026)
   const [priceHandle, setPriceHandle] = useState<AssetSaveHandle | null>(null)
@@ -626,6 +632,16 @@ export function AssetDialog({
                       Vender
                     </Button>
                   )}
+                  {!isInactive && (
+                    <Button
+                      type="button"
+                      variant="neutralOutline"
+                      LeftIcon={IconCopy}
+                      onClick={() => setDuplicating(true)}
+                    >
+                      Duplicar
+                    </Button>
+                  )}
                   {/* Vendido não volta: a API recusa reativar */}
                   {!asset.sale && (
                     <Button
@@ -657,6 +673,14 @@ export function AssetDialog({
               </PermissionGate>
             </div>
           </DialogFooter>
+          {asset && (
+            <DuplicateAssetModal
+              asset={asset}
+              open={duplicating}
+              onOpenChange={setDuplicating}
+              onDuplicated={(created) => onOpenOther?.(created.id)}
+            />
+          )}
           {asset && (
             <SellAssetModal
               asset={asset}

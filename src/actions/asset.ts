@@ -82,12 +82,16 @@ const seg = (id: string) => encodeURIComponent(id)
 // (P-16): os helpers de _cruds descartam os campos do erro, e o domainCall
 // os guarda em `details`
 const withCompositions = async (
-  method: 'patch' | 'delete',
+  method: 'patch' | 'delete' | 'post',
   route: string,
   data?: unknown,
 ): Promise<ApiResult> => {
   const res = await domainCall((api) =>
-    method === 'patch' ? api.patch(route, data) : api.delete(route),
+    method === 'patch'
+      ? api.patch(route, data)
+      : method === 'post'
+        ? api.post(route, data)
+        : api.delete(route),
   )
   if (res.success) return { success: true, data: res.data }
   const compositions = res.details?.compositions
@@ -384,6 +388,38 @@ export const createAsset = async (values: AssetFormValues) => {
   })
   if (!res.success) return fail<AssetRecord | null>(res, null)
   return ok<AssetRecord | null>(toRecord(res.data))
+}
+
+// Duplica o bem, com os custos e as configurações (24/12/2026). Com `link`,
+// a cópia fica ligada ao original (um custo e um preço só); se o original
+// é usado em composições, a API recusa com 409 e a lista delas, e a tela
+// manda de novo com `confirmed`
+export const duplicateAsset = async ({
+  id,
+  name,
+  link,
+  confirmed,
+}: {
+  id: string
+  name: string
+  link?: boolean
+  confirmed?: boolean
+}) => {
+  const res = await withCompositions('post', `/asset/${seg(id)}/duplicate`, {
+    name: name.trim().slice(0, 120),
+    ...(link ? { link: true } : {}),
+    ...(confirmed ? { confirmed: true } : {}),
+  })
+  if (!res.success) {
+    return {
+      ...fail<AssetRecord | null>(res, null),
+      compositions: res.compositions ?? [],
+    }
+  }
+  return {
+    ...ok<AssetRecord | null>(toRecord(res.data)),
+    compositions: [] as AssetComposition[],
+  }
 }
 
 // De detalhado para simplificado com configuração usada em composição, a API

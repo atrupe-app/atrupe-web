@@ -357,6 +357,7 @@ export function Assets({ searchParams }: SearchParamsType) {
         initialTab={openAsset?.tab}
         printProcess={openAsset?.process}
         onOpenChange={(open) => !open && setOpenAsset(null)}
+        onOpenOther={(id) => setOpenAsset({ id, tab: 'asset' })}
         sectors={sectors}
         groups={groups}
       />
