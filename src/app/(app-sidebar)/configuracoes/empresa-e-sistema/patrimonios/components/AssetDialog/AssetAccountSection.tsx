@@ -10,12 +10,7 @@
 import { useRef, useState } from 'react'
 
 import { Skeleton } from '@/components/ui/skeleton'
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from '@/components/ui/chart'
+import { CompositionDonut } from '@/components/common/charts/CompositionDonut'
 import {
   EditPriceModal,
   type PriceEditHandle,
@@ -26,13 +21,10 @@ import { getPricingItemsByIds } from '@/actions/pricing'
 import { cn, formatMoney } from '@/lib/utils'
 
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Cell, Pie, PieChart } from 'recharts'
 
 import { PRODUCTION_SLOT_ID } from './AssetForm'
 
 import type { AssetRecord } from '../../types'
-
-const COST_CHART = {} satisfies ChartConfig
 
 const CARD_TITLE =
   'border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700'
@@ -178,55 +170,11 @@ export function AssetAccountSection({
         {month > 0 && (
           <div className="overflow-hidden rounded-lg border border-gray-200">
             <p className={CARD_TITLE}>Composição do custo</p>
-            <div className="flex flex-col items-center gap-3 px-4 py-4">
-              <ChartContainer
-                config={COST_CHART}
-                className="h-[130px] w-[130px] shrink-0"
-              >
-                <PieChart>
-                  <ChartTooltip
-                    cursor={false}
-                    content={
-                      <ChartTooltipContent
-                        hideLabel
-                        formatter={(value, name) =>
-                          `${name}: ${formatMoney(Number(value))}`
-                        }
-                      />
-                    }
-                  />
-                  <Pie
-                    data={parts}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={38}
-                    outerRadius={62}
-                    paddingAngle={parts.length > 1 ? 2 : 0}
-                    dataKey="value"
-                    nameKey="name"
-                  >
-                    {parts.map((part) => (
-                      <Cell key={part.name} fill={part.color} stroke="none" />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ChartContainer>
-              <ul className="space-y-2 text-sm">
-                {parts.map((part) => (
-                  <li key={part.name} className="flex items-center gap-2">
-                    <span
-                      aria-hidden
-                      className="h-3 w-3 shrink-0 rounded-sm"
-                      style={{ backgroundColor: part.color }}
-                    />
-                    <span className="text-gray-700">{part.name}</span>
-                    <span className="font-medium tabular-nums text-gray-900">
-                      {`${((part.value / month) * 100).toFixed(1).replace('.', ',')}%`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <CompositionDonut
+              parts={parts}
+              format={formatMoney}
+              className="px-4 py-4"
+            />
           </div>
         )}
         {/* A estimativa do mês da configuração aberta sobe para cá (Maicol,

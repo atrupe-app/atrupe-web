@@ -20,6 +20,7 @@ import {
 // Components
 import { Skeleton } from '@/components/ui/skeleton'
 import { ActionButton } from '@/components/common/ActionButton'
+import { MonthBars } from '@/components/common/charts/MonthBars'
 import { TableSkeletonRows } from '@/components/common/TableSkeleton'
 import { PermissionGate } from '@/components/common/PermissionGate'
 
@@ -152,6 +153,11 @@ export function AdminExpensesData({
                       <span className="text-sm text-gray">
                         {account.chartAccount}
                       </span>
+                      <MonthBars
+                        values={account.months}
+                        label="Pago em cada um dos últimos 12 meses"
+                        className="mt-1"
+                      />
                     </div>
                   </TableCell>
                   {valueColumns.map((column) => (

@@ -27930,5 +27930,33 @@
   "e501535aef": {
     "es": "Importar la próxima factura",
     "en": "Import the next statement"
+  },
+  "115d547bc4": {
+    "es": "Otras cuentas",
+    "en": "Other accounts"
+  },
+  "757c36ce45": {
+    "es": "Composición del costo mensual de referencia",
+    "en": "Breakdown of the monthly reference cost"
+  },
+  "3cf7930a19": {
+    "es": "Pagado en cada uno de los últimos 12 meses",
+    "en": "Paid in each of the last 12 months"
+  },
+  "040edd51a0": {
+    "es": "Terceros",
+    "en": "Outsourced"
+  },
+  "857c288ad7": {
+    "es": "Cobrado de lo que vence en el período",
+    "en": "Received out of what falls due in the period"
+  },
+  "0fe9e6aa52": {
+    "es": "Pagado de lo que vence en el período",
+    "en": "Paid out of what falls due in the period"
+  },
+  "b0912a5ca0": {
+    "es": "{label}: {percent}%",
+    "en": "{label}: {percent}%"
   }
 }

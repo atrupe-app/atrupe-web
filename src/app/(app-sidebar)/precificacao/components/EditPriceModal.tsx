@@ -353,8 +353,8 @@ export function EditPriceModal({
   )
 
   // Do que o preço é feito, numa barra (o "Composição do preço sugerido" do
-  // Figma): custo, encargos e lucro, nas cores do resumo. Só na tela que
-  // desenha a estimativa fora do quadro (o patrimônio, 24/12/2026)
+  // Figma): custo, encargos e lucro, nas cores do resumo. No patrimônio
+  // (24/12/2026) e na janela da Precificação (25/12/2026): o mesmo desenho
   const barParts = [
     { label: 'Custo', percent: rows[1].percent, color: 'bg-warning-500' },
     {
@@ -636,15 +636,20 @@ export function EditPriceModal({
             ))}
           </div>
 
-          {estimateSlot
-            ? createPortal(
-                <div className="space-y-4">
-                  {estimateCard}
-                  {priceBar}
-                </div>,
-                estimateSlot,
-              )
-            : estimateCard}
+          {estimateSlot ? (
+            createPortal(
+              <div className="space-y-4">
+                {estimateCard}
+                {priceBar}
+              </div>,
+              estimateSlot,
+            )
+          ) : (
+            <>
+              {estimateCard}
+              {priceBar}
+            </>
+          )}
         </div>
       </div>
       {priceTiers && (
