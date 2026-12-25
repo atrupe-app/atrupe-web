@@ -27958,5 +27958,45 @@
   "b0912a5ca0": {
     "es": "{label}: {percent}%",
     "en": "{label}: {percent}%"
+  },
+  "7f02179d47": {
+    "es": "Usado",
+    "en": "Used"
+  },
+  "cd08ceb858": {
+    "es": "Límite de crédito usado: {percent}%",
+    "en": "Credit limit used: {percent}%"
+  },
+  "4b2822ed3b": {
+    "es": "Compras de los últimos 12 meses",
+    "en": "Purchases in the last 12 months"
+  },
+  "30a250ea75": {
+    "es": "Cargas y otros conceptos",
+    "en": "Charges and other items"
+  },
+  "424de15fb8": {
+    "es": "Composición del costo del colaborador",
+    "en": "Breakdown of the employee cost"
+  },
+  "de2bff852f": {
+    "es": "Sin categoría",
+    "en": "No category"
+  },
+  "c6f5fa259d": {
+    "es": "Otras categorías",
+    "en": "Other categories"
+  },
+  "d06ed649f4": {
+    "es": "Compras de la factura por categoría",
+    "en": "Statement purchases by category"
+  },
+  "b15fabe8c2": {
+    "es": "Sin forma de pago",
+    "en": "No payment method"
+  },
+  "81a7e15a10": {
+    "es": "Entradas por forma de pago",
+    "en": "Money in by payment method"
   }
 }

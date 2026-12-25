@@ -90,6 +90,9 @@ export type ConciliationView = {
     debt?: number
     // A fatura na tela; nula com um período escolhido
     shownInvoiceId?: string | null
+    // As compras na tela por categoria, em centavos, da maior à menor; nome
+    // nulo = sem categoria
+    byCategory?: { id: string | null; name: string | null; value: number }[]
     invoices: CardInvoiceSummary[]
   } | null
 }

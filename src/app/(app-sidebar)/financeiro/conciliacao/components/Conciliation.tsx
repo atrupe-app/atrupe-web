@@ -33,6 +33,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Topbar } from '@/components/common/Topbar'
 import { ActionButton } from '@/components/common/ActionButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { CompositionDonut } from '@/components/common/charts/CompositionDonut'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import {
   CreateFromLineDialog,
@@ -103,6 +104,12 @@ type Dialog =
   | { kind: 'match'; line: StatementLine }
   | { kind: 'liquidate'; line: StatementLine }
   | { kind: 'transfer'; line: StatementLine }
+
+// Num objeto de mensagens, para a extração de textos achar (IN-7)
+const spentLabels = {
+  none: { label: 'Sem categoria' },
+  others: { label: 'Outras categorias' },
+}
 
 export function Conciliation() {
   const queryClient = useQueryClient()
@@ -250,6 +257,19 @@ export function Conciliation() {
   const checked = !!invoice && !!invoice.lineCount && !invoice.openCount
   const isLastInvoice = !!invoice && invoice.id === invoices[0]?.id
   const collapsed = !!view?.credit && checked && !showChecked
+  // Onde a fatura foi gasta (25/12/2026): as cinco maiores categorias e o
+  // resto somado, no mesmo gráfico da composição do custo
+  const spent = view?.credit?.byCategory ?? []
+  const spentRest = spent.slice(5).reduce((sum, item) => sum + item.value, 0)
+  const spentParts = [
+    ...spent.slice(0, 5).map((item) => ({
+      name: item.name ?? spentLabels.none.label,
+      value: item.value,
+    })),
+    ...(spentRest
+      ? [{ name: spentLabels.others.label, value: spentRest }]
+      : []),
+  ]
   const [confirmingAll, setConfirmingAll] = useState(false)
   const confirmAll = async () => {
     setConfirmingAll(true)
@@ -418,6 +438,14 @@ export function Conciliation() {
           <Skeleton className="h-[320px]" />
         ) : (
           <>
+            {spentParts.length > 1 && (
+              <Card className="p-5">
+                <p className="mb-3 text-sm font-medium text-gray-700">
+                  Compras da fatura por categoria
+                </p>
+                <CompositionDonut parts={spentParts} side />
+              </Card>
+            )}
             <Card>
               <CardHeader className="flex flex-row items-center justify-between gap-3">
                 <CardTitle>{isCredit ? 'Fatura' : 'Extrato'}</CardTitle>
