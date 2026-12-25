@@ -108,6 +108,15 @@ export function Conciliation() {
   const queryClient = useQueryClient()
   const fileInput = useRef<HTMLInputElement>(null)
   const [accountId, setAccountId] = useState('')
+  // No cartão de crédito: a fatura escolhida (a última, sem escolha) e as
+  // linhas da fatura já conferida, que ficam recolhidas (25/12/2026)
+  const [invoiceId, setInvoiceId] = useState('')
+  const [showChecked, setShowChecked] = useState(false)
+  const chooseAccount = (id: string) => {
+    setAccountId(id)
+    setInvoiceId('')
+    setShowChecked(false)
+  }
   const [importing, setImporting] = useState(false)
   const [dialog, setDialog] = useState<Dialog>()
   // A fatura em PDF que pediu a senha (CX-7)
@@ -153,8 +162,12 @@ export function Conciliation() {
 
   const { data, isLoading } = useQuery({
     enabled: !!accountId,
-    queryKey: ['conciliation', accountId],
-    queryFn: () => getConciliation({ bankAccountId: accountId }),
+    queryKey: ['conciliation', accountId, invoiceId],
+    queryFn: () =>
+      getConciliation({
+        bankAccountId: accountId,
+        invoiceId: invoiceId || undefined,
+      }),
   })
   const view = data?.data
 
@@ -228,7 +241,15 @@ export function Conciliation() {
     toast.success(res.message)
     await refresh()
   }
-  const invoice = view?.credit?.invoices?.[0]
+  const invoices = view?.credit?.invoices ?? []
+  const invoice =
+    invoices.find((item) => item.id === view?.credit?.shownInvoiceId) ??
+    invoices[0]
+  // Conferida: todas as linhas da fatura já foram casadas, lançadas ou
+  // ignoradas. A última conferida chama a próxima
+  const checked = !!invoice && !!invoice.lineCount && !invoice.openCount
+  const isLastInvoice = !!invoice && invoice.id === invoices[0]?.id
+  const collapsed = !!view?.credit && checked && !showChecked
   const [confirmingAll, setConfirmingAll] = useState(false)
   const confirmAll = async () => {
     setConfirmingAll(true)
@@ -287,7 +308,7 @@ export function Conciliation() {
               label="Conta"
               className="w-full max-w-[320px]"
               value={accountId}
-              onChange={setAccountId}
+              onChange={chooseAccount}
               options={accounts.map((account) => ({
                 value: account.id,
                 label:
@@ -296,10 +317,29 @@ export function Conciliation() {
                     : account.name,
               }))}
             />
+            {/* As faturas já importadas do cartão: consultar uma anterior */}
+            {view?.credit && invoices.length > 1 && (
+              <SelectBasic
+                name="conciliation-invoice"
+                label="Fatura"
+                className="w-full max-w-[320px]"
+                value={invoice?.id || ''}
+                onChange={(id) => {
+                  setInvoiceId(id === invoices[0]?.id ? '' : id)
+                  setShowChecked(false)
+                }}
+                options={invoices.map((item) => ({
+                  value: item.id || '',
+                  label: `Fechamento ${brDate(item.closingDate)} · ${money(item.total)}`,
+                }))}
+              />
+            )}
             {view && (
               <p className="pb-2 text-sm text-gray">
                 {brDate(view.from)} a {brDate(view.to)}
-                {pending ? ` · ${pending} linha(s) só no extrato` : ''}
+                {pending && !view.credit
+                  ? ` · ${pending} linha(s) só no extrato`
+                  : ''}
               </p>
             )}
           </div>
@@ -308,6 +348,23 @@ export function Conciliation() {
             <div className="mt-4 border-t border-gray-200 pt-4">
               {invoice ? (
                 <div className="grid gap-4 text-sm sm:grid-cols-3 lg:grid-cols-6">
+                  <div className="flex flex-wrap items-center gap-3 sm:col-span-3 lg:col-span-6">
+                    {checked ? (
+                      <Badge variant="successLight">Fatura conferida</Badge>
+                    ) : (
+                      <Badge variant="warningLight">
+                        {invoice.openCount ?? 0} linha(s) a conferir
+                      </Badge>
+                    )}
+                    {typeof view.credit.debt === 'number' && (
+                      <p className="text-gray">
+                        Saldo devedor do cartão hoje:{' '}
+                        <span className="font-semibold text-gray-800">
+                          {money(view.credit.debt)}
+                        </span>
+                      </p>
+                    )}
+                  </div>
                   <div>
                     <p className="text-gray">Fechamento</p>
                     <p className="font-medium">{brDate(invoice.closingDate)}</p>
@@ -400,194 +457,231 @@ export function Conciliation() {
                 </div>
               </CardHeader>
               <CardContent>
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-gray-50">
-                      <TableHead>Data</TableHead>
-                      <TableHead className="w-full">Descrição</TableHead>
-                      <TableHead numeric>Valor</TableHead>
-                      <TableHead>Situação</TableHead>
-                      <TableHead />
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {lines.map((line) => (
-                      <TableRow key={line.id}>
-                        <TableCell>{brDate(line.date)}</TableCell>
-                        <TableCell>
-                          <p className="font-medium">{line.memo || '—'}</p>
-                          {line.matchedWith && (
-                            <p className="text-sm text-gray">
-                              {line.status === 'SUGGESTED'
-                                ? 'Sugestão: '
-                                : 'Casou com: '}
-                              {line.matchedWith}
-                              {line.reason === 'AUTO' && (
-                                <span>
-                                  {' '}
-                                  · reconhecida pelo valor e pela data; confirme
-                                  para dar baixa
-                                </span>
-                              )}
-                              {line.reason === 'MEMORY' && (
-                                <span> · reconhecida pelo histórico</span>
-                              )}
-                              {line.reason === 'NAME' && (
-                                <span> · reconhecida pelo nome</span>
-                              )}
-                            </p>
-                          )}
-                          {line.status === 'UNMATCHED' &&
-                            line.suggestedCategory && (
-                              <p className="text-sm text-gray">
-                                {line.suggestedCategory.guessed
-                                  ? 'Categoria sugerida: '
-                                  : 'Categoria lembrada: '}
-                                {line.suggestedCategory.name}
-                              </p>
-                            )}
-                          {line.status === 'UNMATCHED' &&
-                            !line.suggestedCategory &&
-                            line.suggestedTransfer && (
-                              <p className="text-sm text-gray">
-                                Transferência lembrada: conta{' '}
-                                {line.suggestedTransfer.name}
-                              </p>
-                            )}
-                        </TableCell>
-                        <TableCell
-                          numeric
-                          className={
-                            line.amount < 0
-                              ? 'text-error-600'
-                              : 'text-success-600'
-                          }
+                {collapsed && invoice ? (
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+                    <p className="text-sm text-gray-800">
+                      As {invoice.lineCount} linhas desta fatura já foram
+                      conferidas.
+                      {isLastInvoice && invoice.nextClosingDate
+                        ? ` A próxima fecha por volta de ${brDate(invoice.nextClosingDate)}.`
+                        : ''}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="neutralOutline"
+                        onClick={() => setShowChecked(true)}
+                      >
+                        Ver as linhas
+                      </Button>
+                      {isLastInvoice && (
+                        <PermissionGate
+                          permissions={['financial:cash_control:edit']}
                         >
-                          {money(line.amount)}
-                        </TableCell>
-                        <TableCell>
-                          <Badge
-                            status
-                            variant={statusBadge[line.status].variant}
+                          <Button
+                            type="button"
+                            size="sm"
+                            LeftIcon={IconFileImport}
+                            isLoading={importing}
+                            onClick={() => fileInput.current?.click()}
                           >
-                            {statusBadge[line.status].text}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <PermissionGate
-                            permissions={['financial:cash_control:edit']}
+                            Importar a próxima fatura
+                          </Button>
+                        </PermissionGate>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-gray-50">
+                        <TableHead>Data</TableHead>
+                        <TableHead className="w-full">Descrição</TableHead>
+                        <TableHead numeric>Valor</TableHead>
+                        <TableHead>Situação</TableHead>
+                        <TableHead />
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {lines.map((line) => (
+                        <TableRow key={line.id}>
+                          <TableCell>{brDate(line.date)}</TableCell>
+                          <TableCell>
+                            <p className="font-medium">{line.memo || '—'}</p>
+                            {line.matchedWith && (
+                              <p className="text-sm text-gray">
+                                {line.status === 'SUGGESTED'
+                                  ? 'Sugestão: '
+                                  : 'Casou com: '}
+                                {line.matchedWith}
+                                {line.reason === 'AUTO' && (
+                                  <span>
+                                    {' '}
+                                    · reconhecida pelo valor e pela data;
+                                    confirme para dar baixa
+                                  </span>
+                                )}
+                                {line.reason === 'MEMORY' && (
+                                  <span> · reconhecida pelo histórico</span>
+                                )}
+                                {line.reason === 'NAME' && (
+                                  <span> · reconhecida pelo nome</span>
+                                )}
+                              </p>
+                            )}
+                            {line.status === 'UNMATCHED' &&
+                              line.suggestedCategory && (
+                                <p className="text-sm text-gray">
+                                  {line.suggestedCategory.guessed
+                                    ? 'Categoria sugerida: '
+                                    : 'Categoria lembrada: '}
+                                  {line.suggestedCategory.name}
+                                </p>
+                              )}
+                            {line.status === 'UNMATCHED' &&
+                              !line.suggestedCategory &&
+                              line.suggestedTransfer && (
+                                <p className="text-sm text-gray">
+                                  Transferência lembrada: conta{' '}
+                                  {line.suggestedTransfer.name}
+                                </p>
+                              )}
+                          </TableCell>
+                          <TableCell
+                            numeric
+                            className={
+                              line.amount < 0
+                                ? 'text-error-600'
+                                : 'text-success-600'
+                            }
                           >
-                            <div className="flex justify-end gap-1">
-                              {line.status === 'SUGGESTED' && (
-                                <>
+                            {money(line.amount)}
+                          </TableCell>
+                          <TableCell>
+                            <Badge
+                              status
+                              variant={statusBadge[line.status].variant}
+                            >
+                              {statusBadge[line.status].text}
+                            </Badge>
+                          </TableCell>
+                          <TableCell>
+                            <PermissionGate
+                              permissions={['financial:cash_control:edit']}
+                            >
+                              <div className="flex justify-end gap-1">
+                                {line.status === 'SUGGESTED' && (
+                                  <>
+                                    <ActionButton
+                                      Icon={IconCheck}
+                                      variant="successGhost"
+                                      tooltip="Confirmar o casamento"
+                                      onClick={() =>
+                                        act(
+                                          () => confirmLine(line.id),
+                                          'Casamento confirmado',
+                                        )
+                                      }
+                                    />
+                                    <ActionButton
+                                      Icon={IconX}
+                                      variant="neutralGhost"
+                                      tooltip="Recusar a sugestão"
+                                      onClick={() =>
+                                        act(
+                                          () => unmatchLine(line.id),
+                                          'Sugestão recusada',
+                                        )
+                                      }
+                                    />
+                                  </>
+                                )}
+                                {line.status === 'UNMATCHED' && (
+                                  <>
+                                    <ActionButton
+                                      Icon={IconLink}
+                                      variant="neutralGhost"
+                                      tooltip="Casar com um lançamento"
+                                      onClick={() =>
+                                        setDialog({ kind: 'match', line })
+                                      }
+                                    />
+                                    <ActionButton
+                                      Icon={IconPlus}
+                                      variant="neutralGhost"
+                                      tooltip="Lançar no sistema"
+                                      onClick={() =>
+                                        setDialog({ kind: 'create', line })
+                                      }
+                                    />
+                                    {accounts.length > 1 && (
+                                      <ActionButton
+                                        Icon={IconArrowsExchange}
+                                        variant="neutralGhost"
+                                        tooltip="Transferência entre contas da empresa"
+                                        onClick={() =>
+                                          setDialog({ kind: 'transfer', line })
+                                        }
+                                      />
+                                    )}
+                                    {line.amount > 0 && cards.length > 0 && (
+                                      <ActionButton
+                                        Icon={IconCreditCard}
+                                        variant="neutralGhost"
+                                        tooltip="Liquidar o cartão com este depósito"
+                                        onClick={() =>
+                                          setDialog({ kind: 'liquidate', line })
+                                        }
+                                      />
+                                    )}
+                                    <ActionButton
+                                      Icon={IconEyeOff}
+                                      variant="neutralGhost"
+                                      tooltip="Ignorar esta linha"
+                                      onClick={() =>
+                                        act(
+                                          () => ignoreLine(line.id),
+                                          'Linha ignorada',
+                                        )
+                                      }
+                                    />
+                                  </>
+                                )}
+                                {(line.status === 'MATCHED' ||
+                                  line.status === 'IGNORED') && (
                                   <ActionButton
-                                    Icon={IconCheck}
-                                    variant="successGhost"
-                                    tooltip="Confirmar o casamento"
-                                    onClick={() =>
-                                      act(
-                                        () => confirmLine(line.id),
-                                        'Casamento confirmado',
-                                      )
-                                    }
-                                  />
-                                  <ActionButton
-                                    Icon={IconX}
+                                    Icon={IconArrowBackUp}
                                     variant="neutralGhost"
-                                    tooltip="Recusar a sugestão"
+                                    tooltip="Desfazer"
                                     onClick={() =>
                                       act(
                                         () => unmatchLine(line.id),
-                                        'Sugestão recusada',
+                                        'Conciliação desfeita',
                                       )
                                     }
                                   />
-                                </>
-                              )}
-                              {line.status === 'UNMATCHED' && (
-                                <>
-                                  <ActionButton
-                                    Icon={IconLink}
-                                    variant="neutralGhost"
-                                    tooltip="Casar com um lançamento"
-                                    onClick={() =>
-                                      setDialog({ kind: 'match', line })
-                                    }
-                                  />
-                                  <ActionButton
-                                    Icon={IconPlus}
-                                    variant="neutralGhost"
-                                    tooltip="Lançar no sistema"
-                                    onClick={() =>
-                                      setDialog({ kind: 'create', line })
-                                    }
-                                  />
-                                  {accounts.length > 1 && (
-                                    <ActionButton
-                                      Icon={IconArrowsExchange}
-                                      variant="neutralGhost"
-                                      tooltip="Transferência entre contas da empresa"
-                                      onClick={() =>
-                                        setDialog({ kind: 'transfer', line })
-                                      }
-                                    />
-                                  )}
-                                  {line.amount > 0 && cards.length > 0 && (
-                                    <ActionButton
-                                      Icon={IconCreditCard}
-                                      variant="neutralGhost"
-                                      tooltip="Liquidar o cartão com este depósito"
-                                      onClick={() =>
-                                        setDialog({ kind: 'liquidate', line })
-                                      }
-                                    />
-                                  )}
-                                  <ActionButton
-                                    Icon={IconEyeOff}
-                                    variant="neutralGhost"
-                                    tooltip="Ignorar esta linha"
-                                    onClick={() =>
-                                      act(
-                                        () => ignoreLine(line.id),
-                                        'Linha ignorada',
-                                      )
-                                    }
-                                  />
-                                </>
-                              )}
-                              {(line.status === 'MATCHED' ||
-                                line.status === 'IGNORED') && (
-                                <ActionButton
-                                  Icon={IconArrowBackUp}
-                                  variant="neutralGhost"
-                                  tooltip="Desfazer"
-                                  onClick={() =>
-                                    act(
-                                      () => unmatchLine(line.id),
-                                      'Conciliação desfeita',
-                                    )
-                                  }
-                                />
-                              )}
-                            </div>
-                          </PermissionGate>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                    {!lines.length && (
-                      <TableRow>
-                        <TableCell
-                          colSpan={5}
-                          className="py-8 text-center text-sm text-gray"
-                        >
-                          {isCredit
-                            ? 'Nenhuma linha de fatura no período. Importe a fatura do cartão em PDF.'
-                            : 'Nenhuma linha de extrato no período. Importe o OFX que o banco exporta.'}
-                        </TableCell>
-                      </TableRow>
-                    )}
-                  </TableBody>
-                </Table>
+                                )}
+                              </div>
+                            </PermissionGate>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                      {!lines.length && (
+                        <TableRow>
+                          <TableCell
+                            colSpan={5}
+                            className="py-8 text-center text-sm text-gray"
+                          >
+                            {isCredit
+                              ? 'Nenhuma linha de fatura no período. Importe a fatura do cartão em PDF.'
+                              : 'Nenhuma linha de extrato no período. Importe o OFX que o banco exporta.'}
+                          </TableCell>
+                        </TableRow>
+                      )}
+                    </TableBody>
+                  </Table>
+                )}
               </CardContent>
             </Card>
 

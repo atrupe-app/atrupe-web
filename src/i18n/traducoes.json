@@ -27898,5 +27898,37 @@
   "8528a2cd95": {
     "es": "Para ver el registro, búsquelo por la descripción en",
     "en": "To see the entry, search for its description in"
+  },
+  "6a1ebd8dbc": {
+    "es": "Cierre {closingDate} · {total}",
+    "en": "Closing {closingDate} · {total}"
+  },
+  "47596e8590": {
+    "es": "Factura verificada",
+    "en": "Statement checked"
+  },
+  "7e5607dbae": {
+    "es": "línea(s) por verificar",
+    "en": "line(s) to check"
+  },
+  "495d5e4bc0": {
+    "es": "Saldo deudor de la tarjeta hoy:",
+    "en": "Card balance owed today:"
+  },
+  "09593dc713": {
+    "es": "líneas de esta factura ya fueron verificadas.",
+    "en": "lines of this statement have already been checked."
+  },
+  "c7ce199a18": {
+    "es": "La próxima cierra alrededor del {nextClosingDate}.",
+    "en": "The next one closes around {nextClosingDate}."
+  },
+  "c60047ac03": {
+    "es": "Ver las líneas",
+    "en": "View the lines"
+  },
+  "e501535aef": {
+    "es": "Importar la próxima factura",
+    "en": "Import the next statement"
   }
 }

@@ -62,6 +62,10 @@ export type CardInvoiceSummary = {
   charges: number
   total: number
   minimumPayment: number | null
+  // Quantas linhas a fatura tem e quantas ainda pedem uma decisão: sem
+  // nenhuma em aberto, a fatura está conferida (25/12/2026)
+  lineCount?: number
+  openCount?: number
 }
 
 export type SystemEntry = {
@@ -82,6 +86,10 @@ export type ConciliationView = {
   credit?: {
     payingAccount: { id: string; name: string } | null
     creditLimit: number | null
+    // O que a empresa deve no cartão hoje, em centavos
+    debt?: number
+    // A fatura na tela; nula com um período escolhido
+    shownInvoiceId?: string | null
     invoices: CardInvoiceSummary[]
   } | null
 }
@@ -97,6 +105,8 @@ export const getConciliation = async (params: {
   bankAccountId: string
   from?: string
   to?: string
+  // No cartão de crédito: a fatura a mostrar (a última, sem ela)
+  invoiceId?: string
 }) => {
   const res: ApiResult = await getItem({
     route: '/financial/conciliation',
