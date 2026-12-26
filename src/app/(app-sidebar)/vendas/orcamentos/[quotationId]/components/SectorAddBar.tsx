@@ -2,15 +2,14 @@
 
 // "+ Acrescentar a este item" com um clique (rodada de layout de 24/11/2026,
 // item 5): como no legado, uma barra sempre visível embaixo do item aberto,
-// com um botão por setor que tem processo ativo, na cor do setor, mais o
-// terceirizado avulso e o item pronto. O clique abre o acréscimo já no setor;
+// com um botão por setor que tem processo ativo, na cor do setor. O clique
+// abre o acréscimo já no setor;
 // com um processo só no setor, ele já vem escolhido.
 
 import type { CSSProperties } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
 // UI
-import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SectorIcon } from '@/components/common/SectorIcon'
 
@@ -19,10 +18,6 @@ import { getActiveProcesses } from '@/actions/processes'
 import { useSectorColor } from '@/hooks/useSectorColor'
 import { sectorEdge, sectorTint } from '@/lib/sector-color'
 import { cn } from '@/lib/utils'
-
-// Icons
-import { IconPackage } from '@tabler/icons-react'
-import { IconOutsourced } from '@/assets/icons/pictogramas'
 
 export type AddPick =
   | { mode: 'process'; sector: string }
@@ -57,6 +52,10 @@ export function SectorAddBar({
 }) {
   const colorOf = useSectorColor()
   const { sectors, isLoading } = useProcessSectors()
+
+  // Outro produto ou o terceirizado entram pelo ícone da linha do item
+  // (Maicol, 26/12/2026): aqui ficam só as etapas por setor, quando há
+  if (!isLoading && !sectors.length) return null
 
   return (
     <div
@@ -104,29 +103,6 @@ export function SectorAddBar({
           </button>
         )
       })}
-      <span aria-hidden="true" className="mx-1 h-5 w-px bg-gray-200" />
-      <Button
-        type="button"
-        size="sm"
-        variant="neutralOutline"
-        LeftIcon={IconOutsourced}
-        aria-pressed={active?.mode === 'loose'}
-        disabled={disabled}
-        onClick={() => onPick({ mode: 'loose' })}
-      >
-        Terceirizado avulso
-      </Button>
-      <Button
-        type="button"
-        size="sm"
-        variant="neutralOutline"
-        LeftIcon={IconPackage}
-        aria-pressed={active?.mode === 'catalog'}
-        disabled={disabled}
-        onClick={() => onPick({ mode: 'catalog' })}
-      >
-        Item pronto
-      </Button>
     </div>
   )
 }

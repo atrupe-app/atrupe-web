@@ -647,7 +647,7 @@ export function AddToItem({
               Voltar
             </Button>
             <p className="font-medium text-gray-900">{pickedProduct.name}</p>
-            <Badge variant="successLight">Item pronto</Badge>
+            <Badge variant="successLight">Produto</Badge>
             <span className="text-sm text-gray">
               {pickedProduct.sector} · por {pickedProduct.unit}
             </span>

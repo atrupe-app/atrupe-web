@@ -699,6 +699,44 @@ export function QuotationItems({ data }: Props) {
                                   disabled={actionDisabled('values', status)}
                                 />
                               </PermissionGate>
+                              {/* Observações, imagem e duplicar na barra do
+                                  item, como ícones (Maicol, 26/12/2026) */}
+                              <PermissionGate
+                                permissions={['sale:quotation:edit']}
+                              >
+                                <ActionButton
+                                  Icon={IconMessage}
+                                  tooltip="Observações"
+                                  onClick={() => {
+                                    setOpenDialog('notes')
+                                    setRowData(item)
+                                  }}
+                                  disabled={actionDisabled('notes', status)}
+                                />
+                              </PermissionGate>
+                              <PermissionGate
+                                permissions={['sale:quotation:edit']}
+                              >
+                                <ActionButton
+                                  Icon={IconPhoto}
+                                  tooltip="Imagem"
+                                  onClick={() => {
+                                    setOpenDialog('image')
+                                    setRowData(item)
+                                  }}
+                                  disabled={actionDisabled('image', status)}
+                                />
+                              </PermissionGate>
+                              <PermissionGate
+                                permissions={['sale:quotation:create']}
+                              >
+                                <ActionButton
+                                  Icon={IconCopy}
+                                  tooltip="Duplicar"
+                                  onClick={() => handleDuplicateItem(item)}
+                                  disabled={actionDisabled('duplicate', status)}
+                                />
+                              </PermissionGate>
                               <PermissionGate
                                 permissions={['sale:quotation:edit']}
                               >
@@ -778,7 +816,7 @@ export function QuotationItems({ data }: Props) {
                                         : line.product?.isComplement
                                           ? 'Complemento'
                                           : line.kind === 'PART'
-                                            ? 'Item pronto'
+                                            ? 'Produto'
                                             : line.sector || 'Processo'}
                                     </Badge>
                                     <span className="font-medium text-gray-800">
@@ -1017,60 +1055,6 @@ export function QuotationItems({ data }: Props) {
                                     disabled={actionDisabled('edit', status)}
                                     onClick={() => setComplementsOf(item.id)}
                                   />
-                                </PermissionGate>
-                                <PermissionGate
-                                  permissions={['sale:quotation:edit']}
-                                >
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="neutralOutline"
-                                    LeftIcon={IconMessage}
-                                    onClick={() => {
-                                      setOpenDialog('notes')
-                                      setRowData(item)
-                                    }}
-                                    disabled={actionDisabled('notes', status)}
-                                  >
-                                    Observações
-                                  </Button>
-                                </PermissionGate>
-                                {/* Trocar ou remover a imagem é editar o
-                                    item: quem só visualiza abre o orçamento,
-                                    mas não chega aqui */}
-                                <PermissionGate
-                                  permissions={['sale:quotation:edit']}
-                                >
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="neutralOutline"
-                                    LeftIcon={IconPhoto}
-                                    onClick={() => {
-                                      setOpenDialog('image')
-                                      setRowData(item)
-                                    }}
-                                    disabled={actionDisabled('image', status)}
-                                  >
-                                    Imagem
-                                  </Button>
-                                </PermissionGate>
-                                <PermissionGate
-                                  permissions={['sale:quotation:create']}
-                                >
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="neutralOutline"
-                                    LeftIcon={IconCopy}
-                                    onClick={() => handleDuplicateItem(item)}
-                                    disabled={actionDisabled(
-                                      'duplicate',
-                                      status,
-                                    )}
-                                  >
-                                    Duplicar
-                                  </Button>
                                 </PermissionGate>
                               </div>
                             </div>
