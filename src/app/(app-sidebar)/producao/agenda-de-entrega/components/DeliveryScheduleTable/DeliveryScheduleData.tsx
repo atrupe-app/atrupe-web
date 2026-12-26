@@ -550,6 +550,20 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                     stage.status === 'DONE' ||
                                     stage.status === 'CANCELED',
                                 )
+                              // Com todas as etapas concluídas, o botão toma o lugar
+                              // dos ícones na linha da ordem; os itens, ao abrir,
+                              // continuam com os seus (Maicol, 26/12/2026). Quem não
+                              // pode finalizar segue vendo os ícones
+                              const allDone =
+                                showProductionStages &&
+                                canChangeStageStatus &&
+                                canEditSchedule &&
+                                !!deliverySchedule?.productionStages?.length &&
+                                deliverySchedule.productionStages.every(
+                                  (stage) =>
+                                    stage.status === 'DONE' ||
+                                    stage.status === 'CANCELED',
+                                )
                               const isExpanded = expanded.includes(
                                 deliverySchedule?.id,
                               )
@@ -632,7 +646,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                         </div>
                                       ) : (
                                         <div className="flex items-center justify-center">
-                                          {showProductionStages && (
+                                          {showProductionStages && !allDone && (
                                             <div
                                               className="relative flex justify-end gap-2"
                                               style={stageBlock}
@@ -762,10 +776,17 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                               'overflow-hidden transition-[width] duration-slow ease-easy-ease',
                                               // Sem etapas na tela (ou sem poder trocá-las), sempre mostrar o botão
                                               // Com elas, mostrar apenas quando etapas estão concluídas
-                                              finishShown
-                                                ? 'ml-2 w-[170px]'
-                                                : 'w-0',
+                                              allDone
+                                                ? 'flex justify-end'
+                                                : finishShown
+                                                  ? 'ml-2 w-[170px]'
+                                                  : 'w-0',
                                             )}
+                                            style={
+                                              allDone
+                                                ? { minWidth: stageBlock.width }
+                                                : undefined
+                                            }
                                           >
                                             <PermissionGate
                                               permissions={[
