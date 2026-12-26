@@ -473,7 +473,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                 <TableHeader>
                   <TableRow className="bg-gray-50">
                     <TableHead>Referência</TableHead>
-                    <TableHead className="text-center">Produção</TableHead>
+                    <TableHead className="text-right">Produção</TableHead>
                     <TableHead>Financeiro</TableHead>
                     <TableHead></TableHead>
                   </TableRow>
@@ -584,7 +584,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                       {deliverySchedule?.status === 'DONE' ||
                                       deliverySchedule?.status ===
                                         'FINISHED' ? (
-                                        <div className="flex items-center justify-center">
+                                        <div className="flex items-center justify-end">
                                           <Badge status variant="successLight">
                                             {deliverySchedule?.status ===
                                             'FINISHED'
@@ -593,7 +593,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                           </Badge>
                                         </div>
                                       ) : (
-                                        <div className="flex items-center justify-center">
+                                        <div className="flex items-center justify-end">
                                           {showProductionStages && (
                                             <div className="flex gap-2">
                                               <TooltipProvider>
@@ -663,7 +663,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                           tooltip={tooltip}
                                                           variant="neutralLight"
                                                           className={cn(
-                                                            'h-10 w-10 p-2 [&_svg]:!size-6',
+                                                            'h-[43px] w-[43px] p-2 [&_svg]:!size-[27px]',
                                                             stageStatus[
                                                               stage?.status
                                                             ]?.box,
@@ -931,7 +931,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                         </TableCell>
                                         <TableCell>
                                           {item.stages.length ? (
-                                            <div className="flex justify-center gap-2">
+                                            <div className="flex justify-end gap-2">
                                               <TooltipProvider>
                                                 {item.stages.map((stage) => {
                                                   // O que o setor faz a mais
@@ -962,7 +962,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                       tooltip={`${stage.name} · ${stage.sector} ${stageStatus[stage.status]?.tooltip || ''}${done ? ` · ${done}` : ''}`}
                                                       variant="neutralLight"
                                                       className={cn(
-                                                        'h-10 w-10 p-2 [&_svg]:!size-6',
+                                                        'h-[43px] w-[43px] p-2 [&_svg]:!size-[27px]',
                                                         stageStatus[
                                                           stage.status
                                                         ]?.box,
@@ -1030,7 +1030,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                               </TooltipProvider>
                                             </div>
                                           ) : (
-                                            <span className="block text-center text-xs text-gray">
+                                            <span className="block text-right text-xs text-gray">
                                               {showProductionStages
                                                 ? 'As etapas deste item seguem as da ordem.'
                                                 : ''}

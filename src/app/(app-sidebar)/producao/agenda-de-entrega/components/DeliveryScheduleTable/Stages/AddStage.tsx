@@ -69,7 +69,7 @@ export function AddStageButton({
           Icon={IconPlus}
           tooltip="Acrescentar uma etapa ao pedido"
           variant="neutralGhost"
-          className="h-10 w-10 p-2"
+          className="h-[43px] w-[43px] p-2"
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="min-w-48" align="start">
