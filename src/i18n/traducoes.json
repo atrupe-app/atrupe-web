@@ -28138,5 +28138,9 @@
   "2b1f189dff": {
     "es": "Inactivo",
     "en": "Inactive"
+  },
+  "a7667ad8b7": {
+    "es": "Aquí quedan los trabajos de los productos sin composición aprobada. Los que tienen composición quedan en el Gestor de producción.",
+    "en": "Jobs for products without an approved composition stay here. Those with a composition are in the Production manager."
   }
 }

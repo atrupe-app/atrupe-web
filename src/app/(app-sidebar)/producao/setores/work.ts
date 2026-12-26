@@ -48,6 +48,8 @@ export type WorkList = {
   items: WorkItem[]
   // Os setores que a pessoa vê (26/12/2026); null = todos
   allowed?: string[] | null
+  // O nome do gerenciador de cada setor (Configurações › Produção)
+  names?: Record<string, string>
 }
 
 export const WORK_QUERY = 'sector-work-list'
@@ -73,6 +75,10 @@ export const fetchWork = async (params: {
   const data = (res.data ?? {}) as Partial<WorkList>
   return {
     allowed: Array.isArray(data.allowed) ? data.allowed : null,
+    names:
+      data.names && typeof data.names === 'object' && !Array.isArray(data.names)
+        ? data.names
+        : {},
     counts:
       data.counts &&
       typeof data.counts === 'object' &&

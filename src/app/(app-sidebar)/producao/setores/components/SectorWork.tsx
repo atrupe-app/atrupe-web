@@ -144,7 +144,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
   return (
     <div className="space-y-5">
       <Topbar
-        title={sector?.name ?? 'Setor'}
+        title={data?.names?.[sectorId] || sector?.name || 'Setor'}
         previousPage="/producao/setores"
         supportText="Os trabalhos deste setor. Concluir aqui conclui o ícone do setor na Agenda de entrega."
       />
