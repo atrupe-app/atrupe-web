@@ -10,6 +10,7 @@ import { Fragment, useState } from 'react'
 import { useAlertDialog } from '@/store/useAlertDialog'
 import { StageStatusDropdown } from './Stages/StageStatus'
 import { AddStageButton } from './Stages/AddStage'
+import { SHOW_FREE_STAGE } from '@/consts/chargeStages'
 import { BillServiceDialog } from '../Actions/BillService'
 import { DeliveryScheduleNotesDialog } from '../Actions/Notes'
 import { ActionButton } from '@/components/common/ActionButton'
@@ -136,9 +137,8 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
   const [rowData, setRowData] = useState<DeliveryScheduleType>()
   // As ordens abertas no segundo nível (área 9 §4.7): os itens e as etapas
   // de cada um, sob a linha principal
-  // A ordem com dois itens ou mais já vem aberta, com a linha de produção
-  // de cada item (Maicol, 26/12/2026); a de um item só abre no clique. A
-  // lista guarda as que a pessoa trocou do estado em que vieram
+  // Toda ordem vem fechada; a linha de produção de cada item aparece ao
+  // abrir (Maicol, 26/12/2026)
   const [expanded, setExpanded] = useState<string[]>([])
   const toggleExpanded = (id: string) =>
     setExpanded((current) =>
@@ -266,7 +266,9 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
     ),
   )
   const stageSide =
-    canChangeStageStatus && canEditSchedule ? STAGE_BOX + STAGE_GAP : 0
+    SHOW_FREE_STAGE && canChangeStageStatus && canEditSchedule
+      ? STAGE_BOX + STAGE_GAP
+      : 0
   const stageBlock = {
     width: mostStages * (STAGE_BOX + STAGE_GAP) - STAGE_GAP + stageSide * 2,
     paddingRight: stageSide,
@@ -537,9 +539,20 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                               const clientName = `${truncateString(50, quotation?.client?.name)}`
 
                               const items = deliverySchedule?.items || []
-                              const isExpanded =
-                                items.length >= 2 !==
-                                expanded.includes(deliverySchedule?.id)
+                              // "Finalizar serviço" aparece sem etapas na tela (ou sem
+                              // poder trocá-las) e quando todas estão concluídas
+                              const finishShown =
+                                !showProductionStages ||
+                                !canChangeStageStatus ||
+                                !deliverySchedule?.productionStages?.length ||
+                                deliverySchedule?.productionStages?.every(
+                                  (stage) =>
+                                    stage.status === 'DONE' ||
+                                    stage.status === 'CANCELED',
+                                )
+                              const isExpanded = expanded.includes(
+                                deliverySchedule?.id,
+                              )
                               // O ícone do setor da etapa do item vem da
                               // etapa da principal com o mesmo setor
                               const iconOfSector = (sectorId: string | null) =>
@@ -749,15 +762,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                               'overflow-hidden transition-[width] duration-slow ease-easy-ease',
                                               // Sem etapas na tela (ou sem poder trocá-las), sempre mostrar o botão
                                               // Com elas, mostrar apenas quando etapas estão concluídas
-                                              !showProductionStages ||
-                                                !canChangeStageStatus ||
-                                                !deliverySchedule
-                                                  ?.productionStages?.length ||
-                                                deliverySchedule?.productionStages?.every(
-                                                  (stage) =>
-                                                    stage.status === 'DONE' ||
-                                                    stage.status === 'CANCELED',
-                                                )
+                                              finishShown
                                                 ? 'ml-2 w-[170px]'
                                                 : 'w-0',
                                             )}
@@ -951,15 +956,15 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                         key={item.id}
                                         className="bg-gray-50 hover:bg-gray-50"
                                       >
-                                        <TableCell className="pl-14">
-                                          <p className="whitespace-nowrap text-sm text-gray-800">
+                                        <TableCell className="py-2 pl-14">
+                                          <p className="whitespace-nowrap text-xs font-medium text-gray-800">
                                             {item.name || 'Item'}
                                           </p>
                                           <p className="text-xs text-gray">
                                             {item.measure}
                                           </p>
                                         </TableCell>
-                                        <TableCell>
+                                        <TableCell className="py-2">
                                           {item.stages.length ? (
                                             <div
                                               className="mx-auto flex justify-end gap-2"
@@ -995,7 +1000,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                       tooltip={`${stage.name} · ${stage.sector} ${stageStatus[stage.status]?.tooltip || ''}${done ? ` · ${done}` : ''}`}
                                                       variant="neutralLight"
                                                       className={cn(
-                                                        'h-[43px] w-[43px] p-2 [&_svg]:!size-[27px]',
+                                                        'h-9 w-9 p-1.5 [&_svg]:!size-[22px]',
                                                         stageStatus[
                                                           stage.status
                                                         ]?.box,
