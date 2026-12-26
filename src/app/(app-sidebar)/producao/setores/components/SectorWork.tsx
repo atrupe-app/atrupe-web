@@ -8,6 +8,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { toast } from 'sonner'
+import { AnimatePresence, motion } from 'motion/react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   IconArrowBackUp,
@@ -64,6 +65,16 @@ const dayLabel = (iso: string) =>
     day: '2-digit',
     month: '2-digit',
   })
+
+// A linha da tabela com animação: a que sai some, as outras deslizam. Os
+// tempos são os do sistema (--duration-slow, curva de desaceleração)
+const MotionRow = motion.create(TableRow)
+const ROW_MOTION = { duration: 0.3, ease: [0, 0, 0, 1] as const }
+const ROW_EXIT = {
+  opacity: 0,
+  x: 64,
+  transition: { duration: 0.35, ease: [0.4, 0, 1, 1] as const },
+}
 
 // O tempo em que o "V" fica na linha, em milissegundos
 const CONCLUDE_PAUSE = 1400
@@ -183,12 +194,17 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
       }),
       new Promise((resolve) => setTimeout(resolve, CONCLUDE_PAUSE)),
     ])
+    const clear = () =>
+      setConcluding((current) => current.filter((id) => id !== work.id))
     if (!res.success) {
       notifyActionError(res, 'Não foi possível alterar o trabalho')
-    } else {
-      refresh()
+      clear()
+      return
     }
-    setConcluding((current) => current.filter((id) => id !== work.id))
+    refresh()
+    // A linha sai ainda verde, com o "V": a marca só é retirada depois de
+    // ela ter saído da lista
+    setTimeout(clear, 2000)
   }
 
   return (
@@ -274,128 +290,136 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {items.map((work) => (
-                  <TableRow
-                    key={work.id}
-                    className={cn(
-                      'transition-colors duration-slow',
-                      concluding.includes(work.id) && '!bg-success-50',
-                    )}
-                  >
-                    {view === 'open' && byApproval ? (
-                      // Na ordem por fechamento, a data da aprovação em
-                      // cima e a entrega logo abaixo, numa coluna só
-                      <TableCell className="whitespace-nowrap">
-                        <p className="capitalize">
-                          {work.approvedAt ? dayLabel(work.approvedAt) : '-'}
-                        </p>
-                        <p
+                {/* O trabalho concluído some aos poucos e os de baixo sobem
+                    para ocupar o lugar (Maicol, 26/12/2026) */}
+                <AnimatePresence initial={false}>
+                  {items.map((work) => (
+                    <MotionRow
+                      key={work.id}
+                      layout
+                      // Sai deslizando para a direita enquanto some
+                      exit={ROW_EXIT}
+                      transition={ROW_MOTION}
+                      className={cn(
+                        'transition-colors duration-slow',
+                        concluding.includes(work.id) && '!bg-success-50',
+                      )}
+                    >
+                      {view === 'open' && byApproval ? (
+                        // Na ordem por fechamento, a data da aprovação em
+                        // cima e a entrega logo abaixo, numa coluna só
+                        <TableCell className="whitespace-nowrap">
+                          <p className="capitalize">
+                            {work.approvedAt ? dayLabel(work.approvedAt) : '-'}
+                          </p>
+                          <p
+                            className={cn(
+                              'text-xs text-gray',
+                              isLate(work.scheduledDate) &&
+                                'font-medium text-error-700',
+                            )}
+                          >
+                            {`Entrega: ${dayLabel(work.scheduledDate)}`}
+                          </p>
+                        </TableCell>
+                      ) : (
+                        <TableCell
                           className={cn(
-                            'text-xs text-gray',
-                            isLate(work.scheduledDate) &&
+                            'whitespace-nowrap capitalize',
+                            view === 'open' &&
+                              isLate(work.scheduledDate) &&
                               'font-medium text-error-700',
                           )}
                         >
-                          {`Entrega: ${dayLabel(work.scheduledDate)}`}
+                          {dayLabel(work.scheduledDate)}
+                        </TableCell>
+                      )}
+                      <TableCell>
+                        <Link
+                          href={`/vendas/orcamentos/${work.quotationId}`}
+                          className="font-medium text-gray-900 hover:text-brand-700 hover:underline"
+                        >
+                          {work.reference || '-'}
+                        </Link>
+                        <p className="text-xs text-gray">
+                          {work.client || work.description || '-'}
                         </p>
                       </TableCell>
-                    ) : (
-                      <TableCell
-                        className={cn(
-                          'whitespace-nowrap capitalize',
-                          view === 'open' &&
-                            isLate(work.scheduledDate) &&
-                            'font-medium text-error-700',
-                        )}
-                      >
-                        {dayLabel(work.scheduledDate)}
-                      </TableCell>
-                    )}
-                    <TableCell>
-                      <Link
-                        href={`/vendas/orcamentos/${work.quotationId}`}
-                        className="font-medium text-gray-900 hover:text-brand-700 hover:underline"
-                      >
-                        {work.reference || '-'}
-                      </Link>
-                      <p className="text-xs text-gray">
-                        {work.client || work.description || '-'}
-                      </p>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-2">
-                        <div className="min-w-0">
-                          <p className="text-gray-900">{work.item || '-'}</p>
-                          {/* O que este setor faz a mais neste item: os
+                      <TableCell>
+                        <div className="flex items-center gap-2">
+                          <div className="min-w-0">
+                            <p className="text-gray-900">{work.item || '-'}</p>
+                            {/* O que este setor faz a mais neste item: os
                               complementos da etapa dele (20/12/2026) */}
-                          {work.complements?.length ? (
-                            <p className="text-xs text-gray-600">
-                              {`Complementos: ${work.complements.join(', ')}`}
-                            </p>
-                          ) : null}
-                          <p className="text-xs text-gray">{work.measure}</p>
-                        </div>
-                        {work.flow.length > 1 && <FlowButton work={work} />}
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <WorkStatus work={work} view={view} />
-                    </TableCell>
-                    <TableCell className="text-right">
-                      {concluding.includes(work.id) ? (
-                        <div
-                          role="status"
-                          className="flex items-center justify-end gap-2 text-sm font-semibold text-success-700"
-                        >
-                          <SuccessMark className="!size-7" />
-                          Concluído
-                        </div>
-                      ) : null}
-                      {canAct &&
-                        !concluding.includes(work.id) &&
-                        (view === 'open' ? (
-                          <div className="flex justify-end gap-2">
-                            <HistoryButton work={work} />
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant="neutralOutline"
-                              onClick={() => setPending(work)}
-                            >
-                              Pendência
-                            </Button>
-                            <Button
-                              type="button"
-                              size="sm"
-                              RightIcon={IconCircleCheck}
-                              onClick={() => conclude(work)}
-                            >
-                              Concluir
-                            </Button>
+                            {work.complements?.length ? (
+                              <p className="text-xs text-gray-600">
+                                {`Complementos: ${work.complements.join(', ')}`}
+                              </p>
+                            ) : null}
+                            <p className="text-xs text-gray">{work.measure}</p>
                           </div>
-                        ) : (
-                          <div className="flex justify-end gap-2">
-                            <HistoryButton work={work} />
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant="neutralOutline"
-                              RightIcon={IconArrowBackUp}
-                              onClick={() =>
-                                setStatus(
-                                  work,
-                                  'NOT_STARTED',
-                                  'Trabalho voltou para a lista',
-                                )
-                              }
-                            >
-                              Reabrir
-                            </Button>
+                          {work.flow.length > 1 && <FlowButton work={work} />}
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <WorkStatus work={work} view={view} />
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {concluding.includes(work.id) ? (
+                          <div
+                            role="status"
+                            className="flex items-center justify-end gap-2 text-sm font-semibold text-success-700"
+                          >
+                            <SuccessMark className="!size-7" />
+                            Concluído
                           </div>
-                        ))}
-                    </TableCell>
-                  </TableRow>
-                ))}
+                        ) : null}
+                        {canAct &&
+                          !concluding.includes(work.id) &&
+                          (view === 'open' ? (
+                            <div className="flex justify-end gap-2">
+                              <HistoryButton work={work} />
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="neutralOutline"
+                                onClick={() => setPending(work)}
+                              >
+                                Pendência
+                              </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                RightIcon={IconCircleCheck}
+                                onClick={() => conclude(work)}
+                              >
+                                Concluir
+                              </Button>
+                            </div>
+                          ) : (
+                            <div className="flex justify-end gap-2">
+                              <HistoryButton work={work} />
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="neutralOutline"
+                                RightIcon={IconArrowBackUp}
+                                onClick={() =>
+                                  setStatus(
+                                    work,
+                                    'NOT_STARTED',
+                                    'Trabalho voltou para a lista',
+                                  )
+                                }
+                              >
+                                Reabrir
+                              </Button>
+                            </div>
+                          ))}
+                      </TableCell>
+                    </MotionRow>
+                  ))}
+                </AnimatePresence>
               </TableBody>
             </Table>
           )}
