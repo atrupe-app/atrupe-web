@@ -19,6 +19,8 @@ export type WorkItem = {
   scheduleId: string
   scheduledDate: string
   addScheduleTime: boolean
+  // Quando o orçamento foi aprovado (a ordem por fechamento, 26/12/2026)
+  approvedAt?: string | null
   quotationId: string
   reference: string
   client: string | null
@@ -45,15 +47,19 @@ export type WorkList = { counts: Record<string, number>; items: WorkItem[] }
 
 export const WORK_QUERY = 'sector-work-list'
 
+export type WorkOrder = 'delivery' | 'approval'
+
 export const fetchWork = async (params: {
   stageId?: string
   view?: 'open' | 'done'
+  order?: WorkOrder
 }): Promise<WorkList> => {
   const res = await getItem({
     route: '/sale/production-stage/work-list',
     params: {
       ...(params.stageId ? { stageId: params.stageId } : {}),
       view: params.view ?? 'open',
+      ...(params.order === 'approval' ? { order: 'approval' } : {}),
     },
   })
   if (!res.success) throw new Error(res.message || 'Erro ao carregar')

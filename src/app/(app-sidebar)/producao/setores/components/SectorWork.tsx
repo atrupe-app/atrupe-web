@@ -5,7 +5,7 @@
 // ícone do setor na Agenda de entrega, e o contrário também: é o mesmo
 // registro (a etapa do item). Quem concluiu fica gravado.
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { toast } from 'sonner'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -45,7 +45,7 @@ import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { usePlanErrorToast } from '@/hooks/usePlanErrorToast'
 import { cn } from '@/lib/utils'
 import { StagePendingDialog } from '../../agenda-de-entrega/components/DeliveryScheduleTable/Stages/StagePendingDialog'
-import { WORK_QUERY, fetchWork, type WorkItem } from '../work'
+import { WORK_QUERY, fetchWork, type WorkItem, type WorkOrder } from '../work'
 
 type View = 'open' | 'done'
 
@@ -55,6 +55,13 @@ const dayLabel = (iso: string) =>
     day: '2-digit',
     month: '2-digit',
   })
+
+const ORDER_KEY = 'atrupe:setores:ordem'
+
+const ORDER_OPTIONS: { value: WorkOrder; label: string }[] = [
+  { value: 'delivery', label: 'Por entrega' },
+  { value: 'approval', label: 'Por fechamento' },
+]
 
 const isLate = (iso: string) => {
   const day = new Date(iso)
@@ -67,6 +74,19 @@ const isLate = (iso: string) => {
 export function SectorWork({ sectorId }: { sectorId: string }) {
   const [view, setView] = useState<View>('open')
   const [pending, setPending] = useState<WorkItem | null>(null)
+  // A ordem da lista (Maicol, 26/12/2026): pela data de entrega ou pelo
+  // fechamento, o pedido aprovado primeiro em cima. A escolha fica guardada
+  // no navegador
+  const [order, setOrder] = useState<WorkOrder>('delivery')
+  useEffect(() => {
+    if (window.localStorage.getItem(ORDER_KEY) === 'approval')
+      setOrder('approval')
+  }, [])
+  const chooseOrder = (value: WorkOrder) => {
+    setOrder(value)
+    window.localStorage.setItem(ORDER_KEY, value)
+  }
+  const byApproval = order === 'approval'
   const queryClient = useQueryClient()
   const { notifyActionError } = usePlanErrorToast()
   const { hasPermission } = usePermissions()
@@ -79,8 +99,13 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
   const sector = sectors?.find((item) => item.id === sectorId)
 
   const { data, isLoading } = useQuery({
-    queryKey: [WORK_QUERY, sectorId, view],
-    queryFn: () => fetchWork({ stageId: sectorId, view }),
+    queryKey: [WORK_QUERY, sectorId, view, view === 'open' ? order : null],
+    queryFn: () =>
+      fetchWork({
+        stageId: sectorId,
+        view,
+        order: view === 'open' ? order : undefined,
+      }),
   })
   const items = data?.items ?? []
   const openCount = view === 'open' ? items.length : data?.counts?.[sectorId]
@@ -114,17 +139,35 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
       <Topbar
         title={sector?.name ?? 'Setor'}
         previousPage="/producao/setores"
-        supportText="Os trabalhos deste setor, na ordem da entrega. Concluir aqui conclui o ícone do setor na Agenda de entrega."
+        supportText="Os trabalhos deste setor. Concluir aqui conclui o ícone do setor na Agenda de entrega."
       />
 
-      <Tabs value={view} onValueChange={(value) => setView(value as View)}>
-        <TabsList>
-          <TabsTrigger value="open">
-            A fazer{openCount !== undefined ? ` (${openCount})` : ''}
-          </TabsTrigger>
-          <TabsTrigger value="done">Concluídos nos últimos 30 dias</TabsTrigger>
-        </TabsList>
-      </Tabs>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Tabs value={view} onValueChange={(value) => setView(value as View)}>
+          <TabsList>
+            <TabsTrigger value="open">
+              A fazer{openCount !== undefined ? ` (${openCount})` : ''}
+            </TabsTrigger>
+            <TabsTrigger value="done">
+              Concluídos nos últimos 30 dias
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+        {view === 'open' && (
+          <Tabs
+            value={order}
+            onValueChange={(value) => chooseOrder(value as WorkOrder)}
+          >
+            <TabsList aria-label="Ordem da lista">
+              {ORDER_OPTIONS.map((option) => (
+                <TabsTrigger key={option.value} value={option.value}>
+                  {option.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        )}
+      </div>
 
       <Card>
         <CardContent className="p-0">
@@ -152,6 +195,9 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
             <Table>
               <TableHeader>
                 <TableRow>
+                  {view === 'open' && byApproval && (
+                    <TableHead className="w-[120px]">Fechado em</TableHead>
+                  )}
                   <TableHead className="w-[120px]">Entrega</TableHead>
                   <TableHead>Pedido</TableHead>
                   <TableHead>Item</TableHead>
@@ -162,6 +208,11 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
               <TableBody>
                 {items.map((work) => (
                   <TableRow key={work.id}>
+                    {view === 'open' && byApproval && (
+                      <TableCell className="whitespace-nowrap capitalize">
+                        {work.approvedAt ? dayLabel(work.approvedAt) : '-'}
+                      </TableCell>
+                    )}
                     <TableCell
                       className={cn(
                         'whitespace-nowrap capitalize',

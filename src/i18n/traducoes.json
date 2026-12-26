@@ -27998,5 +27998,21 @@
   "81a7e15a10": {
     "es": "Entradas por forma de pago",
     "en": "Money in by payment method"
+  },
+  "4f96641c70": {
+    "es": "Por entrega",
+    "en": "By delivery"
+  },
+  "92f0627110": {
+    "es": "Por cierre",
+    "en": "By closing date"
+  },
+  "fcf65d9e7b": {
+    "es": "Orden de la lista",
+    "en": "List order"
+  },
+  "7dc0184f11": {
+    "es": "Cerrado el",
+    "en": "Closed on"
   }
 }
