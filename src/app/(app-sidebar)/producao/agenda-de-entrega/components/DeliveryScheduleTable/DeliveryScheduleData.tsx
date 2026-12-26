@@ -309,6 +309,22 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
     canChangeStageStatus &&
     hasPermission('production:delivery_schedule_finish_all:edit')
 
+  // As ordens da tela que podem ser marcadas: a mesma regra da caixinha de
+  // cada linha
+  const selectable = deliveryScheduleArray.flatMap((group) =>
+    (group?.deliveries ?? [])
+      .filter(
+        (delivery) =>
+          ((canFinishAll && !delivery?.managedByProduction) ||
+            canFinishDeliveries) &&
+          !['DONE', 'FINISHED'].includes(delivery?.status),
+      )
+      .map((delivery) => delivery.id),
+  )
+  const someSelected = selectable.some((id) => selected.includes(id))
+  const allSelected =
+    selectable.length > 0 && selectable.every((id) => selected.includes(id))
+
   const finishAll = useMutation({
     mutationFn: (scheduleIds: string[]) =>
       createItemNew({
@@ -505,7 +521,37 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
               <Table>
                 <TableHeader>
                   <TableRow className="bg-gray-50">
-                    <TableHead>Referência</TableHead>
+                    <TableHead>
+                      <div className="flex items-center gap-2">
+                        {/* Marcar as ordens da tela inteira (Maicol,
+                            26/12/2026): as mesmas que têm a caixinha na
+                            linha */}
+                        {selectable.length > 0 && (
+                          <Checkbox
+                            aria-label="Marcar todos os pedidos da tela"
+                            checked={
+                              allSelected
+                                ? true
+                                : someSelected
+                                  ? 'indeterminate'
+                                  : false
+                            }
+                            onCheckedChange={() =>
+                              setSelected((current) =>
+                                allSelected
+                                  ? current.filter(
+                                      (id) => !selectable.includes(id),
+                                    )
+                                  : Array.from(
+                                      new Set([...current, ...selectable]),
+                                    ),
+                              )
+                            }
+                          />
+                        )}
+                        Referência
+                      </div>
+                    </TableHead>
                     <TableHead className="text-center">Produção</TableHead>
                     <TableHead>Financeiro</TableHead>
                     <TableHead></TableHead>

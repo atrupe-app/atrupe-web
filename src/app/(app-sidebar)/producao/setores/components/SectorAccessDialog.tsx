@@ -99,9 +99,7 @@ export function SectorAccessDialog() {
             ))}
           </div>
         ) : !people.length ? (
-          <p className="text-sm text-gray">
-            Nenhuma pessoa com usuário ativo.
-          </p>
+          <p className="text-sm text-gray">Nenhuma pessoa com usuário ativo.</p>
         ) : (
           <div className="space-y-6">
             <section className="space-y-2">

@@ -451,8 +451,11 @@ function HistoryButton({ work }: { work: WorkItem }) {
           <ul className="space-y-2">
             {data.map((row) => (
               <li key={row.id} className="text-sm">
-                <p className="text-gray-900">
+                <p className="flex flex-wrap items-center gap-2 text-gray-900">
                   {HISTORY_ACTIONS[row.toStatus]?.label ?? row.toStatus}
+                  {row.grouped && (
+                    <Badge variant="neutralLight">Ação agrupada</Badge>
+                  )}
                 </p>
                 {row.notes && (
                   <p className="text-xs text-gray-700">{row.notes}</p>

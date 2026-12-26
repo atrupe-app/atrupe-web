@@ -28082,5 +28082,13 @@
   "46844847d0": {
     "es": "Entrega: {scheduledDate}",
     "en": "Delivery: {scheduledDate}"
+  },
+  "8e549d82b4": {
+    "es": "Marcar todos los pedidos de la pantalla",
+    "en": "Select all orders on screen"
+  },
+  "9b44caf0b0": {
+    "es": "Acción agrupada",
+    "en": "Grouped action"
   }
 }

@@ -117,6 +117,9 @@ export type StageHistoryRow = {
   toStatus: string
   notes: string | null
   byName: string | null
+  // Veio de uma conclusão agrupada: pela linha da ordem ou por vários
+  // pedidos de uma vez
+  grouped?: boolean
   createdAt: string
 }
 
