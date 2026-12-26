@@ -64,6 +64,17 @@ export function useNavItemAccess() {
       return false
     }
 
+    // Os gerenciadores do LITE (26/12/2026): onde a configuração completa de
+    // "Produção" aparece (telas de demonstração, PRO e ELITE), ela toma o
+    // lugar e este item some, para não haver dois "Produção" no menu
+    if (
+      item.path === '/configuracoes/gerenciadores-de-producao' &&
+      DEMO_DATA &&
+      (hasFeature('production_manager') || hasFeature('sector_board'))
+    ) {
+      return false
+    }
+
     // Controle de Colaboradores e Usuários - baseado no limite de usuários
     // (-1 e a chave ausente são ilimitados; só o limite 0 esconde)
     if (item.path?.includes('/colaboradores-e-usuarios')) {

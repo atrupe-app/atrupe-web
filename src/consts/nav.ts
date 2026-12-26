@@ -566,7 +566,9 @@ export const defaultMainNavigation: MainNavigationType[] = [
       // quem acessa. O PRO e o ELITE configuram em "Produção", logo abaixo
       {
         icon: IconBuildingFactory2,
-        title: 'Gerenciadores de produção',
+        // No menu, só "Produção": o nome inteiro ficava grande (Maicol,
+        // 26/12/2026)
+        title: 'Produção',
         path: '/configuracoes/gerenciadores-de-producao',
         permission: 'company_settings:sectors:view',
         requiredFeature: 'delivery_production_stages',
