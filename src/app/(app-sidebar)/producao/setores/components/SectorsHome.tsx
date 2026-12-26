@@ -6,13 +6,11 @@
 
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import { IconChevronRight, IconListCheck } from '@tabler/icons-react'
 
 import { Topbar } from '@/components/common/Topbar'
 import { SectorIcon } from '@/components/common/SectorIcon'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Icon } from '@/components/ui/icon'
 import { useSector } from '@/hooks/queries/useSector'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
@@ -61,47 +59,46 @@ export function SectorsHome() {
           ))}
         </div>
       ) : list.length ? (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+        // Como o legado abre a produção (Maicol, 26/12/2026): uma faixa com um
+        // cartão por setor, o ícone grande, a contagem de tarefas em
+        // destaque e o nome (sem maiúsculas: o desenho novo não usa caixa alta)
+        <div className="flex flex-wrap overflow-hidden rounded-xl border border-gray-200 bg-white">
           {list.map((sector) => {
             const open = work?.counts?.[sector.id] ?? 0
             return (
               <Link
                 key={sector.id}
                 href={`/producao/setores/${sector.id}`}
-                className="group flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-3 py-2 transition hover:border-brand-300 hover:shadow-sm"
+                className="group -mb-px -mr-px flex min-w-[180px] flex-1 items-center gap-3 border-b border-r border-gray-200 px-5 py-4 transition hover:bg-gray-50"
               >
                 <SectorIcon
                   name={sector.name}
                   icon={sector.icon}
                   sectorId={sector.id}
-                  size="sm"
+                  size="lg"
                 />
-                <p className="min-w-0 flex-1 truncate text-sm font-semibold text-gray-900">
-                  {sector.name}
-                </p>
-                {loadingWork ? (
-                  <Skeleton className="h-4 w-8" />
-                ) : (
-                  <span
-                    className={cn(
-                      'flex shrink-0 items-center gap-1 text-sm font-medium',
-                      open ? 'text-blue-700' : 'text-gray',
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1.5 text-xs text-gray">
+                    {loadingWork ? (
+                      <Skeleton className="h-4 w-6" />
+                    ) : (
+                      <span
+                        className={cn(
+                          'min-w-5 rounded px-1 text-center text-xs font-semibold',
+                          open
+                            ? 'bg-error-500 text-white'
+                            : 'bg-gray-200 text-gray-700',
+                        )}
+                      >
+                        {open}
+                      </span>
                     )}
-                    title={
-                      open === 1
-                        ? '1 trabalho a fazer'
-                        : `${open} trabalhos a fazer`
-                    }
-                  >
-                    <Icon icon={IconListCheck} size="sm" />
-                    {open}
-                  </span>
-                )}
-                <Icon
-                  icon={IconChevronRight}
-                  size="sm"
-                  className="shrink-0 text-gray transition group-hover:text-brand-600"
-                />
+                    {open === 1 ? 'Tarefa' : 'Tarefas'}
+                  </p>
+                  <p className="truncate text-base font-semibold text-gray-800 group-hover:text-brand-700">
+                    {sector.name}
+                  </p>
+                </div>
               </Link>
             )
           })}
