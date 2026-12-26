@@ -86,30 +86,7 @@ export const fetchWork = async (params: {
 // Entrega e Cliente Retira são do pedido, não setores de produção
 export const DELIVERY_STAGE_NAMES = ['Entrega', 'Cliente Retira']
 
-// O gerenciador simplificado do LITE (Maicol, 26/12/2026): quem acessa cada
-// setor, quem é gerente de produção e o histórico das ações na etapa
-
-export type AccessConfig = {
-  people: { id: string; name: string; manager: boolean }[]
-  sectors: {
-    id: string
-    name: string
-    icon: string | null
-    employeeIds: string[]
-  }[]
-}
-
-export const ACCESS_QUERY = 'sector-access'
-
-export const fetchAccess = async (): Promise<AccessConfig> => {
-  const res = await getItem({ route: '/sale/production-stage/access' })
-  if (!res.success) throw new Error(res.message || 'Erro ao carregar')
-  const data = (res.data ?? {}) as Partial<AccessConfig>
-  return {
-    people: Array.isArray(data.people) ? data.people : [],
-    sectors: Array.isArray(data.sectors) ? data.sectors : [],
-  }
-}
+// O histórico das ações na etapa (Maicol, 26/12/2026)
 
 export type StageHistoryRow = {
   id: string

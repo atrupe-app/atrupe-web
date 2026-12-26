@@ -562,6 +562,15 @@ export const defaultMainNavigation: MainNavigationType[] = [
         ],
         requireAllPermissions: false,
       },
+      // Os gerenciadores do LITE (Maicol, 26/12/2026): um por setor, com
+      // quem acessa. O PRO e o ELITE configuram em "Produção", logo abaixo
+      {
+        icon: IconBuildingFactory2,
+        title: 'Gerenciadores de produção',
+        path: '/configuracoes/gerenciadores-de-producao',
+        permission: 'company_settings:sectors:view',
+        requiredFeature: 'delivery_production_stages',
+      },
       {
         icon: IconBuildingFactory2,
         title: 'Produção',

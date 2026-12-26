@@ -20837,7 +20837,7 @@
   },
   "a4b61225fe": {
     "es": "Sector: {name}",
-    "en": "Department: {name}"
+    "en": "Sector: {name}"
   },
   "b625d6af99": {
     "es": "; responsable: {responsibleName}",
@@ -28090,5 +28090,53 @@
   "9b44caf0b0": {
     "es": "Acción agrupada",
     "en": "Grouped action"
+  },
+  "a90226390b": {
+    "es": "Gestores de producción",
+    "en": "Production managers"
+  },
+  "bb147c231c": {
+    "es": "Ningún sector de producción activo. Active los sectores en Producción › Sectores.",
+    "en": "No active production sector. Activate sectors under Production › Sectors."
+  },
+  "844ded57f7": {
+    "es": "Sector: {name} ·",
+    "en": "Sector: {name} ·"
+  },
+  "2e841ac648": {
+    "es": "Abierto a todos",
+    "en": "Open to everyone"
+  },
+  "7c806d8fb6": {
+    "es": "Gestor guardado",
+    "en": "Manager saved"
+  },
+  "18a47f6164": {
+    "es": "Configurar el gestor",
+    "en": "Configure the manager"
+  },
+  "8ae89946c1": {
+    "es": "Usuarios con acceso",
+    "en": "Users with access"
+  },
+  "4aef0bb9cf": {
+    "es": "Solo aparece quien tiene usuario activo. Sin nadie marcado, el gestor queda abierto a todos.",
+    "en": "Only people with an active user appear. With no one selected, the manager is open to everyone."
+  },
+  "c6136d8a19": {
+    "es": "No tiene permiso para configurar los gestores de producción.",
+    "en": "You do not have permission to configure the production managers."
+  },
+  "1b18076a72": {
+    "es": "Un gestor para cada sector, con quién accede.",
+    "en": "One manager per sector, with who can access it."
+  },
+  "9b22298b49": {
+    "es": "Configurar",
+    "en": "Configure"
+  },
+  "2b1f189dff": {
+    "es": "Inactivo",
+    "en": "Inactive"
   }
 }
