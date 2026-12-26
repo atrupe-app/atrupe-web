@@ -257,6 +257,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
   // bloco continuar centrado
   const STAGE_BOX = 43
   const STAGE_GAP = 8
+  const FINISH_WIDTH = 170
   const mostStages = Math.max(
     1,
     ...deliveryScheduleArray.flatMap((group) =>
@@ -270,7 +271,12 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
       ? STAGE_BOX + STAGE_GAP
       : 0
   const stageBlock = {
-    width: mostStages * (STAGE_BOX + STAGE_GAP) - STAGE_GAP + stageSide * 2,
+    // Nunca mais estreito que o "Finalizar serviço": com poucas etapas na
+    // lista, o botão ficava mais largo que o bloco e saía do alinhamento
+    width: Math.max(
+      FINISH_WIDTH,
+      mostStages * (STAGE_BOX + STAGE_GAP) - STAGE_GAP + stageSide * 2,
+    ),
     paddingRight: stageSide,
   }
 
