@@ -28150,5 +28150,13 @@
   "aaceb8eed8": {
     "es": "Ningún trabajo encontrado con esa búsqueda.",
     "en": "No jobs found for this search."
+  },
+  "ba63351f90": {
+    "es": "Individual (Play & Stop)",
+    "en": "Individual (Play & Stop)"
+  },
+  "a289a80012": {
+    "es": "Colectivo (arrastrar al colaborador)",
+    "en": "Team (drag the collaborator)"
   }
 }

@@ -8,7 +8,6 @@
 
 // React / Next
 import { useState } from 'react'
-import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/hooks/useRouter'
 
@@ -20,7 +19,7 @@ import { Card, CardContent } from '@/components/ui/card'
 
 // Components
 import { Topbar } from '@/components/common/Topbar'
-import { SectorIcon } from '@/components/common/SectorIcon'
+import { ManagerStrip } from '@/components/common/ManagerStrip'
 import { TaskDetailDialog } from './TaskDetailDialog'
 import { AgendaView, VehiclesView, ProductionFilters } from './GeneralViews'
 import { PersonAgenda } from './PersonAgenda'
@@ -51,15 +50,8 @@ import { timeModeObj, PRODUCTION_MANAGE } from '@/consts/productionManager'
 import { useQuery } from '@tanstack/react-query'
 
 // Utils
-import { cn } from '@/lib/utils'
 
 // Icons
-import {
-  IconListCheck,
-  IconAlertTriangle,
-  IconChevronRight,
-} from '@tabler/icons-react'
-import { Icon } from '@/components/ui/icon'
 
 type View = 'agenda' | 'veiculos' | 'pessoas' | 'ocupacao'
 
@@ -153,61 +145,20 @@ export function ManagersHome() {
             ))}
           </div>
         ) : summary.length ? (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {summary.map((manager) => (
-              // Uma linha só (24/11/2026): as tarefas abertas e os alertas
-              // viram ícones com o número, e o cartão fica com metade da altura
-              <Link
-                key={manager.id}
-                href={`/producao/gerenciador/${manager.id}`}
-                className="group flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-3 py-2 transition hover:border-brand-300 hover:shadow-sm"
-              >
-                <SectorIcon name={manager.sector} size="sm" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-gray-900">
-                    {manager.name}
-                  </p>
-                  {withTime && (
-                    <p className="truncate text-xs text-gray">
-                      {timeModeObj[manager.timeMode]?.text ?? manager.timeMode}
-                    </p>
-                  )}
-                </div>
-                <span
-                  className={cn(
-                    'flex shrink-0 items-center gap-1 text-sm font-medium',
-                    manager.open ? 'text-blue-700' : 'text-gray',
-                  )}
-                  title={
-                    manager.open === 1
-                      ? '1 tarefa aberta'
-                      : `${manager.open} tarefas abertas`
-                  }
-                >
-                  <Icon icon={IconListCheck} size="sm" />
-                  {manager.open}
-                </span>
-                {manager.alerts > 0 && (
-                  <span
-                    className="flex shrink-0 items-center gap-1 text-sm font-medium text-error-700"
-                    title={
-                      manager.alerts === 1
-                        ? '1 com alerta'
-                        : `${manager.alerts} com alerta`
-                    }
-                  >
-                    <Icon icon={IconAlertTriangle} size="sm" />
-                    {manager.alerts}
-                  </span>
-                )}
-                <Icon
-                  icon={IconChevronRight}
-                  size="sm"
-                  className="shrink-0 text-gray transition group-hover:text-brand-600"
-                />
-              </Link>
-            ))}
-          </div>
+          // A mesma faixa de Produção › Setores (26/12/2026)
+          <ManagerStrip
+            items={summary.map((manager) => ({
+              id: manager.id,
+              href: `/producao/gerenciador/${manager.id}`,
+              name: manager.name,
+              sector: manager.sector,
+              open: manager.open,
+              alerts: manager.alerts,
+              hint: withTime
+                ? (timeModeObj[manager.timeMode]?.text ?? manager.timeMode)
+                : undefined,
+            }))}
+          />
         ) : (
           <Card>
             <CardContent className="p-6 text-sm text-gray">
