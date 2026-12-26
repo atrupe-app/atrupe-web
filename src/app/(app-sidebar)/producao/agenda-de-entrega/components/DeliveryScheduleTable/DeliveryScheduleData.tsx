@@ -956,8 +956,11 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                         key={item.id}
                                         className="bg-gray-50 hover:bg-gray-50"
                                       >
-                                        <TableCell className="py-2 pl-14">
-                                          <p className="whitespace-nowrap text-xs font-medium text-gray-800">
+                                        {/* Recuo maior que o da ordem (Maicol, 26/12/2026). O nome
+ fica numa linha e não alarga a coluna: sobra para o lado,
+ no espaço antes dos ícones */}
+                                        <TableCell className="max-w-0 overflow-visible whitespace-nowrap py-2 pl-32">
+                                          <p className="text-xs font-medium text-gray-800">
                                             {item.name || 'Item'}
                                           </p>
                                           <p className="text-xs text-gray">
