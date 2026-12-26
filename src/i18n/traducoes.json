@@ -12681,7 +12681,7 @@
   },
   "c9c7e06eff": {
     "es": "Quién accede",
-    "en": "Who has access"
+    "en": "Who can access"
   },
   "c9e5c918ef": {
     "es": "No se encontró ningún activo.",
@@ -28014,5 +28014,73 @@
   "7dc0184f11": {
     "es": "Cerrado el",
     "en": "Closed on"
+  },
+  "501d949898": {
+    "es": "Quién accede a los sectores",
+    "en": "Who can access the sectors"
+  },
+  "4eb452194e": {
+    "es": "El administrador y el gerente de producción ven todos los sectores. El sector sin nadie marcado queda abierto a todos.",
+    "en": "The administrator and the production manager see every sector. A sector with no one selected is open to everyone."
+  },
+  "888bda9573": {
+    "es": "Ninguna persona con usuario activo.",
+    "en": "No one with an active user."
+  },
+  "817a2e0e31": {
+    "es": "Gerentes de producción",
+    "en": "Production managers"
+  },
+  "c79ff2db73": {
+    "es": "Gerente de producción: {name}",
+    "en": "Production manager: {name}"
+  },
+  "308392412a": {
+    "es": "Acceso por sector",
+    "en": "Access by sector"
+  },
+  "3a2cc7a543": {
+    "es": "Todas las personas son gerentes de producción y ya ven todos los sectores.",
+    "en": "Everyone is a production manager and already sees every sector."
+  },
+  "bd9d20740a": {
+    "es": "abierto a todos",
+    "en": "open to everyone"
+  },
+  "b886fb4c69": {
+    "es": "Volvió a la lista",
+    "en": "Moved back to the list"
+  },
+  "9fea0c94ed": {
+    "es": "Inició",
+    "en": "Started"
+  },
+  "91272a7405": {
+    "es": "Pausó",
+    "en": "Paused"
+  },
+  "a829ef1c91": {
+    "es": "Señaló una pendencia",
+    "en": "Flagged an issue"
+  },
+  "00bf286f12": {
+    "es": "Concluyó",
+    "en": "Completed"
+  },
+  "61bc74400a": {
+    "es": "Canceló",
+    "en": "Canceled"
+  },
+  "9d7f853f6a": {
+    "es": "Historial del trabajo",
+    "en": "Job history"
+  },
+  "dcb62ab9d7": {
+    "es": "Ninguna acción registrada todavía.",
+    "en": "No actions recorded yet."
+  },
+  "46844847d0": {
+    "es": "Entrega: {scheduledDate}",
+    "en": "Delivery: {scheduledDate}"
   }
 }

@@ -13,6 +13,7 @@ import {
   IconArrowBackUp,
   IconChevronRight,
   IconCircleCheck,
+  IconHistory,
   IconRoute,
 } from '@tabler/icons-react'
 
@@ -45,7 +46,13 @@ import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { usePlanErrorToast } from '@/hooks/usePlanErrorToast'
 import { cn } from '@/lib/utils'
 import { StagePendingDialog } from '../../agenda-de-entrega/components/DeliveryScheduleTable/Stages/StagePendingDialog'
-import { WORK_QUERY, fetchWork, type WorkItem, type WorkOrder } from '../work'
+import {
+  WORK_QUERY,
+  fetchHistory,
+  fetchWork,
+  type WorkItem,
+  type WorkOrder,
+} from '../work'
 
 type View = 'open' | 'done'
 
@@ -195,10 +202,9 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
             <Table>
               <TableHeader>
                 <TableRow>
-                  {view === 'open' && byApproval && (
-                    <TableHead className="w-[120px]">Fechado em</TableHead>
-                  )}
-                  <TableHead className="w-[120px]">Entrega</TableHead>
+                  <TableHead className="w-[120px]">
+                    {view === 'open' && byApproval ? 'Fechado em' : 'Entrega'}
+                  </TableHead>
                   <TableHead>Pedido</TableHead>
                   <TableHead>Item</TableHead>
                   <TableHead>Situação</TableHead>
@@ -208,21 +214,35 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
               <TableBody>
                 {items.map((work) => (
                   <TableRow key={work.id}>
-                    {view === 'open' && byApproval && (
-                      <TableCell className="whitespace-nowrap capitalize">
-                        {work.approvedAt ? dayLabel(work.approvedAt) : '-'}
+                    {view === 'open' && byApproval ? (
+                      // Na ordem por fechamento, a data da aprovação em
+                      // cima e a entrega logo abaixo, numa coluna só
+                      <TableCell className="whitespace-nowrap">
+                        <p className="capitalize">
+                          {work.approvedAt ? dayLabel(work.approvedAt) : '-'}
+                        </p>
+                        <p
+                          className={cn(
+                            'text-xs text-gray',
+                            isLate(work.scheduledDate) &&
+                              'font-medium text-error-700',
+                          )}
+                        >
+                          {`Entrega: ${dayLabel(work.scheduledDate)}`}
+                        </p>
+                      </TableCell>
+                    ) : (
+                      <TableCell
+                        className={cn(
+                          'whitespace-nowrap capitalize',
+                          view === 'open' &&
+                            isLate(work.scheduledDate) &&
+                            'font-medium text-error-700',
+                        )}
+                      >
+                        {dayLabel(work.scheduledDate)}
                       </TableCell>
                     )}
-                    <TableCell
-                      className={cn(
-                        'whitespace-nowrap capitalize',
-                        view === 'open' &&
-                          isLate(work.scheduledDate) &&
-                          'font-medium text-error-700',
-                      )}
-                    >
-                      {dayLabel(work.scheduledDate)}
-                    </TableCell>
                     <TableCell>
                       <Link
                         href={`/vendas/orcamentos/${work.quotationId}`}
@@ -257,6 +277,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                       {canAct &&
                         (view === 'open' ? (
                           <div className="flex justify-end gap-2">
+                            <HistoryButton work={work} />
                             <Button
                               type="button"
                               size="sm"
@@ -275,21 +296,24 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                             </Button>
                           </div>
                         ) : (
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="neutralOutline"
-                            RightIcon={IconArrowBackUp}
-                            onClick={() =>
-                              setStatus(
-                                work,
-                                'NOT_STARTED',
-                                'Trabalho voltou para a lista',
-                              )
-                            }
-                          >
-                            Reabrir
-                          </Button>
+                          <div className="flex justify-end gap-2">
+                            <HistoryButton work={work} />
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="neutralOutline"
+                              RightIcon={IconArrowBackUp}
+                              onClick={() =>
+                                setStatus(
+                                  work,
+                                  'NOT_STARTED',
+                                  'Trabalho voltou para a lista',
+                                )
+                              }
+                            >
+                              Reabrir
+                            </Button>
+                          </div>
                         ))}
                     </TableCell>
                   </TableRow>
@@ -383,6 +407,75 @@ function WorkStatus({ work, view }: { work: WorkItem; view: View }) {
     <Badge status variant="blueGreenLight">
       Pode começar
     </Badge>
+  )
+}
+
+// O histórico das ações na etapa (Maicol, 26/12/2026): quem fez, o quê e
+// quando, pelo usuário que estava logado
+const HISTORY_ACTIONS: Record<string, { label: string }> = {
+  NOT_STARTED: { label: 'Voltou para a lista' },
+  IN_PROGRESS: { label: 'Iniciou' },
+  PAUSED: { label: 'Pausou' },
+  PENDING: { label: 'Apontou pendência' },
+  DONE: { label: 'Concluiu' },
+  CANCELED: { label: 'Cancelou' },
+}
+
+function HistoryButton({ work }: { work: WorkItem }) {
+  const [open, setOpen] = useState(false)
+  const { data, isLoading } = useQuery({
+    queryKey: [WORK_QUERY, 'history', work.id, work.status],
+    queryFn: () => fetchHistory(work.id),
+    enabled: open,
+  })
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          type="button"
+          size="icon"
+          variant="neutralGhost"
+          aria-label="Histórico do trabalho"
+          title="Histórico do trabalho"
+        >
+          <Icon icon={IconHistory} size="sm" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-80 space-y-2 text-left">
+        <p className="text-sm font-semibold text-gray-900">Histórico</p>
+        {isLoading ? (
+          <Skeleton className="h-10 w-full" />
+        ) : !data?.length ? (
+          <p className="text-sm text-gray">Nenhuma ação registrada ainda.</p>
+        ) : (
+          <ul className="space-y-2">
+            {data.map((row) => (
+              <li key={row.id} className="text-sm">
+                <p className="text-gray-900">
+                  {HISTORY_ACTIONS[row.toStatus]?.label ?? row.toStatus}
+                </p>
+                {row.notes && (
+                  <p className="text-xs text-gray-700">{row.notes}</p>
+                )}
+                <p className="text-xs text-gray">
+                  {[
+                    row.byName,
+                    new Date(row.createdAt).toLocaleString('pt-BR', {
+                      day: '2-digit',
+                      month: '2-digit',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    }),
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </PopoverContent>
+    </Popover>
   )
 }
 

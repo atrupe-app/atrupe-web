@@ -17,7 +17,9 @@ import { useSector } from '@/hooks/queries/useSector'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
 import { cn } from '@/lib/utils'
+import { usePermissions } from '@/hooks/usePermissions'
 import { DELIVERY_STAGE_NAMES, WORK_QUERY, fetchWork } from '../work'
+import { SectorAccessDialog } from './SectorAccessDialog'
 
 export function SectorsHome() {
   // No PRO e no ELITE, o produto com composição vira tarefa no gerenciador
@@ -33,9 +35,17 @@ export function SectorsHome() {
     queryFn: () => fetchWork({ view: 'open' }),
   })
 
+  // Só os setores a que a pessoa tem acesso (26/12/2026); sem a lista do
+  // servidor, todos
+  const allowed = work?.allowed ?? null
   const list = (sectors ?? []).filter(
-    (sector) => sector.isActive && !DELIVERY_STAGE_NAMES.includes(sector.name),
+    (sector) =>
+      sector.isActive &&
+      !DELIVERY_STAGE_NAMES.includes(sector.name) &&
+      (!allowed || allowed.includes(sector.id)),
   )
+  const { hasPermission } = usePermissions()
+  const canConfigure = hasPermission('company_settings:sectors:edit')
 
   return (
     <div className="space-y-5">
@@ -46,6 +56,7 @@ export function SectorsHome() {
             ? 'Os trabalhos dos produtos que ainda não têm composição aprovada, por setor. Os que têm composição ficam no Gerenciador de produção.'
             : 'Cada setor tem a sua lista de trabalhos. Concluir aqui ou no ícone da Agenda de entrega é a mesma coisa.'
         }
+        secondaryCta={canConfigure ? <SectorAccessDialog /> : undefined}
       />
       {loadingSectors ? (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">

@@ -43,7 +43,12 @@ export type WorkItem = {
   }[]
 }
 
-export type WorkList = { counts: Record<string, number>; items: WorkItem[] }
+export type WorkList = {
+  counts: Record<string, number>
+  items: WorkItem[]
+  // Os setores que a pessoa vê (26/12/2026); null = todos
+  allowed?: string[] | null
+}
 
 export const WORK_QUERY = 'sector-work-list'
 
@@ -67,6 +72,7 @@ export const fetchWork = async (params: {
   // fronteira) não derruba a tela no items.map
   const data = (res.data ?? {}) as Partial<WorkList>
   return {
+    allowed: Array.isArray(data.allowed) ? data.allowed : null,
     counts:
       data.counts &&
       typeof data.counts === 'object' &&
@@ -79,3 +85,45 @@ export const fetchWork = async (params: {
 
 // Entrega e Cliente Retira são do pedido, não setores de produção
 export const DELIVERY_STAGE_NAMES = ['Entrega', 'Cliente Retira']
+
+// O gerenciador simplificado do LITE (Maicol, 26/12/2026): quem acessa cada
+// setor, quem é gerente de produção e o histórico das ações na etapa
+
+export type AccessConfig = {
+  people: { id: string; name: string; manager: boolean }[]
+  sectors: {
+    id: string
+    name: string
+    icon: string | null
+    employeeIds: string[]
+  }[]
+}
+
+export const ACCESS_QUERY = 'sector-access'
+
+export const fetchAccess = async (): Promise<AccessConfig> => {
+  const res = await getItem({ route: '/sale/production-stage/access' })
+  if (!res.success) throw new Error(res.message || 'Erro ao carregar')
+  const data = (res.data ?? {}) as Partial<AccessConfig>
+  return {
+    people: Array.isArray(data.people) ? data.people : [],
+    sectors: Array.isArray(data.sectors) ? data.sectors : [],
+  }
+}
+
+export type StageHistoryRow = {
+  id: string
+  fromStatus: string | null
+  toStatus: string
+  notes: string | null
+  byName: string | null
+  createdAt: string
+}
+
+export const fetchHistory = async (id: string): Promise<StageHistoryRow[]> => {
+  const res = await getItem({
+    route: `/sale/production-stage/item/${id}/history`,
+  })
+  if (!res.success) throw new Error(res.message || 'Erro ao carregar')
+  return Array.isArray(res.data) ? (res.data as StageHistoryRow[]) : []
+}
