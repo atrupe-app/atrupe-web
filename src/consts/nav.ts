@@ -276,12 +276,8 @@ export const defaultMainNavigation: MainNavigationType[] = [
       //   title: 'Acompanhamento',
       //   path: '/producao/acompanhamento',
       // },
-      {
-        icon: IconTruckLoading,
-        title: 'Agenda de entrega',
-        path: '/producao/agenda-de-entrega',
-        permission: 'production:delivery_schedule:view',
-      },
+      // Setores vem antes da Agenda de entrega (Maicol, 26/12/2026): o
+      // trabalho passa pelo setor e depois é entregue
       // A tela de cada setor no LITE (área 9 §4.16, 26/11/2026). No PRO ela
       // continua, com os trabalhos dos produtos sem composição aprovada; os
       // que têm composição viram tarefa no Gerenciador (Maicol, 27/11/2026:
@@ -292,6 +288,12 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/producao/setores',
         permission: 'production:delivery_schedule:view',
         requiredFeature: 'delivery_production_stages',
+      },
+      {
+        icon: IconTruckLoading,
+        title: 'Agenda de entrega',
+        path: '/producao/agenda-de-entrega',
+        permission: 'production:delivery_schedule:view',
       },
       {
         icon: IconListCheck,
