@@ -28,7 +28,9 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover'
 import { Icon } from '@/components/ui/icon'
+import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { SuccessMark } from '@/components/ui/sonner'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   Table,
@@ -63,7 +65,18 @@ const dayLabel = (iso: string) =>
     month: '2-digit',
   })
 
+// O tempo em que o "V" fica na linha, em milissegundos
+const CONCLUDE_PAUSE = 1400
+
 const ORDER_KEY = 'atrupe:setores:ordem'
+
+// Sem acento e sem maiúsculas, para a busca achar "criacao" em "Criação"
+const plain = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
 
 const ORDER_OPTIONS: { value: WorkOrder; label: string }[] = [
   { value: 'delivery', label: 'Por entrega' },
@@ -114,8 +127,27 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
         order: view === 'open' ? order : undefined,
       }),
   })
-  const items = data?.items ?? []
-  const openCount = view === 'open' ? items.length : data?.counts?.[sectorId]
+  // A busca dentro do gerenciador (Maicol, 26/12/2026): pelo pedido, pelo
+  // cliente, pelo item ou pela descrição, sem ir ao servidor
+  const [search, setSearch] = useState('')
+  const term = plain(search)
+  const all = data?.items ?? []
+  const items = term
+    ? all.filter((work) =>
+        plain(
+          [
+            work.reference,
+            work.client,
+            work.description,
+            work.item,
+            ...(work.complements ?? []),
+          ]
+            .filter(Boolean)
+            .join(' '),
+        ).includes(term),
+      )
+    : all
+  const openCount = view === 'open' ? all.length : data?.counts?.[sectorId]
 
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: [WORK_QUERY] })
@@ -138,8 +170,26 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
   // No LITE não há dependência entre os setores (Maicol, 27/11/2026): a
   // sequência dos ícones só organiza, e qualquer etapa pode ser concluída a
   // qualquer momento, sem aviso
-  const conclude = (work: WorkItem) =>
-    setStatus(work, 'DONE', 'Trabalho concluído')
+  // Concluir era rápido a ponto de a pessoa nem notar (Maicol,
+  // 26/12/2026): a linha mostra o "V" de concluído por um instante antes de
+  // sair da lista
+  const [concluding, setConcluding] = useState<string[]>([])
+  const conclude = async (work: WorkItem) => {
+    setConcluding((current) => [...current, work.id])
+    const [res] = await Promise.all([
+      updateItemNew({
+        route: `/sale/production-stage/item/${work.id}`,
+        data: { status: 'DONE' },
+      }),
+      new Promise((resolve) => setTimeout(resolve, CONCLUDE_PAUSE)),
+    ])
+    if (!res.success) {
+      notifyActionError(res, 'Não foi possível alterar o trabalho')
+    } else {
+      refresh()
+    }
+    setConcluding((current) => current.filter((id) => id !== work.id))
+  }
 
   return (
     <div className="space-y-5">
@@ -160,20 +210,30 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
             </TabsTrigger>
           </TabsList>
         </Tabs>
-        {view === 'open' && (
-          <Tabs
-            value={order}
-            onValueChange={(value) => chooseOrder(value as WorkOrder)}
-          >
-            <TabsList aria-label="Ordem da lista">
-              {ORDER_OPTIONS.map((option) => (
-                <TabsTrigger key={option.value} value={option.value}>
-                  {option.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-        )}
+        <div className="flex flex-wrap items-center gap-3">
+          <Input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Buscar por..."
+            aria-label="Buscar nos trabalhos deste setor"
+            className="h-10 w-[220px]"
+          />
+          {view === 'open' && (
+            <Tabs
+              value={order}
+              onValueChange={(value) => chooseOrder(value as WorkOrder)}
+            >
+              <TabsList aria-label="Ordem da lista">
+                {ORDER_OPTIONS.map((option) => (
+                  <TabsTrigger key={option.value} value={option.value}>
+                    {option.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          )}
+        </div>
       </div>
 
       <Card>
@@ -194,9 +254,11 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                   size="lg"
                 />
               )}
-              {view === 'open'
-                ? 'Nenhum trabalho a fazer neste setor.'
-                : 'Nenhum trabalho concluído neste setor nos últimos 30 dias.'}
+              {term
+                ? 'Nenhum trabalho encontrado com essa busca.'
+                : view === 'open'
+                  ? 'Nenhum trabalho a fazer neste setor.'
+                  : 'Nenhum trabalho concluído neste setor nos últimos 30 dias.'}
             </div>
           ) : (
             <Table>
@@ -213,7 +275,13 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
               </TableHeader>
               <TableBody>
                 {items.map((work) => (
-                  <TableRow key={work.id}>
+                  <TableRow
+                    key={work.id}
+                    className={cn(
+                      'transition-colors duration-slow',
+                      concluding.includes(work.id) && '!bg-success-50',
+                    )}
+                  >
                     {view === 'open' && byApproval ? (
                       // Na ordem por fechamento, a data da aprovação em
                       // cima e a entrega logo abaixo, numa coluna só
@@ -274,7 +342,17 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                       <WorkStatus work={work} view={view} />
                     </TableCell>
                     <TableCell className="text-right">
+                      {concluding.includes(work.id) ? (
+                        <div
+                          role="status"
+                          className="flex items-center justify-end gap-2 text-sm font-semibold text-success-700"
+                        >
+                          <SuccessMark className="!size-7" />
+                          Concluído
+                        </div>
+                      ) : null}
                       {canAct &&
+                        !concluding.includes(work.id) &&
                         (view === 'open' ? (
                           <div className="flex justify-end gap-2">
                             <HistoryButton work={work} />

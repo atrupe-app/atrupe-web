@@ -11,14 +11,21 @@ import {
 } from '@tabler/icons-react'
 import { Icon } from '@/components/ui/icon'
 
+import { cn } from '@/lib/utils'
+
 type ToasterProps = React.ComponentProps<typeof Sonner>
 
-function SuccessMark() {
+// O "V" de concluído, que se desenha. Também usado fora do aviso, onde a
+// ação precisa de um instante para ser notada (lista do setor, 26/12/2026)
+export function SuccessMark({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className="size-icon-sm animate-in text-success duration-normal ease-decelerate-max zoom-in-50 fade-in-0"
+      className={cn(
+        'size-icon-sm animate-in text-success duration-normal ease-decelerate-max zoom-in-50 fade-in-0',
+        className,
+      )}
     >
       <circle cx="12" cy="12" r="10" fill="currentColor" />
       <path
