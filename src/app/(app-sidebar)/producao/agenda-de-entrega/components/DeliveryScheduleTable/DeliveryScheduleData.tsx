@@ -136,6 +136,9 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
   const [rowData, setRowData] = useState<DeliveryScheduleType>()
   // As ordens abertas no segundo nível (área 9 §4.7): os itens e as etapas
   // de cada um, sob a linha principal
+  // A ordem com dois itens ou mais já vem aberta, com a linha de produção
+  // de cada item (Maicol, 26/12/2026); a de um item só abre no clique. A
+  // lista guarda as que a pessoa trocou do estado em que vieram
   const [expanded, setExpanded] = useState<string[]>([])
   const toggleExpanded = (id: string) =>
     setExpanded((current) =>
@@ -246,6 +249,28 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
 
   const deliveryScheduleArray: ListDeliveryScheduleDataType[] = data?.data || []
   const hasData = deliveryScheduleArray.length
+
+  // O bloco dos ícones de produção (Maicol, 26/12/2026): tem a largura da
+  // ordem com mais setores da lista e fica no meio da coluna; dentro dele
+  // os ícones de cada linha encostam à direita. O "+" de acrescentar etapa
+  // ocupa uma casa reservada à direita, com outra igual à esquerda para o
+  // bloco continuar centrado
+  const STAGE_BOX = 43
+  const STAGE_GAP = 8
+  const mostStages = Math.max(
+    1,
+    ...deliveryScheduleArray.flatMap((group) =>
+      (group?.deliveries ?? []).map(
+        (delivery) => delivery?.productionStages?.length ?? 0,
+      ),
+    ),
+  )
+  const stageSide =
+    canChangeStageStatus && canEditSchedule ? STAGE_BOX + STAGE_GAP : 0
+  const stageBlock = {
+    width: mostStages * (STAGE_BOX + STAGE_GAP) - STAGE_GAP + stageSide * 2,
+    paddingRight: stageSide,
+  }
 
   // Finalizar serviço
   const mutation = useMutation({
@@ -473,7 +498,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                 <TableHeader>
                   <TableRow className="bg-gray-50">
                     <TableHead>Referência</TableHead>
-                    <TableHead className="text-right">Produção</TableHead>
+                    <TableHead className="text-center">Produção</TableHead>
                     <TableHead>Financeiro</TableHead>
                     <TableHead></TableHead>
                   </TableRow>
@@ -512,9 +537,9 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                               const clientName = `${truncateString(50, quotation?.client?.name)}`
 
                               const items = deliverySchedule?.items || []
-                              const isExpanded = expanded.includes(
-                                deliverySchedule?.id,
-                              )
+                              const isExpanded =
+                                items.length >= 2 !==
+                                expanded.includes(deliverySchedule?.id)
                               // O ícone do setor da etapa do item vem da
                               // etapa da principal com o mesmo setor
                               const iconOfSector = (sectorId: string | null) =>
@@ -584,7 +609,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                       {deliverySchedule?.status === 'DONE' ||
                                       deliverySchedule?.status ===
                                         'FINISHED' ? (
-                                        <div className="flex items-center justify-end">
+                                        <div className="flex items-center justify-center">
                                           <Badge status variant="successLight">
                                             {deliverySchedule?.status ===
                                             'FINISHED'
@@ -593,9 +618,12 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                           </Badge>
                                         </div>
                                       ) : (
-                                        <div className="flex items-center justify-end">
+                                        <div className="flex items-center justify-center">
                                           {showProductionStages && (
-                                            <div className="flex gap-2">
+                                            <div
+                                              className="relative flex justify-end gap-2"
+                                              style={stageBlock}
+                                            >
                                               <TooltipProvider>
                                                 {deliverySchedule?.productionStages?.map(
                                                   (stage) => {
@@ -698,18 +726,20 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                 {canChangeStageStatus &&
                                                   canEditSchedule &&
                                                   !deliverySchedule?.managedByProduction && (
-                                                    <AddStageButton
-                                                      scheduleId={
-                                                        deliverySchedule?.id
-                                                      }
-                                                      current={(
-                                                        deliverySchedule?.productionStages ??
-                                                        []
-                                                      ).map(
-                                                        (stage) =>
-                                                          stage?.stage?.id,
-                                                      )}
-                                                    />
+                                                    <div className="absolute right-0 top-0">
+                                                      <AddStageButton
+                                                        scheduleId={
+                                                          deliverySchedule?.id
+                                                        }
+                                                        current={(
+                                                          deliverySchedule?.productionStages ??
+                                                          []
+                                                        ).map(
+                                                          (stage) =>
+                                                            stage?.stage?.id,
+                                                        )}
+                                                      />
+                                                    </div>
                                                   )}
                                               </TooltipProvider>
                                             </div>
@@ -922,7 +952,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                         className="bg-gray-50 hover:bg-gray-50"
                                       >
                                         <TableCell className="pl-14">
-                                          <p className="text-sm text-gray-800">
+                                          <p className="whitespace-nowrap text-sm text-gray-800">
                                             {item.name || 'Item'}
                                           </p>
                                           <p className="text-xs text-gray">
@@ -931,7 +961,10 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                         </TableCell>
                                         <TableCell>
                                           {item.stages.length ? (
-                                            <div className="flex justify-end gap-2">
+                                            <div
+                                              className="mx-auto flex justify-end gap-2"
+                                              style={stageBlock}
+                                            >
                                               <TooltipProvider>
                                                 {item.stages.map((stage) => {
                                                   // O que o setor faz a mais
@@ -1030,7 +1063,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                               </TooltipProvider>
                                             </div>
                                           ) : (
-                                            <span className="block text-right text-xs text-gray">
+                                            <span className="block text-center text-xs text-gray">
                                               {showProductionStages
                                                 ? 'As etapas deste item seguem as da ordem.'
                                                 : ''}
