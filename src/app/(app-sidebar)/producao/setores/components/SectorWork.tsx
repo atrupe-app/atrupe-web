@@ -567,7 +567,7 @@ function WorkStatus({ work, view }: { work: WorkItem; view: View }) {
         }
       : work.status === 'IN_PROGRESS'
         ? { text: 'Em andamento', dot: 'bg-blue-500' }
-        : { text: 'Pode começar', dot: 'bg-blue-light-500' }
+        : { text: 'Pode começar', dot: 'bg-gray-400' }
   return (
     <TooltipProvider delayDuration={100}>
       <Tooltip>
