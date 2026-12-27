@@ -28182,5 +28182,61 @@
   "a8603313e8": {
     "es": "Abrir la imagen de {item}",
     "en": "Open the image of {item}"
+  },
+  "a641f689b0": {
+    "es": "Los trabajos de este sector. Concluir aquí concluye el ícono del sector en la Agenda de entrega.",
+    "en": "This sector's jobs. Completing here completes the sector icon in the Delivery schedule."
+  },
+  "5a532a821e": {
+    "es": "{title}: volver a los sectores",
+    "en": "{title}: back to sectors"
+  },
+  "5121d34d8d": {
+    "es": "En el orden de la aprobación. Haga clic para ordenar por la entrega.",
+    "en": "Ordered by approval. Click to order by delivery."
+  },
+  "32274e576c": {
+    "es": "En el orden de la entrega. Haga clic para ordenar por la aprobación.",
+    "en": "Ordered by delivery. Click to order by approval."
+  },
+  "bb9c1272a4": {
+    "es": "Entrega {scheduledDate}",
+    "en": "Delivery {scheduledDate}"
+  },
+  "da82331c42": {
+    "es": "Ver los detalles de {item}",
+    "en": "View the details of {item}"
+  },
+  "50668033ad": {
+    "es": "Ver la imagen y los detalles",
+    "en": "View the image and details"
+  },
+  "22344f3218": {
+    "es": "Abrir la imagen en tamaño completo",
+    "en": "Open the image in full size"
+  },
+  "bad7a877cf": {
+    "es": "Este ítem no tiene imagen. Viene del presupuesto o del registro del producto.",
+    "en": "This item has no image. It comes from the quote or from the product record."
+  },
+  "99f55dc0cd": {
+    "es": "Cantidad y medida",
+    "en": "Quantity and size"
+  },
+  "41693b809d": {
+    "es": "Complementos de este sector",
+    "en": "Add-ons for this sector"
+  },
+  "a9126e249c": {
+    "es": "Descripción del pedido",
+    "en": "Order description"
+  },
+  "875a92c4d2": {
+    "es": "El flujo del ítem",
+    "en": "Item workflow"
+  },
+  "fd66efddec": {
+    "es": "Abrir el pedido",
+    "en": "Open the order"
   }
 }

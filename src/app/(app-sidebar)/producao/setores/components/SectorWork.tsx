@@ -12,17 +12,26 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   IconArrowBackUp,
+  IconArrowLeft,
+  IconArrowsExchange,
   IconChevronRight,
   IconCircleCheck,
   IconHistory,
   IconRoute,
 } from '@tabler/icons-react'
 
-import { Topbar } from '@/components/common/Topbar'
 import { SectorIcon } from '@/components/common/SectorIcon'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import {
   Popover,
   PopoverContent,
@@ -66,6 +75,16 @@ const dayLabel = (iso: string) =>
     month: '2-digit',
   })
 
+// A data em duas linhas (Maicol, 27/12/2026): o dia da semana em cima e o
+// dia e o mês embaixo, para a coluna ocupar menos largura
+const weekdayOf = (iso: string) =>
+  new Date(iso).toLocaleDateString('pt-BR', { weekday: 'short' })
+const dayMonthOf = (iso: string) =>
+  new Date(iso).toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+  })
+
 // A linha da tabela com animação: a que sai some, as outras deslizam. Os
 // tempos são os do sistema (--duration-slow, curva de desaceleração)
 const MotionRow = motion.create(TableRow)
@@ -89,11 +108,6 @@ const plain = (text: string) =>
     .toLowerCase()
     .trim()
 
-const ORDER_OPTIONS: { value: WorkOrder; label: string }[] = [
-  { value: 'delivery', label: 'Por entrega' },
-  { value: 'approval', label: 'Por fechamento' },
-]
-
 const isLate = (iso: string) => {
   const day = new Date(iso)
   const today = new Date()
@@ -105,6 +119,8 @@ const isLate = (iso: string) => {
 export function SectorWork({ sectorId }: { sectorId: string }) {
   const [view, setView] = useState<View>('open')
   const [pending, setPending] = useState<WorkItem | null>(null)
+  // O trabalho aberto na janela de detalhes (imagem maior e descrição)
+  const [detail, setDetail] = useState<WorkItem | null>(null)
   // A ordem da lista (Maicol, 26/12/2026): pela data de entrega ou pelo
   // fechamento, o pedido aprovado primeiro em cima. A escolha fica guardada
   // no navegador
@@ -207,48 +223,41 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
     setTimeout(clear, 2000)
   }
 
-  return (
-    <div className="space-y-5">
-      <Topbar
-        title={data?.names?.[sectorId] || sector?.name || 'Setor'}
-        previousPage="/producao/setores"
-        supportText="Os trabalhos deste setor. Concluir aqui conclui o ícone do setor na Agenda de entrega."
-      />
+  const title = data?.names?.[sectorId] || sector?.name || 'Setor'
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+  return (
+    <div className="space-y-3">
+      {/* Sem o título em cima (Maicol, 27/12/2026): o nome do gerenciador,
+          menor, abre a linha das abas e volta para a lista dos setores */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap">
+        <Link
+          href="/producao/setores"
+          title="Os trabalhos deste setor. Concluir aqui conclui o ícone do setor na Agenda de entrega."
+          aria-label={`${title}: voltar aos setores`}
+          className="flex max-w-[160px] shrink-0 items-center gap-1 text-sm font-semibold text-gray-900 hover:text-brand-700"
+        >
+          <Icon icon={IconArrowLeft} size="sm" className="shrink-0 text-gray" />
+          <span className="truncate">{title}</span>
+        </Link>
         <Tabs value={view} onValueChange={(value) => setView(value as View)}>
           <TabsList>
             <TabsTrigger value="open">
               A fazer{openCount !== undefined ? ` (${openCount})` : ''}
             </TabsTrigger>
-            <TabsTrigger value="done">
-              Concluídos nos últimos 30 dias
+            <TabsTrigger value="done" title="Concluídos nos últimos 30 dias">
+              Concluídos
             </TabsTrigger>
           </TabsList>
         </Tabs>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-3">
           <Input
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Buscar por..."
             aria-label="Buscar nos trabalhos deste setor"
-            className="h-10 w-[220px]"
+            className="h-10 min-w-[110px] max-w-[220px] flex-1"
           />
-          {view === 'open' && (
-            <Tabs
-              value={order}
-              onValueChange={(value) => chooseOrder(value as WorkOrder)}
-            >
-              <TabsList aria-label="Ordem da lista">
-                {ORDER_OPTIONS.map((option) => (
-                  <TabsTrigger key={option.value} value={option.value}>
-                    {option.label}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-          )}
         </div>
       </div>
 
@@ -284,8 +293,29 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
             >
               <TableHeader>
                 <TableRow>
+                  {/* O título da coluna troca a ordem da lista (Maicol,
+                      27/12/2026): Entrega ou Aprovação, no lugar dos dois
+                      botões "Por entrega" e "Por fechamento" */}
                   <TableHead className="w-[104px]">
-                    {view === 'open' && byApproval ? 'Fechado em' : 'Entrega'}
+                    {view === 'open' ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          chooseOrder(byApproval ? 'delivery' : 'approval')
+                        }
+                        title={
+                          byApproval
+                            ? 'Na ordem da aprovação. Clique para ordenar pela entrega.'
+                            : 'Na ordem da entrega. Clique para ordenar pela aprovação.'
+                        }
+                        className="-mx-1.5 flex items-center gap-1 rounded-md border border-gray-200 bg-white px-1.5 py-1 text-gray-900 hover:border-brand-400 hover:text-brand-700"
+                      >
+                        {byApproval ? 'Aprovação' : 'Entrega'}
+                        <Icon icon={IconArrowsExchange} size="sm" />
+                      </button>
+                    ) : (
+                      'Entrega'
+                    )}
                   </TableHead>
                   <TableHead className="w-[48px]">Arte</TableHead>
                   <TableHead>Pedido</TableHead>
@@ -314,8 +344,10 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                         // Na ordem por fechamento, a data da aprovação em
                         // cima e a entrega logo abaixo, numa coluna só
                         <TableCell className="whitespace-nowrap">
-                          <p className="capitalize">
-                            {work.approvedAt ? dayLabel(work.approvedAt) : '-'}
+                          <p>
+                            {work.approvedAt
+                              ? dayMonthOf(work.approvedAt)
+                              : '-'}
                           </p>
                           <p
                             className={cn(
@@ -324,7 +356,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                                 'font-medium text-error-700',
                             )}
                           >
-                            {`Entrega: ${dayLabel(work.scheduledDate)}`}
+                            {`Entrega ${dayMonthOf(work.scheduledDate)}`}
                           </p>
                         </TableCell>
                       ) : (
@@ -336,35 +368,24 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                               'font-medium text-error-700',
                           )}
                         >
-                          {dayLabel(work.scheduledDate)}
+                          <p className="text-xs">
+                            {weekdayOf(work.scheduledDate)}
+                          </p>
+                          <p>{dayMonthOf(work.scheduledDate)}</p>
                         </TableCell>
                       )}
-                      {/* A imagem do item, a mesma do orçamento; clicar abre
-                          em tamanho inteiro. Sem imagem, o ícone do setor */}
+                      {/* A imagem do item, a mesma do orçamento. Sem imagem,
+                          o ícone do setor. A imagem e o nome abrem a janela
+                          com a imagem maior e a descrição inteira */}
                       <TableCell className="pr-0">
-                        {work.image ? (
-                          <a
-                            href={work.image}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`Abrir a imagem de ${work.item}`}
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={work.image}
-                              alt={work.item}
-                              className="size-10 rounded-md border border-gray-200 object-cover"
-                            />
-                          </a>
-                        ) : (
-                          <SectorIcon
-                            name={work.sector.name}
-                            icon={work.sector.icon}
-                            sectorId={work.sector.id}
-                            size="md"
-                            className="size-10"
-                          />
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => setDetail(work)}
+                          aria-label={`Ver os detalhes de ${work.item}`}
+                          className="block rounded-md"
+                        >
+                          <WorkImage work={work} className="size-10" />
+                        </button>
                       </TableCell>
                       <TableCell>
                         <Link
@@ -377,19 +398,31 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                           {work.client || work.description || '-'}
                         </p>
                       </TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          <div className="min-w-0">
-                            <p className="text-gray-900">{work.item || '-'}</p>
-                            {/* O que este setor faz a mais neste item: os
-                              complementos da etapa dele (20/12/2026) */}
-                            {work.complements?.length ? (
-                              <p className="text-xs text-gray-600">
-                                {`Complementos: ${work.complements.join(', ')}`}
-                              </p>
-                            ) : null}
-                            <p className="text-xs text-gray">{work.measure}</p>
-                          </div>
+                      {/* O item numa linha só (Maicol, 27/12/2026): a
+                          descrição inteira, os complementos e a medida ficam
+                          na janela de detalhes */}
+                      <TableCell className="w-full max-w-0">
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => setDetail(work)}
+                            title="Ver a imagem e os detalhes"
+                            className="min-w-0 text-left"
+                          >
+                            <p className="line-clamp-2 text-gray-900 hover:text-brand-700 hover:underline">
+                              {work.item || '-'}
+                            </p>
+                            <p className="truncate text-xs text-gray">
+                              {[
+                                work.measure,
+                                work.complements?.length
+                                  ? `+ ${work.complements.length} complemento(s)`
+                                  : '',
+                              ]
+                                .filter(Boolean)
+                                .join(' · ')}
+                            </p>
+                          </button>
                           {work.flow.length > 1 && <FlowButton work={work} />}
                         </div>
                       </TableCell>
@@ -457,6 +490,8 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
           )}
         </CardContent>
       </Card>
+
+      <WorkDetailDialog work={detail} onClose={() => setDetail(null)} />
 
       <StagePendingDialog
         searchParams={{}}
@@ -619,17 +654,197 @@ function HistoryButton({ work }: { work: WorkItem }) {
 // O fluxo inteiro do item (área 9 §4.16): a sequência dos setores, para ter
 // noção do que falta. Só para ver: na tela do setor se conclui só a etapa
 // dele; as outras se concluem na tela de cada setor ou na Agenda de entrega
+// A imagem do trabalho: a do item do orçamento ou a do produto; sem
+// imagem, o ícone do setor
+function WorkImage({
+  work,
+  className,
+}: {
+  work: WorkItem
+  className?: string
+}) {
+  return work.image ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={work.image}
+      alt={work.item}
+      className={cn(
+        'rounded-md border border-gray-200 object-cover',
+        className,
+      )}
+    />
+  ) : (
+    <SectorIcon
+      name={work.sector.name}
+      icon={work.sector.icon}
+      sectorId={work.sector.id}
+      size="md"
+      className={className}
+    />
+  )
+}
+
+// A janela de detalhes do trabalho (Maicol, 27/12/2026): a imagem maior e
+// tudo o que a linha não mostra, para a lista ficar enxuta
+function WorkDetailDialog({
+  work,
+  onClose,
+}: {
+  work: WorkItem | null
+  onClose: () => void
+}) {
+  return (
+    <Dialog open={!!work} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+        {work && (
+          <>
+            <DialogHeader>
+              <DialogTitle>{work.item || 'Item'}</DialogTitle>
+              <DialogDescription>
+                {[work.reference, work.client].filter(Boolean).join(' · ')}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogBody className="space-y-4">
+              {work.image ? (
+                <a
+                  href={work.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Abrir a imagem em tamanho inteiro"
+                  className="block"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={work.image}
+                    alt={work.item}
+                    className="max-h-[50vh] w-full rounded-lg border border-gray-200 bg-gray-50 object-contain"
+                  />
+                </a>
+              ) : (
+                <p className="rounded-lg border border-dashed border-gray-200 px-4 py-6 text-center text-sm text-gray">
+                  Este item não tem imagem. Ela vem do orçamento ou do cadastro
+                  do produto.
+                </p>
+              )}
+              <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs text-gray">Quantidade e medida</dt>
+                  <dd className="text-gray-900">{work.measure || '-'}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-gray">Entrega</dt>
+                  <dd className="capitalize text-gray-900">
+                    {dayLabel(work.scheduledDate)}
+                  </dd>
+                </div>
+                {work.complements?.length ? (
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs text-gray">
+                      Complementos deste setor
+                    </dt>
+                    <dd className="text-gray-900">
+                      {work.complements.join(', ')}
+                    </dd>
+                  </div>
+                ) : null}
+                {work.description ? (
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs text-gray">Descrição do pedido</dt>
+                    <dd className="text-gray-900">{work.description}</dd>
+                  </div>
+                ) : null}
+                {work.notes ? (
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs text-gray">Anotação</dt>
+                    <dd className="text-gray-900">{work.notes}</dd>
+                  </div>
+                ) : null}
+              </dl>
+              {work.flow.length > 1 && (
+                <div>
+                  <p className="mb-2 text-xs text-gray">O fluxo do item</p>
+                  <FlowSteps work={work} />
+                </div>
+              )}
+              <Link
+                href={`/vendas/orcamentos/${work.quotationId}`}
+                className="inline-block text-sm font-medium text-brand-700 hover:underline"
+              >
+                Abrir o pedido
+              </Link>
+            </DialogBody>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+const flowStateText = (status: string, current: boolean) =>
+  current
+    ? 'este setor'
+    : status === 'DONE'
+      ? 'concluído'
+      : status === 'PENDING'
+        ? 'com pendência'
+        : status === 'CANCELED'
+          ? 'cancelado'
+          : 'a fazer'
+
+function FlowSteps({ work }: { work: WorkItem }) {
+  return (
+    <div className="flex flex-wrap items-start gap-1">
+      {work.flow.map((step, index) => (
+        <div key={step.id} className="flex items-start gap-1">
+          {index > 0 && (
+            <Icon
+              icon={IconChevronRight}
+              size="sm"
+              className="mt-2 text-gray-400"
+            />
+          )}
+          <div
+            className={cn(
+              'flex w-20 flex-col items-center gap-1 rounded-lg p-1 text-center',
+              step.current && 'bg-brand-50 ring-1 ring-brand-300',
+            )}
+          >
+            <SectorIcon
+              name={step.sector.name}
+              icon={step.sector.icon}
+              sectorId={step.sector.id}
+              size="md"
+              state={
+                step.status === 'DONE'
+                  ? 'done'
+                  : step.current
+                    ? 'default'
+                    : 'muted'
+              }
+            />
+            <span className="text-xs font-medium text-gray-900">
+              {step.sector.name}
+            </span>
+            <span
+              className={cn(
+                'text-xs',
+                step.status === 'DONE'
+                  ? 'text-success-700'
+                  : step.status === 'PENDING'
+                    ? 'text-warning-700'
+                    : 'text-gray',
+              )}
+            >
+              {flowStateText(step.status, step.current)}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function FlowButton({ work }: { work: WorkItem }) {
-  const stateText = (status: string, current: boolean) =>
-    current
-      ? 'este setor'
-      : status === 'DONE'
-        ? 'concluído'
-        : status === 'PENDING'
-          ? 'com pendência'
-          : status === 'CANCELED'
-            ? 'cancelado'
-            : 'a fazer'
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -647,54 +862,7 @@ function FlowButton({ work }: { work: WorkItem }) {
         <p className="mb-3 text-xs font-medium text-gray-600">
           O fluxo de {work.item || 'este item'}
         </p>
-        <div className="flex flex-wrap items-start gap-1">
-          {work.flow.map((step, index) => (
-            <div key={step.id} className="flex items-start gap-1">
-              {index > 0 && (
-                <Icon
-                  icon={IconChevronRight}
-                  size="sm"
-                  className="mt-2 text-gray-400"
-                />
-              )}
-              <div
-                className={cn(
-                  'flex w-20 flex-col items-center gap-1 rounded-lg p-1 text-center',
-                  step.current && 'bg-brand-50 ring-1 ring-brand-300',
-                )}
-              >
-                <SectorIcon
-                  name={step.sector.name}
-                  icon={step.sector.icon}
-                  sectorId={step.sector.id}
-                  size="md"
-                  state={
-                    step.status === 'DONE'
-                      ? 'done'
-                      : step.current
-                        ? 'default'
-                        : 'muted'
-                  }
-                />
-                <span className="text-xs font-medium text-gray-900">
-                  {step.sector.name}
-                </span>
-                <span
-                  className={cn(
-                    'text-xs',
-                    step.status === 'DONE'
-                      ? 'text-success-700'
-                      : step.status === 'PENDING'
-                        ? 'text-warning-700'
-                        : 'text-gray',
-                  )}
-                >
-                  {stateText(step.status, step.current)}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <FlowSteps work={work} />
       </PopoverContent>
     </Popover>
   )
