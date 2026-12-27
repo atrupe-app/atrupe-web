@@ -17,6 +17,12 @@ import { useState, type ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Icon } from '@/components/ui/icon'
 import { Checkbox } from '@/components/ui/checkbox'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 
 // Components
 import { SectorIcon } from '@/components/common/SectorIcon'
@@ -43,6 +49,7 @@ import {
   IconHourglass,
   IconMessage,
   IconGripVertical,
+  IconListDetails,
   IconPaperclip,
   IconAlertTriangle,
 } from '@tabler/icons-react'
@@ -98,12 +105,22 @@ export type QueueGroup = {
 }
 
 const COLUMNS =
-  'grid grid-cols-[28px_40px_minmax(96px,0.8fr)_minmax(130px,1.6fr)_minmax(110px,1.2fr)_minmax(90px,1fr)_88px_minmax(104px,0.9fr)_124px] items-center gap-2'
+  'grid grid-cols-[28px_48px_minmax(96px,0.8fr)_minmax(130px,1.6fr)_minmax(110px,1.2fr)_minmax(90px,1fr)_88px_72px_124px] items-center gap-2'
 
 // No coletivo, uma coluna reservada para quem está na tarefa (como no
 // legado, Maicol 25/11/2026)
 const COLUMNS_SLOT =
-  'grid grid-cols-[28px_40px_minmax(84px,0.8fr)_minmax(110px,1.6fr)_minmax(100px,1.2fr)_minmax(80px,1fr)_72px_minmax(96px,0.9fr)_112px_110px] items-center gap-2'
+  'grid grid-cols-[28px_48px_minmax(84px,0.8fr)_minmax(110px,1.6fr)_minmax(100px,1.2fr)_minmax(80px,1fr)_72px_72px_112px_110px] items-center gap-2'
+
+// A cor da bolinha da situação, as mesmas de Produção › Setores
+const STATUS_DOT: Record<string, string> = {
+  NOT_STARTED: 'bg-gray-400',
+  IN_PROGRESS: 'bg-blue-500',
+  PAUSED: 'bg-blue-light-500',
+  PENDING: 'bg-warning-500',
+  DONE: 'bg-success-500',
+  CANCELED: 'bg-error-500',
+}
 
 const NO_FORECASTS = new Map<string, Forecast>()
 const NO_SELECTION = new Set<string>()
@@ -156,7 +173,7 @@ export function QueueList({
 
   return (
     <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-      <div className={slot ? 'min-w-[940px]' : 'min-w-[914px]'}>
+      <div className={slot ? 'min-w-[900px]' : 'min-w-[880px]'}>
         <div
           className={cn(
             columns,
@@ -164,7 +181,7 @@ export function QueueList({
           )}
         >
           <span />
-          <span>Arte</span>
+          <span>Imagem</span>
           <span>Previsão</span>
           <span>Cliente e O.S.</span>
           <span>Máquina e qualidade</span>
@@ -348,8 +365,21 @@ export function QueueList({
                   </div>
 
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-gray-900">
-                      {item.project.client}
+                    <p className="flex items-center gap-1 font-medium text-gray-900">
+                      <span className="truncate">{item.project.client}</span>
+                      {/* O mesmo botão de Setores: abre todas as informações */}
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          onOpen(item.id)
+                        }}
+                        aria-label={`Ver todas as informações de ${item.itemName}`}
+                        title="Ver todas as informações"
+                        className="shrink-0 rounded p-0.5 text-gray hover:bg-gray-100 hover:text-gray-900"
+                      >
+                        <Icon icon={IconListDetails} size="sm" />
+                      </button>
                     </p>
                     <p className="truncate text-xs text-gray">
                       <span className="font-mono">{item.code}</span> · O.S.{' '}
@@ -414,9 +444,27 @@ export function QueueList({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <Badge variant={badge.variant} size="sm">
-                      {badge.text}
-                    </Badge>
+                    {/* Só a bolinha com a cor da situação; o nome aparece ao
+                        passar o mouse (Maicol, 27/12/2026, como em Setores) */}
+                    <TooltipProvider delayDuration={100}>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <span
+                            role="img"
+                            aria-label={badge.text}
+                            className="inline-flex size-6 items-center justify-center"
+                          >
+                            <span
+                              className={cn(
+                                'size-3 rounded-full',
+                                STATUS_DOT[item.status] ?? 'bg-gray-400',
+                              )}
+                            />
+                          </span>
+                        </TooltipTrigger>
+                        <TooltipContent>{badge.text}</TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
                     <BlockBadge task={item} block={item.block} />
                     {item.priority === 'URGENT' && (
                       <Badge variant="errorLight" size="sm">

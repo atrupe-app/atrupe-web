@@ -596,7 +596,7 @@ export function SectorScreen({ id }: { id: string }) {
       href="/producao/gerenciador"
       title={managerInfo}
       aria-label={`${manager?.name || 'Gerenciador'}: voltar aos gerenciadores`}
-      className="flex max-w-[150px] shrink-0 items-center gap-1 text-sm font-semibold text-gray-900 hover:text-brand-700"
+      className="flex max-w-[180px] shrink-0 items-center gap-1 text-md font-semibold text-gray-900 hover:text-brand-700"
     >
       <Icon icon={IconArrowLeft} size="sm" className="shrink-0 text-gray" />
       <span className="truncate">{manager?.name || 'Gerenciador'}</span>

@@ -244,7 +244,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
           href="/producao/setores"
           title="Os trabalhos deste setor. Concluir aqui conclui o ícone do setor na Agenda de entrega."
           aria-label={`${title}: voltar aos setores`}
-          className="flex max-w-[160px] shrink-0 items-center gap-1 text-sm font-semibold text-gray-900 hover:text-brand-700"
+          className="flex max-w-[190px] shrink-0 items-center gap-1 text-md font-semibold text-gray-900 hover:text-brand-700"
         >
           <Icon icon={IconArrowLeft} size="sm" className="shrink-0 text-gray" />
           <span className="truncate">{title}</span>
@@ -407,7 +407,12 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                         >
                           {work.reference || '-'}
                         </Link>
-                        <p className="text-xs text-gray">
+                        {/* O cliente numa linha só: em duas, a coluna do pedido
+                            pesava mais que a do item (27/12/2026) */}
+                        <p
+                          className="max-w-[120px] truncate text-xs text-gray"
+                          title={work.client || work.description || ''}
+                        >
                           {work.client || work.description || '-'}
                         </p>
                       </TableCell>
