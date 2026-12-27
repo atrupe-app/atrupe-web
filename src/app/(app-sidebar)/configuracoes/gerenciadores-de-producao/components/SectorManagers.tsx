@@ -76,7 +76,7 @@ export function SectorManagers() {
       <Topbar
         title="Gerenciadores de produção"
         previousPage="/configuracoes"
-        supportText="Cada setor de produção tem o seu gerenciador. Adicione quem acessa cada um; sem ninguém adicionado, o gerenciador fica aberto a todos. O administrador e quem tem no cargo a permissão de ver todos os gerenciadores veem todos."
+        supportText="Cada setor de produção tem o seu gerenciador. Adicione quem acessa cada um. O administrador e quem tem no cargo a permissão de ver todos os gerenciadores veem todos; sem ninguém adicionado, só eles veem o gerenciador."
       />
       <Card>
         <CardContent className="p-0">
@@ -117,7 +117,7 @@ export function SectorManagers() {
                         : ''}
                       {manager.employeeIds.length
                         ? manager.employeeIds.map(nameOf).join(', ')
-                        : 'Aberto a todos'}
+                        : 'Só gerentes e administradores'}
                     </p>
                   </div>
                   {canEdit && (
@@ -217,8 +217,8 @@ function ManagerDialog({
               Usuários com acesso
             </p>
             <p className="text-xs text-gray">
-              Só aparece quem tem usuário ativo. Sem ninguém marcado, o
-              gerenciador fica aberto a todos.
+              Só aparece quem tem usuário ativo. Sem ninguém marcado, só
+              gerentes e administradores veem o gerenciador.
             </p>
             {!people.length ? (
               <p className="text-sm text-gray">

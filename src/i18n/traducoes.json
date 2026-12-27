@@ -28158,5 +28158,13 @@
   "a289a80012": {
     "es": "Colectivo (arrastrar al colaborador)",
     "en": "Team (drag the collaborator)"
+  },
+  "f085bdeaa4": {
+    "es": "Solo gerentes y administradores",
+    "en": "Managers and administrators only"
+  },
+  "85900138a7": {
+    "es": "Solo aparece quien tiene usuario activo. Sin nadie marcado, solo gerentes y administradores ven el gestor.",
+    "en": "Only people with an active user appear. With no one selected, only managers and administrators see the manager."
   }
 }

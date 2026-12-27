@@ -338,7 +338,7 @@ export function ProductionSettings() {
                                             : ''),
                                       )
                                       .join(', ')
-                                  : 'Ninguém'}
+                                  : 'Só gerentes e administradores'}
                               </TableCell>
                               <TableCell>
                                 <PermissionGate permissions={PRODUCTION_MANAGE}>
