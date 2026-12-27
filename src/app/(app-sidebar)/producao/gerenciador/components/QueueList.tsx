@@ -98,12 +98,12 @@ export type QueueGroup = {
 }
 
 const COLUMNS =
-  'grid grid-cols-[28px_48px_minmax(96px,0.8fr)_minmax(130px,1.6fr)_minmax(110px,1.2fr)_minmax(90px,1fr)_88px_minmax(104px,0.9fr)_124px] items-center gap-2'
+  'grid grid-cols-[28px_40px_minmax(96px,0.8fr)_minmax(130px,1.6fr)_minmax(110px,1.2fr)_minmax(90px,1fr)_88px_minmax(104px,0.9fr)_124px] items-center gap-2'
 
 // No coletivo, uma coluna reservada para quem está na tarefa (como no
 // legado, Maicol 25/11/2026)
 const COLUMNS_SLOT =
-  'grid grid-cols-[28px_48px_minmax(84px,0.8fr)_minmax(110px,1.6fr)_minmax(100px,1.2fr)_minmax(80px,1fr)_72px_minmax(96px,0.9fr)_112px_110px] items-center gap-2'
+  'grid grid-cols-[28px_40px_minmax(84px,0.8fr)_minmax(110px,1.6fr)_minmax(100px,1.2fr)_minmax(80px,1fr)_72px_minmax(96px,0.9fr)_112px_110px] items-center gap-2'
 
 const NO_FORECASTS = new Map<string, Forecast>()
 const NO_SELECTION = new Set<string>()
@@ -160,7 +160,7 @@ export function QueueList({
         <div
           className={cn(
             columns,
-            'border-b border-gray-200 bg-gray-50 px-4 py-2 text-xs font-medium text-gray',
+            'border-b border-gray-200 bg-gray-50 px-4 py-1.5 text-xs font-medium text-gray',
           )}
         >
           <span />
@@ -176,17 +176,24 @@ export function QueueList({
               Na tarefa
             </span>
           )}
-          <span className="sticky right-0 -mr-4 bg-gray-50 pr-4 text-right">
-            Ações
+          {/* Sem ações na linha (a Agenda de todos os setores), a coluna
+              não fica presa: presa e vazia, cobria o Tempo */}
+          <span
+            className={cn(
+              'text-right',
+              actions && 'sticky right-0 -mr-4 bg-gray-50 pr-4',
+            )}
+          >
+            {actions ? 'Ações' : ''}
           </span>
         </div>
 
         {groups.map((group) => (
           <section key={group.key}>
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-gray-100 bg-gray-25 px-4 py-2">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-gray-100 bg-gray-25 px-4 py-1.5">
               <h3
                 className={cn(
-                  'text-sm font-semibold text-gray-900',
+                  'text-xs font-semibold text-gray-900',
                   group.alert && 'text-error-700',
                 )}
               >
@@ -254,7 +261,7 @@ export function QueueList({
                   }
                   className={cn(
                     columns,
-                    'cursor-pointer border-b border-gray-100 px-4 py-3 text-sm transition last:border-b-0 hover:bg-gray-25',
+                    'cursor-pointer border-b border-gray-100 px-4 py-2 text-xs transition last:border-b-0 hover:bg-gray-25',
                     (swap || takesPerson) &&
                       'bg-brand-25 outline-dashed outline-1 outline-brand-400',
                     selected.has(item.id) && 'bg-brand-25',
@@ -291,13 +298,13 @@ export function QueueList({
                     <img
                       src={item.itemImage}
                       alt={item.itemName}
-                      className="size-11 rounded-md border border-gray-200 object-cover"
+                      className="size-9 rounded-md border border-gray-200 object-cover"
                     />
                   ) : (
                     <SectorIcon
                       name={item.sector}
-                      size="lg"
-                      className="size-11"
+                      size="md"
+                      className="size-9"
                     />
                   )}
 
@@ -462,7 +469,7 @@ export function QueueList({
                       ações: é onde se solta o colaborador */}
                   {slot && (
                     <div
-                      className="sticky right-[126px] -my-3 -mr-2 flex items-center self-stretch bg-white py-3 pl-3 pr-2 shadow-[-8px_0_8px_-8px_rgba(16,24,40,0.12)]"
+                      className="sticky right-[126px] -my-2 -mr-2 flex items-center self-stretch bg-white py-2 pl-3 pr-2 shadow-[-8px_0_8px_-8px_rgba(16,24,40,0.12)]"
                       onClick={(event) => event.stopPropagation()}
                       onKeyDown={(event) => event.stopPropagation()}
                       role="presentation"
@@ -475,8 +482,10 @@ export function QueueList({
                       Play e o Agendar ficam sempre à vista (27/12/2026) */}
                   <div
                     className={cn(
-                      'sticky right-0 -my-3 -mr-4 flex flex-wrap content-center items-center justify-end gap-2 self-stretch bg-white py-3 pr-4',
-                      !slot &&
+                      actions &&
+                        'sticky right-0 -my-2 -mr-4 flex flex-wrap content-center items-center justify-end gap-1.5 self-stretch bg-white py-2 pr-4',
+                      actions &&
+                        !slot &&
                         'pl-3 shadow-[-8px_0_8px_-8px_rgba(16,24,40,0.12)]',
                     )}
                     onClick={(event) => event.stopPropagation()}
@@ -489,7 +498,7 @@ export function QueueList({
               )
             })}
             {!group.tasks.length && (
-              <p className="px-4 py-4 text-sm text-gray">Nada aqui.</p>
+              <p className="px-4 py-3 text-xs text-gray">Nada aqui.</p>
             )}
           </section>
         ))}

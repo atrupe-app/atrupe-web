@@ -28166,5 +28166,17 @@
   "85900138a7": {
     "es": "Solo aparece quien tiene usuario activo. Sin nadie marcado, solo gerentes y administradores ven el gestor.",
     "en": "Only people with an active user appear. With no one selected, only managers and administrators see the manager."
+  },
+  "a3e83737c7": {
+    "es": "{valor}: volver a los gestores",
+    "en": "{valor}: back to managers"
+  },
+  "9ae6f98b29": {
+    "es": "Por hacer ({open})",
+    "en": "To do ({open})"
+  },
+  "f6e6623e83": {
+    "es": "{hidden} tarea(s) fuera de su acceso",
+    "en": "{hidden} task(s) outside your access"
   }
 }

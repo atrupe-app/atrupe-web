@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 // A tela de um setor (GP-45, GP-46; 29/10/2026). O modelo é do gerenciador
 // (GP-43), e todos ficam na Fila do dia, a lista das tarefas por dia
 // (Maicol, 24/11/2026, como no legado; o Quadro saiu). No coletivo (arrastar
@@ -21,7 +23,6 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card, CardContent } from '@/components/ui/card'
 
 // Components
-import { Topbar } from '@/components/common/Topbar'
 import { PersonAvatar } from './PersonAvatar'
 import { QueueList, type QueueGroup, type QueueRow } from './QueueList'
 import { BatchPrintDialog } from './BatchPrintDialog'
@@ -72,6 +73,7 @@ import {
   IconX,
   IconCircleCheck,
   IconCalendarPlus,
+  IconArrowLeft,
 } from '@tabler/icons-react'
 import { Icon } from '@/components/ui/icon'
 
@@ -574,43 +576,44 @@ export function SectorScreen({ id }: { id: string }) {
     />
   )
 
+  // Sem o título em cima (Maicol, 27/12/2026): o nome do gerenciador abre a
+  // linha das abas e dos filtros e volta para a lista dos gerenciadores; o
+  // resto (setor, modo, intervalo) fica na dica do nome
   const manager = board?.manager
-  const topbar = (
-    <Topbar
-      title={manager?.name || 'Gerenciador'}
-      previousPage="/producao/gerenciador"
-      supportText={
-        manager
-          ? [
-              manager.sector,
-              timeModeObj[manager.timeMode]?.text,
-              !timeless && manager.intervalMinutes > 0
-                ? `${manager.intervalMinutes} min entre tarefas`
-                : null,
-              board && board.hidden > 0
-                ? `${board.hidden} tarefa(s) fora do seu acesso`
-                : null,
-            ]
-              .filter(Boolean)
-              .join(' · ')
-          : undefined
-      }
-    />
+  const managerInfo = manager
+    ? [
+        manager.sector,
+        timeModeObj[manager.timeMode]?.text,
+        !timeless && manager.intervalMinutes > 0
+          ? `${manager.intervalMinutes} min entre tarefas`
+          : null,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : undefined
+  const nameLink = (
+    <Link
+      href="/producao/gerenciador"
+      title={managerInfo}
+      aria-label={`${manager?.name || 'Gerenciador'}: voltar aos gerenciadores`}
+      className="flex max-w-[150px] shrink-0 items-center gap-1 text-sm font-semibold text-gray-900 hover:text-brand-700"
+    >
+      <Icon icon={IconArrowLeft} size="sm" className="shrink-0 text-gray" />
+      <span className="truncate">{manager?.name || 'Gerenciador'}</span>
+    </Link>
   )
 
   if (isLoading || !board)
     return (
-      <div className="space-y-5">
-        {topbar}
+      <div className="space-y-4">
+        {nameLink}
         <BoardSkeleton />
       </div>
     )
 
   return (
     <TooltipProvider>
-      <div className="space-y-5">
-        {topbar}
-
+      <div className="space-y-3">
         <ProductionFilters
           search={search}
           onSearch={setSearch}
@@ -624,49 +627,55 @@ export function SectorScreen({ id }: { id: string }) {
           onPeriod={setPeriod}
           // As abas da fila e os totais na mesma linha (24/11/2026)
           before={
-            timeless ? undefined : (
-              <Tabs
-                value={queueTab}
-                variant="pill"
-                onValueChange={(value) => {
-                  setQueueTab(value as QueueTab)
-                  setSelected(new Set())
-                }}
-              >
-                <TabsList>
-                  <TabsTrigger value="a-fazer">A fazer</TabsTrigger>
-                  <TabsTrigger value="concluidos">Concluídos</TabsTrigger>
-                </TabsList>
-              </Tabs>
+            timeless ? (
+              nameLink
+            ) : (
+              <>
+                {nameLink}
+                <Tabs
+                  value={queueTab}
+                  variant="pill"
+                  onValueChange={(value) => {
+                    setQueueTab(value as QueueTab)
+                    setSelected(new Set())
+                  }}
+                >
+                  <TabsList>
+                    <TabsTrigger value="a-fazer">
+                      A fazer ({totals.open})
+                    </TabsTrigger>
+                    <TabsTrigger value="concluidos">Concluídos</TabsTrigger>
+                  </TabsList>
+                </Tabs>
+              </>
             )
           }
           after={
-            <>
-              {!timeless && (
-                <p className="ml-auto flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-700">
-                  <span>
-                    <strong className="font-semibold text-gray-900">
-                      {totals.open}
-                    </strong>{' '}
-                    a fazer
+            !timeless && (
+              <p className="ml-auto flex shrink-0 gap-x-3 whitespace-nowrap text-xs text-gray-700">
+                {/* As horas previstas só onde cabem na linha */}
+                <span className="hidden xl:inline">
+                  <strong className="font-semibold text-gray-900">
+                    {duration(totals.minutes)}
+                  </strong>{' '}
+                  previstas
+                </span>
+                {totals.urgent > 0 && (
+                  <span className="text-error-700">
+                    <strong className="font-semibold">{totals.urgent}</strong>{' '}
+                    urgente(s)
                   </span>
-                  <span>
-                    <strong className="font-semibold text-gray-900">
-                      {duration(totals.minutes)}
-                    </strong>{' '}
-                    previstas
-                  </span>
-                  {totals.urgent > 0 && (
-                    <span className="text-error-700">
-                      <strong className="font-semibold">{totals.urgent}</strong>{' '}
-                      urgente(s)
-                    </span>
-                  )}
-                </p>
-              )}
-            </>
+                )}
+              </p>
+            )
           }
         />
+
+        {board.hidden > 0 && (
+          <p className="text-xs text-gray">
+            {board.hidden} tarefa(s) fora do seu acesso
+          </p>
+        )}
 
         <div className="space-y-3">
           {/* Colaboradores (GP-17), só no coletivo: a pessoa sai daqui e é
