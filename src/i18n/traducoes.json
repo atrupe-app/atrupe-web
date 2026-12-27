@@ -43,6 +43,10 @@
     "es": "Error al crear el grupo",
     "en": "Error creating the group"
   },
+  "2490853573": {
+    "es": "Ver toda la información de {itemName}",
+    "en": "View all the information for {itemName}"
+  },
   "2644044200": {
     "es": "Cada aceptación queda registrada: la del primer contrato y la de cada actualización.",
     "en": "Every acceptance is recorded: the first contract's and each update's."
