@@ -28178,5 +28178,9 @@
   "f6e6623e83": {
     "es": "{hidden} tarea(s) fuera de su acceso",
     "en": "{hidden} task(s) outside your access"
+  },
+  "a8603313e8": {
+    "es": "Abrir la imagen de {item}",
+    "en": "Open the image of {item}"
   }
 }

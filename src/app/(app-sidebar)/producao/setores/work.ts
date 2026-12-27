@@ -26,6 +26,8 @@ export type WorkItem = {
   client: string | null
   description: string | null
   item: string
+  // A imagem do item: a do orçamento ou a do produto (27/12/2026)
+  image?: string | null
   // Os complementos do item que este setor faz (20/12/2026)
   complements?: string[]
   measure: string

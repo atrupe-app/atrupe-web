@@ -277,12 +277,17 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                   : 'Nenhum trabalho concluído neste setor nos últimos 30 dias.'}
             </div>
           ) : (
-            <Table>
+            <Table
+              // Espaços menores entre as colunas: com a imagem, o Concluir
+              // saía da tela na janela estreita (27/12/2026)
+              className="[&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_td]:px-2 [&_td]:py-3 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4 [&_th]:px-2"
+            >
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[120px]">
+                  <TableHead className="w-[104px]">
                     {view === 'open' && byApproval ? 'Fechado em' : 'Entrega'}
                   </TableHead>
+                  <TableHead className="w-[48px]">Arte</TableHead>
                   <TableHead>Pedido</TableHead>
                   <TableHead>Item</TableHead>
                   <TableHead>Situação</TableHead>
@@ -334,6 +339,33 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                           {dayLabel(work.scheduledDate)}
                         </TableCell>
                       )}
+                      {/* A imagem do item, a mesma do orçamento; clicar abre
+                          em tamanho inteiro. Sem imagem, o ícone do setor */}
+                      <TableCell className="pr-0">
+                        {work.image ? (
+                          <a
+                            href={work.image}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`Abrir a imagem de ${work.item}`}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={work.image}
+                              alt={work.item}
+                              className="size-10 rounded-md border border-gray-200 object-cover"
+                            />
+                          </a>
+                        ) : (
+                          <SectorIcon
+                            name={work.sector.name}
+                            icon={work.sector.icon}
+                            sectorId={work.sector.id}
+                            size="md"
+                            className="size-10"
+                          />
+                        )}
+                      </TableCell>
                       <TableCell>
                         <Link
                           href={`/vendas/orcamentos/${work.quotationId}`}
@@ -364,7 +396,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                       <TableCell>
                         <WorkStatus work={work} view={view} />
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="whitespace-nowrap text-right">
                         {concluding.includes(work.id) ? (
                           <div
                             role="status"
