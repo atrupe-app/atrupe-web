@@ -28238,5 +28238,13 @@
   "fd66efddec": {
     "es": "Abrir el pedido",
     "en": "Open the order"
+  },
+  "345dfb4495": {
+    "es": "Ver toda la información de {item}",
+    "en": "View all the information for {item}"
+  },
+  "883025f72e": {
+    "es": "Ver toda la información",
+    "en": "View all the information"
   }
 }

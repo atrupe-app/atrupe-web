@@ -13,11 +13,12 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   IconArrowBackUp,
   IconArrowLeft,
+  IconAlertTriangle,
   IconArrowsExchange,
   IconChevronRight,
   IconCircleCheck,
   IconHistory,
-  IconRoute,
+  IconListDetails,
 } from '@tabler/icons-react'
 
 import { SectorIcon } from '@/components/common/SectorIcon'
@@ -42,6 +43,12 @@ import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SuccessMark } from '@/components/ui/sonner'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import {
   Table,
   TableBody,
@@ -77,8 +84,11 @@ const dayLabel = (iso: string) =>
 
 // A data em duas linhas (Maicol, 27/12/2026): o dia da semana em cima e o
 // dia e o mês embaixo, para a coluna ocupar menos largura
+// O dia por extenso, sem o "-feira" (Maicol, 27/12/2026): segunda, terça…
 const weekdayOf = (iso: string) =>
-  new Date(iso).toLocaleDateString('pt-BR', { weekday: 'short' })
+  new Date(iso)
+    .toLocaleDateString('pt-BR', { weekday: 'long' })
+    .replace('-feira', '')
 const dayMonthOf = (iso: string) =>
   new Date(iso).toLocaleDateString('pt-BR', {
     day: '2-digit',
@@ -289,7 +299,8 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
             <Table
               // Espaços menores entre as colunas: com a imagem, o Concluir
               // saía da tela na janela estreita (27/12/2026)
-              className="[&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_td]:px-2 [&_td]:py-3 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4 [&_th]:px-2"
+              // A fonte menor em toda a lista (Maicol, 27/12/2026)
+              className="[&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_td]:px-2 [&_td]:py-2 [&_td]:text-xs [&_th:first-child]:pl-4 [&_th:last-child]:pr-4 [&_th]:h-9 [&_th]:px-2 [&_th]:text-xs"
             >
               <TableHeader>
                 <TableRow>
@@ -317,10 +328,12 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                       'Entrega'
                     )}
                   </TableHead>
-                  <TableHead className="w-[48px]">Arte</TableHead>
+                  <TableHead className="w-[56px]">Imagem</TableHead>
                   <TableHead>Pedido</TableHead>
                   <TableHead>Item</TableHead>
-                  <TableHead>Situação</TableHead>
+                  <TableHead className="w-[64px] text-center">
+                    Situação
+                  </TableHead>
                   <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
@@ -368,7 +381,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                               'font-medium text-error-700',
                           )}
                         >
-                          <p className="text-xs">
+                          <p className="capitalize">
                             {weekdayOf(work.scheduledDate)}
                           </p>
                           <p>{dayMonthOf(work.scheduledDate)}</p>
@@ -403,30 +416,24 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                           na janela de detalhes */}
                       <TableCell className="w-full max-w-0">
                         <div className="flex items-center gap-1">
-                          <button
+                          <p className="line-clamp-2 min-w-0 text-gray-900">
+                            {work.item || '-'}
+                          </p>
+                          <Button
                             type="button"
+                            size="iconSm"
+                            variant="neutralGhost"
                             onClick={() => setDetail(work)}
-                            title="Ver a imagem e os detalhes"
-                            className="min-w-0 text-left"
+                            aria-label={`Ver todas as informações de ${work.item}`}
+                            title="Ver todas as informações"
                           >
-                            <p className="line-clamp-2 text-gray-900 hover:text-brand-700 hover:underline">
-                              {work.item || '-'}
-                            </p>
-                            <p className="truncate text-xs text-gray">
-                              {[
-                                work.measure,
-                                work.complements?.length
-                                  ? `+ ${work.complements.length} complemento(s)`
-                                  : '',
-                              ]
-                                .filter(Boolean)
-                                .join(' · ')}
-                            </p>
-                          </button>
-                          {work.flow.length > 1 && <FlowButton work={work} />}
+                            <Icon icon={IconListDetails} size="sm" />
+                          </Button>
                         </div>
                       </TableCell>
-                      <TableCell>
+                      <TableCell
+                        className={view === 'open' ? 'text-center' : ''}
+                      >
                         <WorkStatus work={work} view={view} />
                       </TableCell>
                       <TableCell className="whitespace-nowrap text-right">
@@ -442,15 +449,17 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                         {canAct &&
                           !concluding.includes(work.id) &&
                           (view === 'open' ? (
-                            <div className="flex justify-end gap-2">
+                            <div className="flex items-center justify-end gap-1">
                               <HistoryButton work={work} />
                               <Button
                                 type="button"
-                                size="sm"
-                                variant="neutralOutline"
+                                size="icon"
+                                variant="neutralGhost"
                                 onClick={() => setPending(work)}
+                                aria-label="Adicionar pendência"
+                                title="Adicionar pendência"
                               >
-                                Pendência
+                                <Icon icon={IconAlertTriangle} size="sm" />
                               </Button>
                               <Button
                                 type="button"
@@ -548,34 +557,32 @@ function WorkStatus({ work, view }: { work: WorkItem; view: View }) {
       </div>
     )
   }
-  if (work.status === 'PENDING') {
-    return (
-      <div className="flex flex-col items-start gap-0.5">
-        <Badge status variant="warningLight">
-          Pendência
-        </Badge>
-        {work.notes && (
-          <span
-            className="max-w-64 truncate text-xs text-gray"
-            title={work.notes}
-          >
-            {work.notes}
-          </span>
-        )}
-      </div>
-    )
-  }
-  if (work.status === 'IN_PROGRESS') {
-    return (
-      <Badge status variant="blueLight">
-        Em andamento
-      </Badge>
-    )
-  }
+  // Na lista a fazer, só a bolinha com a cor da situação; o nome (e a
+  // anotação da pendência) aparece ao passar o mouse (Maicol, 27/12/2026)
+  const state =
+    work.status === 'PENDING'
+      ? {
+          text: work.notes ? `Pendência: ${work.notes}` : 'Pendência',
+          dot: 'bg-warning-500',
+        }
+      : work.status === 'IN_PROGRESS'
+        ? { text: 'Em andamento', dot: 'bg-blue-500' }
+        : { text: 'Pode começar', dot: 'bg-blue-light-500' }
   return (
-    <Badge status variant="blueGreenLight">
-      Pode começar
-    </Badge>
+    <TooltipProvider delayDuration={100}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <span
+            role="img"
+            aria-label={state.text}
+            className="inline-flex size-6 items-center justify-center"
+          >
+            <span className={cn('size-3 rounded-full', state.dot)} />
+          </span>
+        </TooltipTrigger>
+        <TooltipContent className="max-w-64">{state.text}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   )
 }
 
@@ -841,29 +848,5 @@ function FlowSteps({ work }: { work: WorkItem }) {
         </div>
       ))}
     </div>
-  )
-}
-
-function FlowButton({ work }: { work: WorkItem }) {
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          size="iconSm"
-          variant="neutralGhost"
-          aria-label="Ver o fluxo do item"
-          title="Ver o fluxo do item"
-        >
-          <Icon icon={IconRoute} size="sm" />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="start" className="w-auto max-w-[560px] p-4">
-        <p className="mb-3 text-xs font-medium text-gray-600">
-          O fluxo de {work.item || 'este item'}
-        </p>
-        <FlowSteps work={work} />
-      </PopoverContent>
-    </Popover>
   )
 }
