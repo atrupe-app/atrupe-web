@@ -98,12 +98,12 @@ export type QueueGroup = {
 }
 
 const COLUMNS =
-  'grid grid-cols-[28px_48px_minmax(96px,0.8fr)_minmax(140px,1.6fr)_minmax(120px,1.2fr)_minmax(110px,1fr)_88px_minmax(110px,0.9fr)_minmax(150px,auto)] items-center gap-3'
+  'grid grid-cols-[28px_48px_minmax(96px,0.8fr)_minmax(130px,1.6fr)_minmax(110px,1.2fr)_minmax(90px,1fr)_88px_minmax(104px,0.9fr)_124px] items-center gap-2'
 
 // No coletivo, uma coluna reservada para quem está na tarefa (como no
 // legado, Maicol 25/11/2026)
 const COLUMNS_SLOT =
-  'grid grid-cols-[28px_48px_minmax(96px,0.8fr)_minmax(120px,1.6fr)_minmax(120px,1.2fr)_minmax(90px,1fr)_80px_minmax(100px,0.9fr)_minmax(124px,0.8fr)_minmax(110px,auto)] items-center gap-3'
+  'grid grid-cols-[28px_48px_minmax(84px,0.8fr)_minmax(110px,1.6fr)_minmax(100px,1.2fr)_minmax(80px,1fr)_72px_minmax(96px,0.9fr)_112px_110px] items-center gap-2'
 
 const NO_FORECASTS = new Map<string, Forecast>()
 const NO_SELECTION = new Set<string>()
@@ -156,7 +156,7 @@ export function QueueList({
 
   return (
     <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-      <div className={slot ? 'min-w-[1060px]' : 'min-w-[1020px]'}>
+      <div className={slot ? 'min-w-[940px]' : 'min-w-[914px]'}>
         <div
           className={cn(
             columns,
@@ -171,8 +171,14 @@ export function QueueList({
           <span>Quantidade</span>
           <span>Tempo</span>
           <span>Situação</span>
-          {slot && <span>Na tarefa</span>}
-          <span className="text-right">Ações</span>
+          {slot && (
+            <span className="sticky right-[126px] -mr-2 bg-gray-50 pl-3 pr-2">
+              Na tarefa
+            </span>
+          )}
+          <span className="sticky right-0 -mr-4 bg-gray-50 pr-4 text-right">
+            Ações
+          </span>
         </div>
 
         {groups.map((group) => (
@@ -452,8 +458,11 @@ export function QueueList({
                     )}
                   </div>
 
+                  {/* No coletivo, quem está na tarefa fica preso junto das
+                      ações: é onde se solta o colaborador */}
                   {slot && (
                     <div
+                      className="sticky right-[126px] -my-3 -mr-2 flex items-center self-stretch bg-white py-3 pl-3 pr-2 shadow-[-8px_0_8px_-8px_rgba(16,24,40,0.12)]"
                       onClick={(event) => event.stopPropagation()}
                       onKeyDown={(event) => event.stopPropagation()}
                       role="presentation"
@@ -462,8 +471,14 @@ export function QueueList({
                     </div>
                   )}
 
+                  {/* Presa à direita: em tela estreita a tabela rola, mas o
+                      Play e o Agendar ficam sempre à vista (27/12/2026) */}
                   <div
-                    className="flex flex-wrap items-center justify-end gap-2"
+                    className={cn(
+                      'sticky right-0 -my-3 -mr-4 flex flex-wrap content-center items-center justify-end gap-2 self-stretch bg-white py-3 pr-4',
+                      !slot &&
+                        'pl-3 shadow-[-8px_0_8px_-8px_rgba(16,24,40,0.12)]',
+                    )}
                     onClick={(event) => event.stopPropagation()}
                     onKeyDown={(event) => event.stopPropagation()}
                     role="presentation"
