@@ -235,6 +235,14 @@ export type ProductionTask = {
   // A imagem do item da venda: quem está na máquina reconhece o trabalho
   // pela arte antes de ler o nome (GP-39)
   itemImage: string | null
+  // As imagens de produção desta etapa, vindas do orçamento, e as das outras
+  // etapas do mesmo item, para abrir se precisar (28/12/2026)
+  stageImages?: { url: string; name: string }[]
+  otherStageImages?: {
+    stageName: string
+    sectorName: string
+    images: { url: string; name: string }[]
+  }[]
   stageName: string
   sector: string
   taskTypeId: string

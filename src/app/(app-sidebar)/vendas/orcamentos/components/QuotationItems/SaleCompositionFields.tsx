@@ -18,6 +18,7 @@ import { Input } from '@/components/ui/input'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { InfoHint } from '@/components/common/InfoHint'
 import { useSectorColor } from '@/hooks/useSectorColor'
+import { StageImagesField } from './StageImagesField'
 
 // Types
 import type { ItemComposition } from '../../[quotationId]/composicao/types'
@@ -94,7 +95,11 @@ export function SaleCompositionFields({
   const [lists, setLists] = useState(initial?.lists || [])
   const [optionals, setOptionals] = useState(initial?.optionals || [])
   const [notes, setNotes] = useState(initial?.notes || [])
-  const [showNotes, setShowNotes] = useState(!!initial?.notes?.length)
+  // As imagens de produção por etapa (28/12/2026)
+  const [images, setImages] = useState(initial?.images || [])
+  const [showNotes, setShowNotes] = useState(
+    !!initial?.notes?.length || !!initial?.images?.length,
+  )
   // O campo inteiro que recebeu decimal (IP-19): o aviso fica no campo
   const [fieldErrors, setFieldErrors] = useState<{ [fieldId: string]: string }>(
     {},
@@ -230,12 +235,13 @@ export function SaleCompositionFields({
             optionals,
             lists,
             notes: notes.filter((item) => item.text.trim()),
+            images,
             summary: summary(),
           }
         : undefined,
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [saleForm, extras, times, choices, optionals, lists, notes, usage])
+  }, [saleForm, extras, times, choices, optionals, lists, notes, images, usage])
 
   if (!saleForm) return null
 
@@ -514,8 +520,8 @@ export function SaleCompositionFields({
           onClick={() => setShowNotes((current) => !current)}
         >
           {showNotes
-            ? 'Ocultar observações para a produção'
-            : 'Observações para a produção'}
+            ? 'Ocultar observações e imagens para a produção'
+            : 'Observações e imagens para a produção'}
         </button>
         {showNotes && (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -544,6 +550,22 @@ export function SaleCompositionFields({
                         (item) => item.blockId !== stage.blockId,
                       ),
                       { blockId: stage.blockId, text: event.target.value },
+                    ])
+                  }
+                />
+                {/* As imagens do que este setor deve produzir */}
+                <StageImagesField
+                  blockId={stage.blockId}
+                  stageName={stage.name}
+                  images={images.filter(
+                    (item) => item.blockId === stage.blockId,
+                  )}
+                  onChange={(next) =>
+                    setImages((current) => [
+                      ...current.filter(
+                        (item) => item.blockId !== stage.blockId,
+                      ),
+                      ...next,
                     ])
                   }
                 />

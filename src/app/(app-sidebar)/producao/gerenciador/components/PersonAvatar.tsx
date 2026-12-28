@@ -55,13 +55,22 @@ export function PersonAvatar({
     <Avatar
       className={cn(
         'shrink-0',
-        size === 'sm' ? 'size-6 text-xs' : 'size-9 text-sm',
+        // 20% menores (Maicol, 28/12/2026): 20 px na linha da tarefa e 28 px
+        // na faixa dos colaboradores
+        size === 'sm' ? 'size-5' : 'size-7',
         className,
       )}
       title={name}
     >
       {imageUrl ? <AvatarImage src={imageUrl} alt={name} /> : null}
-      <AvatarFallback className={cn('font-semibold', personColor(name))}>
+      <AvatarFallback
+        className={cn(
+          'font-semibold',
+          // A letra acompanha a bolinha (o padrão do avatar é para 56 px)
+          size === 'sm' ? 'text-xs' : 'text-sm',
+          personColor(name),
+        )}
+      >
         {initialsOf(name)}
       </AvatarFallback>
     </Avatar>
