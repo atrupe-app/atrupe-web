@@ -116,10 +116,47 @@ jobs:
           NEXT_PUBLIC_DEMO_DATA: ${{ github.event_name == 'workflow_dispatch' && !inputs.demonstracao && 'off' || 'on' }}
           NEXT_PUBLIC_REVIEW_MARKS: ${{ github.event_name == 'workflow_dispatch' && !inputs.demonstracao && 'off' || 'on' }}
 
+      # O deploy de um build pronto envia também os arquivos de fora do
+      # .vercel/output que as funções usam: o filePathMap de cada
+      # .vc-config.json aponta para o node_modules e o .next, sem copiá-los.
+      # Sem eles, o publicar parava em "Please ensure project dependencies
+      # have been installed". Vão juntos no artefato, com o mesmo caminho.
+      - name: Juntar o build e os arquivos que as funções usam
+        run: |
+          node - <<'JS'
+          const fs = require('fs')
+          const path = require('path')
+          const arquivos = new Set()
+          const fora = []
+          const andar = (dir) => {
+            for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+              const p = path.join(dir, e.name)
+              if (e.isDirectory()) andar(p)
+              else if (e.name === '.vc-config.json') {
+                const config = JSON.parse(fs.readFileSync(p, 'utf8'))
+                for (const origem of Object.values(config.filePathMap || {})) {
+                  if (path.isAbsolute(origem) || origem.split(/[\\/]/).includes('..')) fora.push(origem)
+                  else arquivos.add(origem)
+                }
+              }
+            }
+          }
+          andar('.vercel/output')
+          if (fora.length) {
+            console.log(`::warning::${fora.length} arquivos fora do projeto ficaram de fora, ex.: ${fora[0]}`)
+          }
+          fs.writeFileSync('arquivos-das-funcoes.txt', [...arquivos].join('\n') + '\n')
+          console.log(`${arquivos.size} arquivos de fora do .vercel/output`)
+          JS
+          mkdir -p pacote-deploy
+          cp -rL --parents .vercel/output pacote-deploy/
+          xargs -a arquivos-das-funcoes.txt -d '\n' cp -L --parents -t pacote-deploy/
+          du -sh pacote-deploy
+
       - uses: actions/upload-artifact@v4
         with:
           name: homolog-build
-          path: .vercel/output
+          path: pacote-deploy
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
@@ -143,10 +180,12 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@63.1.0
 
+      # O .vercel/output e os arquivos que as funções usam, nos caminhos do
+      # projeto. Só são enviados à Vercel: nada deles roda aqui.
       - uses: actions/download-artifact@v4
         with:
           name: homolog-build
-          path: .vercel/output
+          path: .
 
       # O homolog não tem domínio próprio: é a URL estável da Vercel do autor
       # do token (app-web-atrupe-dev-admin-atrupes-projects.vercel.app), que
