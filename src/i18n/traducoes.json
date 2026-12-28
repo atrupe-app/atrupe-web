@@ -28326,5 +28326,85 @@
   "ffd8ed79c3": {
     "es": "{name}: {open} {valor}",
     "en": "{name}: {open} {valor}"
+  },
+  "6a8daf229a": {
+    "es": "Ampliar la imagen",
+    "en": "Enlarge the image"
+  },
+  "4cafb38b31": {
+    "es": "Ampliar la imagen de {itemName}",
+    "en": "Enlarge the image of {itemName}"
+  },
+  "7809b85768": {
+    "es": "Ampliar: {name}",
+    "en": "Enlarge: {name}"
+  },
+  "4eb0399108": {
+    "es": "Ampliar la imagen {name}",
+    "en": "Enlarge the image {name}"
+  },
+  "922eb05394": {
+    "es": "Ocultar las imágenes de otros sectores",
+    "en": "Hide images from other departments"
+  },
+  "a0a1285f78": {
+    "es": "Ver las imágenes de otros sectores ({valor})",
+    "en": "See images from other departments ({valor})"
+  },
+  "543709eb31": {
+    "es": "· {sectorName}",
+    "en": "· {sectorName}"
+  },
+  "7c140adfcd": {
+    "es": "Ampliar la imagen {name} de {stageName}",
+    "en": "Enlarge the image {name} of {stageName}"
+  },
+  "3b78682605": {
+    "es": "Ocultar observaciones e imágenes para la producción",
+    "en": "Hide notes and images for production"
+  },
+  "3834707fa8": {
+    "es": "Observaciones e imágenes para la producción",
+    "en": "Notes and images for production"
+  },
+  "2e5dd65ed6": {
+    "es": "Cada etapa admite hasta {MAX_PER_STAGE} imágenes.",
+    "en": "Each stage takes up to {MAX_PER_STAGE} images."
+  },
+  "d982dd0925": {
+    "es": "No fue posible enviar {name}.",
+    "en": "Could not upload {name}."
+  },
+  "8a7a8b0b99": {
+    "es": "Ampliar: {valor}",
+    "en": "Enlarge: {valor}"
+  },
+  "e0934e1589": {
+    "es": "Ampliar la imagen {valor} de {stageName}",
+    "en": "Enlarge the image {valor} of {stageName}"
+  },
+  "fcf4c9e9bc": {
+    "es": "Quitar la imagen {valor} de {stageName}",
+    "en": "Remove the image {valor} from {stageName}"
+  },
+  "2fd0358a3b": {
+    "es": "Imágenes para la producción de {stageName}",
+    "en": "Images for production of {stageName}"
+  },
+  "ff7c2f5ed8": {
+    "es": "Agregar imágenes",
+    "en": "Add images"
+  },
+  "dabd639bb8": {
+    "es": "Cerrar la imagen",
+    "en": "Close the image"
+  },
+  "e3eeb9a9c4": {
+    "es": "Imagen anterior",
+    "en": "Previous image"
+  },
+  "7ad7074f59": {
+    "es": "Imagen siguiente",
+    "en": "Next image"
   }
 }
