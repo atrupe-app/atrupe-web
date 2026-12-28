@@ -5,6 +5,11 @@ on:
     branches:
       - dev
 
+# O token só lê, a não ser no que cada job declara (28/12/2026). Vale também
+# para a fronteira, chamada daqui, que roda o código do commit.
+permissions:
+  contents: read
+
 jobs:
   e2e-tests:
     # O ubuntu-latest virou 26.04 (17/11/2026) e o Playwright do projeto não
