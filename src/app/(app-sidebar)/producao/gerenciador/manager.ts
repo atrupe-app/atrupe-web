@@ -228,6 +228,9 @@ export type ProductionTask = {
   // fábrica e na ficha
   code: string
   projectId: string
+  // O item da venda de onde a tarefa nasceu (a API manda): as etapas do
+  // mesmo item têm o mesmo
+  quotationItemId?: string | null
   itemName: string
   // A imagem do item da venda: quem está na máquina reconhece o trabalho
   // pela arte antes de ler o nome (GP-39)
@@ -247,6 +250,9 @@ export type ProductionTask = {
   machineSetupId?: string | null
   // A qualidade vendida (GP-48 item 22): a configuração da máquina
   machineQuality?: string | null
+  // A abreviatura da qualidade (o cadastro da configuração do bem): é o que
+  // a fila mostra, no lugar do nome inteiro
+  machineQualityShort?: string | null
   // A tarefa da base, quando esta é acabamento: é o que a regra de liberação
   // olha; e as tarefas de que esta depende de fato
   baseTaskId: string | null

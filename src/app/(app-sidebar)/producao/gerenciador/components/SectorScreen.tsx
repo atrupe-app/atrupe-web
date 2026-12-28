@@ -54,6 +54,7 @@ import {
   scheduleTask,
   lockTask,
   getManagerBoard,
+  addPendency,
 } from '@/actions/production-manager'
 
 // Hooks / Consts
@@ -61,6 +62,18 @@ import { usePermissions } from '@/hooks/usePermissions'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
 import { timeModeObj, PRODUCTION_MANAGE } from '@/consts/productionManager'
+
+import {
+  Dialog,
+  DialogBody,
+  DialogTitle,
+  DialogFooter,
+  DialogHeader,
+  DialogContent,
+  DialogDescription,
+} from '@/components/ui/dialog'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
 
 // Third-party
 import { toast } from 'sonner'
@@ -74,6 +87,7 @@ import {
   IconCircleCheck,
   IconCalendarPlus,
   IconArrowLeft,
+  IconAlertTriangle,
 } from '@tabler/icons-react'
 import { Icon } from '@/components/ui/icon'
 
@@ -93,6 +107,12 @@ export function SectorScreen({ id }: { id: string }) {
   const [search, setSearch] = useState('')
   const [person, setPerson] = useState('todos')
   const [machine, setMachine] = useState('todas')
+  // O separador por tipo de tarefa, como no legado (Maicol, 27/12/2026)
+  const [typeId, setTypeId] = useState('todos')
+  // A pendência apontada pela linha
+  const [pendencyOf, setPendencyOf] = useState<TaskView | null>(null)
+  const [pendencyText, setPendencyText] = useState('')
+  const [savingPendency, setSavingPendency] = useState(false)
   const [period, setPeriod] = useState<Period>('todas')
   // Quem está sendo arrastado e de qual tarefa saiu (sem from: da caixa)
   const [dragging, setDragging] = useState<{
@@ -141,12 +161,43 @@ export function SectorScreen({ id }: { id: string }) {
   const tasks = useMemo(
     () =>
       urgentFirst(
-        (board?.tasks || []).filter((item) => taskMatches(item, filter)),
+        (board?.tasks || []).filter(
+          (item) =>
+            (typeId === 'todos' || item.taskTypeId === typeId) &&
+            taskMatches(item, filter),
+        ),
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [board, search, person, period, machine],
+    [board, search, person, period, machine, typeId],
   )
   const people = board?.collaborators || []
+  // Os tipos de tarefa com trabalho em aberto neste gerenciador, com a
+  // quantidade de cada um
+  const { taskTypes, openCount } = useMemo(() => {
+    const open = (board?.tasks || []).filter((item) =>
+      OPEN.includes(item.status),
+    )
+    const byType = new Map<
+      string,
+      { id: string; name: string; count: number }
+    >()
+    for (const item of open) {
+      const current = byType.get(item.taskTypeId)
+      if (current) current.count += 1
+      else
+        byType.set(item.taskTypeId, {
+          id: item.taskTypeId,
+          name: item.taskType.name || item.stageName,
+          count: 1,
+        })
+    }
+    return {
+      taskTypes: Array.from(byType.values()).sort((a, b) =>
+        a.name.localeCompare(b.name),
+      ),
+      openCount: open.length,
+    }
+  }, [board])
   // Na caixa ficam os livres; quem trabalha numa tarefa daqui está na linha
   const free = people.filter(
     (worker) =>
@@ -232,6 +283,41 @@ export function SectorScreen({ id }: { id: string }) {
     await refresh()
   }
 
+  const savePendency = async () => {
+    if (!pendencyOf || !pendencyText.trim()) return
+    setSavingPendency(true)
+    const res = await addPendency({
+      id: pendencyOf.id,
+      text: pendencyText.trim(),
+    })
+    setSavingPendency(false)
+    if (!res.success) return toast.error(res.message)
+    toast.success(res.message)
+    setPendencyOf(null)
+    setPendencyText('')
+    await refresh()
+  }
+
+  // O ícone da pendência na linha, o mesmo de Produção › Setores: aponta o
+  // problema sem abrir a janela da tarefa
+  const pendencyButton = (item: TaskView) =>
+    OPEN.includes(item.status) &&
+    item.status !== 'PENDING' && (
+      <Button
+        type="button"
+        size="iconSm"
+        variant="neutralGhost"
+        aria-label="Adicionar pendência"
+        title="Adicionar pendência"
+        onClick={() => {
+          setPendencyText('')
+          setPendencyOf(item)
+        }}
+      >
+        <Icon icon={IconAlertTriangle} size="sm" />
+      </Button>
+    )
+
   // O cadeado na agenda (24/11/2026)
   const toggleLock = async (item: TaskView) => {
     const res = await lockTask(item.id, !item.locked)
@@ -262,6 +348,7 @@ export function SectorScreen({ id }: { id: string }) {
     if (timeless)
       return (
         <>
+          {pendencyButton(item)}
           {item.status === 'PENDING' ? (
             <Button
               size="sm"
@@ -293,6 +380,7 @@ export function SectorScreen({ id }: { id: string }) {
     // está nele trabalha; soltar a pessoa liga, tirar pausa. Sem Play nem Pausa
     return (
       <>
+        {pendencyButton(item)}
         {!collective && canStart && (
           <Button
             size="sm"
@@ -596,7 +684,7 @@ export function SectorScreen({ id }: { id: string }) {
       href="/producao/gerenciador"
       title={managerInfo}
       aria-label={`${manager?.name || 'Gerenciador'}: voltar aos gerenciadores`}
-      className="flex max-w-[180px] shrink-0 items-center gap-1 text-md font-semibold text-gray-900 hover:text-brand-700"
+      className="flex max-w-[180px] shrink-0 items-center gap-1 text-lg font-semibold text-gray-900 hover:text-brand-700"
     >
       <Icon icon={IconArrowLeft} size="sm" className="shrink-0 text-gray" />
       <span className="truncate">{manager?.name || 'Gerenciador'}</span>
@@ -652,7 +740,7 @@ export function SectorScreen({ id }: { id: string }) {
           }
           after={
             !timeless && (
-              <p className="ml-auto flex shrink-0 gap-x-3 whitespace-nowrap text-xs text-gray-700">
+              <p className="flex shrink-0 gap-x-3 whitespace-nowrap text-xs text-gray-700">
                 {/* As horas previstas só onde cabem na linha */}
                 <span className="hidden xl:inline">
                   <strong className="font-semibold text-gray-900">
@@ -670,6 +758,43 @@ export function SectorScreen({ id }: { id: string }) {
             )
           }
         />
+
+        {/* Os tipos de tarefa como caixas, como no legado: separa os
+            trabalhos por equipamento num clique. Só aparece com mais de um
+            tipo na fila */}
+        {taskTypes.length > 1 && (
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: 'todos', name: 'Todos', count: openCount },
+              ...taskTypes,
+            ].map((type) => (
+              <button
+                key={type.id}
+                type="button"
+                aria-pressed={typeId === type.id}
+                onClick={() => setTypeId(type.id)}
+                className={cn(
+                  'flex items-center gap-2 rounded-lg border bg-white px-3 py-1.5 text-xs font-medium transition',
+                  typeId === type.id
+                    ? 'border-brand-500 text-brand-700 shadow-sm'
+                    : 'border-gray-200 text-gray-800 hover:border-brand-300',
+                )}
+              >
+                {type.name}
+                <span
+                  className={cn(
+                    'rounded-full px-1.5 tabular-nums',
+                    typeId === type.id
+                      ? 'bg-brand-50 text-brand-700'
+                      : 'bg-gray-100 text-gray-700',
+                  )}
+                >
+                  {type.count}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
 
         {board.hidden > 0 && (
           <p className="text-xs text-gray">
@@ -829,6 +954,52 @@ export function SectorScreen({ id }: { id: string }) {
           </div>
         </div>
       </div>
+
+      <Dialog
+        open={!!pendencyOf}
+        onOpenChange={(open) => !open && setPendencyOf(null)}
+      >
+        <DialogContent className="sm:max-w-[480px]">
+          <DialogHeader>
+            <DialogTitle>Adicionar pendência</DialogTitle>
+            <DialogDescription>
+              {pendencyOf
+                ? `O.S. ${pendencyOf.project.number} · ${pendencyOf.project.client} · ${pendencyOf.itemName}`
+                : ''}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogBody className="space-y-2">
+            <Label htmlFor="queue-pendency">Descrição da pendência</Label>
+            <Textarea
+              id="queue-pendency"
+              value={pendencyText}
+              onChange={(event) => setPendencyText(event.target.value)}
+              placeholder="O que está impedindo o trabalho"
+            />
+            <p className="text-xs text-gray">
+              A tarefa fica marcada com pendência e o relógio de quem está nela
+              para, até alguém clicar em Continuar.
+            </p>
+          </DialogBody>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="neutralOutline"
+              onClick={() => setPendencyOf(null)}
+            >
+              Cancelar
+            </Button>
+            <Button
+              type="button"
+              isLoading={savingPendency}
+              disabled={!pendencyText.trim()}
+              onClick={savePendency}
+            >
+              Registrar pendência
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <TaskDetailDialog
         task={task}

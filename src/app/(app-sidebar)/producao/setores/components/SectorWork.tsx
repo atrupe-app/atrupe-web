@@ -239,12 +239,12 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
     <div className="space-y-3">
       {/* Sem o título em cima (Maicol, 27/12/2026): o nome do gerenciador,
           menor, abre a linha das abas e volta para a lista dos setores */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 [--campo-h:2rem] [--campo-texto:0.875rem] lg:flex-nowrap">
         <Link
           href="/producao/setores"
           title="Os trabalhos deste setor. Concluir aqui conclui o ícone do setor na Agenda de entrega."
           aria-label={`${title}: voltar aos setores`}
-          className="flex max-w-[190px] shrink-0 items-center gap-1 text-md font-semibold text-gray-900 hover:text-brand-700"
+          className="flex max-w-[190px] shrink-0 items-center gap-1 text-lg font-semibold text-gray-900 hover:text-brand-700"
         >
           <Icon icon={IconArrowLeft} size="sm" className="shrink-0 text-gray" />
           <span className="truncate">{title}</span>
@@ -266,7 +266,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Buscar por..."
             aria-label="Buscar nos trabalhos deste setor"
-            className="h-10 min-w-[110px] max-w-[220px] flex-1"
+            className="min-w-[110px] max-w-[220px] flex-1"
           />
         </div>
       </div>
@@ -300,7 +300,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
               // Espaços menores entre as colunas: com a imagem, o Concluir
               // saía da tela na janela estreita (27/12/2026)
               // A fonte menor em toda a lista (Maicol, 27/12/2026)
-              className="[&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_td]:px-2 [&_td]:py-2 [&_td]:text-xs [&_th:first-child]:pl-4 [&_th:last-child]:pr-4 [&_th]:h-9 [&_th]:px-2 [&_th]:text-xs"
+              className="type-queue-rows [&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_td]:px-2 [&_td]:py-2 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4 [&_th]:h-9 [&_th]:px-2 [&_th]:text-xs"
             >
               <TableHeader>
                 <TableRow>
@@ -364,7 +364,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                           </p>
                           <p
                             className={cn(
-                              'text-xs text-gray',
+                              'type-queue-row text-gray',
                               isLate(work.scheduledDate) &&
                                 'font-medium text-error-700',
                             )}
@@ -397,7 +397,10 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                           aria-label={`Ver os detalhes de ${work.item}`}
                           className="block rounded-md"
                         >
-                          <WorkImage work={work} className="size-10" />
+                          <WorkImage
+                            work={work}
+                            className="aspect-[4/3] w-12"
+                          />
                         </button>
                       </TableCell>
                       <TableCell>
@@ -410,7 +413,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                         {/* O cliente numa linha só: em duas, a coluna do pedido
                             pesava mais que a do item (27/12/2026) */}
                         <p
-                          className="max-w-[120px] truncate text-xs text-gray"
+                          className="max-w-[120px] truncate type-queue-row text-gray"
                           title={work.client || work.description || ''}
                         >
                           {work.client || work.description || '-'}
@@ -691,7 +694,7 @@ function WorkImage({
       icon={work.sector.icon}
       sectorId={work.sector.id}
       size="md"
-      className={className}
+      className="size-9"
     />
   )
 }

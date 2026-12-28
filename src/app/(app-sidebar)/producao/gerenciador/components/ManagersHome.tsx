@@ -18,7 +18,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card, CardContent } from '@/components/ui/card'
 
 // Components
-import { Topbar } from '@/components/common/Topbar'
+import { ReleaseNotesBell } from '@/components/common/ReleaseNotes/ReleaseNotesBell'
 import { ManagerStrip } from '@/components/common/ManagerStrip'
 import { TaskDetailDialog } from './TaskDetailDialog'
 import { AgendaView, VehiclesView, ProductionFilters } from './GeneralViews'
@@ -124,18 +124,16 @@ export function ManagersHome() {
   return (
     <TooltipProvider>
       <div className="space-y-5">
-        <Topbar
-          title="Gerenciador de produção"
-          supportText={
-            viewer.manager
-              ? withTime
-                ? 'Cada setor tem a sua tela. Abaixo, a agenda e os veículos de todos.'
-                : 'Cada setor tem a sua tela: a fila do que é dele, na ordem da entrega.'
-              : viewer.name
-                ? `Olá, ${viewer.name}: os setores em que você trabalha`
-                : 'Seu usuário não está ligado a um colaborador da produção'
-          }
-        />
+        {/* Sem o título em cima, como em todas as telas do gerenciador
+            (Maicol, 27/12/2026): a faixa sobe e sobra espaço para a agenda */}
+        <h1 className="sr-only">Gerenciador de produção</h1>
+        {!viewer.manager && (
+          <p className="text-xs text-gray">
+            {viewer.name
+              ? `Olá, ${viewer.name}: os setores em que você trabalha`
+              : 'Seu usuário não está ligado a um colaborador da produção'}
+          </p>
+        )}
 
         {/* Um cartão por setor, com o que está aberto nele */}
         {loadingSummary ? (
@@ -146,19 +144,22 @@ export function ManagersHome() {
           </div>
         ) : summary.length ? (
           // A mesma faixa de Produção › Setores (26/12/2026)
-          <ManagerStrip
-            items={summary.map((manager) => ({
-              id: manager.id,
-              href: `/producao/gerenciador/${manager.id}`,
-              name: manager.name,
-              sector: manager.sector,
-              open: manager.open,
-              alerts: manager.alerts,
-              hint: withTime
-                ? (timeModeObj[manager.timeMode]?.text ?? manager.timeMode)
-                : undefined,
-            }))}
-          />
+          <div className="flex items-start gap-3">
+            <ManagerStrip
+              items={summary.map((manager) => ({
+                id: manager.id,
+                href: `/producao/gerenciador/${manager.id}`,
+                name: manager.name,
+                sector: manager.sector,
+                open: manager.open,
+                alerts: manager.alerts,
+                hint: withTime
+                  ? (timeModeObj[manager.timeMode]?.text ?? manager.timeMode)
+                  : undefined,
+              }))}
+            />
+            <ReleaseNotesBell />
+          </div>
         ) : (
           <Card>
             <CardContent className="p-6 text-sm text-gray">

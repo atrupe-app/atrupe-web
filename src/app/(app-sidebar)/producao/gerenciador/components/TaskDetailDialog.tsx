@@ -37,6 +37,7 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { TaskLotUse } from './TaskLotUse'
 import { TaskSlots } from './TaskSlots'
+import { TaskOrderInfo, TaskOrderOthers } from './TaskOrderInfo'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
 import { Button } from '@/components/ui/button'
@@ -424,7 +425,7 @@ export function TaskDetailDialog({
               <img
                 src={task.itemImage}
                 alt={task.itemName}
-                className="size-14 shrink-0 rounded-lg border border-gray-200 object-cover"
+                className="aspect-[4/3] w-[72px] shrink-0 rounded-lg border border-gray-200 object-cover"
               />
             )}
           </div>
@@ -455,6 +456,9 @@ export function TaskDetailDialog({
               {task.fields.length ? ` · ${task.fields.join(' · ')}` : ''}
             </span>
           </div>
+
+          {/* Todas as informações deste item */}
+          <TaskOrderInfo key={task.id} task={task} />
 
           {task.alert && (
             <p className="flex items-start gap-2 rounded-lg bg-error-50 px-4 py-2 text-sm text-error-700">
@@ -1645,6 +1649,8 @@ export function TaskDetailDialog({
               </div>
             )}
           </PermissionGate>
+          {/* No fim, os outros itens da mesma ordem de serviço */}
+          <TaskOrderOthers key={`others-${task.id}`} task={task} />
         </DialogBody>
         <DialogFooter className="flex-wrap justify-between gap-3">
           <p className="text-sm text-gray">

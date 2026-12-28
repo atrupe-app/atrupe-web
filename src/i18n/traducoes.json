@@ -28250,5 +28250,81 @@
   "883025f72e": {
     "es": "Ver toda la información",
     "en": "View all the information"
+  },
+  "22a908698d": {
+    "es": "Hola, {name}: los sectores en los que trabajas",
+    "en": "Hello, {name}: the departments you work in"
+  },
+  "8937567fdc": {
+    "es": "Tu usuario no está vinculado a un colaborador de producción",
+    "en": "Your user is not linked to a production employee"
+  },
+  "e134b8f8af": {
+    "es": "Mostrando la fecha de aprobación. Haz clic para ver la entrega.",
+    "en": "Showing the approval date. Click to see the delivery date."
+  },
+  "407baa2191": {
+    "es": "Mostrando la fecha de entrega. Haz clic para ver la aprobación.",
+    "en": "Showing the delivery date. Click to see the approval date."
+  },
+  "4c138483b1": {
+    "es": "O.S. y cliente",
+    "en": "Work order and customer"
+  },
+  "f1951b6cca": {
+    "es": "Etapa y máquina",
+    "en": "Stage and machine"
+  },
+  "05a5d55792": {
+    "es": "({breakExcess})",
+    "en": "({breakExcess})"
+  },
+  "8b130cd5bb": {
+    "es": "({dayExcess})",
+    "en": "({dayExcess})"
+  },
+  "a341d6d85d": {
+    "es": "Pasa {valor} del horario del descanso",
+    "en": "Runs {valor} into the break"
+  },
+  "2b96f2f5ce": {
+    "es": "Termina {valor} después de la jornada",
+    "en": "Ends {valor} after working hours"
+  },
+  "feed2e0c97": {
+    "es": "O.S. {number} · {client} · {itemName}",
+    "en": "W.O. {number} · {client} · {itemName}"
+  },
+  "1d2e12b8ad": {
+    "es": "Qué está impidiendo el trabajo",
+    "en": "What is blocking the job"
+  },
+  "9a37b76a6f": {
+    "es": "La tarea queda marcada con pendiente y el reloj de quien está en ella se detiene, hasta que alguien haga clic en Continuar.",
+    "en": "The task is flagged as having an issue and the clock of whoever is on it stops, until someone clicks Continue."
+  },
+  "080f1c6678": {
+    "es": "Otros ítems de la O.S. {number}",
+    "en": "Other items in W.O. {number}"
+  },
+  "3eb5574a2a": {
+    "es": "No se pudieron cargar los ítems de esta orden de servicio. Cierra y abre de nuevo para intentarlo otra vez.",
+    "en": "Could not load the items of this work order. Close and open again to retry."
+  },
+  "e8486f5673": {
+    "es": "Esta orden de servicio no tiene otros ítems en producción.",
+    "en": "This work order has no other items in production."
+  },
+  "f473a4dfe2": {
+    "es": "1 etapa fuera de tu acceso.",
+    "en": "1 stage outside your access."
+  },
+  "008c594010": {
+    "es": "{hidden} etapas fuera de tu acceso.",
+    "en": "{hidden} stages outside your access."
+  },
+  "ffd8ed79c3": {
+    "es": "{name}: {open} {valor}",
+    "en": "{name}: {open} {valor}"
   }
 }

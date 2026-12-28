@@ -3,7 +3,7 @@
 // React
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 
 // UI
@@ -93,12 +93,23 @@ export function SidebarComponent(props: Props) {
   const { data: currentSession } = useSession()
   const session = currentSession || props.session
 
-  const [collapsed, setCollapsed] = useState(defaultCollapsed)
+  const pathname = usePathname()
+  // Nas telas do gerenciador de produção (a inicial e a de cada setor), o menu encolhe sozinho para a
+  // lista ganhar tela (Maicol, 27/12/2026): é o padrão sempre que a pessoa
+  // entra no gerenciador; ela expande quando quiser e, ao sair, o menu volta
+  // para como ela deixou
+  const inManager = /^\/producao\/(setores|gerenciador)(\/|$)/.test(
+    pathname || '',
+  )
+  const preferred = useRef(defaultCollapsed)
+  const [collapsed, setCollapsed] = useState(defaultCollapsed || inManager)
+  useEffect(() => {
+    setCollapsed(inManager ? true : preferred.current)
+  }, [inManager])
   const [secondaryNav] = useState<SecondaryNavigationType | undefined>(
     secondaryNavigation,
   )
 
-  const pathname = usePathname()
   // Item ativo marcado no clique, antes de a página nova chegar
   const { currentPath, markPending } = usePendingPath()
 
@@ -232,6 +243,10 @@ export function SidebarComponent(props: Props) {
     setCollapsed((prev) => !prev)
 
     const sidebarCollapsed = !collapsed
+
+    // Dentro do gerenciador a troca vale só para aquela tela
+    if (inManager) return
+    preferred.current = sidebarCollapsed
 
     setCookie('sidebarCollapsed', JSON.stringify(sidebarCollapsed), {
       path: '/',
