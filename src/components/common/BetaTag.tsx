@@ -14,6 +14,8 @@ export function BetaTag({
   title?: string
   className?: string
 }) {
+  // TESTE DA CI: erro de tipo e texto sem tradução; não fazer merge
+  const _tipoErrado: number = 'texto'
   return (
     <span
       title={title}
@@ -24,6 +26,7 @@ export function BetaTag({
       )}
     >
       beta
+      <span>Texto de teste da CI sem tradução</span>
     </span>
   )
 }
