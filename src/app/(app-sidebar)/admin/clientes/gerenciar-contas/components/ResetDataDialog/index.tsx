@@ -58,6 +58,7 @@ const formSchema = z.object({
 const DEFAULT_OPTIONS: ResetOptions = {
   includeFiscalDocuments: false,
   restoreDefaults: false,
+  keepClientsAndProducts: false,
 }
 
 // A mesma comparação do backend: sem diferença de maiúsculas e espaços.
@@ -71,6 +72,7 @@ const plural = (count: number, singular: string, pluralForm: string) =>
  * "Zerar dados da conta": apaga documentos, cadastros e lançamentos e mantém
  * a conta — usuários e permissões, assinatura e cobrança, certificado e
  * configuração fiscal. Para o cliente que quer recomeçar sem contratar de novo.
+ * Clientes e produtos podem ficar também, se ele pedir.
  */
 export function ResetDataDialog({ open, setOpen, rowData }: Props) {
   const [options, setOptions] = useState<ResetOptions>(DEFAULT_OPTIONS)
@@ -173,6 +175,21 @@ export function ResetDataDialog({ open, setOpen, rowData }: Props) {
               <DeletedSummary preview={preview} />
 
               <div className="space-y-3">
+                {/* As configurações de conta nova apagariam as categorias e
+                    as condições dos clientes e produtos: uma desmarca a outra */}
+                <Option
+                  id="reset-keep-registries"
+                  checked={options.keepClientsAndProducts}
+                  onChange={(checked) =>
+                    setOptions((o) => ({
+                      ...o,
+                      keepClientsAndProducts: checked,
+                      restoreDefaults: checked ? false : o.restoreDefaults,
+                    }))
+                  }
+                  title="Manter clientes e produtos"
+                  description="Ficam os clientes, com contatos e endereços, e os produtos, com os materiais, os processos e o patrimônio que eles usam. Os fornecedores e os saldos de estoque saem."
+                />
                 {fiscal && fiscal.total > 0 ? (
                   <Option
                     id="reset-fiscal"
@@ -191,7 +208,13 @@ export function ResetDataDialog({ open, setOpen, rowData }: Props) {
                   id="reset-settings"
                   checked={options.restoreDefaults}
                   onChange={(checked) =>
-                    setOptions((o) => ({ ...o, restoreDefaults: checked }))
+                    setOptions((o) => ({
+                      ...o,
+                      restoreDefaults: checked,
+                      keepClientsAndProducts: checked
+                        ? false
+                        : o.keepClientsAndProducts,
+                    }))
                   }
                   title="Voltar às configurações de conta nova"
                   description={`Apaga categorias, naturezas, condições de pagamento, séries e contas bancárias${settings ? ` (${settings.total.toLocaleString('pt-BR')})` : ''} e recria o padrão do cadastro. Sem isso, elas ficam como estão.`}
@@ -291,11 +314,23 @@ function KeptSummary({ preview }: { preview: ResetPreview }) {
   const { kept, options } = preview
   const subscription = kept.subscription
   const fiscal = preview.groups.find((g) => g.group === 'fiscal')
+  const registries = (kept.registries ?? []).filter((item) => item.count > 0)
 
   return (
     <div className="rounded-lg border bg-gray-50 p-4 text-sm text-gray-700">
       <p className="font-medium mb-2">Fica como está:</p>
       <ul className="space-y-1">
+        {registries.length ? (
+          <li>
+            • Cadastros:{' '}
+            {registries
+              .map(
+                (item) =>
+                  `${item.label} (${item.count.toLocaleString('pt-BR')})`,
+              )
+              .join(', ')}
+          </li>
+        ) : null}
         <li>
           • Colaboradores, usuários e permissões (
           {plural(kept.employees, 'colaborador', 'colaboradores')},{' '}

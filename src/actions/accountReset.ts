@@ -22,6 +22,7 @@ export async function fetchResetPreview(
       params: {
         includeFiscalDocuments: String(options.includeFiscalDocuments),
         restoreDefaults: String(options.restoreDefaults),
+        keepClientsAndProducts: String(options.keepClientsAndProducts),
       },
     }),
   )

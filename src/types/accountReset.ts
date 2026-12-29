@@ -3,6 +3,8 @@
 export interface ResetOptions {
   includeFiscalDocuments: boolean
   restoreDefaults: boolean
+  /** Não combina com `restoreDefaults`: a API recusa as duas juntas. */
+  keepClientsAndProducts: boolean
 }
 
 export interface ResetPreviewGroup {
@@ -27,6 +29,8 @@ export interface ResetPreview {
   groups: ResetPreviewGroup[]
   totalToDelete: number
   kept: {
+    /** Clientes, produtos e o que eles usam; vazio quando eles saem. */
+    registries?: { label: string; count: number }[]
     users: number
     employees: number
     digitalCertificates: number

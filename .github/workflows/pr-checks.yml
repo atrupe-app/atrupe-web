@@ -7,11 +7,18 @@ name: Checagens do PR
 #
 # Nenhum job daqui recebe segredo: o código do PR roda com o token só de
 # leitura.
+#
+# O PR em rascunho também roda tudo: é por ele que as sessões validam desde
+# 29/12/2026, sem ocupar o computador. O beta e o main entram na lista para a
+# correção que vai direto para lá; vale a partir do dia em que a branch tiver
+# este arquivo.
 
 on:
   pull_request:
     branches:
       - dev
+      - beta
+      - main
 
 permissions:
   contents: read
