@@ -194,17 +194,25 @@ const PERMISSION_FEATURES: Record<string, string[]> = {
 const ADMIN_OPTIONAL_PERMISSIONS = ['financial.receivable', 'financial.payable']
 
 /**
- * As demais ações no cargo de administrador: vêm junto com "Visualiza" e não
- * se desmarcam, porque ele passa em todas (Maicol, 29/12/2026). Só mostra; o
- * que se grava é o "Visualiza".
+ * Edita, Cria e Exclui no cargo de administrador: ele passa em todas, então
+ * as quatro ações andam juntas, e marcar ou desmarcar uma vale para a linha
+ * (Maicol, 29/12/2026). O que se grava é só o "Visualiza".
  */
-function AdminGranted({ name, granted }: { name: string; granted: boolean }) {
+function AdminAction({
+  name,
+  checked,
+  onChange,
+}: {
+  name: string
+  checked: boolean
+  onChange: (checked: boolean) => void
+}) {
   return (
     <CheckboxBasic
       name={name}
       className="flex-none mx-auto"
-      checked={granted}
-      disabled
+      checked={checked}
+      onCheckedChange={onChange}
     />
   )
 }
@@ -517,9 +525,17 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
                                 </TableCell>
                                 <TableCell className="text-center">
                                   {isAdminRole ? (
-                                    <AdminGranted
+                                    <AdminAction
+                                      onChange={(checked) =>
+                                        handleCheckAllColumnInSection(
+                                          section.key,
+                                          filteredItems,
+                                          'view',
+                                          checked,
+                                        )
+                                      }
                                       name={`check-edit-${section.key}`}
-                                      granted={filteredItems.every((item) =>
+                                      checked={filteredItems.every((item) =>
                                         form.watch(
                                           `${section.key}:${item.key}.view` as FieldPath<FormType>,
                                         ),
@@ -550,9 +566,17 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
                                 </TableCell>
                                 <TableCell className="text-center">
                                   {isAdminRole ? (
-                                    <AdminGranted
+                                    <AdminAction
+                                      onChange={(checked) =>
+                                        handleCheckAllColumnInSection(
+                                          section.key,
+                                          filteredItems,
+                                          'view',
+                                          checked,
+                                        )
+                                      }
                                       name={`check-create-${section.key}`}
-                                      granted={filteredItems.every((item) =>
+                                      checked={filteredItems.every((item) =>
                                         form.watch(
                                           `${section.key}:${item.key}.view` as FieldPath<FormType>,
                                         ),
@@ -583,9 +607,17 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
                                 </TableCell>
                                 <TableCell className="text-center">
                                   {isAdminRole ? (
-                                    <AdminGranted
+                                    <AdminAction
+                                      onChange={(checked) =>
+                                        handleCheckAllColumnInSection(
+                                          section.key,
+                                          filteredItems,
+                                          'view',
+                                          checked,
+                                        )
+                                      }
                                       name={`check-delete-${section.key}`}
-                                      granted={filteredItems.every((item) =>
+                                      checked={filteredItems.every((item) =>
                                         form.watch(
                                           `${section.key}:${item.key}.view` as FieldPath<FormType>,
                                         ),
@@ -668,9 +700,15 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
                                   </TableCell>
                                   <TableCell className="text-center">
                                     {isAdminRole ? (
-                                      <AdminGranted
+                                      <AdminAction
+                                        onChange={(checked) =>
+                                          form.setValue(
+                                            `${baseKey}.view`,
+                                            checked,
+                                          )
+                                        }
                                         name={`${baseKey}.edit`}
-                                        granted={
+                                        checked={
                                           !!form.watch(`${baseKey}.view`)
                                         }
                                       />
@@ -691,9 +729,15 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
                                   </TableCell>
                                   <TableCell className="text-center">
                                     {isAdminRole ? (
-                                      <AdminGranted
+                                      <AdminAction
+                                        onChange={(checked) =>
+                                          form.setValue(
+                                            `${baseKey}.view`,
+                                            checked,
+                                          )
+                                        }
                                         name={`${baseKey}.create`}
-                                        granted={
+                                        checked={
                                           !!form.watch(`${baseKey}.view`)
                                         }
                                       />
@@ -718,9 +762,15 @@ export function UserPermissionsDialog({ open, setOpen, rowData }: Props) {
                                   </TableCell>
                                   <TableCell className="text-center">
                                     {isAdminRole ? (
-                                      <AdminGranted
+                                      <AdminAction
+                                        onChange={(checked) =>
+                                          form.setValue(
+                                            `${baseKey}.view`,
+                                            checked,
+                                          )
+                                        }
                                         name={`${baseKey}.delete`}
-                                        granted={
+                                        checked={
                                           !!form.watch(`${baseKey}.view`)
                                         }
                                       />
