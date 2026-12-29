@@ -1054,7 +1054,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                     stage.complements ?? []
                                                   ).join(', ')
                                                   const done = list
-                                                    ? `Complementos: ${list}`
+                                                    ? `Processos: ${list}`
                                                     : ''
                                                   const button = (
                                                     <ActionButton

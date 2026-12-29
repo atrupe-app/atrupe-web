@@ -221,7 +221,7 @@ export function ItemComplements({
     toast.success(
       names.length === 1
         ? `${names[0]} acrescentado a ${itemName}`
-        : `${names.length} complementos acrescentados a ${itemName}`,
+        : `${names.length} processos acrescentados a ${itemName}`,
     )
     onClose()
   }
@@ -249,7 +249,7 @@ export function ItemComplements({
     >
       <DialogContent className="sm:max-w-[680px]">
         <DialogHeader>
-          <DialogTitle>Complementos</DialogTitle>
+          <DialogTitle>Processos</DialogTitle>
           <DialogDescription>
             {`Marque o que acrescentar a ${itemName}. O valor soma no item.`}
           </DialogDescription>
@@ -433,7 +433,7 @@ export function ItemComplements({
           >
             <p className="text-sm text-gray-700">
               {chosen.length > 0
-                ? `Complementos marcados: ${formatCurrencyToBrl(total)}`
+                ? `Processos marcados: ${formatCurrencyToBrl(total)}`
                 : ''}
             </p>
           </PermissionGate>
@@ -565,9 +565,9 @@ export function ComplementLineEdit({
     <Dialog open={!!line} onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="sm:max-w-[520px]">
         <DialogHeader>
-          <DialogTitle>{line?.name ?? 'Complemento'}</DialogTitle>
+          <DialogTitle>{line?.name ?? 'Processo'}</DialogTitle>
           <DialogDescription>
-            Altere a quantidade deste complemento. O valor do item é refeito.
+            Altere a quantidade deste processo. O valor do item é refeito.
           </DialogDescription>
         </DialogHeader>
         <DialogBody>

@@ -28406,5 +28406,149 @@
   "7ad7074f59": {
     "es": "Imagen siguiente",
     "en": "Next image"
+  },
+  "4edda00bdf": {
+    "es": "No se pudo abrir el proceso.",
+    "en": "Could not open the process."
+  },
+  "55170290a6": {
+    "es": "Dé un nombre al proceso.",
+    "en": "Give the process a name."
+  },
+  "bf3325e6b8": {
+    "es": "Informe el precio de venta del proceso.",
+    "en": "Enter the selling price of the process."
+  },
+  "4b7997d9fd": {
+    "es": "Registre un grupo de productos antes de crear el proceso. Está en Registros › Productos, en el botón Grupos de productos.",
+    "en": "Add a product group before creating the process. It is under Records › Products, in the Product groups button."
+  },
+  "baf89d713d": {
+    "es": "Ningún proceso registrado",
+    "en": "No processes yet"
+  },
+  "03d59853d3": {
+    "es": "Registre el primer proceso y luego elija, en cada producto, los procesos que ofrece",
+    "en": "Add the first process, then choose in each product the processes it offers"
+  },
+  "0bdd329608": {
+    "es": "Tabulado por cantidad",
+    "en": "Priced by quantity"
+  },
+  "0d53db63e9": {
+    "es": "Tabulado por tamaño",
+    "en": "Priced by size"
+  },
+  "cae25b49f3": {
+    "es": "Lo que se puede añadir a un ítem del pedido: acabados, servicios adicionales y gastos cobrados aparte.",
+    "en": "What can be added to an order item: finishing, extra services and expenses charged separately."
+  },
+  "0d5cee1694": {
+    "es": "Este proceso tiene precio por cantidad. Al guardar un precio por tamaño, el precio por cantidad deja de valer.",
+    "en": "This process has quantity pricing. Saving a price by size replaces the quantity pricing."
+  },
+  "3f0c88388a": {
+    "es": "Elija el sector que hace este proceso. En el pedido aprobado, entra en la producción de ese sector.",
+    "en": "Choose the department that does this process. On the approved order, it goes to that department’s production."
+  },
+  "c1e6a44b6d": {
+    "es": "Activado, el proceso entra con la misma medida y la misma cantidad del ítem al que se añadió.",
+    "en": "When on, the process uses the same size and quantity as the item it was added to."
+  },
+  "856d354e28": {
+    "es": "Guarde el producto para añadir sus procesos: acabados, servicios adicionales o gastos cobrados aparte.",
+    "en": "Save the product to add its processes: finishing, extra services or expenses charged separately."
+  },
+  "6484f6b0e5": {
+    "es": "Proceso actualizado",
+    "en": "Process updated"
+  },
+  "974c5bcce4": {
+    "es": "Cree el proceso aquí o añada uno que ya existe. El mismo proceso sirve para varios productos, y su precio es uno solo.",
+    "en": "Create the process here or add an existing one. The same process serves several products, and it has a single price."
+  },
+  "761c95e4df": {
+    "es": "En el pedido, al concluir el ítem, el vendedor marca los procesos que quiere.",
+    "en": "On the order, when the item is done, the salesperson ticks the processes they want."
+  },
+  "453ec29407": {
+    "es": "Elija los procesos ya registrados",
+    "en": "Choose from existing processes"
+  },
+  "346ba0e702": {
+    "es": "Registre un grupo de productos antes de ofrecer el proceso en el pedido. Está en Registros › Productos, en el botón Grupos de productos.",
+    "en": "Add a product group before offering the process on orders. It is under Records › Products, in the Product groups button."
+  },
+  "844369d204": {
+    "es": "Precio de venta actualizado",
+    "en": "Selling price updated"
+  },
+  "197f53efc9": {
+    "es": "El proceso pasó a ofrecerse en el pedido",
+    "en": "The process is now offered on orders"
+  },
+  "33a80aa9fa": {
+    "es": "Ofrecer en el pedido",
+    "en": "Offer on orders"
+  },
+  "1a1354f16b": {
+    "es": "El precio por el que el proceso entra en el pedido.",
+    "en": "The price at which the process goes on the order."
+  },
+  "b3b140fc69": {
+    "es": "El proceso pasa a poder elegirse en los productos y añadirse al ítem en el pedido.",
+    "en": "The process can now be chosen in products and added to the item on the order."
+  },
+  "fa86601229": {
+    "es": "Solo en la composición",
+    "en": "Build-up only"
+  },
+  "9621ab8ac7": {
+    "es": "Este proceso entra en los productos por su composición. El pedido no lo ofrece para añadir al ítem.",
+    "en": "This process goes into products through their build-up. The order does not offer it to add to the item."
+  },
+  "c7a53b3f72": {
+    "es": "Ofrecido en el pedido",
+    "en": "Offered on orders"
+  },
+  "066996a205": {
+    "es": ", tabulado por cantidad",
+    "en": ", priced by quantity"
+  },
+  "c5617a8f6e": {
+    "es": ", tabulado por tamaño",
+    "en": ", priced by size"
+  },
+  "6dd9f15476": {
+    "es": "Precio por tamaño",
+    "en": "Price by size"
+  },
+  "75364416be": {
+    "es": "Volver al precio de venta",
+    "en": "Back to the selling price"
+  },
+  "58136b57d3": {
+    "es": "Aprobar la composición para la venta",
+    "en": "Approve the build-up for sale"
+  },
+  "09cb001d6b": {
+    "es": "Ofrecido en el pedido · se vende por la composición",
+    "en": "Offered on orders · sells by the build-up"
+  },
+  "a71df7e3a1": {
+    "es": "Ofrecido en el pedido · se vende por el precio de venta",
+    "en": "Offered on orders · sells by the selling price"
+  },
+  "66e078cfe1": {
+    "es": "Procesos de este sector",
+    "en": "Processes of this department"
+  },
+  "63aabe15d5": {
+    "es": "Procesos marcados: {total}",
+    "en": "Processes selected: {total}"
+  },
+  "5c8d5a3e45": {
+    "es": "Cambie la cantidad de este proceso. El valor del ítem se recalcula.",
+    "en": "Change the quantity of this process. The item value is recalculated."
   }
 }

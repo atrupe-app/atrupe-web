@@ -378,6 +378,16 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: 'product_settings:products:view',
         requiredFeature: 'cost_base',
       },
+      // Processos no LITE (29/12/2026): o que a venda acrescenta ao item,
+      // com preço e tabelas. No PRO o menu é o de baixo, com a composição
+      {
+        icon: IconListCheck,
+        title: 'Processos',
+        path: '/cadastros/processos',
+        permission: 'product_settings:products:view',
+        requiredFeature: 'product_composition',
+        hiddenWithFeature: 'cost_base',
+      },
       {
         icon: IconListCheck,
         title: 'Processos',
