@@ -28550,5 +28550,13 @@
   "c3f9c875bc": {
     "es": "Este navegador no graba audio.",
     "en": "This browser can't record audio."
+  },
+  "591eeedbf9": {
+    "es": "Abriendo el micrófono…",
+    "en": "Opening the microphone…"
+  },
+  "318f59b933": {
+    "es": "Primeros pasos",
+    "en": "First steps"
   }
 }

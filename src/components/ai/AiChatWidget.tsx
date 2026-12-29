@@ -99,6 +99,10 @@ const fromHistory = (message: AiMessage): LocalMessage => {
   }
 }
 
+// O conteúdo rolável do Radix é uma tabela, que cresce com o texto mais
+// longo: em bloco, o título é cortado com reticências e nada sai da janela
+const SCROLL_BLOCK = '[&>[data-radix-scroll-area-viewport]>div]:!block'
+
 const isLocal = (id: string) => id.startsWith('local-')
 
 export function AiChatWidget() {
@@ -140,8 +144,14 @@ export function AiChatWidget() {
     refetch()
   }, [loadConversations, open, refetch])
 
+  // Rola só a conversa: o scrollIntoView rolava também a janela, e sobrava
+  // uma faixa branca embaixo. A conversa vazia começa do topo
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    if (!messages.length) return
+    const viewport = bottomRef.current?.closest(
+      '[data-radix-scroll-area-viewport]',
+    )
+    viewport?.scrollTo({ top: viewport.scrollHeight, behavior: 'smooth' })
   }, [messages, loading])
 
   useEffect(() => {
@@ -320,8 +330,8 @@ export function AiChatWidget() {
       </span>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-5xl h-[82vh] p-0 gap-0 overflow-hidden max-sm:h-[100dvh]">
-          <DialogHeader className="px-5 py-4">
+        <DialogContent className="flex h-[82vh] max-w-5xl flex-col gap-0 overflow-hidden p-0 max-sm:h-[100dvh] max-sm:overflow-hidden">
+          <DialogHeader className="shrink-0 px-5 py-4">
             <DialogTitle>Assistente IA</DialogTitle>
             <DialogDescription>
               Consulte a operação, os relatórios e o uso do sistema. O que ele
@@ -330,11 +340,11 @@ export function AiChatWidget() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid min-h-0 flex-1 grid-cols-1 bg-white md:grid-cols-[260px_1fr]">
+          <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] bg-white md:grid-cols-[260px_minmax(0,1fr)]">
             <aside
               className={cn(
-                'border-r border-gray-200 bg-gray-50 min-h-0',
-                listOpen ? 'block' : 'hidden md:block',
+                'min-h-0 flex-col border-r border-gray-200 bg-gray-50',
+                listOpen ? 'flex' : 'hidden md:flex',
               )}
             >
               <div className="p-3 border-b border-gray-200">
@@ -348,13 +358,13 @@ export function AiChatWidget() {
                   Nova conversa
                 </Button>
               </div>
-              <ScrollArea className="h-[calc(82vh-154px)] max-sm:h-[calc(100dvh-154px)]">
+              <ScrollArea className={cn('min-h-0 flex-1', SCROLL_BLOCK)}>
                 <div className="p-2 space-y-1">
                   {conversations.map((item) => (
                     <div
                       key={item.id}
                       className={cn(
-                        'group flex items-center gap-1 rounded-md',
+                        'flex items-center gap-1 rounded-md',
                         item.id === conversationId && 'bg-brand-50',
                       )}
                     >
@@ -368,13 +378,15 @@ export function AiChatWidget() {
                           size="sm"
                           className="shrink-0 text-gray-500"
                         />
-                        <span className="truncate">{item.title}</span>
+                        <span className="truncate" title={item.title}>
+                          {item.title}
+                        </span>
                       </button>
                       <Button
                         type="button"
                         variant="neutralGhost"
                         size="iconSm"
-                        className="mr-1 opacity-0 group-hover:opacity-100 max-md:opacity-100"
+                        className="mr-1 text-gray-500"
                         onClick={() => removeConversation(item.id)}
                         aria-label="Excluir conversa"
                       >
@@ -393,7 +405,7 @@ export function AiChatWidget() {
 
             <section
               className={cn(
-                'flex min-h-0 flex-col',
+                'flex min-h-0 min-w-0 flex-col',
                 listOpen && 'max-md:hidden',
               )}
             >
@@ -423,7 +435,9 @@ export function AiChatWidget() {
                 </Button>
               </div>
 
-              <ScrollArea className="flex-1 bg-gray-50">
+              <ScrollArea
+                className={cn('min-h-0 flex-1 bg-gray-50', SCROLL_BLOCK)}
+              >
                 <div className="space-y-4 p-5 max-sm:p-3">
                   {loadingMessages ? (
                     // Esqueleto no formato da conversa

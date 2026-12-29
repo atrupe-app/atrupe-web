@@ -127,21 +127,30 @@ export function AiMarkdown({
       </pre>
     ),
     hr: () => <hr className="my-3 border-gray-200" />,
+    // Só rola de lado: sem travar a vertical, o navegador reservava a barra e
+    // a tabela não chegava à borda
     table: ({ children }) => (
-      <div className="my-2 overflow-x-auto rounded-md border border-gray-200">
+      <div className="my-2 overflow-x-auto overflow-y-hidden rounded-md border border-gray-200">
         <table className="w-full border-collapse text-left text-xs">
           {children}
         </table>
       </div>
     ),
     thead: ({ children }) => <thead className="bg-gray-50">{children}</thead>,
-    th: ({ children }) => (
-      <th className="border-b border-gray-200 px-2 py-1.5 font-semibold text-gray-700">
+    // O `style` traz o alinhamento da coluna (os valores vêm à direita)
+    th: ({ children, style }) => (
+      <th
+        style={style}
+        className="border-b border-gray-200 px-2 py-1.5 font-semibold text-gray-700"
+      >
         {children}
       </th>
     ),
-    td: ({ children }) => (
-      <td className="border-b border-gray-100 px-2 py-1.5 align-top">
+    td: ({ children, style }) => (
+      <td
+        style={style}
+        className="border-b border-gray-100 px-2 py-1.5 align-top"
+      >
         {children}
       </td>
     ),

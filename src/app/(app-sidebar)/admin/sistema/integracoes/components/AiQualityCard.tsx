@@ -108,7 +108,7 @@ export function AiQualityCard() {
       <Separator />
       <CardContent className="pt-4">
         {quality && (
-          <p className="mb-3 text-sm text-gray">
+          <p className="mb-3 px-6 text-sm text-gray">
             {int(quality.totals.answers)} respostas · {int(quality.totals.up)}{' '}
             úteis · {int(quality.totals.down)} ruins ·{' '}
             {int(quality.totals.blocked)} barradas ·{' '}

@@ -100,17 +100,44 @@ export function AiMediaInput({
     />
   )
 
-  if (recorder.recording) {
+  if (recorder.status === 'opening') {
     return (
       <div
         className={cn(
-          'flex items-center gap-2 rounded-lg border border-error-200 bg-error-25 px-3',
+          'flex shrink-0 items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3',
+          compact ? 'h-11' : 'py-2',
+        )}
+        role="status"
+      >
+        <span className="size-2 shrink-0 animate-pulse rounded-full bg-gray-400" />
+        <span className="whitespace-nowrap text-sm text-gray-600">
+          Abrindo o microfone…
+        </span>
+        <Button
+          type="button"
+          variant="neutralGhost"
+          size="iconSm"
+          aria-label="Cancelar a gravação"
+          title="Cancelar"
+          onClick={recorder.cancel}
+        >
+          <Icon icon={IconX} size="sm" />
+        </Button>
+      </div>
+    )
+  }
+
+  if (recorder.status === 'recording') {
+    return (
+      <div
+        className={cn(
+          'flex shrink-0 items-center gap-2 rounded-lg border border-error-200 bg-error-25 px-3',
           compact ? 'h-11' : 'py-2',
         )}
         role="status"
       >
         <span className="size-2 shrink-0 animate-pulse rounded-full bg-error-600" />
-        <span className="text-sm tabular-nums text-error-700">
+        <span className="whitespace-nowrap text-sm tabular-nums text-error-700">
           {recordingTime(recorder.seconds)}
         </span>
         {compact ? (

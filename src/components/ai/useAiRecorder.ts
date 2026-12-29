@@ -3,6 +3,10 @@
 // A gravação do áudio do pedido pelo microfone (15/12/2026). Grava pelo Web
 // Audio, e não pelo MediaRecorder, para sair WAV em todo navegador. Para
 // sozinha em 2 minutos; fechar a tela solta o microfone.
+//
+// O microfone leva até uns 2 segundos para abrir: "opening" até o primeiro
+// som chegar, e só então "recording" e o contador. Antes a tela dizia que já
+// gravava, e o começo da fala se perdia.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -14,8 +18,11 @@ type Session = {
   source: MediaStreamAudioSourceNode
   processor: ScriptProcessorNode
   chunks: Float32Array[]
-  timer: number
+  // O contador começa com o primeiro som
+  timer: number | null
 }
+
+export type AiRecorderStatus = 'idle' | 'opening' | 'recording'
 
 // A mensagem para cada recusa do navegador
 export const recorderErrorMessage = (error: unknown) => {
@@ -28,9 +35,11 @@ export const recorderErrorMessage = (error: unknown) => {
 }
 
 export function useAiRecorder(onRecorded: (file: File) => void) {
-  const [recording, setRecording] = useState(false)
+  const [status, setStatus] = useState<AiRecorderStatus>('idle')
   const [seconds, setSeconds] = useState(0)
   const session = useRef<Session | null>(null)
+  // A tentativa em curso: cancelar enquanto o microfone abre a invalida
+  const attempt = useRef(0)
   const recorded = useRef(onRecorded)
 
   useEffect(() => {
@@ -38,17 +47,18 @@ export function useAiRecorder(onRecorded: (file: File) => void) {
   }, [onRecorded])
 
   const release = useCallback(() => {
+    attempt.current += 1
+    setStatus('idle')
+    setSeconds(0)
     const current = session.current
     if (!current) return null
     session.current = null
-    window.clearInterval(current.timer)
+    if (current.timer !== null) window.clearInterval(current.timer)
     current.processor.onaudioprocess = null
     current.processor.disconnect()
     current.source.disconnect()
     current.stream.getTracks().forEach((track) => track.stop())
     current.context.close().catch(() => undefined)
-    setRecording(false)
-    setSeconds(0)
     return current
   }, [])
 
@@ -72,13 +82,24 @@ export function useAiRecorder(onRecorded: (file: File) => void) {
     if (!navigator.mediaDevices?.getUserMedia) {
       throw new Error('Este navegador não grava áudio.')
     }
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        channelCount: 1,
-        echoCancellation: true,
-        noiseSuppression: true,
-      },
-    })
+    attempt.current += 1
+    const mine = attempt.current
+    setStatus('opening')
+    let stream: MediaStream
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+        },
+      })
+    } catch (error) {
+      // Cancelou antes de responder ao navegador: a recusa não interessa mais
+      if (attempt.current !== mine) return
+      setStatus('idle')
+      throw error
+    }
     let context: AudioContext | undefined
     let source: MediaStreamAudioSourceNode
     let processor: ScriptProcessorNode
@@ -90,10 +111,26 @@ export function useAiRecorder(onRecorded: (file: File) => void) {
           .webkitAudioContext
       context = new Context()
       if (context.state === 'suspended') await context.resume()
+      // Cancelou, ou saiu da tela, enquanto o microfone abria
+      if (attempt.current !== mine) {
+        stream.getTracks().forEach((track) => track.stop())
+        context.close().catch(() => undefined)
+        return
+      }
       source = context.createMediaStreamSource(stream)
       processor = context.createScriptProcessor(4096, 1, 1)
       processor.onaudioprocess = (event) => {
         chunks.push(new Float32Array(event.inputBuffer.getChannelData(0)))
+        const current = session.current
+        if (!current || current.timer !== null) return
+        // O primeiro som: agora, sim, está gravando
+        const startedAt = Date.now()
+        current.timer = window.setInterval(() => {
+          const elapsed = Math.floor((Date.now() - startedAt) / 1000)
+          setSeconds(elapsed)
+          if (elapsed >= AI_RECORD_MAX_SECONDS) stop()
+        }, 250)
+        setStatus('recording')
       }
       source.connect(processor)
       processor.connect(context.destination)
@@ -101,19 +138,19 @@ export function useAiRecorder(onRecorded: (file: File) => void) {
       // Sem o Web Audio, o microfone não pode ficar ligado
       stream.getTracks().forEach((track) => track.stop())
       context?.close().catch(() => undefined)
+      if (attempt.current !== mine) return
+      setStatus('idle')
       throw error
     }
 
-    const startedAt = Date.now()
-    const timer = window.setInterval(() => {
-      const elapsed = Math.floor((Date.now() - startedAt) / 1000)
-      setSeconds(elapsed)
-      if (elapsed >= AI_RECORD_MAX_SECONDS) stop()
-    }, 250)
-
-    session.current = { stream, context, source, processor, chunks, timer }
-    setSeconds(0)
-    setRecording(true)
+    session.current = {
+      stream,
+      context,
+      source,
+      processor,
+      chunks,
+      timer: null,
+    }
   }, [stop])
 
   // Saiu da tela gravando: solta o microfone e descarta
@@ -124,5 +161,5 @@ export function useAiRecorder(onRecorded: (file: File) => void) {
     [release],
   )
 
-  return { recording, seconds, start, stop, cancel }
+  return { status, seconds, start, stop, cancel }
 }

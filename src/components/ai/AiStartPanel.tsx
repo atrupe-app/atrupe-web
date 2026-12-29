@@ -122,30 +122,40 @@ export function AiStartPanel({
     .sort((a, b) => Number(b.area === area) - Number(a.area === area))
     .slice(0, 4)
   const items = daily?.items || []
+  // A conta nova só tem os primeiros passos: não são avisos do dia
+  const onlySetup =
+    items.length > 0 && items.every((item) => item.key.startsWith('setup_'))
   const monthValue = valueText(value)
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-5 py-2">
-      <div className="text-center">
-        <FeaturedIcon
-          tone="brand"
-          size="lg"
-          Icon={IconRobot}
-          className="mx-auto mb-3 flex"
-        />
-        <p className="text-sm font-semibold text-gray-800">
-          Como posso ajudar?
-        </p>
-        <p className="mt-1 text-xs text-gray-500">
-          Pergunte sobre caixa, vendas, clientes, relatórios ou o uso do
-          sistema. Para montar um orçamento, cole o pedido do cliente ou use o
-          “Montar com IA” na tela de orçamentos, que também aceita áudio e foto.
-        </p>
-      </div>
+      {/* Com avisos do dia, a apresentação sai da frente: os avisos e as
+          perguntas prontas cabem sem rolar */}
+      {(!items.length || onlySetup) && (
+        <div className="text-center">
+          <FeaturedIcon
+            tone="brand"
+            size="lg"
+            Icon={IconRobot}
+            className="mx-auto mb-3 flex"
+          />
+          <p className="text-sm font-semibold text-gray-800">
+            Como posso ajudar?
+          </p>
+          <p className="mt-1 text-xs text-gray-500">
+            Pergunte sobre caixa, vendas, clientes, relatórios ou o uso do
+            sistema. Para montar um orçamento, cole o pedido do cliente ou use o
+            “Montar com IA” na tela de orçamentos, que também aceita áudio e
+            foto.
+          </p>
+        </div>
+      )}
 
       {(dailyLoading || daily) && (
         <section className="rounded-lg border border-gray-200 bg-white p-4">
-          <p className="text-sm font-semibold text-gray-800">Hoje</p>
+          <p className="text-sm font-semibold text-gray-800">
+            {onlySetup ? 'Primeiros passos' : 'Hoje'}
+          </p>
           {dailyLoading ? (
             <div className="mt-3 space-y-2" aria-label="Carregando">
               <Skeleton className="h-9 w-full" />
