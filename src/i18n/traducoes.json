@@ -27410,5 +27410,13 @@
   "cbcb0c1700": {
     "es": "Pase a Materiales lo que se registró como producto y es materia prima.",
     "en": "Move to Materials what was added as a product but is raw material."
+  },
+  "0fe67f5fc8": {
+    "es": "Marca Ver para que Por cobrar y Por pagar aparezcan en el menú del administrador. Editar, crear y eliminar se habilitan junto.",
+    "en": "Check View to show Receivable and Payable in the administrator's menu. Edit, create and delete are granted along with it."
+  },
+  "d99f6b9b0e": {
+    "es": "No se encontró ningún cargo.",
+    "en": "No positions found."
   }
 }
