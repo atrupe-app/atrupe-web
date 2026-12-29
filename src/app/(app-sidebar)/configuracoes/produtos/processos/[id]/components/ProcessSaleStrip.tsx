@@ -279,7 +279,7 @@ export function ProcessSaleStrip({
               >
                 Preço por quantidade
               </Button>
-              {hasPapers && (
+              {hasPapers && (sale.inPrintProduct || sale.hasFormatPrices) && (
                 <Button
                   size="sm"
                   type="button"

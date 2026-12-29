@@ -286,14 +286,16 @@ export function SimpleProcesses() {
                                       tooltip={`Preço por quantidade de ${process.name}`}
                                       onClick={() => setTableOf(process)}
                                     />
-                                    {hasPapers && (
-                                      <ActionButton
-                                        Icon={IconDimensions}
-                                        variant="ghost"
-                                        tooltip={`Preço por tamanho da folha de ${process.name}`}
-                                        onClick={() => setFormatOf(process)}
-                                      />
-                                    )}
+                                    {hasPapers &&
+                                      (process.inPrintProduct ||
+                                        process.hasFormatPrices) && (
+                                        <ActionButton
+                                          Icon={IconDimensions}
+                                          variant="ghost"
+                                          tooltip={`Preço por tamanho da folha de ${process.name}`}
+                                          onClick={() => setFormatOf(process)}
+                                        />
+                                      )}
                                     <ActionButton
                                       Icon={IconPencil}
                                       variant="ghost"
