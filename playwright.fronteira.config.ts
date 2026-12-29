@@ -18,7 +18,7 @@ process.env.FRONTEIRA_STUB_API = '1'
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: /fronteira\.spec\.ts$/,
+  testMatch: /zerar-tela\.spec\.ts$/,
   timeout: 60_000,
   expect: { timeout: 15_000 },
   fullyParallel: false,

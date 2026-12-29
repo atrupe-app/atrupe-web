@@ -44,7 +44,7 @@ export default async function globalSetup() {
     email: 'fronteira@exemplo.invalid',
     role: 'Admin',
     isAdmin: true,
-    isSystemAdmin: false,
+    isSystemAdmin: true,
     permissions: ['values:values:view'],
     companyId: 'fronteira-empresa',
     companyName: 'Empresa da fronteira',
