@@ -28658,5 +28658,17 @@
   "da2387c49b": {
     "es": "{name} no se envió.",
     "en": "{name} was not uploaded."
+  },
+  "8212b2df0a": {
+    "es": "El precio sugerido no supera el costo. Complete los impuestos y el margen en Precios o el precio de los recursos.",
+    "en": "The suggested price does not exceed the cost. Fill in taxes and margin in Pricing, or the price of the resources."
+  },
+  "41412385e5": {
+    "es": "Abrir Precios",
+    "en": "Open Pricing"
+  },
+  "9622369f2e": {
+    "es": "Falta configurar",
+    "en": "Setup needed"
   }
 }

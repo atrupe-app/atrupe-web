@@ -559,6 +559,7 @@ const AMOUNT_FIELD: Partial<Record<UnitKind, string>> = {
 
 type ApiItem = {
   id: string
+  name: string
   unitKind: UnitKind | null
   unitCost: number | null
   width: number | null
@@ -666,6 +667,8 @@ export const updateAssembly = async ({
     product.items = [
       {
         id: main.id,
+        // Sem o nome a API recusava a gravação ("Erro desconhecido")
+        name: main.name,
         unitKind,
         unitCost: next.unitCost,
         salePrice,
@@ -673,7 +676,7 @@ export const updateAssembly = async ({
         height: next.height,
         ...(field ? { [field]: (next as Record<string, unknown>)[field] } : {}),
       },
-      ...items.slice(1).map((item) => ({ id: item.id })),
+      ...items.slice(1).map((item) => ({ id: item.id, name: item.name })),
     ]
   }
   if (Object.keys(product).length) {

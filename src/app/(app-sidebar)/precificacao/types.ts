@@ -65,6 +65,9 @@ export type PricingItem = {
   profit?: number | null
   margin: number | null
   status: PricingStatus
+  // Máquina sem configuração produtiva ("asset:<bem>"): sem custo nem preço,
+  // entra na lista só para levar ao cadastro
+  needsSetup?: boolean
 }
 
 // Uma página da lista de um grupo: a tela pagina pela URL

@@ -4,7 +4,7 @@
 import { CostNatureHint, CostAccountHint, CostYieldHint } from '../AssetHints'
 import { InfoHint } from '@/components/common/InfoHint'
 import { Checkbox } from '@/components/ui/checkbox'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // UI
 import { BrlInput } from '@/components/common/BrlInput'
@@ -259,6 +259,10 @@ export function CostModal({
     ? Math.round(cost / (amount || 1))
     : Math.round((cost / (amount || 1)) * productivity)
 
+  // Trava na hora do clique: o `isPending` só desliga o botão depois que a
+  // tela redesenha, e dois cliques seguidos lançavam o custo duas vezes
+  // (29/12/2026)
+  const saving = useRef(false)
   const { mutate, isPending } = useMutation({
     mutationFn: () => {
       const values = {
@@ -298,7 +302,15 @@ export function CostModal({
       toast.error(
         editing ? 'Erro ao salvar o custo' : 'Erro ao lançar o custo',
       ),
+    onSettled: () => {
+      saving.current = false
+    },
   })
+  const save = () => {
+    if (saving.current) return
+    saving.current = true
+    mutate()
+  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -533,7 +545,7 @@ export function CostModal({
             disabled={
               !name || !unitCost || (isSetup && !setupId) || needsAccount
             }
-            onClick={() => mutate()}
+            onClick={save}
           >
             {editing ? 'Salvar' : 'Lançar custo'}
           </Button>

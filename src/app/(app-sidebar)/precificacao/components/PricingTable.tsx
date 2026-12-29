@@ -5,6 +5,9 @@
 // botão de precificar. Hoje serve a tela Precificação (mão de obra,
 // máquinas, materiais e produtos) e a seção Precificação do patrimônio.
 
+// React / Next
+import Link from 'next/link'
+
 // UI
 import {
   Table,
@@ -128,9 +131,13 @@ export function PricingTable({
                 {formatDate(item.costUpdatedAt)}
               </TableCell>
               <TableCell>
-                <Badge variant={priceRuleObj[item.rule].variant}>
-                  {priceRuleObj[item.rule].text}
-                </Badge>
+                {item.needsSetup ? (
+                  '-'
+                ) : (
+                  <Badge variant={priceRuleObj[item.rule].variant}>
+                    {priceRuleObj[item.rule].text}
+                  </Badge>
+                )}
               </TableCell>
               <TableCell numeric>{formatValue(item.price)}</TableCell>
               <TableCell
@@ -142,30 +149,49 @@ export function PricingTable({
                 {formatMargin(item.margin)}
               </TableCell>
               <TableCell>
-                <Badge status variant={pricingStatusObj[item.status]?.variant}>
-                  {pricingStatusObj[item.status]?.text || '-'}
-                </Badge>
+                {item.needsSetup ? (
+                  <Badge status variant="warningLight">
+                    Falta configurar
+                  </Badge>
+                ) : (
+                  <Badge
+                    status
+                    variant={pricingStatusObj[item.status]?.variant}
+                  >
+                    {pricingStatusObj[item.status]?.text || '-'}
+                  </Badge>
+                )}
               </TableCell>
               <TableCell>
                 <div className="flex justify-end gap-1">
-                  <PermissionGate permissions={['cost:pricing:edit']}>
-                    {group === 'products' ? (
-                      // Só leitura nesta etapa. Não é `disabled` porque o
-                      // botão desabilitado não mostra a dica
-                      <ActionButton
-                        Icon={IconCurrencyReal}
-                        tooltip="O preço do produto é definido no cadastro do produto"
-                        aria-disabled
-                        className="cursor-not-allowed opacity-40"
-                      />
-                    ) : (
-                      <ActionButton
-                        Icon={IconCurrencyReal}
-                        tooltip={`Precificar ${item.name}`}
-                        onClick={() => onPrice(item)}
-                      />
-                    )}
-                  </PermissionGate>
+                  {item.needsSetup ? (
+                    // O custo e o preço são de cada configuração produtiva
+                    <Link
+                      href={`/configuracoes/empresa-e-sistema/patrimonios?patrimonio=${encodeURIComponent(item.id.replace('asset:', ''))}`}
+                      className="whitespace-nowrap text-sm font-semibold text-brand-600 underline underline-offset-2"
+                    >
+                      Configurar
+                    </Link>
+                  ) : (
+                    <PermissionGate permissions={['cost:pricing:edit']}>
+                      {group === 'products' ? (
+                        // Só leitura nesta etapa. Não é `disabled` porque o
+                        // botão desabilitado não mostra a dica
+                        <ActionButton
+                          Icon={IconCurrencyReal}
+                          tooltip="O preço do produto é definido no cadastro do produto"
+                          aria-disabled
+                          className="cursor-not-allowed opacity-40"
+                        />
+                      ) : (
+                        <ActionButton
+                          Icon={IconCurrencyReal}
+                          tooltip={`Precificar ${item.name}`}
+                          onClick={() => onPrice(item)}
+                        />
+                      )}
+                    </PermissionGate>
+                  )}
                 </div>
               </TableCell>
             </TableRow>

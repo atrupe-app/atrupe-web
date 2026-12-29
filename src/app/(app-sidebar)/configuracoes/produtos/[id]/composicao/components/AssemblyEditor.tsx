@@ -119,6 +119,7 @@ import {
   type AssemblyMeasure,
   type ProductDimension,
   type AssemblySeed,
+  suggestedCoversCost,
 } from '../assembly'
 
 // Actions
@@ -183,6 +184,7 @@ import { ResourceKindButtons } from './ResourceKindButtons'
 import { ProductFields } from './ProductFields'
 import { ProductFormulas } from './ProductFormulas'
 import { ChargeCosts } from './ChargeCosts'
+import { SuggestedIsCost } from './SuggestedIsCost'
 import { SimulationCard } from './SimulationCard'
 import { CompositionDonut } from '@/components/common/charts/CompositionDonut'
 import { useCompanySectors } from '@/hooks/queries/useCompanySectors'
@@ -835,6 +837,10 @@ function AssemblyEditorBody({
     ]
   }
 
+  const suggestedPays = suggestedCoversCost(
+    assembly.suggestedPrice,
+    assembly.cost,
+  )
   // O sugerido já vem na unidade comercial: usá-lo é gravar como valor de
   // venda, o mesmo campo do cadastro do START
   const adoptSuggested = () =>
@@ -2383,6 +2389,8 @@ function AssemblyEditorBody({
                                 <span className="text-gray">
                                   Já é o valor de venda.
                                 </span>
+                              ) : !suggestedPays ? (
+                                <SuggestedIsCost />
                               ) : (
                                 <PermissionGate permissions={EDIT}>
                                   <Button
@@ -2667,12 +2675,14 @@ function AssemblyEditorBody({
                             type="button"
                             variant="neutralOutline"
                             disabled={
+                              !suggestedPays ||
                               assembly.unitPrice === assembly.suggestedUnitPrice
                             }
                             onClick={adoptSuggested}
                           >
                             Usar preço sugerido
                           </Button>
+                          {!suggestedPays && <SuggestedIsCost />}
                         </PermissionGate>
                       )}
                   </PermissionGate>
