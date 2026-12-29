@@ -109,6 +109,11 @@ export interface AiDailyItem {
   detail?: string
   href: string
   ask?: string
+  // A marca de cada registro por trás do aviso: volta à API como veio, para
+  // o que entrar depois seguir como novo
+  refs: string[]
+  // Pede ação e tem registro que a pessoa ainda não viu: vira balão
+  isNew: boolean
 }
 
 export interface AiDailySummary {
@@ -116,7 +121,13 @@ export interface AiDailySummary {
   items: AiDailyItem[]
   // Quantos avisos pedem ação hoje (o número no botão do assistente)
   attention: number
+  // A pessoa ligou o resumo da manhã por e-mail
+  morningEmail: boolean
 }
+
+// O que a pessoa faz com um aviso: seen (viu), resolved ("Resolvido"),
+// tomorrow ("Lembrar amanhã") e reopen ("Desfazer")
+export type AiNoticeAction = 'seen' | 'resolved' | 'tomorrow' | 'reopen'
 
 // O que o assistente fez pela empresa no mês: as propostas aplicadas por tipo
 export interface AiValueSummary {

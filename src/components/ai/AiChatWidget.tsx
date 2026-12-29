@@ -10,6 +10,9 @@
 // registros; embaixo, o que foi consultado, a avaliação e o próximo passo
 // sugerido. A conversa vazia mostra o resumo do dia, e o botão flutuante, o
 // número de avisos de hoje. A pergunta também pode ir por áudio.
+//
+// Desde 29/12/2026, o aviso que a pessoa ainda não viu abre um balão ao lado
+// do botão (AiNoticeBalloon).
 
 import {
   FormEvent,
@@ -60,9 +63,11 @@ import { AiProposalCard } from './AiProposalCard'
 import { AiMarkdown } from './AiMarkdown'
 import { AiAnswerFooter } from './AiAnswerFooter'
 import { AiMediaInput } from './AiMediaInput'
+import { AiNoticeBalloon } from './AiNoticeBalloon'
 import { AiStartPanel, SuggestionChip } from './AiStartPanel'
 import { useAiAccess, quotaText } from '@/hooks/useAiAccess'
 import { useAiDailySummary } from '@/hooks/useAiDailySummary'
+import { useAiNotices } from '@/hooks/useAiNotices'
 import { useAiChat, type AiChatContext } from '@/store/useAiChat'
 import { useQueryClient } from '@tanstack/react-query'
 
@@ -111,6 +116,7 @@ export function AiChatWidget() {
   const queryClient = useQueryClient()
   const { access, visible, exceeded, refetch, setQuotaExceeded } = useAiAccess()
   const daily = useAiDailySummary(visible)
+  const { mark } = useAiNotices()
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [slow, setSlow] = useState(false)
@@ -162,6 +168,16 @@ export function AiChatWidget() {
     const timer = window.setTimeout(() => setSlow(true), SLOW_ANSWER_MS)
     return () => window.clearTimeout(timer)
   }, [loading])
+
+  // Com a lista de avisos na tela, o que era novo passa a visto
+  const fresh = useMemo(
+    () => (daily.data?.items || []).filter((item) => item.isNew),
+    [daily.data],
+  )
+  const listShown = open && !messages.length && !loadingMessages
+  useEffect(() => {
+    if (listShown && fresh.length) mark('seen', fresh)
+  }, [listShown, fresh, mark])
 
   // O link de uma resposta ou do resumo do dia: fecha a janela e abre a tela
   const openPath = (href: string) => {
@@ -304,6 +320,16 @@ export function AiChatWidget() {
   return (
     <>
       <span className="relative inline-flex">
+        {!open && fresh.length > 0 && (
+          <AiNoticeBalloon
+            items={fresh}
+            onOpen={() => {
+              startNewConversation()
+              setOpen(true)
+            }}
+            onClose={() => mark('seen', fresh)}
+          />
+        )}
         <Button
           type="button"
           size="iconLg"

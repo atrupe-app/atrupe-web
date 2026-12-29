@@ -3,17 +3,24 @@
 // A conversa vazia do assistente (15/12/2026): o resumo do dia, com "Abrir"
 // e "Perguntar" em cada aviso, perguntas para começar (as da área da tela
 // primeiro, só as do plano) e o que o assistente já fez pela empresa no mês.
+// Desde 29/12/2026, cada aviso tem "Resolvido" e "Lembrar amanhã", e a pessoa
+// pode receber o resumo por e-mail de manhã.
 
-import { IconRobot } from '@tabler/icons-react'
+import { useState } from 'react'
+import { IconCheck, IconClock, IconRobot } from '@tabler/icons-react'
+import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
 import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Switch } from '@/components/ui/switch'
+import { useAiNotices } from '@/hooks/useAiNotices'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { useAiValueSummary } from '@/hooks/useAiDailySummary'
 import { cn } from '@/lib/utils'
 import type {
   AiActionType,
+  AiDailyItem,
   AiDailySummary,
   AiValueSummary,
 } from '@/types/ai-chat'
@@ -114,6 +121,12 @@ export function AiStartPanel({
 }) {
   const { hasFeature } = usePlanFeatures()
   const { data: value } = useAiValueSummary(true)
+  const { mark, setMorningEmail } = useAiNotices()
+  // O último aviso tirado da lista, para o "Desfazer"
+  const [removed, setRemoved] = useState<{
+    item: AiDailyItem
+    action: 'resolved' | 'tomorrow'
+  } | null>(null)
 
   const area = areaOf(pathname)
   const starters = STARTERS.filter(
@@ -126,6 +139,28 @@ export function AiStartPanel({
   const onlySetup =
     items.length > 0 && items.every((item) => item.key.startsWith('setup_'))
   const monthValue = valueText(value)
+
+  const remove = async (item: AiDailyItem, action: 'resolved' | 'tomorrow') => {
+    setRemoved({ item, action })
+    const res = await mark(action, [item])
+    if (res.success) return
+    setRemoved(null)
+    toast.error(res.message || 'Não foi possível guardar o aviso.')
+  }
+
+  const undo = async () => {
+    if (!removed) return
+    setRemoved(null)
+    const res = await mark('reopen', [removed.item])
+    if (!res.success) toast.error('Não foi possível desfazer.')
+  }
+
+  const switchEmail = async (enabled: boolean) => {
+    const res = await setMorningEmail(enabled)
+    if (!res.success) {
+      toast.error(res.message || 'Não foi possível salvar a sua escolha.')
+    }
+  }
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-5 py-2">
@@ -183,7 +218,7 @@ export function AiStartPanel({
                       <p className="text-xs text-gray-500">{item.detail}</p>
                     )}
                   </div>
-                  <div className="flex shrink-0 items-center gap-1">
+                  <div className="flex shrink-0 flex-wrap items-center gap-1 max-sm:w-full max-sm:pl-4">
                     <Button
                       type="button"
                       size="sm"
@@ -202,6 +237,28 @@ export function AiStartPanel({
                         Perguntar
                       </Button>
                     )}
+                    {/* No computador, só o ícone com a dica; no celular não
+                        há dica, e o texto aparece */}
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="neutralGhost"
+                      LeftIcon={IconCheck}
+                      title="Resolvido"
+                      onClick={() => remove(item, 'resolved')}
+                    >
+                      <span className="sm:sr-only">Resolvido</span>
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="neutralGhost"
+                      LeftIcon={IconClock}
+                      title="Lembrar amanhã"
+                      onClick={() => remove(item, 'tomorrow')}
+                    >
+                      <span className="sm:sr-only">Lembrar amanhã</span>
+                    </Button>
                   </div>
                 </li>
               ))}
@@ -210,6 +267,52 @@ export function AiStartPanel({
             <p className="mt-1 text-xs text-gray-500">
               Nada pedindo atenção hoje.
             </p>
+          )}
+          {removed && (
+            <div
+              className="mt-2 flex items-center justify-between gap-3 rounded-md bg-gray-50 px-3 py-1.5"
+              role="status"
+            >
+              <p className="min-w-0 text-xs text-gray-600">
+                <span className="font-medium">{removed.item.title}</span>{' '}
+                {/* O primeiro passo dispensado não volta; a pendência volta,
+                    para o "Resolvido" sem querer não a esconder */}
+                {removed.action === 'tomorrow'
+                  ? 'volta amanhã.'
+                  : removed.item.key.startsWith('setup_')
+                    ? 'saiu da lista.'
+                    : 'saiu da lista. Volta se entrar algo novo ou se continuar pendente em 7 dias.'}
+              </p>
+              <Button
+                type="button"
+                size="sm"
+                variant="neutralGhost"
+                onClick={undo}
+              >
+                Desfazer
+              </Button>
+            </div>
+          )}
+          {daily && (
+            <div className="mt-2 flex items-center justify-between gap-3 border-t border-gray-100 pt-3">
+              <label
+                htmlFor="ai-morning-email"
+                className="min-w-0 cursor-pointer"
+              >
+                <span className="block text-xs font-medium text-gray-700">
+                  Receber por e-mail de manhã
+                </span>
+                <span className="block text-xs text-gray-500">
+                  De segunda a sábado, depois das 7h, só quando houver aviso.
+                </span>
+              </label>
+              <Switch
+                id="ai-morning-email"
+                sizing="sm"
+                checked={daily.morningEmail}
+                onCheckedChange={switchEmail}
+              />
+            </div>
           )}
         </section>
       )}

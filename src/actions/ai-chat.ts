@@ -6,7 +6,7 @@
 // descarta; o servidor aplica pelos serviços das telas.
 
 import apiInstance from '@/lib/api'
-import { getItem, createItemNew } from '@/actions/_cruds'
+import { getItem, createItemNew, putItemNew } from '@/actions/_cruds'
 import type {
   AiQuota,
   AiAction,
@@ -15,6 +15,7 @@ import type {
   AiConversation,
   AiChatResponse,
   AiAccessStatus,
+  AiNoticeAction,
   AiFeedbackValue,
   AiTranscription,
   QuotationDraftEdits,
@@ -193,6 +194,29 @@ export const sendAiFeedback = async ({
   const res = await createItemNew({
     route: `${BASE_ROUTE}/messages/${messageId}/feedback`,
     data: { value: value ?? 'none', ...(comment ? { comment } : {}) },
+  })
+  return { success: res.success, message: res.success ? '' : res.message }
+}
+
+// --- Os avisos ---------------------------------------------------------------
+
+// O que a pessoa fez com um ou mais avisos do dia; vale só para ela
+export const markAiNotices = async (
+  action: AiNoticeAction,
+  items: { key: string; refs: string[] }[],
+) => {
+  const res = await createItemNew({
+    route: `${BASE_ROUTE}/notices`,
+    data: { action, items },
+  })
+  return { success: res.success, message: res.success ? '' : res.message }
+}
+
+// O resumo da manhã no e-mail do login da própria pessoa
+export const setAiMorningEmail = async (enabled: boolean) => {
+  const res = await putItemNew({
+    route: `${BASE_ROUTE}/notices/email`,
+    data: { enabled },
   })
   return { success: res.success, message: res.success ? '' : res.message }
 }

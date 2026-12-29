@@ -28558,5 +28558,53 @@
   "318f59b933": {
     "es": "Primeros pasos",
     "en": "First steps"
+  },
+  "0a5b2e1cdf": {
+    "es": "Y 1 aviso nuevo más.",
+    "en": "And 1 more new notice."
+  },
+  "5c2d733b80": {
+    "es": "Y {others} avisos nuevos más.",
+    "en": "And {others} more new notices."
+  },
+  "21536c1ee4": {
+    "es": "Cerrar el aviso",
+    "en": "Close the notice"
+  },
+  "201b6815f4": {
+    "es": "Ver en el asistente",
+    "en": "See in the assistant"
+  },
+  "aa7c8230b8": {
+    "es": "No se pudo deshacer.",
+    "en": "Couldn't undo."
+  },
+  "6cb72e7855": {
+    "es": "Resuelto",
+    "en": "Resolved"
+  },
+  "558f8eace1": {
+    "es": "Recordar mañana",
+    "en": "Remind me tomorrow"
+  },
+  "3cea050b37": {
+    "es": "Recibir por correo por la mañana",
+    "en": "Get it by email in the morning"
+  },
+  "e42dbacabf": {
+    "es": "De lunes a sábado, después de las 7 h, solo cuando haya avisos.",
+    "en": "Monday to Saturday, after 7 a.m., only when there are notices."
+  },
+  "372e2e3413": {
+    "es": "vuelve mañana.",
+    "en": "will be back tomorrow."
+  },
+  "2e8bdb77fd": {
+    "es": "salió de la lista.",
+    "en": "is off the list."
+  },
+  "68c2749f67": {
+    "es": "salió de la lista. Vuelve si entra algo nuevo o si sigue pendiente en 7 días.",
+    "en": "is off the list. It comes back if something new comes in or if it is still pending in 7 days."
   }
 }
