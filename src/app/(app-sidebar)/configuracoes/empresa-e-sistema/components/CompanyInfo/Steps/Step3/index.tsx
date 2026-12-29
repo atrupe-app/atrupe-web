@@ -137,7 +137,7 @@ export function Step3({
       <div className="grid w-full min-h-52 gap-4 md:grid-cols-3 md:gap-y-0">
         <LogoUpload
           title="Logotipo"
-          description="Obrigatório junto com o símbolo. Será aplicado no menu lateral da plataforma, orçamentos e relatórios."
+          description="Será aplicado no menu lateral da plataforma, orçamentos e relatórios."
           name="personalization.logoUrl"
           imageUrl={logoUrl ?? undefined}
           customHelpText={LOGO_HELP}
@@ -157,7 +157,7 @@ export function Step3({
         />
         <LogoUpload
           title="Símbolo"
-          description="Obrigatório junto com o logotipo. Aparece no menu lateral recolhido e na aba do navegador. Utilize apenas o símbolo da sua marca."
+          description="Aparece no menu lateral recolhido e na aba do navegador. Utilize apenas o símbolo da sua marca."
           name="personalization.favIconUrl"
           imageUrl={favIconUrl ?? undefined}
           customHelpText={SYMBOL_HELP}
