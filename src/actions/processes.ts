@@ -501,6 +501,23 @@ export const setComplementApproval = async ({
   return ok(null)
 }
 
+// Passa a oferecer no pedido um processo que já existe (29/12/2026): liga
+// o processo ao cadastro de venda dele (preço e tabelas)
+export const offerProcess = async ({
+  processId,
+  productId,
+}: {
+  processId: string
+  productId: string
+}) => {
+  const res: ApiResult = await updateItemNew({
+    route: `/process/${idOf(processId)}/offer`,
+    data: { productId },
+  })
+  if (!res.success) return fail(res, null)
+  return ok(null)
+}
+
 export const createProcessDef = async ({
   name,
   sector,

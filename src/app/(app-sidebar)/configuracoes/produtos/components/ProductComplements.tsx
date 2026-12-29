@@ -17,19 +17,7 @@ import { useState } from 'react'
 
 // UI
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Switch } from '@/components/ui/switch'
 import { Checkbox } from '@/components/ui/checkbox'
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
 import {
   Popover,
   PopoverContent,
@@ -42,13 +30,24 @@ import { ICON_SIZE } from '@/components/ui/icon'
 import { InfoHint } from '@/components/common/InfoHint'
 import { ActionButton } from '@/components/common/ActionButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
-import { SelectBasic } from '@/components/common/form/FormSelect'
 import {
   convertRawToUnitCost,
   convertUnitCostToRaw,
 } from '@/components/common/form/global-inputs/products/UnitCostInput'
 import { PriceTableDialog } from './PriceTableDialog'
 import { ComplementFormatPriceDialog } from './ComplementFormatPriceDialog'
+import {
+  COMPLEMENT_EDIT,
+  COMPLEMENT_VALUES,
+  ComplementFormDialog,
+  NO_STAGE,
+  formOf,
+  priceText,
+  toCents,
+  unitShort,
+  useStageOptions,
+  type ComplementForm,
+} from './ComplementFormDialog'
 
 // Actions / Hooks
 import {
@@ -59,12 +58,8 @@ import {
   updateComplement,
   type Complement,
 } from '@/actions/product-complements'
-import { useSector } from '@/hooks/queries/useSector'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
-
-// Libs
-import { formatCurrencyToBrl } from '@/lib/utils'
 
 // Third-party
 import { toast } from 'sonner'
@@ -80,46 +75,8 @@ import {
   IconTrash,
 } from '@tabler/icons-react'
 
-const EDIT = ['product_settings:products:edit']
-const VALUES = ['values:values:view']
-
-// Como o complemento é cobrado: as mesmas unidades de venda do produto
-const UNITS: { value: string; label: string; short: string }[] = [
-  { value: 'UNITY', label: 'Unidade (un)', short: 'un' },
-  { value: 'AREA', label: 'Metro quadrado (m²)', short: 'm²' },
-  { value: 'LENGTH', label: 'Metro linear (m)', short: 'm' },
-  { value: 'DURATION', label: 'Tempo (h)', short: 'h' },
-  { value: 'DISTANCE', label: 'Distância (km)', short: 'km' },
-  { value: 'WEIGHT', label: 'Peso (kg)', short: 'kg' },
-  { value: 'CAPACITY', label: 'Litro (l)', short: 'l' },
-]
-const unitShort = (unitKind: string) =>
-  UNITS.find((unit) => unit.value === unitKind)?.short ?? 'un'
-
-const priceText = (complement: Complement) =>
-  complement.unitPrice === null
-    ? 'Sem preço'
-    : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitShort(complement.unitKind)}`
-
-type Form = {
-  id?: string
-  name: string
-  // A etapa de produção; NO_STAGE quando não passa pela produção
-  stage: string
-  unitKind: string
-  price: string
-  followsItem: boolean
-}
-
-// O complemento que não vai à produção: um pedágio, uma hospedagem
-const NO_STAGE = 'none'
-
-const toCents = (text: string) => {
-  const value = Number(text.trim().replace(/\./g, '').replace(',', '.'))
-  return text.trim() !== '' && Number.isFinite(value) && value >= 0
-    ? Math.round(value * 100)
-    : null
-}
+const EDIT = COMPLEMENT_EDIT
+const VALUES = COMPLEMENT_VALUES
 
 interface Props {
   productId: string
@@ -130,7 +87,6 @@ interface Props {
 
 export function ProductComplements({ productId, categoryId, sectorId }: Props) {
   const queryClient = useQueryClient()
-  const { data: sectors } = useSector()
   const { data: linked = [] } = useQuery({
     queryKey: ['product-complements', productId],
     queryFn: () => getProductComplements(productId),
@@ -140,22 +96,11 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
     queryFn: () => getAllComplements(),
   })
 
-  // As etapas de produção da empresa: os setores produtivos ativos
-  const stageOptions = [
-    ...(sectors || [])
-      .filter(
-        (sector) =>
-          sector.isActive &&
-          (sector.kind === 'PRODUCTION' ||
-            (sector as { isProductionStage?: boolean }).isProductionStage),
-      )
-      .map((sector) => ({ value: sector.id, label: sector.name })),
-    { value: NO_STAGE, label: 'Não passa pela produção' },
-  ]
+  const stageOptions = useStageOptions()
 
   const [picked, setPicked] = useState<string[]>([])
   const [pickerOpen, setPickerOpen] = useState(false)
-  const [form, setForm] = useState<Form | null>(null)
+  const [form, setForm] = useState<ComplementForm | null>(null)
   const [saving, setSaving] = useState(false)
   const [tableOf, setTableOf] = useState<Complement | null>(null)
   // O preço por tamanho da folha (23/12/2026): só onde há cadastro de papéis
@@ -176,7 +121,7 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
     const res = await saveProductComplements({ productId, complementIds })
     setSaving(false)
     if (!res.success) {
-      toast.error(res.message || 'Não foi possível gravar os complementos.')
+      toast.error(res.message || 'Não foi possível gravar os processos.')
       return false
     }
     toast.success(message)
@@ -193,8 +138,8 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
     await saveLinks(
       [...linkedIds, ...ids],
       ids.length === 1
-        ? 'Complemento acrescentado ao produto'
-        : 'Complementos acrescentados ao produto',
+        ? 'Processo acrescentado ao produto'
+        : 'Processos acrescentados ao produto',
     )
   }
 
@@ -209,29 +154,18 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
       followsItem: true,
     })
 
-  const openEdit = (complement: Complement) =>
-    setForm({
-      id: complement.id,
-      name: complement.name,
-      stage: complement.stageSectorId ?? NO_STAGE,
-      unitKind: complement.unitKind,
-      price:
-        complement.unitPrice === null
-          ? ''
-          : (complement.unitPrice / 100).toFixed(2).replace('.', ','),
-      followsItem: complement.followsItem,
-    })
+  const openEdit = (complement: Complement) => setForm(formOf(complement))
 
   const saveForm = async () => {
     if (!form) return
     const name = form.name.trim()
     if (!name) {
-      toast.error('Dê um nome ao complemento.')
+      toast.error('Dê um nome ao processo.')
       return
     }
     const cents = toCents(form.price)
     if (cents === null) {
-      toast.error('Informe o preço de venda do complemento.')
+      toast.error('Informe o preço de venda do processo.')
       return
     }
     const values = {
@@ -248,10 +182,10 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
       const res = await updateComplement({ id: form.id, values })
       setSaving(false)
       if (!res.success) {
-        toast.error(res.message || 'Não foi possível gravar o complemento.')
+        toast.error(res.message || 'Não foi possível gravar o processo.')
         return
       }
-      toast.success('Complemento atualizado')
+      toast.success('Processo atualizado')
       setForm(null)
       refresh()
       return
@@ -262,32 +196,32 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
       : undefined
     if (!id) {
       setSaving(false)
-      toast.error(created.message || 'Não foi possível criar o complemento.')
+      toast.error(created.message || 'Não foi possível criar o processo.')
       return
     }
     setForm(null)
     // O complemento novo já entra neste produto
-    await saveLinks([...linkedIds, id], 'Complemento criado e acrescentado')
+    await saveLinks([...linkedIds, id], 'Processo criado e acrescentado')
   }
 
   return (
     <TooltipProvider>
       <div className="w-full space-y-3">
         <div className="flex items-center gap-1.5">
-          <h4 className="type-card-title">Complementos</h4>
-          <InfoHint title="Complementos">
+          <h4 className="type-card-title">Processos</h4>
+          <InfoHint title="Processos">
             <p>
               O que pode ser acrescentado a este produto depois de lançado no
               pedido: um acabamento, um serviço a mais, uma despesa cobrada à
               parte.
             </p>
             <p>
-              Crie o complemento aqui ou acrescente um que já existe. O mesmo
-              complemento serve a vários produtos, e o preço dele é um só.
+              Crie o processo aqui ou acrescente um que já existe. O mesmo
+              processo serve a vários produtos, e o preço dele é um só.
             </p>
             <p>
-              No pedido, ao concluir o item, o vendedor marca os complementos
-              que quer.
+              No pedido, ao concluir o item, o vendedor marca os processos que
+              quer.
             </p>
           </InfoHint>
         </div>
@@ -350,7 +284,7 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
                       onClick={() =>
                         saveLinks(
                           linkedIds.filter((id) => id !== complement.id),
-                          'Complemento tirado deste produto',
+                          'Processo tirado deste produto',
                         )
                       }
                     />
@@ -393,10 +327,10 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
                           }
                         >
                           {picked.length === 0
-                            ? 'Escolha os complementos já cadastrados'
+                            ? 'Escolha os processos já cadastrados'
                             : picked.length === 1
-                              ? '1 complemento marcado'
-                              : `${picked.length} complementos marcados`}
+                              ? '1 processo marcado'
+                              : `${picked.length} processos marcados`}
                         </span>
                         <IconChevronDown
                           aria-hidden
@@ -412,7 +346,7 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
                       <div
                         role="listbox"
                         aria-multiselectable
-                        aria-label="Complementos"
+                        aria-label="Processos"
                       >
                         {free.map((complement) => (
                           <label
@@ -464,133 +398,19 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
               LeftIcon={IconPlus}
               onClick={openNew}
             >
-              Novo complemento
+              Novo processo
             </Button>
           </fieldset>
         </PermissionGate>
       </div>
 
-      <Dialog open={!!form} onOpenChange={(open) => !open && setForm(null)}>
-        <DialogContent className="sm:max-w-[560px]">
-          <DialogHeader>
-            <DialogTitle>
-              {form?.id ? 'Editar complemento' : 'Novo complemento'}
-            </DialogTitle>
-            <DialogDescription>
-              {form?.id
-                ? 'A mudança vale para todos os produtos que oferecem este complemento.'
-                : 'Fica salvo para acrescentar também em outros produtos.'}
-            </DialogDescription>
-          </DialogHeader>
-          {form && (
-            <DialogBody className="space-y-4">
-              <div className="flex flex-col">
-                <Label htmlFor="complement-name" className="mb-2" requiredMark>
-                  Nome
-                </Label>
-                <Input
-                  id="complement-name"
-                  autoComplete="off"
-                  placeholder="Ex.: Laminação fosca, Ilhós, Pedágio"
-                  value={form.name}
-                  onChange={(event) =>
-                    setForm({ ...form, name: event.target.value })
-                  }
-                />
-              </div>
-              <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
-                <SelectBasic
-                  name="complement-stage"
-                  label="Etapa de produção"
-                  labelSuffix={
-                    <InfoHint title="Etapa de produção">
-                      <p>
-                        Escolha o setor que faz este complemento. No pedido
-                        aprovado, ele entra na produção desse setor.
-                      </p>
-                      <p>
-                        Escolha Não passa pela produção quando é só uma
-                        cobrança, como um pedágio ou uma hospedagem.
-                      </p>
-                    </InfoHint>
-                  }
-                  options={stageOptions}
-                  value={form.stage}
-                  onChange={(value) =>
-                    setForm({ ...form, stage: String(value) })
-                  }
-                />
-                <SelectBasic
-                  name="complement-unit"
-                  label="Como cobra"
-                  options={UNITS.map(({ value, label }) => ({ value, label }))}
-                  value={form.unitKind}
-                  onChange={(value) =>
-                    setForm({ ...form, unitKind: String(value) })
-                  }
-                />
-              </div>
-              <PermissionGate permissions={VALUES}>
-                <div className="flex flex-col sm:w-1/2 sm:pr-2">
-                  <Label
-                    htmlFor="complement-price"
-                    className="mb-2"
-                    requiredMark
-                  >
-                    {`Preço de venda por ${unitShort(form.unitKind)}`}
-                  </Label>
-                  <Input
-                    id="complement-price"
-                    inputMode="decimal"
-                    placeholder="0,00"
-                    startAdornment={<span className="text-sm">R$</span>}
-                    value={form.price}
-                    onChange={(event) =>
-                      setForm({ ...form, price: event.target.value })
-                    }
-                  />
-                </div>
-              </PermissionGate>
-              <div className="flex items-center justify-between gap-4 rounded-lg border border-gray-200 px-4 py-3">
-                <div className="flex items-center gap-1.5">
-                  <p className="text-sm font-medium">
-                    Usar a medida e a quantidade do item
-                  </p>
-                  <InfoHint title="Medida e quantidade do item">
-                    <p>
-                      Ligado, o complemento entra com a mesma medida e a mesma
-                      quantidade do item em que foi acrescentado.
-                    </p>
-                    <p>
-                      Desligue quando o vendedor informa a quantidade no pedido,
-                      como num pedágio ou numa diária.
-                    </p>
-                  </InfoHint>
-                </div>
-                <Switch
-                  checked={form.followsItem}
-                  onCheckedChange={(on) =>
-                    setForm({ ...form, followsItem: on })
-                  }
-                  aria-label="Usar a medida e a quantidade do item"
-                />
-              </div>
-            </DialogBody>
-          )}
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setForm(null)}
-            >
-              Cancelar
-            </Button>
-            <Button type="button" isLoading={saving} onClick={saveForm}>
-              {form?.id ? 'Salvar complemento' : 'Criar complemento'}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ComplementFormDialog
+        form={form}
+        setForm={setForm}
+        saving={saving}
+        onSave={saveForm}
+        stageOptions={stageOptions}
+      />
 
       {tableOf && (
         <PriceTableDialog

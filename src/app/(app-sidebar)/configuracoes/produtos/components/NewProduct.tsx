@@ -1455,13 +1455,11 @@ function NewProductModal({
                               />
                             ) : (
                               <div className="space-y-1">
-                                <h4 className="type-card-title">
-                                  Complementos
-                                </h4>
+                                <h4 className="type-card-title">Processos</h4>
                                 <p className="text-xs text-gray">
-                                  Salve o produto para acrescentar os
-                                  complementos dele: acabamentos, serviços a
-                                  mais ou despesas cobradas à parte.
+                                  Salve o produto para acrescentar os processos
+                                  dele: acabamentos, serviços a mais ou despesas
+                                  cobradas à parte.
                                 </p>
                               </div>
                             )}

@@ -60,7 +60,7 @@ Atrupe, START, LITE, PRO, ELITE, FULL, Super Admin, Academy, ACM, MDF, PVC, PS, 
 | Produto | Producto | Product | |
 | Composição | Composición | Build-up | A receita do produto (etapas, recursos, consumo). Em inglês, "composition" não é usado no ramo. |
 | Papel (cadastro Papéis) | Papel | Paper stock | O material com a forma folha (GR-0). |
-| Complemento | Complemento | Add-on | O que se acrescenta a um item depois de lançado: acabamento, serviço a mais, despesa cobrada à parte (20/12/2026). É o "acabamento" do legado, ligado ao produto e não ao setor; o nome mudou porque também serve a pedágio e hospedagem. |
+| Complemento | Complemento | Add-on | O que se acrescenta a um item depois de lançado: acabamento, serviço a mais, despesa cobrada à parte (20/12/2026). É o "acabamento" do legado, ligado ao produto e não ao setor; o nome mudou porque também serve a pedágio e hospedagem. **Desde 29/12/2026 a tela chama de "Processo"** (Proceso / Process): complemento e processo são a mesma coisa, com um nome só em todos os planos (no código o termo antigo continua). |
 | Folha / folhas | Hoja / hojas | Sheet / sheets | A folha de impressão. |
 | Sangria | Sangrado | Bleed | O que a arte passa do corte, por lado (GR-1.1). |
 | Folhas de acerto | Hojas de arranque | Make-ready sheets | As folhas que a máquina gasta para acertar, por trabalho. |

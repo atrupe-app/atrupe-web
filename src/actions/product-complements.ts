@@ -136,7 +136,7 @@ export const updateComplement = async ({
   if (!item) {
     return {
       success: false,
-      message: 'Não foi possível abrir o complemento.',
+      message: 'Não foi possível abrir o processo.',
     }
   }
   return updateItemNew({

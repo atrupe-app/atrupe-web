@@ -161,8 +161,8 @@ export function Processes({ searchParams }: SearchParamsType) {
                                       className="mt-1 mr-1"
                                     >
                                       {process.complement.approved
-                                        ? 'Complemento · vende pelo processo'
-                                        : 'Complemento · vende pelo cadastro'}
+                                        ? 'Oferecido no pedido · vende pela composição'
+                                        : 'Oferecido no pedido · vende pelo preço de venda'}
                                     </Badge>
                                   )}
                                   {process.incomplete && (
