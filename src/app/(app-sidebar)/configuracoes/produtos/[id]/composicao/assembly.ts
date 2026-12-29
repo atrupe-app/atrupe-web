@@ -436,6 +436,12 @@ export type ChargeLine = {
   margin: number | null
 }
 
+// O sugerido que não passa do custo não é preço de venda (29/12/2026): sem
+// impostos nem margem na Precificação, e com recursos sem preço, ele sai
+// igual ao custo. A API recusa do mesmo jeito
+export const suggestedCoversCost = (suggested: number, cost: number) =>
+  Math.round(suggested) > Math.round(cost)
+
 export type ComputedBlock = Omit<AssemblyBlock, 'lines'> & {
   // A cobrança que paga a etapa; nula na que não é cobrada
   chargeItemId: string | null

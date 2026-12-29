@@ -111,6 +111,7 @@ const toItem = (item: ApiRow): PricingItem => ({
   profit: numOrNull(item.profit),
   margin: numOrNull(item.margin),
   status: item.status as PricingStatus,
+  ...(item.needsSetup ? { needsSetup: true } : {}),
 })
 
 /* --------------------------------------------------------------------------
