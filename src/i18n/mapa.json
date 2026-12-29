@@ -4398,7 +4398,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Table/Filter.tsx:101 (atributo:label)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/[companyId]/components/AccountDetails.tsx:343 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:447 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:471 (jsx)"
   ]
  },
  "admin.clientes.modulos": {
@@ -19545,7 +19545,7 @@
    "src/app/(app-sidebar)/cadastros/papeis/components/PaperDialog.tsx:436 (atributo:aria-label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/TableData.tsx:179 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/TableData.tsx:193 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:263 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:285 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/PaymentConditionsTable/PaymentConditionsData.tsx:169 (jsx)",
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettings.tsx:687 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/Main.tsx:129 (jsx)",
@@ -19769,7 +19769,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/ReduceUsersDialog.tsx:240 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/RemoveModuleDialog.tsx:109 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Delete/index.tsx:92 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:792 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:894 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:155 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/InactiveEmployee/index.tsx:106 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/InactiveUser/index.tsx:105 (jsx)",
@@ -19786,7 +19786,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/NewAsset/index.tsx:370 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/grupos/components/NewGroup.tsx:114 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Actions/Edit/index.tsx:421 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:208 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:476 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:309 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:602 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/PaymentConditionsTable/PaymentConditionsData.tsx:106 (propriedade:cancelLabel)",
@@ -20780,7 +20780,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/NewAsset/index.tsx:295 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/grupos/components/AssetGroups.tsx:140 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/grupos/components/NewGroup.tsx:94 (atributo:label)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:261 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:283 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/PayrollStructure.tsx:513 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettingsDialogs.tsx:181 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1001 (atributo:label)",
@@ -21065,8 +21065,8 @@
    "src/app/(app-sidebar)/admin/sistema/novidades/page.tsx:293 (jsx)",
    "src/app/(app-sidebar)/cadastros/components/Categories/NewItem/index.tsx:121 (jsx)",
    "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:215 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:142 (atributo:tooltip)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:341 (atributo:tooltip)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:151 (atributo:tooltip)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:363 (atributo:tooltip)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/PaymentConditionsTable/PaymentConditionsData.tsx:182 (atributo:tooltip)",
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:243 (atributo:tooltip)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/ManageItems/index.tsx:201 (atributo:tooltip)",
@@ -21234,7 +21234,7 @@
    "src/app/(app-sidebar)/cadastros/clientes/components/ClientsTable/ClientsData.tsx:282 (atributo:tooltip)",
    "src/app/(app-sidebar)/cadastros/components/Categories/index.tsx:85 (propriedade:confirmLabel)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Delete/index.tsx:99 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:171 (atributo:tooltip)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:182 (atributo:tooltip)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetReadingsCard.tsx:99 (propriedade:confirmLabel)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetTabs.tsx:100 (propriedade:confirmLabel)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetTabs.tsx:302 (propriedade:confirmLabel)",
@@ -22332,7 +22332,7 @@
    "juridico"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:105 (frase)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:97 (frase)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDetail.tsx:246 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:157 (propriedade:label)"
   ]
@@ -22596,7 +22596,7 @@
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:230 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/DownPayment.tsx:90 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/Installments.tsx:126 (atributo:label)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/PaymentMethod.tsx:67 (atributo:label)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/PaymentMethod.tsx:68 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/contrato/components/ContractSheet.tsx:316 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:119 (jsx)",
    "src/app/(blank-layout-pages)/assinatura/components/checkout/OrderSummary.tsx:178 (jsx)",
@@ -22740,8 +22740,9 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/[companyId]/components/AccountDetails.tsx:380 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:103 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:112 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:134 (atributo:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/RoleFilter.tsx:59 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:225 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/NewEmployee/index.tsx:125 (atributo:label)",
    "src/components/layout/MyProfile/index.tsx:182 (atributo:label)"
@@ -23570,7 +23571,7 @@
    "src/app/(app-sidebar)/cadastros/components/Categories/NewItem/index.tsx:155 (jsx)",
    "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier.tsx:247 (jsx)",
    "src/app/(app-sidebar)/cadastros/papeis/components/PaperDialog.tsx:452 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:801 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:903 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/NewItem/index.tsx:164 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/EditEmployee/index.tsx:400 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/NewUser/index.tsx:302 (jsx)",
@@ -24169,6 +24170,7 @@
    "src/app/(app-sidebar)/base-de-custos/despesas-administrativas/components/AdminExpensesFilter.tsx:41 (propriedade:label)",
    "src/app/(app-sidebar)/cadastros/clientes/components/Clients.tsx:142 (propriedade:label)",
    "src/app/(app-sidebar)/cadastros/fornecedores/components/Suppliers.tsx:156 (propriedade:label)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/RoleFilter.tsx:61 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Main.tsx:87 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/Assets.tsx:205 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/PayrollStructure.tsx:88 (propriedade:label)",
@@ -25110,6 +25112,18 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step3/BrandGradientField.tsx:39 (jsx)"
   ]
  },
+ "configuracoes.empresaESistema.aDeactivatedMaterialIsRemoved": {
+  "pt": "O material inativado sai da composição dos produtos e processos que o usam. O que muda de setor continua neles.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:264 (jsx)"
+  ]
+ },
+ "configuracoes.empresaESistema.aDeactivatedProductStaysInactive": {
+  "pt": "O produto inativado continua inativo se o setor voltar. O que muda de setor entra num grupo do setor novo.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:332 (jsx)"
+  ]
+ },
  "configuracoes.empresaESistema.aGroupWithNoAssets": {
   "pt": "Grupo sem nenhum bem não gera custo: as composições que dependerem dele ficam sem o custo da máquina.",
   "usos": [
@@ -25275,7 +25289,7 @@
  "configuracoes.empresaESistema.advancedPermissions": {
   "pt": "Permissões avançadas",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:723 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:825 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.alAlagoas": {
@@ -25360,6 +25374,13 @@
   "pt": "Aplicada nos botões, no menu e nos destaques da plataforma, e na faixa do cabeçalho das propostas desta empresa. Fundo, textos e cores de aviso continuam iguais.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step3/BrandColorField.tsx:115 (jsx)"
+  ]
+ },
+ "configuracoes.empresaESistema.applyToAll": {
+  "pt": "Aplicar a todos",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:269 (atributo:placeholder)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:337 (atributo:placeholder)"
   ]
  },
  "configuracoes.empresaESistema.areYouSureYouWant": {
@@ -25667,6 +25688,12 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/NewCompanyInfo.tsx:147 (aviso)"
   ]
  },
+ "configuracoes.empresaESistema.checkViewToShowReceivable": {
+  "pt": "Marque Visualiza para A receber e A pagar aparecerem no menu do administrador. Editar, criar e excluir são liberados junto.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:456 (jsx)"
+  ]
+ },
  "configuracoes.empresaESistema.chooseHowManyAdditionalUsers": {
   "pt": "Escolha quantos usuários adicionais a assinatura passa a ter.",
   "usos": [
@@ -25691,10 +25718,23 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetHints.tsx:38 (jsx)"
   ]
  },
+ "configuracoes.empresaESistema.chooseTheDestination": {
+  "pt": "Escolha o destino",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:312 (atributo:placeholder)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:376 (atributo:placeholder)"
+  ]
+ },
  "configuracoes.empresaESistema.chooseTheFinanceCategoryWhere": {
   "pt": "Escolha a categoria do financeiro em que esse gasto costuma ser lançado.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetHints.tsx:214 (jsx)"
+  ]
+ },
+ "configuracoes.empresaESistema.chooseTheGroup": {
+  "pt": "Escolha o grupo",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:394 (atributo:placeholder)"
   ]
  },
  "configuracoes.empresaESistema.chooseTheProductionSetupOf": {
@@ -25741,6 +25781,12 @@
   "pt": "Escolha a unidade em que o bem trabalha: hora, m², km ou unidade.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetHints.tsx:97 (jsx)"
+  ]
+ },
+ "configuracoes.empresaESistema.chooseWhatHappensToEach": {
+  "pt": "Escolha o que acontece com cada material e produto deste setor: inativar junto ou mudar para outro setor. O que foi vendido não muda.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:236 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.cncEquipment": {
@@ -25932,13 +25978,19 @@
  "configuracoes.empresaESistema.create": {
   "pt": "Cria",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:450 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:474 (jsx)"
+  ]
+ },
+ "configuracoes.empresaESistema.createANewGroup": {
+  "pt": "Criar um grupo novo",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:406 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.createTheFirstPosition": {
   "pt": "Crie o primeiro cargo",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:84 (atributo:description)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:89 (atributo:description)"
   ]
  },
  "configuracoes.empresaESistema.current": {
@@ -25966,7 +26018,7 @@
  "configuracoes.empresaESistema.deactivateDepartment": {
   "pt": "Inativar setor",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:211 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:483 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.deactivateTheDepartment": {
@@ -25975,13 +26027,19 @@
    "sectorName"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:179 (frase)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:233 (frase)"
   ]
  },
  "configuracoes.empresaESistema.deactivateThisCompany": {
   "pt": "Deseja inativar esta empresa?",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/NewCompanyInfo.tsx:387 (atributo:title)"
+  ]
+ },
+ "configuracoes.empresaESistema.deactivateWithIt": {
+  "pt": "Inativar junto",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:126 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.decrease": {
@@ -26012,7 +26070,7 @@
  "configuracoes.empresaESistema.delete": {
   "pt": "Exclui",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:451 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:475 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.delete2": {
@@ -26086,7 +26144,7 @@
  "configuracoes.empresaESistema.departmentSettings": {
   "pt": "Configuração de setores",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:228 (atributo:title)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:250 (atributo:title)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/page.tsx:31 (propriedade:title)"
   ]
  },
@@ -26201,7 +26259,7 @@
  "configuracoes.empresaESistema.edit": {
   "pt": "Edita",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:449 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:473 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.editAsset": {
@@ -26537,7 +26595,7 @@
  "configuracoes.empresaESistema.export": {
   "pt": "Exporta",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:452 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:476 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.facebook": {
@@ -26640,6 +26698,15 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetOffsetTab.tsx:101 (propriedade:label)"
   ]
  },
+ "configuracoes.empresaESistema.group": {
+  "pt": "Grupo: {group}",
+  "vars": [
+   "group"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:368 (frase)"
+  ]
+ },
  "configuracoes.empresaESistema.groupCreated": {
   "pt": "Grupo criado",
   "usos": [
@@ -26651,6 +26718,12 @@
   "pt": "Grupo excluído",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/grupos/components/AssetGroups.tsx:87 (aviso)"
+  ]
+ },
+ "configuracoes.empresaESistema.groupInTheNewDepartment": {
+  "pt": "Grupo no setor novo",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:393 (atributo:aria-label)"
   ]
  },
  "configuracoes.empresaESistema.groupOfEquivalentAssets": {
@@ -26680,6 +26753,15 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/grupos/components/AssetGroups.tsx:122 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/grupos/components/AssetGroups.tsx:123 (atributo:title)"
+  ]
+ },
+ "configuracoes.empresaESistema.groupsInThisDepartment": {
+  "pt": "Grupos deste setor ({valor})",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:453 (atributo:title)"
   ]
  },
  "configuracoes.empresaESistema.groupsOfEquivalentAssets": {
@@ -26917,6 +26999,15 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetHints.tsx:30 (jsx)"
   ]
  },
+ "configuracoes.empresaESistema.itemsWithoutADestination": {
+  "pt": "Itens sem destino: {pending}",
+  "vars": [
+   "pending"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:466 (frase)"
+  ]
+ },
  "configuracoes.empresaESistema.lastOccurrence": {
   "pt": "Última ocorrência",
   "usos": [
@@ -27039,6 +27130,15 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanySettingsClient.tsx:77 (propriedade:description)"
   ]
  },
+ "configuracoes.empresaESistema.materialsInThisDepartment": {
+  "pt": "Materiais deste setor ({valor})",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:261 (atributo:title)"
+  ]
+ },
  "configuracoes.empresaESistema.maximumSheetHeightMm": {
   "pt": "Folha máxima: altura (mm)",
   "usos": [
@@ -27152,13 +27252,22 @@
  "configuracoes.empresaESistema.moveDown": {
   "pt": "Descer na ordem",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:323 (atributo:tooltip)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:345 (atributo:tooltip)"
+  ]
+ },
+ "configuracoes.empresaESistema.moveTo": {
+  "pt": "Mudar para {name}",
+  "vars": [
+   "name"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:129 (frase)"
   ]
  },
  "configuracoes.empresaESistema.moveUp": {
   "pt": "Subir na ordem",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:311 (atributo:tooltip)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:333 (atributo:tooltip)"
   ]
  },
  "configuracoes.empresaESistema.msMatoGrossoDoSul": {
@@ -27191,6 +27300,13 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step5.tsx:128 (atributo:label)"
+  ]
+ },
+ "configuracoes.empresaESistema.nameOfTheNewGroup": {
+  "pt": "Nome do grupo novo",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:415 (atributo:placeholder)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:416 (atributo:aria-label)"
   ]
  },
  "configuracoes.empresaESistema.natureAndCategorySuggestedFrom": {
@@ -27248,7 +27364,7 @@
   "pt": "Novo setor",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Actions/Edit/index.tsx:232 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:241 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:263 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.newNameFor": {
@@ -27353,7 +27469,7 @@
  "configuracoes.empresaESistema.noDepartmentsFound": {
   "pt": "Nenhum setor encontrado",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:252 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/Main.tsx:274 (atributo:title)"
   ]
  },
  "configuracoes.empresaESistema.noFilesStoredYet": {
@@ -27392,10 +27508,16 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/PaymentsTable.tsx:82 (atributo:title)"
   ]
  },
+ "configuracoes.empresaESistema.noPositionsFound": {
+  "pt": "Nenhum cargo encontrado.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:105 (atributo:description)"
+  ]
+ },
  "configuracoes.empresaESistema.noPositionsYet": {
   "pt": "Nenhum cargo cadastrado",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:83 (atributo:title)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:88 (atributo:title)"
   ]
  },
  "configuracoes.empresaESistema.noPrice": {
@@ -27469,7 +27591,7 @@
  "configuracoes.empresaESistema.notNow": {
   "pt": "Agora não",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:145 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:137 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemComplements.tsx:393 (jsx)"
   ]
  },
@@ -27749,7 +27871,7 @@
  "configuracoes.empresaESistema.permissionsSaved": {
   "pt": "Permissões salvas",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:332 (aviso)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:356 (aviso)"
   ]
  },
  "configuracoes.empresaESistema.personalDetails": {
@@ -27839,8 +27961,8 @@
  "configuracoes.empresaESistema.positionPermissions": {
   "pt": "Permissões do cargo",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:427 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:157 (atributo:tooltip)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:451 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:166 (atributo:tooltip)"
   ]
  },
  "configuracoes.empresaESistema.positionSaved": {
@@ -27852,7 +27974,7 @@
  "configuracoes.empresaESistema.positions": {
   "pt": "Cargos",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:70 (atributo:title)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:75 (atributo:title)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/page.tsx:9 (propriedade:title)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Main.tsx:119 (jsx)"
   ]
@@ -28033,7 +28155,25 @@
    "passingProducts"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:194 (frase)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:252 (frase)"
+  ]
+ },
+ "configuracoes.empresaESistema.productsFromOtherDepartmentsThat": {
+  "pt": "Produtos de outros setores que passam por este ({valor})",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:436 (atributo:title)"
+  ]
+ },
+ "configuracoes.empresaESistema.productsInThisDepartment": {
+  "pt": "Produtos deste setor ({valor})",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:329 (atributo:title)"
   ]
  },
  "configuracoes.empresaESistema.productsOfTheDepartment": {
@@ -28042,7 +28182,7 @@
    "sectorName"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:77 (frase)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:69 (frase)"
   ]
  },
  "configuracoes.empresaESistema.productsOfThisDepartmentBecome": {
@@ -28051,7 +28191,7 @@
    "ownProducts"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:187 (frase)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:245 (frase)"
   ]
  },
  "configuracoes.empresaESistema.productsPrintedOnItWill": {
@@ -28322,7 +28462,7 @@
  "configuracoes.empresaESistema.restrictedActionsOutsideTheDay": {
   "pt": "Ações restritas, fora do dia a dia",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:725 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:827 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.resubscribeToPlan": {
@@ -28759,7 +28899,7 @@
  "configuracoes.empresaESistema.teamMembers": {
   "pt": "Colaboradores",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:104 (jsx)",
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Main.tsx:113 (jsx)",
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettings.tsx:125 (propriedade:label)",
    "src/app/(app-sidebar)/producao/gerenciador/components/SectorScreen.tsx:686 (jsx)",
    "src/app/(app-sidebar)/producao/gerenciador/components/SectorScreen.tsx:687 (atributo:title)"
@@ -28840,7 +28980,7 @@
    "item"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:216 (validacao)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:240 (validacao)"
   ]
  },
  "configuracoes.empresaESistema.texto4": {
@@ -28899,12 +29039,6 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetReadingsCard.tsx:144 (jsx)"
-  ]
- },
- "configuracoes.empresaESistema.theAdministratorAlreadyHasAccess": {
-  "pt": "O administrador já tem acesso a tudo. Aqui você escolhe se A receber e A pagar aparecem no menu dele.",
-  "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:432 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.theAmountIsSpreadOver": {
@@ -29122,7 +29256,7 @@
  "configuracoes.empresaESistema.theTagNextToThe": {
   "pt": "A etiqueta ao lado da permissão mostra o plano que a liberou.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:433 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:457 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.theTimePerUnitIn": {
@@ -29152,13 +29286,25 @@
  "configuracoes.empresaESistema.theseAreTheProductsThe": {
   "pt": "Estes são os produtos que o sistema sugere para este setor. Desmarque o que a sua empresa não vende: só os marcados entram no cadastro, todos com o preço inicial de R$ 100,00 para você ajustar. Esta lista aparece só agora, na primeira vez que o setor é ativado.",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:79 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:71 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.theyApplyToSalesSeries": {
   "pt": "Valem para as séries de venda sem texto próprio. Cada série pode ter os seus em Configurações › Vendas › Séries de venda.",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/Steps/Step3/index.tsx:167 (jsx)"
+  ]
+ },
+ "configuracoes.empresaESistema.theyBecomeInactiveAlongWith": {
+  "pt": "Ficam inativos junto com o setor:",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:455 (jsx)"
+  ]
+ },
+ "configuracoes.empresaESistema.theyStayActiveAndOnly": {
+  "pt": "Eles continuam ativos e só perdem esta etapa.",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:439 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.theyWillNoLongerBe": {
@@ -29398,7 +29544,7 @@
  "configuracoes.empresaESistema.turnOnWithNoProducts": {
   "pt": "Ativar sem produtos",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:154 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:146 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.turnOnWithProducts": {
@@ -29407,7 +29553,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:153 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:145 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.type": {
@@ -29482,6 +29628,12 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/index.tsx:136 (jsx)"
   ]
  },
+ "configuracoes.empresaESistema.usedInTheBuildUp": {
+  "pt": "Usado na composição:",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:304 (jsx)"
+  ]
+ },
  "configuracoes.empresaESistema.userCreated": {
   "pt": "Usuário criado",
   "usos": [
@@ -29553,7 +29705,7 @@
  "configuracoes.empresaESistema.view": {
   "pt": "Visualiza",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:448 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/cargos/components/Actions/Permissions/index.tsx:472 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.viewAgreement": {
@@ -29635,7 +29787,7 @@
  "configuracoes.empresaESistema.whatWasAlreadySoldDoes": {
   "pt": "O que foi vendido não muda. Daqui para a frente:",
   "usos": [
-   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorActivation.tsx:181 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:237 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.whatYourCompanyDoes": {
@@ -29696,6 +29848,12 @@
   "pt": "Esta máquina imprime em qual processo?",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/AssetPrintingTab.tsx:98 (jsx)"
+  ]
+ },
+ "configuracoes.empresaESistema.willBeRemovedFromThe": {
+  "pt": "Vai sair da composição:",
+  "usos": [
+   "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/setores/components/SectorInactivation.tsx:303 (jsx)"
   ]
  },
  "configuracoes.empresaESistema.withCltEmploymentAndThe": {
@@ -47557,7 +47715,7 @@
   "pt": "Parcelas",
   "usos": [
    "src/app/(app-sidebar)/estoque/compras/components/Purchases.tsx:884 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/InstallmentQty.tsx:101 (atributo:label)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/InstallmentQty.tsx:106 (atributo:label)"
   ]
  },
  "estoque.compras.invoice": {
@@ -76068,7 +76226,7 @@
    "minInstallmentQty"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/InstallmentQty.tsx:94 (propriedade:label)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/InstallmentQty.tsx:99 (propriedade:label)"
   ]
  },
  "vendas.orcamentos.yield": {
