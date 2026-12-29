@@ -54,7 +54,11 @@ export function InactivateMaterialDialog({
     queryFn: () => getMaterialUsage({ materialId: material.id }),
     enabled: open && inactivating,
   })
-  const usage = data?.data || []
+  // Quem fica sem material vem primeiro (Maicol, 18/12/2026)
+  const usage = [...(data?.data || [])].sort(
+    (x, y) => Number(!!y.alone) - Number(!!x.alone),
+  )
+  const without = usage.filter((item) => item.alone).length
 
   const confirm = async () => {
     setSaving(true)
@@ -110,9 +114,15 @@ export function InactivateMaterialDialog({
               <p className="text-sm text-gray">
                 Ele está em {usage.length}{' '}
                 {usage.length === 1 ? 'composição' : 'composições'} e vai sair
-                de todas. Onde ele era a única opção da linha, a linha sai da
-                etapa. Os orçamentos já feitos não mudam.
+                de todas. Os orçamentos já feitos não mudam.
               </p>
+              {without > 0 && (
+                <p className="rounded-lg border border-warning-200 bg-warning-25 px-3 py-2 text-sm text-gray-800">
+                  {without === 1
+                    ? 'Em 1 delas ele é o único material da etapa. Ela fica sem material até você escolher outro.'
+                    : `Em ${without} delas ele é o único material da etapa. Elas ficam sem material até você escolher outro.`}
+                </p>
+              )}
               <ul className="max-h-64 divide-y divide-gray-100 overflow-y-auto rounded-lg border border-gray-200">
                 {usage.map((item, index) => (
                   <li
@@ -127,9 +137,14 @@ export function InactivateMaterialDialog({
                         Etapa {item.stage}
                       </span>
                     </span>
-                    <Badge variant="neutralLight">
-                      {item.kind === 'PRODUCT' ? 'Produto' : 'Processo'}
-                    </Badge>
+                    <span className="flex shrink-0 items-center gap-2">
+                      {item.alone && (
+                        <Badge variant="warningLight">Fica sem material</Badge>
+                      )}
+                      <Badge variant="neutralLight">
+                        {item.kind === 'PRODUCT' ? 'Produto' : 'Processo'}
+                      </Badge>
+                    </span>
                   </li>
                 ))}
               </ul>

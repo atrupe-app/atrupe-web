@@ -8,7 +8,7 @@ import {
   FormControl,
   FormMessage,
 } from '@/components/ui/form'
-import { Label } from '@/components/ui/label'
+import { Label, RequiredMark } from '@/components/ui/label'
 import {
   Select,
   SelectItem,
@@ -40,6 +40,8 @@ export interface SelectOption {
 interface FormSelectProps<T extends FieldValues> {
   name: Path<T>
   label?: string
+  labelSuffix?: React.ReactNode
+  requiredMark?: boolean
   placeholder?: string
   options: SelectOption[]
   width?: string
@@ -52,6 +54,8 @@ interface FormSelectProps<T extends FieldValues> {
 export function FormSelect<T extends FieldValues>({
   name,
   label,
+  labelSuffix,
+  requiredMark,
   placeholder = label,
   options,
   width = 'flex-[1_0_100px]',
@@ -68,7 +72,17 @@ export function FormSelect<T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem className={cn('flex flex-col', width)}>
-          {label ? <FormLabel>{label}</FormLabel> : null}
+          {label ? (
+            <FormLabel>
+              {label}
+              {requiredMark ? <RequiredMark /> : null}
+              {labelSuffix ? (
+                <span className="ml-1 inline-flex align-middle">
+                  {labelSuffix}
+                </span>
+              ) : null}
+            </FormLabel>
+          ) : null}
           <Select
             onValueChange={(value) => {
               field.onChange(value)
@@ -115,6 +129,7 @@ interface SelectBasicProps {
   // O (i) ao lado do rótulo (20/11/2026), no lugar de uma linha solta
   // embaixo do campo
   labelSuffix?: React.ReactNode
+  requiredMark?: boolean
   placeholder?: string
   options: SelectOption[]
   disabled?: boolean
@@ -130,6 +145,7 @@ export function SelectBasic({
   name,
   label,
   labelSuffix,
+  requiredMark,
   hideLabel,
   placeholder = label,
   options,
@@ -148,11 +164,13 @@ export function SelectBasic({
         ) : null
       ) : labelSuffix ? (
         <div className="mb-2 flex items-center gap-1.5">
-          <Label htmlFor={name}>{label}</Label>
+          <Label htmlFor={name} requiredMark={requiredMark}>
+            {label}
+          </Label>
           {labelSuffix}
         </div>
       ) : (
-        <Label htmlFor={name} className="mb-2">
+        <Label htmlFor={name} className="mb-2" requiredMark={requiredMark}>
           {label}
         </Label>
       )}

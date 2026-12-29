@@ -48,6 +48,9 @@ interface Props {
   quantity: number
   initialSpec?: PrintSpec | null
   onChange: (spec: PrintSpec | null) => void
+  // Com a composição aprovada no PRO (20/12/2026) o quadro é o mesmo, sem
+  // o ajuste da sangria só deste item: o custo da composição não o seguiria
+  adjustable?: boolean
 }
 
 export function PrintCountPanel({
@@ -58,6 +61,7 @@ export function PrintCountPanel({
   quantity,
   initialSpec,
   onChange,
+  adjustable = true,
 }: Props) {
   const [bleedMm, setBleedMm] = useState<number | null>(
     typeof initialSpec?.bleedMm === 'number' ? initialSpec.bleedMm : null,
@@ -152,14 +156,16 @@ export function PrintCountPanel({
             <span className="text-gray">
               {`Sangria de ${preview.bleed.mm} mm por lado, ${SOURCE_TEXT[preview.bleed.source]}.`}
             </span>
-            <Button
-              type="button"
-              variant="link"
-              className="h-auto p-0"
-              onClick={() => setBleedMm(preview.bleed.mm)}
-            >
-              Ajustar neste item
-            </Button>
+            {adjustable && (
+              <Button
+                type="button"
+                variant="link"
+                className="h-auto p-0"
+                onClick={() => setBleedMm(preview.bleed.mm)}
+              >
+                Ajustar neste item
+              </Button>
+            )}
           </>
         )}
       </div>

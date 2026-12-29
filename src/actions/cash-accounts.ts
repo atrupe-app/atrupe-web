@@ -74,6 +74,27 @@ const iconByCode: Record<string, string> = {
   '133': 'cresol',
   '136': 'unicred',
   '004': 'bancoDoNordeste',
+  // As outras empresas da mesma marca na lista do Banco Central: a conta no
+  // Asaas costuma ser a 461 (instituição de pagamento), e só a 545 tinha logo
+  '461': 'asaas',
+  '796': 'asaas',
+  '036': 'bancoBradesco',
+  '122': 'bancoBradesco',
+  '394': 'bancoBradesco',
+  '063': 'bancoBradesco',
+  '479': 'bancoItau',
+  '352': 'bancoSantanderBrasil',
+  '386': 'nubank',
+  '140': 'nubank',
+  '626': 'c6Bank',
+  '413': 'bancoVotorantim',
+  '016': 'bancoob',
+  '672': 'stonePagamentos',
+  '113': 'neon',
+  '426': 'neon',
+  '469': 'picPay',
+  '555': 'bancoPan',
+  '518': 'mercadoPago',
 }
 
 const toRule = (row: Raw): MethodRule => ({
@@ -130,6 +151,8 @@ export const getBankAccounts = async () => {
 }
 
 /** As formas da tabela de regras são as condições de pagamento reais. */
+export type PaymentMethodOption = { id: string; name: string; method?: string }
+
 export const getPaymentMethods = async () => {
   // A rota não aceita o filtro isActive (400, e a janela da conta ficava sem
   // nenhuma forma): as inativas saem aqui
@@ -137,13 +160,20 @@ export const getPaymentMethods = async () => {
     route: '/payment-condition',
     params: { page: '1', limit: '100' },
   })
-  if (!res.success)
-    return fail(res.message, [] as { id: string; name: string }[])
+  if (!res.success) return fail(res.message, [] as PaymentMethodOption[])
   const rows: Raw[] = res.data?.data ?? res.data ?? []
   return ok(
     rows
       .filter((row) => row.isActive !== false)
-      .map((row) => ({ id: row.id as string, name: row.name as string })),
+      .map(
+        (row): PaymentMethodOption => ({
+          id: row.id as string,
+          name: row.name as string,
+          // O meio de pagamento da forma (Dinheiro, Pix, Cartão de Crédito…):
+          // é por ele que a conta nova já vem configurada
+          method: (row.paymentMethod?.name as string | undefined) ?? '',
+        }),
+      ),
   )
 }
 

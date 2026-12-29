@@ -21,12 +21,18 @@ export type ItemLineInput =
   | {
       kind: 'PART'
       productId: string
+      // A variação do produto acrescentado (o acabamento do LITE)
+      variationId?: string
       followsBase?: boolean
       measure?: Measure
+      // O campo do valor fechado por faixa (folhas por apostila)
+      extra?: number
     }
   | {
       kind: 'LOOSE'
       description: string
+      // O fornecedor do cadastro: vai na conta a pagar da aprovação
+      supplierId?: string
       supplier?: string
       cost: number
       price?: number
@@ -39,6 +45,14 @@ export type LinePreview = {
   instructions: { stage: string; text: string }[]
   suggestedPrice?: number | null
   markup?: number | null
+  // Como o preço do produto acrescentado se formou: a faixa de quantidade
+  // que valeu e o mínimo cobrado. O preço por unidade só vem com valores
+  detail?: {
+    unitKind: string
+    unitPrice?: number
+    tierFrom: number | null
+    minimum: number | null
+  } | null
 }
 
 export type LineItemTotals = { id: string; linesTotal?: number; total?: number }

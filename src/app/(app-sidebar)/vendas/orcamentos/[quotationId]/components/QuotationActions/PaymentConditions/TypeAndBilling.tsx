@@ -5,6 +5,7 @@ import { billingOptions } from '@/app/(app-sidebar)/configuracoes/vendas/series-
 
 import { QuotationPaymentConditionsType } from './schema'
 import type { QuotationType } from '@/types/sales/quotation'
+import { InfoHint } from '@/components/common/InfoHint'
 
 const typeOptions = [
   { value: 'NFE', label: 'NF-e' },
@@ -37,6 +38,18 @@ export function TypeAndBilling({ quotationData }: Props) {
     <>
       <FormSelect<QuotationPaymentConditionsType>
         name="type"
+        labelSuffix={
+          <InfoHint title="Nota">
+            <p>
+              Escolha a nota fiscal desta venda: de produto (NF-e) ou de serviço
+              (NFS-e).
+            </p>
+            <p>
+              Se ainda não sabe, deixe &quot;A definir&quot; e escolha na hora
+              de faturar.
+            </p>
+          </InfoHint>
+        }
         label="Nota"
         options={typeOptions}
         width="flex-[1_0_100px]"
@@ -44,6 +57,15 @@ export function TypeAndBilling({ quotationData }: Props) {
 
       <FormSelect<QuotationPaymentConditionsType>
         name="billing"
+        labelSuffix={
+          <InfoHint title="Faturamento">
+            <p>
+              Escolha quando a cobrança é gerada: na aprovação do pedido ou só
+              na entrega.
+            </p>
+            <p>Quando o campo vem travado, quem define é a série da venda.</p>
+          </InfoHint>
+        }
         label="Faturamento"
         options={filteredBillingOptions}
         width="flex-[1_0_200px]"

@@ -17,6 +17,12 @@ import { useState, type ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Icon } from '@/components/ui/icon'
 import { Checkbox } from '@/components/ui/checkbox'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 
 // Components
 import { SectorIcon } from '@/components/common/SectorIcon'
@@ -43,8 +49,10 @@ import {
   IconHourglass,
   IconMessage,
   IconGripVertical,
+  IconListDetails,
   IconPaperclip,
   IconAlertTriangle,
+  IconArrowsExchange,
 } from '@tabler/icons-react'
 
 // A linha da lista: a tarefa e, no grupo de um dia, o bloco de agenda dela
@@ -97,13 +105,46 @@ export type QueueGroup = {
   alert?: boolean
 }
 
+// Seleção, entrega, imagem, previsão, tempo, O.S. e cliente, qualidade,
+// quantidade, situação e ações. A máquina saiu da linha (Maicol,
+// 27/12/2026): quem separa por equipamento são os tipos de tarefa, em cima
+// da fila; da qualidade fica a abreviatura
 const COLUMNS =
-  'grid grid-cols-[28px_48px_minmax(96px,0.8fr)_minmax(140px,1.6fr)_minmax(120px,1.2fr)_minmax(110px,1fr)_88px_minmax(110px,0.9fr)_minmax(150px,auto)] items-center gap-3'
+  'grid grid-cols-[28px_76px_52px_minmax(76px,0.8fr)_64px_minmax(100px,1.4fr)_56px_minmax(76px,1fr)_60px_156px] items-center gap-2'
 
 // No coletivo, uma coluna reservada para quem está na tarefa (como no
 // legado, Maicol 25/11/2026)
 const COLUMNS_SLOT =
-  'grid grid-cols-[28px_48px_minmax(96px,0.8fr)_minmax(120px,1.6fr)_minmax(120px,1.2fr)_minmax(90px,1fr)_80px_minmax(100px,0.9fr)_minmax(124px,0.8fr)_minmax(110px,auto)] items-center gap-3'
+  'grid grid-cols-[28px_76px_52px_minmax(76px,0.8fr)_64px_minmax(96px,1.4fr)_56px_minmax(72px,1fr)_60px_112px_140px] items-center gap-2'
+
+// A Agenda de todos os setores: a coluna leva a etapa e o setor, e não há
+// ações na linha
+const COLUMNS_SECTOR =
+  'grid grid-cols-[28px_76px_52px_minmax(76px,0.8fr)_64px_minmax(100px,1.3fr)_minmax(110px,1.3fr)_minmax(76px,1fr)_60px_24px] items-center gap-2'
+
+// A cor da bolinha da situação, as mesmas de Produção › Setores
+const STATUS_DOT: Record<string, string> = {
+  NOT_STARTED: 'bg-gray-400',
+  IN_PROGRESS: 'bg-blue-500',
+  PAUSED: 'bg-blue-light-500',
+  PENDING: 'bg-warning-500',
+  DONE: 'bg-success-500',
+  CANCELED: 'bg-error-500',
+}
+
+// A data da linha: o dia da semana por extenso em cima do dia e mês, como em
+// Produção › Setores. A data vem só com o dia ou com a hora
+const dateOf = (value: string) =>
+  new Date(value.length === 10 ? `${value}T12:00:00` : value)
+const weekdayOf = (value: string) =>
+  dateOf(value)
+    .toLocaleDateString('pt-BR', { weekday: 'long' })
+    .replace('-feira', '')
+const dayMonthOf = (value: string) =>
+  dateOf(value).toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+  })
 
 const NO_FORECASTS = new Map<string, Forecast>()
 const NO_SELECTION = new Set<string>()
@@ -143,7 +184,10 @@ export function QueueList({
   slot?: (item: TaskView) => ReactNode
 }) {
   const [dragging, setDragging] = useState<TaskView | null>(null)
-  const columns = slot ? COLUMNS_SLOT : COLUMNS
+  const columns = showSector ? COLUMNS_SECTOR : slot ? COLUMNS_SLOT : COLUMNS
+  // A primeira coluna nasce na data de entrega; o título troca para a data
+  // da aprovação e volta (Maicol, 27/12/2026, como em Setores)
+  const [byApproval, setByApproval] = useState(false)
 
   // Troca só no mesmo dia e na mesma máquina (GP-48 item 6). A troca mexe no
   // agendamento da tarefa: só entre linhas do bloco 1 (GP-52)
@@ -156,31 +200,59 @@ export function QueueList({
 
   return (
     <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-      <div className={slot ? 'min-w-[1060px]' : 'min-w-[1020px]'}>
+      <div className={slot ? 'min-w-[860px]' : 'min-w-[760px]'}>
         <div
           className={cn(
             columns,
-            'border-b border-gray-200 bg-gray-50 px-4 py-2 text-xs font-medium text-gray',
+            'border-b border-gray-200 bg-gray-50 px-4 py-1.5 text-xs font-medium text-gray',
           )}
         >
           <span />
-          <span>Arte</span>
+          <span>
+            <button
+              type="button"
+              onClick={() => setByApproval((value) => !value)}
+              title={
+                byApproval
+                  ? 'Mostrando a data da aprovação. Clique para ver a entrega.'
+                  : 'Mostrando a data de entrega. Clique para ver a aprovação.'
+              }
+              className="-mx-1.5 flex items-center gap-1 rounded-md border border-gray-200 bg-white px-1.5 py-0.5 text-gray-900 hover:border-brand-400 hover:text-brand-700"
+            >
+              {byApproval ? 'Aprov.' : 'Entrega'}
+              <Icon icon={IconArrowsExchange} size="sm" />
+            </button>
+          </span>
+          <span>Imagem</span>
           <span>Previsão</span>
-          <span>Cliente e O.S.</span>
-          <span>Máquina e qualidade</span>
-          <span>Quantidade</span>
           <span>Tempo</span>
+          <span>O.S. e cliente</span>
+          <span>{showSector ? 'Etapa e máquina' : 'Qualid.'}</span>
+          <span>Quantidade</span>
           <span>Situação</span>
-          {slot && <span>Na tarefa</span>}
-          <span className="text-right">Ações</span>
+          {slot && (
+            <span className="sticky right-[156px] -mr-2 bg-gray-50 pl-3 pr-2">
+              Na tarefa
+            </span>
+          )}
+          {/* Sem ações na linha (a Agenda de todos os setores), a coluna
+              não fica presa: presa e vazia, cobria o Tempo */}
+          <span
+            className={cn(
+              'text-right',
+              actions && 'sticky right-0 -mr-4 bg-gray-50 pr-4',
+            )}
+          >
+            {actions ? 'Ações' : ''}
+          </span>
         </div>
 
         {groups.map((group) => (
           <section key={group.key}>
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-gray-100 bg-gray-25 px-4 py-2">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-gray-100 bg-gray-25 px-4 py-1.5">
               <h3
                 className={cn(
-                  'text-sm font-semibold text-gray-900',
+                  'text-xs font-semibold text-gray-900',
                   group.alert && 'text-error-700',
                 )}
               >
@@ -248,7 +320,7 @@ export function QueueList({
                   }
                   className={cn(
                     columns,
-                    'cursor-pointer border-b border-gray-100 px-4 py-3 text-sm transition last:border-b-0 hover:bg-gray-25',
+                    'cursor-pointer border-b border-gray-100 px-4 py-2 type-queue-row transition last:border-b-0 hover:bg-gray-25',
                     (swap || takesPerson) &&
                       'bg-brand-25 outline-dashed outline-1 outline-brand-400',
                     selected.has(item.id) && 'bg-brand-25',
@@ -280,18 +352,40 @@ export function QueueList({
                     )}
                   </div>
 
+                  <div className="whitespace-nowrap capitalize text-gray-900">
+                    {byApproval ? (
+                      <>
+                        <p className="font-medium">
+                          {item.project.approvedAt
+                            ? dayMonthOf(item.project.approvedAt)
+                            : '-'}
+                        </p>
+                        <p className="normal-case text-gray">
+                          Entrega {shortDate(item.project.due)}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-medium">
+                          {weekdayOf(item.project.due)}
+                        </p>
+                        <p>{dayMonthOf(item.project.due)}</p>
+                      </>
+                    )}
+                  </div>
+
                   {item.itemImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={item.itemImage}
                       alt={item.itemName}
-                      className="size-11 rounded-md border border-gray-200 object-cover"
+                      className="aspect-[4/3] w-12 rounded-md border border-gray-200 object-cover"
                     />
                   ) : (
                     <SectorIcon
                       name={item.sector}
-                      size="lg"
-                      className="size-11"
+                      size="md"
+                      className="size-9"
                     />
                   )}
 
@@ -334,42 +428,7 @@ export function QueueList({
                     />
                   </div>
 
-                  <div className="min-w-0">
-                    <p className="truncate font-medium text-gray-900">
-                      {item.project.client}
-                    </p>
-                    <p className="truncate text-xs text-gray">
-                      <span className="font-mono">{item.code}</span> · O.S.{' '}
-                      {item.project.number} · {item.itemName}
-                    </p>
-                    <p className="text-xs text-gray">
-                      Entrega {shortDate(item.project.due)}
-                    </p>
-                  </div>
-
-                  <div className="min-w-0 text-xs">
-                    <p className="flex items-center gap-1.5 truncate text-gray-800">
-                      {showSector && (
-                        <SectorIcon name={item.sector} size="sm" />
-                      )}
-                      <span className="truncate">
-                        {showSector ? `${item.stageName} · ` : ''}
-                        {item.machine ||
-                          (showSector ? item.sector : item.stageName)}
-                      </span>
-                    </p>
-                    {item.machineQuality && (
-                      <p className="truncate text-gray">
-                        {item.machineQuality}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="min-w-0 text-xs text-gray-700">
-                    <p className="truncate">{item.measureText}</p>
-                  </div>
-
-                  <div className="text-xs">
+                  <div className="type-queue-row">
                     {/* A etapa sem tempo na composição (a vazia que veio do
                         LITE) entra na fila sem previsão, com o aviso */}
                     {!item.estimatedMinutes && !(split && item.block) ? (
@@ -400,10 +459,93 @@ export function QueueList({
                     )}
                   </div>
 
+                  {/* Só o número da O.S. e o cliente (Maicol, 27/12/2026): o
+                      resto está na janela que o botão abre */}
+                  <div className="min-w-0">
+                    <p className="flex items-center gap-1 font-medium text-gray-900">
+                      <span className="truncate">
+                        O.S. {item.project.number}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          onOpen(item.id)
+                        }}
+                        aria-label={`Ver todas as informações de ${item.itemName}`}
+                        title="Ver todas as informações"
+                        className="shrink-0 rounded p-0.5 text-gray hover:bg-gray-100 hover:text-gray-900"
+                      >
+                        <Icon icon={IconListDetails} size="sm" />
+                      </button>
+                    </p>
+                    <p className="truncate text-gray">{item.project.client}</p>
+                  </div>
+
+                  {showSector ? (
+                    <div className="min-w-0 type-queue-row">
+                      <p className="flex items-center gap-1.5 truncate text-gray-800">
+                        {showSector && (
+                          <SectorIcon name={item.sector} size="sm" />
+                        )}
+                        <span className="truncate">
+                          {showSector ? `${item.stageName} · ` : ''}
+                          {item.machine ||
+                            (showSector ? item.sector : item.stageName)}
+                        </span>
+                      </p>
+                      {item.machineQuality && (
+                        <p className="truncate text-gray">
+                          {item.machineQuality}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    // Só a abreviatura da qualidade; a máquina e o nome
+                    // inteiro aparecem ao passar o mouse e na janela
+                    <div
+                      className="min-w-0 truncate font-medium text-gray-800"
+                      title={[item.machine, item.machineQuality]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    >
+                      {item.machineQualityShort || item.machineQuality || '-'}
+                    </div>
+                  )}
+
+                  <div className="min-w-0 type-queue-row text-gray-700">
+                    <p className="truncate text-gray-900">
+                      {item.measureText.split(' · ')[0]}
+                    </p>
+                    {item.measureText.includes(' · ') && (
+                      <p className="truncate text-gray">
+                        {item.measureText.split(' · ').slice(1).join(' · ')}
+                      </p>
+                    )}
+                  </div>
+
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <Badge variant={badge.variant} size="sm">
-                      {badge.text}
-                    </Badge>
+                    {/* Só a bolinha com a cor da situação; o nome aparece ao
+                        passar o mouse (Maicol, 27/12/2026, como em Setores) */}
+                    <TooltipProvider delayDuration={100}>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <span
+                            role="img"
+                            aria-label={badge.text}
+                            className="inline-flex size-6 items-center justify-center"
+                          >
+                            <span
+                              className={cn(
+                                'size-3 rounded-full',
+                                STATUS_DOT[item.status] ?? 'bg-gray-400',
+                              )}
+                            />
+                          </span>
+                        </TooltipTrigger>
+                        <TooltipContent>{badge.text}</TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
                     <BlockBadge task={item} block={item.block} />
                     {item.priority === 'URGENT' && (
                       <Badge variant="errorLight" size="sm">
@@ -411,7 +553,7 @@ export function QueueList({
                       </Badge>
                     )}
                     {!!item.comments && (
-                      <span className="flex items-center gap-0.5 text-xs text-gray">
+                      <span className="flex items-center gap-0.5 type-queue-row text-gray">
                         <Icon
                           icon={IconMessage}
                           size="sm"
@@ -452,8 +594,11 @@ export function QueueList({
                     )}
                   </div>
 
+                  {/* No coletivo, quem está na tarefa fica preso junto das
+                      ações: é onde se solta o colaborador */}
                   {slot && (
                     <div
+                      className="sticky right-[156px] -my-2 -mr-2 flex items-center self-stretch bg-white py-2 pl-3 pr-2 shadow-[-8px_0_8px_-8px_rgba(16,24,40,0.12)]"
                       onClick={(event) => event.stopPropagation()}
                       onKeyDown={(event) => event.stopPropagation()}
                       role="presentation"
@@ -462,8 +607,16 @@ export function QueueList({
                     </div>
                   )}
 
+                  {/* Presa à direita: em tela estreita a tabela rola, mas o
+                      Play e o Agendar ficam sempre à vista (27/12/2026) */}
                   <div
-                    className="flex flex-wrap items-center justify-end gap-2"
+                    className={cn(
+                      actions &&
+                        'sticky right-0 -my-2 -mr-4 flex flex-wrap content-center items-center justify-end gap-1.5 self-stretch bg-white py-2 pr-4',
+                      actions &&
+                        !slot &&
+                        'pl-3 shadow-[-8px_0_8px_-8px_rgba(16,24,40,0.12)]',
+                    )}
                     onClick={(event) => event.stopPropagation()}
                     onKeyDown={(event) => event.stopPropagation()}
                     role="presentation"
@@ -474,7 +627,7 @@ export function QueueList({
               )
             })}
             {!group.tasks.length && (
-              <p className="px-4 py-4 text-sm text-gray">Nada aqui.</p>
+              <p className="px-4 py-3 type-queue-row text-gray">Nada aqui.</p>
             )}
           </section>
         ))}
@@ -494,26 +647,40 @@ function ForecastCell({
 }) {
   if (!forecast) {
     return (
-      <span className="text-xs text-gray">
+      <span className="type-queue-row text-gray">
         {item.schedule?.start ?? (item.schedule ? 'Só o dia' : 'Sem horário')}
       </span>
     )
   }
   return (
-    <div className="text-xs leading-5">
+    // Um horário em cima do outro e, numa terceira linha, centralizado e
+    // entre parênteses, o quanto passa (Maicol, 27/12/2026)
+    <div className="type-queue-row inline-flex flex-col items-center">
       <p
         className={cn(
           'font-medium tabular-nums text-gray-900',
           forecast.outside && 'text-error-700',
         )}
       >
-        {hhmm(forecast.start)}–{hhmm(forecast.end)}
+        {hhmm(forecast.start)}
       </p>
-      <p className="flex flex-wrap gap-x-1.5">
+      <p
+        className={cn(
+          'font-medium tabular-nums text-gray-900',
+          forecast.outside && 'text-error-700',
+        )}
+      >
+        {hhmm(forecast.end)}
+      </p>
+      <p className="flex flex-col items-center text-center">
+        {/* Só o quanto passou; o motivo aparece ao passar o mouse (Maicol,
+            27/12/2026) */}
         {forecast.breakExcess > 0 && (
-          <span className="font-medium text-warning-700">
-            {excess(forecast.breakExcess)} no intervalo
-          </span>
+          <ExcessHint
+            text={`(${excess(forecast.breakExcess)})`}
+            hint={`Passa ${excess(forecast.breakExcess).slice(1)} do horário do intervalo`}
+            className="text-warning-700"
+          />
         )}
         {forecast.maintenance && (
           <span className="font-medium text-error-700">
@@ -526,9 +693,11 @@ function ForecastCell({
           </span>
         )}
         {forecast.dayExcess > 0 && (
-          <span className="font-medium text-error-700">
-            {excess(forecast.dayExcess)} depois do expediente
-          </span>
+          <ExcessHint
+            text={`(${excess(forecast.dayExcess)})`}
+            hint={`Termina ${excess(forecast.dayExcess).slice(1)} depois do expediente`}
+            className="text-error-700"
+          />
         )}
         {forecast.delayMinutes > 0 && (
           <span className="text-gray">
@@ -540,5 +709,29 @@ function ForecastCell({
         )}
       </p>
     </div>
+  )
+}
+
+// O quanto a previsão passa do horário, com o motivo na dica
+function ExcessHint({
+  text,
+  hint,
+  className,
+}: {
+  text: string
+  hint: string
+  className: string
+}) {
+  return (
+    <TooltipProvider delayDuration={100}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <span className={cn('font-medium tabular-nums', className)}>
+            {text}
+          </span>
+        </TooltipTrigger>
+        <TooltipContent>{hint}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   )
 }

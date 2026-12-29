@@ -11,6 +11,7 @@ import { FetchingRegion } from '@/components/common/FetchingRegion'
 import { TablePagination } from '@/components/common/TablePagination'
 import { FilteredDataEmpty } from '@/components/common/TableEmptyState'
 import { CompleteRegistrationDialog } from '../CompleteRegistrationDialog'
+import { OrigemCell } from '@/app/(app-sidebar)/admin/components/OrigemDoCadastro'
 
 // UI
 import {
@@ -33,6 +34,7 @@ import { getData } from '@/actions/_cruds'
 
 // Libs
 import { formatToLocaleDate, formatToWeekDate } from '@/lib/formatDate'
+import type { OrigemNaLista } from '@/lib/origem-do-cadastro'
 
 // Third-party
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
@@ -54,6 +56,8 @@ export interface IncompleteRegistrationItem {
   emailVerified: boolean
   token: string | null
   expiresAt: string | null
+  /** De qual anúncio ou canal o cadastro veio. */
+  origin?: OrigemNaLista | null
 }
 
 interface GroupedData {
@@ -165,6 +169,7 @@ export function Data({ searchParams, searchDescription }: Props) {
                     <TableHead>Token</TableHead>
                     <TableHead>Usuário</TableHead>
                     <TableHead>Contato</TableHead>
+                    <TableHead>Origem</TableHead>
                     <TableHead>Validação e-mail</TableHead>
                     <TableHead>Criação</TableHead>
                     <TableHead></TableHead>
@@ -172,13 +177,13 @@ export function Data({ searchParams, searchDescription }: Props) {
                 </TableHeader>
                 <TableBody>
                   {isLoading ? (
-                    <TableSkeletonRows cols={7} />
+                    <TableSkeletonRows cols={8} />
                   ) : (
                     dataArray.map((group) => (
                       <Fragment key={group.date}>
                         <TableRow className="bg-gray-100">
                           <TableCell
-                            colSpan={7}
+                            colSpan={8}
                             className="text-gray font-medium text-xs py-3"
                           >
                             {formatToWeekDate(group?.date)}
@@ -211,6 +216,9 @@ export function Data({ searchParams, searchDescription }: Props) {
                                         {item.email}
                                       </p>
                                     </div>
+                                  </TableCell>
+                                  <TableCell>
+                                    <OrigemCell origem={item.origin} />
                                   </TableCell>
                                   <TableCell>
                                     {item.emailVerified ? (

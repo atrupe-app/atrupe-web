@@ -74,6 +74,8 @@ export function QuotationActions({ data, primaryAction, hidePrint }: Props) {
     </PermissionGate>
   ) : null
 
+  const hasItems = (data?.quotationItems?.length ?? 0) > 0
+
   return (
     <>
       {/* No celular, as ações viram só ícones lado a lado, numa linha: os
@@ -89,7 +91,8 @@ export function QuotationActions({ data, primaryAction, hidePrint }: Props) {
       >
         <div className="flex flex-wrap gap-4 max-sm:gap-2">
           {setClient}
-          {!hidePrint && (
+          {/* Proposta e resultado pedem ao menos um item (18/12/2026) */}
+          {!hidePrint && hasItems && (
             <PermissionGate permissions={['sale:quotation:view']}>
               <CustomButton
                 icon={IconPrinter}
@@ -100,7 +103,7 @@ export function QuotationActions({ data, primaryAction, hidePrint }: Props) {
           )}
           {/* Custo e margem da venda (ORC-8): permissão própria, valores e
               a base de custos */}
-          {hasFeature(FEATURES.COSTS.COST_BASE) && (
+          {hasFeature(FEATURES.COSTS.COST_BASE) && hasItems && (
             <PermissionGate
               requireAll
               permissions={['sale:quotation_result:view', 'values:values:view']}

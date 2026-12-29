@@ -25,10 +25,6 @@ import { FEATURES } from '@/consts/features'
 import {
   IconEye,
   IconEyeOff,
-  IconCalendarDot,
-  IconCalendarCheck,
-  IconSortAscending,
-  IconSortDescending,
   IconArrowsLeftRight,
   IconTags,
 } from '@tabler/icons-react'
@@ -48,7 +44,6 @@ interface Props extends SearchParamsType {
 export function TopActions({
   showTotals,
   setShowTotals,
-  searchParams,
   viewPermissions = ['financial:flow:view'],
   allowTransfer = false,
 }: Props) {
@@ -59,24 +54,14 @@ export function TopActions({
   // Os lançamentos sem categoria, com a sugestão de cada um (AF-4)
   const [uncategorizedOpen, setUncategorizedOpen] = useState(false)
   const { data: accountsRes } = useQuery({
-    enabled: allowTransfer && transferOpen,
+    // Carrega junto com a tela: a transferência só aparece com duas contas
+    enabled: allowTransfer,
     queryKey: ['bank-accounts'],
     queryFn: () => getBankAccounts(),
   })
   const accounts = (accountsRes?.data || []).filter(
     (account) => account.isActive,
   )
-
-  const searchParamsObject = new URLSearchParams(searchParams)
-  const params = new URLSearchParams(searchParamsObject.toString())
-
-  const handleFilter = (key: string, value: string) => {
-    params.set(key, value)
-
-    params.delete('page')
-
-    router.push(`?${params.toString()}`)
-  }
 
   const handleShowTotals = () => {
     setShowTotals(!showTotals)
@@ -85,46 +70,10 @@ export function TopActions({
   return (
     <div className="flex flex-wrap items-center gap-3">
       <TooltipProvider>
-        {/* EC-23: estes três só mudam a forma de ver a lista — não alteram
-            dado nenhum, então bastam a permissão de visualizar */}
+        {/* EC-23: mostrar os totais só muda a forma de ver a lista; basta a
+            permissão de visualizar. A ordem e a data da lista foram para
+            "Mais filtros" (Maicol, 22/12/2026) */}
         <PermissionGate permissions={viewPermissions}>
-          <ActionButton
-            tooltip={
-              searchParams.sort === 'asc'
-                ? 'Ordenação decrescente'
-                : 'Ordenação crescente'
-            }
-            size="iconMd"
-            variant="neutralOutline"
-            Icon={
-              searchParams.sort === 'asc'
-                ? IconSortDescending
-                : IconSortAscending
-            }
-            onClick={() => {
-              const newSort = searchParams.sort === 'asc' ? 'desc' : 'asc'
-              handleFilter('sort', newSort)
-            }}
-          />
-          <ActionButton
-            tooltip={
-              searchParams.dateType === 'paidDate'
-                ? 'Mostrar por data de vencimento'
-                : 'Mostrar por data de pagamento'
-            }
-            size="iconMd"
-            variant="neutralOutline"
-            Icon={
-              searchParams.dateType === 'paidDate'
-                ? IconCalendarDot
-                : IconCalendarCheck
-            }
-            onClick={() => {
-              const newDateType =
-                searchParams.dateType === 'paidDate' ? 'dueDate' : 'paidDate'
-              handleFilter('dateType', newDateType)
-            }}
-          />
           <ActionButton
             tooltip={showTotals ? 'Ocultar totais' : 'Mostrar totais'}
             size="iconMd"
@@ -152,7 +101,8 @@ export function TopActions({
             />
           </PermissionGate>
         )}
-        {allowTransfer && (
+        {/* Transferir pede duas contas (18/12/2026) */}
+        {allowTransfer && accounts.length > 1 && (
           <FeatureGate features={[FEATURES.FINANCIAL.CASH_CONTROL]}>
             <PermissionGate permissions={['financial:cash_control:create']}>
               <ActionButton

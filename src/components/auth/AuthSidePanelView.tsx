@@ -7,7 +7,7 @@
 import Image from 'next/image'
 
 // Components
-import { EvolutionCompact, EvolutionPanel } from './EvolutionPanel'
+import { EvolutionPanel } from './EvolutionPanel'
 import { LoginNoticeCard } from './LoginNoticeCard'
 
 // Config
@@ -42,7 +42,12 @@ function PanelImage({
   )
 }
 
-/** O painel de 738×705, à esquerda do cartão. */
+/**
+ * O painel de 738×705, à esquerda do cartão. O aumento de 12% de 14/12/2026
+ * saiu em 18/12/2026 (pedido do Maicol: a entrada inteira estava grande
+ * demais); o cartão encolheu junto, e o painel segue passando dele em cima e
+ * embaixo. Mudou a largura, mude o PANEL_WIDTH do FitToWidth.
+ */
 export function AuthSidePanelView({ image, notice }: Props) {
   return (
     <div className="relative h-[705px] w-[738px] shrink-0 overflow-hidden rounded-[30px] bg-gray-900">
@@ -60,15 +65,12 @@ export function AuthSidePanelView({ image, notice }: Props) {
   )
 }
 
-/** O mesmo quadro, acima do cartão, no celular e em telas estreitas. */
-export function AuthSidePanelCompact({ image, notice }: Props) {
-  if (notice) return <LoginNoticeCard notice={notice} className="p-5" />
-  if (image) {
-    return (
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-gray-900">
-        <PanelImage image={image} sizes="464px" />
-      </div>
-    )
-  }
-  return <EvolutionCompact />
+/**
+ * No celular e em telas estreitas a entrada fica só com o cartão (18/12/2026):
+ * a foto e a imagem do Super Admin não aparecem, porque cortadas numa faixa
+ * perdem o texto da arte. O aviso do período continua, acima do cartão.
+ */
+export function AuthSidePanelCompact({ notice }: Props) {
+  if (!notice) return null
+  return <LoginNoticeCard notice={notice} className="p-5" />
 }

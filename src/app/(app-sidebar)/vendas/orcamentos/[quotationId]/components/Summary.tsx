@@ -184,9 +184,12 @@ export function QuotationSummary({
                 <TooltipProvider>
                   {/* Abrir o orçamento basta "Visualiza" (decisão de 07/10/2026);
                       duplicar e editar continuam exigindo a permissão própria */}
-                  <PermissionGate permissions={['sale:quotation:create']}>
-                    <DuplicateDialog quotationData={data} />
-                  </PermissionGate>
+                  {/* Duplicar pede ao menos um item (18/12/2026) */}
+                  {(data?.quotationItems?.length ?? 0) > 0 && (
+                    <PermissionGate permissions={['sale:quotation:create']}>
+                      <DuplicateDialog quotationData={data} />
+                    </PermissionGate>
+                  )}
                   <PermissionGate permissions={editPermissions}>
                     <Button
                       type="button"

@@ -23,7 +23,7 @@ export function AiContextButton({
   variant?: ButtonProps['variant']
   className?: string
 }) {
-  const { visible, exceeded } = useAiAccess()
+  const { visible, exceeded, unavailable } = useAiAccess()
   const ask = useAiChat((state) => state.ask)
   if (!visible) return null
   return (
@@ -33,8 +33,14 @@ export function AiContextButton({
       variant={variant}
       className={className}
       LeftIcon={IconSparkles}
-      disabled={exceeded}
-      title={exceeded ? 'A cota do assistente deste mês acabou' : undefined}
+      disabled={exceeded || unavailable}
+      title={
+        unavailable
+          ? 'O assistente de IA está indisponível no momento'
+          : exceeded
+            ? 'A cota do assistente deste mês acabou'
+            : undefined
+      }
       onClick={() => ask({ message, context })}
     >
       {label}

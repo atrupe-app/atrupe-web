@@ -303,7 +303,7 @@ export function CashTransferDialog({
           />
           <div className="space-y-1.5">
             <label htmlFor="reason" className="text-sm font-medium">
-              Motivo (opcional)
+              Motivo
             </label>
             <Textarea
               id="reason"

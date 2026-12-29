@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/button'
 import { FormInput } from '@/components/common/form/FormInput'
 import { FormSelect } from '@/components/common/form/FormSelect'
 import { FormBrlInput } from '@/components/common/form/FormBrlInput'
+import { FormDatePickerInput } from '@/components/common/form/FormDatePickerInput'
 
 // Icons
 import { IconCircleCheck } from '@tabler/icons-react'
@@ -62,6 +63,7 @@ export function NewItemDialog({
   })
 
   const editMode = !!rowData
+  const advanceDueDate = rowData?.payable?.installments?.[0]?.dueDate
 
   const { reset, handleSubmit, formState } = form
 
@@ -73,14 +75,27 @@ export function NewItemDialog({
         description: rowData?.description || '',
         amount: rowData?.amount || 0,
         type: rowData?.type || 'INCREASE',
+        // A data que o vale já tem: o vencimento da despesa dele
+        paymentDate: advanceDueDate ? new Date(advanceDueDate) : undefined,
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editMode, rowData, open])
 
+  // O vale novo já vem com a data de hoje, que o usuário troca
+  useEffect(() => {
+    if (!editMode && open && isAdvance) {
+      form.setValue('paymentDate', new Date())
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editMode, open, isAdvance])
+
   const onSubmit = async (data: FormType) => {
     if (isAdvance) {
       data.type = 'ADVANCE'
+    } else {
+      // A data de pagamento é só do vale
+      delete data.paymentDate
     }
 
     if (rowData?.payable?.status === 'PAID') return
@@ -165,6 +180,13 @@ export function NewItemDialog({
                   startAdornment={<>R$</>}
                   width="flex-[1_0_300px]"
                 />
+                {isAdvance ? (
+                  <FormDatePickerInput
+                    name="paymentDate"
+                    label="Data de pagamento"
+                    width="flex-[1_0_300px]"
+                  />
+                ) : null}
               </div>
             </form>
           </Form>

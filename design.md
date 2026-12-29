@@ -286,6 +286,35 @@ Fonte: Allan › Inputs (frame "Input field" 10894:10507).
 
 Também na página: Textarea, Verification code (4 ou 6 dígitos), Mega input e editor WYSIWYG (barra e tooltip). Fonte: Allan › Inputs.
 
+#### Altura e largura do campo (decisão do Maicol, 19/12/2026)
+
+Regra escrita em 19/12/2026. As telas ainda **não** foram ajustadas a ela: o ajuste vem num lote próprio de layout, depois da gráfica no PRO.
+
+**Altura: pelo uso da tela.**
+
+| Tela | Altura do campo | Exemplos |
+| --- | --- | --- |
+| Do dia a dia, onde se preenche | 40 px | orçamento e a janela do item, frente de caixa, lançar despesa e receita |
+| Cadastro, filtro e tabela | 32 px | produtos, materiais, patrimônios, filtros das listas, campo dentro de tabela |
+
+Hoje o código usa 32 px em tudo (redesenho de 01/12/2026). O campo precisa aceitar as duas alturas e cada tela do dia a dia é marcada uma a uma.
+
+**Largura: o campo tem o tamanho do que se digita nele.** Um número nunca ocupa a largura inteira da janela.
+
+| Tipo de campo | Largura | Exemplos |
+| --- | --- | --- |
+| Número curto | 96 a 120 px | quantidade, dias, percentual, parcelas |
+| Dinheiro | 140 a 160 px | preço, custo, valor |
+| Data | 150 px (data e hora: 200 px) | vencimento, entrega |
+| Código e documento | 160 a 200 px | código, CEP, telefone, CPF/CNPJ |
+| Escolha curta | 200 a 240 px | unidade, situação, forma de pagamento |
+| Nome e escolha de cadastro | flexível, de 280 a 480 px | nome do produto, cliente, fornecedor |
+| Descrição e observação | a largura toda | descritivo, observações |
+
+- Campos curtos ficam na mesma linha, um ao lado do outro, na ordem em que a pessoa preenche (quantidade, preço unitário, preço).
+- Não deixar buraco ao lado de imagem ou de bloco: o conteúdo vizinho ocupa a altura do bloco, ou a janela fica mais estreita.
+- No celular todos os campos ocupam a largura toda.
+
 **Campo de busca nas listagens:** input com ícone de lupa e botão quadrado verde (Brand) com lupa ao lado. Fonte: Jul/26 › Orçamentos, Clientes.
 
 ### 3.3 Seleção (Input dropdown) e menu suspenso

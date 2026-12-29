@@ -423,3 +423,69 @@ export async function getDashboardOpenQuotations() {
     (body) => Array.isArray(body.rows) && typeof body.total === 'number',
   )
 }
+
+// ── As ações a conferir do administrador (Maicol, 24/12/2026) ───────────────
+
+export type SuspiciousKind =
+  | 'old_date'
+  | 'far_date'
+  | 'payment_date'
+  | 'new_supplier_paid'
+  | 'same_day_cash'
+  | 'undo_payment'
+  | 'canceled_after_paid'
+
+export type SuspiciousAlert = {
+  key: string
+  kind: SuspiciousKind
+  side: 'payable' | 'receivable'
+  at: string
+  userId: string
+  userName: string | null
+  titleId: string
+  description: string | null
+  partyName: string | null
+  // Em centavos
+  amount: number
+  date: string | null
+}
+
+export type SuspiciousAnswered = SuspiciousAlert & {
+  verdict: 'NORMAL' | 'NOT_NORMAL'
+  reviewedByName: string | null
+  reviewedAt: string
+}
+
+export type DashboardSuspicious = {
+  openCount: number
+  open: SuspiciousAlert[]
+  answered: SuspiciousAnswered[]
+}
+
+export async function getDashboardSuspicious() {
+  return dashboardGet<DashboardSuspicious>(
+    'suspicious',
+    (body) => Array.isArray(body.open) && Array.isArray(body.answered),
+  )
+}
+
+export async function reviewSuspicious(
+  key: string,
+  verdict: 'NORMAL' | 'NOT_NORMAL',
+): Promise<{ ok: boolean; message?: string }> {
+  const api = await apiInstance()
+  try {
+    await api.post('/dashboard/suspicious/review', { key, verdict })
+    return { ok: true }
+  } catch (error) {
+    const message = (
+      error as { response?: { data?: { message?: string | string[] } } }
+    )?.response?.data?.message
+    return {
+      ok: false,
+      message: Array.isArray(message)
+        ? message.join(', ')
+        : message || 'Não foi possível gravar a resposta',
+    }
+  }
+}

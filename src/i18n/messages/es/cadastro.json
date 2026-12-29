@@ -1,20 +1,28 @@
 {
-  "inicio": {
-    "acceptTheTermsOfUse": "Acepte los Términos de uso para empezar",
+  "dadosDaEmpresa": {
+    "youAreCreatingTheAccount": "Estás creando la cuenta con",
     "fullName": "Nombre completo *",
-    "email": "Correo electrónico *",
     "tradeName": "Nombre comercial *",
     "mobilePhone": "Celular *",
     "fieldsMarkedWithAreRequired": "Los campos con * son obligatorios.",
     "iHaveReadAndAccept": "He leído y acepto los",
     "freeTrialTermsOfUse": "Términos de uso de la prueba gratuita",
     "yourAccountStartsInThe": "Su cuenta empieza en la beta de Atrupe, donde las nuevas funciones y mejoras llegan antes de publicarse para todos. Los Términos de uso de la prueba explican cómo funciona.",
-    "alreadyHaveAnAccount": "¿Ya tiene una cuenta?",
-    "logInNow": "¡Ingrese ahora!",
+    "createAccount": "Crear cuenta",
+    "preferToUseAnotherEmail": "¿Prefieres usar otro correo?",
+    "backToSignUp": "Volver al registro",
     "seeHowWeHandleYour": "Vea cómo tratamos sus datos en la",
     "privacyPolicy": "Política de Privacidad",
     "ofAtrupe": "de Atrupe.",
+    "acceptTheTermsOfUse": "Acepte los Términos de uso para empezar",
+    "yourCompanyDetails": "Datos de tu empresa",
     "createYourAccount": "Cree su cuenta",
+    "youAreAlmostReadyTo": "Falta poco para empezar tu prueba gratis de 7 días."
+  },
+  "inicio": {
+    "email": "Correo electrónico *",
+    "alreadyHaveAnAccount": "¿Ya tiene una cuenta?",
+    "logInNow": "¡Ingrese ahora!",
     "letSGetStarted": "¡Comencemos!",
     "createYourAccountAndTry": "¡Cree su cuenta y pruebe gratis por 7 días!"
   },

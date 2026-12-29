@@ -32,6 +32,7 @@ import { DetailCardRowItem } from '@/app/(app-sidebar)/cadastros/clientes/[id]/c
 
 // Add import
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { EditOnBoxClick, EditSlot } from './EditOnBoxClick'
 
 interface Props {
   quotationData: QuotationType
@@ -45,90 +46,94 @@ export function QuotationDelivery({ quotationData }: Props) {
 
   return (
     <Card className="w-full">
-      <Accordion
-        type="single"
-        collapsible
-        defaultValue={isUpdated ? 'item-1' : undefined}
-      >
-        <AccordionItem value="item-1" className="p-0 m-0 border-0">
-          <CardHeader>
-            <div className="flex justify-between">
-              <div className="flex gap-3 items-center">
-                <FeaturedIcon tone="neutral" Icon={IconPackage} />
-                <CardTitle>Entrega</CardTitle>
-                {data?.status && (
-                  <Badge
-                    status
-                    variant={ordersStatusObj[data?.status]?.variant}
-                  >
-                    {ordersStatusObj[data?.status]?.text}
-                  </Badge>
-                )}
-              </div>
-              <div className="flex gap-3">
-                <TooltipProvider>
-                  <PermissionGate permissions={['sale:quotation:edit']}>
-                    <PermissionGate permissions={['sale:quotation:edit']}>
-                      <DeliveryDialog quotationData={quotationData} />
-                    </PermissionGate>
-                  </PermissionGate>
-                </TooltipProvider>
-                <AccordionTrigger
-                  className={cn(
-                    buttonVariants({
-                      variant: 'neutralLight',
-                      size: 'icon',
-                    }),
-                    'mr-0 [&>svg]:text-gray [&>svg]:size-5',
+      <EditOnBoxClick>
+        <Accordion
+          type="single"
+          collapsible
+          defaultValue={isUpdated ? 'item-1' : undefined}
+        >
+          <AccordionItem value="item-1" className="p-0 m-0 border-0">
+            <CardHeader>
+              <div className="flex justify-between">
+                <div className="flex gap-3 items-center">
+                  <FeaturedIcon tone="neutral" Icon={IconPackage} />
+                  <CardTitle>Entrega</CardTitle>
+                  {data?.status && (
+                    <Badge
+                      status
+                      variant={ordersStatusObj[data?.status]?.variant}
+                    >
+                      {ordersStatusObj[data?.status]?.text}
+                    </Badge>
                   )}
-                ></AccordionTrigger>
+                </div>
+                <div className="flex gap-3">
+                  <TooltipProvider>
+                    <PermissionGate permissions={['sale:quotation:edit']}>
+                      <EditSlot>
+                        <DeliveryDialog quotationData={quotationData} />
+                      </EditSlot>
+                    </PermissionGate>
+                  </TooltipProvider>
+                  <AccordionTrigger
+                    className={cn(
+                      buttonVariants({
+                        variant: 'neutralLight',
+                        size: 'icon',
+                      }),
+                      'mr-0 [&>svg]:text-gray [&>svg]:size-5',
+                    )}
+                  ></AccordionTrigger>
+                </div>
               </div>
-            </div>
-          </CardHeader>
-          <AccordionContent>
-            <Separator className="mb-4" />
-            <CardContent>
-              <DetailCardRowItem>
-                <TextSupportingText
-                  supporting="Tipo"
-                  text={deliveryType[data?.type]}
-                />
-                <TextSupportingText
-                  supporting="Prazo"
-                  text={`${data?.timeFrame || 0} dias`}
-                />
-                <TextSupportingText
-                  supporting="Transportadora"
-                  text={data?.supplier?.name}
-                />
-                <PermissionGate permissions={['values:values:view']}>
+            </CardHeader>
+            <AccordionContent>
+              <Separator className="mb-4" />
+              <CardContent>
+                <DetailCardRowItem>
                   <TextSupportingText
-                    supporting="Valor"
-                    text={formatCurrencyToBrl(Number(data?.value)) || 'R$ 0,00'}
+                    supporting="Tipo"
+                    text={deliveryType[data?.type]}
                   />
-                </PermissionGate>
-              </DetailCardRowItem>
-              {data?.clientAddress && (
-                <DetailCardRowItem className="pb-4 grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
                   <TextSupportingText
-                    supporting="Endereço de Entrega Selecionado"
-                    text={`${data.clientAddress.type || 'Principal'} — ${data.clientAddress.street || ''}, ${data.clientAddress.number || 'S/N'}${data.clientAddress.complement ? ` - ${data.clientAddress.complement}` : ''}, ${data.clientAddress.neighborhood || ''} - ${data.clientAddress.city || ''}/${data.clientAddress.state || ''} (CEP: ${data.clientAddress.zipcode || ''})`}
+                    supporting="Prazo"
+                    text={`${data?.timeFrame || 0} dias`}
+                  />
+                  <TextSupportingText
+                    supporting="Transportadora"
+                    text={data?.supplier?.name}
+                  />
+                  <PermissionGate permissions={['values:values:view']}>
+                    <TextSupportingText
+                      supporting="Valor"
+                      text={
+                        formatCurrencyToBrl(Number(data?.value)) || 'R$ 0,00'
+                      }
+                    />
+                  </PermissionGate>
+                </DetailCardRowItem>
+                {data?.clientAddress && (
+                  <DetailCardRowItem className="pb-4 grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
+                    <TextSupportingText
+                      supporting="Endereço de Entrega Selecionado"
+                      text={`${data.clientAddress.type || 'Principal'} — ${data.clientAddress.street || ''}, ${data.clientAddress.number || 'S/N'}${data.clientAddress.complement ? ` - ${data.clientAddress.complement}` : ''}, ${data.clientAddress.neighborhood || ''} - ${data.clientAddress.city || ''}/${data.clientAddress.state || ''} (CEP: ${data.clientAddress.zipcode || ''})`}
+                    />
+                  </DetailCardRowItem>
+                )}
+                <DetailCardRowItem
+                  showSeparator={false}
+                  className="pb-4 grid-cols-1 md:grid-cols-1 lg:grid-cols-1 whitespace-pre-line"
+                >
+                  <TextSupportingText
+                    supporting="Observações"
+                    text={data?.notes}
                   />
                 </DetailCardRowItem>
-              )}
-              <DetailCardRowItem
-                showSeparator={false}
-                className="pb-4 grid-cols-1 md:grid-cols-1 lg:grid-cols-1 whitespace-pre-line"
-              >
-                <TextSupportingText
-                  supporting="Observações"
-                  text={data?.notes}
-                />
-              </DetailCardRowItem>
-            </CardContent>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+              </CardContent>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </EditOnBoxClick>
     </Card>
   )
 }

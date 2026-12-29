@@ -62,6 +62,7 @@ export type FixedExpenseItemType = {
   companyId: string
   categoryId: string
   subCategoryId: string
+  paymentConditionId?: string | null
   createdAt: string
   updatedAt: string
   nature: NatureType

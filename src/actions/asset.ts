@@ -82,12 +82,16 @@ const seg = (id: string) => encodeURIComponent(id)
 // (P-16): os helpers de _cruds descartam os campos do erro, e o domainCall
 // os guarda em `details`
 const withCompositions = async (
-  method: 'patch' | 'delete',
+  method: 'patch' | 'delete' | 'post',
   route: string,
   data?: unknown,
 ): Promise<ApiResult> => {
   const res = await domainCall((api) =>
-    method === 'patch' ? api.patch(route, data) : api.delete(route),
+    method === 'patch'
+      ? api.patch(route, data)
+      : method === 'post'
+        ? api.post(route, data)
+        : api.delete(route),
   )
   if (res.success) return { success: true, data: res.data }
   const compositions = res.details?.compositions
@@ -136,9 +140,15 @@ type ApiRecord = ApiItem & {
     salePrice?: number | null
   })[]
   processes?: { id: string; name: string; taskType?: string }[]
+  products?: { id: string; name: string }[]
 }
 
-type ApiGroup = Omit<AssetGroupRow, 'averageCost' | 'inconsistent'> & {
+type ApiGroup = Omit<
+  AssetGroupRow,
+  'averageCost' | 'inconsistent' | 'modes' | 'members'
+> & {
+  modes?: AssetGroupRow['modes']
+  members?: AssetGroupRow['members']
   averageCost?: number | null
   inconsistent?: boolean
 }
@@ -152,6 +162,7 @@ const toItem = (item: ApiItem): AssetItem => ({
   name: item.name,
   imageUrl: item.imageUrl ?? null,
   kind: item.kind,
+  registerType: item.registerType ?? null,
   sector: item.sector ?? null,
   sectorId: item.sectorId ?? null,
   groupId: item.groupId ?? null,
@@ -219,6 +230,7 @@ const toRecord = (record: ApiRecord): AssetRecord => ({
     name: process.name,
     ...(process.taskType ? { taskType: process.taskType } : {}),
   })),
+  products: record.products ?? [],
 })
 
 const toGroup = (group: ApiGroup): AssetGroupRow => ({
@@ -229,6 +241,8 @@ const toGroup = (group: ApiGroup): AssetGroupRow => ({
   sectorId: group.sectorId ?? null,
   assetCount: group.assetCount ?? 0,
   averageCost: group.averageCost ?? null,
+  modes: group.modes ?? [],
+  members: group.members ?? [],
   totalProductivity: group.totalProductivity ?? 0,
   inconsistent: group.inconsistent ?? !group.assetCount,
 })
@@ -244,6 +258,9 @@ const assetBody = (
   // A foto vai pela URL do upload; a API recusa data URL (ALT-16)
   ...(values.imageUrl !== undefined && { imageUrl: values.imageUrl || null }),
   ...(values.kind !== undefined && { kind: values.kind }),
+  ...(values.registerType !== undefined && {
+    registerType: values.registerType,
+  }),
   ...(values.sectorId !== undefined && { sectorId: values.sectorId }),
   ...(values.detailed !== undefined && { detailed: values.detailed }),
   ...(values.unit !== undefined && { unit: values.unit }),
@@ -371,6 +388,78 @@ export const createAsset = async (values: AssetFormValues) => {
   })
   if (!res.success) return fail<AssetRecord | null>(res, null)
   return ok<AssetRecord | null>(toRecord(res.data))
+}
+
+// Os equipamentos ligados a este e os equivalentes que dá para ligar
+// (24/12/2026): mesmo tipo, setor, unidade de venda e modos de trabalho
+export type AssetLinks = {
+  linked: { id: string; name: string }[]
+  candidates: { id: string; name: string }[]
+}
+export const getAssetLinks = async (id: string) => {
+  const res: ApiResult = await getItem({ route: `/asset/${seg(id)}/link` })
+  const empty: AssetLinks = { linked: [], candidates: [] }
+  if (!res.success) return fail<AssetLinks>(res, empty)
+  return ok<AssetLinks>({
+    linked: res.data?.linked ?? [],
+    candidates: res.data?.candidates ?? [],
+  })
+}
+
+// Liga dois equipamentos: um custo e um preço só. Com composições, a API
+// recusa com 409 e a lista delas, e a tela manda de novo com `confirmed`
+export const linkAsset = async ({
+  id,
+  otherId,
+  confirmed,
+}: {
+  id: string
+  otherId: string
+  confirmed?: boolean
+}) => {
+  const res = await withCompositions('post', `/asset/${seg(id)}/link`, {
+    otherId,
+    ...(confirmed ? { confirmed: true } : {}),
+  })
+  return res.success
+    ? { success: true, message: '', compositions: [] as AssetComposition[] }
+    : {
+        success: false,
+        message: res.message ?? 'Erro ao ligar os equipamentos',
+        compositions: res.compositions ?? [],
+      }
+}
+
+// Duplica o bem, com os custos e as configurações (24/12/2026). Com `link`,
+// a cópia fica ligada ao original (um custo e um preço só); se o original
+// é usado em composições, a API recusa com 409 e a lista delas, e a tela
+// manda de novo com `confirmed`
+export const duplicateAsset = async ({
+  id,
+  name,
+  link,
+  confirmed,
+}: {
+  id: string
+  name: string
+  link?: boolean
+  confirmed?: boolean
+}) => {
+  const res = await withCompositions('post', `/asset/${seg(id)}/duplicate`, {
+    name: name.trim().slice(0, 120),
+    ...(link ? { link: true } : {}),
+    ...(confirmed ? { confirmed: true } : {}),
+  })
+  if (!res.success) {
+    return {
+      ...fail<AssetRecord | null>(res, null),
+      compositions: res.compositions ?? [],
+    }
+  }
+  return {
+    ...ok<AssetRecord | null>(toRecord(res.data)),
+    compositions: [] as AssetComposition[],
+  }
 }
 
 // De detalhado para simplificado com configuração usada em composição, a API
@@ -661,6 +750,7 @@ export const getAssetAccounts = async ({
       id: account.id,
       code: account.code ?? '',
       description: account.description ?? '',
+      group: account.group ?? '',
       label:
         account.label ??
         [account.code, account.description].filter(Boolean).join(' — '),

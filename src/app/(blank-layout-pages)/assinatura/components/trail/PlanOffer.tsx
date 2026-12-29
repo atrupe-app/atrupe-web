@@ -208,7 +208,8 @@ export function PlanOfferCard({
       </div>
       <Button
         type="button"
-        className="w-full"
+        size="lg"
+        className="h-12 w-full text-base font-semibold"
         onClick={onCta}
         disabled={ctaDisabled}
       >

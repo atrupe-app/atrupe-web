@@ -33,6 +33,7 @@ import { Badge } from '@/components/ui/badge'
 import { paymentConditionsTypeObj } from '@/consts/quotations'
 import { DetailCardRowItem } from '@/app/(app-sidebar)/cadastros/clientes/[id]/components/DetailCardRowItem'
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { EditOnBoxClick, EditSlot } from './EditOnBoxClick'
 
 interface Props {
   quotationData: QuotationType
@@ -93,105 +94,106 @@ export function QuotationPaymentConditions({ quotationData }: Props) {
 
   return (
     <Card className="w-full">
-      <Accordion
-        type="single"
-        collapsible
-        value={accordionValue}
-        onValueChange={setAccordionValue}
-      >
-        <AccordionItem value="item-1" className="p-0 m-0 border-0">
-          <CardHeader>
-            <div className="flex justify-between">
-              <div className="flex gap-3 items-center">
-                <FeaturedIcon tone="neutral" Icon={IconCoin} />
-                <CardTitle>Condições de pagamento</CardTitle>
-              </div>
-              <div className="flex gap-3">
-                <PermissionGate permissions={['sale:quotation:edit']}>
+      <EditOnBoxClick>
+        <Accordion
+          type="single"
+          collapsible
+          value={accordionValue}
+          onValueChange={setAccordionValue}
+        >
+          <AccordionItem value="item-1" className="p-0 m-0 border-0">
+            <CardHeader>
+              <div className="flex justify-between">
+                <div className="flex gap-3 items-center">
+                  <FeaturedIcon tone="neutral" Icon={IconCoin} />
+                  <CardTitle>Condições de pagamento</CardTitle>
+                </div>
+                <div className="flex gap-3">
                   <PermissionGate permissions={['sale:quotation:edit']}>
-                    <PaymentConditionsDialog quotationData={quotationData} />
+                    <EditSlot>
+                      <PaymentConditionsDialog quotationData={quotationData} />
+                    </EditSlot>
                   </PermissionGate>
-                </PermissionGate>
-                <AccordionTrigger
-                  className={cn(
-                    buttonVariants({
-                      variant: 'neutralLight',
-                      size: 'icon',
-                    }),
-                    'mr-0 [&>svg]:text-gray [&>svg]:size-5',
-                  )}
-                ></AccordionTrigger>
+                  <AccordionTrigger
+                    className={cn(
+                      buttonVariants({
+                        variant: 'neutralLight',
+                        size: 'icon',
+                      }),
+                      'mr-0 [&>svg]:text-gray [&>svg]:size-5',
+                    )}
+                  ></AccordionTrigger>
+                </div>
               </div>
-            </div>
-          </CardHeader>
-          <AccordionContent>
-            <Separator className="mb-4" />
-            <CardContent>
-              <DetailCardRowItem
-                showSeparator={false}
-                // showSeparator={!!data?.description}
-                className="pb-4 lg:grid-cols-7"
-              >
-                <TextSupportingText
-                  supporting="Tipo de nota"
-                  text={paymentConditionsTypeObj[data?.type]?.text}
-                />
-                <div className="flex items-center gap-2">
+            </CardHeader>
+            <AccordionContent>
+              <Separator className="mb-4" />
+              <CardContent>
+                <DetailCardRowItem
+                  showSeparator={false}
+                  // showSeparator={!!data?.description}
+                  className="pb-4 lg:grid-cols-7"
+                >
                   <TextSupportingText
-                    supporting="Pagamento"
-                    text={data?.paymentCondition?.name}
+                    supporting="Tipo de nota"
+                    text={paymentConditionsTypeObj[data?.type]?.text}
                   />
-                  {/* Bloqueado no limite de crédito: monta, mas não aprova nem
+                  <div className="flex items-center gap-2">
+                    <TextSupportingText
+                      supporting="Pagamento"
+                      text={data?.paymentCondition?.name}
+                    />
+                    {/* Bloqueado no limite de crédito: monta, mas não aprova nem
                       cobra (decisão de 24/10/2026) */}
-                  {blocked && (
-                    <Badge
-                      status
-                      variant="errorLight"
-                      className="mt-1 text-nowrap"
-                    >
-                      Cliente bloqueado
-                    </Badge>
-                  )}
-                  {data?.paymentCondition?.generateInvoice &&
-                    data?.paymentCondition?.invoiceType && (
+                    {blocked && (
                       <Badge
-                        variant="outline"
-                        className="text-xs font-medium border-blue-200 bg-blue-50 text-blue-700 gap-1 mt-1"
+                        status
+                        variant="errorLight"
+                        className="mt-1 text-nowrap"
                       >
-                        <IconFileInvoice aria-hidden size={ICON_SIZE.sm} />
-                        Gera{' '}
-                        {data.paymentCondition.invoiceType === 'NFE'
-                          ? 'NF-e'
-                          : data.paymentCondition.invoiceType === 'NFSE'
-                            ? 'NFS-e'
-                            : 'NFC-e'}
+                        Cliente bloqueado
                       </Badge>
                     )}
-                </div>
-                <PermissionGate permissions={['values:values:view']}>
-                  <TextSupportingText
-                    supporting="Itens"
-                    text={formatCurrencyToBrl(finalValue)}
-                  />
-                  <TextSupportingText
-                    supporting="Desconto"
-                    text={formatCurrencyToBrl(discountTotal)}
-                  />
-                  <TextSupportingText
-                    supporting="Subtotal"
-                    text={formatCurrencyToBrl(finalValue)}
-                  />
-                  <TextSupportingText
-                    supporting="Entrega"
-                    text={formatCurrencyToBrl(deliveryValue)}
-                  />
-                  <TextSupportingText
-                    supporting="Total"
-                    text={formatCurrencyToBrl(total)}
-                  />
-                </PermissionGate>
-              </DetailCardRowItem>
-              {/* {data?.description && (
+                    {data?.paymentCondition?.generateInvoice &&
+                      data?.paymentCondition?.invoiceType && (
+                        <Badge
+                          variant="outline"
+                          className="text-xs font-medium border-blue-200 bg-blue-50 text-blue-700 gap-1 mt-1"
+                        >
+                          <IconFileInvoice aria-hidden size={ICON_SIZE.sm} />
+                          Gera{' '}
+                          {data.paymentCondition.invoiceType === 'NFE'
+                            ? 'NF-e'
+                            : data.paymentCondition.invoiceType === 'NFSE'
+                              ? 'NFS-e'
+                              : 'NFC-e'}
+                        </Badge>
+                      )}
+                  </div>
+                  <PermissionGate permissions={['values:values:view']}>
+                    <TextSupportingText
+                      supporting="Itens"
+                      text={formatCurrencyToBrl(finalValue)}
+                    />
+                    <TextSupportingText
+                      supporting="Desconto"
+                      text={formatCurrencyToBrl(discountTotal)}
+                    />
+                    <TextSupportingText
+                      supporting="Subtotal"
+                      text={formatCurrencyToBrl(finalValue)}
+                    />
+                    <TextSupportingText
+                      supporting="Entrega"
+                      text={formatCurrencyToBrl(deliveryValue)}
+                    />
+                    <TextSupportingText
+                      supporting="Total"
+                      text={formatCurrencyToBrl(total)}
+                    />
+                  </PermissionGate>
+                </DetailCardRowItem>
+                {/* {data?.description && (
                 <DetailCardRowItem
                   showSeparator={false}
                   className="pb-4 grid-cols-1 md:grid-cols-1 lg:grid-cols-1 whitespace-pre-line"
@@ -202,10 +204,11 @@ export function QuotationPaymentConditions({ quotationData }: Props) {
                   />
                 </DetailCardRowItem>
               )} */}
-            </CardContent>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+              </CardContent>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </EditOnBoxClick>
     </Card>
   )
 }

@@ -5,6 +5,7 @@
 
 // UI
 import { PrintSignature } from '@/components/common/PrintSignature'
+import { CompositionDonut } from '@/components/common/charts/CompositionDonut'
 import {
   Dialog,
   DialogBody,
@@ -135,6 +136,9 @@ function Section({
   )
 }
 
+// Num objeto de mensagens, para a extração de textos achar (IN-7)
+const noMethod = { label: 'Sem forma de pagamento' }
+
 export function CashDayDetail({
   day,
   account,
@@ -160,6 +164,17 @@ export function CashDayDetail({
   // estar dentro da tolerância (4.1)
   const count = isClosed ? countDifference(day) : null
   const awaitingApproval = day.movements.some((item) => item.awaitingApproval)
+  // As entradas do dia por forma de pagamento (25/12/2026), no mesmo gráfico
+  // da composição do custo
+  const byMethod = new Map<string, number>()
+  for (const item of current) {
+    if (item.amount <= 0) continue
+    const name = item.method || noMethod.label
+    byMethod.set(name, (byMethod.get(name) ?? 0) + item.amount)
+  }
+  const methodParts = Array.from(byMethod.entries())
+    .map(([name, value]) => ({ name, value }))
+    .sort((a, b) => b.value - a.value)
 
   const summary = [
     ['Abertura', day.opening],
@@ -255,6 +270,19 @@ export function CashDayDetail({
                 </p>
               )}
               {day.note && <p className="mt-1 text-gray">{day.note}</p>}
+            </div>
+          )}
+
+          {methodParts.length > 1 && (
+            <div className="rounded-lg border border-gray-200 print:hidden">
+              <p className="border-b border-gray-200 px-4 py-3 text-center text-sm font-medium text-gray-700">
+                Entradas por forma de pagamento
+              </p>
+              <CompositionDonut
+                parts={methodParts}
+                side
+                className="justify-center px-4 py-4"
+              />
             </div>
           )}
 

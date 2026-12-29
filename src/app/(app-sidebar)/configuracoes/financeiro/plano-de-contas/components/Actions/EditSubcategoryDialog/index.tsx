@@ -1,6 +1,7 @@
 'use client'
 
 // UI
+import { errorReason } from '@/lib/error-reason'
 import {
   Dialog,
   DialogBody,
@@ -78,7 +79,7 @@ export function EditSubcategoryDialog({
     },
     onError: (error) => {
       console.error(error)
-      toast.error('Algo deu errado. Tente de novo.')
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.'))
     },
   })
 

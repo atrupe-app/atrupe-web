@@ -186,9 +186,22 @@ export function AssetGroups() {
                           {group.assetCount}
                         </TableCell>
                         <TableCell numeric>
-                          {group.averageCost === null
-                            ? '-'
-                            : formatCurrencyToBrl(group.averageCost)}
+                          {group.modes.length ? (
+                            <span className="flex flex-col items-end gap-0.5">
+                              {group.modes.map((mode) => (
+                                <span key={mode.key}>
+                                  {mode.name}:{' '}
+                                  {mode.cost === null || mode.cost === undefined
+                                    ? '-'
+                                    : formatCurrencyToBrl(mode.cost)}
+                                </span>
+                              ))}
+                            </span>
+                          ) : group.averageCost === null ? (
+                            '-'
+                          ) : (
+                            formatCurrencyToBrl(group.averageCost)
+                          )}
                         </TableCell>
                         <TableCell numeric>
                           {group.totalProductivity

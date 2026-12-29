@@ -224,7 +224,7 @@ export function ContactDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="contact-note">Observação (opcional)</Label>
+            <Label htmlFor="contact-note">Observação</Label>
             <Textarea
               id="contact-note"
               rows={2}

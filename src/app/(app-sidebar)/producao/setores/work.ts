@@ -19,11 +19,17 @@ export type WorkItem = {
   scheduleId: string
   scheduledDate: string
   addScheduleTime: boolean
+  // Quando o orçamento foi aprovado (a ordem por fechamento, 26/12/2026)
+  approvedAt?: string | null
   quotationId: string
   reference: string
   client: string | null
   description: string | null
   item: string
+  // A imagem do item: a do orçamento ou a do produto (27/12/2026)
+  image?: string | null
+  // Os complementos do item que este setor faz (20/12/2026)
+  complements?: string[]
   measure: string
   // O fluxo inteiro do item, só para ver: a etapa desta linha é a current
   flow: {
@@ -39,19 +45,30 @@ export type WorkItem = {
   }[]
 }
 
-export type WorkList = { counts: Record<string, number>; items: WorkItem[] }
+export type WorkList = {
+  counts: Record<string, number>
+  items: WorkItem[]
+  // Os setores que a pessoa vê (26/12/2026); null = todos
+  allowed?: string[] | null
+  // O nome do gerenciador de cada setor (Configurações › Produção)
+  names?: Record<string, string>
+}
 
 export const WORK_QUERY = 'sector-work-list'
+
+export type WorkOrder = 'delivery' | 'approval'
 
 export const fetchWork = async (params: {
   stageId?: string
   view?: 'open' | 'done'
+  order?: WorkOrder
 }): Promise<WorkList> => {
   const res = await getItem({
     route: '/sale/production-stage/work-list',
     params: {
       ...(params.stageId ? { stageId: params.stageId } : {}),
       view: params.view ?? 'open',
+      ...(params.order === 'approval' ? { order: 'approval' } : {}),
     },
   })
   if (!res.success) throw new Error(res.message || 'Erro ao carregar')
@@ -59,6 +76,11 @@ export const fetchWork = async (params: {
   // fronteira) não derruba a tela no items.map
   const data = (res.data ?? {}) as Partial<WorkList>
   return {
+    allowed: Array.isArray(data.allowed) ? data.allowed : null,
+    names:
+      data.names && typeof data.names === 'object' && !Array.isArray(data.names)
+        ? data.names
+        : {},
     counts:
       data.counts &&
       typeof data.counts === 'object' &&
@@ -71,3 +93,25 @@ export const fetchWork = async (params: {
 
 // Entrega e Cliente Retira são do pedido, não setores de produção
 export const DELIVERY_STAGE_NAMES = ['Entrega', 'Cliente Retira']
+
+// O histórico das ações na etapa (Maicol, 26/12/2026)
+
+export type StageHistoryRow = {
+  id: string
+  fromStatus: string | null
+  toStatus: string
+  notes: string | null
+  byName: string | null
+  // Veio de uma conclusão agrupada: pela linha da ordem ou por vários
+  // pedidos de uma vez
+  grouped?: boolean
+  createdAt: string
+}
+
+export const fetchHistory = async (id: string): Promise<StageHistoryRow[]> => {
+  const res = await getItem({
+    route: `/sale/production-stage/item/${id}/history`,
+  })
+  if (!res.success) throw new Error(res.message || 'Erro ao carregar')
+  return Array.isArray(res.data) ? (res.data as StageHistoryRow[]) : []
+}

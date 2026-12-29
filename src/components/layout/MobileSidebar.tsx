@@ -131,6 +131,7 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
   const checkPermission = (item: NavigationItem) =>
     navPermissionAllowed(item, {
       isAdmin: session.user.isAdmin,
+      grantedPermissions: session.user.permissions,
       hasAnyPermission,
       hasAllPermissions,
     })
@@ -170,6 +171,17 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
 
     // A tela foi para outro lugar neste plano (Papéis em Materiais no PRO)
     if (item.hiddenWithFeature && hasFeature(item.hiddenWithFeature)) {
+      return false
+    }
+
+    // Os gerenciadores do LITE (26/12/2026): some onde a configuração
+    // completa de "Produção" aparece. A mesma regra está em
+    // SidebarComponent e em useNavItemAccess
+    if (
+      item.path === '/configuracoes/gerenciadores-de-producao' &&
+      DEMO_DATA &&
+      (hasFeature('production_manager') || hasFeature('sector_board'))
+    ) {
       return false
     }
 

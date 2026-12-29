@@ -11,7 +11,10 @@
 //   item muda (decisão de 05/10/2026);
 // - produto do catálogo (item pronto dentro do item, decisão de
 //   05/10/2026): a mesma busca do modal principal; entra como parte, com a
-//   medida e o preço do produto;
+//   medida e o preço do produto. É assim que o acabamento entra no LITE
+//   (Maicol, 15/12/2026): um produto do setor de acabamento, pela tabela de
+//   preço completa dele (variação, faixa de quantidade e mínimo), que
+//   acompanha a quantidade do item;
 // - terceirizado avulso (T-4, MS-16): o vendedor informa o custo e vê o
 //   preço de venda pelo acréscimo sobre o custo configurado em Configurações
 //   › Vendas, podendo alterar. O custo nunca aparece na tela depois (ORC-7).
@@ -30,10 +33,19 @@ import { FEATURES } from '@/consts/features'
 // UI
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
+import { FormProvider, useForm } from 'react-hook-form'
+import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 
 // Components
 import { PermissionGate } from '@/components/common/PermissionGate'
@@ -42,6 +54,7 @@ import { convertRawToUnitCost } from '@/components/common/form/global-inputs/pro
 
 // Actions
 import { getActiveProcesses } from '@/actions/processes'
+import { getProductVariations } from '@/actions/product-variations'
 import {
   addItemLine,
   previewItemLine,
@@ -92,6 +105,13 @@ type CatalogProduct = {
   sector: string
   unitKind: 'AREA' | 'LENGTH' | 'UNITY'
   unitPrice: number
+  // A unidade de venda como a tela escreve: un, m², m, h, kg, l, km
+  unit: string
+  // Uma linha de cobrança só: valem variação, faixa e mínimo
+  single: boolean
+  // O produto de gráfica vendido pela tabela de papel e cores: o preço vem
+  // da variação, e o do cadastro é zero (21/12/2026)
+  byTable: boolean
 }
 
 const num = (value: number) => String(value).replace('.', ',')
@@ -99,8 +119,16 @@ const toNumber = (value: string) => Number(value.replace(',', '.')) || 0
 const normalize = (value: string) =>
   value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
-const unitLabel = (kind: CatalogProduct['unitKind']) =>
-  kind === 'AREA' ? 'm²' : kind === 'LENGTH' ? 'm' : 'un'
+// O produto vendido por hora, peso, volume ou distância entra por quantidade
+// (horas, kg…): o preço e a unidade são os da unidade de venda dele
+const UNIT_LABEL: Record<string, string> = {
+  AREA: 'm²',
+  LENGTH: 'm',
+  DURATION: 'h',
+  WEIGHT: 'kg',
+  CAPACITY: 'l',
+  DISTANCE: 'km',
+}
 
 export function AddToItem({
   quotationId,
@@ -130,13 +158,20 @@ export function AddToItem({
   const [pickedProduct, setPickedProduct] = useState<CatalogProduct | null>(
     null,
   )
+  const [partVariationId, setPartVariationId] = useState<string | null>(null)
   // Acompanha a base: a medida é a do item e a linha é recalculada quando o
   // item muda. Desligado, a medida é própria e fica como está
   const [followsBase, setFollowsBase] = useState(true)
   const [width, setWidth] = useState(num(measure.width))
   const [height, setHeight] = useState(num(measure.height))
   const [quantity, setQuantity] = useState(num(measure.quantity))
-  const [supplier, setSupplier] = useState('')
+  // O fornecedor do terceirizado vem do cadastro, como no terceirizado como
+  // item: é ele que a conta a pagar da aprovação leva (Maicol, 21/12/2026).
+  // O seletor padrão trabalha dentro de um formulário, daí este
+  const supplierForm = useForm<{
+    supplier: { value: string; label: string } | null
+  }>({ defaultValues: { supplier: null } })
+  const supplierId = supplierForm.watch('supplier')?.value || undefined
   const [description, setDescription] = useState('')
   const [cost, setCost] = useState('')
   const [price, setPrice] = useState('')
@@ -156,6 +191,12 @@ export function AddToItem({
       ),
     [listRes],
   )
+  // Sem processo cadastrado (o LITE, ou o PRO que ainda não cadastrou), a
+  // aba Processo some e o acréscimo abre no catálogo (21/12/2026)
+  const noProcesses = !loadingProcesses && processes.length === 0
+  useEffect(() => {
+    if (noProcesses && mode === 'process') setMode('catalog')
+  }, [noProcesses, mode])
 
   // Um clique (item 5): o setor com um processo só já abre nele
   const [autoPicked, setAutoPicked] = useState(false)
@@ -185,7 +226,7 @@ export function AddToItem({
         const unitKind: CatalogProduct['unitKind'] =
           kind === 'AREA' ? 'AREA' : kind === 'LENGTH' ? 'LENGTH' : 'UNITY'
         const unitPrice = first?.unitCost
-          ? convertRawToUnitCost(unitKind, first.unitCost)
+          ? convertRawToUnitCost(kind, first.unitCost)
           : (product.items ?? []).reduce(
               (sum, item) => sum + (item.salePrice ?? 0) * (item.quantity ?? 1),
               0,
@@ -198,6 +239,15 @@ export function AddToItem({
           sector: sectorName(product.sectorId),
           unitKind,
           unitPrice: Math.round(unitPrice),
+          unit: UNIT_LABEL[kind] || 'un',
+          single: (product.items?.length ?? 0) === 1,
+          byTable: (
+            (
+              product as {
+                variations?: { unitPrice: number | null }[]
+              }
+            ).variations || []
+          ).some((variation) => variation.unitPrice !== null),
         }
       })
   }, [apiProducts, apiSectors])
@@ -235,6 +285,21 @@ export function AddToItem({
   const costCents = Math.round(toNumber(cost) * 100)
   const measuredPart = !!pickedProduct && pickedProduct.unitKind !== 'UNITY'
 
+  // As variações do produto escolhido: com elas, a escolha é obrigatória,
+  // como no formulário do item
+  const { data: variationsRes, isLoading: loadingVariations } = useQuery({
+    queryKey: ['product-variations', pickedProduct?.id],
+    queryFn: () => getProductVariations({ productId: pickedProduct!.id }),
+    enabled: !!pickedProduct?.single,
+  })
+  const partVariations = pickedProduct?.single
+    ? (variationsRes?.data || []).filter((item) => item.forSale !== false)
+    : []
+  const partReady =
+    !!pickedProduct &&
+    !(pickedProduct.single && loadingVariations) &&
+    (!partVariations.length || !!partVariationId)
+
   // O que vai para a API: a medida própria só quando não acompanha a base
   const lineInput: ItemLineInput | null = picked
     ? {
@@ -243,22 +308,31 @@ export function AddToItem({
         followsBase,
         measure: followsBase ? undefined : chosenMeasure,
       }
-    : pickedProduct
+    : pickedProduct && partReady
       ? {
           kind: 'PART',
           productId: pickedProduct.id,
-          followsBase: measuredPart ? followsBase : undefined,
+          variationId: partVariationId ?? undefined,
+          // O vendido por unidade acompanha a quantidade do item; com a
+          // quantidade digitada, fica como está se o item mudar
+          followsBase: measuredPart ? followsBase : followsBase || undefined,
           measure: measuredPart
             ? followsBase
               ? undefined
               : chosenMeasure
-            : { quantity: toNumber(quantity) || 1, width: 0, height: 0 },
+            : {
+                quantity: followsBase
+                  ? measure.quantity
+                  : toNumber(quantity) || 1,
+                width: 0,
+                height: 0,
+              },
         }
       : mode === 'loose' && costCents > 0
         ? {
             kind: 'LOOSE',
             description: description.trim() || 'Terceirizado',
-            supplier: supplier.trim() || undefined,
+            supplierId,
             cost: costCents,
           }
         : null
@@ -328,7 +402,7 @@ export function AddToItem({
       {
         kind: 'LOOSE',
         description: description.trim(),
-        supplier: supplier.trim() || undefined,
+        supplierId,
         cost: costCents,
         // O preço digitado só vale de quem vê valores; o servidor confere
         price: canSeeValues ? priceCents : undefined,
@@ -340,11 +414,13 @@ export function AddToItem({
     setCost('')
     setPrice('')
     setPriceEdited(false)
+    supplierForm.reset({ supplier: null })
   }
 
   const resetPick = () => {
     setPicked(null)
     setPickedProduct(null)
+    setPartVariationId(null)
     setFollowsBase(true)
     setWidth(num(measure.width))
     setHeight(num(measure.height))
@@ -371,11 +447,13 @@ export function AddToItem({
   }
 
   const priceText =
-    preview?.price !== undefined
-      ? formatCurrencyToBrl(preview.price)
-      : previewError
-        ? '—'
-        : 'calculando…'
+    pickedProduct && !partReady
+      ? '—'
+      : preview?.price !== undefined
+        ? formatCurrencyToBrl(preview.price)
+        : previewError
+          ? '—'
+          : 'calculando…'
 
   // Instruções ao vendedor do processo ou dos processos do produto (CP-13):
   // texto de apoio, só leitura. E o motivo, quando a linha não pode entrar
@@ -398,6 +476,36 @@ export function AddToItem({
       {previewError && <p className="text-sm text-error-700">{previewError}</p>}
     </>
   )
+
+  // Como o preço do produto acrescentado se formou: a faixa de quantidade,
+  // a quantidade mínima e o acabamento sem valor (incluso)
+  const partDetail = pickedProduct && partReady ? preview?.detail : null
+  const partNotes = pickedProduct ? (
+    <>
+      {!partReady && partVariations.length > 0 && (
+        <p className="text-sm text-gray-700">
+          Escolha a variação para ver o preço.
+        </p>
+      )}
+      {partDetail?.tierFrom ? (
+        <p className="text-sm text-gray-700">
+          Preço da faixa a partir de {num(partDetail.tierFrom)}{' '}
+          {pickedProduct.unit}.
+        </p>
+      ) : null}
+      {partDetail?.minimum ? (
+        <p className="text-sm font-medium text-error-600">
+          Abaixo da quantidade mínima: cobra {num(partDetail.minimum)}{' '}
+          {pickedProduct.unit}.
+        </p>
+      ) : null}
+      {partDetail && preview?.price === 0 && (
+        <p className="text-sm text-gray-700">
+          Sem valor: entra no item e na produção sem somar no preço.
+        </p>
+      )}
+    </>
+  ) : null
 
   /* ---------------------------- a medida ------------------------------- */
 
@@ -482,7 +590,9 @@ export function AddToItem({
           onValueChange={(value) => changeMode(value as Mode)}
         >
           <TabsList>
-            <TabsTrigger value="process">Processo</TabsTrigger>
+            {!noProcesses && (
+              <TabsTrigger value="process">Processo</TabsTrigger>
+            )}
             <TabsTrigger value="catalog">Produto do catálogo</TabsTrigger>
             <TabsTrigger value="loose">Terceirizado avulso</TabsTrigger>
           </TabsList>
@@ -537,49 +647,98 @@ export function AddToItem({
               Voltar
             </Button>
             <p className="font-medium text-gray-900">{pickedProduct.name}</p>
-            <Badge variant="successLight">Item pronto</Badge>
+            <Badge variant="successLight">Produto</Badge>
             <span className="text-sm text-gray">
-              {pickedProduct.sector} · por {unitLabel(pickedProduct.unitKind)}
+              {pickedProduct.sector} · por {pickedProduct.unit}
             </span>
           </div>
           {instructionsBox}
-          {pickedProduct.unitKind === 'UNITY' ? (
+          {partVariations.length > 0 && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="space-y-1.5">
-                <label htmlFor="part-qty" className="text-sm font-medium">
-                  Quantidade
+              <div className="space-y-1.5 sm:col-span-2">
+                <label htmlFor="part-variation" className="text-sm font-medium">
+                  Variação
                 </label>
-                <Input
-                  id="part-qty"
-                  inputMode="decimal"
-                  value={quantity}
-                  onChange={(event) => {
-                    setFollowsBase(false)
-                    setQuantity(event.target.value)
-                  }}
-                />
+                <Select
+                  value={partVariationId ?? undefined}
+                  onValueChange={setPartVariationId}
+                >
+                  <SelectTrigger id="part-variation">
+                    <SelectValue placeholder="Escolha a variação" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {partVariations.map((variation) => (
+                      <SelectItem key={variation.id} value={variation.id}>
+                        {variation.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
+          )}
+          {pickedProduct.unitKind === 'UNITY' ? (
+            <>
+              <label className="flex items-center gap-3 text-sm text-gray-700">
+                <Switch
+                  checked={followsBase}
+                  onCheckedChange={(checked) => {
+                    setFollowsBase(checked)
+                    if (checked) setQuantity(num(measure.quantity))
+                  }}
+                />
+                <span>
+                  <span className="font-medium">
+                    Acompanha a quantidade do item
+                  </span>
+                  <span className="block text-xs text-gray">
+                    {followsBase
+                      ? 'É recalculado se a quantidade do item mudar.'
+                      : 'Quantidade própria: fica como está se o item mudar.'}
+                  </span>
+                </span>
+              </label>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="space-y-1.5">
+                  <label htmlFor="part-qty" className="text-sm font-medium">
+                    Quantidade
+                  </label>
+                  <Input
+                    id="part-qty"
+                    inputMode="decimal"
+                    disabled={followsBase}
+                    value={followsBase ? num(measure.quantity) : quantity}
+                    onChange={(event) => setQuantity(event.target.value)}
+                  />
+                </div>
+              </div>
+            </>
           ) : (
             measureFields
           )}
+          {partNotes}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <PermissionGate permissions={['values:values:view']}>
               <p className="text-sm text-gray-700">
                 Preço de venda:{' '}
                 <span className="font-semibold text-gray-900">{priceText}</span>
-                <span className="text-gray">
-                  {' '}
-                  · {formatCurrencyToBrl(pickedProduct.unitPrice)} por{' '}
-                  {unitLabel(pickedProduct.unitKind)}
-                </span>
+                {partReady && (
+                  <span className="text-gray">
+                    {' '}
+                    ·{' '}
+                    {formatCurrencyToBrl(
+                      preview?.detail?.unitPrice ?? pickedProduct.unitPrice,
+                    )}{' '}
+                    por {pickedProduct.unit}
+                  </span>
+                )}
               </p>
             </PermissionGate>
             <Button
               size="sm"
               type="button"
               isLoading={saving}
-              disabled={!preview || isFetching}
+              disabled={!preview || isFetching || !partReady}
               onClick={addPart}
             >
               Acrescentar ao item
@@ -589,16 +748,14 @@ export function AddToItem({
       ) : mode === 'loose' ? (
         <div className="space-y-3">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="space-y-1.5">
-              <label htmlFor="loose-supplier" className="text-sm font-medium">
-                Fornecedor
-              </label>
-              <Input
-                id="loose-supplier"
-                value={supplier}
-                onChange={(event) => setSupplier(event.target.value)}
+            <FormProvider {...supplierForm}>
+              <SupplierSelector
+                name="supplier"
+                label="Fornecedor"
+                requiredMark
+                width="w-full"
               />
-            </div>
+            </FormProvider>
             <div className="space-y-1.5">
               <label htmlFor="loose-what" className="text-sm font-medium">
                 O que está sendo terceirizado
@@ -679,7 +836,9 @@ export function AddToItem({
               // Enquanto a prévia do novo custo não volta, o preço na tela é
               // o do custo anterior (keepPreviousData): gravar agora levaria
               // o preço errado
-              disabled={!description.trim() || !costCents || isFetching}
+              disabled={
+                !supplierId || !description.trim() || !costCents || isFetching
+              }
               onClick={addLoose}
             >
               Acrescentar ao item
@@ -742,9 +901,13 @@ export function AddToItem({
                     <PermissionGate permissions={['values:values:view']}>
                       <span>
                         {' '}
-                        · {formatCurrencyToBrl(option.unitPrice)}
-                        {option.unitKind !== 'UNITY' &&
-                          `/${unitLabel(option.unitKind)}`}
+                        ·{' '}
+                        {option.byTable
+                          ? 'Tabela de valores'
+                          : formatCurrencyToBrl(option.unitPrice)}
+                        {!option.byTable &&
+                          option.unit !== 'un' &&
+                          `/${option.unit}`}
                       </span>
                     </PermissionGate>
                   )}

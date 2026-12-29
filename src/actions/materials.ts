@@ -245,6 +245,8 @@ export type MaterialUsage = {
   id: string
   name: string
   stage: string
+  // Ele é a única opção da linha: ao inativar, a etapa fica sem material
+  alone?: boolean
 }
 
 export const getMaterialUsage = async ({

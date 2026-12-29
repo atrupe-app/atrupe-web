@@ -6,9 +6,6 @@ import { useSession } from 'next-auth/react'
 import { CompanyInfo } from '../components/CompanyInfo'
 import { BusinessLinesDialog } from '../components/BusinessLinesDialog'
 import { RentalContractModelsDialog } from '../components/RentalContractModelsDialog'
-import { OffsetMachinesDialog } from '../components/OffsetMachinesDialog'
-import { useQuery } from '@tanstack/react-query'
-import { getItem } from '@/actions/_cruds'
 
 // Hooks / Consts
 import { FEATURES } from '@/consts/features'
@@ -57,14 +54,6 @@ export function CompanySettingsClient() {
   const peopleTotals = useSettingPayload('employeeTotalsRoute')
   const { data: session } = useSession()
   const isAdmin = !!session?.user?.isAdmin
-  // O que a empresa faz: a offset liga as máquinas offset
-  const { data: lines } = useQuery({
-    queryKey: ['company-business-lines'],
-    queryFn: async () => {
-      const res = await getItem({ route: '/company/business-lines' })
-      return res.success ? (res.data as { worksWithOffset?: boolean }) : null
-    },
-  })
 
   const settings: CompanySettingsType[] = [
     {
@@ -119,20 +108,6 @@ export function CompanySettingsClient() {
               },
             ]
           : []),
-        // As máquinas offset (OF-7): no PRO, com a Gráfica offset ligada em O
-        // que a empresa faz
-        ...(hasFeature(FEATURES.COSTS.COST_BASE) && lines?.worksWithOffset
-          ? [
-              {
-                title: 'Máquinas offset',
-                icon: IconPrinter,
-                description:
-                  'Informe o formato da folha, a pinça, as torres, o acerto e a chapa de cada impressora offset.',
-                cta: <OffsetMachinesDialog />,
-                permission: 'company_settings:company:edit',
-              },
-            ]
-          : []),
         // Os modelos do contrato de locação (LC-15), com a Locação ligada
         ...(hasFeature(FEATURES.PRODUCTS.RENTAL)
           ? [
@@ -161,8 +136,7 @@ export function CompanySettingsClient() {
             ]
           : []),
         // O expediente da empresa é do ELITE (GP-49): o padrão de cada
-        // gerenciador novo; o cadastro fica com o da produção. A tela da
-        // produção ainda está em DEMO_ROUTES: o cartão só aparece com a flag
+        // gerenciador novo; o cadastro fica com o da produção
         ...(hasFeature(FEATURES.PRODUCTION.PRODUCTION_MANAGER)
           ? [
               {
@@ -172,7 +146,6 @@ export function CompanySettingsClient() {
                   'Dias e horário de trabalho, intervalo e feriados. Cada setor novo da produção começa com esse horário.',
                 link: 'producao?aba=expediente',
                 permission: 'production:production:view',
-                demo: true,
               },
             ]
           : []),
@@ -207,7 +180,6 @@ export function CompanySettingsClient() {
                   'Cadastre máquinas, equipamentos, móveis e veículos, com depreciação e custo por unidade',
                 link: `${defaultPath}/patrimonios`,
                 permission: ['cost:base:view', 'values:values:view'],
-                demo: true,
               },
             ]
           : []),

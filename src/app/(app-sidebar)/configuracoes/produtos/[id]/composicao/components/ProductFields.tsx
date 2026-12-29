@@ -61,6 +61,10 @@ interface Props {
   bare?: boolean
   // O processo lê outra consulta: avisa para ela recarregar
   onSaved?: () => void | Promise<unknown>
+  // Impresso da gráfica rápida (18/12/2026): papel, cores e quantidade já
+  // resolvem quase tudo, então o bloco nasce recolhido e os exemplos são os
+  // da gráfica (páginas, vias, dobras)
+  print?: boolean
 }
 
 // Campo inteiro recusa decimal na simulação (IP-19)
@@ -75,7 +79,10 @@ export function ProductFields({
   description,
   bare = false,
   onSaved,
+  print = false,
 }: Props) {
+  // Sem campo nenhum, o impresso mostra só a linha do título
+  const [expanded, setExpanded] = useState(false)
   const queryClient = useQueryClient()
   // O processo e o produto gravam na API
   const isProcess = productId.startsWith('processo:')
@@ -146,6 +153,9 @@ export function ProductFields({
   const title = 'Campos do orçamento'
   const help =
     description ||
+    (print
+      ? 'Use quando o orçamento precisa perguntar algo além do papel, das cores e da quantidade: o número de páginas de uma apostila, as vias de um bloco de pedido, as dobras de um folder. Crie o campo aqui e ele passa a aparecer nos tipos de cálculo das linhas.'
+      : '') ||
     'Além de largura, altura e quantidade, estes são os valores que o vendedor informa. Crie o campo aqui e ele passa a aparecer nos tipos de cálculo das linhas ("Perímetro ÷ nome do campo"). Cada um existe uma vez e vale para todas as etapas que precisam dele.'
 
   const body = (
@@ -234,9 +244,9 @@ export function ProductFields({
         ))
       ) : (
         <p className="text-sm text-gray">
-          Nenhum campo ainda. Crie um campo aqui (nº de letras, perímetro,
-          distância entre ilhoses) e os tipos de cálculo que leem esse valor
-          passam a aparecer nas linhas.
+          {print
+            ? 'Nenhum campo ainda. Crie um campo aqui (nº de páginas da apostila, nº de vias do bloco, nº de dobras do folder) e os tipos de cálculo que leem esse valor passam a aparecer nas linhas.'
+            : 'Nenhum campo ainda. Crie um campo aqui (nº de letras, perímetro, distância entre ilhoses) e os tipos de cálculo que leem esse valor passam a aparecer nas linhas.'}
         </p>
       )}
 
@@ -251,7 +261,9 @@ export function ProductFields({
               autoComplete="off"
               value={name}
               className="w-full"
-              placeholder="Ex.: Número de letras"
+              placeholder={
+                print ? 'Ex.: Número de páginas' : 'Ex.: Número de letras'
+              }
               onChange={(event) => setName(event.target.value)}
             />
           </div>
@@ -281,8 +293,9 @@ export function ProductFields({
             Aceita fração
             <InfoHint title="Aceita fração">
               <p>
-                Por padrão o campo aceita só número inteiro, como número de
-                letras ou de ilhoses: o orçamento recusa decimal.
+                {print
+                  ? 'Por padrão o campo aceita só número inteiro, como número de páginas ou de vias: o orçamento recusa decimal.'
+                  : 'Por padrão o campo aceita só número inteiro, como número de letras ou de ilhoses: o orçamento recusa decimal.'}
               </p>
               <p>
                 Ligue &quot;Aceita fração&quot; quando o campo for uma medida,
@@ -310,6 +323,7 @@ export function ProductFields({
   )
 
   if (bare) {
+    const collapsed = print && fields.length === 0 && !expanded
     return (
       <div className="space-y-3">
         <div className="flex items-center gap-1.5">
@@ -317,8 +331,19 @@ export function ProductFields({
           <InfoHint title={title}>
             <p>{help}</p>
           </InfoHint>
+          {collapsed && (
+            <Button
+              type="button"
+              size="sm"
+              variant="neutralGhost"
+              className="ml-2"
+              onClick={() => setExpanded(true)}
+            >
+              Criar um campo
+            </Button>
+          )}
         </div>
-        {body}
+        {!collapsed && body}
       </div>
     )
   }

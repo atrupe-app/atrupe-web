@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react'
 // UI component Imports
+import { RequiredMark } from '@/components/ui/label'
 import {
   FormItem,
   FormField,
@@ -26,6 +28,8 @@ interface RadioItems {
 interface Props<T extends FieldValues> {
   name: Path<T>
   label?: string
+  labelSuffix?: ReactNode
+  requiredMark?: boolean
   className?: string
   items: RadioItems[]
 }
@@ -33,6 +37,8 @@ interface Props<T extends FieldValues> {
 export function FormRadio<T extends FieldValues>({
   name,
   label,
+  labelSuffix,
+  requiredMark,
   className,
   items,
 }: Props<T>) {
@@ -44,7 +50,17 @@ export function FormRadio<T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem className={cn('space-y-3', className)}>
-          {label ? <FormLabel>{label}</FormLabel> : null}
+          {label ? (
+            <FormLabel>
+              {label}
+              {requiredMark ? <RequiredMark /> : null}
+              {labelSuffix ? (
+                <span className="ml-1 inline-flex align-middle">
+                  {labelSuffix}
+                </span>
+              ) : null}
+            </FormLabel>
+          ) : null}
           <FormControl>
             <RadioGroup
               onValueChange={field.onChange}

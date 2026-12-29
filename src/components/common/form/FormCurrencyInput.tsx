@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react'
 // UI component Imports
+import { RequiredMark } from '@/components/ui/label'
 import {
   FormItem,
   FormField,
@@ -20,6 +22,8 @@ interface Props<T extends FieldValues>
   control: Control<T>
   name: Path<T>
   label?: string
+  labelSuffix?: ReactNode
+  requiredMark?: boolean
   placeholder?: string
   startAdornment?: JSX.Element
   endAdornment?: JSX.Element
@@ -31,6 +35,8 @@ interface Props<T extends FieldValues>
 export function FormCurrencyInput<T extends FieldValues>({
   name,
   label,
+  labelSuffix,
+  requiredMark,
   control,
   placeholder = label,
   startAdornment,
@@ -45,7 +51,17 @@ export function FormCurrencyInput<T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem className={cn('flex flex-col', width)}>
-          {label ? <FormLabel>{label}</FormLabel> : null}
+          {label ? (
+            <FormLabel>
+              {label}
+              {requiredMark ? <RequiredMark /> : null}
+              {labelSuffix ? (
+                <span className="ml-1 inline-flex align-middle">
+                  {labelSuffix}
+                </span>
+              ) : null}
+            </FormLabel>
+          ) : null}
           <FormControl>
             <Input
               placeholder={placeholder}

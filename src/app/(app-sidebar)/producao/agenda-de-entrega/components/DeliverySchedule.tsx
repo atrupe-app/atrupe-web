@@ -35,17 +35,13 @@ import { IconReportMoney } from '@tabler/icons-react'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { usePermissions } from '@/hooks/usePermissions'
 import { FEATURES } from '@/consts/features'
-import { DEMO_DATA } from '@/lib/demo'
 
 export function DeliverySchedule({ searchParams }: SearchParamsType) {
   const { canManageDeliverySchedule, hasFeature } = usePlanFeatures()
   // O mapa de ocupação (GP-50, ELITE): o vendedor vê para quando prometer;
   // quem vê a produção abre o setor pelo quadrado
   const { hasPermission } = usePermissions()
-  // As telas da produção ainda estão em DEMO_ROUTES: sem a flag, o mapa
-  // chamaria a API e os quadrados levariam ao gerenciador, que responde 404
-  const withOccupancy =
-    DEMO_DATA && hasFeature(FEATURES.PRODUCTION.PRODUCTION_MANAGER)
+  const withOccupancy = hasFeature(FEATURES.PRODUCTION.PRODUCTION_MANAGER)
   const [showOccupancy, setShowOccupancy] = useState(false)
   // Lista ou quadro (kanban): a pessoa escolhe como ver a mesma agenda
   // (Maicol, 28/11/2026). A escolha fica no endereço, com os filtros
@@ -66,7 +62,10 @@ export function DeliverySchedule({ searchParams }: SearchParamsType) {
   })
 
   const totals: { [key: string]: number } = {
-    producao: data?.IN_PRODUCTION,
+    // Produção é tudo o que ainda não foi entregue: em produção e pronto
+    // para entregar (Maicol, 26/12/2026)
+    producao:
+      data?.ACTIVE ?? (data?.IN_PRODUCTION ?? 0) + (data?.DELIVERING ?? 0),
     entrega: data?.DELIVERING,
     faturamento: data?.FINISHED,
     finalizados: data?.DONE,
@@ -76,9 +75,13 @@ export function DeliverySchedule({ searchParams }: SearchParamsType) {
   const status = searchParams.status
   const statusEmpty = totals?.[status] === 0
 
+  // Três situações, na ordem em que o trabalho acontece (Maicol,
+  // 26/12/2026): Produção (até ser entregue, o pronto inclusive), A faturar
+  // e Finalizados. O plano sem etapas de produção continua com "Entrega" no
+  // lugar de "Produção"
   const tabs: TabNavType[] = [
     {
-      value: 'IN_PRODUCTION',
+      value: '',
       tab: 'producao',
       label: 'Produção',
       count: totals?.producao,
@@ -99,13 +102,6 @@ export function DeliverySchedule({ searchParams }: SearchParamsType) {
       count: totals?.faturamento,
     },
     {
-      value: '',
-      tab: 'todos',
-      // Em produção e em entrega juntos: nem o pronto nem o encerrado
-      label: 'Em andamento',
-      count: totals?.todos,
-    },
-    {
       value: 'DONE',
       tab: 'finalizados',
       label: 'Finalizados',
@@ -119,11 +115,16 @@ export function DeliverySchedule({ searchParams }: SearchParamsType) {
   const canBillOnDelivery = hasFeature(
     FEATURES.SALES.CAN_BILL_ON_DELIVERY_AND_CHECKOUT,
   )
+  // "A faturar" some enquanto não há nada a faturar (Maicol, 26/12/2026)
   const filteredTabs = tabs.filter(
     (tab) =>
-      (canManageDeliverySchedule() ||
-        (tab.tab !== 'producao' && tab.tab !== 'todos')) &&
-      (canBillOnDelivery || tab.tab !== 'faturamento'),
+      (canManageDeliverySchedule()
+        ? tab.tab !== 'entrega'
+        : tab.tab !== 'producao') &&
+      (tab.tab !== 'faturamento' ||
+        (canBillOnDelivery &&
+          ((totals.faturamento ?? 0) > 0 ||
+            searchParams?.status === 'faturamento'))),
   )
 
   const statusLabel =
@@ -131,7 +132,7 @@ export function DeliverySchedule({ searchParams }: SearchParamsType) {
 
   // Determinar aba ativa - se a aba atual não existe nas filtradas, usar padrão baseado no plano
   const activeTab = (() => {
-    const defaultTab = canManageDeliverySchedule() ? 'todos' : 'entrega'
+    const defaultTab = canManageDeliverySchedule() ? 'producao' : 'entrega'
     const currentTab = searchParams?.status || defaultTab
     const tabExists = filteredTabs.some((tab) => tab.tab === currentTab)
     if (tabExists) return currentTab

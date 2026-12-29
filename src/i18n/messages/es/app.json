@@ -3,6 +3,9 @@
     "loading": "Cargando",
     "somethingWentWrong": "¡Algo salió mal!",
     "backToHome": "Volver al inicio",
+    "thisScreenRanIntoAn": "Esta pantalla encontró un error",
+    "reloadThePageIfThe": "Recarga la página. Si el error vuelve, envía a soporte el texto de abajo y cuenta qué estabas haciendo.",
+    "reload": "Recargar",
     "managementSystemForVisualCommunication": "Sistema de gestión para comunicación visual",
     "pageNotFound": "Página no encontrada"
   }

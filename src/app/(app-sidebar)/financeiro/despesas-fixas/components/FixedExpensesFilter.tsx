@@ -195,17 +195,19 @@ export function FixedExpensesFilter({
             configurações. A linha da matriz "Lançamento de despesas fixas" é
             'fixed_expense', então nenhum cargo recebia este botão. Lançar
             várias pede "Cria", como lançar uma (PO, 14/10/2026) */}
-        <PermissionGate permissions={['financial:fixed_expense:create']}>
-          <Button
-            variant="neutralOutline"
-            LeftIcon={IconPlus}
-            onClick={handlePostSelectedExpenses}
-            disabled={selectedIds.length === 0}
-            className="w-full sm:w-auto"
-          >
-            Lançar selecionadas
-          </Button>
-        </PermissionGate>
+        {/* Aparece quando há linha marcada para lançar (18/12/2026) */}
+        {selectedIds.length > 0 && (
+          <PermissionGate permissions={['financial:fixed_expense:create']}>
+            <Button
+              variant="neutralOutline"
+              LeftIcon={IconPlus}
+              onClick={handlePostSelectedExpenses}
+              className="w-full sm:w-auto"
+            >
+              Lançar selecionadas
+            </Button>
+          </PermissionGate>
+        )}
       </div>
     </>
   )

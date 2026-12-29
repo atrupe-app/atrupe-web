@@ -16,6 +16,10 @@ import { FeaturedIcon } from '@/components/ui/featured-icon'
 // com "Element type is invalid". Biblioteca e documento são carregados dentro
 // do clique que gera o PDF
 import { useState } from 'react'
+import {
+  HEADER_HEIGHT_MM,
+  IMAGE_SIZE_SUGGESTION,
+} from '@/hooks/use-image-compression'
 import { formData, quotationExampleData } from './previewData'
 import { cn, maskCnpj } from '@/lib/utils'
 import { BrandColorField } from './BrandColorField'
@@ -82,6 +86,7 @@ export function Step3({ principal = true }: { principal?: boolean }) {
         linkedin: watch('socialNetworks.linkedin'),
       },
       logo: logoUrl,
+      headerImageUrl: watch('personalization.headerImageUrl'),
       textBeforeItems: watch('personalization.textsBeforeItems'),
       textAfterItems: watch('personalization.textsAfterItems'),
     },
@@ -158,6 +163,8 @@ export function Step3({ principal = true }: { principal?: boolean }) {
           Redefinir
         </Button>
       </div>
+      <div className="border border-gray-300 w-full my-7" />
+      <HeaderImageField />
       <div className="border border-gray-300 w-full my-7" />
       <div className="w-full mb-4">
         <p className="text-md font-semibold text-gray-700">
@@ -262,6 +269,78 @@ function LogoUpload({
           >
             <FeaturedIcon tone="neutral" Icon={IconTrash} />
           </Button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// O cabeçalho personalizado dos documentos (23/12/2026): sem imagem, vale a
+// faixa automática (logotipo, dados e redes sociais); com imagem, ela ocupa
+// a faixa inteira da proposta, do recibo, da folha e dos relatórios. A medida
+// sugerida é a de 25 mm; de 20 a 30 mm entra, fora disso o aviso diz o porquê
+function HeaderImageField() {
+  const { control, setValue, watch } = useFormContext<CompanyFormType>()
+  const headerImageUrl = watch('personalization.headerImageUrl')
+  const [loadedUrl, setLoadedUrl] = useState<string>()
+
+  return (
+    <div className="w-full flex flex-col gap-1">
+      <p className="text-md font-semibold text-gray-700">
+        Cabeçalho dos documentos
+      </p>
+      <span className="text-sm text-gray-500 pb-4">
+        Sem imagem, propostas, recibos e relatórios usam a faixa automática, com
+        o logotipo, os dados e as redes sociais da empresa. Se preferir, envie
+        uma imagem montada por você: ela ocupa a faixa inteira.
+      </span>
+      {!headerImageUrl ? (
+        // Sem altura fixa: o aviso da imagem recusada aparece embaixo
+        <div>
+          <ProductImageUpload<CompanyFormType>
+            control={control}
+            name={'personalization.headerImageUrl' as Path<CompanyFormType>}
+            className="w-full"
+            maxHeight="!h-28"
+            compress="header"
+            customHelpText={`PNG ou JPG · ${IMAGE_SIZE_SUGGESTION.header}\nAceita de ${HEADER_HEIGHT_MM.min} a ${HEADER_HEIGHT_MM.max} mm de altura`}
+          />
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          <div className="relative w-full overflow-hidden rounded-xl border border-gray-200">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={headerImageUrl}
+              alt="Cabeçalho dos documentos"
+              className="block w-full h-auto"
+              onLoad={() => setLoadedUrl(headerImageUrl)}
+              onError={() => setLoadedUrl(headerImageUrl)}
+            />
+            {loadedUrl !== headerImageUrl && (
+              <LoadingMessage className={LOADING_OVERLAY}>
+                Carregando a imagem…
+              </LoadingMessage>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-sm text-gray-500">
+              Para ver no documento, use Pré-visualizar proposta, abaixo.
+            </span>
+            <Button
+              type="button"
+              variant="neutralOutline"
+              size="sm"
+              LeftIcon={IconRefresh}
+              onClick={() =>
+                setValue('personalization.headerImageUrl', '', {
+                  shouldDirty: true,
+                })
+              }
+            >
+              Voltar ao padrão
+            </Button>
+          </div>
         </div>
       )}
     </div>

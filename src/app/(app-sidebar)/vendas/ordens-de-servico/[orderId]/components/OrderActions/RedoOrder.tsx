@@ -48,6 +48,7 @@ import { IconRefresh } from '@tabler/icons-react'
 import { toast } from 'sonner'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
+import { InfoHint } from '@/components/common/InfoHint'
 
 export function RedoOrder({
   orderId,
@@ -261,6 +262,14 @@ export function RedoOrder({
             </div>
             <SelectBasic
               name="redo-excess"
+              labelSuffix={
+                <InfoHint title="O que já foi produzido">
+                  <p>
+                    Escolha o que fazer com o que já foi feito e não serve mais:
+                    cobrar do cliente ou assumir como perda da empresa.
+                  </p>
+                </InfoHint>
+              }
               label="O que já foi produzido e não cabe na nova"
               options={[
                 { value: 'CLIENT', label: 'Cobrar do cliente' },
@@ -271,7 +280,16 @@ export function RedoOrder({
             />
             <SelectBasic
               name="redo-responsible"
-              label="Quem causou a refação (opcional)"
+              labelSuffix={
+                <InfoHint title="Quem causou a refação">
+                  <p>
+                    Escolha o setor ou a pessoa de onde veio o erro. Serve para
+                    acompanhar onde as refações acontecem.
+                  </p>
+                  <p>Se não souber, deixe em branco.</p>
+                </InfoHint>
+              }
+              label="Quem causou a refação"
               placeholder="Ninguém (pedido do cliente)"
               options={responsibleOptions}
               value={responsible}

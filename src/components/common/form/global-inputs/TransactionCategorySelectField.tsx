@@ -10,6 +10,9 @@ import type { Path, FieldValues } from 'react-hook-form'
 import { useTransactionCategory } from '@/hooks/queries/useTransactionCategory'
 
 interface Props<T extends FieldValues> {
+  // O asterisco do campo obrigatório e o (i) ao lado do rótulo
+  requiredMark?: boolean
+  labelSuffix?: React.ReactNode
   name: Path<T>
   label?: string
   placeholder?: string

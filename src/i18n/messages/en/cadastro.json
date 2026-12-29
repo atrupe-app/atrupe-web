@@ -1,20 +1,28 @@
 {
-  "inicio": {
-    "acceptTheTermsOfUse": "Accept the Terms of use to get started",
+  "dadosDaEmpresa": {
+    "youAreCreatingTheAccount": "You are creating the account with",
     "fullName": "Full name *",
-    "email": "Email *",
     "tradeName": "Trade name *",
     "mobilePhone": "Mobile phone *",
     "fieldsMarkedWithAreRequired": "Fields marked with * are required.",
     "iHaveReadAndAccept": "I have read and accept the",
     "freeTrialTermsOfUse": "Free trial Terms of use",
     "yourAccountStartsInThe": "Your account starts in the Atrupe beta, where new features and improvements arrive before they are released to everyone. The trial Terms of use explain how it works.",
-    "alreadyHaveAnAccount": "Already have an account?",
-    "logInNow": "Log in now!",
+    "createAccount": "Create account",
+    "preferToUseAnotherEmail": "Prefer to use another email?",
+    "backToSignUp": "Back to sign-up",
     "seeHowWeHandleYour": "See how we handle your data in the",
     "privacyPolicy": "Privacy Policy",
     "ofAtrupe": "of Atrupe.",
+    "acceptTheTermsOfUse": "Accept the Terms of use to get started",
+    "yourCompanyDetails": "Your company details",
     "createYourAccount": "Create your account",
+    "youAreAlmostReadyTo": "You are almost ready to start your 7-day free trial."
+  },
+  "inicio": {
+    "email": "Email *",
+    "alreadyHaveAnAccount": "Already have an account?",
+    "logInNow": "Log in now!",
     "letSGetStarted": "Let's get started!",
     "createYourAccountAndTry": "Create your account and try it free for 7 days!"
   },

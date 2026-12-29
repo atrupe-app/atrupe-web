@@ -250,16 +250,6 @@ export function FinancialFlow({ searchParams }: Props) {
     <div className="space-y-5">
       <Topbar
         title="Fluxo financeiro"
-        badge={{
-          text:
-            searchParams.dateType === 'paidDate'
-              ? 'Data de pagamento'
-              : 'Data de vencimento',
-          variant:
-            searchParams.dateType === 'paidDate'
-              ? 'successLight'
-              : 'warningLight',
-        }}
         primaryCta={
           <>
             <PermissionGate
@@ -304,8 +294,12 @@ export function FinancialFlow({ searchParams }: Props) {
       <div>
         <Card>
           {/* Filtro */}
-          <TableFiltersHeader searchParams={searchParams}>
-            <FinancialFlowFilter searchParams={searchParams} showCompany />
+          <TableFiltersHeader searchParams={searchParams} narrowSearch>
+            <FinancialFlowFilter
+              searchParams={searchParams}
+              showCompany
+              showType
+            />
           </TableFiltersHeader>
 
           {/* Totals */}
@@ -313,7 +307,7 @@ export function FinancialFlow({ searchParams }: Props) {
             className={cn(
               'transition-all duration-slow pb-0',
               showTotals
-                ? 'opacity-100 max-h-[300px] mb-4'
+                ? 'opacity-100 max-h-[420px] mb-4'
                 : 'opacity-0 max-h-0 overflow-hidden',
             )}
           >

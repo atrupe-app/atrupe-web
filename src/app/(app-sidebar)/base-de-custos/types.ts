@@ -24,6 +24,11 @@ export type AdminExpenseAccount = {
   avg3: number | null
   avg6: number | null
   avg12: number | null
+  // Vencido e não pago da conta até hoje: só aviso, não entra na média
+  overdue: number
+  // O pago em cada um dos doze meses até o de referência, do mais antigo ao
+  // mais novo
+  months: number[]
   criterion: CostCriterion
   manualValue: number | null
   referenceValue: number | null

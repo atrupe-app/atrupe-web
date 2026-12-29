@@ -12,8 +12,12 @@ export type QuotationItemLineView = {
   price?: number
   followsBase: boolean | null
   measure: { quantity: number; width: number; height: number } | null
+  // O campo informado na venda (folhas por apostila, no valor por faixa)
+  fields?: { fieldId: string; value: number }[] | null
   processId: string | null
   productId: string | null
+  // A linha que é um complemento do produto do item (20/12/2026)
+  product?: { isComplement?: boolean } | null
 }
 
 export type QuotationItemType = {

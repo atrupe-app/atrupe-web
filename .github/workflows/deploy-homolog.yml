@@ -18,20 +18,28 @@ concurrency:
   group: deploy-homolog
   cancel-in-progress: true
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    # Cada deploy fica registrado no ambiente "homolog" do GitHub com a URL
-    # dele: o link do último homolog aparece no repositório (Deployments) e o
-    # e2e testa exatamente o deploy do commit que ele está testando
-    environment:
-      name: homolog
-      url: ${{ steps.deploy.outputs.url }}
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+permissions:
+  contents: read
 
-      # Versão fixa, a mesma do deploy de produção
+# O token da Vercel nunca fica na mesma máquina que o código do repositório
+# (28/12/2026). O mesmo token publica a produção, e o build roda o código do
+# commit (next.config.mjs, dependências, scripts). Por isso são três jobs,
+# cada um numa máquina nova:
+#   1. preparar: com o token e sem o código; baixa a configuração do projeto.
+#   2. build: com o código e sem o token nem segredo nenhum.
+#   3. publicar: com o token e sem o código; só envia o que o build gerou.
+# Os artefatos de um repositório público podem ser baixados por qualquer
+# pessoa: vão só a configuração do projeto, as variáveis NEXT_PUBLIC_* (que
+# já saem no JavaScript do navegador) e o build. As variáveis de servidor
+# continuam na Vercel e valem na execução do deploy, como antes.
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    environment: homolog
+    steps:
+      # Versão fixa, a mesma do deploy de produção. Instalada antes de haver
+      # qualquer arquivo do repositório na máquina (um .npmrc do repositório
+      # poderia trocar o pacote).
       # O Node do build é o do runtime (engines.node = 22.x no package.json):
       # o Node 20 sai de suporte (segurança de outubro de 2026)
       - name: Setup Node.js
@@ -48,28 +56,136 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
+      # A API do homolog: o ambiente Preview do projeto na Vercel apontava
+      # para outro backend (o login e as telas do homolog não chegavam à API
+      # do homolog). O deploy fixa a API_URL no build e na execução (--env no
+      # deploy). A variável de repositório HOMOLOG_API_URL troca o endereço
+      # sem mexer aqui.
+      - name: Só as variáveis públicas vão ao build
+        run: |
+          ORIGEM=.vercel/.env.preview.local
+          PUBLICAS=$(mktemp)
+          grep -E '^NEXT_PUBLIC_[A-Z0-9_]*=' "$ORIGEM" > "$PUBLICAS" || true
+          echo "API_URL=\"$HOMOLOG_API_URL\"" >> "$PUBLICAS"
+          mv "$PUBLICAS" "$ORIGEM"
+          echo "Variáveis que vão ao build:"
+          cut -d= -f1 "$ORIGEM"
+        env:
+          HOMOLOG_API_URL: ${{ vars.HOMOLOG_API_URL || 'https://dev.atrupe.com.br' }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homolog-config
+          path: |
+            .vercel/project.json
+            .vercel/.env.preview.local
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  build:
+    needs: preparar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@63.1.0
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: homolog-config
+          path: .vercel
+
       # Telas em implantação (dados de exemplo) e marcas de revisão: só em
       # homolog. São variáveis de build do Next, declaradas aqui para ficarem
       # versionadas; o deploy.yml de produção recusa o build se encontrar
       # alguma delas ligada. Ver "Telas em implantação" no README. Rodado à
       # mão com "demonstracao" desligado, homolog sobe sem elas, como produção.
-      #
-      # A API do homolog: o ambiente Preview do projeto na Vercel apontava
-      # para outro backend (o login e as telas do homolog não chegavam à API
-      # do homolog). O deploy fixa a API_URL no build (no arquivo que o
-      # 'vercel pull' baixou) e na execução (--env no deploy). A variável de
-      # repositório HOMOLOG_API_URL troca o endereço sem mexer aqui.
       - name: Build Project Artifacts
-        run: |
-          sed -i '/^API_URL=/d' .vercel/.env.preview.local
-          echo "API_URL=\"$HOMOLOG_API_URL\"" >> .vercel/.env.preview.local
-          vercel build --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel build
         env:
-          HOMOLOG_API_URL: ${{ vars.HOMOLOG_API_URL || 'https://dev.atrupe.com.br' }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
           NEXT_PUBLIC_DEMO_DATA: ${{ github.event_name == 'workflow_dispatch' && !inputs.demonstracao && 'off' || 'on' }}
           NEXT_PUBLIC_REVIEW_MARKS: ${{ github.event_name == 'workflow_dispatch' && !inputs.demonstracao && 'off' || 'on' }}
+
+      # O deploy de um build pronto envia também os arquivos de fora do
+      # .vercel/output que as funções usam: o filePathMap de cada
+      # .vc-config.json aponta para o node_modules e o .next, sem copiá-los.
+      # Sem eles, o publicar parava em "Please ensure project dependencies
+      # have been installed". Vão juntos no artefato, com o mesmo caminho.
+      - name: Juntar o build e os arquivos que as funções usam
+        run: |
+          node - <<'JS'
+          const fs = require('fs')
+          const path = require('path')
+          const arquivos = new Set()
+          const fora = []
+          const andar = (dir) => {
+            for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+              const p = path.join(dir, e.name)
+              if (e.isDirectory()) andar(p)
+              else if (e.name === '.vc-config.json') {
+                const config = JSON.parse(fs.readFileSync(p, 'utf8'))
+                for (const origem of Object.values(config.filePathMap || {})) {
+                  if (path.isAbsolute(origem) || origem.split(/[\\/]/).includes('..')) fora.push(origem)
+                  else arquivos.add(origem)
+                }
+              }
+            }
+          }
+          andar('.vercel/output')
+          if (fora.length) {
+            console.log(`::warning::${fora.length} arquivos fora do projeto ficaram de fora, ex.: ${fora[0]}`)
+          }
+          fs.writeFileSync('arquivos-das-funcoes.txt', [...arquivos].join('\n') + '\n')
+          console.log(`${arquivos.size} arquivos de fora do .vercel/output`)
+          JS
+          mkdir -p pacote-deploy
+          cp -rL --parents .vercel/output pacote-deploy/
+          xargs -a arquivos-das-funcoes.txt -d '\n' cp -L --parents -t pacote-deploy/
+          du -sh pacote-deploy
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homolog-build
+          path: pacote-deploy
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  publicar:
+    needs: build
+    runs-on: ubuntu-latest
+    # Cada deploy fica registrado no ambiente "homolog" do GitHub com a URL
+    # dele: o link do último homolog aparece no repositório (Deployments) e o
+    # e2e testa exatamente o deploy do commit que ele está testando (o e2e
+    # pega o registro mais novo do commit, que é o deste job)
+    environment:
+      name: homolog
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@63.1.0
+
+      # O .vercel/output e os arquivos que as funções usam, nos caminhos do
+      # projeto. Só são enviados à Vercel: nada deles roda aqui.
+      - uses: actions/download-artifact@v4
+        with:
+          name: homolog-build
+          path: .
 
       # O homolog não tem domínio próprio: é a URL estável da Vercel do autor
       # do token (app-web-atrupe-dev-admin-atrupes-projects.vercel.app), que

@@ -139,7 +139,7 @@ export function RecipientFiscalFields({
         width={fieldWidth}
       />
 
-      {/* Inscrição Municipal (opcional) */}
+      {/* Inscrição Municipal: não é obrigatória */}
       {showInscricaoMunicipal && (
         <FormInput
           name={`${namePrefix}municipalRegistration`}

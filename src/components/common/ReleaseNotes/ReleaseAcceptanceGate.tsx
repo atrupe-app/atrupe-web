@@ -12,9 +12,10 @@
 // textos falam de "o beta" e de "o endereço de sempre", nunca de "versão
 // nova" (pedido do usuário em 03/12/2026).
 //
-// No beta a caixa é obrigatória (pedido do usuário em 11/12/2026): quem já
-// usava o Atrupe aceita a atualização. Ela não fecha; quem não quer agora
-// sai. A conta nova já nasce atualizada e não recebe caixa nenhuma (12/12).
+// No beta a caixa também fecha (pedido do usuário em 22/12/2026; de 11 a
+// 22/12 ela era obrigatória lá, só com "Sair"): fechada, volta na próxima
+// entrada, até o aceite. A conta nova já nasce atualizada e não recebe caixa
+// nenhuma (12/12).
 
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
@@ -92,9 +93,8 @@ export function ReleaseAcceptanceGate() {
 
   if (!pending) return null
 
-  const mandatory = IS_BETA_APP
   const closed = closedId === pending.id || closedNow(pending.id)
-  if (closed && !mandatory) return null
+  if (closed) return null
 
   const contract = pending.contract
   const clauses = (pending.contractSummary ?? '')
@@ -150,27 +150,25 @@ export function ReleaseAcceptanceGate() {
 
   return (
     <>
-      <Dialog open onOpenChange={(next) => !next && !mandatory && close()}>
+      <Dialog open onOpenChange={(next) => !next && close()}>
         <DialogContent
           closeButton={false}
           className="flex max-h-[92vh] flex-col gap-0 overflow-hidden p-0 sm:max-w-[800px]"
         >
           {/* O cabeçalho de destaque: a novidade, não o contrato */}
           <DialogHeader className="relative shrink-0 space-y-0 overflow-visible border-0 bg-gradient-to-br from-brand-500 to-brand-700 px-8 pb-7 pt-8 text-left text-white">
-            {!mandatory && (
-              <button
-                type="button"
-                aria-label={
-                  entersBeta
-                    ? 'Fechar e continuar no endereço de sempre'
-                    : 'Fechar'
-                }
-                onClick={close}
-                className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <IconX size={ICON_SIZE.md} aria-hidden />
-              </button>
-            )}
+            <button
+              type="button"
+              aria-label={
+                entersBeta
+                  ? 'Fechar e continuar no endereço de sempre'
+                  : 'Fechar'
+              }
+              onClick={close}
+              className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <IconX size={ICON_SIZE.md} aria-hidden />
+            </button>
             <p className="type-eyebrow mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-white">
               <IconRocket size={ICON_SIZE.sm} aria-hidden />
               Novidades do Atrupe
@@ -297,16 +295,6 @@ export function ReleaseAcceptanceGate() {
               </span>
             </label>
             <div className="flex shrink-0 items-center justify-end gap-3">
-              {mandatory && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  disabled={saving}
-                  onClick={() => window.location.assign('/logout')}
-                >
-                  Sair
-                </Button>
-              )}
               <Button
                 type="button"
                 disabled={!agreed}

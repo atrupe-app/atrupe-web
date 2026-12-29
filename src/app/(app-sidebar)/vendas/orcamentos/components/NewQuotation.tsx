@@ -42,6 +42,8 @@ import { useCompany } from '@/hooks/queries/useCompany'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { useQuickSaleEnabled } from '@/hooks/queries/useQuickSaleEnabled'
 import { usePlanErrorToast } from '@/hooks/usePlanErrorToast'
+import { usePermissions } from '@/hooks/usePermissions'
+import { AlertBanner } from '@/components/ui/alert-banner'
 import { useNewClientStore } from '../store/useNewClientStore'
 import { useContactSources } from '@/hooks/queries/useContactSources'
 
@@ -50,6 +52,7 @@ import type { QuotationType } from '@/types/sales/quotation'
 import { type QuotationFormType, quotationSchema } from './schema'
 
 import { QUOTATION_DATA_QUERY_KEY } from '../[quotationId]/components/Quotation'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props {
   editMode?: boolean
@@ -78,6 +81,20 @@ export function NewQuotationModal({
   const { canManageMultipleCompanies } = usePlanFeatures()
   const { notifyActionError } = usePlanErrorToast()
   const { setOnClientCreated } = useNewClientStore()
+  const { hasAnyPermission } = usePermissions()
+
+  // Quem não está no Perfil de vendedor nem acessa as vendas dos outros não
+  // tem em nome de quem criar: o aviso vem antes de salvar, e não depois, na
+  // recusa (Maicol, 15/12/2026)
+  const ownId = session?.user?.employeeId
+  const isSeller =
+    !!ownId && !!sellers?.some((seller: { id: string }) => seller.id === ownId)
+  const cannotCreate =
+    !editMode &&
+    !!sellers &&
+    !!ownId &&
+    !isSeller &&
+    !hasAnyPermission(['sale:other_quotation:edit', 'sale:other_sellers:edit'])
 
   const queryClient = useQueryClient()
 
@@ -266,6 +283,14 @@ export function NewQuotationModal({
             <DialogDescription hidden></DialogDescription>
           </DialogHeader>
           <DialogBody>
+            {cannotCreate && (
+              <AlertBanner
+                variant="warning"
+                className="mb-4 rounded-lg border"
+                title="Você não está no Perfil de vendedor"
+                description='Por isso seu nome não aparece na lista de vendedores. Para criar orçamento, quem administra a conta inclui você em Configurações › Vendas › Perfil de vendedor, ou libera no seu cargo a permissão "Vendas › Vendas de outros Vendedores" (Edita) para criar no nome de outro vendedor.'
+              />
+            )}
             <Form {...form}>
               <form
                 id="new-quotation"
@@ -275,7 +300,8 @@ export function NewQuotationModal({
               >
                 <ClientSelector
                   name="clientId"
-                  label={isQuickSale ? 'Cliente (opcional)' : 'Cliente'}
+                  label="Cliente"
+                  requiredMark={!isQuickSale}
                   width="w-full"
                   additionalOnChange={() => {
                     // Limpar seleção de contato quando cliente mudar
@@ -290,12 +316,31 @@ export function NewQuotationModal({
                 {/* Em edição só o admin troca a série, porque a troca renumera */}
                 <SelectSerieField
                   name="seriesId"
+                  labelSuffix={
+                    <InfoHint title="Série">
+                      <p>
+                        Escolha o tipo de venda. A série define a numeração, a
+                        validade da proposta e o prazo de entrega que já vêm
+                        preenchidos.
+                      </p>
+                      <p>Na dúvida, fique com a que já veio escolhida.</p>
+                    </InfoHint>
+                  }
                   label="Série"
                   width="flex-[1_0_300px]"
                   disabled={editMode && !session?.user?.isAdmin}
                 />
                 <SelectContactSourceField<QuotationFormType>
                   name="contactSourceId"
+                  labelSuffix={
+                    <InfoHint title="Atendimento">
+                      <p>
+                        Escolha por onde o cliente chegou: balcão, WhatsApp,
+                        indicação, site.
+                      </p>
+                      <p>Ajuda a saber de onde vêm as vendas.</p>
+                    </InfoHint>
+                  }
                   label="Atendimento"
                   width="flex-[1_0_300px]"
                 />

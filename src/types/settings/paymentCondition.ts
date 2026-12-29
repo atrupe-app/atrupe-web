@@ -1,6 +1,8 @@
 export type PaymentConditionsType = {
   id: string
   name: string
+  // A operadora: o fornecedor que fica com a taxa desta forma
+  feeSupplier?: { id: string; name: string } | null
   isActive: boolean
   acceptInstallments: boolean
   costType: 'PERCENT' | 'VALUE'

@@ -24,7 +24,7 @@ export function BrandGradientField({
   onPick: (background: ThemeBackground) => void
 }) {
   // Os cinco cinzas (o Padrão vem antes, à parte)
-  const suggested = suggestBackgrounds(theme.brand)
+  const suggested = suggestBackgrounds(theme.brand, theme.background)
   // Um fundo salvo fora das sugestões continua à vista
   const saved = findBackground(theme.background, theme.brand)
   const options =

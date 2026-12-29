@@ -26,6 +26,7 @@ import { Label } from '@/components/ui/label'
 import { FormBrlInput } from '@/components/common/form/FormBrlInput'
 import { FormTextarea } from '@/components/common/form/FormTextarea'
 import { FormDatePickerInput } from '@/components/common/form/FormDatePickerInput'
+import { PaymentConditionsSelectField } from '@/components/common/form/global-inputs/PaymentConditionsSelectField'
 
 // Icons
 import { IconCircleCheck } from '@tabler/icons-react'
@@ -50,6 +51,8 @@ const schema = z.object({
     required_error: 'Data de vencimento é obrigatória',
   }),
   amount: z.number().min(0.01, 'Digite um valor'),
+  // Vem do cadastro da despesa fixa; quem lança pode trocar
+  paymentConditionId: z.string().min(1, 'Informe a forma de pagamento'),
   notes: z.string().optional(),
   markAsPaid: z.boolean().default(false),
   paidDate: z.date().optional(),
@@ -89,6 +92,7 @@ export function LaunchMovementModal({
         competenceDate: item ? new Date(year, month, item.dueDay) : new Date(),
         dueDate: item ? new Date(year, month, item.dueDay) : new Date(),
         amount: item.amount || 0,
+        paymentConditionId: item.paymentConditionId || '',
         notes: '',
         markAsPaid: false,
         paidDate: new Date(),
@@ -105,6 +109,7 @@ export function LaunchMovementModal({
       competenceDate: data.competenceDate,
       dueDate: data.dueDate,
       amount: data.amount,
+      paymentConditionId: data.paymentConditionId,
       notes: data.notes,
       markAsPaid: data.markAsPaid,
       paidDate: data.markAsPaid && data.paidDate ? data.paidDate : undefined,
@@ -116,7 +121,7 @@ export function LaunchMovementModal({
     })
 
     if (!res.success) {
-      toast.error('Erro ao lançar despesa fixa')
+      toast.error(res.message || 'Erro ao lançar despesa fixa')
       return
     }
 
@@ -160,6 +165,10 @@ export function LaunchMovementModal({
                   label="Valor"
                   placeholder="0,00"
                   startAdornment={<>R$</>}
+                />
+                <PaymentConditionsSelectField<FormType>
+                  name="paymentConditionId"
+                  label="Forma de pagamento"
                 />
               </div>
               <FormTextarea

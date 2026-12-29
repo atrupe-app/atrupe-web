@@ -2,6 +2,7 @@
 import type { BadgeType } from '@/types/coreTypes'
 import type {
   AssetKind,
+  AssetRegisterType,
   AssetUnit,
   CostNature,
   AssetLifeStatus,
@@ -32,6 +33,17 @@ export const assetUnitOptions = (Object.keys(assetUnitObj) as AssetUnit[]).map(
   (unit) => ({ value: unit, label: assetUnitObj[unit] }),
 )
 
+// O tipo de cadastro do bem (23/12/2026)
+export const assetRegisterTypeObj: { [key in AssetRegisterType]: string } = {
+  COMMON: 'Patrimônio genérico',
+  CNC: 'Equipamento CNC',
+  VISUAL_PRINTER: 'Impressora de comunicação visual',
+  GRAPHIC_PRINTER: 'Impressora de gráfica rápida',
+  OFFSET_PRINTER: 'Impressora offset',
+  FINISHING: 'Equipamento de acabamento',
+  VEHICLE: 'Veículo',
+}
+
 // Agrupamento da listagem, mantido depois que os tipos saíram (P-29)
 export const assetKindObj: { [key in AssetKind]: string } = {
   MACHINES: 'Máquinas e equipamentos',
@@ -55,8 +67,8 @@ export const assetLifeStatusObj: { [key in AssetLifeStatus]: BadgeType } = {
 // As três naturezas de custo confirmadas pelo time (P-6)
 export const costNatureObj: { [key in CostNature]: string } = {
   FIXED: 'Custos fixos',
-  MACHINE_VARIABLE: 'Máquina — custos variáveis',
-  SETUP_VARIABLE: 'Configuração produtiva — custos variáveis',
+  MACHINE_VARIABLE: 'Custos variáveis — toda a máquina',
+  SETUP_VARIABLE: 'Custos variáveis — configuração produtiva',
 }
 
 export const costNatureOptions = (

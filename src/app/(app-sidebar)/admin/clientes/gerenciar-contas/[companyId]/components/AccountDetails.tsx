@@ -13,6 +13,7 @@ import { ResetDataDialog } from '../../components/ResetDataDialog'
 import { DataResets } from './DataResets'
 import { BetaVersion } from './BetaVersion'
 import { ContractHistoryCard } from './ContractHistoryCard'
+import { OrigemDoCadastroDetalhe } from '@/app/(app-sidebar)/admin/components/OrigemDoCadastro'
 
 // UI
 import { Badge } from '@/components/ui/badge'
@@ -317,6 +318,13 @@ export function AccountDetails({ companyId }: { companyId: string }) {
                 </Field>
               ) : null}
             </dl>
+          </Section>
+
+          {/* De qual anúncio ou canal o cadastro veio */}
+          <Section title="Origem do cadastro">
+            <div className="px-6 pb-5">
+              <OrigemDoCadastroDetalhe origem={account.origin} />
+            </div>
           </Section>
 
           {/* Módulos */}

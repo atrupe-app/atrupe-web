@@ -95,6 +95,11 @@ export function PaperDialog({
     width: text(source?.usableWidth),
     height: text(source?.usableHeight),
   })
+  // A área útil só aparece para quem informa (Maicol, 21/12/2026): com a
+  // largura e a altura da folha logo acima, os dois pares pareciam repetidos
+  const [usableOn, setUsableOn] = useState(
+    !!(source?.usableWidth || source?.usableHeight),
+  )
   const [active, setActive] = useState(paper?.active ?? true)
 
   // O setor: o papel novo sempre pergunta (GP-47, item 9), sem padrão; a
@@ -119,6 +124,7 @@ export function PaperDialog({
       setSectorId(source.sectorId || '')
       setActive(source.active ?? true)
     }
+    setUsableOn(!!(source?.usableWidth || source?.usableHeight))
     setNameTouched(false)
     setInName({
       grammage: text(source?.grammage),
@@ -297,40 +303,45 @@ export function PaperDialog({
               value={format}
               onChange={(value) => value && changeFormat(value as SheetFormat)}
             />
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5">
-                <Label htmlFor="paper-w">Largura (mm)</Label>
-                <Input
-                  id="paper-w"
-                  type="number"
-                  min={0}
-                  disabled={!custom}
-                  value={custom ? sheet.width : text(preset.width)}
-                  onChange={(event) =>
-                    setSheet((current) => ({
-                      ...current,
-                      width: event.target.value,
-                    }))
-                  }
-                />
+            {/* A medida só aparece no formato personalizado (Maicol,
+                20/12/2026): nos formatos padrão ela já está no nome do
+                formato, e o campo travado só ocupava a tela */}
+            {custom && (
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <Label htmlFor="paper-w">Largura (mm)</Label>
+                  <Input
+                    id="paper-w"
+                    type="number"
+                    min={0}
+                    disabled={!custom}
+                    value={custom ? sheet.width : text(preset.width)}
+                    onChange={(event) =>
+                      setSheet((current) => ({
+                        ...current,
+                        width: event.target.value,
+                      }))
+                    }
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="paper-h">Altura (mm)</Label>
+                  <Input
+                    id="paper-h"
+                    type="number"
+                    min={0}
+                    disabled={!custom}
+                    value={custom ? sheet.height : text(preset.height)}
+                    onChange={(event) =>
+                      setSheet((current) => ({
+                        ...current,
+                        height: event.target.value,
+                      }))
+                    }
+                  />
+                </div>
               </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="paper-h">Altura (mm)</Label>
-                <Input
-                  id="paper-h"
-                  type="number"
-                  min={0}
-                  disabled={!custom}
-                  value={custom ? sheet.height : text(preset.height)}
-                  onChange={(event) =>
-                    setSheet((current) => ({
-                      ...current,
-                      height: event.target.value,
-                    }))
-                  }
-                />
-              </div>
-            </div>
+            )}
           </div>
 
           {/* GR-2: a borda que a impressora não imprime sai daqui */}
@@ -347,8 +358,23 @@ export function PaperDialog({
                   folha. Deixe vazia para usar a folha inteira.
                 </p>
               </InfoHint>
+              <Switch
+                className="ml-auto"
+                aria-label="Informar a área útil"
+                checked={usableOn}
+                onCheckedChange={(next) => {
+                  setUsableOn(next)
+                  if (!next) setUsable({ width: '', height: '' })
+                }}
+              />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            {!usableOn && (
+              <p className="text-sm text-gray">
+                A folha inteira. Ligue se a impressora deixa uma borda sem
+                imprimir.
+              </p>
+            )}
+            <div className={usableOn ? 'grid grid-cols-2 gap-3' : 'hidden'}>
               <div className="space-y-1.5">
                 <Label htmlFor="paper-uw">Largura útil (mm)</Label>
                 <Input

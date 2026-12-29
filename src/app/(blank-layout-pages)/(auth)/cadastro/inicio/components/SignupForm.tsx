@@ -38,6 +38,8 @@ import { Icon } from '@/components/ui/icon'
 
 // Actions
 import { iniciarCadastro } from '@/actions/protecao-cadastro'
+import { lerOrigemDoCadastro } from '@/lib/origem-do-cadastro'
+import { useAttributionStore } from '@/store/attributionStore'
 
 // Store
 import { useSignupStore } from '@/store/signupStore'
@@ -45,6 +47,7 @@ import { useSignupStore } from '@/store/signupStore'
 import { MaskPhoneNumber } from '@/lib/utils'
 import { safeRedirectPath } from '@/lib/safeRedirect'
 import { SsoButtons } from '@/components/auth/SsoButtons'
+import type { ProvedoresAtivos } from '@/lib/provedores-de-entrada'
 import { AUTH_BUTTON, AUTH_FIELD } from '@/components/auth/estilos'
 import { linkDoSuporte } from '@/lib/suporte-whatsapp'
 
@@ -53,7 +56,10 @@ export function SignupForm({
   termsVersion,
   entersBeta = false,
   numeroDoSuporte,
+  provedores,
 }: {
+  /** Os provedores (Google, Microsoft) configurados no ambiente. */
+  provedores?: ProvedoresAtivos
   redirectTo?: string
   /** A versão vigente dos Termos de Uso do teste. */
   termsVersion: number
@@ -113,6 +119,9 @@ export function SignupForm({
       phone: data.mobile,
       turnstileToken: turnstileToken ?? undefined,
       automation: navegadorAutomatizado(),
+      // A origem vai já no primeiro passo, para valer também no cadastro
+      // que não chega ao fim. Sem cookie nem link marcado, vai "direto".
+      origin: lerOrigemDoCadastro(useAttributionStore.getState()),
     })
 
     // O token foi usado: o próximo envio pede outro.
@@ -155,7 +164,12 @@ export function SignupForm({
 
   return (
     <Form {...form}>
-      <SsoButtons divider="ou cadastre-se com e-mail" />
+      <SsoButtons
+        divider="ou cadastre-se com e-mail"
+        origem="cadastro"
+        provedores={provedores}
+        redirectTo={redirectTo}
+      />
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-6"

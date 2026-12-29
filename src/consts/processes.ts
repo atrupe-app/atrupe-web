@@ -109,6 +109,16 @@ export const formulaObj: {
     label: 'Aproveitamento de folha',
     help: 'Quantas peças cabem na folha, nas duas posições, e quantas folhas são precisas. A folha tem a medida do material.',
   },
+  // Gráfica rápida no PRO (18/12/2026): a linha da impressora conta os
+  // prints da folha escolhida na etapa, pelas cores da variação
+  PRINT_COLOR: {
+    label: 'Prints coloridos da folha',
+    help: 'Consumo × folhas × lados impressos em cor. A folha A4 conta um print por lado; a A3 e a Super A3, dois. As cores vêm da variação do produto.',
+  },
+  PRINT_BLACK: {
+    label: 'Prints pretos da folha',
+    help: 'Consumo × folhas × lados impressos só em preto. A folha A4 conta um print por lado; a A3 e a Super A3, dois. As cores vêm da variação do produto.',
+  },
   // A conta escrita no produto (IP-2): o seletor mostra o nome dela
   CUSTOM: {
     label: 'Fórmula do produto',

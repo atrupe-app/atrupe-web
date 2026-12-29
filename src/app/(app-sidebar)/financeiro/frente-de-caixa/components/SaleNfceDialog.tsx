@@ -121,7 +121,7 @@ export function SaleNfceDialog({
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="space-y-2">
-          <Label htmlFor="nfce-cpf">CPF na nota (opcional)</Label>
+          <Label htmlFor="nfce-cpf">CPF na nota</Label>
           <Input
             id="nfce-cpf"
             autoFocus

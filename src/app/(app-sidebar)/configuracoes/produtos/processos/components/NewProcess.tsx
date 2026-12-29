@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/dialog'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Label, RequiredMark } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { FeaturedIcon } from '@/components/ui/featured-icon'
@@ -328,6 +328,7 @@ export function ProcessDialog({
                     <div className="flex flex-[1_0_100%] flex-col sm:flex-[1_0_400px]">
                       <Label htmlFor="process-name" className="mb-2">
                         Nome do processo
+                        <RequiredMark />
                       </Label>
                       <Input
                         id="process-name"

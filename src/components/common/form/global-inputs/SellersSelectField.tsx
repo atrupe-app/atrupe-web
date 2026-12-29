@@ -10,6 +10,9 @@ import type { Path, FieldValues } from 'react-hook-form'
 import { useSeller } from '@/hooks/queries/useSeller'
 
 interface Props<T extends FieldValues> {
+  // O asterisco do campo obrigatório e o (i) ao lado do rótulo
+  requiredMark?: boolean
+  labelSuffix?: React.ReactNode
   name: Path<T>
   label?: string
   placeholder?: string
@@ -65,6 +68,8 @@ export function SelectSellerField<T extends FieldValues>({
       placeholder={placeholder}
       options={options ?? []}
       width={width}
+      // Lista vazia: "Vazio" não dizia que falta cadastrar o vendedor
+      emptyMessage="Nenhum vendedor cadastrado. Cadastre em Configurações › Vendas › Perfil de vendedor."
       {...props}
     />
   )

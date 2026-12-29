@@ -80,6 +80,8 @@ export interface MainNavigationType {
   // ela. A receber e A pagar (Maicol, 11/12/2026): o normal é trabalhar no
   // fluxo financeiro; as telas separadas são para quem a empresa limita
   onlyWithPermission?: boolean
+  /** Ver `adminPermission` em components/layout/navAccess.ts */
+  adminPermission?: string
   // Módulo contratado à parte necessário para exibir o item (hoje só
   // nota_fiscal); recurso de plano vai em requiredFeature
   requiredModule?: string
@@ -165,6 +167,7 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: ['financial:receivable:view', 'values:values:view'],
         requireAllPermissions: true,
         onlyWithPermission: true,
+        adminPermission: 'financial:receivable:view',
         requiredFeature: 'accounts_receivable',
       },
       {
@@ -174,6 +177,7 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: ['financial:payable:view', 'values:values:view'],
         requireAllPermissions: true,
         onlyWithPermission: true,
+        adminPermission: 'financial:payable:view',
         requiredFeature: 'accounts_payable',
       },
       {
@@ -188,15 +192,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         title: 'Controle de caixa',
         path: '/financeiro/controle-de-caixa',
         // A mesma chave da página (PO, 14/10/2026)
-        permission: ['financial:cash_control:view', 'values:values:view'],
-        requireAllPermissions: true,
-        requiredFeature: 'cash_control',
-      },
-      // A conciliação com o extrato em OFX (CX-6), do controle de caixa
-      {
-        icon: IconArrowsDiff,
-        title: 'Conciliação bancária',
-        path: '/financeiro/conciliacao',
         permission: ['financial:cash_control:view', 'values:values:view'],
         requireAllPermissions: true,
         requiredFeature: 'cash_control',
@@ -224,6 +219,16 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: ['financial:payroll:view', 'values:values:view'],
         requireAllPermissions: true,
       },
+      // A conciliação com o extrato em OFX (CX-6), do controle de caixa;
+      // fica por último no Financeiro (PO, 18/12/2026)
+      {
+        icon: IconArrowsDiff,
+        title: 'Conciliação bancária',
+        path: '/financeiro/conciliacao',
+        permission: ['financial:cash_control:view', 'values:values:view'],
+        requireAllPermissions: true,
+        requiredFeature: 'cash_control',
+      },
     ],
   },
   // Custo e preço são o método do PRO: telas onde se define quanto custa e
@@ -236,7 +241,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
     path: '/base-de-custos',
     permission: 'values:values:view',
     requiredFeature: 'cost_base',
-    demo: true,
     children: [
       {
         icon: IconChartPie,
@@ -245,7 +249,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: ['cost:base:view', 'values:values:view'],
         requireAllPermissions: true,
         requiredFeature: 'cost_base',
-        demo: true,
       },
       {
         icon: IconTag,
@@ -254,7 +257,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: ['cost:pricing:view', 'values:values:view'],
         requireAllPermissions: true,
         requiredFeature: 'pricing_center',
-        demo: true,
       },
     ],
   },
@@ -274,12 +276,8 @@ export const defaultMainNavigation: MainNavigationType[] = [
       //   title: 'Acompanhamento',
       //   path: '/producao/acompanhamento',
       // },
-      {
-        icon: IconTruckLoading,
-        title: 'Agenda de entrega',
-        path: '/producao/agenda-de-entrega',
-        permission: 'production:delivery_schedule:view',
-      },
+      // Setores vem antes da Agenda de entrega (Maicol, 26/12/2026): o
+      // trabalho passa pelo setor e depois é entregue
       // A tela de cada setor no LITE (área 9 §4.16, 26/11/2026). No PRO ela
       // continua, com os trabalhos dos produtos sem composição aprovada; os
       // que têm composição viram tarefa no Gerenciador (Maicol, 27/11/2026:
@@ -292,13 +290,18 @@ export const defaultMainNavigation: MainNavigationType[] = [
         requiredFeature: 'delivery_production_stages',
       },
       {
+        icon: IconTruckLoading,
+        title: 'Agenda de entrega',
+        path: '/producao/agenda-de-entrega',
+        permission: 'production:delivery_schedule:view',
+      },
+      {
         icon: IconListCheck,
         title: 'Gerenciador de produção',
         path: '/producao/gerenciador',
         permission: 'production:production:view',
         // A tela por setor do PRO (sector_board) ou o gerenciador do ELITE
         requiredFeature: ['production_manager', 'sector_board'],
-        demo: true,
       },
       {
         icon: IconClipboardList,
@@ -307,7 +310,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: 'production:production:view',
         // A tela por setor do PRO (sector_board) ou o gerenciador do ELITE
         requiredFeature: ['production_manager', 'sector_board'],
-        demo: true,
       },
       // Veículos, fase 1 (Maicol, 23/11/2026, ELITE)
       {
@@ -319,7 +321,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
           'production:vehicle_schedule:edit',
         ],
         requiredFeature: 'production_manager',
-        demo: true,
       },
       {
         icon: IconChartBar,
@@ -327,7 +328,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/producao/produtividade',
         permission: 'production:production:view',
         requiredFeature: 'productivity_tracking',
-        demo: true,
       },
     ],
   },
@@ -414,7 +414,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
     ],
     requireAllPermissions: false,
     requiredFeature: ['stock_control', 'purchasing'],
-    demo: true,
     children: [
       {
         icon: IconBoxSeam,
@@ -422,7 +421,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/estoque',
         permission: 'stock:stock:view',
         requiredFeature: 'stock_control',
-        demo: true,
       },
       {
         icon: IconFileInvoice,
@@ -430,7 +428,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/estoque/entrada-de-nota',
         permission: 'stock:invoice_entry:view',
         requiredFeature: 'invoice_entry',
-        demo: true,
       },
       // Compras e lotes (ES-8 a ES-17, 22/11/2026)
       {
@@ -439,7 +436,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/estoque/solicitacoes',
         permission: 'stock:purchase_request:view',
         requiredFeature: 'purchasing',
-        demo: true,
       },
       {
         icon: IconShoppingCart,
@@ -447,7 +443,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/estoque/compras',
         permission: 'stock:purchase:view',
         requiredFeature: 'purchasing',
-        demo: true,
       },
       {
         icon: IconStack2,
@@ -455,7 +450,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/estoque/lotes',
         permission: 'stock:lot:view',
         requiredFeature: 'purchasing',
-        demo: true,
       },
     ],
   },
@@ -568,6 +562,17 @@ export const defaultMainNavigation: MainNavigationType[] = [
         ],
         requireAllPermissions: false,
       },
+      // Os gerenciadores do LITE (Maicol, 26/12/2026): um por setor, com
+      // quem acessa. O PRO e o ELITE configuram em "Produção", logo abaixo
+      {
+        icon: IconBuildingFactory2,
+        // No menu, só "Produção": o nome inteiro ficava grande (Maicol,
+        // 26/12/2026)
+        title: 'Produção',
+        path: '/configuracoes/gerenciadores-de-producao',
+        permission: 'company_settings:sectors:view',
+        requiredFeature: 'delivery_production_stages',
+      },
       {
         icon: IconBuildingFactory2,
         title: 'Produção',
@@ -575,7 +580,6 @@ export const defaultMainNavigation: MainNavigationType[] = [
         permission: 'production:production:view',
         // A tela por setor do PRO (sector_board) ou o gerenciador do ELITE
         requiredFeature: ['production_manager', 'sector_board'],
-        demo: true,
       },
       {
         icon: IconUpload,

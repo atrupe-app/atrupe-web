@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { FILTER_FLEX } from '@/components/common/TableHeader'
 import { useRouter } from '@/hooks/useRouter'
 
 // Components
@@ -37,7 +38,7 @@ export function ClientsFilter({ searchParams }: SearchParamsType) {
       <SelectClientCategoryField
         name="categoryId"
         label="Grupo"
-        className="w-[220px]"
+        className={FILTER_FLEX.md}
         value={searchParams?.categoryId || 'all'}
         onChange={(value) => handleFilter('categoryId', value)}
       />
@@ -48,7 +49,7 @@ export function ClientsFilter({ searchParams }: SearchParamsType) {
           name="responsibleId"
           label="Responsável"
           placeholder="Todos Responsáveis"
-          width="w-[220px]"
+          width={FILTER_FLEX.md}
           value={searchParams?.responsibleId || 'all'}
           onChange={(value) => handleFilter('responsibleId', value)}
         />

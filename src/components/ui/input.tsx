@@ -22,7 +22,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       return (
         <div
           className={cn(
-            'flex items-center justify-center h-8 rounded border text-sm border-gray-300 border-b-gray-600 bg-white focus-within:border-b-brand-500 focus-within:shadow-[inset_0_-1px_0_0_var(--brand-500)] data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50 overflow-hidden transition-[color,background-color,border-color,box-shadow,opacity] duration-normal ease-easy-ease',
+            'flex items-center justify-center h-[var(--campo-h)] rounded border text-[length:var(--campo-texto)] border-gray-300 border-b-gray-600 bg-white focus-within:border-b-brand-500 focus-within:shadow-[inset_0_-1px_0_0_var(--brand-500)] data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50 overflow-hidden transition-[color,background-color,border-color,box-shadow,opacity] duration-normal ease-easy-ease',
             error &&
               'border-error-300 focus-within:border-error-300 focus-within:ring-error-100',
             className,
@@ -40,7 +40,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           )}
           <input
             className={cn(
-              'flex h-full w-full ml-1 rounded-md bg-transparent px-2 text-base md:text-sm text-gray-900 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-400 shadow-none outline-none border-none focus-visible:outline-none focus-visible:border-none focus-visible:shadow-none',
+              'flex h-full w-full ml-1 rounded-md bg-transparent px-2 text-base md:text-[length:var(--campo-texto)] text-gray-900 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-400 shadow-none outline-none border-none focus-visible:outline-none focus-visible:border-none focus-visible:shadow-none',
             )}
             ref={ref}
             autoComplete="off"
@@ -63,7 +63,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <input
         className={cn(
-          'flex h-8 w-full rounded border border-gray-300 bg-white px-2.5 py-1 text-base md:text-sm text-gray-900 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-500 focus-visible:outline-none border-b-gray-600 focus-visible:border-b-brand-500 focus-visible:shadow-[inset_0_-1px_0_0_var(--brand-500)] disabled:cursor-not-allowed disabled:opacity-50 transition-[color,background-color,border-color,box-shadow,opacity] duration-normal ease-easy-ease',
+          'flex h-[var(--campo-h)] w-full rounded border border-gray-300 bg-white px-2.5 py-1 text-base md:text-[length:var(--campo-texto)] text-gray-900 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-500 focus-visible:outline-none border-b-gray-600 focus-visible:border-b-brand-500 focus-visible:shadow-[inset_0_-1px_0_0_var(--brand-500)] disabled:cursor-not-allowed disabled:opacity-50 transition-[color,background-color,border-color,box-shadow,opacity] duration-normal ease-easy-ease',
           error &&
             'border-error-300 focus-visible:border-error-300 focus-visible:ring-error-100',
           className,

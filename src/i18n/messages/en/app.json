@@ -3,6 +3,9 @@
     "loading": "Loading",
     "somethingWentWrong": "Something went wrong!",
     "backToHome": "Back to home",
+    "thisScreenRanIntoAn": "This screen ran into an error",
+    "reloadThePageIfThe": "Reload the page. If the error comes back, send the text below to support and tell us what you were doing.",
+    "reload": "Reload",
     "managementSystemForVisualCommunication": "Management system for visual communication",
     "pageNotFound": "Page not found"
   }

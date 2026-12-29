@@ -1,7 +1,6 @@
 'use client'
 
 // Next
-import { notFound } from 'next/navigation'
 
 // UI
 import { Skeleton } from '@/components/ui/skeleton'
@@ -11,6 +10,7 @@ import { Card, CardHeader, CardContent } from '@/components/ui/card'
 import { PayrollItems } from './PayrollItems'
 import { PayrollActions } from './PayrollActions'
 import { Topbar } from '@/components/common/Topbar'
+import { LoadFailure } from '@/components/common/LoadFailure'
 import { PayrollMovement } from './PayrollMovement'
 import { TableSkeleton } from '@/components/common/TableSkeleton'
 import { PermissionGate } from '@/components/common/PermissionGate'
@@ -82,9 +82,17 @@ export function PayrollDetail({ payrollId }: Props) {
 
   const payrollData: PayrollDetailType = data?.data
 
-  if (error) throw new Error(error.message)
-
-  if (!payrollData) notFound()
+  if (error || !payrollData) {
+    return (
+      <LoadFailure
+        title="Folha de pagamento"
+        heading="Não foi possível abrir esta folha de pagamento"
+        reason={data?.success === false ? data?.message : undefined}
+        backHref={previousUrl}
+        backLabel="Voltar às folhas de pagamento"
+      />
+    )
+  }
 
   return (
     <PermissionGate permissions={['financial:payroll:view']}>

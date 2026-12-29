@@ -217,7 +217,7 @@ export function NewSupplier({
           </DialogTitle>
           <DialogDescription hidden></DialogDescription>
         </DialogHeader>
-        <DialogBody className="h-[calc(100vh-200px)]">
+        <DialogBody className="max-h-[calc(100vh-200px)]">
           <Form {...form}>
             <form
               id="new-supplier"

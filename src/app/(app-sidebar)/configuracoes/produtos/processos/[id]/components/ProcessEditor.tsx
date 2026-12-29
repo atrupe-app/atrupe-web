@@ -88,6 +88,7 @@ import {
   sellsByEquipment,
 } from '../../../[id]/composicao/assembly'
 import type { ResourceKind, DimensionRule } from '../../types'
+import { ClosedPriceDialog } from './ClosedPriceDialog'
 import { ResourceKindButtons } from '../../../[id]/composicao/components/ResourceKindButtons'
 import { SimulationCard } from '../../../[id]/composicao/components/SimulationCard'
 import { UsualStepsPicker } from './UsualStepsPicker'
@@ -108,6 +109,7 @@ import {
   getProcessResources,
   addProcessLineOption,
   removeProcessLineOption,
+  setComplementApproval,
 } from '@/actions/processes'
 
 // Hooks / Store / Consts
@@ -295,6 +297,9 @@ export function ProcessEditor({
       })
     }
   }, [detail, measure])
+
+  // A janela do valor fechado por faixa do complemento (23/12/2026)
+  const [closedOpen, setClosedOpen] = useState(false)
 
   const refresh = () =>
     Promise.all([
@@ -720,6 +725,21 @@ export function ProcessEditor({
                   <SelectBasic
                     name="process-after-base"
                     label="Origem das medidas"
+                    labelSuffix={
+                      <InfoHint title="Origem das medidas">
+                        <p>
+                          <strong>Medida própria:</strong> o orçamento pede a
+                          medida e a quantidade ao vendedor, como num serviço
+                          principal ou numa instalação.
+                        </p>
+                        <p>
+                          <strong>Da etapa anterior:</strong> não pede nada ao
+                          vendedor; usa a medida e a quantidade da etapa
+                          anterior, como num acabamento (bainha, ilhós,
+                          laminação).
+                        </p>
+                      </InfoHint>
+                    }
                     options={afterBaseOptions}
                     value={meta.afterBase}
                     onChange={(value) =>
@@ -731,9 +751,17 @@ export function ProcessEditor({
                     }
                   />
                   <div className="flex flex-col">
-                    <Label htmlFor="process-setup" className="mb-2">
-                      Preparo (hh:mm)
-                    </Label>
+                    <div className="flex items-center gap-1.5 mb-2">
+                      <Label htmlFor="process-setup">Preparo (hh:mm)</Label>
+                      <InfoHint title="Preparo">
+                        <p>
+                          Informe o tempo para preparar o trabalho antes de
+                          produzir: ligar a máquina, carregar o material,
+                          ajustar.
+                        </p>
+                        <p>Use a média; dá para corrigir depois.</p>
+                      </InfoHint>
+                    </div>
                     <DurationInput
                       id="process-setup"
                       value={meta.setupMinutes}
@@ -809,6 +837,66 @@ export function ProcessEditor({
                 Quantidade, custo e venda das linhas calculados em {measureText}
                 .{embedded ? ' Para outra medida, use Simular.' : ''}
               </p>
+              {detail.complement && (
+                <ClosedPriceDialog
+                  open={closedOpen}
+                  onOpenChange={setClosedOpen}
+                  processId={id}
+                  processName={block.name}
+                  current={detail.complement.closedPrice ?? null}
+                  onSaved={() => {
+                    refresh()
+                    queryClient.invalidateQueries({
+                      queryKey: ['product-complements'],
+                    })
+                  }}
+                />
+              )}
+              {/* O processo de um complemento (23/12/2026): enquanto não é
+                  aprovado, o complemento vende pelo cadastro, como o produto
+                  com a composição em montagem */}
+              {detail.complement && (
+                <div className="flex flex-wrap items-center gap-2 rounded-lg border border-blue-200 bg-blue-25 px-3 py-2">
+                  <Badge variant="blueLight">Complemento</Badge>
+                  <p className="min-w-0 flex-1 text-sm text-gray-700">
+                    {detail.complement.closedPrice
+                      ? `Vende pelo valor por faixa de "${detail.complement.closedPrice.fieldName}".`
+                      : detail.complement.approved
+                        ? 'Aprovado: o complemento vende pela conta deste processo.'
+                        : 'Em montagem: o complemento continua vendendo pelo preço do cadastro dele.'}
+                  </p>
+                  <PermissionGate permissions={EDIT}>
+                    <Button
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                      onClick={() => setClosedOpen(true)}
+                    >
+                      Valor por faixa
+                    </Button>
+                    <Button
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                      onClick={() =>
+                        run(
+                          setComplementApproval({
+                            processId: id,
+                            approved: !detail.complement!.approved,
+                          }),
+                          detail.complement!.approved
+                            ? 'O complemento voltou a vender pelo cadastro'
+                            : 'O complemento passa a vender pelo processo',
+                        )
+                      }
+                    >
+                      {detail.complement.approved
+                        ? 'Voltar a vender pelo cadastro'
+                        : 'Aprovar para a venda'}
+                    </Button>
+                  </PermissionGate>
+                </div>
+              )}
               {/* Antes de mexer, quem edita sabe o alcance da mudança (CP-21) */}
               {detail.usedIn.length > 0 && (
                 <Badge variant="warningLight" className="w-fit">

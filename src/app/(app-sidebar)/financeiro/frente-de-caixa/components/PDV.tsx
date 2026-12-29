@@ -125,7 +125,7 @@ export function PDV() {
   const [rejecting, setRejecting] = useState<PendingSale>()
   const [dialog, setDialog] = useState('')
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isFetching } = useQuery({
     staleTime: Infinity,
     queryKey: ['cash-front'],
     queryFn: () => getCashFront(),
@@ -153,6 +153,23 @@ export function PDV() {
   // Aberto num dia anterior: só fecha (FC-14)
   const stale = isOpen && !!session?.stale
   const canOperate = isOpen && !stale
+
+  // Chegou do orçamento com a venda já puxada para este caixa (`?venda=`,
+  // 21/12/2026): o recebimento dela abre sozinho. Sai do endereço, e não de
+  // um estado, para não se perder quando a tela recarrega; fechar a janela
+  // tira o aviso do endereço. Espera a fila atualizada: a venda acabou de
+  // entrar
+  const arriving = params.get('venda')
+  const arrivingSale =
+    arriving && canOperate && !isFetching
+      ? sales.find((item) => item.id === arriving)
+      : undefined
+  const forgetArriving = () => {
+    if (!arriving) return
+    const next = new URLSearchParams(params.toString())
+    next.delete('venda')
+    router.replace(`/financeiro/frente-de-caixa?${next.toString()}`)
+  }
   // Os caixas de outros operadores esquecidos abertos: quem pode fechar
   // fecha, com justificativa (FC-14)
   const forgotten = data?.data?.forgotten || []
@@ -942,11 +959,15 @@ export function PDV() {
         )}
 
         <ReceiveSaleDialog
-          sale={receiving}
+          sale={receiving ?? arrivingSale}
           roundingLimit={session?.roundingLimit}
           roundingType={session?.roundingType}
           onDone={refresh}
-          onOpenChange={(open) => !open && setReceiving(undefined)}
+          onOpenChange={(open) => {
+            if (open) return
+            setReceiving(undefined)
+            forgetArriving()
+          }}
         />
         <ReverseSaleDialog
           sale={reversing}

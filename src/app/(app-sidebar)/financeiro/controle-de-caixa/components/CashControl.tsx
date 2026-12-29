@@ -446,14 +446,17 @@ export function CashControl(_: SearchParamsType) {
               },
             ]}
             primaryCta={
-              <PermissionGate permissions={['financial:cash_control:create']}>
-                <Button
-                  type="button"
-                  onClick={() => setDialog({ kind: 'transfer' })}
-                >
-                  Transferência
-                </Button>
-              </PermissionGate>
+              // Transferir pede duas contas (18/12/2026)
+              accounts.length > 1 ? (
+                <PermissionGate permissions={['financial:cash_control:create']}>
+                  <Button
+                    type="button"
+                    onClick={() => setDialog({ kind: 'transfer' })}
+                  >
+                    Transferência
+                  </Button>
+                </PermissionGate>
+              ) : undefined
             }
             secondaryCta={
               <div className="flex items-center gap-3">
@@ -580,25 +583,30 @@ export function CashControl(_: SearchParamsType) {
                     Todos os dias
                   </Button>
                 ) : null}
-                <SelectBasic
-                  name="account-filter"
-                  label="Conta"
-                  className="w-full sm:w-[220px]"
-                  options={[
-                    { value: 'all', label: 'Todas as contas' },
-                    ...accounts
-                      .filter((account) => account.cashControl)
-                      .map((account) => ({
-                        value: account.id,
-                        label: account.name,
-                      })),
-                  ]}
-                  value={accountFilter}
-                  onChange={setAccountFilter}
-                />
+                {/* Com uma conta só não há o que filtrar (18/12/2026) */}
+                {accounts.filter((account) => account.cashControl).length >
+                  1 && (
+                  <SelectBasic
+                    name="account-filter"
+                    label="Conta"
+                    className="w-full sm:w-[220px]"
+                    options={[
+                      { value: 'all', label: 'Todas as contas' },
+                      ...accounts
+                        .filter((account) => account.cashControl)
+                        .map((account) => ({
+                          value: account.id,
+                          label: account.name,
+                        })),
+                    ]}
+                    value={accountFilter}
+                    onChange={setAccountFilter}
+                  />
+                )}
                 <ActionButton
                   size="iconMd"
                   variant="neutralOutline"
+                  className="h-[var(--campo-h)] w-[var(--campo-h)]"
                   tooltip={
                     sort === 'asc'
                       ? 'Ordenação decrescente'

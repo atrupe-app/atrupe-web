@@ -77,25 +77,17 @@ export function ProductionFilters({
   // Uma linha só, sem a caixa em volta (24/11/2026: mais espaço para a
   // agenda nas telas da produção)
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    // Os campos mais baixos (32 px, letra 14) só nas telas da produção, para
+    // a fila ganhar altura (Maicol, 27/12/2026); o padrão do sistema é 40 px
+    <div className="flex flex-wrap items-center gap-2 [--campo-h:2rem] [--campo-texto:0.875rem] lg:flex-nowrap">
       {before}
-      <Input
-        aria-label="Buscar tarefa"
-        placeholder="Código, cliente, item"
-        className="w-full sm:w-[140px]"
-        startAdornment={
-          <Icon icon={IconSearch} size="sm" className="text-gray" />
-        }
-        value={search}
-        onChange={(event) => onSearch(event.target.value)}
-      />
       {people && onPerson && (
         <SelectBasic
           name="board-person"
           label=""
-          className="w-[170px]"
+          className="w-[132px] min-w-[104px] shrink"
           options={[
-            { value: 'todos', label: 'Todas as pessoas' },
+            { value: 'todos', label: 'Pessoas' },
             ...people.map((item) => ({ value: item.id, label: item.name })),
           ]}
           value={person}
@@ -106,9 +98,9 @@ export function ProductionFilters({
         <SelectBasic
           name="board-machine"
           label=""
-          className="w-[185px]"
+          className="w-[140px] min-w-[112px] shrink"
           options={[
-            { value: 'todas', label: 'Todas as máquinas' },
+            { value: 'todas', label: 'Máquinas' },
             ...machines.map((item) => ({ value: item, label: item })),
           ]}
           value={machine}
@@ -120,16 +112,28 @@ export function ProductionFilters({
         name="board-period"
         label="Período"
         hideLabel
-        className="w-[145px]"
+        className="w-[112px] min-w-[96px] shrink"
         options={periodOptions.map((option) => ({
           value: option.value,
           // No seletor, "Todas" sozinho não diz do que é
-          label: option.value === 'todas' ? 'Todos os dias' : option.label,
+          label: option.value === 'todas' ? 'Dias' : option.label,
         }))}
         value={period}
         onChange={(value) => value && onPeriod(value as Period)}
       />
       {after}
+      {/* A busca por último, à direita, como nas outras telas do sistema
+          (TableFiltersHeader) */}
+      <Input
+        aria-label="Buscar tarefa"
+        placeholder="Código, cliente, item"
+        className="w-full min-w-[110px] sm:ml-auto sm:w-[200px] sm:shrink"
+        startAdornment={
+          <Icon icon={IconSearch} size="sm" className="text-gray" />
+        }
+        value={search}
+        onChange={(event) => onSearch(event.target.value)}
+      />
     </div>
   )
 }

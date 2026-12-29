@@ -154,7 +154,7 @@ function FiltersContent({ searchParams }: SearchParamsType) {
           name="sellerId"
           label="Vendedor"
           placeholder="Selecione um vendedor"
-          className="lg:w-[260px] w-full"
+          className="w-full lg:w-auto lg:flex-1 lg:min-w-[200px] lg:max-w-[260px] [&_label]:whitespace-nowrap"
           options={sellerSelectOptions}
           value={searchParams?.sellerId || 'all'}
           onChange={(value) =>
@@ -166,7 +166,7 @@ function FiltersContent({ searchParams }: SearchParamsType) {
         name="originId"
         label="Origem"
         placeholder="Selecione uma origem"
-        className="lg:w-[260px] w-full"
+        className="w-full lg:w-auto lg:flex-1 lg:min-w-[200px] lg:max-w-[260px] [&_label]:whitespace-nowrap"
         options={originSelectOptions}
         value={searchParams?.originId || 'all'}
         onChange={(value) =>
@@ -177,7 +177,7 @@ function FiltersContent({ searchParams }: SearchParamsType) {
         route="/client"
         label="Cliente"
         placeholder="Todos os clientes"
-        width="lg:w-[260px] w-full"
+        width="w-full lg:w-auto lg:flex-1 lg:min-w-[200px] lg:max-w-[260px] [&_label]:whitespace-nowrap"
         minChars={1}
         value={selectedClient}
         onChange={(option) => {
@@ -190,14 +190,14 @@ function FiltersContent({ searchParams }: SearchParamsType) {
         name="serieId"
         label="Série"
         placeholder="Todas as séries"
-        width="lg:w-[260px] w-full"
+        width="w-full lg:w-auto lg:flex-1 lg:min-w-[200px] lg:max-w-[260px] [&_label]:whitespace-nowrap"
         value={searchParams?.serieId || 'all'}
         onChange={(value) => updateFilterParam('serieId', value, updateOptions)}
       />
       {/* A empresa (CNPJ), na conta com duas ou mais (LL-1) */}
       <AccountCompanySelect
         withAll
-        className="lg:w-[260px] w-full"
+        className="w-full lg:w-auto lg:flex-1 lg:min-w-[200px] lg:max-w-[260px] [&_label]:whitespace-nowrap"
         value={searchParams?.subCompanyId as string | undefined}
         onChange={(value) =>
           updateFilterParam('subCompanyId', value, updateOptions)
@@ -207,7 +207,7 @@ function FiltersContent({ searchParams }: SearchParamsType) {
         name="period"
         label="Período"
         placeholder="Selecione o período"
-        className="lg:w-[260px] w-full"
+        className="w-full lg:w-auto lg:flex-1 lg:min-w-[200px] lg:max-w-[260px] [&_label]:whitespace-nowrap"
         options={periodSelectOptions}
         value={searchParams?.period || 'current_month'}
         onChange={(value) =>
@@ -217,7 +217,7 @@ function FiltersContent({ searchParams }: SearchParamsType) {
       <DateRangePickerBasic
         label="Período personalizado"
         placeholder="Selecione o período"
-        className="lg:w-[260px] w-full"
+        className="w-full lg:w-auto lg:flex-1 lg:min-w-[200px] lg:max-w-[260px] [&_label]:whitespace-nowrap"
         value={defaultDateRange}
         onChange={(range) => updateDateRangeParams(range, updateOptions)}
       />

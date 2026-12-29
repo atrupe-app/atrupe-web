@@ -2,7 +2,6 @@
 
 // Next
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 
 // UI
@@ -36,7 +35,8 @@ import { useQuery } from '@tanstack/react-query'
 import { QuotationType } from '@/types/sales/quotation'
 
 // Actions
-import { getItemOld } from '@/actions/_cruds'
+import { getItem } from '@/actions/_cruds'
+import { LoadFailure, readOrThrow } from '@/components/common/LoadFailure'
 
 // Icons
 import { FeaturedIcon } from '@/components/ui/featured-icon'
@@ -67,7 +67,9 @@ export function Quotation({ id }: Props) {
   const { data, isLoading, error } = useQuery<QuotationType>({
     staleTime: Infinity,
     queryKey: [QUOTATION_DATA_QUERY_KEY, id],
-    queryFn: () => getItemOld({ route: 'quotationRoute', id }),
+    // getItem traz o motivo da recusa, que a tela mostra quando não abre
+    queryFn: () => readOrThrow(getItem({ route: `/sale/quotation/${id}` })),
+    retry: false,
   })
 
   if (isLoading) {
@@ -122,7 +124,17 @@ export function Quotation({ id }: Props) {
     )
   }
 
-  if (error || !data) notFound()
+  if (error || !data) {
+    return (
+      <LoadFailure
+        title="Orçamento"
+        heading="Não foi possível abrir este orçamento"
+        reason={error?.message}
+        backHref={previousUrl}
+        backLabel="Voltar aos orçamentos"
+      />
+    )
+  }
 
   // A venda rápida tem arranjo próprio: recebimento no lugar das condições de
   // pagamento, e a situação no caixa depois que ela sai (Fase 7.3)
@@ -173,34 +185,36 @@ export function Quotation({ id }: Props) {
       <PermissionGate permissions={['sale:quotation:view']}>
         <div className="relative space-y-5">
           <QuotationTopbar data={data} previousUrl={previousUrl} />
-          <Card className="w-full">
-            <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                <FeaturedIcon Icon={IconReportMoney} size="md" tone="brand" />
-                <div>
-                  <p className="font-semibold text-base text-gray-700">
-                    Orçamento aprovado
-                  </p>
-                  <p className="text-sm text-gray">
-                    A ordem de serviço já foi criada para esta venda.
-                  </p>
+          <div className="space-y-3">
+            <Card className="w-full">
+              <CardContent className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3">
+                  <FeaturedIcon Icon={IconReportMoney} size="md" tone="brand" />
+                  <div>
+                    <p className="font-semibold text-base text-gray-700">
+                      Orçamento aprovado
+                    </p>
+                    <p className="text-sm text-gray">
+                      A ordem de serviço já foi criada para esta venda.
+                    </p>
+                  </div>
                 </div>
-              </div>
-              {data?.orderId && (
-                <Button type="button" asChild>
-                  <Link href={`/vendas/ordens-de-servico/${data?.orderId}`}>
-                    Ver ordem de serviço
-                    <IconExternalLink
-                      aria-hidden
-                      size={ICON_SIZE.md}
-                      className="ml-auto"
-                    />
-                  </Link>
-                </Button>
-              )}
-            </CardContent>
-          </Card>
-          <QuotationSummary data={data} />
+                {data?.orderId && (
+                  <Button type="button" asChild>
+                    <Link href={`/vendas/ordens-de-servico/${data?.orderId}`}>
+                      Ver ordem de serviço
+                      <IconExternalLink
+                        aria-hidden
+                        size={ICON_SIZE.md}
+                        className="ml-auto"
+                      />
+                    </Link>
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
+            <QuotationSummary data={data} />
+          </div>
         </div>
       </PermissionGate>
     )

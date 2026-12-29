@@ -22,7 +22,7 @@ export interface LoginPanel {
 
 export const EMPTY_LOGIN_PANEL: LoginPanel = { image: null, notices: [] }
 
-/** Que parte da imagem aparece no quadro quadrado (CSS object-position). */
+/** Que parte da imagem aparece no quadro (CSS object-position). */
 export const POSITION_CSS: Record<LoginPanelPosition, string> = {
   top: '50% 0%',
   center: '50% 50%',

@@ -1,5 +1,7 @@
 import { Topbar } from '@/components/common/Topbar'
+import { AvisosEquipe } from '../_components/AvisosEquipe'
 import { ConectarWhatsApp } from '../_components/ConectarWhatsApp'
+import { Card } from '../_components/primitives'
 
 export function metadata() {
   return {
@@ -14,6 +16,9 @@ export default function WhatsAppPage() {
     <div className="space-y-5">
       <Topbar title="WhatsApp do suporte" label="Super Admin" />
       <ConectarWhatsApp />
+      <Card title="Avisar a equipe no WhatsApp">
+        <AvisosEquipe />
+      </Card>
     </div>
   )
 }

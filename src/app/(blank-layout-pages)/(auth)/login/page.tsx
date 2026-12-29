@@ -7,18 +7,47 @@ import { CardContent } from '@/components/ui/card'
 // Components
 import { LoginForm } from './components/LoginForm'
 
+// Lib
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
+import {
+  COOKIE_DA_ORIGEM,
+  COOKIE_DO_VALE,
+  lerVale,
+  provedoresAtivos,
+} from '@/lib/provedores-de-entrada'
+
 export const metadata: Metadata = {
   title: 'Login',
   description: 'Entre em sua conta',
 }
 
-export default function LoginPage() {
+export default function LoginPage({
+  searchParams,
+}: {
+  searchParams?: { error?: string }
+}) {
+  // A pessoa desistiu na janela do Google ou da Microsoft (ou ela voltou com
+  // erro): quem tinha clicado no cadastro volta para o cadastro
+  if (
+    searchParams?.error &&
+    cookies().get(COOKIE_DA_ORIGEM)?.value === 'cadastro'
+  ) {
+    redirect('/cadastro/inicio')
+  }
+
   return (
     <>
       {/* No desenho de 11/12/2026, o cartão tem só o logo e o formulário */}
       <h1 className="sr-only">Login</h1>
       <CardContent>
-        <LoginForm />
+        <LoginForm
+          provedores={provedoresAtivos()}
+          // O e-mail de quem clicou em "Continuar com…" e ainda não tem conta
+          emailSemConta={
+            lerVale(cookies().get(COOKIE_DO_VALE)?.value)?.email ?? null
+          }
+        />
       </CardContent>
     </>
   )

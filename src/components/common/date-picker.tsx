@@ -5,6 +5,7 @@ import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import { IconCalendarMonth as CalendarIcon } from '@tabler/icons-react'
 import { Icon } from '@/components/ui/icon'
+import { Label } from '@/components/ui/label'
 
 import { cn } from '@/lib/utils'
 import { Calendar, CalendarProps } from '@/components/ui/calendar'
@@ -38,22 +39,19 @@ export function DatePicker({
   return (
     <div
       className={cn(
-        'flex flex-col justify-start items-start w-full gap-1.5',
+        'flex flex-col justify-start items-start w-full',
         className,
       )}
     >
-      {label && (
-        <label className="text-sm font-medium text-left text-gray-700">
-          {label}
-        </label>
-      )}
+      {label && <Label className="mb-2">{label}</Label>}
 
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild disabled={disabled}>
           <button
             type="button"
             className={cn(
-              'flex justify-between items-center w-full h-8 px-2.5 py-1 gap-2',
+              // Mesma altura e texto dos outros campos (22/12/2026)
+              'flex justify-between items-center w-full h-[var(--campo-h)] px-2.5 py-1 gap-2',
               'rounded border outline-none transition-all duration-normal',
               // Normal state
               'bg-white border-gray-300 border-b-gray-600',
@@ -71,7 +69,7 @@ export function DatePicker({
                 'disabled:bg-gray-50 disabled:cursor-not-allowed disabled:text-gray-400',
             )}
           >
-            <span className="flex-grow text-sm text-left truncate">
+            <span className="flex-grow text-base md:text-[length:var(--campo-texto)] text-left truncate">
               {value
                 ? format(value, 'dd/MM/yyyy', { locale: ptBR })
                 : placeholder}

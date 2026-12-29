@@ -1,5 +1,8 @@
 'use client'
 
+import { RequiredMark } from '@/components/ui/label'
+import type { ReactNode } from 'react'
+
 // Components
 import {
   FormMessage,
@@ -105,7 +108,7 @@ async function fetchEntities<T extends EntityBase>(
 const classNames = {
   control: ({ isFocused }: { isFocused: boolean }) =>
     cn(
-      'flex h-8 items-center w-full text-left rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 py-1 text-sm pl-9',
+      'flex h-[var(--campo-h)] items-center w-full text-left rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 py-1 text-[length:var(--campo-texto)] pl-9',
       'focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
       isFocused ? 'ring-1 ring-brand border-brand' : '',
     ),
@@ -131,9 +134,26 @@ const classNames = {
   placeholder: () => 'text-gray',
 }
 
+// Com vários escolhidos, os nomes ficam dentro da caixa, cada um com o seu
+// "x", e a caixa cresce com eles (Maicol, 21/12/2026)
+const multiClassNames = {
+  ...classNames,
+  control: ({ isFocused }: { isFocused: boolean }) =>
+    cn(
+      'flex min-h-[var(--campo-h)] items-center w-full text-left rounded border border-gray-300 border-b-gray-600 bg-white px-2.5 py-1 text-[length:var(--campo-texto)] pl-9',
+      isFocused ? 'ring-1 ring-brand border-brand' : '',
+    ),
+  valueContainer: () => 'flex flex-wrap gap-1 px-0',
+  multiValue: () =>
+    'inline-flex items-center gap-1 rounded bg-gray-100 pl-2 pr-1 text-sm text-gray-900',
+  multiValueRemove: () => 'rounded p-0.5 text-gray-600 hover:bg-gray-200',
+}
+
 interface Props<T extends EntityBase = EntityBase> {
   name: string
   label: string
+  labelSuffix?: ReactNode
+  requiredMark?: boolean
   placeholder?: string
   width?: string
   value?: string
@@ -147,11 +167,15 @@ interface Props<T extends EntityBase = EntityBase> {
   filters?: Record<string, string>
   emptyMessage?: string // Mensagem quando não há resultados
   loadingMessage?: string // Mensagem durante o carregamento
+  // Vários escolhidos: o valor do campo é a lista de opções
+  isMulti?: boolean
 }
 
 export function FormAsyncSelect<T extends EntityBase = EntityBase>({
   name,
   label,
+  labelSuffix,
+  requiredMark,
   width,
   placeholder,
   route,
@@ -163,6 +187,7 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
   loadingMessage = 'Buscando...',
   additionalOnChange,
   filters,
+  isMulti = false,
 }: Props<T>) {
   const form = useFormContext()
   const { control } = form
@@ -189,7 +214,17 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
       control={control}
       render={({ field }) => (
         <FormItem className={cn('flex flex-col', width)}>
-          {label ? <FormLabel>{label}</FormLabel> : null}
+          {label ? (
+            <FormLabel>
+              {label}
+              {requiredMark ? <RequiredMark /> : null}
+              {labelSuffix ? (
+                <span className="ml-1 inline-flex align-middle">
+                  {labelSuffix}
+                </span>
+              ) : null}
+            </FormLabel>
+          ) : null}
           <FormControl>
             <div className="relative">
               <Icon className="size-5 text-gray absolute z-10 left-3.5 top-1/2 -translate-y-1/2" />
@@ -208,7 +243,13 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
                 }
                 loadingMessage={() => loadingMessage}
                 placeholder={placeholder}
-                classNames={classNames}
+                classNames={
+                  (isMulti ? multiClassNames : classNames) as typeof classNames
+                }
+                // O tipo do componente fixa "um só"; com vários, o valor é a
+                // lista de opções
+                isMulti={isMulti as false}
+                isClearable={false}
                 unstyled
                 // O menu sai da área com rolagem da janela (DialogBody), que o
                 // cortava embaixo; fica por cima da janela (z-50) e recebe o
@@ -242,7 +283,7 @@ export function FormAsyncSelect<T extends EntityBase = EntityBase>({
                 }}
                 onChange={(newValue) => {
                   field.onChange(newValue)
-                  handleChange(newValue as SelectOption | null)
+                  if (!isMulti) handleChange(newValue as SelectOption | null)
                 }}
                 value={field.value}
                 onBlur={field.onBlur}

@@ -2,6 +2,7 @@
 
 // React Imports
 // import { useState } from 'react'
+import { FILTER_FLEX } from '@/components/common/TableHeader'
 import { AccountCompanySelect } from '@/components/common/form/global-inputs/AccountCompanySelect'
 
 // Next Imports
@@ -61,7 +62,7 @@ export function OrdersFilter({ searchParams }: SearchParamsType) {
         noForm
         name="serie"
         label="Série"
-        width="w-full sm:w-[220px]"
+        width={FILTER_FLEX.wide}
         value={searchParams?.serieId || 'all'}
         onChange={(value) => handleFilter('serieId', value)}
       />
@@ -69,13 +70,14 @@ export function OrdersFilter({ searchParams }: SearchParamsType) {
         noForm
         name="seller"
         label="Vendedor"
-        width="w-full sm:w-[220px]"
+        width={FILTER_FLEX.wide}
         value={searchParams?.sellerId || 'all'}
         onChange={(value) => handleFilter('sellerId', value)}
       />
       {/* A empresa (CNPJ), na conta com duas ou mais (LL-1) */}
       <AccountCompanySelect
         withAll
+        className={FILTER_FLEX.wide}
         value={searchParams?.subCompanyId as string | undefined}
         onChange={(value) => handleFilter('subCompanyId', value)}
       />

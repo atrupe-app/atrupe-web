@@ -9,6 +9,9 @@ export const schema = z.object({
     .max(100, 'Referência deve ter no máximo 100 caracteres'),
   type: z.enum(['INCREASE', 'DISCOUNT', 'ADVANCE']),
   amount: z.number().positive('Valor deve ser maior que 0'),
+  // Só do adiantamento (vale): o dia em que ele será pago, que é o
+  // vencimento da despesa dele no financeiro
+  paymentDate: z.date().optional(),
 })
 
 export type FormType = z.infer<typeof schema>

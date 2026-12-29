@@ -17,11 +17,12 @@ export const timeModeObj: {
   [key in TimeMode]: { text: string; help: string }
 } = {
   PLAY_STOP: {
-    text: 'Play & Stop (individual)',
+    // O nome do modo na frente (Maicol, 26/12/2026: "coletivo e individual")
+    text: 'Individual (Play & Stop)',
     help: 'Cada colaborador inicia e para o relógio da tarefa. Para quem trabalha sozinho na fila: criação, impressora com computador próprio.',
   },
   DRAG_DROP: {
-    text: 'Arrastar colaborador (coletivo)',
+    text: 'Coletivo (arrastar o colaborador)',
     help: 'Arraste quem está disponível para a tarefa; o tempo corre enquanto ele está nela. Para setores em que várias pessoas trabalham juntas: acabamento, instalação.',
   },
   NONE: {

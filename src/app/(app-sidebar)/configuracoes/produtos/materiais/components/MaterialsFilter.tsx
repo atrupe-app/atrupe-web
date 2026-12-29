@@ -5,6 +5,7 @@
 // "Papéis" é o filtro deles.
 
 // Next
+import { FILTER_FLEX } from '@/components/common/TableHeader'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/hooks/useRouter'
 
@@ -63,7 +64,7 @@ export function MaterialsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="setor"
         label="Setor"
-        className="w-full sm:w-[220px]"
+        className={FILTER_FLEX.md}
         options={[
           { value: 'all', label: 'Todos' },
           ...(sectors || []).map((sector) => ({
@@ -77,7 +78,7 @@ export function MaterialsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="tipo"
         label="Tipo"
-        className="w-full sm:w-[220px]"
+        className={FILTER_FLEX.md}
         options={[
           { value: 'all', label: 'Todos' },
           { value: 'papel', label: 'Papéis' },
@@ -91,7 +92,7 @@ export function MaterialsFilter({ searchParams }: SearchParamsType) {
       <SelectBasic
         name="uso"
         label="Uso"
-        className="w-full sm:w-[200px]"
+        className={FILTER_FLEX.md}
         options={[
           { value: 'all', label: 'Todos' },
           { value: 'producao', label: 'Produção' },

@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { FILTER_FLEX } from '@/components/common/TableHeader'
 import { useRouter } from '@/hooks/useRouter'
 
 // React
@@ -89,7 +90,7 @@ export function DeliveryScheduleFilter({ searchParams }: SearchParamsType) {
         label="Série"
         hideLabel
         allLabel="Todas as séries"
-        width="w-[200px]"
+        width={FILTER_FLEX.md}
         value={searchParams?.serieId || 'all'}
         onChange={(value) => handleFilter('serieId', value)}
       />
@@ -99,19 +100,22 @@ export function DeliveryScheduleFilter({ searchParams }: SearchParamsType) {
         label="Vendedor"
         hideLabel
         allLabel="Todos os vendedores"
-        width="w-[200px]"
+        width={FILTER_FLEX.md}
         value={searchParams?.sellerId || 'all'}
         onChange={(value) => handleFilter('sellerId', value)}
       />
-      <SelectBasic
-        name="stage"
-        label="Setor"
-        hideLabel
-        className="w-[200px]"
-        options={sectorOptions}
-        value={searchParams?.stageId || 'all'}
-        onChange={(value) => handleFilter('stageId', String(value ?? 'all'))}
-      />
+      {/* O filtro é para quem tem vários setores (18/12/2026) */}
+      {(sectorOptions.length > 2 || !!searchParams?.stageId) && (
+        <SelectBasic
+          name="stage"
+          label="Setor"
+          hideLabel
+          className={FILTER_FLEX.md}
+          options={sectorOptions}
+          value={searchParams?.stageId || 'all'}
+          onChange={(value) => handleFilter('stageId', String(value ?? 'all'))}
+        />
+      )}
       {/* Sem rótulo, como os outros filtros da linha */}
       <DateRangePickerBasic
         label=""

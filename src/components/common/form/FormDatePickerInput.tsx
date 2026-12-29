@@ -1,5 +1,8 @@
 'use client'
 
+import { RequiredMark } from '@/components/ui/label'
+import type { ReactNode } from 'react'
+
 import { useEffect, useState } from 'react'
 
 // UI
@@ -82,6 +85,8 @@ function parseDate(value: string): Date | null {
 interface Props {
   name: string
   label?: string
+  labelSuffix?: ReactNode
+  requiredMark?: boolean
   placeholder?: string
   width?: string
   disabled?: boolean
@@ -91,6 +96,8 @@ interface Props {
 export function FormDatePickerInput({
   name,
   label = 'Data',
+  labelSuffix,
+  requiredMark,
   placeholder = 'Selecione uma data',
   width = 'flex-[1_0_100px]',
   disabled,
@@ -119,7 +126,17 @@ export function FormDatePickerInput({
       render={({ field }) => {
         return (
           <FormItem className={cn('flex flex-col', width)}>
-            {label ? <FormLabel>{label}</FormLabel> : null}
+            {label ? (
+              <FormLabel>
+                {label}
+                {requiredMark ? <RequiredMark /> : null}
+                {labelSuffix ? (
+                  <span className="ml-1 inline-flex align-middle">
+                    {labelSuffix}
+                  </span>
+                ) : null}
+              </FormLabel>
+            ) : null}
             <FormControl>
               <div className="relative flex gap-2">
                 <Input

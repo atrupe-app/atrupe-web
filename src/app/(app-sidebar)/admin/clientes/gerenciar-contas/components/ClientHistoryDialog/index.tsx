@@ -1,4 +1,5 @@
 // React
+import { errorReason } from '@/lib/error-reason'
 import { useMemo, useState } from 'react'
 
 // UI
@@ -88,7 +89,7 @@ export function ClientHistoryDialog({ open, setOpen, rowData }: Props) {
     },
     onError: (error) => {
       console.error(error)
-      toast.error('Ocorreu um erro ao enviar a mensagem')
+      toast.error(errorReason(error, 'Ocorreu um erro ao enviar a mensagem'))
     },
   })
 

@@ -20,6 +20,7 @@ const ROTAS = [
   'lacunas',
   'whatsapp',
   'grupos',
+  'avisos',
 ]
 
 type Context = { params: { rota: string[] } }

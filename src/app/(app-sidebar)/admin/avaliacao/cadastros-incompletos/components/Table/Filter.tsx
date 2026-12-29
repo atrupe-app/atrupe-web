@@ -6,6 +6,7 @@ import { useRouter } from '@/hooks/useRouter'
 // Types
 import type { SearchParamsType } from '@/types/coreTypes'
 import { SortSelectorField } from '@/components/common/form/global-inputs/SortSelectField'
+import { OrigemFilter } from '@/app/(app-sidebar)/admin/components/OrigemDoCadastro'
 
 const sortOptions = [
   { value: 'created_at', label: 'Data de criação' },
@@ -30,12 +31,15 @@ export function Filter({ searchParams }: SearchParamsType) {
   }
 
   return (
-    <SortSelectorField
-      name="sort"
-      width="w-[220px]"
-      options={sortOptions}
-      value={searchParams?.sort || 'created_at'}
-      onChange={(value) => handleSort('sort', value)}
-    />
+    <>
+      <SortSelectorField
+        name="sort"
+        width="w-[220px]"
+        options={sortOptions}
+        value={searchParams?.sort || 'created_at'}
+        onChange={(value) => handleSort('sort', value)}
+      />
+      <OrigemFilter searchParams={searchParams} />
+    </>
   )
 }

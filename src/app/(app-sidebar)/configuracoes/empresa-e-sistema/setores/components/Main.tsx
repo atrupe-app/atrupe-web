@@ -17,6 +17,9 @@ import { ActionButton } from '@/components/common/ActionButton'
 import { TableSkeletonRows } from '@/components/common/TableSkeleton'
 import { ListDataTotalEmpty } from '@/components/common/TableEmptyState'
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { PaperLibraryDialog } from '@/app/(app-sidebar)/cadastros/papeis/components/PaperLibraryDialog'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 
 // UI
 import {
@@ -73,7 +76,15 @@ export function Main({ searchParams }: Props) {
     id: string
     name: string
     products: BaseProduct[]
+    papers?: boolean
   } | null>(null)
+  // A biblioteca de papéis logo depois de ativar a Gráfica Rápida, só no
+  // LITE (23/12/2026): no PRO os papéis ficam em Materiais
+  const [offerPapers, setOfferPapers] = useState(false)
+  const { hasFeature } = usePlanFeatures()
+  const papersInLite =
+    hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER) &&
+    !hasFeature(FEATURES.COSTS.COST_BASE)
   const [inactivating, setInactivating] = useState<{
     id: string
     name: string
@@ -115,7 +126,12 @@ export function Main({ searchParams }: Props) {
       // Na primeira ativação, a empresa escolhe os produtos do setor
       const list = await getItem({ route: `/sector/${id}/base-products` })
       if (list.success && list.data?.pending) {
-        setActivating({ id, name, products: list.data.products })
+        setActivating({
+          id,
+          name,
+          products: list.data.products,
+          papers: list.data.papers,
+        })
         return
       }
     } else {
@@ -147,6 +163,7 @@ export function Main({ searchParams }: Props) {
     }
     queryClient.invalidateQueries()
     release(activating.id)
+    if (activating.papers && papersInLite) setOfferPapers(true)
     setActivating(null)
   }
 
@@ -211,6 +228,9 @@ export function Main({ searchParams }: Props) {
           }}
           onConfirm={confirmActivation}
         />
+      )}
+      {offerPapers && (
+        <PaperLibraryDialog startOpen onClose={() => setOfferPapers(false)} />
       )}
       {inactivating && (
         <InactivateSectorDialog

@@ -24,6 +24,7 @@ import { FormInput } from '@/components/common/form/FormInput'
 import { FormSelect } from '@/components/common/form/FormSelect'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { FormBrlInput } from '@/components/common/form/FormBrlInput'
+import { PaymentConditionsSelectField } from '@/components/common/form/global-inputs/PaymentConditionsSelectField'
 import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
 import { NewSupplier } from '@/app/(app-sidebar)/cadastros/fornecedores/components/NewSupplier'
 import { SelectTransactionNatureField } from '@/components/common/form/global-inputs/TransactionNatureSelectField'
@@ -54,6 +55,7 @@ import { getItem, createItemNew, updateItemNew } from '@/actions/_cruds'
 // Libs
 import { cn } from '@/lib/utils'
 import { recurringTypeOptions } from '@/consts/fixedExpenses'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props {
   editMode?: boolean
@@ -104,6 +106,7 @@ function NewFixedExpenseModal({
           dueDay: fixedExpense?.dueDay || 1,
           amount: fixedExpense?.amount ?? 0,
           description: fixedExpense?.description || '',
+          paymentConditionId: fixedExpense?.paymentConditionId || '',
         },
   })
 
@@ -232,6 +235,14 @@ function NewFixedExpenseModal({
                     />
                     <FormSelect<FixedExpensesFormType>
                       name="recurringType"
+                      labelSuffix={
+                        <InfoHint title="Se repete">
+                          <p>
+                            Escolha de quanto em quanto tempo esta despesa
+                            volta: todo mês, a cada trimestre, uma vez por ano.
+                          </p>
+                        </InfoHint>
+                      }
                       label="Se repete"
                       width="flex-[1_0_300px]"
                       options={recurringTypeOptions}
@@ -246,6 +257,11 @@ function NewFixedExpenseModal({
                       startAdornment={
                         <IconCalendarMonth aria-hidden size={ICON_SIZE.md} />
                       }
+                    />
+                    <PaymentConditionsSelectField<FixedExpensesFormType>
+                      name="paymentConditionId"
+                      label="Forma de pagamento"
+                      width="flex-[1_0_300px]"
                     />
                   </div>
                 </DialogBody>

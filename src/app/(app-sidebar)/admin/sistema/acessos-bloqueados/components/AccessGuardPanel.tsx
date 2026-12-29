@@ -577,19 +577,60 @@ function SignalsCard({ signals }: { signals: AccessSignalRow[] }) {
   )
 }
 
+// A faixa de cada número é a mesma que o servidor aceita: fora dela, o
+// salvar é recusado com o nome do campo (21/12/2026)
 const NUMBER_FIELDS: {
   key: keyof Omit<AccessGuardConfig, 'modes'>
   label: string
+  min: number
+  max: number
 }[] = [
-  { key: 'pagingCount', label: 'Páginas rápidas: quantas páginas' },
-  { key: 'pagingSeconds', label: 'Páginas rápidas: em quantos segundos' },
-  { key: 'perMinute', label: 'Requisições por minuto' },
-  { key: 'pageLimit', label: 'Registros por página, no máximo' },
-  { key: 'modulesCount', label: 'Vários módulos: quantos módulos' },
-  { key: 'modulesSeconds', label: 'Vários módulos: em quantos segundos' },
-  { key: 'exportsCount', label: 'Exportações: mais de quantas' },
-  { key: 'exportsMinutes', label: 'Exportações: em quantos minutos' },
+  {
+    key: 'pagingCount',
+    label: 'Páginas rápidas: quantas páginas',
+    min: 2,
+    max: 1000,
+  },
+  {
+    key: 'pagingSeconds',
+    label: 'Páginas rápidas: em quantos segundos',
+    min: 1,
+    max: 600,
+  },
+  { key: 'perMinute', label: 'Requisições por minuto', min: 30, max: 100000 },
+  {
+    key: 'pageLimit',
+    label: 'Registros por página, no máximo',
+    min: 10,
+    max: 100000,
+  },
+  {
+    key: 'modulesCount',
+    label: 'Vários módulos: quantos módulos',
+    min: 2,
+    max: 100,
+  },
+  {
+    key: 'modulesSeconds',
+    label: 'Vários módulos: em quantos segundos',
+    min: 5,
+    max: 3600,
+  },
+  {
+    key: 'exportsCount',
+    label: 'Exportações: mais de quantas',
+    min: 1,
+    max: 1000,
+  },
+  {
+    key: 'exportsMinutes',
+    label: 'Exportações: em quantos minutos',
+    min: 1,
+    max: 1440,
+  },
 ]
+
+const asNumber = (value: number) => value.toLocaleString('pt-BR')
 
 function ConfigCard({ initial }: { initial: AccessGuardConfig }) {
   const router = useRouter()
@@ -649,13 +690,15 @@ function ConfigCard({ initial }: { initial: AccessGuardConfig }) {
           ))}
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          {NUMBER_FIELDS.map(({ key, label }) => (
+          {NUMBER_FIELDS.map(({ key, label, min, max }) => (
             <div key={key} className="flex flex-col gap-2">
               <Label htmlFor={`number-${key}`}>{label}</Label>
               <Input
                 id={`number-${key}`}
                 type="number"
-                min={1}
+                min={min}
+                max={max}
+                aria-describedby={`range-${key}`}
                 value={config[key]}
                 onChange={(event) =>
                   setConfig((current) => ({
@@ -664,6 +707,9 @@ function ConfigCard({ initial }: { initial: AccessGuardConfig }) {
                   }))
                 }
               />
+              <p id={`range-${key}`} className="text-xs text-gray-500">
+                De {asNumber(min)} a {asNumber(max)}
+              </p>
             </div>
           ))}
         </div>

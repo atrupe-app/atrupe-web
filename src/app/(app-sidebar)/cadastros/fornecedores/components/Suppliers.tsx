@@ -182,15 +182,18 @@ export function Suppliers({ searchParams }: SearchParamsType) {
         countsLoading={isLoading}
         primaryCta={
           <TooltipProvider>
-            <PermissionGate permissions={['register:supplier:export']}>
-              <ExportDataButton
-                columns={SUPPLIER_EXPORT_COLUMNS}
-                fileName="fornecedores"
-                getData={getExportSuppliers}
-                sheetName="Fornecedores"
-                emptyMessage="Nenhum fornecedor disponível para exportação"
-              />
-            </PermissionGate>
+            {/* Exportar só aparece com o que exportar (18/12/2026) */}
+            {(totals?.todos ?? 0) > 0 && (
+              <PermissionGate permissions={['register:supplier:export']}>
+                <ExportDataButton
+                  columns={SUPPLIER_EXPORT_COLUMNS}
+                  fileName="fornecedores"
+                  getData={getExportSuppliers}
+                  sheetName="Fornecedores"
+                  emptyMessage="Nenhum fornecedor disponível para exportação"
+                />
+              </PermissionGate>
+            )}
             {/* O grupo faz parte do cadastro de fornecedor: mesma
                 permissão, como já era em Clientes */}
             <PermissionGate permissions={['register:supplier:edit']}>

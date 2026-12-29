@@ -21,7 +21,11 @@ export function useAiAccess() {
 
   // Sem o assistente no plano ou com a chave global desligada, nada aparece;
   // com a cota estourada, a tela mostra o aviso
-  const visible = access.enabled || access.reason === 'QUOTA_EXCEEDED'
+  // O serviço de IA fora do ar (Maicol, 21/12/2026): o botão aparece
+  // apagado até voltar a funcionar
+  const unavailable = access.reason === 'PROVIDER_OFF'
+  const visible =
+    access.enabled || access.reason === 'QUOTA_EXCEEDED' || unavailable
   const exceeded = access.reason === 'QUOTA_EXCEEDED'
 
   const setQuotaExceeded = useCallback(
@@ -34,7 +38,7 @@ export function useAiAccess() {
     [queryClient],
   )
 
-  return { access, visible, exceeded, refetch, setQuotaExceeded }
+  return { access, visible, exceeded, unavailable, refetch, setQuotaExceeded }
 }
 
 // "12 de 300 mensagens este mês · renova em 01/11"

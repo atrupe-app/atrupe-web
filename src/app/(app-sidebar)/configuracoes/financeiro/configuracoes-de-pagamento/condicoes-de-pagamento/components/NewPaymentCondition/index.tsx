@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
 import { InfoHint } from '@/components/common/InfoHint'
 import { useState, useEffect } from 'react'
 
@@ -88,6 +89,9 @@ export function NewPaymentCondition({
       dayInterval: rowData?.dayInterval || 0,
       generateInvoice: rowData?.generateInvoice || false,
       invoiceType: rowData?.invoiceType || undefined,
+      feeSupplierId: rowData?.feeSupplier
+        ? { label: rowData.feeSupplier.name, value: rowData.feeSupplier.id }
+        : null,
     },
   })
 
@@ -199,14 +203,16 @@ export function NewPaymentCondition({
             ),
           }
         : form
+    // O fornecedor da taxa vai pelo id; vazio limpa o que estava
+    const body = { ...data, feeSupplierId: form.feeSupplierId?.value ?? null }
     const result = editMode
       ? await updateItemNew({
           route: `/payment-condition/${rowData?.id}`,
-          data,
+          data: body,
         })
       : await createItemNew({
           route: '/payment-condition',
-          data,
+          data: body,
         })
 
     if (result.success) {
@@ -278,6 +284,15 @@ export function NewPaymentCondition({
 
               <FormSwitch
                 name="acceptInstallments"
+                labelSuffix={
+                  <InfoHint title="Aceita parcelamento">
+                    <p>
+                      Ligue se esta forma de pagamento pode ser dividida em
+                      parcelas, como o cartão de crédito.
+                    </p>
+                    <p>Para dinheiro e PIX, deixe desligado.</p>
+                  </InfoHint>
+                }
                 label="Aceita parcelamento"
                 className="w-full"
                 additionalOnChange={(value) => {
@@ -290,6 +305,19 @@ export function NewPaymentCondition({
               {canManageTaxInput && (
                 <FormSelect
                   name="costType"
+                  labelSuffix={
+                    <InfoHint title="Como a taxa é cobrada">
+                      <p>
+                        Escolha como a operadora cobra: uma porcentagem da venda
+                        (cartão, link de pagamento) ou um valor fixo por parcela
+                        (boleto).
+                      </p>
+                      <p>
+                        A informação está no contrato ou no extrato da
+                        operadora.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Como a taxa é cobrada"
                   width="w-full"
                   options={[
@@ -434,6 +462,20 @@ export function NewPaymentCondition({
                 )}
 
               {canManageTaxInput && (
+                <div className="w-full space-y-1">
+                  <SupplierSelector
+                    name="feeSupplierId"
+                    label="Operadora (fornecedor que fica com a taxa)"
+                    width="w-full"
+                  />
+                  <p className="text-xs text-gray">
+                    Opcional. Na compensação de um recebimento provisionado, a
+                    taxa vira despesa no nome deste fornecedor.
+                  </p>
+                </div>
+              )}
+
+              {canManageTaxInput && (
                 <div className="flex items-center gap-1.5 text-xs text-gray">
                   Taxa e repasse
                   <InfoHint title="Taxa e repasse">
@@ -455,6 +497,16 @@ export function NewPaymentCondition({
 
                   <FormSwitch
                     name="generateInvoice"
+                    labelSuffix={
+                      <InfoHint title="Nota fiscal automática">
+                        <p>
+                          Ligue se toda venda aprovada com esta forma de
+                          pagamento deve sair com nota fiscal, sem ninguém
+                          precisar emitir à mão.
+                        </p>
+                        <p>Escolha ao lado o tipo de nota.</p>
+                      </InfoHint>
+                    }
                     label="Gerar NF automaticamente ao aprovar"
                     className="w-full"
                   />
@@ -474,7 +526,19 @@ export function NewPaymentCondition({
                 </>
               )}
 
-              <p className="w-full font-semibold">Recebimento</p>
+              <div className="flex w-full items-center gap-1.5">
+                <p className="font-semibold">Recebimento</p>
+                <InfoHint title="Recebimento">
+                  <p>
+                    Escolha como o dinheiro chega até você: parcela por parcela,
+                    tudo antecipado pela operadora ou de uma vez só.
+                  </p>
+                  <p>
+                    Veja no contrato da operadora. Se mudar depois, é só voltar
+                    aqui.
+                  </p>
+                </InfoHint>
+              </div>
 
               <FormRadio
                 name="receivingType"

@@ -37,15 +37,12 @@ const toUrl = (route: string) =>
     .map((segment) => (segment.startsWith('[') ? FAKE_ID : segment))
     .join('/')
 
-/** Cada rota de demonstração, mais subpáginas: o middleware responde 404. */
-const NOT_FOUND_URLS = [
-  ...DEMO_ROUTES.map(toUrl),
-  '/base-de-custos/resumo',
-  '/precificacao/materiais',
-  '/estoque/entrada-de-nota',
-  `/producao/projetos/${FAKE_ID}/ficha`,
-  '/configuracoes/empresa-e-sistema/patrimonios/grupos',
-]
+/**
+ * Cada rota de demonstração: o middleware responde 404. Custos e preços,
+ * estoque, produção e patrimônios saíram da demonstração em 18/12/2026 (ver
+ * DEMO_ROUTES) e passaram para o teste do menu, como telas reais.
+ */
+const NOT_FOUND_URLS = [...DEMO_ROUTES.map(toUrl)]
 
 /**
  * Segmento com ponto: o middleware não vê essas URLs (o matcher deixa de fora
@@ -55,10 +52,7 @@ const NOT_FOUND_URLS = [
  * chamam notFound()); o que vale aqui é a tela de demonstração não aparecer,
  * e toda tela dela tem o título da página (h1).
  */
-const DOTTED_URLS = [
-  '/vendas/orcamentos/a.b/composicao',
-  '/producao/projetos/a.b',
-]
+const DOTTED_URLS = ['/vendas/orcamentos/a.b/composicao']
 
 /** As vitrines do /sandbox: o middleware responde "não encontrada" (404). */
 const SANDBOX_URLS = [
@@ -97,8 +91,7 @@ const DEMO_TEXTS = [
   'Tela nova, criada nesta revisão',
   'Recurso ainda não desenvolvido',
   'A agenda como quadro de gestão à vista',
-  // Cartões de configuração que levam a telas de demonstração
-  'Cadastre máquinas, equipamentos, móveis e veículos',
+  // O cartão de Patrimônios é real desde 18/12/2026
   // O cartão da venda rápida é real desde a Fase 7.3
   // O cartão do terceirizado avulso é real desde a Fase 4.2 (086d5b4c)
 ]
@@ -176,15 +169,15 @@ test.describe('Fronteira do mock: build sem a flag de demonstração @fronteira'
     })
   }
 
-  test('o menu não leva a tela de demonstração', async ({ page }) => {
-    // Cada visita abre o grupo do menu da rota, onde os itens novos ficariam
-    // `shown` é o controle positivo: um item real do mesmo grupo, que tem
-    // de estar lá (sem ele, o menu vazio de uma sessão recusada passaria)
-    const groups: { path: string; shown: string; hidden: string[] }[] = [
+  test('o menu leva às telas que saíram da demonstração', async ({ page }) => {
+    // Desde 18/12/2026 custos e preços, estoque e as telas da produção são
+    // reais: com todas as chaves de plano, o menu leva a elas. Cada visita
+    // abre o grupo do menu da rota, onde os itens ficam
+    const groups: { path: string; shown: string[] }[] = [
       {
         path: '/producao/agenda-de-entrega',
-        shown: '/producao/agenda-de-entrega',
-        hidden: [
+        shown: [
+          '/producao/agenda-de-entrega',
           '/producao/gerenciador',
           '/producao/projetos',
           '/producao/produtividade',
@@ -192,29 +185,24 @@ test.describe('Fronteira do mock: build sem a flag de demonstração @fronteira'
       },
       {
         path: '/configuracoes/empresa-e-sistema',
-        shown: '/configuracoes/empresa-e-sistema',
-        hidden: ['/configuracoes/producao'],
+        shown: ['/configuracoes/empresa-e-sistema', '/configuracoes/producao'],
       },
     ]
 
     for (const group of groups) {
       await page.goto(group.path)
       await page.waitForLoadState('networkidle')
-      await expect(
-        page.locator(`aside nav a[href="${group.shown}"]`),
-      ).toHaveCount(1)
-      for (const href of group.hidden) {
-        await expect(page.locator(`aside nav a[href="${href}"]`)).toHaveCount(0)
+      for (const href of group.shown) {
+        await expect(page.locator(`aside nav a[href="${href}"]`)).toHaveCount(1)
       }
     }
 
-    // Os grupos que só têm telas de demonstração somem inteiros
     await expect(
       page.locator('aside nav').getByText('Custos e preços'),
-    ).toHaveCount(0)
+    ).toHaveCount(1)
     await expect(
       page.locator('aside nav').getByText('Estoque', { exact: true }),
-    ).toHaveCount(0)
+    ).toHaveCount(1)
   })
 
   test('a busca do "adicionar item" não lista material de exemplo', async ({

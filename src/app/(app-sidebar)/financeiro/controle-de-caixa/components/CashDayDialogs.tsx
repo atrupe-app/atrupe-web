@@ -415,6 +415,14 @@ export function CloseDayDialog({
   const informedField = (
     <MoneyInput
       id="close-informed"
+      labelSuffix={
+        <InfoHint title="Conferência">
+          <p>
+            No caixa em dinheiro, conte o que há na gaveta e informe o total. Na
+            conta do banco, informe o saldo do extrato no fim do dia.
+          </p>
+        </InfoHint>
+      }
       label={isCash ? 'Total contado na gaveta' : 'Saldo do extrato'}
       value={informed}
       onChange={setInformed}
@@ -701,6 +709,14 @@ export function TransferDialog({
         />
         <SelectBasic
           name="transfer-method"
+          labelSuffix={
+            <InfoHint title="Como">
+              <p>
+                Escolha como o dinheiro passou de uma conta para a outra: em
+                dinheiro (depósito ou retirada), PIX ou TED.
+              </p>
+            </InfoHint>
+          }
           label="Como"
           options={transferMethods}
           value={method}
@@ -716,6 +732,14 @@ export function TransferDialog({
           <div className="space-y-1">
             <MoneyInput
               id="transfer-fee"
+              labelSuffix={
+                <InfoHint title="Taxa da operadora">
+                  <p>
+                    Informe quanto a operadora do cartão ficou ao repassar o
+                    dinheiro para o banco. O valor está no extrato da operadora.
+                  </p>
+                </InfoHint>
+              }
               label="Taxa da operadora"
               value={fee}
               onChange={setFee}

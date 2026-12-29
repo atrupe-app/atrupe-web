@@ -188,8 +188,9 @@ export function LoginPanelEditor({ initial }: { initial: LoginPanel }) {
             <CardTitle>Imagem ao lado do login</CardTitle>
             <CardDescription>
               Aparece no login, no cadastro, na recuperação de senha e no
-              convite. O quadro é quadrado: prefira uma imagem quadrada, em JPG,
-              com pelo menos 840 × 840 pixels e até 1 MB.
+              convite. O quadro é um pouco mais largo que alto (738 × 705):
+              prefira uma imagem em JPG com 1476 × 1410 pixels e até 1 MB. No
+              celular a imagem não aparece, só os avisos.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 p-6 pt-0">

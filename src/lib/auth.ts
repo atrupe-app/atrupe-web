@@ -2,12 +2,21 @@
 import axios from 'axios'
 import NextAuth, { CredentialsSignin, type User } from 'next-auth'
 import Credentials from 'next-auth/providers/credentials'
+import Google from 'next-auth/providers/google'
+import MicrosoftEntraID from 'next-auth/providers/microsoft-entra-id'
+import type { Provider } from 'next-auth/providers'
 import { UAParser } from 'ua-parser-js'
 import { parseCompanyTheme, type CompanyTheme } from '@/lib/theme/types'
 import type { BillingSituation } from '@/types/checkout'
 import { type Channel, channelFromCode } from '@/config/channels'
 import { clientSignatureHeaders } from '@/lib/client-signature'
 import { chaveDeAutomacaoOk } from '@/lib/chave-de-automacao.server'
+import {
+  COOKIE_DA_ORIGEM,
+  COOKIE_DO_VALE,
+  VALE_MAX_AGE_SECONDS,
+  provedoresAtivos,
+} from '@/lib/provedores-de-entrada'
 
 /**
  * Login de quem transferiu o ambiente. O código chega à tela de login no
@@ -138,6 +147,181 @@ interface LoginResponse {
   } | null
 }
 
+/** A resposta do login do backend, no formato que vai para o token da sessão. */
+function buildUser(authData: LoginResponse) {
+  const token = `Bearer ${authData.access_token}`
+  const company = authData.company
+  return {
+    id: authData.id,
+    name: authData.name,
+    email: authData.email,
+    avatar: authData.avatar,
+    role: authData.role,
+    employeeId: authData.employeeId,
+    isAdmin: authData.isAdmin,
+    isSystemAdmin: authData.isSystemAdmin,
+    systemRole: authData.systemRole ?? null,
+    companyId: company?.id ?? null,
+    companyLogo: company?.logo ?? null,
+    companyLogoDark: company?.logoDark ?? null,
+    companyFavicon: company?.favicon ?? null,
+    companyTheme: parseCompanyTheme(company?.theme),
+    companyName: company?.name ?? null,
+    companyLegalName: company?.legalName ?? null,
+    accessToken: token,
+    sessionId: authData.sessionId,
+    subscription: company?.subscription ?? 'FULL',
+    subscriptionActive: company?.subscriptionActive ?? false,
+    trialEndsAt: company?.trialEndsAt ?? null,
+    blockLevel: company?.blockLevel ?? 'NONE',
+    permissions: authData.permissions ?? [],
+    features: company?.features ?? [],
+    limits: company?.limits ?? {},
+    billing: company?.billing ?? null,
+    isOwner: company?.isOwner ?? false,
+  }
+}
+
+/** Os provedores do Auth.js e o nome de cada um na API. */
+const PROVEDOR_NA_API: Record<string, 'GOOGLE' | 'MICROSOFT'> = {
+  google: 'GOOGLE',
+  'microsoft-entra-id': 'MICROSOFT',
+}
+
+/**
+ * "Continuar com Google" e "Continuar com Microsoft" (17/12/2026). Os
+ * provedores só entram na lista com o ID e a chave secreta no ambiente; sem
+ * eles, os botões seguem com "Em breve". Só o comprovante de quem a pessoa é
+ * (openid, perfil e e-mail): nada de e-mails, contatos, agenda ou arquivos.
+ */
+function provedoresDeEntrada(): Provider[] {
+  const ativos = provedoresAtivos()
+  const lista: Provider[] = []
+  if (ativos.google) {
+    lista.push(
+      Google({
+        authorization: { params: { scope: 'openid email profile' } },
+      }),
+    )
+  }
+  if (ativos.microsoft) {
+    lista.push(
+      MicrosoftEntraID({
+        authorization: { params: { scope: 'openid profile email' } },
+        // Sem a foto: buscá-la pediria a permissão de ler o perfil no Graph
+        profile: (profile) => ({
+          id: profile.sub,
+          name: profile.name,
+          email: profile.email,
+        }),
+      }),
+    )
+  }
+  return lista
+}
+
+/**
+ * Leva à API o comprovante que o provedor acabou de entregar. A API o confere
+ * por inteiro e responde como o login: a sessão, o vale para abrir a conta
+ * (e-mail sem conta) ou a recusa, com os mesmos códigos do login com senha.
+ * Devolve o usuário da sessão ou o endereço para onde a pessoa vai.
+ */
+async function entrarPeloProvedor(
+  provider: 'GOOGLE' | 'MICROSOFT',
+  idToken: string,
+): Promise<{ user: ReturnType<typeof buildUser> } | { redirect: string }> {
+  // Carregado só aqui: este arquivo também chega a telas do navegador (pelo
+  // middleware), onde o next/headers não pode ser importado
+  const { cookies, headers: requestHeaders } = await import('next/headers')
+  const headers = requestHeaders()
+  const jar = cookies()
+  const userIp =
+    headers.get('x-real-ip') ||
+    (headers.get('x-forwarded-for') ?? '').split(',')[0].trim() ||
+    ''
+  // De qual tela veio o clique: o e-mail sem conta abre o cadastro direto só
+  // para quem clicou no cadastro
+  const origem = jar.get(COOKIE_DA_ORIGEM)?.value
+  jar.delete(COOKIE_DA_ORIGEM)
+
+  try {
+    const res = await axios.post<
+      | ({ entered: true } & LoginResponse)
+      | { entered: false; signup: string; name: string; email: string }
+    >(
+      `${process.env.API_URL}/auth/provider`,
+      { provider, idToken },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          'x-user-ip': userIp,
+          'x-user-agent': headers.get('user-agent') || '',
+          'x-device-info': JSON.stringify(
+            new UAParser(headers.get('user-agent') || '').getResult(),
+          ),
+        },
+      },
+    )
+    if (res.data.entered) return { user: buildUser(res.data) }
+
+    // O vale fica num cookie que o navegador não lê por script, só pelo
+    // tempo da etapa "Dados da sua empresa"
+    jar.set(COOKIE_DO_VALE, res.data.signup, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: VALE_MAX_AGE_SECONDS,
+    })
+    return {
+      redirect:
+        origem === 'cadastro'
+          ? '/cadastro/dados-da-empresa'
+          : '/login?provedor=sem-conta',
+    }
+  } catch (error: unknown) {
+    const response = (
+      error as {
+        response?: {
+          status?: number
+          data?: { userMessage?: { code?: string } }
+        }
+      }
+    )?.response
+    const status = response?.status
+    const code = response?.data?.userMessage?.code
+
+    if (code === 'ACCESS_TRANSFERRED') {
+      return { redirect: '/login?provedor=transferido' }
+    }
+    if (code === 'PROVIDER_EMAIL_NOT_VERIFIED') {
+      return { redirect: '/login?provedor=email-nao-verificado' }
+    }
+    if (code === 'PROVIDER_ONLY_OWNER') {
+      return { redirect: '/login?provedor=colaborador' }
+    }
+    if (code === 'ACCOUNT_UNDER_REVIEW')
+      return { redirect: '/conta-em-analise' }
+    if (status === 423) return { redirect: '/acesso-bloqueado' }
+    const channel = channelFromCode(code)
+    if (status === 409 && channel) {
+      return { redirect: `/login?versao=${channel}` }
+    }
+    // O e-mail que não abre teste (temporário, lista negra, já de um cliente)
+    if (status === 400 || status === 409) {
+      return { redirect: '/login?provedor=recusado' }
+    }
+    if (status !== 401 && status !== 403) {
+      console.error('[auth] Entrada pelo provedor falhou:', {
+        status,
+        message: (error as { message?: string })?.message,
+      })
+      return { redirect: '/login?provedor=erro' }
+    }
+    return { redirect: '/login?provedor=invalido' }
+  }
+}
+
 declare module 'next-auth' {
   interface Session {
     user: User & {
@@ -256,40 +440,6 @@ export const {
           },
         })
 
-        const buildUser = (authData: LoginResponse) => {
-          const token = `Bearer ${authData.access_token}`
-          const company = authData.company
-          return {
-            id: authData.id,
-            name: authData.name,
-            email: authData.email,
-            avatar: authData.avatar,
-            role: authData.role,
-            employeeId: authData.employeeId,
-            isAdmin: authData.isAdmin,
-            isSystemAdmin: authData.isSystemAdmin,
-            systemRole: authData.systemRole ?? null,
-            companyId: company?.id ?? null,
-            companyLogo: company?.logo ?? null,
-            companyLogoDark: company?.logoDark ?? null,
-            companyFavicon: company?.favicon ?? null,
-            companyTheme: parseCompanyTheme(company?.theme),
-            companyName: company?.name ?? null,
-            companyLegalName: company?.legalName ?? null,
-            accessToken: token,
-            sessionId: authData.sessionId,
-            subscription: company?.subscription ?? 'FULL',
-            subscriptionActive: company?.subscriptionActive ?? false,
-            trialEndsAt: company?.trialEndsAt ?? null,
-            blockLevel: company?.blockLevel ?? 'NONE',
-            permissions: authData.permissions ?? [],
-            features: company?.features ?? [],
-            limits: company?.limits ?? {},
-            billing: company?.billing ?? null,
-            isOwner: company?.isOwner ?? false,
-          }
-        }
-
         try {
           const res = ticket
             ? await api.post<LoginResponse>('/auth/beta-handoff/enter', {
@@ -397,9 +547,14 @@ export const {
         }
       },
     }),
+    ...provedoresDeEntrada(),
   ],
   pages: {
     signIn: '/login',
+    // Quem cancela na janela do Google ou da Microsoft, ou volta dela com
+    // erro, cai no login (que devolve ao cadastro quem veio de lá), e não na
+    // página de erro em inglês do Auth.js
+    error: '/login',
   },
   events: {
     // Registra a saída no monitor de atividade do backend. Roda em todo
@@ -425,7 +580,38 @@ export const {
     },
   },
   callbacks: {
-    jwt({ token, user, trigger, session }) {
+    /**
+     * A volta do Google ou da Microsoft: a API confere o comprovante e diz se
+     * a pessoa entra. O usuário da sessão vai guardado na conta do provedor,
+     * que o `jwt` abaixo recebe em seguida; qualquer outro desfecho é um
+     * endereço (o cadastro, ou o login com o motivo).
+     */
+    async signIn({ account }) {
+      const provider = account ? PROVEDOR_NA_API[account.provider] : undefined
+      if (!account || !provider) return true
+      if (typeof account.id_token !== 'string') return '/login?provedor=erro'
+      const entrada = await entrarPeloProvedor(provider, account.id_token)
+      if ('redirect' in entrada) return entrada.redirect
+      ;(account as { atrupeUser?: unknown }).atrupeUser = entrada.user
+      return true
+    },
+    jwt({ token, user, account, trigger, session }) {
+      // Entrada pelo provedor: a sessão é a da API, e não o perfil do Google
+      // ou da Microsoft (que traria o nome e o identificador de lá)
+      const atrupeUser = (
+        account as { atrupeUser?: ReturnType<typeof buildUser> } | null
+      )?.atrupeUser
+      if (atrupeUser) {
+        return {
+          ...atrupeUser,
+          name: atrupeUser.name,
+          email: atrupeUser.email,
+          sub: atrupeUser.id,
+        }
+      }
+      // Um provedor sem a sessão da API nunca abre sessão
+      if (account && PROVEDOR_NA_API[account.provider]) return null
+
       // Se há um usuário (primeiro login), use os dados do usuário
       if (user) {
         return { ...user, ...token }

@@ -192,17 +192,19 @@ export function PayrollFilter({
       </div>
       <div className="flex items-end w-full sm:w-auto">
         {/* Lançar várias pede "Cria", como lançar uma (PO, 14/10/2026) */}
-        <PermissionGate permissions={['financial:payroll:create']}>
-          <Button
-            variant="neutralOutline"
-            LeftIcon={IconPlus}
-            onClick={handlePostSelectedPayroll}
-            disabled={selectedIds.length === 0}
-            className="w-full sm:w-auto"
-          >
-            Lançar selecionadas
-          </Button>
-        </PermissionGate>
+        {/* Aparece quando há linha marcada para lançar (18/12/2026) */}
+        {selectedIds.length > 0 && (
+          <PermissionGate permissions={['financial:payroll:create']}>
+            <Button
+              variant="neutralOutline"
+              LeftIcon={IconPlus}
+              onClick={handlePostSelectedPayroll}
+              className="w-full sm:w-auto"
+            >
+              Lançar selecionadas
+            </Button>
+          </PermissionGate>
+        )}
       </div>
     </>
   )

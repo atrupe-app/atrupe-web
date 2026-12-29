@@ -1,6 +1,7 @@
 'use client'
 
 // UI
+import { errorReason } from '@/lib/error-reason'
 import { toast } from 'sonner'
 import {
   Dialog,
@@ -71,8 +72,8 @@ export function NewSubcategoryDialog({
       toast.success('Subcategoria criada')
       handleOpenChange(false)
     },
-    onError: () => {
-      toast.error('Algo deu errado. Tente de novo.')
+    onError: (error) => {
+      toast.error(errorReason(error, 'Algo deu errado. Tente de novo.'))
     },
   })
 

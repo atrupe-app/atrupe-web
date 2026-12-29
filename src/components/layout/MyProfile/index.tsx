@@ -1,6 +1,7 @@
 'use client'
 
 // UI
+import { errorReason } from '@/lib/error-reason'
 import {
   DialogBody,
   DialogTitle,
@@ -91,7 +92,7 @@ export function MyProfileDialog() {
     },
     onError: (error) => {
       console.error(error)
-      toast.error('Ocorreu um erro ao atualizar o perfil')
+      toast.error(errorReason(error, 'Ocorreu um erro ao atualizar o perfil'))
     },
   })
 

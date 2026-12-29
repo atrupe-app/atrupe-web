@@ -1,6 +1,7 @@
 'use client'
 
 // React
+import { FILTER_FLEX } from '@/components/common/TableHeader'
 import { useRouter } from '@/hooks/useRouter'
 
 // Components
@@ -48,7 +49,7 @@ export function TableFilter({ searchParams }: SearchParamsType) {
         options={level1Options}
         value={searchParams?.level1 || 'all'}
         onChange={(value) => handleFilter('level1', value)}
-        className="max-w-[220px] w-full"
+        className={FILTER_FLEX.md}
       />
       <SelectBasic
         name="level2"
@@ -56,7 +57,7 @@ export function TableFilter({ searchParams }: SearchParamsType) {
         options={level2Options}
         value={searchParams?.level2 || 'all'}
         onChange={(value) => handleFilter('level2', value)}
-        className="max-w-[220px] w-full"
+        className={FILTER_FLEX.md}
       />
     </>
   )

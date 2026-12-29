@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { LEITURAS } from './leituras'
+import { comRecusa } from '@/lib/recusa-de-leitura.server'
 
 export const dynamic = 'force-dynamic'
 
@@ -47,11 +48,11 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const resultado = await (leitura as (...a: unknown[]) => Promise<unknown>)(
-      ...args,
+    const { resultado, recusa } = await comRecusa(() =>
+      (leitura as (...a: unknown[]) => Promise<unknown>)(...args),
     )
     return NextResponse.json(
-      { resultado: resultado ?? null },
+      { resultado: resultado ?? null, ...(recusa ? { recusa } : {}) },
       { headers: semCache },
     )
   } catch (error) {

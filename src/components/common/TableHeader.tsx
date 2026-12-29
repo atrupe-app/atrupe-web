@@ -31,7 +31,25 @@ interface Props extends PropsWithChildren, SearchParamsType {
   // Uma linha só, sem os rótulos em cima (as telas da produção, 24/11/2026:
   // mais espaço para a agenda)
   compact?: boolean
+  // A busca mais estreita, para os filtros caberem numa linha (as telas do
+  // financeiro, 18/12/2026)
+  narrowSearch?: boolean
 }
+
+// Largura de um filtro que divide a linha com os outros (18/12/2026): no
+// celular ocupa a linha; a partir do tablet encolhe até `min` e cresce até
+// `max`, para a faixa caber numa linha sem apertar. Classes escritas por
+// extenso para o Tailwind as enxergar
+export const FILTER_FLEX = {
+  /** 110 a 220 px */
+  md: 'w-full sm:w-auto sm:flex-1 sm:min-w-[110px] sm:max-w-[220px] [&_label]:whitespace-nowrap',
+  /** 170 a 220 px */
+  wide: 'w-full sm:w-auto sm:flex-1 sm:min-w-[170px] sm:max-w-[220px] [&_label]:whitespace-nowrap',
+  /** 150 a 200 px */
+  sm: 'w-full sm:w-auto sm:flex-1 sm:min-w-[150px] sm:max-w-[200px] [&_label]:whitespace-nowrap',
+  /** 150 a 180 px */
+  xs: 'w-full sm:w-auto sm:flex-1 sm:min-w-[150px] sm:max-w-[180px] [&_label]:whitespace-nowrap',
+} as const
 
 // Parâmetros da URL que não são filtro: não contam no número do funil.
 // `endDate` anda junto com `startDate` (o período conta uma vez)
@@ -54,6 +72,7 @@ export function TableFiltersHeader({
   children,
   activeCount,
   compact = false,
+  narrowSearch = false,
 }: Props) {
   const [search, setSearch] = useState(searchParams.search || '')
 
@@ -112,7 +131,12 @@ export function TableFiltersHeader({
             onSubmit={handleSearch}
             className="flex items-end gap-2 w-full lg:w-auto"
           >
-            <div className="flex flex-col flex-1 lg:flex-none lg:w-64 gap-2">
+            <div
+              className={cn(
+                'flex flex-col flex-1 lg:flex-none gap-2',
+                narrowSearch ? 'lg:w-44' : 'lg:w-64',
+              )}
+            >
               <Label htmlFor="search" className={cn(compact && 'sr-only')}>
                 Buscar
               </Label>
@@ -129,6 +153,8 @@ export function TableFiltersHeader({
               type="submit"
               size="icon"
               variant="neutralOutline"
+              // A lupa acompanha a altura do campo (22/12/2026)
+              className="h-[var(--campo-h)] w-[var(--campo-h)]"
               title="Buscar"
               aria-label="Buscar"
               LeftIcon={IconSearch}

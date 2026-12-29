@@ -254,7 +254,7 @@ test.describe('Extração de cor do logo', () => {
   })
 })
 
-test.describe('Fundos: Padrão e cinco cinzas', () => {
+test.describe('Fundos: Padrão e os cinzas', () => {
   const cores = (css: string) => css.match(/#[0-9a-f]{6}/gi) ?? []
   const passa = (css: string, texto: string, id: string) => {
     for (const c of cores(css))
@@ -264,10 +264,15 @@ test.describe('Fundos: Padrão e cinco cinzas', () => {
   for (let h = 0; h < 360; h += 30) marcas.push(`oklch(0.6 0.15 ${h})`)
 
   test('os cinzas fixos passam na trava, no claro e no escuro', () => {
+    // Os oferecidos, do mais claro para o mais escuro, e os que saíram da
+    // lista em 20/12/2026 (Neutro e Ardósia), que o sistema ainda reconhece
     expect(STATIC_GRAYS.map((g) => g.id)).toEqual([
-      'cz-neutro',
-      'cz-agrupado',
       'cz-papel',
+      'cz-agrupado',
+      'cz-claro',
+      'cz-medio',
+      'cz-frio',
+      'cz-neutro',
       'cz-ardosia',
     ])
     for (const g of STATIC_GRAYS) {
@@ -290,14 +295,32 @@ test.describe('Fundos: Padrão e cinco cinzas', () => {
         expect(oklchOf(c).c, `${m} ${c}`).toBeLessThan(0.02)
   })
 
-  test('opções da tela: cinco cinzas (o Padrão a tela mostra à parte)', () => {
+  test('opções da tela: seis cinzas, do mais claro para o mais escuro (o Padrão a tela mostra à parte)', () => {
     expect(suggestBackgrounds('#1D3F9E').map((b) => b.id)).toEqual([
-      'cz-marca',
-      'cz-neutro',
-      'cz-agrupado',
       'cz-papel',
-      'cz-ardosia',
+      'cz-agrupado',
+      'cz-marca',
+      'cz-claro',
+      'cz-medio',
+      'cz-frio',
     ])
+  })
+
+  test('o fundo que saiu da lista só aparece para a empresa que já o usa', () => {
+    expect(suggestBackgrounds('#1D3F9E', 'cz-neutro').map((b) => b.id)).toEqual(
+      [
+        'cz-papel',
+        'cz-agrupado',
+        'cz-marca',
+        'cz-claro',
+        'cz-medio',
+        'cz-frio',
+        'cz-neutro',
+      ],
+    )
+    expect(
+      suggestBackgrounds('#1D3F9E', 'cz-papel').map((b) => b.id),
+    ).not.toContain('cz-ardosia')
   })
 
   test('cor padrão com outro fundo: só o fundo muda, a escala laranja fica a de hoje', () => {

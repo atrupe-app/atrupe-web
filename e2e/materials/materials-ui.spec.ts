@@ -61,7 +61,9 @@ test.describe('Materiais (PRO)', () => {
     // "Tipo de cálculo" era o nome do legado e não deve aparecer (MT-6)
     await expect(dialog.getByText('Tipo de Cálculo')).toHaveCount(0)
 
-    await dialog.getByLabel('Nome', { exact: true }).fill(name)
+    // Pelo nome acessível: o asterisco do campo obrigatório (aria-hidden)
+    // entra no texto do rótulo que o getByLabel lê, e o "Nome" exato falha
+    await dialog.getByRole('textbox', { name: 'Nome', exact: true }).fill(name)
     // O material novo pergunta o setor, sem padrão (GP-47, item 9): sem a
     // escolha, o botão de cadastrar fica desabilitado
     await dialog.getByRole('combobox', { name: 'Setor' }).click()

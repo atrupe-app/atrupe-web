@@ -1,5 +1,10 @@
 // React
-import { useEffect } from 'react'
+import { suggestedCardFee } from '@/lib/card-fee'
+import { formatCurrencyToBrl } from '@/lib/utils'
+import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
+import { usePaymentConditions } from '@/hooks/queries/usePaymentConditions'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { useEffect, useMemo } from 'react'
 
 // UI
 import { toast } from 'sonner'
@@ -48,6 +53,7 @@ import { updateItemNew } from '@/actions/_cruds'
 // Hooks
 import { useBankAccount } from '@/hooks/queries/useBankAccount'
 import { useBankFilterCondition } from '@/hooks/queries/useBankFilterCondition'
+import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props {
   open: boolean
@@ -78,6 +84,44 @@ export function CompensateDialog({
 
   const paymentConditionId = watch('paymentConditionId')
   const bankId = watch('bankId')
+
+  // A taxa da operadora (Maicol, 15/12/2026): na compensação de um
+  // recebimento, o valor que caiu na conta já vem sugerido pela taxa
+  // cadastrada na condição de pagamento, e a diferença vira despesa do
+  // fornecedor que fica com ela. Recurso do plano, como a diferença da baixa
+  const { canCreatePaymentDifference } = usePlanFeatures()
+  const canFee = type === 'receivable' && canCreatePaymentDifference()
+  const { data: conditions } = usePaymentConditions()
+  const condition = conditions.find((item) => item.id === paymentConditionId)
+  const received = watch('amount') || 0
+  const deposited = watch('deposited')
+  const fee = canFee && deposited != null ? received - deposited : 0
+
+  const suggestedFee = useMemo(
+    () =>
+      canFee
+        ? suggestedCardFee(
+            condition,
+            received,
+            transactionData?.installmentsQuantity || 1,
+          )
+        : 0,
+    [canFee, condition, received, transactionData?.installmentsQuantity],
+  )
+
+  // O sugerido entra quando o diálogo abre e a condição chega; depois, o que
+  // a pessoa digitar fica
+  useEffect(() => {
+    if (!open || !canFee || !received) return
+    setValue('deposited', received - suggestedFee)
+    setValue(
+      'feeSupplierId',
+      condition?.feeSupplier
+        ? { label: condition.feeSupplier.name, value: condition.feeSupplier.id }
+        : null,
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, canFee, received, suggestedFee, condition?.feeSupplier?.id])
 
   const { data: banks } = useBankFilterCondition(paymentConditionId || '')
   const { data: bankAccounts } = useBankAccount({
@@ -133,12 +177,32 @@ export function CompensateDialog({
   const onSubmit = async (data: FormType) => {
     if (!rowData?.id || !type) return
 
+    if (fee < 0) {
+      toast.error(
+        'O valor que caiu na conta não pode ser maior que o recebido.',
+      )
+      return
+    }
+    if (fee > 0 && !data.feeSupplierId?.value) {
+      toast.error(
+        'Informe o fornecedor que fica com a taxa (a operadora de cartão).',
+      )
+      return
+    }
+
     const result = await updateItemNew({
       route: `/financial/${type}/compensate/${rowData?.id}`,
       // O paidDate da compensação é a data em que o dinheiro compensou: a do
       // recebimento fica na parcela (provisionDate). Antes ia a data do
       // recebimento e a da compensação se perdia (revisão de 23/10/2026)
-      data: { paidDate: data.compensateDate },
+      data: {
+        paidDate: data.compensateDate,
+        // Só quando há taxa: sem ela, a compensação segue como sempre
+        ...(fee > 0 && {
+          amount: data.deposited,
+          feeSupplierId: data.feeSupplierId?.value,
+        }),
+      },
     })
 
     if (!result.success) {
@@ -195,6 +259,14 @@ export function CompensateDialog({
               />
               <FormDatePickerInput
                 name="compensateDate"
+                labelSuffix={
+                  <InfoHint title="Data da compensação">
+                    <p>
+                      Informe o dia em que o dinheiro caiu de verdade na conta,
+                      como aparece no extrato.
+                    </p>
+                  </InfoHint>
+                }
                 label="Data da compensação"
                 width="flex-[1_0_150px]"
               />
@@ -235,6 +307,40 @@ export function CompensateDialog({
                 width="flex-[1_0_250px]"
                 disabled
               />
+              {canFee && (
+                <FormBrlInput
+                  name="deposited"
+                  placeholder="0,00"
+                  labelSuffix={
+                    <InfoHint title="Valor que caiu na conta">
+                      <p>
+                        Informe o valor que aparece no extrato do banco, já sem
+                        a taxa da operadora.
+                      </p>
+                    </InfoHint>
+                  }
+                  label="Valor que caiu na conta"
+                  startAdornment={<>R$</>}
+                  width="flex-[1_0_250px]"
+                />
+              )}
+              {fee > 0 && (
+                <div className="w-full space-y-3 rounded-lg border bg-gray-50 p-4">
+                  <p className="text-sm font-medium text-gray-800">
+                    {`Taxa da operadora: ${formatCurrencyToBrl(fee)}`}
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    O recebimento entra pelo valor cheio e a taxa sai como
+                    despesa do fornecedor abaixo. Na conta fica o valor que
+                    caiu.
+                  </p>
+                  <SupplierSelector
+                    name="feeSupplierId"
+                    label="Fornecedor que fica com a taxa"
+                    width="w-full"
+                  />
+                </div>
+              )}
             </form>
           </Form>
         </DialogBody>

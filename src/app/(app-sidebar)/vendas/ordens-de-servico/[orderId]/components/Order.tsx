@@ -1,7 +1,6 @@
 'use client'
 
 // Next
-import { notFound } from 'next/navigation'
 
 // React
 import { useState } from 'react'
@@ -33,7 +32,8 @@ import { useQuery } from '@tanstack/react-query'
 import { OrderType } from '@/types/sales/order'
 
 // Actions
-import { getItemOld } from '@/actions/_cruds'
+import { getItem } from '@/actions/_cruds'
+import { LoadFailure, readOrThrow } from '@/components/common/LoadFailure'
 
 // Consts
 import { ordersStatusObj } from '@/consts/orders'
@@ -56,7 +56,9 @@ export function Order({ id }: Props) {
   const { data, isLoading, error } = useQuery<OrderType>({
     staleTime: Infinity,
     queryKey: ['order-data', id],
-    queryFn: () => getItemOld({ route: 'orderRoute', id }),
+    // getItem traz o motivo da recusa, que a tela mostra quando não abre
+    queryFn: () => readOrThrow(getItem({ route: `/sale/order/${id}` })),
+    retry: false,
   })
 
   if (isLoading) {
@@ -121,7 +123,17 @@ export function Order({ id }: Props) {
     )
   }
 
-  if (error || !data) notFound()
+  if (error || !data) {
+    return (
+      <LoadFailure
+        title="Ordem de serviço"
+        heading="Não foi possível abrir esta ordem de serviço"
+        reason={error?.message}
+        backHref={previousUrl}
+        backLabel="Voltar às ordens de serviço"
+      />
+    )
+  }
 
   return (
     <PermissionGate permissions={['sale:order:view']}>

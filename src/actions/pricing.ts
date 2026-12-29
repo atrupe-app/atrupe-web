@@ -240,6 +240,42 @@ export const getPricingItem = async ({
   return refuse<PricingItem | null>('Item não encontrado', null)
 }
 
+// As linhas de preço de um patrimônio (24/12/2026), para a seção
+// Precificação do cadastro do bem: as configurações dele (`setup:<id>`) ou,
+// no bem de um grupo de equivalentes, as linhas do grupo (`group:<id>` e
+// `groupmode:<id>~<modo>`). A API não filtra por id: a lista é percorrida
+export const getPricingItemsByIds = async ({
+  group,
+  ids,
+  prefixes = [],
+}: {
+  group: PricingGroup
+  ids: string[]
+  prefixes?: string[]
+}) => {
+  if (!GROUPS.includes(group)) {
+    return refuse<PricingItem[]>('Grupo inválido', [])
+  }
+  const found: PricingItem[] = []
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const res: ApiResult = await getItem({
+      route: '/pricing/item',
+      params: { group, page: String(page), limit: String(MAX_PAGE_SIZE) },
+    })
+    if (!res.success) return fail<PricingItem[]>(res, [])
+    for (const item of rowsOf(res.data?.data).map(toItem)) {
+      if (
+        ids.includes(item.id) ||
+        prefixes.some((prefix) => item.id.startsWith(prefix))
+      ) {
+        found.push(item)
+      }
+    }
+    if (page >= (res.data?.lastPage ?? 1)) break
+  }
+  return ok<PricingItem[]>(found)
+}
+
 // Grava a regra e o preço de mão de obra e de máquinas. No fixo vai o preço;
 // no variável vai o lucro, e o preço enviado só confere: quem calcula é a
 // API, que recusa a diferença de mais de 1 centavo ("O preço mudou; abra o

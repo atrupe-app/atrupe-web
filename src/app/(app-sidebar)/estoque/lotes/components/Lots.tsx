@@ -82,6 +82,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 // Icons
 import { IconPlus } from '@tabler/icons-react'
+import { InfoHint } from '@/components/common/InfoHint'
 
 // Como na primeira versão: o rolo fica fechado no estoque; aberto, vai
 // para um setor (a impressão) e fica disponível nas tarefas dele (ES-16)
@@ -318,6 +319,14 @@ function NewLotDialog({
           <MaterialPicker value={material} onChange={setMaterial} />
           <SelectBasic
             name="lot-measure"
+            labelSuffix={
+              <InfoHint title="Tipo">
+                <p>
+                  Escolha como este material é medido: rolo (largura e
+                  comprimento), chapa (largura e altura) ou por quantidade.
+                </p>
+              </InfoHint>
+            }
             label="Tipo"
             value={measure}
             options={measureOptions}
@@ -361,7 +370,15 @@ function NewLotDialog({
               />
             </div>
             <div className="flex flex-col gap-2">
-              <Label htmlFor="lot-cost">Custo do lote</Label>
+              <div className="flex items-center gap-1.5">
+                <Label htmlFor="lot-cost">Custo do lote</Label>
+                <InfoHint title="Custo do lote">
+                  <p>
+                    Informe quanto foi pago pelo rolo ou pela chapa inteira,
+                    como está na nota do fornecedor.
+                  </p>
+                </InfoHint>
+              </div>
               <Input
                 id="lot-cost"
                 inputMode="decimal"

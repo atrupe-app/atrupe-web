@@ -36,6 +36,7 @@ export function useNavItemAccess() {
     if (
       !navPermissionAllowed(item, {
         isAdmin: session?.user?.isAdmin,
+        grantedPermissions: session?.user?.permissions,
         hasAnyPermission,
         hasAllPermissions,
       })
@@ -60,6 +61,17 @@ export function useNavItemAccess() {
 
     // A tela foi para outro lugar neste plano (Papéis em Materiais no PRO)
     if (item.hiddenWithFeature && hasFeature(item.hiddenWithFeature)) {
+      return false
+    }
+
+    // Os gerenciadores do LITE (26/12/2026): onde a configuração completa de
+    // "Produção" aparece (telas de demonstração, PRO e ELITE), ela toma o
+    // lugar e este item some, para não haver dois "Produção" no menu
+    if (
+      item.path === '/configuracoes/gerenciadores-de-producao' &&
+      DEMO_DATA &&
+      (hasFeature('production_manager') || hasFeature('sector_board'))
+    ) {
       return false
     }
 

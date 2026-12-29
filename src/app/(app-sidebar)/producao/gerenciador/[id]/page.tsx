@@ -4,10 +4,6 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 
 // Consts
 import { FEATURES } from '@/consts/features'
-import { DEMO_DATA } from '@/lib/demo'
-
-// Next
-import { notFound } from 'next/navigation'
 
 export function metadata() {
   return { title: 'Gerenciador do setor' }
@@ -16,9 +12,6 @@ export function metadata() {
 // A tela de um setor (GP-45): o quadro no coletivo, a fila do dia no
 // individual, a mesma guarda de permissão e plano da entrada
 export default function Page({ params }: { params: { id: string } }) {
-  // Tela de demonstração: sem a flag, "não encontrada" também aqui (MOCK-8)
-  if (!DEMO_DATA) notFound()
-
   return (
     <PermissionGate
       permissions={['production:production:view']}

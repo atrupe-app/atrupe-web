@@ -218,7 +218,7 @@
     "valorDaNota": "Valor da nota",
     "transportadora": "Transportadora",
     "limparTransportadora": "Limpar transportadora",
-    "modalidadeDoFrete": "Modalidade do frete",
+    "freightTerms": "Modalidade do frete",
     "texto0ContratacaoDoFretePor": "0 - Contratação do Frete por conta do Remetente (CIF)",
     "texto1ContratacaoDoFretePor": "1 - Contratação do Frete por conta do Destinatário (FOB)",
     "texto2ContratacaoDoFretePor": "2 - Contratação do Frete por conta de Terceiros",

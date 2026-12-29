@@ -248,6 +248,14 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                 />
                 <FormInput<FormType>
                   name="title"
+                  labelSuffix={
+                    <InfoHint title="Nomenclatura">
+                      <p>
+                        Informe como o documento se chama para o cliente:
+                        Orçamento, Proposta, Pedido. É o nome que sai no PDF.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Nomenclatura"
                   width="flex-[1_0_250px]"
                 />
@@ -273,6 +281,14 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                 />
                 <FormSwitch<FormType>
                   name="isDefault"
+                  labelSuffix={
+                    <InfoHint title="Série padrão">
+                      <p>
+                        Ligue na série mais usada. Ela já vem escolhida ao criar
+                        um orçamento.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Série padrão"
                   className="flex-[1_0_250px]"
                 />
@@ -282,6 +298,15 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                 </p>
                 <FormSelect<FormType>
                   name="billing"
+                  labelSuffix={
+                    <InfoHint title="Faturamento">
+                      <p>
+                        Escolha em que momento a venda desta série vira
+                        cobrança: na aprovação, na entrega, no caixa, ou se o
+                        vendedor decide a cada venda.
+                      </p>
+                    </InfoHint>
+                  }
                   label="Faturamento"
                   width="flex-[1_0_250px]"
                   options={filteredBillingOptions}
@@ -298,6 +323,15 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                     />
                     <FormSelect<FormType>
                       name="productionStatus"
+                      labelSuffix={
+                        <InfoHint title="Status de produção">
+                          <p>
+                            Escolha se a venda desta série passa pelo
+                            gerenciador de produção ou se já nasce pronta (venda
+                            de balcão, produto de prateleira).
+                          </p>
+                        </InfoHint>
+                      }
                       label="Status de produção"
                       width="flex-[1_0_250px]"
                       options={filterProductionStatusOptions}

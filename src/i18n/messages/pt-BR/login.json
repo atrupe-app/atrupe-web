@@ -1,6 +1,8 @@
 {
   "inicio": {
-    "yourAccountWasCreatedAnd": "Sua conta foi criada e já começa no beta do Atrupe. Entre com o e-mail e a senha que você acabou de cadastrar.",
+    "weCouldNotFindAn": "Não encontramos uma conta com o e-mail {emailSemConta}. Quer criar uma conta grátis?",
+    "yourAccountWasCreatedAnd": "Sua conta foi criada e já começa no beta do Atrupe. Para entrar, clique no mesmo botão que você usou no cadastro: Google ou Microsoft.",
+    "yourAccountWasCreatedAnd2": "Sua conta foi criada e já começa no beta do Atrupe. Entre com o e-mail e a senha que você acabou de cadastrar.",
     "yourCompanyJoinedTheAtrupe": "Sua empresa entrou no beta do Atrupe. Entre com o mesmo usuário e senha de sempre.",
     "directAccessToTheBeta": "O acesso direto ao beta expirou. Entre com seu e-mail e senha.",
     "stayLoggedIn": "Continuar conectado",

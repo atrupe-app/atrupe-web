@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react'
 // UI component Imports
+import { RequiredMark } from '@/components/ui/label'
 import {
   FormItem,
   FormField,
@@ -20,6 +22,8 @@ import type { Path, FieldValues } from 'react-hook-form'
 interface Props<T extends FieldValues> {
   name: Path<T>
   label: string
+  labelSuffix?: ReactNode
+  requiredMark?: boolean
   placeholder?: string
   className?: string
   width?: string
@@ -31,6 +35,8 @@ interface Props<T extends FieldValues> {
 export function FormTextarea<T extends FieldValues>({
   name,
   label,
+  labelSuffix,
+  requiredMark,
   placeholder = label,
   width = 'w-full',
   className = '',
@@ -46,7 +52,15 @@ export function FormTextarea<T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem className={cn('flex flex-col', width)}>
-          <FormLabel>{label}</FormLabel>
+          <FormLabel>
+            {label}
+            {requiredMark ? <RequiredMark /> : null}
+            {labelSuffix ? (
+              <span className="ml-1 inline-flex align-middle">
+                {labelSuffix}
+              </span>
+            ) : null}
+          </FormLabel>
           <FormControl>
             <Textarea
               placeholder={placeholder}

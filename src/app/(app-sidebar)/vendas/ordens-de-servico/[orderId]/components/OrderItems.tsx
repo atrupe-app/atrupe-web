@@ -1,4 +1,5 @@
 // React
+import { errorReason } from '@/lib/error-reason'
 import { SheetCountBadges } from '@/components/common/SheetCountBadges'
 import { Fragment, useState } from 'react'
 
@@ -107,7 +108,7 @@ export function OrderItems({ data }: Props) {
       await mutationDuplicate.mutateAsync(item.id)
       toast.success('Item duplicado')
     } catch (error) {
-      toast.error('Erro ao duplicar item')
+      toast.error(errorReason(error, 'Erro ao duplicar item'))
     }
   }
 
@@ -555,7 +556,7 @@ export function OrderItems({ data }: Props) {
             className="flex justify-center items-center h-full w-full gap-3 py-8 disabled:bg-transparent disabled:opacity-50"
             disabled
           >
-            <FeaturedIcon tone="neutral" Icon={IconPlus} />
+            <FeaturedIcon tone="neutral" Icon={IconPlus} size="lg" />
             <p className="text-sm text-gray-600 font-medium">Adicionar item</p>
           </Button>
         </CardFooter>

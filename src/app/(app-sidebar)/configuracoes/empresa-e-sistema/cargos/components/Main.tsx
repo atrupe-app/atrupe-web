@@ -159,7 +159,6 @@ export function Main({ searchParams }: Props) {
                                                     setRowData(item)
                                                     setOpenDialog('permissions')
                                                   }}
-                                                  disabled={item?.isAdmin}
                                                 />
                                               </PermissionGate>
                                               <PermissionGate

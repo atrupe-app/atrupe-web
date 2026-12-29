@@ -11,6 +11,11 @@ export const schema = z.object({
   // Campos para diferença
   differenceNatureId: z.string().optional(),
   differenceCategoryId: z.string().optional(),
+  // A operadora: o fornecedor que fica com a taxa do cartão (15/12/2026)
+  feeSupplierId: z
+    .object({ label: z.string(), value: z.string() })
+    .nullable()
+    .optional(),
 })
 
 export type FormType = z.infer<typeof schema>

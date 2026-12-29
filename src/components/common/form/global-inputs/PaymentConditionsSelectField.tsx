@@ -10,6 +10,9 @@ import { type Path, type FieldValues, useFormContext } from 'react-hook-form'
 import { usePaymentConditions } from '@/hooks/queries/usePaymentConditions'
 
 interface Props<T extends FieldValues> {
+  // O asterisco do campo obrigatório e o (i) ao lado do rótulo
+  requiredMark?: boolean
+  labelSuffix?: React.ReactNode
   name: Path<T>
   label?: string
   placeholder?: string

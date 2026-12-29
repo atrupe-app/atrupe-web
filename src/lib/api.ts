@@ -7,6 +7,7 @@ import { redirect } from 'next/navigation'
 import { channelFromCode } from '@/config/channels'
 import { clientSignatureHeaders } from '@/lib/client-signature'
 import { cabecalhosDoNavegador } from '@/lib/navegador.server'
+import { permissionDeniedMessage } from '@/lib/permission-denied'
 
 const apiUrl = process.env.API_URL
 
@@ -166,6 +167,18 @@ export default async function apiInstance() {
         error.response?.data?.userMessage?.code === 'ACCOUNT_UNDER_REVIEW'
       ) {
         redirect('/logout?motivo=analise')
+      }
+
+      // Recusa por permissão: o aviso diz qual permissão falta ao cargo e
+      // onde liberar. Trocado aqui, vale para toda tela que lê a mensagem.
+      const denied = error.response?.data?.userMessage
+      if (
+        error.response?.status === 403 &&
+        denied &&
+        typeof denied === 'object'
+      ) {
+        const message = permissionDeniedMessage(denied)
+        if (message) denied.message = message
       }
 
       // Verificar se deve encerrar a sessão

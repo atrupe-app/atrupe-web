@@ -3,6 +3,9 @@
 // (src/lib/theme/grays.ts).
 import {
   BRAND_GRAY_ID,
+  DARKER_GRAYS,
+  LIGHTER_GRAYS,
+  RETIRED_GRAYS,
   STATIC_GRAYS,
   brandGray,
   type BackgroundOption,
@@ -10,9 +13,20 @@ import {
 
 export type { BackgroundOption } from './grays'
 
-/** Os cinco cinzas, na ordem da tela. */
-export function suggestBackgrounds(brandHex: string): BackgroundOption[] {
-  return [brandGray(brandHex), ...STATIC_GRAYS]
+/**
+ * Os cinzas na ordem da tela, do mais claro para o mais escuro. O fundo que
+ * saiu da lista só aparece para a empresa que já o usa (`current`).
+ */
+export function suggestBackgrounds(
+  brandHex: string,
+  current?: string,
+): BackgroundOption[] {
+  return [
+    ...LIGHTER_GRAYS,
+    brandGray(brandHex),
+    ...DARKER_GRAYS,
+    ...RETIRED_GRAYS.filter((g) => g.id === current),
+  ]
 }
 
 /** Qualquer cinza por id (o cinza da marca nasce da cor). */

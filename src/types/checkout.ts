@@ -364,6 +364,8 @@ export interface TrialView {
   includedUsers: number | null
   usersInUse: number
   endsAt: string
+  /** O teste já acabou: serve só de ponto de partida da contratação. */
+  ended?: boolean
 }
 
 export interface TrialChangeRequest {

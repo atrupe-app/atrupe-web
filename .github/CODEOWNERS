@@ -1,0 +1,30 @@
+# Arquivos que só entram no dev com a aprovação do dono da conta (28/12/2026).
+#
+# A regra do dev no GitHub pede a revisão do dono do código. Um PR que não
+# toca nestes arquivos entra só com as checagens verdes; um que toca precisa
+# da aprovação de uma das contas abaixo.
+#
+# Por que estes:
+# - .github/: os workflows recebem o token da Vercel (que publica também a
+#   produção), e este arquivo decide quem aprova.
+# - next.config.mjs, src/middleware.ts e vercel.json: cabeçalhos, noindex,
+#   flags de demonstração embutidas no build e o que passa pelo middleware.
+# - As checagens: a fronteira do mock, a guarda das flags, a das traduções e
+#   as regras do ESLint.
+
+/.github/                                  @atrupe-app @BrunoSantanaDeveloper
+
+/next.config.mjs                           @atrupe-app @BrunoSantanaDeveloper
+/src/middleware.ts                         @atrupe-app @BrunoSantanaDeveloper
+/vercel.json                               @atrupe-app @BrunoSantanaDeveloper
+
+/playwright.config.ts                      @atrupe-app @BrunoSantanaDeveloper
+/playwright.fronteira.config.ts            @atrupe-app @BrunoSantanaDeveloper
+/e2e/fronteira.spec.ts                     @atrupe-app @BrunoSantanaDeveloper
+/e2e/fronteira/                            @atrupe-app @BrunoSantanaDeveloper
+/scripts/check-demo-guards.mjs             @atrupe-app @BrunoSantanaDeveloper
+/scripts/i18n/check.mjs                    @atrupe-app @BrunoSantanaDeveloper
+/scripts/i18n/extract.mjs                  @atrupe-app @BrunoSantanaDeveloper
+/.eslintrc.json                            @atrupe-app @BrunoSantanaDeveloper
+
+/CLAUDE.md                                 @atrupe-app @BrunoSantanaDeveloper

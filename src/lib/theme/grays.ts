@@ -3,10 +3,11 @@
 // dois tons próximos (dá profundidade sem virar cor). Todos passam na trava de
 // contraste do fundo (texto secundário ≥ 4,5:1 no claro e no escuro; teste).
 //
-// - Neutro: cinza sem matiz, como o fundo do Geist (Vercel), #FBFBFA.
-// - Agrupado: o systemGroupedBackground da Apple, #F2F2F7, levemente frio.
 // - Papel: o off-white quente do Notion, #F7F6F3 (escuro #191919).
-// - Ardósia: o cinza azulado do GitHub e da Stripe, #F6F8FA (escuro #0D1117).
+// - Agrupado: o systemGroupedBackground da Apple, #F2F2F7, levemente frio.
+// - Cinza claro, Cinza médio e Cinza frio: mais escuros, em degraus, para o
+//   cartão branco se destacar.
+// - Neutro (Geist) e Ardósia (GitHub, Stripe): fora da lista desde 20/12/2026.
 // - Cinza da marca: como o tema do Linear, um cinza com uma pitada da matiz
 //   da cor escolhida; calculado na hora.
 import { hex, luminance, ok, oklchOf } from './color'
@@ -22,19 +23,12 @@ export interface BackgroundOption {
 const linear = (deg: number, a: string, b: string) =>
   `linear-gradient(${deg}deg, ${a} 0%, ${b} 100%)`
 
-export const STATIC_GRAYS: readonly BackgroundOption[] = [
-  {
-    id: 'cz-neutro',
-    name: 'Neutro',
-    light: linear(180, '#FBFBFA', '#F3F3F2'),
-    dark: linear(180, '#111111', '#0A0A0A'),
-  },
-  {
-    id: 'cz-agrupado',
-    name: 'Agrupado',
-    light: linear(180, '#F7F7FA', '#F2F2F7'),
-    dark: linear(180, '#1C1C1E', '#000000'),
-  },
+// Os fundos oferecidos, do mais claro para o mais escuro (Maicol,
+// 20/12/2026). O cinza da marca entra entre o Agrupado e o Cinza claro
+// (suggest.ts). Os três últimos são mais escuros, sem mancha de cor, para o
+// cartão branco se destacar; ficam dentro da trava: o tom de baixo do mais
+// escuro tem luminância 0,755 (mínimo 0,728) e o texto secundário dá 4,75:1
+export const LIGHTER_GRAYS: readonly BackgroundOption[] = [
   {
     id: 'cz-papel',
     name: 'Papel',
@@ -42,11 +36,54 @@ export const STATIC_GRAYS: readonly BackgroundOption[] = [
     dark: linear(180, '#202020', '#191919'),
   },
   {
+    id: 'cz-agrupado',
+    name: 'Agrupado',
+    light: linear(180, '#F7F7FA', '#F2F2F7'),
+    dark: linear(180, '#1C1C1E', '#000000'),
+  },
+]
+export const DARKER_GRAYS: readonly BackgroundOption[] = [
+  {
+    id: 'cz-claro',
+    name: 'Cinza claro',
+    light: linear(180, '#F1F1F3', '#EAEAED'),
+    dark: linear(180, '#1A1A1C', '#101012'),
+  },
+  {
+    id: 'cz-medio',
+    name: 'Cinza médio',
+    light: linear(180, '#EBEBED', '#E1E1E4'),
+    dark: linear(180, '#18181A', '#0E0E10'),
+  },
+  {
+    id: 'cz-frio',
+    name: 'Cinza frio',
+    light: linear(180, '#E8EBF0', '#DDE2E9'),
+    dark: linear(180, '#141920', '#0B0F14'),
+  },
+]
+// Saíram da lista por serem muito parecidos com o Papel e o Agrupado. A
+// empresa que já tinha um deles continua com ele, e ele aparece na lista dela
+export const RETIRED_GRAYS: readonly BackgroundOption[] = [
+  {
+    id: 'cz-neutro',
+    name: 'Neutro',
+    light: linear(180, '#FBFBFA', '#F3F3F2'),
+    dark: linear(180, '#111111', '#0A0A0A'),
+  },
+  {
     id: 'cz-ardosia',
     name: 'Ardósia',
     light: linear(180, '#F9FAFB', '#F1F4F8'),
     dark: linear(180, '#161B22', '#0D1117'),
   },
+]
+
+/** Todos os cinzas fixos que o sistema reconhece (oferecidos ou não). */
+export const STATIC_GRAYS: readonly BackgroundOption[] = [
+  ...LIGHTER_GRAYS,
+  ...DARKER_GRAYS,
+  ...RETIRED_GRAYS,
 ]
 
 export const BRAND_GRAY_ID = 'cz-marca'

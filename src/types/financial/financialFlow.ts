@@ -32,6 +32,8 @@ export type InstallmentType = {
 export type TransactionListType = {
   id: string
   type: 'receivable' | 'payable'
+  // 'ADVANCE' no vale da folha: a baixa dele corrige o vale, sem diferença
+  financialType?: string | null
   totalValue: number
   totalPaid: number
   description: string

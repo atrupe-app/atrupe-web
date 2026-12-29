@@ -98,6 +98,8 @@ type CompanyInfo = {
   cnpj?: string
   logo?: string
   logoUrl?: string
+  /** Cabeçalho personalizado (23/12/2026): a imagem no lugar da faixa */
+  headerImageUrl?: string | null
   email?: string
   phone?: string
   mobile?: string
@@ -118,6 +120,24 @@ function hasPrintableValue(value?: string | number | null) {
 }
 
 export function PdfHeader({ company, accent }: Props) {
+  // Com o cabeçalho personalizado, a imagem da empresa ocupa a faixa inteira
+  // (a largura da folha; a altura sai da proporção, de 20 a 30 mm). A faixa
+  // da cor da marca continua embaixo, como na automática
+  if (company?.headerImageUrl) {
+    return (
+      <View
+        style={
+          accent ? { borderBottomWidth: 4, borderBottomColor: accent } : {}
+        }
+      >
+        <PDFImage
+          src={getPdfImageSrc(company.headerImageUrl)}
+          style={{ width: '100%' }}
+        />
+      </View>
+    )
+  }
+
   return (
     <View
       style={
