@@ -12,7 +12,7 @@ import { uploadFiles } from '@/actions/uploadFiles'
 import { ImageLightbox } from '@/components/common/ImageLightbox'
 import { Button } from '@/components/ui/button'
 import { useImageCompression } from '@/hooks/use-image-compression'
-import { getErrorMessage } from '@/lib/handle-error'
+import { errorReason } from '@/lib/error-reason'
 
 export type StageImage = { blockId: string; url: string; name?: string }
 
@@ -55,7 +55,12 @@ export function StageImagesField({
         added.push({ blockId, url, name: file.name.replace(/\.[^.]+$/, '') })
       }
     } catch (error) {
-      toast.error(getErrorMessage(error))
+      toast.error(
+        errorReason(
+          error,
+          'Não foi possível enviar o arquivo agora. Tente de novo.',
+        ),
+      )
     } finally {
       setSending(false)
       if (added.length) onChange([...images, ...added])

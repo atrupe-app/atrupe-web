@@ -538,7 +538,28 @@ export const deleteWithBody = async ({
   }
 }
 
-export const uploadFile = async (route: string, data: FormData) => {
+/**
+ * O envio de arquivo com o motivo da falha: lançado, o erro chegava à tela
+ * sem o texto, ou em inglês (29/12/2026).
+ */
+export const uploadFileSeguro = async (route: string, data: FormData) => {
+  try {
+    return await uploadFile(route, data)
+  } catch (error: any) {
+    if (error?.digest?.startsWith?.('NEXT_REDIRECT')) throw error
+    const status = error?.response?.status
+    return {
+      __falha:
+        status === 413
+          ? 'O arquivo é maior do que o sistema aceita. Envie um menor.'
+          : status === 401
+            ? 'Sua sessão terminou. Entre de novo e repita o envio.'
+            : 'Não foi possível enviar o arquivo agora. Tente de novo.',
+    } satisfies Falha
+  }
+}
+
+const uploadFile = async (route: string, data: FormData) => {
   const api = await apiInstance()
 
   // Convert file to plain object before appending
@@ -554,13 +575,8 @@ export const uploadFile = async (route: string, data: FormData) => {
     return response.data
   } catch (error: any) {
     if (error?.digest?.startsWith?.('NEXT_REDIRECT')) throw error
-    const caughtError =
-      error.response?.data?.data?.message ||
-      error.response?.data?.message ||
-      error.message ||
-      error
-    console.error('Error:', caughtError)
-    throw caughtError
+    console.error('Error:', error?.response?.data ?? error?.message ?? error)
+    throw error
   }
 }
 
