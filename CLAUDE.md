@@ -33,6 +33,7 @@ O homolog é publicado pelo `dev`. Quem colabora leva o trabalho ao `dev` por PR
    - Veja com `gh run list --branch dev --limit 2`.
    - Se o e2e falhar, corrija com outro PR.
    - Mudança que depende do back: o PR do back entra antes.
+   - O endereço do homolog do front muda a cada deploy. Para pegar o do último: `gh api "repos/atrupe-app/atrupe-web/deployments?environment=homolog&per_page=1" --jq '.[0].statuses_url' | xargs gh api --jq '.[0].environment_url'`. A API do homolog é `https://dev.atrupe.com.br`.
 
 ## O que quem colabora não faz
 
@@ -50,3 +51,8 @@ O homolog é publicado pelo `dev`. Quem colabora leva o trabalho ao `dev` por PR
 Copie `.github/claude/settings.colaborador.json` para `.claude/settings.local.json` neste repositório. Esse arquivo recusa os comandos acima antes de rodar.
 
 O GitHub recusa de qualquer forma o que esta conta não pode fazer. O arquivo só evita a tentativa.
+
+Quem colabora pode não ser da área técnica. No fim de cada mudança, diga em poucas palavras o que mudou e mande o endereço do homolog para testar. Avise e mande o link do PR para o dono da conta quando:
+- o PR esperar a aprovação dele (arquivo do `CODEOWNERS`);
+- a mudança pedir uma variável de ambiente ou um segredo novo;
+- for preciso acertar dados no banco do homolog.
