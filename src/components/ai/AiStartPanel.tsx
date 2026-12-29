@@ -293,7 +293,8 @@ export function AiStartPanel({
               </Button>
             </div>
           )}
-          {daily && (
+          {/* Os primeiros passos não vão no e-mail: a chave espera os avisos */}
+          {daily && (!onlySetup || daily.morningEmail) && (
             <div className="mt-2 flex items-center justify-between gap-3 border-t border-gray-100 pt-3">
               <label
                 htmlFor="ai-morning-email"

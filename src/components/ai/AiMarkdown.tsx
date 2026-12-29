@@ -127,10 +127,10 @@ export function AiMarkdown({
       </pre>
     ),
     hr: () => <hr className="my-3 border-gray-200" />,
-    // Só rola de lado: sem travar a vertical, o navegador reservava a barra e
-    // a tabela não chegava à borda
+    // overflow-auto, e não overflow-x-auto: o globals.css reserva o espaço da
+    // barra em toda div, menos nessa classe, e a tabela não chegava à borda
     table: ({ children }) => (
-      <div className="my-2 overflow-x-auto overflow-y-hidden rounded-md border border-gray-200">
+      <div className="my-2 overflow-auto rounded-md border border-gray-200">
         <table className="w-full border-collapse text-left text-xs">
           {children}
         </table>
