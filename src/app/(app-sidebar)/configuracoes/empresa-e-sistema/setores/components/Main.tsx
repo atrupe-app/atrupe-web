@@ -6,12 +6,12 @@ import { useState } from 'react'
 // Components
 import { EditItemDialog } from './Actions/Edit'
 import { ProductionSectorsNotice } from '@/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup'
+import { ActivateSectorDialog, type BaseProduct } from './SectorActivation'
 import {
-  ActivateSectorDialog,
   InactivateSectorDialog,
-  type BaseProduct,
+  type InactivationChoice,
   type InactivationImpact,
-} from './SectorActivation'
+} from './SectorInactivation'
 import { Topbar } from '@/components/common/Topbar'
 import { ActionButton } from '@/components/common/ActionButton'
 import { TableSkeletonRows } from '@/components/common/TableSkeleton'
@@ -122,9 +122,13 @@ export function Main({ searchParams }: Props) {
       const impact = await getItem({
         route: `/sector/${id}/inactivation-impact`,
       })
+      // Com material ou produto no setor, a janela pede o destino de cada
+      // um antes de inativar (29/12/2026)
       if (
         impact.success &&
-        (impact.data?.ownProducts > 0 || impact.data?.passingProducts > 0)
+        (impact.data?.ownProducts > 0 ||
+          impact.data?.passingProducts > 0 ||
+          impact.data?.materials?.length > 0)
       ) {
         setInactivating({ id, name, impact: impact.data })
         return
@@ -150,11 +154,28 @@ export function Main({ searchParams }: Props) {
     setActivating(null)
   }
 
-  const confirmInactivation = async () => {
+  const confirmInactivation = async (choice?: InactivationChoice) => {
     if (!inactivating) return
     setSaving(true)
-    await saveSwitch(inactivating.id, false)
+    if (!choice) {
+      await saveSwitch(inactivating.id, false)
+      setSaving(false)
+      setInactivating(null)
+      return
+    }
+    const res = await createItemNew({
+      route: `/sector/${inactivating.id}/inactivate`,
+      data: choice,
+    })
     setSaving(false)
+    if (!res.success) {
+      // A janela fica aberta: a lista pode ter mudado, e a pessoa não perde
+      // o que já escolheu
+      notifyActionError(res)
+      return
+    }
+    queryClient.invalidateQueries()
+    release(inactivating.id)
     setInactivating(null)
   }
 
@@ -214,6 +235,7 @@ export function Main({ searchParams }: Props) {
       )}
       {inactivating && (
         <InactivateSectorDialog
+          key={inactivating.id}
           sectorName={inactivating.name}
           impact={inactivating.impact}
           saving={saving}

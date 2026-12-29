@@ -27418,5 +27418,89 @@
   "d99f6b9b0e": {
     "es": "No se encontró ningún cargo.",
     "en": "No positions found."
+  },
+  "3c77f4c122": {
+    "es": "Desactivar junto",
+    "en": "Deactivate with it"
+  },
+  "f9e7bd3b08": {
+    "es": "Mover a {name}",
+    "en": "Move to {name}"
+  },
+  "390449c853": {
+    "es": "Elija qué ocurre con cada material y producto de este sector: desactivarlo junto o moverlo a otro sector. Lo que ya se vendió no cambia.",
+    "en": "Choose what happens to each material and product in this department: deactivate it with the department or move it to another one. What has already been sold does not change."
+  },
+  "fb933379d0": {
+    "es": "Materiales de este sector ({valor})",
+    "en": "Materials in this department ({valor})"
+  },
+  "41cdf5c181": {
+    "es": "El material desactivado sale de la composición de los productos y procesos que lo usan. El que cambia de sector sigue en ellos.",
+    "en": "A deactivated material is removed from the build-up of the products and processes that use it. One that moves to another department stays in them."
+  },
+  "b33d848b1f": {
+    "es": "Aplicar a todos",
+    "en": "Apply to all"
+  },
+  "f064394a34": {
+    "es": "Saldrá de la composición:",
+    "en": "Will be removed from the build-up:"
+  },
+  "ecea62196f": {
+    "es": "Usado en la composición:",
+    "en": "Used in the build-up:"
+  },
+  "4d273eb424": {
+    "es": "Elija el destino",
+    "en": "Choose the destination"
+  },
+  "b20d8f890c": {
+    "es": "Productos de este sector ({valor})",
+    "en": "Products in this department ({valor})"
+  },
+  "5d0976bea8": {
+    "es": "El producto desactivado sigue inactivo si el sector vuelve. El que cambia de sector entra en un grupo del sector nuevo.",
+    "en": "A deactivated product stays inactive if the department comes back. One that moves goes into a group of the new department."
+  },
+  "0347a03a2c": {
+    "es": "Grupo: {group}",
+    "en": "Group: {group}"
+  },
+  "ff54774b36": {
+    "es": "Grupo en el sector nuevo",
+    "en": "Group in the new department"
+  },
+  "4e83e12029": {
+    "es": "Elija el grupo",
+    "en": "Choose the group"
+  },
+  "9d35719ad4": {
+    "es": "Crear un grupo nuevo",
+    "en": "Create a new group"
+  },
+  "727755aff6": {
+    "es": "Nombre del grupo nuevo",
+    "en": "Name of the new group"
+  },
+  "da426efa0a": {
+    "es": "Productos de otros sectores que pasan por este ({valor})",
+    "en": "Products from other departments that go through this one ({valor})"
+  },
+  "124a6156ad": {
+    "es": "Siguen activos y solo pierden esta etapa.",
+    "en": "They stay active and only lose this stage."
+  },
+  "c2247ee6bd": {
+    "es": "Grupos de este sector ({valor})",
+    "en": "Groups in this department ({valor})"
+  },
+  "2d0064f61a": {
+    "es": "Quedan inactivos junto con el sector:",
+    "en": "They become inactive along with the department:"
+  },
+  "44f96e87be": {
+    "es": "Ítems sin destino: {pending}",
+    "en": "Items without a destination: {pending}"
   }
 }

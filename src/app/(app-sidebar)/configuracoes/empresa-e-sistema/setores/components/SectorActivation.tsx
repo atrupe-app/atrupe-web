@@ -1,14 +1,11 @@
 'use client'
 
-// Ativar e inativar o setor (Maicol, 27/11/2026).
+// Ativar o setor (Maicol, 27/11/2026). Inativar fica em SectorInactivation.
 //
 // A conta nova nasce com os setores de produção inativos e sem produtos. Na
 // primeira ativação de cada setor aparece a lista dos produtos de fábrica
 // dele, toda marcada: a pessoa desmarca o que não vende, e só o que ficou
 // marcado é criado. Da segunda vez em diante o setor só volta.
-//
-// Inativar o setor inativa os produtos dele e tira a etapa dos produtos de
-// outros setores que passam por ele; a janela avisa quantos são antes.
 
 import { useMemo, useState } from 'react'
 
@@ -29,11 +26,6 @@ export type BaseProduct = {
   name: string
   group: string
   unit: string
-}
-
-export type InactivationImpact = {
-  ownProducts: number
-  passingProducts: number
 }
 
 export function ActivateSectorDialog({
@@ -152,63 +144,6 @@ export function ActivateSectorDialog({
             {selected.length
               ? `Ativar com ${selected.length} produtos`
               : 'Ativar sem produtos'}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
-export function InactivateSectorDialog({
-  sectorName,
-  impact,
-  saving,
-  onCancel,
-  onConfirm,
-}: {
-  sectorName: string
-  impact: InactivationImpact
-  saving: boolean
-  onCancel: () => void
-  onConfirm: () => void
-}) {
-  return (
-    <Dialog open onOpenChange={(open) => !open && !saving && onCancel()}>
-      <DialogContent className="max-w-lg">
-        <DialogHeader>
-          <DialogTitle>Inativar o setor {sectorName}?</DialogTitle>
-          <DialogDescription>
-            O que foi vendido não muda. Daqui para a frente:
-          </DialogDescription>
-        </DialogHeader>
-        <DialogBody>
-          <ul className="list-disc space-y-2 pl-5 text-sm text-gray-700">
-            {impact.ownProducts > 0 && (
-              <li>
-                {impact.ownProducts} produtos deste setor ficam inativos. Se o
-                setor for ativado de novo, eles continuam inativos: reative em
-                Produtos os que quiser.
-              </li>
-            )}
-            {impact.passingProducts > 0 && (
-              <li>
-                {impact.passingProducts} produtos de outros setores passam por
-                este: eles continuam ativos e só perdem esta etapa.
-              </li>
-            )}
-          </ul>
-        </DialogBody>
-        <DialogFooter>
-          <Button
-            type="button"
-            variant="neutralGhost"
-            onClick={onCancel}
-            disabled={saving}
-          >
-            Cancelar
-          </Button>
-          <Button type="button" onClick={onConfirm} disabled={saving}>
-            Inativar setor
           </Button>
         </DialogFooter>
       </DialogContent>
