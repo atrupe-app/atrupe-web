@@ -1,6 +1,6 @@
 {
   "inicio": {
-    "thePriceBecomesTheBuild": "The price becomes the build-up price at the standard size.",
+    "thePriceBecomesTheComposition": "The price becomes the composition price and follows it. For products with variations or more than one charge, it stays fixed at the current value.",
     "thePriceBecomesCostMarkup": "The price becomes cost × markup, as a variable price: it follows the cost and keeps the target profit.",
     "currentPrice": "Current price",
     "marginBefore": "Margin before",
@@ -46,6 +46,7 @@
     "costUpdatedOn": "Cost updated on",
     "priceType": "Price type",
     "priceCharged": "Price charged",
+    "setupNeeded": "Setup needed",
     "theProductPriceIsSet": "The product price is set in the product record",
     "theCostComes2": "The cost comes",
     "andIsnTEditedHere": "and isn't edited here.",
