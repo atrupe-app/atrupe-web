@@ -158,7 +158,7 @@ function ItemComplementsButton({
       disabled={disabled}
       onClick={onClick}
     >
-      Complementos
+      Processos
     </Button>
   )
 }
@@ -814,7 +814,7 @@ export function QuotationItems({ data }: Props) {
                                       {line.kind === 'LOOSE'
                                         ? 'Terceirizado'
                                         : line.product?.isComplement
-                                          ? 'Complemento'
+                                          ? 'Processo'
                                           : line.kind === 'PART'
                                             ? 'Produto'
                                             : line.sector || 'Processo'}

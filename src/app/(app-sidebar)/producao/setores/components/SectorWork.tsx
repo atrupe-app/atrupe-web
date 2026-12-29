@@ -420,7 +420,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
                         </p>
                       </TableCell>
                       {/* O item numa linha só (Maicol, 27/12/2026): a
-                          descrição inteira, os complementos e a medida ficam
+                          descrição inteira, os processos e a medida ficam
                           na janela de detalhes */}
                       <TableCell className="w-full max-w-0">
                         <div className="flex items-center gap-1">
@@ -754,9 +754,7 @@ function WorkDetailDialog({
                 </div>
                 {work.complements?.length ? (
                   <div className="sm:col-span-2">
-                    <dt className="text-xs text-gray">
-                      Complementos deste setor
-                    </dt>
+                    <dt className="text-xs text-gray">Processos deste setor</dt>
                     <dd className="text-gray-900">
                       {work.complements.join(', ')}
                     </dd>

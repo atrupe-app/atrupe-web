@@ -94,7 +94,7 @@ export function ClosedPriceDialog({
     toast.success(
       tiers.length
         ? 'Valor por faixa gravado'
-        : 'O complemento voltou ao preço de antes',
+        : 'O processo voltou ao preço de antes',
     )
     onSaved()
     onOpenChange(false)
