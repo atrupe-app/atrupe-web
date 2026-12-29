@@ -27502,5 +27502,21 @@
   "44f96e87be": {
     "es": "Ítems sin destino: {pending}",
     "en": "Items without a destination: {pending}"
+  },
+  "d95bbb166a": {
+    "es": "La imagen todavía se está enviando.",
+    "en": "The image is still uploading."
+  },
+  "619b81fa90": {
+    "es": "Espere a que aparezca en la pestaña Personalización y guarde.",
+    "en": "Wait for it to appear in the Customization tab, then save."
+  },
+  "e78da474b2": {
+    "es": "CNPJ no válido. Revise los números.",
+    "en": "Invalid CNPJ. Check the numbers."
+  },
+  "da2387c49b": {
+    "es": "{name} no se envió.",
+    "en": "{name} was not uploaded."
   }
 }

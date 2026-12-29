@@ -1,7 +1,7 @@
 'use client'
 
 // React
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 // UI
@@ -101,6 +101,12 @@ export function NewCompany({
   >('')
   const [tab, setTab] = useState<string>('general')
 
+  // Quantas imagens ainda estão indo: salvar antes do fim gravava sem elas
+  const uploadsRef = useRef(0)
+  const handleUploadingChange = (uploading: boolean) => {
+    uploadsRef.current = Math.max(0, uploadsRef.current + (uploading ? 1 : -1))
+  }
+
   const queryClient = useQueryClient()
   const update = useSessionUpdate()
   const router = useRouter()
@@ -155,6 +161,12 @@ export function NewCompany({
   }
 
   const onSubmit = async (data: CompanyFormType) => {
+    if (uploadsRef.current > 0) {
+      toast.error('A imagem ainda está sendo enviada.', {
+        description: 'Espere ela aparecer na aba Personalização e salve.',
+      })
+      return
+    }
     const loadingToast = toast.loading('Aguarde...')
     delete data.fiscal.certificateLastUpload
     const chosenTheme = data.personalization.theme ?? null
@@ -165,11 +177,15 @@ export function NewCompany({
       else delete data.personalization.theme
     }
 
-    const result = editMode
-      ? await updateItemNew({ route: `/company/${companyData?.id}`, data })
-      : await createItemNew({ route: '/company', data })
+    // Sem resposta (internet, sistema atualizando), o aviso de carregando
+    // ficava na tela e nada dizia que não salvou
+    const result = await (
+      editMode
+        ? updateItemNew({ route: `/company/${companyData?.id}`, data })
+        : createItemNew({ route: '/company', data })
+    ).catch(() => null)
 
-    if (!result.success) {
+    if (!result?.success) {
       // O aviso de carregando ficava na tela para sempre.
       toast.dismiss(loadingToast)
       // Cadastrar outra empresa é recurso de plano: o servidor recusa sem ele.
@@ -337,7 +353,10 @@ export function NewCompany({
                     <Step2 />
                   </TabsContent>
                   <TabsContent value="customize">
-                    <Step3 principal={Boolean(companyData?.principal)} />
+                    <Step3
+                      principal={Boolean(companyData?.principal)}
+                      onUploadingChange={handleUploadingChange}
+                    />
                   </TabsContent>
                   <TabsContent value="social">
                     <Step4 />

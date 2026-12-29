@@ -15,7 +15,6 @@ export {
   deleteWithBody,
   putItemNew,
   updateItemNew,
-  uploadFile,
 } from './_cruds-servidor'
 
 // As gravações antigas lançam erro: com `comMotivo`, o erro chega à tela com
@@ -23,6 +22,7 @@ export {
 export const createItem = comMotivo(servidor.createItemSeguro)
 export const updateItem = comMotivo(servidor.updateItemSeguro)
 export const deleteItem = comMotivo(servidor.deleteItemSeguro)
+export const uploadFile = comMotivo(servidor.uploadFileSeguro)
 
 export const getDataOld = pelaRota('cruds.getDataOld', servidor.getDataOld)
 export const getData = pelaRota('cruds.getData', servidor.getData)

@@ -21,9 +21,21 @@ import { cn, maskCnpj } from '@/lib/utils'
 import { BrandColorField } from './BrandColorField'
 import { useAlertDialog } from '@/store/useAlertDialog'
 
+const LOGO_HELP =
+  'PNG com fundo transparente, de preferência deitado\nAté 10 MB: o sistema reduz a imagem sozinho'
+const SYMBOL_HELP =
+  'PNG com fundo transparente, quadrado\nAté 10 MB: o sistema reduz a imagem sozinho'
+
 // `principal`: a cor desta empresa muda o sistema (só a principal) ou só os
 // documentos que ela emite (as outras), conforme src/lib/theme/document.ts
-export function Step3({ principal = true }: { principal?: boolean }) {
+export function Step3({
+  principal = true,
+  onUploadingChange,
+}: {
+  principal?: boolean
+  /** Uma imagem começou (true) ou terminou (false) de ser enviada */
+  onUploadingChange?: (uploading: boolean) => void
+}) {
   const { watch, setValue } = useFormContext<CompanyFormType>()
   const [isLoading, setIsLoading] = useState(false)
   const alertDialog = useAlertDialog()
@@ -123,7 +135,8 @@ export function Step3({ principal = true }: { principal?: boolean }) {
           description="Obrigatório junto com o símbolo. Será aplicado no menu lateral da plataforma, orçamentos e relatórios."
           name="personalization.logoUrl"
           imageUrl={logoUrl ?? undefined}
-          customHelpText="PNG com fundo transparente até 50KB e 150x40px"
+          customHelpText={LOGO_HELP}
+          onUploadingChange={onUploadingChange}
         />
         {/* O menu lateral troca para esta versão no tema escuro; sem ela,
             vale o logotipo normal. Orçamentos e relatórios usam sempre o
@@ -133,7 +146,8 @@ export function Step3({ principal = true }: { principal?: boolean }) {
           description="Versão com letras claras, para o menu lateral no tema escuro. Sem ela, vale o logotipo acima."
           name="personalization.logoDarkUrl"
           imageUrl={logoDarkUrl ?? undefined}
-          customHelpText="PNG com fundo transparente até 50KB e 150x40px"
+          customHelpText={LOGO_HELP}
+          onUploadingChange={onUploadingChange}
           darkPreview
         />
         <LogoUpload
@@ -141,7 +155,8 @@ export function Step3({ principal = true }: { principal?: boolean }) {
           description="Obrigatório junto com o logotipo. Aparece no menu lateral recolhido e na aba do navegador. Utilize apenas o símbolo da sua marca."
           name="personalization.favIconUrl"
           imageUrl={favIconUrl ?? undefined}
-          customHelpText="PNG com fundo transparente até 50KB e 40x40px"
+          customHelpText={SYMBOL_HELP}
+          onUploadingChange={onUploadingChange}
         />
       </div>
       <div className="w-full flex flex-wrap items-center justify-between gap-3 mt-2">
@@ -204,6 +219,7 @@ interface LogoUploadProps {
   customHelpText?: string
   /** Mostra a imagem sobre fundo escuro, como ela vai aparecer */
   darkPreview?: boolean
+  onUploadingChange?: (uploading: boolean) => void
 }
 
 function LogoUpload({
@@ -213,6 +229,7 @@ function LogoUpload({
   imageUrl,
   customHelpText,
   darkPreview,
+  onUploadingChange,
 }: LogoUploadProps) {
   const { control, setValue } = useFormContext<CompanyFormType>()
   // Até a imagem baixar, o aviso de carregando
@@ -229,7 +246,10 @@ function LogoUpload({
           className="w-full h-full"
           maxHeight="!max-h-[200px]"
           customHelpText={customHelpText}
-          maxSize={1024 * 50} // 50kb
+          // Reduz sozinha, como a foto do produto: acima de 50 KB o logotipo
+          // era recusado sem dizer o motivo (29/12/2026)
+          compress="logo"
+          onBusyChange={onUploadingChange}
         />
       )}
       {imageUrl && imageUrl.length > 0 && (
