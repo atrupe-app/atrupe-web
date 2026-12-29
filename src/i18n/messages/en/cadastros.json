@@ -24,7 +24,6 @@
     "errorTryingToTheRecord": "Error trying to {valor} the record",
     "turnInto": "Turn {valor} into {targetLabel}",
     "deactivateRecord": "Deactivate record",
-    "creditLimit": "Credit limit",
     "used": "Used",
     "creditLimitUsed": "Credit limit used: {percent}%",
     "purchasesInTheLast12": "Purchases in the last 12 months",
@@ -84,12 +83,13 @@
     "customerSImported": "{successRows} customer(s) imported",
     "importCustomerSpreadsheet": "Import customer spreadsheet",
     "selectACsvFileTo": "Select a CSV file to import customers in bulk",
+    "fillInAllRequiredFields": "Fill in all required fields",
     "insertAnotherAfterThisOne": "Insert another after this one",
     "individual2": "Individual",
     "company": "Company",
-    "fillInAllRequiredFields": "Fill in all required fields",
     "generalInformation": "General information",
     "contacts2": "Contacts",
+    "creditLimit": "Credit limit",
     "requiredForARegularizedCustomer": "Required for a regularized customer",
     "addAddress": "Add address",
     "youDonTHavePermission8": "You don't have permission to manage credit limits",
@@ -216,5 +216,19 @@
     "theWholeSheet": "The whole sheet",
     "youDoNotHavePermission": "You do not have permission to view papers.",
     "thePrintShopPapersWith": "The print shop papers, with weight, sheet and usable area for the imposition."
+  },
+  "processos": {
+    "giveTheProcessAName": "Give the process a name.",
+    "enterTheSellingPriceOf": "Enter the selling price of the process.",
+    "addAProductGroupBefore": "Add a product group before creating the process. It is under Records › Products, in the Product groups button.",
+    "newProcess": "New process",
+    "noProcessesYet": "No processes yet",
+    "addTheFirstProcessThen": "Add the first process, then choose in each product the processes it offers",
+    "pricedByQuantity": "Priced by quantity",
+    "pricedBySize": "Priced by size",
+    "quantityPricingFor": "Quantity pricing for {name}",
+    "priceBySheetSizeFor": "Price by sheet size for {name}",
+    "youDonTHavePermission": "You don't have permission to view processes.",
+    "whatCanBeAddedTo": "What can be added to an order item: finishing, extra services and expenses charged separately."
   }
 }
