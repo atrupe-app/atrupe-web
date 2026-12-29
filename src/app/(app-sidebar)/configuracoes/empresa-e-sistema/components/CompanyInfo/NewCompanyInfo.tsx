@@ -1,7 +1,7 @@
 'use client'
 
 // React
-import { useLayoutEffect, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 // UI
 import {
@@ -50,7 +50,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { createItemNew, updateItemNew } from '@/actions/_cruds'
 
 // Third-party
-import { useForm } from 'react-hook-form'
+import { useForm, type FieldErrors } from 'react-hook-form'
 import { useSession } from 'next-auth/react'
 
 // Hooks
@@ -73,6 +73,14 @@ export function NewCompany({
     'inactive' | 'active' | ''
   >('')
 
+  const [tab, setTab] = useState('general')
+
+  // Quantas imagens ainda estão indo: salvar antes do fim gravava sem elas
+  const uploadsRef = useRef(0)
+  const handleUploadingChange = (uploading: boolean) => {
+    uploadsRef.current = Math.max(0, uploadsRef.current + (uploading ? 1 : -1))
+  }
+
   const queryClient = useQueryClient()
   const { update } = useSession()
 
@@ -94,19 +102,55 @@ export function NewCompany({
   const handleToggleModal = () => {
     form.reset()
     form.clearErrors()
+    setTab('general')
     onOpenChange(false)
   }
 
+  // O campo que falta pode estar em outra aba: sem isto, o Salvar parecia não
+  // fazer nada (29/12/2026)
+  const onInvalid = (invalid: FieldErrors<CompanyFormType>) => {
+    const tabs = [
+      ['general', 'general', 'Gerais'],
+      ['address', 'address', 'Endereço'],
+      ['fiscal', 'fiscal', 'Nota Fiscal'],
+      ['socialNetworks', 'social', 'Redes sociais'],
+      ['personalization', 'customize', 'Personalização'],
+    ] as const
+    const first = tabs.find(([key]) => invalid[key])
+    if (!first) return
+    setTab(first[1])
+    const reason = Object.values(invalid[first[0]] ?? {})
+      .map((field) => (field as { message?: string } | undefined)?.message)
+      .find(Boolean)
+    toast.error(`Não salvou. Confira a aba ${first[2]}.`, {
+      description: reason,
+    })
+  }
+
   const onSubmit = async (data: CompanyFormType) => {
+    if (uploadsRef.current > 0) {
+      toast.error('A imagem ainda está sendo enviada.', {
+        description: 'Espere ela aparecer na aba Personalização e salve.',
+      })
+      return
+    }
     const loadingToast = toast.loading('Aguarde...')
     delete data.fiscal.certificateLastUpload
 
-    const result = editMode
-      ? await updateItemNew({ route: `/company/${companyData?.id}`, data })
-      : await createItemNew({ route: '/company', data })
+    // Sem resposta (internet, sistema atualizando), o aviso de carregando
+    // ficava na tela e nada dizia que não salvou
+    const result = await (
+      editMode
+        ? updateItemNew({ route: `/company/${companyData?.id}`, data })
+        : createItemNew({ route: '/company', data })
+    ).catch(() => null)
 
-    if (!result.success) {
-      toast.error(result.message)
+    if (!result?.success) {
+      toast.dismiss(loadingToast)
+      toast.error(
+        result?.message || 'O sistema não respondeu e nada foi salvo.',
+        result?.message ? undefined : { description: 'Tente de novo.' },
+      )
       return
     }
 
@@ -214,7 +258,7 @@ export function NewCompany({
             <DialogDescription hidden></DialogDescription>
           </DialogHeader>
           <DialogBody className="max-h-[calc(100vh-200px)]">
-            <Tabs defaultValue="general">
+            <Tabs value={tab} onValueChange={setTab}>
               <TabsList className="grid w-full grid-cols-5 mb-6">
                 <TabsTrigger value="general">
                   <span className={cn(hasGeneralErrors && errorTabStyle)}>
@@ -245,7 +289,7 @@ export function NewCompany({
               <Form {...form}>
                 <form
                   id="company-info"
-                  onSubmit={handleSubmit(onSubmit)}
+                  onSubmit={handleSubmit(onSubmit, onInvalid)}
                   autoComplete="off"
                   noValidate
                 >
@@ -256,7 +300,7 @@ export function NewCompany({
                     <Step2 />
                   </TabsContent>
                   <TabsContent value="customize">
-                    <Step3 />
+                    <Step3 onUploadingChange={handleUploadingChange} />
                   </TabsContent>
                   <TabsContent value="social">
                     <Step4 />

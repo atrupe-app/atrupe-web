@@ -1,14 +1,23 @@
 // lib/schema.ts
 import { z } from 'zod'
+import { isValidCnpj } from '@/lib/utils'
 
 export const companySchema = z.object({
   general: z.object({
     legalName: z.string().min(1, 'Nome fantasia é obrigatório'),
     name: z.string(),
-    cnpj: z.string(),
+    // O servidor recusa CNPJ inválido: o aviso sai no campo, antes de enviar
+    cnpj: z.string().refine((value) => !value.trim() || isValidCnpj(value), {
+      message: 'CNPJ inválido. Confira os números.',
+    }),
     stateRegistration: z.string().optional(),
     municipalRegistration: z.string().optional(),
-    email: z.string().email('Email inválido').optional().or(z.literal('')),
+    email: z
+      .string()
+      .trim()
+      .email('E-mail inválido')
+      .optional()
+      .or(z.literal('')),
     siteUrl: z.string().optional(),
     phone: z.string().min(1, 'Telefone é obrigatório'),
     mobile: z.string().optional(),

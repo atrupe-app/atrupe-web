@@ -9,6 +9,10 @@ import {
 } from '@/components/ui/form'
 import { FileUploader } from '@/components/ui/file-uploader'
 import { useUploadFile } from '@/hooks/use-upload-file'
+import {
+  useImageCompression,
+  type ImageSize,
+} from '@/hooks/use-image-compression'
 
 // Lib Imports
 import { cn } from '@/lib/utils'
@@ -27,6 +31,17 @@ interface Props<T extends FieldValues> {
   maxHeight?: string
   customHelpText?: string
   maxSize?: number
+  /** Reduz a imagem antes de enviar (aceita até 10 MB); sem isso, vale o maxSize */
+  compress?: ImageSize
+  /** Avisa quando o envio começa e termina, para a tela segurar o salvar */
+  onBusyChange?: (busy: boolean) => void
+}
+
+/** O que a foto aceita: PDF e SVG não abrem como imagem no sistema. */
+const ACCEPTED_IMAGES = {
+  'image/png': [],
+  'image/jpeg': [],
+  'image/webp': [],
 }
 
 export function ProductImageUpload<T extends FieldValues>({
@@ -36,6 +51,8 @@ export function ProductImageUpload<T extends FieldValues>({
   maxHeight,
   customHelpText,
   maxSize = 1024 * 50, // 50KB
+  compress,
+  onBusyChange,
 }: Props<T>) {
   const {
     handleUpload,
@@ -44,6 +61,7 @@ export function ProductImageUpload<T extends FieldValues>({
     setUploadedFiles,
     uploadedFiles,
   } = useUploadFile()
+  const { compressImage, isCompressing, error } = useImageCompression()
   const { _formValues } = control
 
   useEffect(() => {
@@ -73,16 +91,39 @@ export function ProductImageUpload<T extends FieldValues>({
                 <FileUploader
                   multiple={false}
                   maxFileCount={1}
-                  maxSize={maxSize}
+                  accept={ACCEPTED_IMAGES}
+                  // Com a redução, quem recusa acima de 10 MB é o compressImage
+                  maxSize={compress ? Infinity : maxSize}
                   onUpload={async (files: File[]) => {
-                    const res = await handleUpload(files)
-                    if (res) field.onChange(res)
+                    onBusyChange?.(true)
+                    try {
+                      let toSend = files
+                      if (compress) {
+                        try {
+                          toSend = await Promise.all(
+                            files.map((file) => compressImage(file, compress)),
+                          )
+                        } catch {
+                          // O motivo aparece abaixo da caixa
+                          return
+                        }
+                      }
+                      const res = await handleUpload(toSend)
+                      if (res) field.onChange(res)
+                    } finally {
+                      onBusyChange?.(false)
+                    }
                   }}
                   customHelpText={customHelpText}
-                  disabled={isUploading}
+                  disabled={isUploading || isCompressing}
                   className={cn(className)}
                 />
               </FormControl>
+              {error && (
+                <p className="text-sm text-error-600" role="alert">
+                  {error}
+                </p>
+              )}
               <FormMessage />
             </FormItem>
           )}

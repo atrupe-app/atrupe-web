@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { getErrorMessage } from '@/lib/handle-error'
 import { uploadFiles } from '@/actions/uploadFiles'
 // import { createItem } from '@/actions/_cruds'
 
@@ -17,7 +16,8 @@ export function useUploadFile() {
       // setUploadedFiles((prev) => (prev ? [...prev, ...res] : res))
       return res
     } catch (err) {
-      toast.error(getErrorMessage(err))
+      console.error('Erro ao enviar o arquivo:', err)
+      toast.error('Não foi possível enviar o arquivo agora. Tente de novo.')
     } finally {
       setProgresses({})
       setIsUploading(false)

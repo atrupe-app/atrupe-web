@@ -129,6 +129,21 @@ const IconTrashGreen = () => (
   </svg>
 )
 
+/** Por que o arquivo foi recusado, com o que serve no lugar. */
+function rejectionReason(
+  { file, errors }: FileRejection,
+  maxSize: number,
+): string {
+  const codes = errors.map((error) => error.code as string)
+  if (codes.includes('file-invalid-type')) {
+    return 'Este tipo de arquivo não é aceito aqui.'
+  }
+  if (codes.includes('file-too-large')) {
+    return `O arquivo tem ${formatBytes(file.size)} e o máximo é ${formatBytes(maxSize)}.`
+  }
+  return 'Não foi possível ler este arquivo.'
+}
+
 export function FileUploader(props: FileUploaderProps) {
   const {
     onUpload,
@@ -183,16 +198,27 @@ export function FileUploader(props: FileUploaderProps) {
       }
 
       if (rejectedFiles.length > 0) {
-        rejectedFiles.forEach(({ file }) => {
-          toast.error(`Falha ao enviar ${file.name}. Verifique os requisitos.`)
+        rejectedFiles.forEach((rejection) => {
+          toast.error(`${rejection.file.name} não foi enviado.`, {
+            description: rejectionReason(rejection, maxSize),
+          })
         })
       }
 
       if (acceptedFiles.length > 0 && acceptedFiles.length <= maxFileCount) {
-        onUpload(acceptedFiles)
+        // Terminado o envio, o arquivo sai da lista e a caixa volta. Antes, o
+        // arquivo recusado ficava ali parado, sem como tirar nem tentar outro
+        Promise.resolve(onUpload(acceptedFiles))
+          .catch(() => {})
+          .finally(() => {
+            if (controlledFiles) return
+            setInternalFiles((prev) =>
+              prev.filter((state) => !acceptedFiles.includes(state.file)),
+            )
+          })
       }
     },
-    [files.length, maxFileCount, multiple, onUpload, controlledFiles],
+    [files.length, maxFileCount, multiple, onUpload, controlledFiles, maxSize],
   )
 
   useEffect(() => {

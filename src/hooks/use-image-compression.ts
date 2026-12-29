@@ -1,7 +1,7 @@
 import imageCompression from 'browser-image-compression'
 import { useState, useCallback } from 'react'
 
-export type ImageSize = 'small' | 'large'
+export type ImageSize = 'small' | 'large' | 'logo'
 
 const COMPRESSION_CONFIG = {
   small: {
@@ -15,6 +15,13 @@ const COMPRESSION_CONFIG = {
     maxWidthOrHeight: 1200,
     useWebWorker: true,
     initialQuality: 0.8,
+  },
+  // O logotipo e o símbolo da empresa: PNG guarda o fundo transparente
+  logo: {
+    maxSizeMB: 0.1, // ~100KB
+    maxWidthOrHeight: 600,
+    useWebWorker: true,
+    initialQuality: 0.9,
   },
 } as const
 
@@ -48,7 +55,10 @@ export function useImageCompression() {
         // PDFs (react-pdf) só suportam PNG e JPG: converter outros formatos
         // (ex: WebP) na compressão. PNG é mantido para preservar transparência.
         const outputType =
-          file.type === 'image/png' ? 'image/png' : 'image/jpeg'
+          file.type === 'image/png' ||
+          (size === 'logo' && file.type !== 'image/jpeg')
+            ? 'image/png'
+            : 'image/jpeg'
 
         const compressedFile = await imageCompression(file, {
           ...COMPRESSION_CONFIG[size],
@@ -64,8 +74,9 @@ export function useImageCompression() {
           type: compressedFile.type,
         })
       } catch (err) {
+        console.error('Erro ao reduzir a imagem:', err)
         const errorMsg =
-          err instanceof Error ? err.message : 'Erro ao comprimir imagem'
+          'Não foi possível ler esta imagem. Salve em PNG ou JPG e envie de novo.'
         setError(errorMsg)
         throw err
       } finally {
