@@ -123,12 +123,20 @@ export function DataResets({ companyId }: { companyId: string }) {
                       ) : null}
                       {item.options.keepClientsAndProducts ? (
                         <Badge variant="neutralLight" className="text-xs">
-                          Clientes e produtos mantidos
+                          {item.options.keepSuppliers
+                            ? 'Clientes, produtos e fornecedores mantidos'
+                            : 'Clientes e produtos mantidos'}
+                        </Badge>
+                      ) : null}
+                      {item.options.restartNumbering ? (
+                        <Badge variant="neutralLight" className="text-xs">
+                          Numeração recomeçada
                         </Badge>
                       ) : null}
                       {!item.options.includeFiscalDocuments &&
                       !item.options.restoreDefaults &&
-                      !item.options.keepClientsAndProducts
+                      !item.options.keepClientsAndProducts &&
+                      !item.options.restartNumbering
                         ? '-'
                         : null}
                     </div>

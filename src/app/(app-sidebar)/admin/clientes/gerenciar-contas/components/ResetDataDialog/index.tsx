@@ -59,6 +59,8 @@ const DEFAULT_OPTIONS: ResetOptions = {
   includeFiscalDocuments: false,
   restoreDefaults: false,
   keepClientsAndProducts: false,
+  keepSuppliers: false,
+  restartNumbering: false,
 }
 
 // A mesma comparação do backend: sem diferença de maiúsculas e espaços.
@@ -72,7 +74,7 @@ const plural = (count: number, singular: string, pluralForm: string) =>
  * "Zerar dados da conta": apaga documentos, cadastros e lançamentos e mantém
  * a conta — usuários e permissões, assinatura e cobrança, certificado e
  * configuração fiscal. Para o cliente que quer recomeçar sem contratar de novo.
- * Clientes e produtos podem ficar também, se ele pedir.
+ * Clientes, produtos e fornecedores podem ficar também, se ele pedir.
  */
 export function ResetDataDialog({ open, setOpen, rowData }: Props) {
   const [options, setOptions] = useState<ResetOptions>(DEFAULT_OPTIONS)
@@ -184,12 +186,38 @@ export function ResetDataDialog({ open, setOpen, rowData }: Props) {
                     setOptions((o) => ({
                       ...o,
                       keepClientsAndProducts: checked,
+                      keepSuppliers: checked && o.keepSuppliers,
                       restoreDefaults: checked ? false : o.restoreDefaults,
                     }))
                   }
                   title="Manter clientes e produtos"
-                  description="Ficam os clientes, com contatos e endereços, e os produtos, com os materiais, os processos e o patrimônio que eles usam. Os fornecedores e os saldos de estoque saem."
+                  description="Ficam os clientes, com contatos e endereços, e os produtos, com os materiais, os processos e o patrimônio que eles usam. Os saldos de estoque saem."
                 />
+                {options.keepClientsAndProducts ? (
+                  <div className="pl-6">
+                    <Option
+                      id="reset-keep-suppliers"
+                      checked={options.keepSuppliers}
+                      onChange={(checked) =>
+                        setOptions((o) => ({ ...o, keepSuppliers: checked }))
+                      }
+                      title="Manter também os fornecedores"
+                      description="Com contatos, endereços e condições de pagamento. Sem isso, eles saem."
+                    />
+                  </div>
+                ) : null}
+                {/* No padrão de conta nova as séries já nascem do zero */}
+                {options.restoreDefaults ? null : (
+                  <Option
+                    id="reset-numbering"
+                    checked={options.restartNumbering}
+                    onChange={(checked) =>
+                      setOptions((o) => ({ ...o, restartNumbering: checked }))
+                    }
+                    title="Recomeçar a numeração dos orçamentos"
+                    description="O próximo orçamento sai com o número 1, em todas as séries, e a O.S. acompanha. Sem isso, a numeração segue de onde parou. A das notas fiscais não muda."
+                  />
+                )}
                 {fiscal && fiscal.total > 0 ? (
                   <Option
                     id="reset-fiscal"
@@ -214,6 +242,8 @@ export function ResetDataDialog({ open, setOpen, rowData }: Props) {
                       keepClientsAndProducts: checked
                         ? false
                         : o.keepClientsAndProducts,
+                      keepSuppliers: checked ? false : o.keepSuppliers,
+                      restartNumbering: checked ? false : o.restartNumbering,
                     }))
                   }
                   title="Voltar às configurações de conta nova"
