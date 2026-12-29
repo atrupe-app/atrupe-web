@@ -677,6 +677,13 @@ function AssemblyEditorBody({
     ]) {
       queryClient.invalidateQueries({ queryKey: [key, productId] })
     }
+    // O orçamento relê o produto (o preço e se ele acompanha a composição) na
+    // próxima vez; sem reler agora, para o cadastro aberto não perder o que
+    // está sendo digitado
+    queryClient.invalidateQueries({
+      queryKey: ['product', productId],
+      refetchType: 'none',
+    })
     return queryClient.invalidateQueries({ queryKey: ['assembly', productId] })
   }
 
@@ -836,8 +843,16 @@ function AssemblyEditorBody({
     run(
       // O servidor calcula o sugerido na medida padrão (DC-14)
       adoptSuggestedPrice({ productId }),
-      'Valor de venda atualizado para o sugerido',
+      canFollowPrice
+        ? 'O valor de venda passa a acompanhar a composição'
+        : 'Valor de venda atualizado para o sugerido',
     )
+  const canFollowPrice = !inVariation && !!assembly.canFollowComposition
+  const followsPrice = canFollowPrice && !!assembly.priceFromComposition
+  // O sugerido já em uso: nada a fazer no botão
+  const suggestedInUse =
+    followsPrice ||
+    (!canFollowPrice && assembly.unitPrice === assembly.suggestedUnitPrice)
 
   // Com mais de uma cobrança (Adesivo por m² e Instalação por hora), cada
   // etapa diz qual delas a paga, e o custo e o sugerido são de cada linha.
@@ -2330,6 +2345,9 @@ function AssemblyEditorBody({
                               event.target.value === ''
                                 ? null
                                 : Math.round(Number(event.target.value) * 100)
+                            // Só passar pelo campo não informa preço: o que
+                            // acompanha a composição continuaria tabelado
+                            if (value === assembly.unitPrice) return
                             run(
                               updateAssembly({
                                 productId,
@@ -2353,8 +2371,13 @@ function AssemblyEditorBody({
                                   {unitSymbol[assembly.unitKind]}
                                 </strong>
                               </span>
-                              {assembly.unitPrice ===
-                              assembly.suggestedUnitPrice ? (
+                              {followsPrice ? (
+                                <span className="text-gray">
+                                  {suggestedPays
+                                    ? 'O valor de venda acompanha a composição. Para fixar, digite um preço.'
+                                    : 'O valor de venda volta a acompanhar a composição quando o sugerido passar do custo.'}
+                                </span>
+                              ) : suggestedInUse ? (
                                 <span className="text-gray">
                                   Já é o valor de venda.
                                 </span>
@@ -2628,10 +2651,7 @@ function AssemblyEditorBody({
                           <Button
                             type="button"
                             variant="neutralOutline"
-                            disabled={
-                              !suggestedPays ||
-                              assembly.unitPrice === assembly.suggestedUnitPrice
-                            }
+                            disabled={!suggestedPays || suggestedInUse}
                             onClick={adoptSuggested}
                           >
                             Usar preço sugerido

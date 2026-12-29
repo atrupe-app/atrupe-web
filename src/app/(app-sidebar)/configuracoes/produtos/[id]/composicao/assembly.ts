@@ -352,6 +352,11 @@ export type ProductAssembly = {
   unitKind: UnitKind
   // Preço de venda por unidade comercial, como no START
   unitPrice: number | null
+  // O preço acompanha a composição (DC-14): ligado por "Usar preço
+  // sugerido", desligado quando a pessoa informa um preço
+  priceFromComposition?: boolean
+  // Só o produto padrão de uma cobrança e sem variação pode acompanhar
+  canFollowComposition?: boolean
   // Padrão de medidas: no m², largura × altura; nas outras unidades, a
   // quantidade nelas (3 m, 2 kg). Largura e altura também alimentam a
   // composição, mesmo quando o produto é vendido por unidade
@@ -703,6 +708,9 @@ export type SaleForm = {
 
 export type SaleCompositionReport = {
   name: string
+  // O preço do item pela composição (DC-14), em centavos; `unitCost` é por
+  // unidade bruta. Nulo: vale o preço do cadastro
+  price?: { total: number; unitCost: number } | null
   // O texto que a proposta resumida mostra (IP-12, IP-24)
   technicalDescription: string
   measure: AssemblyMeasure

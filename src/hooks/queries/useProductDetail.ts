@@ -31,6 +31,8 @@ export interface IProduct {
   // Quantidade mínima na unidade comercial (0,5 m², 3 un): abaixo dela o
   // item é cobrado pelo mínimo
   minQuantity?: number | null
+  // O preço acompanha a composição (DC-14); falso, é o do cadastro
+  priceFromComposition?: boolean
   // Produto terceirizado (T-5) e os fornecedores dele: o item do orçamento
   // escolhe de qual compra (12/11/2026)
   isOutsourced?: boolean
