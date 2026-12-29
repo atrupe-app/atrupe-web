@@ -190,6 +190,8 @@ type ApiAssembly = {
   code: string
   unitKind: UnitKind
   unitPrice: number | null
+  priceFromComposition?: boolean
+  canFollowComposition?: boolean
   unitAmount: number
   technicalDescription: string
   allowEditValues: boolean
@@ -372,6 +374,8 @@ const toAssembly = (hostId: string, api: ApiAssembly): ComputedAssembly => ({
   dimension: api.dimension,
   unitKind: api.unitKind,
   unitPrice: api.unitPrice,
+  priceFromComposition: !!api.priceFromComposition,
+  canFollowComposition: !!api.canFollowComposition,
   measure: measureOf(api.measure),
   unitAmount: api.unitAmount,
   allowEditValues: api.allowEditValues,
@@ -627,6 +631,10 @@ export const updateAssembly = async ({
     'technicalDescription',
   ] as const) {
     if (values[key] !== undefined) product[key] = values[key]
+  }
+  // O preço informado é tabelado: deixa de acompanhar a composição (DC-14)
+  if (!host.variationId && values.unitPrice !== undefined) {
+    product.priceFromComposition = false
   }
   const touchesItem =
     (!host.variationId && values.unitPrice !== undefined) ||

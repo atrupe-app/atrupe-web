@@ -28670,5 +28670,25 @@
   "9622369f2e": {
     "es": "Falta configurar",
     "en": "Setup needed"
+  },
+  "0ad0db2858": {
+    "es": "Aparece en el menú lateral contraído y en la pestaña del navegador. Utilice solo el símbolo de su marca.",
+    "en": "Shown in the collapsed side menu and in the browser tab. Use only your brand's symbol."
+  },
+  "6bc987c373": {
+    "es": "El valor de venta sigue la composición. Para fijarlo, escriba un precio.",
+    "en": "The selling price follows the composition. To fix it, enter a price."
+  },
+  "db245fdcce": {
+    "es": "El valor de venta vuelve a seguir la composición cuando el precio sugerido supere el costo.",
+    "en": "The selling price follows the composition again once the suggested price exceeds the cost."
+  },
+  "fb78155684": {
+    "es": "El precio pasa a ser el de la composición y la sigue. En el producto con variación o con más de un cobro, queda fijo en el valor actual.",
+    "en": "The price becomes the composition price and follows it. For products with variations or more than one charge, it stays fixed at the current value."
+  },
+  "a55fab3bd2": {
+    "es": "Precio calculado por la composición para esta medida.",
+    "en": "Price calculated from the composition for this size."
   }
 }
