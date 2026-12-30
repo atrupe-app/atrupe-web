@@ -16,13 +16,14 @@ import {
   lerVale,
   provedoresAtivos,
 } from '@/lib/provedores-de-entrada'
+import { buscarNumeroDoSuporte } from '@/lib/suporte-whatsapp.server'
 
 export const metadata: Metadata = {
   title: 'Login',
   description: 'Entre em sua conta',
 }
 
-export default function LoginPage({
+export default async function LoginPage({
   searchParams,
 }: {
   searchParams?: { error?: string }
@@ -36,6 +37,8 @@ export default function LoginPage({
     redirect('/cadastro/inicio')
   }
 
+  const numeroDoSuporte = await buscarNumeroDoSuporte()
+
   return (
     <>
       {/* No desenho de 11/12/2026, o cartão tem só o logo e o formulário */}
@@ -47,6 +50,7 @@ export default function LoginPage({
           emailSemConta={
             lerVale(cookies().get(COOKIE_DO_VALE)?.value)?.email ?? null
           }
+          numeroDoSuporte={numeroDoSuporte}
         />
       </CardContent>
     </>
