@@ -1112,7 +1112,20 @@ export function ProcessEditor({
                   </PermissionGate>
                 </section>
               </div>
-              <Table className="min-w-[860px]">
+              {/* Sem recurso, o aviso ocupa o lugar da tabela: dentro dela ele
+                  herdava a largura das colunas e saía cortado (30/12/2026) */}
+              {block.lines.length === 0 && (
+                <p className="rounded-md bg-gray-50 px-4 py-6 text-center text-sm text-gray">
+                  Este processo ainda não tem recursos. Acrescente acima a
+                  máquina, o material e a mão de obra que ele usa.
+                </p>
+              )}
+              <Table
+                className={cn(
+                  'min-w-[860px]',
+                  block.lines.length === 0 && 'hidden',
+                )}
+              >
                 <TableHeader>
                   <TableRow className="bg-gray-50">
                     <TableHead className="w-[18%]">Recurso</TableHead>
@@ -1340,19 +1353,6 @@ export function ProcessEditor({
                       </TableRow>
                     )
                   })}
-                  {block.lines.length === 0 && (
-                    <TableRow>
-                      <TableCell
-                        colSpan={8}
-                        className="py-6 text-center text-sm text-gray"
-                      >
-                        Este processo ainda não tem recursos. Acrescente abaixo
-                        a máquina, o material e a mão de obra que o setor de{' '}
-                        {block.sector.toLowerCase()} usa, cada um com o seu tipo
-                        de cálculo.
-                      </TableCell>
-                    </TableRow>
-                  )}
                 </TableBody>
               </Table>
               {/* Fórmulas do processo (IP-2, 05/10/2026): recurso avançado,
