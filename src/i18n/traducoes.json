@@ -28686,5 +28686,33 @@
   "4c65040ec7": {
     "es": "Añadir archivos",
     "en": "Add files"
+  },
+  "58710b6db7": {
+    "es": "Orden de los sectores",
+    "en": "Department order"
+  },
+  "871024b943": {
+    "es": "Use las flechas al final de cada línea para poner los sectores en el orden en que el trabajo pasa por la empresa.",
+    "en": "Use the arrows at the end of each row to put the departments in the order the work goes through the company."
+  },
+  "453c988c71": {
+    "es": "Ese orden aparece en las listas de sectores, en la producción y en la cotización. En la cotización, Creación va siempre primero e Instalación al final.",
+    "en": "This order shows in department lists, in production and in the quote. In the quote, Creation always comes first and Installation last."
+  },
+  "45aa49320a": {
+    "es": "La preparación cuenta una vez por pedido.",
+    "en": "Setup counts once per order."
+  },
+  "3cb6342640": {
+    "es": "Monte aquí lo que este proceso usa para hacerse: la máquina, el material y la mano de obra. Añada cada uno e informe el consumo.",
+    "en": "Build here what this process uses to be done: the machine, the material and the labor. Add each one and enter the consumption."
+  },
+  "8d29c60871": {
+    "es": "Lo que monte vale para todos los productos que usan este proceso.",
+    "en": "What you build applies to every product that uses this process."
+  },
+  "3edb06d577": {
+    "es": "Ejemplos: la doble cara va después del adhesivo, del PVC y del ACM; después de la impresión van el refilado y la laminación.",
+    "en": "Examples: double-sided comes after vinyl, PVC and ACM; after printing come trimming and lamination."
   }
 }

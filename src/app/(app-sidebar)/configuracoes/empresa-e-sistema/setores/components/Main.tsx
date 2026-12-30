@@ -4,6 +4,7 @@
 import { useState } from 'react'
 
 // Components
+import { InfoHint } from '@/components/common/InfoHint'
 import { EditItemDialog } from './Actions/Edit'
 import { ProductionSectorsNotice } from '@/app/(app-sidebar)/dashboard/components/ProductionSectorsSetup'
 import { ActivateSectorDialog, type BaseProduct } from './SectorActivation'
@@ -300,7 +301,24 @@ export function Main({ searchParams }: Props) {
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-gray-50">
-                      <TableHead>Setor</TableHead>
+                      <TableHead>
+                        <span className="inline-flex items-center gap-1.5">
+                          Setor
+                          {/* Para que serve a ordem (Maicol, 30/12/2026) */}
+                          <InfoHint title="Ordem dos setores">
+                            <p>
+                              Use as setas no fim de cada linha para pôr os
+                              setores na ordem em que o trabalho passa pela
+                              empresa.
+                            </p>
+                            <p>
+                              Essa ordem aparece nas listas de setores, na
+                              produção e no orçamento. No orçamento, a Criação
+                              vem sempre primeiro e a Instalação por último.
+                            </p>
+                          </InfoHint>
+                        </span>
+                      </TableHead>
                       <TableHead className="flex justify-end items-center gap-4 pr-20">
                         Ativo
                       </TableHead>
