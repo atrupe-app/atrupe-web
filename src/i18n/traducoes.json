@@ -29162,5 +29162,41 @@
   "506a4f241b": {
     "es": "El valor vuelve a la cuenta de origen y sale de la cuenta de destino, en la caja de hoy. La transferencia y la reversión siguen en la lista, con quién la hizo y el motivo.",
     "en": "The amount goes back to the source account and leaves the destination account, in today's cash register. The transfer and the reversal stay on the list, with who did it and the reason."
+  },
+  "6af252af49": {
+    "es": "{name} · Movimientos",
+    "en": "{name} · Entries"
+  },
+  "490adb1c3b": {
+    "es": "{valor} · lo que entró y lo que salió de la cuenta en el período",
+    "en": "{valor} · what came in and what went out of the account in the period"
+  },
+  "8203fb4a58": {
+    "es": "Elija la fecha inicial y la final del período.",
+    "en": "Choose the start and end dates of the period."
+  },
+  "e5ee1afcd3": {
+    "es": "Movimientos del período",
+    "en": "Entries in the period"
+  },
+  "e6a8437ea6": {
+    "es": "del más nuevo al más antiguo",
+    "en": "newest to oldest"
+  },
+  "bc501a4cbd": {
+    "es": "El período tiene más movimientos que los mostrados. Elija un período más corto para ver los más antiguos.",
+    "en": "The period has more entries than the ones shown. Choose a shorter period to see the older ones."
+  },
+  "a81e8f31db": {
+    "es": "Movimientos",
+    "en": "Entries"
+  },
+  "2f00470a94": {
+    "es": "· {method}",
+    "en": "· {method}"
+  },
+  "e5ef68de39": {
+    "es": "El saldo de {name} es {balance}. Con esta transferencia la cuenta queda con saldo negativo. Puede transferir de todos modos.",
+    "en": "The balance of {name} is {balance}. With this transfer the account will have a negative balance. You can transfer anyway."
   }
 }

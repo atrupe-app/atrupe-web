@@ -48,7 +48,9 @@ const hora = (iso?: string) =>
       })
     : ''
 
-function Section({
+// Usada também pela janela Lançamentos da conta (30/12/2026): a mesma lista,
+// o mesmo desenho
+export function MovementSection({
   title,
   hint,
   items,
@@ -82,7 +84,10 @@ function Section({
               <span className="min-w-0">
                 <span className="block text-gray-800">{item.description}</span>
                 <span className="block text-xs text-gray">
-                  {movementKindLabel[item.kind]} · {item.method}
+                  {movementKindLabel[item.kind]}
+                  {/* Sem forma de pagamento (a transferência, o estorno), o
+                      ponto sobrava sozinho (30/12/2026) */}
+                  {item.method ? ` · ${item.method}` : ''}
                   {showDate ? ` · de ${brDate(item.operationDate)}` : ''}
                   {item.category ? ` · ${item.category}` : ''}
                   {item.reason ? ` · ${item.reason}` : ''} · {item.responsible}
@@ -309,23 +314,23 @@ export function CashDayDetail({
             </div>
           )}
 
-          <Section
+          <MovementSection
             title="Entradas compensadas"
             items={current.filter((item) => item.amount > 0)}
             onReverse={onReverse}
           />
-          <Section
+          <MovementSection
             title="Saídas compensadas"
             items={current.filter((item) => item.amount < 0)}
             onReverse={onReverse}
           />
-          <Section
+          <MovementSection
             title="Previstas"
             hint="provisionadas ou aguardando aprovação: não entram no saldo"
             items={day.movements.filter((item) => !item.settled)}
             onApprove={day.status === 'OPEN' ? onApprove : undefined}
           />
-          <Section
+          <MovementSection
             title="Retroativos"
             hint="lançados depois, com data de um dia já fechado"
             items={settled.filter((item) => item.retroactive)}

@@ -212,3 +212,18 @@ export const countDifference = (day: CashDay) => {
     posted: quebra !== 0,
   }
 }
+
+// Os lançamentos de uma conta num período (30/12/2026): a consulta da conta
+// com ou sem controle de caixa. Valores em centavos
+export type AccountMovements = {
+  account: { id: string; name: string; kind: AccountKind; cashControl: boolean }
+  from: string
+  to: string
+  entries: number
+  exits: number
+  // O saldo de hoje da conta
+  balance: number
+  // A lista foi cortada: há mais lançamentos no período do que os mostrados
+  truncated: boolean
+  movements: Movement[]
+}

@@ -690,8 +690,16 @@ export function TransferDialog({
   const [fee, setFee] = useState(0)
   const [date, setDate] = useState(today())
   const [saving, setSaving] = useState(false)
-  const fromCard =
-    accounts.find((account) => account.id === fromId)?.kind === 'CARD'
+  const fromAccount = accounts.find((account) => account.id === fromId)
+  const fromCard = fromAccount?.kind === 'CARD'
+  // O saldo avisa, mas não trava (Maicol, 30/12/2026): quem ainda está
+  // arrumando os saldos não fica impedido de transferir. No cartão de
+  // crédito o saldo é a dívida, e o aviso não se aplica
+  const overBalance =
+    !!fromAccount &&
+    fromAccount.kind !== 'CREDIT' &&
+    amount > 0 &&
+    amount > fromAccount.balance
 
   useEffect(() => {
     if (open) {
@@ -832,6 +840,13 @@ export function TransferDialog({
           />
         </div>
       </div>
+      {overBalance && fromAccount && (
+        <p className="rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-sm text-warning-800">
+          O saldo de {fromAccount.name} é {money(fromAccount.balance)}. Com esta
+          transferência a conta fica com saldo negativo. Você pode transferir
+          mesmo assim.
+        </p>
+      )}
     </Shell>
   )
 }
