@@ -28650,5 +28650,41 @@
   "44f96e87be": {
     "es": "Ítems sin destino: {pending}",
     "en": "Items without a destination: {pending}"
+  },
+  "a7c5f9fc45": {
+    "es": "Aún no fue posible completar: {valor}",
+    "en": "Still could not complete: {valor}"
+  },
+  "d1401b8c55": {
+    "es": "Orden completada.",
+    "en": "Order completed."
+  },
+  "bd61745d8b": {
+    "es": "Esta orden aún no se completó",
+    "en": "This order has not been completed yet"
+  },
+  "3bdfc65ac1": {
+    "es": "Faltó crear:",
+    "en": "Still to create:"
+  },
+  "fe367edca2": {
+    "es": ". Motivo:",
+    "en": ". Reason:"
+  },
+  "7bfa742a05": {
+    "es": "El sistema vuelve a intentar por sí solo. Si el motivo es un registro, corríjalo y use Intentar ahora.",
+    "en": "The system retries on its own. If the reason is a record, fix it and use Try now."
+  },
+  "50e55096dc": {
+    "es": "Intentar ahora",
+    "en": "Try now"
+  },
+  "e27a8994e1": {
+    "es": "Ningún archivo",
+    "en": "No files"
+  },
+  "4c65040ec7": {
+    "es": "Añadir archivos",
+    "en": "Add files"
   }
 }

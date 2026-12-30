@@ -28,6 +28,7 @@ import {
   IconPrinter,
 } from '@tabler/icons-react'
 import { documentCompanyId } from '@/lib/theme/document'
+import { useIconOnlyWhenWrapping } from '@/hooks/useIconOnlyWhenWrapping'
 
 interface Props {
   data: QuotationType
@@ -43,6 +44,8 @@ export function QuotationActions({ data, primaryAction, hidePrint }: Props) {
   const [openPrint, setOpenPrint] = useState(false)
   const router = useRouter()
   const { hasFeature } = usePlanFeatures()
+  // Sem caber numa linha, a fileira mostra só os ícones (29/12/2026)
+  const actionsRow = useIconOnlyWhenWrapping<HTMLDivElement>()
 
   const status = {
     open: data?.status === 'OPEN',
@@ -82,6 +85,8 @@ export function QuotationActions({ data, primaryAction, hidePrint }: Props) {
           cartões com texto ocupavam meia tela antes do resumo (20/11/2026).
           O nome continua no aria-label e no title do botão */}
       <div
+        ref={actionsRow.ref}
+        data-icon-only={actionsRow.iconOnly || undefined}
         className={cn(
           'flex flex-wrap justify-between gap-4',
           'max-sm:justify-start max-sm:gap-2',
@@ -125,6 +130,7 @@ export function QuotationActions({ data, primaryAction, hidePrint }: Props) {
                 <CustomButton
                   icon={IconFileDescription}
                   title="Contrato de locação"
+                  shortTitle="Contrato"
                   onClick={() =>
                     router.push(`/vendas/orcamentos/${data.id}/contrato`)
                   }

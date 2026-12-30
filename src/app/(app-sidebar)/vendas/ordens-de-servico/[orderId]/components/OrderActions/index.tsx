@@ -9,6 +9,7 @@ import { toast } from 'sonner'
 // dele chegam como undefined na renderização do servidor e derrubam a página
 // com "Element type is invalid". Biblioteca e documento são carregados dentro
 // do clique que gera o PDF
+import { useIconOnlyWhenWrapping } from '@/hooks/useIconOnlyWhenWrapping'
 import { CancelOrder } from './CancelOrder'
 import { EmitNfe } from './EmitNfe'
 import { RedoOrder } from './RedoOrder'
@@ -101,11 +102,17 @@ export function OrderActions({ data }: Props) {
   const canCancel = status.notCanceled
 
   const { hasFeature } = usePlanFeatures()
+  // Sem caber numa linha, a fileira mostra só os ícones (29/12/2026)
+  const actionsRow = useIconOnlyWhenWrapping<HTMLDivElement>()
   const hasFiscalModule = hasFeature('nota_fiscal')
 
   return (
     <>
-      <div className="flex flex-wrap justify-between gap-4">
+      <div
+        ref={actionsRow.ref}
+        data-icon-only={actionsRow.iconOnly || undefined}
+        className="flex flex-wrap justify-between gap-4"
+      >
         <div className="flex flex-wrap gap-4">
           <PermissionGate permissions={['sale:order:view']}>
             <CustomButton
@@ -136,11 +143,6 @@ export function OrderActions({ data }: Props) {
           )}
         </div>
         <div className="flex flex-wrap gap-4">
-          {/* "Reprocessar aprovação" saiu do topo (Maicol, 29/12/2026): é
-              conserto raro e ocupava lugar de ação do dia a dia. A rota
-              continua no servidor; o aviso na própria ordem, com a tentativa
-              automática, vem em seguida (ReprocessApproval.tsx fica para
-              ele) */}
           {/* Refazer a O.S. (GP-51): cancela e cria a nova ligada */}
           {data?.id ? (
             <RedoOrder

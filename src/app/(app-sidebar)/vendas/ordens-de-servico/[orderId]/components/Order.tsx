@@ -15,6 +15,7 @@ import { OrderItems } from './OrderItems'
 import { OrderFiles } from './OrderFiles'
 import { OrderFinancial } from './Financial'
 import { OrderActions } from './OrderActions'
+import { ApprovalPendingBanner } from './OrderActions/ReprocessApproval'
 import { Topbar } from '@/components/common/Topbar'
 import { TableSkeleton } from '@/components/common/TableSkeleton'
 import { QuotationSummary } from '@/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/Summary'
@@ -158,6 +159,14 @@ export function Order({ id }: Props) {
               icon={IconMessageCircleOff}
               className="rounded-lg border"
               title={`Cancelada: ${data.cancelReason.reason}`}
+            />
+          ) : null}
+          {/* A aprovação que ficou pela metade avisa aqui, com o motivo
+              (29/12/2026); sem pendência, nada aparece */}
+          {data?.quotation?.id && data?.status !== 'CANCELED' ? (
+            <ApprovalPendingBanner
+              quotationId={data.quotation.id}
+              pending={data.quotation.approvalPending}
             />
           ) : null}
           <OrderActions data={data} />

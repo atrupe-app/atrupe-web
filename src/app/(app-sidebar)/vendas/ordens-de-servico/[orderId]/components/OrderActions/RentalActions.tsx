@@ -54,6 +54,7 @@ export function RentalActions({ data }: { data: OrderType }) {
         <CustomButton
           icon={IconFileDescription}
           title="Contrato de locação"
+          shortTitle="Contrato"
           onClick={() =>
             router.push(`/vendas/orcamentos/${quotationId}/contrato`)
           }
@@ -64,6 +65,7 @@ export function RentalActions({ data }: { data: OrderType }) {
           <CustomButton
             icon={IconRefresh}
             title="Renovar locação"
+            shortTitle="Renovar"
             onClick={renew}
             isLoading={isLoading}
           />
