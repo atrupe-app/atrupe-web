@@ -28854,5 +28854,25 @@
   "9fc5b4f044": {
     "es": "Este proceso aún no tiene recursos. Agregue arriba la máquina, el material y la mano de obra que usa.",
     "en": "This process has no resources yet. Add above the machine, the material and the labor it uses."
+  },
+  "4648bd8fef": {
+    "es": "Esta etapa aún no tiene recursos. Agregue abajo la máquina, el material y la mano de obra que usa.",
+    "en": "This step has no resources yet. Add below the machine, the material and the labor it uses."
+  },
+  "452c8adce9": {
+    "es": "Proceso sin composición",
+    "en": "Process without build-up"
+  },
+  "28bcc9ce8a": {
+    "es": "Composición con línea sin ítem",
+    "en": "Build-up with a line without an item"
+  },
+  "619dd8213e": {
+    "es": "Este proceso aún no tiene composición. Haga clic en las capas, al final de la línea, y agregue la máquina, el material y la mano de obra que usa.",
+    "en": "This process has no build-up yet. Click the layers icon at the end of the row and add the machine, the material and the labor it uses."
+  },
+  "045eba365e": {
+    "es": "Hay una línea de la composición sin el ítem elegido. Haga clic en las capas, al final de la línea, y elija el ítem de cada recurso.",
+    "en": "There is a build-up line without the item chosen. Click the layers icon at the end of the row and choose the item for each resource."
   }
 }
