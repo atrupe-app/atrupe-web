@@ -37,6 +37,7 @@ import { formatCurrencyToBrl } from '@/lib/utils'
 // Third-party
 import { toast } from 'sonner'
 import { useQuery } from '@tanstack/react-query'
+import { typeBrl } from '@/components/common/BrlInput'
 
 interface Props {
   open: boolean
@@ -153,14 +154,14 @@ export function ComplementFormatPriceDialog({
                     <div className="w-40">
                       <Input
                         id={`format-price-${row.format}`}
-                        inputMode="decimal"
+                        inputMode="numeric"
                         placeholder={basePlaceholder}
                         startAdornment={<span className="text-sm">R$</span>}
                         value={prices[row.format] ?? ''}
                         onChange={(event) =>
                           setPrices({
                             ...prices,
-                            [row.format]: event.target.value,
+                            [row.format]: typeBrl(event.target.value),
                           })
                         }
                       />

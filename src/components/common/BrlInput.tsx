@@ -19,6 +19,16 @@ export const formatCents = (cents: number) =>
 export const parseCents = (text: string) =>
   parseInt(text.replace(/\D/g, ''), 10) || 0
 
+/**
+ * A mesma digitação num campo de texto que pode ficar em branco (a tabela em
+ * que o vazio quer dizer "sem preço próprio"): os algarismos entram pelos
+ * centavos e o texto sai com vírgula e duas casas; sem algarismo, fica vazio.
+ */
+export const typeBrl = (text: string) => {
+  const digits = text.replace(/\D/g, '')
+  return digits ? formatCents(parseInt(digits, 10)) : ''
+}
+
 type Props = Omit<
   React.ComponentProps<typeof Input>,
   'value' | 'onChange' | 'type'
