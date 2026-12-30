@@ -7,6 +7,7 @@ import { useRouter } from '@/hooks/useRouter'
 
 // Components
 import { SelectBasic } from '@/components/common/form/FormSelect'
+import { InfoHint } from '@/components/common/InfoHint'
 import { FeatureGate } from '@/components/common/FeatureGate'
 
 // Hooks / Store / Consts
@@ -91,6 +92,18 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
         <SelectBasic
           name="variacoes"
           label="Variações"
+          labelSuffix={
+            <InfoHint title="Variações">
+              <p>
+                Variação é o mesmo produto em versões diferentes, como tamanhos,
+                cores ou papéis, cada uma com o seu preço.
+              </p>
+              <p>
+                Escolha Mostrar as variações para ver cada versão embaixo do
+                produto.
+              </p>
+            </InfoHint>
+          }
           className={FILTER_FLEX.md}
           options={[
             { value: 'all', label: 'Só os produtos' },

@@ -139,18 +139,19 @@ export function ProductionStages({
   }
 
   function fixInactiveStages() {
-    // Garante que itens inativos não fiquem entre ativos
-    const reorderedStages = [...stages.fields].sort((a, b) => {
-      if (a.isActive === b.isActive) return 0
-      return a.isActive ? -1 : 1 // Ativos primeiro, inativos depois
-    })
-    reorderedStages.forEach((stage, index) => {
-      const currentIndex = stages.fields.findIndex((s) => s.id === stage.id)
-      if (currentIndex !== index) {
-        stages.move(currentIndex, index)
-      }
-    })
-    stages.replace(reorderedStages)
+    // Garante que itens inativos não fiquem entre ativos. A lista vem dos
+    // valores do formulário, e não dos `fields`: neles o `id` é a chave do
+    // useFieldArray, e regravar a lista a partir deles trocava o id do setor
+    // por essa chave. Ao salvar depois de arrastar um ícone, o servidor
+    // respondia "Setor não encontrado" (29/12/2026)
+    const current = getValues('productionStages') || []
+    const reordered = [
+      ...current.filter((stage) => stage?.isActive),
+      ...current.filter((stage) => !stage?.isActive),
+    ]
+    if (reordered.some((stage, index) => stage !== current[index])) {
+      stages.replace(reordered)
+    }
   }
 
   return (

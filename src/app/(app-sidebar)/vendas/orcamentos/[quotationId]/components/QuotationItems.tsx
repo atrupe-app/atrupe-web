@@ -607,10 +607,21 @@ export function QuotationItems({ data }: Props) {
                         </TableCell>
                         <PermissionGate permissions={['values:values:view']}>
                           <TableCell className="py-4 text-sm text-gray max-sm:hidden">
+                            {/* A primeira linha fala do todo (Maicol,
+                                29/12/2026): o valor unitário leva junto o
+                                que foi acrescentado dentro do item; o
+                                detalhe fica ao abrir o item */}
                             {formatCurrencyToBrl(
                               single
-                                ? calculateItemDisplayUnitValue(item, single)
-                                : item?.totalValue /
+                                ? calculateItemDisplayUnitValue(
+                                    {
+                                      ...item,
+                                      totalValue:
+                                        (item?.totalValue || 0) + addedTotal,
+                                    },
+                                    single,
+                                  )
+                                : ((item?.totalValue || 0) + addedTotal) /
                                     (item?.product?.quantity || 1),
                             )}
                           </TableCell>
@@ -632,12 +643,6 @@ export function QuotationItems({ data }: Props) {
                           </TableCell>
                           <TableCell className="py-4 text-sm text-gray max-sm:hidden">
                             {formatCurrencyToBrl(item?.finalValue)}
-                            {addedTotal > 0 && (
-                              <span className="block text-xs text-brand-700">
-                                inclui {formatCurrencyToBrl(addedTotal)}{' '}
-                                acrescentado
-                              </span>
-                            )}
                           </TableCell>
                         </PermissionGate>
                         <TableCell className="py-4">

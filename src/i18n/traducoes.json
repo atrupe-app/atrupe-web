@@ -28550,5 +28550,13 @@
   "5c8d5a3e45": {
     "es": "Cambie la cantidad de este proceso. El valor del ítem se recalcula.",
     "en": "Change the quantity of this process. The item value is recalculated."
+  },
+  "abe9b13c9b": {
+    "es": "Una variación es el mismo producto en versiones diferentes, como tamaños, colores o papeles, cada una con su precio.",
+    "en": "A variation is the same product in different versions, such as sizes, colors or papers, each with its own price."
+  },
+  "8e1f02bba6": {
+    "es": "Elija Mostrar las variaciones para ver cada versión debajo del producto.",
+    "en": "Choose Show variations to see each version under the product."
   }
 }
