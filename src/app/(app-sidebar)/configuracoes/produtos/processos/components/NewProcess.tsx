@@ -189,6 +189,7 @@ export function ProcessDialog({
   // dá para tentar de novo sem fechar o diálogo
   const {
     sectors: sectorNames,
+    defaultSector,
     isLoading: sectorsLoading,
     isError: resourcesError,
   } = useCompanySectors()
@@ -209,7 +210,7 @@ export function ProcessDialog({
     if (!open) return
     setActiveTab(initialTab)
     setName('')
-    setSector(sectors[0] || '')
+    setSector(defaultSector)
     setAfterBase('INHERIT')
     setUnitKind('UNITY')
     setPrice('')
@@ -217,8 +218,8 @@ export function ProcessDialog({
   }, [open, initialTab])
 
   useEffect(() => {
-    if (open && !sector && sectors.length) setSector(sectors[0])
-  }, [open, sector, sectors])
+    if (open && !sector && defaultSector) setSector(defaultSector)
+  }, [open, sector, defaultSector])
 
   const priceCents = toCents(price)
 
@@ -486,10 +487,8 @@ export function ProcessDialog({
                       </p>
                     )}
                     <p className="w-full text-sm text-gray">
-                      Começando um produto, o processo sempre pede medida e
-                      quantidade próprias. Recursos, tempo e regras de venda
-                      entram na aba Composição, depois de salvar; as etapas que
-                      costumam vir antes e depois, na aba Etapas.
+                      Depois de salvar, monte os recursos na aba Composição e as
+                      etapas de antes e depois na aba Etapas.
                     </p>
                   </div>
                 )}

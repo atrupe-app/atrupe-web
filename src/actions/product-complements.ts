@@ -11,7 +11,7 @@ import {
   putItemNew,
   updateItemNew,
 } from '@/actions/_cruds'
-import { offerProcess, sectorIdByName } from '@/actions/processes'
+import { offerProcess, sectorByName } from '@/actions/processes'
 
 export type Complement = {
   id: string
@@ -145,8 +145,8 @@ export const createProcessSale = async ({
   rawUnitCost: number
   followsItem: boolean
 }): Promise<{ success: boolean; message?: string }> => {
-  const [sectorId, groupsRes] = await Promise.all([
-    sectorIdByName(sector),
+  const [sectorOf, groupsRes] = await Promise.all([
+    sectorByName(sector),
     getDataOld({
       route: 'productGroupTotalsRouteBySector',
       perPage: '999999',
@@ -158,6 +158,7 @@ export const createProcessSale = async ({
       groups: { id: string }[]
     }[]
   ).filter((group) => group.groups?.length)
+  const sectorId = sectorOf?.id ?? null
   const home = groups.find((group) => group.sectorId === sectorId) ?? groups[0]
   if (!home) {
     return {
@@ -170,7 +171,9 @@ export const createProcessSale = async ({
     values: {
       name,
       sectorId: sectorId ?? home.sectorId,
-      stageSectorId: sectorId,
+      // Só o setor de produção vira etapa; o processo de outro setor
+      // (Administração, Comercial) é cobrado sem passar pela produção
+      stageSectorId: sectorOf?.isStage ? sectorId : null,
       unitKind,
       rawUnitCost,
       followsItem,

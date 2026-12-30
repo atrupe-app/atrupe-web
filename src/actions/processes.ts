@@ -211,6 +211,9 @@ type ApiSector = {
   name: string
   isActive: boolean
   saleUnit?: 'HOUR' | 'M2' | 'M' | 'UN' | 'KM'
+  // Serve de etapa de produção; os do sistema (Entrega, Cliente Retira) não
+  isProductionStage?: boolean
+  isSystem?: boolean
 }
 
 /* --------------------------------------------------------------------------
@@ -346,9 +349,20 @@ const sectorIdOf = async (name: string) => {
   return sectors.find((sector) => sector.isActive && sector.name === name)?.id
 }
 
-/** O id do setor ativo com esse nome, para quem está fora deste arquivo. */
-export const sectorIdByName = async (name: string) =>
-  (await sectorIdOf(name)) ?? null
+/**
+ * O setor ativo com esse nome, para quem está fora deste arquivo: o id e se
+ * ele serve de etapa de produção (os de produção, fora Entrega e Cliente
+ * Retira, que são do sistema).
+ */
+export const sectorByName = async (name: string) => {
+  const { sectors } = await sectorsOf()
+  const sector = sectors.find((item) => item.isActive && item.name === name)
+  if (!sector) return null
+  return {
+    id: sector.id,
+    isStage: !!sector.isProductionStage && !sector.isSystem,
+  }
+}
 
 /* --------------------------------------------------------------------------
  * Lista, detalhe e cadastro
