@@ -4,6 +4,7 @@ import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { PriceExplanationLink } from './PriceExplanationLink'
 import { SheetCountBadges } from '@/components/common/SheetCountBadges'
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import { usePathname, useSearchParams } from 'next/navigation'
 
 // UI
@@ -372,6 +373,8 @@ export function QuotationItems({ data }: Props) {
       item.origin !== 'COMPOSED' &&
       item.origin !== 'OUTSOURCED',
   )
+  // A coluna da miniatura só existe quando algum item tem foto
+  const anyItemImage = (items || []).some((item) => !!item.image?.url)
 
   // Os complementos do item (Maicol, 20/12/2026): ao concluir o item, a tela
   // abre sozinha quando o produto dele tem complemento. A janela do item
@@ -537,6 +540,28 @@ export function QuotationItems({ data }: Props) {
                               )}
                               aria-hidden="true"
                             />
+                            {/* A miniatura da foto do item, como no legado
+                                (Maicol, 30/12/2026). Só quando algum item
+                                do orçamento tem foto; o que não tem leva um
+                                quadro vazio, para os nomes ficarem alinhados */}
+                            {anyItemImage &&
+                              (item.image?.url ? (
+                                <Image
+                                  src={item.image.url}
+                                  alt=""
+                                  width={32}
+                                  height={32}
+                                  unoptimized
+                                  className="size-8 shrink-0 rounded border border-gray-200 object-cover"
+                                />
+                              ) : (
+                                <span
+                                  aria-hidden="true"
+                                  className="grid size-8 shrink-0 place-items-center rounded border border-gray-200 bg-gray-50 text-gray-300"
+                                >
+                                  <IconPhoto size={ICON_SIZE.sm} />
+                                </span>
+                              ))}
                             <span>{item?.description || '-'}</span>
                             {/* Marca discreta do produto terceirizado (T-3) */}
                             {item.product?.isOutsourced ? (
