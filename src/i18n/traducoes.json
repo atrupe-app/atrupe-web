@@ -29122,5 +29122,9 @@
   "a55fab3bd2": {
     "es": "Precio calculado por la composición para esta medida.",
     "en": "Price calculated from the composition for this size."
+  },
+  "272c9b8433": {
+    "es": "Detener y enviar",
+    "en": "Stop and send"
   }
 }
