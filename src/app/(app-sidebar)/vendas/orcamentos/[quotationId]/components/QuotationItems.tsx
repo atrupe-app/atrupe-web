@@ -543,21 +543,22 @@ export function QuotationItems({ data }: Props) {
                             {/* A miniatura da foto do item, como no legado
                                 (Maicol, 30/12/2026). Só quando algum item
                                 do orçamento tem foto; o que não tem leva um
-                                quadro vazio, para os nomes ficarem alinhados */}
+                                quadro vazio, para os nomes ficarem alinhados.
+                                No formato 4:3, o mesmo da foto do cadastro */}
                             {anyItemImage &&
                               (item.image?.url ? (
                                 <Image
                                   src={item.image.url}
                                   alt=""
-                                  width={32}
+                                  width={43}
                                   height={32}
                                   unoptimized
-                                  className="size-8 shrink-0 rounded border border-gray-200 object-cover"
+                                  className="aspect-[4/3] h-8 w-auto shrink-0 rounded border border-gray-200 object-cover"
                                 />
                               ) : (
                                 <span
                                   aria-hidden="true"
-                                  className="grid size-8 shrink-0 place-items-center rounded border border-gray-200 bg-gray-50 text-gray-300"
+                                  className="grid aspect-[4/3] h-8 shrink-0 place-items-center rounded border border-gray-200 bg-gray-50 text-gray-300"
                                 >
                                   <IconPhoto size={ICON_SIZE.sm} />
                                 </span>
