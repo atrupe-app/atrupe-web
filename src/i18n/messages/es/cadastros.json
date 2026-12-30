@@ -24,6 +24,7 @@
     "errorTryingToTheRecord": "Error al {valor} el registro",
     "turnInto": "Convertir {valor} en {targetLabel}",
     "deactivateRecord": "Desactivar registro",
+    "creditLimit": "Límite de crédito",
     "used": "Usado",
     "creditLimitUsed": "Límite de crédito usado: {percent}%",
     "purchasesInTheLast12": "Compras de los últimos 12 meses",
@@ -83,13 +84,12 @@
     "customerSImported": "{successRows} cliente(s) importado(s)",
     "importCustomerSpreadsheet": "Importar planilla de clientes",
     "selectACsvFileTo": "Seleccione un archivo CSV para importar clientes en lote",
-    "fillInAllRequiredFields": "Complete todos los campos obligatorios",
     "insertAnotherAfterThisOne": "Insertar otro después de este",
     "individual2": "Persona física",
     "company": "Persona jurídica",
+    "fillInAllRequiredFields": "Complete todos los campos obligatorios",
     "generalInformation": "Información general",
     "contacts2": "Responsables",
-    "creditLimit": "Límite de crédito",
     "requiredForARegularizedCustomer": "Obligatorio para el cliente regularizado",
     "addAddress": "Agregar dirección",
     "youDonTHavePermission8": "Usted no tiene permiso para gestionar límites de crédito",
@@ -216,5 +216,19 @@
     "theWholeSheet": "La hoja entera",
     "youDoNotHavePermission": "No tienes permiso para ver los papeles.",
     "thePrintShopPapersWith": "Los papeles de la imprenta, con gramaje, hoja y área útil para el aprovechamiento."
+  },
+  "processos": {
+    "giveTheProcessAName": "Dé un nombre al proceso.",
+    "enterTheSellingPriceOf": "Informe el precio de venta del proceso.",
+    "addAProductGroupBefore": "Registre un grupo de productos antes de crear el proceso. Está en Registros › Productos, en el botón Grupos de productos.",
+    "newProcess": "Nuevo proceso",
+    "noProcessesYet": "Ningún proceso registrado",
+    "addTheFirstProcessThen": "Registre el primer proceso y luego elija, en cada producto, los procesos que ofrece",
+    "pricedByQuantity": "Tabulado por cantidad",
+    "pricedBySize": "Tabulado por tamaño",
+    "quantityPricingFor": "Precio por cantidad de {name}",
+    "priceBySheetSizeFor": "Precio por tamaño de la hoja de {name}",
+    "youDonTHavePermission": "Usted no tiene permiso para ver los procesos.",
+    "whatCanBeAddedTo": "Lo que se puede añadir a un ítem del pedido: acabados, servicios adicionales y gastos cobrados aparte."
   }
 }
