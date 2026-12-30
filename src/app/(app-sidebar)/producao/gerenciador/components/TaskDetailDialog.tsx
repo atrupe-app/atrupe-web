@@ -37,6 +37,7 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { TaskLotUse } from './TaskLotUse'
 import { TaskSlots } from './TaskSlots'
+import { TaskOrderInfo, TaskOrderOthers } from './TaskOrderInfo'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
 import { Button } from '@/components/ui/button'
@@ -47,6 +48,7 @@ import { Icon } from '@/components/ui/icon'
 import { usePending } from '@/hooks/usePending'
 
 // Components
+import { ImageLightbox } from '@/components/common/ImageLightbox'
 import { SectorIcon } from '@/components/common/SectorIcon'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { PermissionGate } from '@/components/common/PermissionGate'
@@ -216,6 +218,11 @@ export function TaskDetailDialog({
   const [attachOpen, setAttachOpen] = useState<string | 'new' | null>(null)
   const [attachName, setAttachName] = useState('')
   const [attachKind, setAttachKind] = useState<AttachmentKind>('ART')
+  // A imagem aberta em tamanho grande
+  const [zoom, setZoom] = useState<number | null>(null)
+  // As imagens dos outros setores só abrem a pedido
+  const [showOthers, setShowOthers] = useState(false)
+  const [otherZoom, setOtherZoom] = useState<number | null>(null)
   // Vários arquivos de uma vez no anexo novo; um na versão nova
   const [attachFiles, setAttachFiles] = useState<File[]>([])
   const [progress, setProgress] = useState<{
@@ -401,6 +408,30 @@ export function TaskDetailDialog({
     ? storage.usedBytes / storage.quotaBytes
     : 0
 
+  // As imagens deste setor (Maicol, 28/12/2026): a do item, as que o
+  // orçamento guardou para esta etapa e as anexadas na tarefa (a versão
+  // válida de cada anexo que é imagem)
+  const images = [
+    ...(task.itemImage ? [{ src: task.itemImage, name: task.itemName }] : []),
+    ...(task.stageImages ?? []).map((image) => ({
+      src: image.url,
+      name: image.name,
+    })),
+    ...task.attachments.flatMap((attachment) => {
+      const current = attachment.versions.find((item) => item.current)
+      return current?.dataUrl
+        ? [{ src: current.dataUrl, name: attachment.name }]
+        : []
+    }),
+  ]
+  // As dos outros setores do mesmo item ficam atrás de um link
+  const otherImages = (task.otherStageImages ?? []).flatMap((stage) =>
+    stage.images.map((image) => ({
+      src: image.url,
+      name: `${stage.stageName}${stage.sectorName ? ` · ${stage.sectorName}` : ''} · ${image.name}`,
+    })),
+  )
+
   return (
     <Dialog open={!!task} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[920px]">
@@ -420,12 +451,20 @@ export function TaskDetailDialog({
               </DialogDescription>
             </div>
             {task.itemImage && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={task.itemImage}
-                alt={task.itemName}
-                className="size-14 shrink-0 rounded-lg border border-gray-200 object-cover"
-              />
+              <button
+                type="button"
+                className="shrink-0 cursor-zoom-in"
+                title="Ampliar a imagem"
+                aria-label={`Ampliar a imagem de ${task.itemName}`}
+                onClick={() => setZoom(0)}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={task.itemImage}
+                  alt={task.itemName}
+                  className="aspect-[4/3] w-[72px] rounded-lg border border-gray-200 object-cover"
+                />
+              </button>
             )}
           </div>
         </DialogHeader>
@@ -455,6 +494,34 @@ export function TaskDetailDialog({
               {task.fields.length ? ` · ${task.fields.join(' · ')}` : ''}
             </span>
           </div>
+
+          {/* Todas as imagens do trabalho; clicar amplia. Só a do item já
+              está no cabeçalho */}
+          {images.length > 1 && (
+            <div className="flex flex-wrap gap-2">
+              {images.map((image, position) => (
+                <button
+                  key={`${position}-${image.src}`}
+                  type="button"
+                  className="cursor-zoom-in"
+                  title={`Ampliar: ${image.name}`}
+                  aria-label={`Ampliar a imagem ${image.name}`}
+                  onClick={() => setZoom(position)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={image.src}
+                    alt={image.name}
+                    className="aspect-[4/3] w-40 rounded-lg border border-gray-200 object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+          <ImageLightbox images={images} index={zoom} onIndexChange={setZoom} />
+
+          {/* Todas as informações deste item */}
+          <TaskOrderInfo key={task.id} task={task} />
 
           {task.alert && (
             <p className="flex items-start gap-2 rounded-lg bg-error-50 px-4 py-2 text-sm text-error-700">
@@ -1645,6 +1712,63 @@ export function TaskDetailDialog({
               </div>
             )}
           </PermissionGate>
+          {/* No fim, os outros itens da mesma ordem de serviço */}
+          <TaskOrderOthers key={`others-${task.id}`} task={task} />
+          {/* As imagens dos outros setores ficam no fim da janela, discretas
+              (Maicol, 28/12/2026): cada setor foca no que é dele e abre as
+              outras só se precisar */}
+          {otherImages.length > 0 && (
+            <div className="space-y-2">
+              <button
+                type="button"
+                className="text-xs text-gray hover:underline"
+                onClick={() => setShowOthers((current) => !current)}
+              >
+                {showOthers
+                  ? 'Ocultar as imagens de outros setores'
+                  : `Ver as imagens de outros setores (${otherImages.length})`}
+              </button>
+              {showOthers &&
+                (task.otherStageImages ?? []).map((stage) => (
+                  <div key={stage.stageName + stage.sectorName}>
+                    <p className="mb-1 text-xs text-gray">
+                      {stage.stageName}
+                      {stage.sectorName ? ` · ${stage.sectorName}` : ''}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {stage.images.map((image) => (
+                        <button
+                          key={image.url}
+                          type="button"
+                          className="cursor-zoom-in"
+                          title={`Ampliar: ${image.name}`}
+                          aria-label={`Ampliar a imagem ${image.name} de ${stage.stageName}`}
+                          onClick={() =>
+                            setOtherZoom(
+                              otherImages.findIndex(
+                                (item) => item.src === image.url,
+                              ),
+                            )
+                          }
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={image.url}
+                            alt={image.name}
+                            className="aspect-[4/3] w-24 rounded-lg border border-gray-200 object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              <ImageLightbox
+                images={otherImages}
+                index={otherZoom}
+                onIndexChange={setOtherZoom}
+              />
+            </div>
+          )}
         </DialogBody>
         <DialogFooter className="flex-wrap justify-between gap-3">
           <p className="text-sm text-gray">

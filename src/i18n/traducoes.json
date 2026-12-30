@@ -43,6 +43,10 @@
     "es": "Error al crear el grupo",
     "en": "Error creating the group"
   },
+  "2490853573": {
+    "es": "Ver toda la información de {itemName}",
+    "en": "View all the information for {itemName}"
+  },
   "2644044200": {
     "es": "Cada aceptación queda registrada: la del primer contrato y la de cada actualización.",
     "en": "Every acceptance is recorded: the first contract's and each update's."
@@ -82,6 +86,10 @@
   "4039694270": {
     "es": "Aplica las reglas de la etapa: seguir la cantidad de la base, usar su medida y cuántas caben en ella.",
     "en": "Applies the step's rules: follow the base quantity, use its size and how many fit in it."
+  },
+  "4096748477": {
+    "es": "Vincular los dos equipos",
+    "en": "Link the two machines"
   },
   "4161790449": {
     "es": "Depreciado",
@@ -27411,6 +27419,1146 @@
     "es": "Pase a Materiales lo que se registró como producto y es materia prima.",
     "en": "Move to Materials what was added as a product but is raw material."
   },
+  "713c5ed9de": {
+    "es": "Importar de la biblioteca",
+    "en": "Import from library"
+  },
+  "8ed2663707": {
+    "es": "Biblioteca de papeles",
+    "en": "Paper library"
+  },
+  "b29c8ee6b1": {
+    "es": "Papeles listos, con gramaje y hoja. Marque los que usa su empresa: entran en su registro y puede editarlos después.",
+    "en": "Ready-made papers, with weight and sheet size. Check the ones your company uses: they are added to your records and you can edit them later."
+  },
+  "117d516147": {
+    "es": "Cargando la biblioteca...",
+    "en": "Loading the library..."
+  },
+  "7ee8747b47": {
+    "es": "Importar 1 papel",
+    "en": "Import 1 paper"
+  },
+  "986a36b8d8": {
+    "es": "Importar {valor} papeles",
+    "en": "Import {valor} papers"
+  },
+  "7033b359f2": {
+    "es": "Registre el primer papel o importe los papeles listos de la biblioteca",
+    "en": "Add your first paper or import ready-made papers from the library"
+  },
+  "595e82160a": {
+    "es": "¿Quiere también los papeles de la imprenta rápida? Marque los que usa su empresa: entran en Registros › Papeles y puede editarlos después.",
+    "en": "Would you also like the quick print papers? Check the ones your company uses: they are added to Records › Papers and you can edit them later."
+  },
+  "4b02ab6e74": {
+    "es": "Todos registrados",
+    "en": "All already added"
+  },
+  "b2f3b28f70": {
+    "es": "Encabezado de los documentos",
+    "en": "Document header"
+  },
+  "1f977718e2": {
+    "es": "Sin imagen, las propuestas, los recibos y los informes usan la franja automática, con el logotipo, los datos y las redes sociales de la empresa. Si lo prefiere, envíe una imagen creada por usted: ocupa toda la franja.",
+    "en": "Without an image, proposals, receipts and reports use the automatic band, with the company logo, details and social media. If you prefer, upload an image you designed: it fills the whole band."
+  },
+  "889f964eec": {
+    "es": "Para verlo en el documento, use Vista previa de la propuesta, abajo.",
+    "en": "To see it on the document, use Preview proposal below."
+  },
+  "796bd8596d": {
+    "es": "Revise el precio del tamaño {label}.",
+    "en": "Check the price for size {label}."
+  },
+  "4f90e9ce0d": {
+    "es": "Precios por tamaño guardados",
+    "en": "Prices by size saved"
+  },
+  "889da5c7e7": {
+    "es": "Precio por tamaño de la hoja",
+    "en": "Price by sheet size"
+  },
+  "ff14daca57": {
+    "es": "{complementName}: un precio para cada tamaño de papel. En el pedido, vale el tamaño del papel del ítem.",
+    "en": "{complementName}: one price for each paper size. In the order, the size of the item's paper applies."
+  },
+  "7a9e7a5aa9": {
+    "es": "Aún no hay papeles registrados. Registre los papeles en Registros, Papeles, y sus tamaños aparecerán aquí.",
+    "en": "No papers registered yet. Register the papers under Records, Papers, and their sizes will show up here."
+  },
+  "b0e1b29034": {
+    "es": "Precio por {unit}. El tamaño en blanco queda sin precio propio.",
+    "en": "Price per {unit}. A blank size has no price of its own."
+  },
+  "802d4c8e10": {
+    "es": "Precio por {unit}. El tamaño en blanco usa el precio del registro, {basePriceCents}.",
+    "en": "Price per {unit}. A blank size uses the registered price, {basePriceCents}."
+  },
+  "4374f8a08d": {
+    "es": "Este complemento tiene precio por cantidad. Al guardar un precio por tamaño, el precio por cantidad deja de valer.",
+    "en": "This add-on has a price by quantity. Saving a price by size makes the price by quantity stop applying."
+  },
+  "f9579c0098": {
+    "es": "· tabulado por tamaño",
+    "en": "· priced by size"
+  },
+  "1a2d385b2d": {
+    "es": "Precio por tamaño de la hoja de {name}",
+    "en": "Price by sheet size for {name}"
+  },
+  "3b951fca06": {
+    "es": "No entendí el período. Escriba las dos fechas, como 01/01/2027 - 31/01/2027.",
+    "en": "Could not read the period. Type both dates, like 01/01/2027 - 31/01/2027."
+  },
+  "c4043d474f": {
+    "es": "Configuraciones avanzadas",
+    "en": "Advanced settings"
+  },
+  "a37f4cc590": {
+    "es": "La agrupación del bien en la lista de activos.",
+    "en": "How the asset is grouped in the asset list."
+  },
+  "ca149a2905": {
+    "es": "Equipo de acabado",
+    "en": "Finishing equipment"
+  },
+  "072b3a2405": {
+    "es": "Guillotina, laminadora, encuadernadora, plegadora. Después de registrarlo, el equipo queda disponible para las configuraciones, los costos y la venta por la unidad elegida.",
+    "en": "Guillotine, laminator, binder, folder. Once registered, the equipment is available for setups, costs and sale by the chosen unit."
+  },
+  "ca326c6291": {
+    "es": "No fue posible abrir el precio de esta configuración. Inténtelo desde Precificación, en Máquinas.",
+    "en": "Could not open the price of this setup. Try from Pricing, under Machines."
+  },
+  "b4abeabf26": {
+    "es": "Editar el precio de {name}",
+    "en": "Edit the price of {name}"
+  },
+  "b97907935f": {
+    "es": "Este bien está en un grupo de bienes equivalentes: el precio es el del grupo y se edita en",
+    "en": "This asset is in a group of equivalent assets: the price is the group's and is edited in"
+  },
+  "7f56917f81": {
+    "es": "Aprobado: el complemento se vende por el cálculo de este proceso.",
+    "en": "Approved: the add-on sells by this process's calculation."
+  },
+  "63818959f4": {
+    "es": "En montaje: el complemento sigue vendiéndose por el precio de su registro.",
+    "en": "In assembly: the add-on keeps selling by its registered price."
+  },
+  "d7c4ca961d": {
+    "es": "Volver a vender por el registro",
+    "en": "Go back to selling by the register"
+  },
+  "97ddeb2787": {
+    "es": "Aprobar para la venta",
+    "en": "Approve for sale"
+  },
+  "9d17565bc7": {
+    "es": "Complemento · se vende por el proceso",
+    "en": "Add-on · sells by the process"
+  },
+  "b1a4b77702": {
+    "es": "Complemento · se vende por el registro",
+    "en": "Add-on · sells by the register"
+  },
+  "9143fb4ba4": {
+    "es": "Valor por rango",
+    "en": "Value by tier"
+  },
+  "8f554afbe7": {
+    "es": "El vendedor informa el campo de abajo y la cantidad. El valor del rango se cobra por unidad.",
+    "en": "The salesperson fills in the field below and the quantity. The tier value is charged per unit."
+  },
+  "083735bbcc": {
+    "es": "Campo que completa el vendedor",
+    "en": "Field the salesperson fills in"
+  },
+  "119a0ac800": {
+    "es": "Hojas por cuadernillo",
+    "en": "Sheets per booklet"
+  },
+  "8d0e04a61b": {
+    "es": "Límite del campo",
+    "en": "Field limit"
+  },
+  "033dbaacb2": {
+    "es": "Valor por unidad",
+    "en": "Value per unit"
+  },
+  "dcbd42d393": {
+    "es": "Rango {valor}: a partir de",
+    "en": "Tier {valor}: from"
+  },
+  "f5d017dd59": {
+    "es": "Rango {valor}: valor por unidad",
+    "en": "Tier {valor}: value per unit"
+  },
+  "9963f6f4b4": {
+    "es": "Quitar el rango",
+    "en": "Remove tier"
+  },
+  "5260fc27c5": {
+    "es": "Agregar rango",
+    "en": "Add tier"
+  },
+  "57ea0a24f6": {
+    "es": "Quitar la tabla",
+    "en": "Remove the table"
+  },
+  "9679849c58": {
+    "es": "Se vende por el valor por rango de \"{fieldName}\".",
+    "en": "Sells by the tier value of \"{fieldName}\"."
+  },
+  "55570e25c1": {
+    "es": "Valor por rango",
+    "en": "Value by tier"
+  },
+  "d6ba90ac0f": {
+    "es": "Valor por rango de {valor}",
+    "en": "Value by tier of {valor}"
+  },
+  "ba38a31aa3": {
+    "es": "Hasta {limit}",
+    "en": "Up to {limit}"
+  },
+  "3c653dd197": {
+    "es": "Informe el nombre del campo que completa el vendedor.",
+    "en": "Enter the name of the field the salesperson fills in."
+  },
+  "7e79ee1c44": {
+    "es": "Todo rango empieza en un número a partir de 1.",
+    "en": "Every tier starts at a number from 1 up."
+  },
+  "2bcd2e69f4": {
+    "es": "Impresión digital: impresión en color y en negro. Después de registrarla, la impresora queda disponible para las configuraciones, los costos y la venta por unidad.",
+    "en": "Digital printing: color and black prints. Once registered, the printer is available for setups, costs and sale per unit."
+  },
+  "430ac9653f": {
+    "es": "Impresión con planchas, ajuste y tirada. Después de registrarla, la máquina queda disponible para las configuraciones, los costos y la venta por unidad.",
+    "en": "Printing with plates, make-ready and run. Once registered, the machine is available for setups, costs and sale per unit."
+  },
+  "d0bd3fad32": {
+    "es": "Otras configuraciones",
+    "en": "Other settings"
+  },
+  "bfc916dfd7": {
+    "es": "Tabla de precificación",
+    "en": "Pricing table"
+  },
+  "896b55e509": {
+    "es": "Este activo aún no tiene configuración productiva. El costo por unidad y el precio aparecen después de registrar la primera.",
+    "en": "This asset has no production setup yet. The unit cost and the price appear after you register the first one."
+  },
+  "785c593749": {
+    "es": "Aún no hay costo calculado para precificar este activo.",
+    "en": "There is no calculated cost yet to price this asset."
+  },
+  "69f33ddc9c": {
+    "es": "Este bien está en un grupo de bienes equivalentes: el precio es el del grupo y vale para todos sus bienes. Es el mismo de Precificación.",
+    "en": "This asset is in a group of equivalent assets: the price is the group's and applies to all its assets. It is the same as in Pricing."
+  },
+  "7a47dc3abe": {
+    "es": "El precio es el mismo de Precificación: si se cambia aquí, cambia allí también.",
+    "en": "The price is the same as in Pricing: change it here and it changes there too."
+  },
+  "1c735671c1": {
+    "es": "Volumen mensual previsto (",
+    "en": "Planned monthly volume ("
+  },
+  "2d1a8cec50": {
+    "es": "Configuración a precificar",
+    "en": "Setup to price"
+  },
+  "389553a1e0": {
+    "es": "Sin precio.",
+    "en": "No price."
+  },
+  "3a79ab8fc4": {
+    "es": "Precio practicado: {price} por {unit}.",
+    "en": "Current price: {price} per {unit}."
+  },
+  "eba36987aa": {
+    "es": "No fue posible leer los parámetros de la precificación ({parametersError} ). La simulación de abajo está sin los cargos; el precio se verifica al guardar.",
+    "en": "Could not read the pricing parameters ({parametersError} ). The simulation below has no charges; the price is checked on save."
+  },
+  "0dac872e6a": {
+    "es": "Costo del mes",
+    "en": "Cost of the month"
+  },
+  "5ad81edd0f": {
+    "es": "Costo por",
+    "en": "Cost per"
+  },
+  "b7ad6b75f0": {
+    "es": "Lo que cambió en el registro o en el precio aún no se guardó. Cerrar descarta esos cambios.",
+    "en": "What changed in the register or in the price has not been saved yet. Closing discards those changes."
+  },
+  "a49c7095b6": {
+    "es": "Este precio se guardará al guardar.",
+    "en": "This price will be saved when you save."
+  },
+  "d3796546df": {
+    "es": "Aún sin precio guardado: el valor de arriba es la sugerencia.",
+    "en": "No price saved yet: the value above is the suggestion."
+  },
+  "cd4ba61d7f": {
+    "es": "Usar el precio sugerido",
+    "en": "Use the suggested price"
+  },
+  "5a161e716c": {
+    "es": "No fue posible leer los parámetros de la precificación ({parametersError}). La simulación de abajo está sin los cargos; el precio se verifica al guardar.",
+    "en": "Could not read the pricing parameters ({parametersError}). The simulation below has no charges; the price is checked on save."
+  },
+  "08ae59c83c": {
+    "es": "Composición del costo",
+    "en": "Cost breakdown"
+  },
+  "3ac1f3693c": {
+    "es": "Cargos",
+    "en": "Charges"
+  },
+  "78ff95c5c8": {
+    "es": "Composición del precio",
+    "en": "Price breakdown"
+  },
+  "261bcef1a4": {
+    "es": "Aparece cuando la configuración tiene costo y precio.",
+    "en": "Shown when the setup has a cost and a price."
+  },
+  "a084416af2": {
+    "es": "El nuevo activo nace con el mismo registro, los mismos costos y las mismas configuraciones. La foto y las lecturas no se copian.",
+    "en": "The new asset starts with the same register, costs and setups. The photo and the readings are not copied."
+  },
+  "ef08048b2e": {
+    "es": "Nombre del nuevo activo",
+    "en": "Name of the new asset"
+  },
+  "8ec8b9a20b": {
+    "es": "Pasan a tener un solo costo y un solo precio, y el trabajo se vende sin elegir la máquina.",
+    "en": "They share a single cost and a single price, and the work is sold without choosing the machine."
+  },
+  "e1d532c94f": {
+    "es": "Confirmar y duplicar",
+    "en": "Confirm and duplicate"
+  },
+  "13aa9e958c": {
+    "es": "Estas composiciones usan {name} y pasan a usar los dos equipos juntos. Confirme para duplicar y vincular:",
+    "en": "These compositions use {name} and will use the two machines together. Confirm to duplicate and link:"
+  },
+  "9773390b4e": {
+    "es": "Estas composiciones pasan a usar los equipos vinculados, juntos. Confirme para vincular:",
+    "en": "These compositions will use the linked machines together. Confirm to link:"
+  },
+  "f0b16c72d2": {
+    "es": "Estas composiciones cambian con la salida de este equipo. Confirme para desvincular:",
+    "en": "These compositions change when this machine leaves. Confirm to unlink:"
+  },
+  "2da42aa852": {
+    "es": "Vinculado a",
+    "en": "Linked to"
+  },
+  "fe03cc36fb": {
+    "es": "Los equipos vinculados tienen un solo costo y un solo precio, y el trabajo se vende sin elegir la máquina.",
+    "en": "Linked machines share a single cost and a single price, and the work is sold without choosing the machine."
+  },
+  "16ea2e804e": {
+    "es": "Desvincular este equipo",
+    "en": "Unlink this machine"
+  },
+  "96746ebf0f": {
+    "es": "Este equipo no está vinculado a ningún otro.",
+    "en": "This machine is not linked to any other."
+  },
+  "8e248219ce": {
+    "es": "Vincular a un equipo más",
+    "en": "Link to one more machine"
+  },
+  "f29be82d59": {
+    "es": "Vincular a otro equipo",
+    "en": "Link to another machine"
+  },
+  "8dfb09be6f": {
+    "es": "Vincular",
+    "en": "Link"
+  },
+  "34c883adf2": {
+    "es": "Confirmar y vincular",
+    "en": "Confirm and link"
+  },
+  "11ceae8ea5": {
+    "es": "Confirmar y desvincular",
+    "en": "Confirm and unlink"
+  },
+  "113249d9c7": {
+    "es": "Equipos vinculados",
+    "en": "Machines linked"
+  },
+  "42dc032a50": {
+    "es": "{name} desvinculado",
+    "en": "{name} unlinked"
+  },
+  "b558ee366a": {
+    "es": "Qué es lo vencido",
+    "en": "What overdue means"
+  },
+  "1513ab5380": {
+    "es": "Total vencido y no pagado de la cuenta. Es solo un aviso: no entra en los promedios, que consideran lo que se pagó.",
+    "en": "Total overdue and unpaid amount of the account. It is only a warning: it is not included in the averages, which consider what was paid."
+  },
+  "07e39efddc": {
+    "es": "¿Es normal que {who} registre una cuenta por pagar con fecha {date}?",
+    "en": "Is it normal for {who} to enter a payable dated {date}?"
+  },
+  "86a2ad9512": {
+    "es": "¿Es normal que {who} registre una cuenta por cobrar con fecha {date}?",
+    "en": "Is it normal for {who} to enter a receivable dated {date}?"
+  },
+  "15982f2c1a": {
+    "es": "¿Es normal que {who} registre una cuenta por pagar para {date}?",
+    "en": "Is it normal for {who} to enter a payable for {date}?"
+  },
+  "497dea4cfe": {
+    "es": "¿Es normal que {who} registre una cuenta por cobrar para {date}?",
+    "en": "Is it normal for {who} to enter a receivable for {date}?"
+  },
+  "9d723a0c92": {
+    "es": "¿Es normal que {who} registre un pago con fecha {date}?",
+    "en": "Is it normal for {who} to settle a payment dated {date}?"
+  },
+  "fa8aa5fbee": {
+    "es": "¿Es normal que {who} registre un cobro con fecha {date}?",
+    "en": "Is it normal for {who} to settle a receipt dated {date}?"
+  },
+  "4ec5b5c9f9": {
+    "es": "¿Es normal que {who} pague a un proveedor el mismo día en que fue registrado?",
+    "en": "Is it normal for {who} to pay a supplier on the same day it was registered?"
+  },
+  "a45f6e54f2": {
+    "es": "¿Es normal que {who} registre un gasto y lo pague en efectivo el mismo día?",
+    "en": "Is it normal for {who} to enter an expense and pay it in cash on the same day?"
+  },
+  "44c6fe4005": {
+    "es": "¿Es normal que {who} deshaga el registro de un pago?",
+    "en": "Is it normal for {who} to undo a settled payment?"
+  },
+  "b18cd442b0": {
+    "es": "¿Es normal que {who} deshaga el registro de un cobro?",
+    "en": "Is it normal for {who} to undo a settled receipt?"
+  },
+  "0fbe3db204": {
+    "es": "¿Es normal que {who} cancele una cuenta por pagar que ya tenía pago?",
+    "en": "Is it normal for {who} to cancel a payable that already had a payment?"
+  },
+  "2d7d25f5a7": {
+    "es": "¿Es normal que {who} cancele una cuenta por cobrar que ya tenía cobro?",
+    "en": "Is it normal for {who} to cancel a receivable that already had a receipt?"
+  },
+  "78065b7f5d": {
+    "es": "{at} a las {at2} · {detail}",
+    "en": "{at} at {at2} · {detail}"
+  },
+  "2c1ce85c07": {
+    "es": "Respondido por",
+    "en": "Answered by"
+  },
+  "26bc694fc2": {
+    "es": "Es normal",
+    "en": "It is normal"
+  },
+  "335d092f85": {
+    "es": "No es normal",
+    "en": "It is not normal"
+  },
+  "5b9592cba4": {
+    "es": "Acciones para revisar",
+    "en": "Actions to review"
+  },
+  "cc690c8414": {
+    "es": "Registros financieros que se salieron de lo común en los últimos 60 días. Es solo un aviso: nada fue bloqueado.",
+    "en": "Financial entries that were out of the ordinary in the last 60 days. It is only a warning: nothing was blocked."
+  },
+  "7a4cdd6500": {
+    "es": "Por revisar ({openCount})",
+    "en": "To review ({openCount})"
+  },
+  "f1c7816d53": {
+    "es": "Respondidas ({valor})",
+    "en": "Answered ({valor})"
+  },
+  "09cb9335e1": {
+    "es": "Nada para revisar ahora.",
+    "en": "Nothing to review right now."
+  },
+  "158e6e2d01": {
+    "es": "Ninguna respuesta todavía.",
+    "en": "No answers yet."
+  },
+  "fab231f807": {
+    "es": "Mostrando las {valor} más recientes.",
+    "en": "Showing the {valor} most recent."
+  },
+  "8528a2cd95": {
+    "es": "Para ver el registro, búsquelo por la descripción en",
+    "en": "To see the entry, search for its description in"
+  },
+  "6a1ebd8dbc": {
+    "es": "Cierre {closingDate} · {total}",
+    "en": "Closing {closingDate} · {total}"
+  },
+  "47596e8590": {
+    "es": "Factura verificada",
+    "en": "Statement checked"
+  },
+  "7e5607dbae": {
+    "es": "línea(s) por verificar",
+    "en": "line(s) to check"
+  },
+  "495d5e4bc0": {
+    "es": "Saldo deudor de la tarjeta hoy:",
+    "en": "Card balance owed today:"
+  },
+  "09593dc713": {
+    "es": "líneas de esta factura ya fueron verificadas.",
+    "en": "lines of this statement have already been checked."
+  },
+  "c7ce199a18": {
+    "es": "La próxima cierra alrededor del {nextClosingDate}.",
+    "en": "The next one closes around {nextClosingDate}."
+  },
+  "c60047ac03": {
+    "es": "Ver las líneas",
+    "en": "View the lines"
+  },
+  "e501535aef": {
+    "es": "Importar la próxima factura",
+    "en": "Import the next statement"
+  },
+  "115d547bc4": {
+    "es": "Otras cuentas",
+    "en": "Other accounts"
+  },
+  "757c36ce45": {
+    "es": "Composición del costo mensual de referencia",
+    "en": "Breakdown of the monthly reference cost"
+  },
+  "3cf7930a19": {
+    "es": "Pagado en cada uno de los últimos 12 meses",
+    "en": "Paid in each of the last 12 months"
+  },
+  "040edd51a0": {
+    "es": "Terceros",
+    "en": "Outsourced"
+  },
+  "857c288ad7": {
+    "es": "Cobrado de lo que vence en el período",
+    "en": "Received out of what falls due in the period"
+  },
+  "0fe9e6aa52": {
+    "es": "Pagado de lo que vence en el período",
+    "en": "Paid out of what falls due in the period"
+  },
+  "b0912a5ca0": {
+    "es": "{label}: {percent}%",
+    "en": "{label}: {percent}%"
+  },
+  "7f02179d47": {
+    "es": "Usado",
+    "en": "Used"
+  },
+  "cd08ceb858": {
+    "es": "Límite de crédito usado: {percent}%",
+    "en": "Credit limit used: {percent}%"
+  },
+  "4b2822ed3b": {
+    "es": "Compras de los últimos 12 meses",
+    "en": "Purchases in the last 12 months"
+  },
+  "30a250ea75": {
+    "es": "Cargas y otros conceptos",
+    "en": "Charges and other items"
+  },
+  "424de15fb8": {
+    "es": "Composición del costo del colaborador",
+    "en": "Breakdown of the employee cost"
+  },
+  "de2bff852f": {
+    "es": "Sin categoría",
+    "en": "No category"
+  },
+  "c6f5fa259d": {
+    "es": "Otras categorías",
+    "en": "Other categories"
+  },
+  "d06ed649f4": {
+    "es": "Compras de la factura por categoría",
+    "en": "Statement purchases by category"
+  },
+  "b15fabe8c2": {
+    "es": "Sin forma de pago",
+    "en": "No payment method"
+  },
+  "81a7e15a10": {
+    "es": "Entradas por forma de pago",
+    "en": "Money in by payment method"
+  },
+  "4f96641c70": {
+    "es": "Por entrega",
+    "en": "By delivery"
+  },
+  "92f0627110": {
+    "es": "Por cierre",
+    "en": "By closing date"
+  },
+  "fcf65d9e7b": {
+    "es": "Orden de la lista",
+    "en": "List order"
+  },
+  "7dc0184f11": {
+    "es": "Cerrado el",
+    "en": "Closed on"
+  },
+  "501d949898": {
+    "es": "Quién accede a los sectores",
+    "en": "Who can access the sectors"
+  },
+  "4eb452194e": {
+    "es": "El administrador y el gerente de producción ven todos los sectores. El sector sin nadie marcado queda abierto a todos.",
+    "en": "The administrator and the production manager see every sector. A sector with no one selected is open to everyone."
+  },
+  "888bda9573": {
+    "es": "Ninguna persona con usuario activo.",
+    "en": "No one with an active user."
+  },
+  "817a2e0e31": {
+    "es": "Gerentes de producción",
+    "en": "Production managers"
+  },
+  "c79ff2db73": {
+    "es": "Gerente de producción: {name}",
+    "en": "Production manager: {name}"
+  },
+  "308392412a": {
+    "es": "Acceso por sector",
+    "en": "Access by sector"
+  },
+  "3a2cc7a543": {
+    "es": "Todas las personas son gerentes de producción y ya ven todos los sectores.",
+    "en": "Everyone is a production manager and already sees every sector."
+  },
+  "bd9d20740a": {
+    "es": "abierto a todos",
+    "en": "open to everyone"
+  },
+  "b886fb4c69": {
+    "es": "Volvió a la lista",
+    "en": "Moved back to the list"
+  },
+  "9fea0c94ed": {
+    "es": "Inició",
+    "en": "Started"
+  },
+  "91272a7405": {
+    "es": "Pausó",
+    "en": "Paused"
+  },
+  "a829ef1c91": {
+    "es": "Señaló una pendencia",
+    "en": "Flagged an issue"
+  },
+  "00bf286f12": {
+    "es": "Concluyó",
+    "en": "Completed"
+  },
+  "61bc74400a": {
+    "es": "Canceló",
+    "en": "Canceled"
+  },
+  "9d7f853f6a": {
+    "es": "Historial del trabajo",
+    "en": "Job history"
+  },
+  "dcb62ab9d7": {
+    "es": "Ninguna acción registrada todavía.",
+    "en": "No actions recorded yet."
+  },
+  "46844847d0": {
+    "es": "Entrega: {scheduledDate}",
+    "en": "Delivery: {scheduledDate}"
+  },
+  "8e549d82b4": {
+    "es": "Marcar todos los pedidos de la pantalla",
+    "en": "Select all orders on screen"
+  },
+  "9b44caf0b0": {
+    "es": "Acción agrupada",
+    "en": "Grouped action"
+  },
+  "a90226390b": {
+    "es": "Gestores de producción",
+    "en": "Production managers"
+  },
+  "bb147c231c": {
+    "es": "Ningún sector de producción activo. Active los sectores en Producción › Sectores.",
+    "en": "No active production sector. Activate sectors under Production › Sectors."
+  },
+  "844ded57f7": {
+    "es": "Sector: {name} ·",
+    "en": "Sector: {name} ·"
+  },
+  "2e841ac648": {
+    "es": "Abierto a todos",
+    "en": "Open to everyone"
+  },
+  "7c806d8fb6": {
+    "es": "Gestor guardado",
+    "en": "Manager saved"
+  },
+  "18a47f6164": {
+    "es": "Configurar el gestor",
+    "en": "Configure the manager"
+  },
+  "8ae89946c1": {
+    "es": "Usuarios con acceso",
+    "en": "Users with access"
+  },
+  "4aef0bb9cf": {
+    "es": "Solo aparece quien tiene usuario activo. Sin nadie marcado, el gestor queda abierto a todos.",
+    "en": "Only people with an active user appear. With no one selected, the manager is open to everyone."
+  },
+  "c6136d8a19": {
+    "es": "No tiene permiso para configurar los gestores de producción.",
+    "en": "You do not have permission to configure the production managers."
+  },
+  "1b18076a72": {
+    "es": "Un gestor para cada sector, con quién accede.",
+    "en": "One manager per sector, with who can access it."
+  },
+  "9b22298b49": {
+    "es": "Configurar",
+    "en": "Configure"
+  },
+  "2b1f189dff": {
+    "es": "Inactivo",
+    "en": "Inactive"
+  },
+  "a7667ad8b7": {
+    "es": "Aquí quedan los trabajos de los productos sin composición aprobada. Los que tienen composición quedan en el Gestor de producción.",
+    "en": "Jobs for products without an approved composition stay here. Those with a composition are in the Production manager."
+  },
+  "6e268cf381": {
+    "es": "Buscar en los trabajos de este sector",
+    "en": "Search this sector's jobs"
+  },
+  "aaceb8eed8": {
+    "es": "Ningún trabajo encontrado con esa búsqueda.",
+    "en": "No jobs found for this search."
+  },
+  "ba63351f90": {
+    "es": "Individual (Play & Stop)",
+    "en": "Individual (Play & Stop)"
+  },
+  "a289a80012": {
+    "es": "Colectivo (arrastrar al colaborador)",
+    "en": "Team (drag the collaborator)"
+  },
+  "f085bdeaa4": {
+    "es": "Solo gerentes y administradores",
+    "en": "Managers and administrators only"
+  },
+  "85900138a7": {
+    "es": "Solo aparece quien tiene usuario activo. Sin nadie marcado, solo gerentes y administradores ven el gestor.",
+    "en": "Only people with an active user appear. With no one selected, only managers and administrators see the manager."
+  },
+  "a3e83737c7": {
+    "es": "{valor}: volver a los gestores",
+    "en": "{valor}: back to managers"
+  },
+  "9ae6f98b29": {
+    "es": "Por hacer ({open})",
+    "en": "To do ({open})"
+  },
+  "f6e6623e83": {
+    "es": "{hidden} tarea(s) fuera de su acceso",
+    "en": "{hidden} task(s) outside your access"
+  },
+  "a8603313e8": {
+    "es": "Abrir la imagen de {item}",
+    "en": "Open the image of {item}"
+  },
+  "a641f689b0": {
+    "es": "Los trabajos de este sector. Concluir aquí concluye el ícono del sector en la Agenda de entrega.",
+    "en": "This sector's jobs. Completing here completes the sector icon in the Delivery schedule."
+  },
+  "5a532a821e": {
+    "es": "{title}: volver a los sectores",
+    "en": "{title}: back to sectors"
+  },
+  "5121d34d8d": {
+    "es": "En el orden de la aprobación. Haga clic para ordenar por la entrega.",
+    "en": "Ordered by approval. Click to order by delivery."
+  },
+  "32274e576c": {
+    "es": "En el orden de la entrega. Haga clic para ordenar por la aprobación.",
+    "en": "Ordered by delivery. Click to order by approval."
+  },
+  "bb9c1272a4": {
+    "es": "Entrega {scheduledDate}",
+    "en": "Delivery {scheduledDate}"
+  },
+  "da82331c42": {
+    "es": "Ver los detalles de {item}",
+    "en": "View the details of {item}"
+  },
+  "50668033ad": {
+    "es": "Ver la imagen y los detalles",
+    "en": "View the image and details"
+  },
+  "22344f3218": {
+    "es": "Abrir la imagen en tamaño completo",
+    "en": "Open the image in full size"
+  },
+  "bad7a877cf": {
+    "es": "Este ítem no tiene imagen. Viene del presupuesto o del registro del producto.",
+    "en": "This item has no image. It comes from the quote or from the product record."
+  },
+  "99f55dc0cd": {
+    "es": "Cantidad y medida",
+    "en": "Quantity and size"
+  },
+  "41693b809d": {
+    "es": "Complementos de este sector",
+    "en": "Add-ons for this sector"
+  },
+  "a9126e249c": {
+    "es": "Descripción del pedido",
+    "en": "Order description"
+  },
+  "875a92c4d2": {
+    "es": "El flujo del ítem",
+    "en": "Item workflow"
+  },
+  "fd66efddec": {
+    "es": "Abrir el pedido",
+    "en": "Open the order"
+  },
+  "345dfb4495": {
+    "es": "Ver toda la información de {item}",
+    "en": "View all the information for {item}"
+  },
+  "883025f72e": {
+    "es": "Ver toda la información",
+    "en": "View all the information"
+  },
+  "22a908698d": {
+    "es": "Hola, {name}: los sectores en los que trabajas",
+    "en": "Hello, {name}: the departments you work in"
+  },
+  "8937567fdc": {
+    "es": "Tu usuario no está vinculado a un colaborador de producción",
+    "en": "Your user is not linked to a production employee"
+  },
+  "e134b8f8af": {
+    "es": "Mostrando la fecha de aprobación. Haz clic para ver la entrega.",
+    "en": "Showing the approval date. Click to see the delivery date."
+  },
+  "407baa2191": {
+    "es": "Mostrando la fecha de entrega. Haz clic para ver la aprobación.",
+    "en": "Showing the delivery date. Click to see the approval date."
+  },
+  "4c138483b1": {
+    "es": "O.S. y cliente",
+    "en": "Work order and customer"
+  },
+  "f1951b6cca": {
+    "es": "Etapa y máquina",
+    "en": "Stage and machine"
+  },
+  "05a5d55792": {
+    "es": "({breakExcess})",
+    "en": "({breakExcess})"
+  },
+  "8b130cd5bb": {
+    "es": "({dayExcess})",
+    "en": "({dayExcess})"
+  },
+  "a341d6d85d": {
+    "es": "Pasa {valor} del horario del descanso",
+    "en": "Runs {valor} into the break"
+  },
+  "2b96f2f5ce": {
+    "es": "Termina {valor} después de la jornada",
+    "en": "Ends {valor} after working hours"
+  },
+  "feed2e0c97": {
+    "es": "O.S. {number} · {client} · {itemName}",
+    "en": "W.O. {number} · {client} · {itemName}"
+  },
+  "1d2e12b8ad": {
+    "es": "Qué está impidiendo el trabajo",
+    "en": "What is blocking the job"
+  },
+  "9a37b76a6f": {
+    "es": "La tarea queda marcada con pendiente y el reloj de quien está en ella se detiene, hasta que alguien haga clic en Continuar.",
+    "en": "The task is flagged as having an issue and the clock of whoever is on it stops, until someone clicks Continue."
+  },
+  "080f1c6678": {
+    "es": "Otros ítems de la O.S. {number}",
+    "en": "Other items in W.O. {number}"
+  },
+  "3eb5574a2a": {
+    "es": "No se pudieron cargar los ítems de esta orden de servicio. Cierra y abre de nuevo para intentarlo otra vez.",
+    "en": "Could not load the items of this work order. Close and open again to retry."
+  },
+  "e8486f5673": {
+    "es": "Esta orden de servicio no tiene otros ítems en producción.",
+    "en": "This work order has no other items in production."
+  },
+  "f473a4dfe2": {
+    "es": "1 etapa fuera de tu acceso.",
+    "en": "1 stage outside your access."
+  },
+  "008c594010": {
+    "es": "{hidden} etapas fuera de tu acceso.",
+    "en": "{hidden} stages outside your access."
+  },
+  "ffd8ed79c3": {
+    "es": "{name}: {open} {valor}",
+    "en": "{name}: {open} {valor}"
+  },
+  "6a8daf229a": {
+    "es": "Ampliar la imagen",
+    "en": "Enlarge the image"
+  },
+  "4cafb38b31": {
+    "es": "Ampliar la imagen de {itemName}",
+    "en": "Enlarge the image of {itemName}"
+  },
+  "7809b85768": {
+    "es": "Ampliar: {name}",
+    "en": "Enlarge: {name}"
+  },
+  "4eb0399108": {
+    "es": "Ampliar la imagen {name}",
+    "en": "Enlarge the image {name}"
+  },
+  "922eb05394": {
+    "es": "Ocultar las imágenes de otros sectores",
+    "en": "Hide images from other departments"
+  },
+  "a0a1285f78": {
+    "es": "Ver las imágenes de otros sectores ({valor})",
+    "en": "See images from other departments ({valor})"
+  },
+  "543709eb31": {
+    "es": "· {sectorName}",
+    "en": "· {sectorName}"
+  },
+  "7c140adfcd": {
+    "es": "Ampliar la imagen {name} de {stageName}",
+    "en": "Enlarge the image {name} of {stageName}"
+  },
+  "3b78682605": {
+    "es": "Ocultar observaciones e imágenes para la producción",
+    "en": "Hide notes and images for production"
+  },
+  "3834707fa8": {
+    "es": "Observaciones e imágenes para la producción",
+    "en": "Notes and images for production"
+  },
+  "2e5dd65ed6": {
+    "es": "Cada etapa admite hasta {MAX_PER_STAGE} imágenes.",
+    "en": "Each stage takes up to {MAX_PER_STAGE} images."
+  },
+  "d982dd0925": {
+    "es": "No fue posible enviar {name}.",
+    "en": "Could not upload {name}."
+  },
+  "8a7a8b0b99": {
+    "es": "Ampliar: {valor}",
+    "en": "Enlarge: {valor}"
+  },
+  "e0934e1589": {
+    "es": "Ampliar la imagen {valor} de {stageName}",
+    "en": "Enlarge the image {valor} of {stageName}"
+  },
+  "fcf4c9e9bc": {
+    "es": "Quitar la imagen {valor} de {stageName}",
+    "en": "Remove the image {valor} from {stageName}"
+  },
+  "2fd0358a3b": {
+    "es": "Imágenes para la producción de {stageName}",
+    "en": "Images for production of {stageName}"
+  },
+  "ff7c2f5ed8": {
+    "es": "Agregar imágenes",
+    "en": "Add images"
+  },
+  "dabd639bb8": {
+    "es": "Cerrar la imagen",
+    "en": "Close the image"
+  },
+  "e3eeb9a9c4": {
+    "es": "Imagen anterior",
+    "en": "Previous image"
+  },
+  "7ad7074f59": {
+    "es": "Imagen siguiente",
+    "en": "Next image"
+  },
+  "4edda00bdf": {
+    "es": "No se pudo abrir el proceso.",
+    "en": "Could not open the process."
+  },
+  "55170290a6": {
+    "es": "Dé un nombre al proceso.",
+    "en": "Give the process a name."
+  },
+  "bf3325e6b8": {
+    "es": "Informe el precio de venta del proceso.",
+    "en": "Enter the selling price of the process."
+  },
+  "4b7997d9fd": {
+    "es": "Registre un grupo de productos antes de crear el proceso. Está en Registros › Productos, en el botón Grupos de productos.",
+    "en": "Add a product group before creating the process. It is under Records › Products, in the Product groups button."
+  },
+  "baf89d713d": {
+    "es": "Ningún proceso registrado",
+    "en": "No processes yet"
+  },
+  "03d59853d3": {
+    "es": "Registre el primer proceso y luego elija, en cada producto, los procesos que ofrece",
+    "en": "Add the first process, then choose in each product the processes it offers"
+  },
+  "0bdd329608": {
+    "es": "Tabulado por cantidad",
+    "en": "Priced by quantity"
+  },
+  "0d53db63e9": {
+    "es": "Tabulado por tamaño",
+    "en": "Priced by size"
+  },
+  "cae25b49f3": {
+    "es": "Lo que se puede añadir a un ítem del pedido: acabados, servicios adicionales y gastos cobrados aparte.",
+    "en": "What can be added to an order item: finishing, extra services and expenses charged separately."
+  },
+  "0d5cee1694": {
+    "es": "Este proceso tiene precio por cantidad. Al guardar un precio por tamaño, el precio por cantidad deja de valer.",
+    "en": "This process has quantity pricing. Saving a price by size replaces the quantity pricing."
+  },
+  "3f0c88388a": {
+    "es": "Elija el sector que hace este proceso. En el pedido aprobado, entra en la producción de ese sector.",
+    "en": "Choose the department that does this process. On the approved order, it goes to that department’s production."
+  },
+  "c1e6a44b6d": {
+    "es": "Activado, el proceso entra con la misma medida y la misma cantidad del ítem al que se añadió.",
+    "en": "When on, the process uses the same size and quantity as the item it was added to."
+  },
+  "856d354e28": {
+    "es": "Guarde el producto para añadir sus procesos: acabados, servicios adicionales o gastos cobrados aparte.",
+    "en": "Save the product to add its processes: finishing, extra services or expenses charged separately."
+  },
+  "6484f6b0e5": {
+    "es": "Proceso actualizado",
+    "en": "Process updated"
+  },
+  "974c5bcce4": {
+    "es": "Cree el proceso aquí o añada uno que ya existe. El mismo proceso sirve para varios productos, y su precio es uno solo.",
+    "en": "Create the process here or add an existing one. The same process serves several products, and it has a single price."
+  },
+  "761c95e4df": {
+    "es": "En el pedido, al concluir el ítem, el vendedor marca los procesos que quiere.",
+    "en": "On the order, when the item is done, the salesperson ticks the processes they want."
+  },
+  "453ec29407": {
+    "es": "Elija los procesos ya registrados",
+    "en": "Choose from existing processes"
+  },
+  "346ba0e702": {
+    "es": "Registre un grupo de productos antes de ofrecer el proceso en el pedido. Está en Registros › Productos, en el botón Grupos de productos.",
+    "en": "Add a product group before offering the process on orders. It is under Records › Products, in the Product groups button."
+  },
+  "844369d204": {
+    "es": "Precio de venta actualizado",
+    "en": "Selling price updated"
+  },
+  "197f53efc9": {
+    "es": "El proceso pasó a ofrecerse en el pedido",
+    "en": "The process is now offered on orders"
+  },
+  "33a80aa9fa": {
+    "es": "Ofrecer en el pedido",
+    "en": "Offer on orders"
+  },
+  "1a1354f16b": {
+    "es": "El precio por el que el proceso entra en el pedido.",
+    "en": "The price at which the process goes on the order."
+  },
+  "b3b140fc69": {
+    "es": "El proceso pasa a poder elegirse en los productos y añadirse al ítem en el pedido.",
+    "en": "The process can now be chosen in products and added to the item on the order."
+  },
+  "fa86601229": {
+    "es": "Solo en la composición",
+    "en": "Build-up only"
+  },
+  "9621ab8ac7": {
+    "es": "Este proceso entra en los productos por su composición. El pedido no lo ofrece para añadir al ítem.",
+    "en": "This process goes into products through their build-up. The order does not offer it to add to the item."
+  },
+  "c7a53b3f72": {
+    "es": "Ofrecido en el pedido",
+    "en": "Offered on orders"
+  },
+  "066996a205": {
+    "es": ", tabulado por cantidad",
+    "en": ", priced by quantity"
+  },
+  "c5617a8f6e": {
+    "es": ", tabulado por tamaño",
+    "en": ", priced by size"
+  },
+  "6dd9f15476": {
+    "es": "Precio por tamaño",
+    "en": "Price by size"
+  },
+  "75364416be": {
+    "es": "Volver al precio de venta",
+    "en": "Back to the selling price"
+  },
+  "58136b57d3": {
+    "es": "Aprobar la composición para la venta",
+    "en": "Approve the build-up for sale"
+  },
+  "09cb001d6b": {
+    "es": "Ofrecido en el pedido · se vende por la composición",
+    "en": "Offered on orders · sells by the build-up"
+  },
+  "a71df7e3a1": {
+    "es": "Ofrecido en el pedido · se vende por el precio de venta",
+    "en": "Offered on orders · sells by the selling price"
+  },
+  "66e078cfe1": {
+    "es": "Procesos de este sector",
+    "en": "Processes of this department"
+  },
+  "63aabe15d5": {
+    "es": "Procesos marcados: {total}",
+    "en": "Processes selected: {total}"
+  },
+  "5c8d5a3e45": {
+    "es": "Cambie la cantidad de este proceso. El valor del ítem se recalcula.",
+    "en": "Change the quantity of this process. The item value is recalculated."
+  },
+  "abe9b13c9b": {
+    "es": "Una variación es el mismo producto en versiones diferentes, como tamaños, colores o papeles, cada una con su precio.",
+    "en": "A variation is the same product in different versions, such as sizes, colors or papers, each with its own price."
+  },
+  "8e1f02bba6": {
+    "es": "Elija Mostrar las variaciones para ver cada versión debajo del producto.",
+    "en": "Choose Show variations to see each version under the product."
+  },
   "0fe67f5fc8": {
     "es": "Marca Ver para que Por cobrar y Por pagar aparezcan en el menú del administrador. Editar, crear y eliminar se habilitan junto.",
     "en": "Check View to show Receivable and Payable in the administrator's menu. Edit, create and delete are granted along with it."
@@ -27502,6 +28650,430 @@
   "44f96e87be": {
     "es": "Ítems sin destino: {pending}",
     "en": "Items without a destination: {pending}"
+  },
+  "a7c5f9fc45": {
+    "es": "Aún no fue posible completar: {valor}",
+    "en": "Still could not complete: {valor}"
+  },
+  "d1401b8c55": {
+    "es": "Orden completada.",
+    "en": "Order completed."
+  },
+  "bd61745d8b": {
+    "es": "Esta orden aún no se completó",
+    "en": "This order has not been completed yet"
+  },
+  "3bdfc65ac1": {
+    "es": "Faltó crear:",
+    "en": "Still to create:"
+  },
+  "fe367edca2": {
+    "es": ". Motivo:",
+    "en": ". Reason:"
+  },
+  "7bfa742a05": {
+    "es": "El sistema vuelve a intentar por sí solo. Si el motivo es un registro, corríjalo y use Intentar ahora.",
+    "en": "The system retries on its own. If the reason is a record, fix it and use Try now."
+  },
+  "50e55096dc": {
+    "es": "Intentar ahora",
+    "en": "Try now"
+  },
+  "e27a8994e1": {
+    "es": "Ningún archivo",
+    "en": "No files"
+  },
+  "4c65040ec7": {
+    "es": "Añadir archivos",
+    "en": "Add files"
+  },
+  "58710b6db7": {
+    "es": "Orden de los sectores",
+    "en": "Department order"
+  },
+  "871024b943": {
+    "es": "Use las flechas al final de cada línea para poner los sectores en el orden en que el trabajo pasa por la empresa.",
+    "en": "Use the arrows at the end of each row to put the departments in the order the work goes through the company."
+  },
+  "453c988c71": {
+    "es": "Ese orden aparece en las listas de sectores, en la producción y en la cotización. En la cotización, Creación va siempre primero e Instalación al final.",
+    "en": "This order shows in department lists, in production and in the quote. In the quote, Creation always comes first and Installation last."
+  },
+  "45aa49320a": {
+    "es": "La preparación cuenta una vez por pedido.",
+    "en": "Setup counts once per order."
+  },
+  "3cb6342640": {
+    "es": "Monte aquí lo que este proceso usa para hacerse: la máquina, el material y la mano de obra. Añada cada uno e informe el consumo.",
+    "en": "Build here what this process uses to be done: the machine, the material and the labor. Add each one and enter the consumption."
+  },
+  "8d29c60871": {
+    "es": "Lo que monte vale para todos los productos que usan este proceso.",
+    "en": "What you build applies to every product that uses this process."
+  },
+  "3edb06d577": {
+    "es": "Ejemplos: la doble cara va después del adhesivo, del PVC y del ACM; después de la impresión van el refilado y la laminación.",
+    "en": "Examples: double-sided comes after vinyl, PVC and ACM; after printing come trimming and lamination."
+  },
+  "615f8819e4": {
+    "es": "Registre un grupo de productos antes de poner precio al proceso. Está en Registros › Productos, en el botón Grupos de productos.",
+    "en": "Create a product group before pricing the process. It is in Records › Products, under the Product groups button."
+  },
+  "b4a1d6ca90": {
+    "es": "Campo de la cotización",
+    "en": "Quote field"
+  },
+  "462ac1c2f6": {
+    "es": "El valor que el vendedor indica en la venta y que este cálculo usa.",
+    "en": "The value the salesperson enters in the sale and that this calculation uses."
+  },
+  "7a6dd3377d": {
+    "es": "Nombre del campo",
+    "en": "Field name"
+  },
+  "9dc40f076e": {
+    "es": "Ya existe un campo con ese nombre. Elíjalo en la lista de tipos de cálculo.",
+    "en": "A field with that name already exists. Pick it from the list of calculation types."
+  },
+  "e2c5a032da": {
+    "es": "Crear campo",
+    "en": "Create field"
+  },
+  "0e71c52680": {
+    "es": "Los valores que el vendedor indica en la venta y que los cálculos de este proceso usan.",
+    "en": "The values the salesperson enters in the sale and that this process's calculations use."
+  },
+  "0b6b3a0145": {
+    "es": "El proceso",
+    "en": "The process"
+  },
+  "ffc517ba82": {
+    "es": "Tarea en la producción",
+    "en": "Production task"
+  },
+  "d0ba0d3ba1": {
+    "es": "Elija el tipo de tarea en que este proceso se convierte en la producción. Es el que lleva el trabajo al gestor correcto.",
+    "en": "Choose the type of task this process becomes in production. It is what takes the work to the right board."
+  },
+  "cc4976fe09": {
+    "es": "Elija Una unidad cuando el proceso entra una vez en cada pieza.",
+    "en": "Choose One unit when the process goes once into each piece."
+  },
+  "f554c6300f": {
+    "es": "Elija El vendedor indica cuando la cantidad se escribe en la venta.",
+    "en": "Choose The salesperson enters when the quantity is typed in the sale."
+  },
+  "70b2df158b": {
+    "es": "En relación con el ítem",
+    "en": "In relation to the item"
+  },
+  "061d421dd4": {
+    "es": "Elija En cada pieza cuando el proceso se repite en cada pieza del ítem, como un acabado.",
+    "en": "Choose On each piece when the process repeats on every piece of the item, like a finish."
+  },
+  "8a860e82c4": {
+    "es": "Elija Una sola vez cuando se hace una vez en el pedido, como la creación del arte.",
+    "en": "Choose Only once when it is done once in the order, like creating the artwork."
+  },
+  "3ec78e7bfe": {
+    "es": "En cada pieza",
+    "en": "On each piece"
+  },
+  "bd12d7f037": {
+    "es": "Una sola vez",
+    "en": "Only once"
+  },
+  "cc924af429": {
+    "es": "Elija de dónde viene la medida de este proceso en la venta: sin medida, escrita por el vendedor o fija.",
+    "en": "Choose where this process's size comes from in the sale: no size, typed by the salesperson or fixed."
+  },
+  "b88faa91e7": {
+    "es": "Lo que el proceso usa",
+    "en": "What the process uses"
+  },
+  "964d0d3abc": {
+    "es": "Valores en {measureText}",
+    "en": "Values for {measureText}"
+  },
+  "1e4c526fc6": {
+    "es": "Precio guardado",
+    "en": "Price saved"
+  },
+  "c241676483": {
+    "es": "Precio por {unitKind}",
+    "en": "Price per {unitKind}"
+  },
+  "82731b029f": {
+    "es": "Indique el precio de este proceso.",
+    "en": "Enter the price of this process."
+  },
+  "7ca03d72bd": {
+    "es": "Elija Precio de tabla para vender por el precio y por las tablas de este proceso.",
+    "en": "Choose Listed price to sell by this process's price and tables."
+  },
+  "1d3d400ffb": {
+    "es": "Elija Por la composición para que el precio salga de lo que el proceso usa. Antes, arme la composición justo abajo.",
+    "en": "Choose By the build-up so the price comes from what the process uses. First, set up the build-up just below."
+  },
+  "9cc6da3e37": {
+    "es": "Precio de tabla",
+    "en": "Listed price"
+  },
+  "f898b02ed9": {
+    "es": "Por la composición",
+    "en": "By the build-up"
+  },
+  "d493b625da": {
+    "es": "Tablas",
+    "en": "Tables"
+  },
+  "2cbf13fc54": {
+    "es": "Por cantidad · en uso",
+    "en": "By quantity · in use"
+  },
+  "3196fdd5f8": {
+    "es": "Por tamaño de la hoja · en uso",
+    "en": "By sheet size · in use"
+  },
+  "88616319b6": {
+    "es": "Por tamaño de la hoja",
+    "en": "By sheet size"
+  },
+  "fdce67344f": {
+    "es": "Valor por rango · {fieldName}",
+    "en": "Value by tier · {fieldName}"
+  },
+  "08910d5164": {
+    "es": "El proceso fue creado, pero el precio no se guardó: {valor}",
+    "en": "The process was created, but the price was not saved: {valor}"
+  },
+  "48d9d03c4b": {
+    "es": "Después de guardar, arme los recursos en la pestaña Composición y las etapas de antes y después en la pestaña Etapas.",
+    "en": "After saving, set up the resources in the Build-up tab and the steps before and after in the Steps tab."
+  },
+  "9fc5b4f044": {
+    "es": "Este proceso aún no tiene recursos. Agregue arriba la máquina, el material y la mano de obra que usa.",
+    "en": "This process has no resources yet. Add above the machine, the material and the labor it uses."
+  },
+  "4648bd8fef": {
+    "es": "Esta etapa aún no tiene recursos. Agregue abajo la máquina, el material y la mano de obra que usa.",
+    "en": "This step has no resources yet. Add below the machine, the material and the labor it uses."
+  },
+  "452c8adce9": {
+    "es": "Proceso sin composición",
+    "en": "Process without build-up"
+  },
+  "28bcc9ce8a": {
+    "es": "Composición con línea sin ítem",
+    "en": "Build-up with a line without an item"
+  },
+  "619dd8213e": {
+    "es": "Este proceso aún no tiene composición. Haga clic en las capas, al final de la línea, y agregue la máquina, el material y la mano de obra que usa.",
+    "en": "This process has no build-up yet. Click the layers icon at the end of the row and add the machine, the material and the labor it uses."
+  },
+  "045eba365e": {
+    "es": "Hay una línea de la composición sin el ítem elegido. Haga clic en las capas, al final de la línea, y elija el ítem de cada recurso.",
+    "en": "There is a build-up line without the item chosen. Click the layers icon at the end of the row and choose the item for each resource."
+  },
+  "6354dfe12b": {
+    "es": "Pegue el pedido del cliente tal como llegó, grabe un audio o adjunte el audio o la foto del pedido. La IA arma el borrador con los productos de su catálogo; usted revisa y aplica. Nada se guarda antes de eso.",
+    "en": "Paste the customer request as it came, record an audio message, or attach the audio or a photo of the request. The AI builds the draft with the products from your catalog; you review and apply. Nothing is saved before that."
+  },
+  "55225ec852": {
+    "es": "Revise el texto antes de armar: corrija lo que la lectura entendió mal. El archivo no se guarda.",
+    "en": "Check the text before building: fix anything the reading got wrong. The file is not stored."
+  },
+  "4f44d60ced": {
+    "es": "No se pudo copiar. Seleccione el texto y cópielo.",
+    "en": "Couldn't copy. Select the text and copy it."
+  },
+  "dcc31d0051": {
+    "es": "Gracias. Esto ayuda a mejorar el asistente.",
+    "en": "Thank you. This helps improve the assistant."
+  },
+  "01c1ee5204": {
+    "es": "Consultado: {valor}",
+    "en": "Sources: {valor}"
+  },
+  "22436dacce": {
+    "es": "Copiar la respuesta",
+    "en": "Copy the answer"
+  },
+  "f0442d1bf1": {
+    "es": "Respuesta útil",
+    "en": "Helpful answer"
+  },
+  "4c3b06eabf": {
+    "es": "La respuesta no ayudó",
+    "en": "The answer didn't help"
+  },
+  "7e8d9e48f0": {
+    "es": "No ayudó",
+    "en": "Not helpful"
+  },
+  "23dbade624": {
+    "es": "¿Qué le faltó a la respuesta? (opcional)",
+    "en": "What was missing from the answer? (optional)"
+  },
+  "a91a95517c": {
+    "es": "Enviar",
+    "en": "Send"
+  },
+  "95933149b8": {
+    "es": "Abrir asistente IA: {attention} {valor} para hoy",
+    "en": "Open AI assistant: {attention} {valor} for today"
+  },
+  "c0bd4dbfb8": {
+    "es": "Ver las conversaciones",
+    "en": "See conversations"
+  },
+  "7c14962b16": {
+    "es": "Todavía trabajando en la respuesta...",
+    "en": "Still working on the answer..."
+  },
+  "5df9b8bdb4": {
+    "es": "El archivo supera los 4 MB. Envíe un audio más corto o una foto más pequeña.",
+    "en": "The file is over 4 MB. Send a shorter audio or a smaller photo."
+  },
+  "e10be7f1f7": {
+    "es": "Detener y transcribir",
+    "en": "Stop and transcribe"
+  },
+  "4892ac429d": {
+    "es": "Cancelar la grabación",
+    "en": "Cancel recording"
+  },
+  "f82ee1c129": {
+    "es": "Grabar la pregunta en audio",
+    "en": "Record your question as audio"
+  },
+  "eb8840e5fb": {
+    "es": "Grabar audio",
+    "en": "Record audio"
+  },
+  "bb1a92817b": {
+    "es": "Adjuntar audio o foto",
+    "en": "Attach audio or photo"
+  },
+  "936eeafc9b": {
+    "es": "Adjuntar audio",
+    "en": "Attach audio"
+  },
+  "400e0f780e": {
+    "es": "Leyendo el archivo...",
+    "en": "Reading the file..."
+  },
+  "e9b1274e09": {
+    "es": "¿Cuánto vendí este mes?",
+    "en": "How much did I sell this month?"
+  },
+  "077426b3c1": {
+    "es": "¿A quién debo volver a contactar hoy?",
+    "en": "Who should I follow up with today?"
+  },
+  "bd4f7b54c1": {
+    "es": "¿Qué clientes compraron más en los últimos 90 días?",
+    "en": "Which customers bought the most in the last 90 days?"
+  },
+  "c49c65000f": {
+    "es": "¿Quién está atrasado en las cuentas por cobrar?",
+    "en": "Who is overdue in accounts receivable?"
+  },
+  "ff7deaee17": {
+    "es": "¿Qué vence esta semana en las cuentas por pagar?",
+    "en": "What's due this week in accounts payable?"
+  },
+  "621b638d0b": {
+    "es": "¿Cómo está la caja hoy?",
+    "en": "How is the cash today?"
+  },
+  "dbf7e54429": {
+    "es": "¿Se rechazó alguna nota fiscal en los últimos días?",
+    "en": "Was any invoice rejected in the last few days?"
+  },
+  "f19ca39406": {
+    "es": "¿Qué registros están incompletos?",
+    "en": "Which records are incomplete?"
+  },
+  "f5a1ef55e6": {
+    "es": "¿Cómo registro un producto que se vende por m²?",
+    "en": "How do I add a product sold per m²?"
+  },
+  "be6e55e300": {
+    "es": "Pregunte sobre caja, ventas, clientes, informes o el uso del sistema. Para armar una cotización, pegue el pedido del cliente o use “Armar con IA” en la pantalla de cotizaciones, que también acepta audio y foto.",
+    "en": "Ask about cash, sales, customers, reports or how to use the system. To build a quote, paste the customer request or use “Build with AI” on the quotes screen, which also accepts audio and photos."
+  },
+  "cd7ac8837a": {
+    "es": "Preguntar",
+    "en": "Ask"
+  },
+  "ef0907dfd4": {
+    "es": "Nada requiere atención hoy.",
+    "en": "Nothing needs attention today."
+  },
+  "b4ffe17e58": {
+    "es": "Pruebe a preguntar",
+    "en": "Try asking"
+  },
+  "c3f9c875bc": {
+    "es": "Este navegador no graba audio.",
+    "en": "This browser can't record audio."
+  },
+  "591eeedbf9": {
+    "es": "Abriendo el micrófono…",
+    "en": "Opening the microphone…"
+  },
+  "318f59b933": {
+    "es": "Primeros pasos",
+    "en": "First steps"
+  },
+  "0a5b2e1cdf": {
+    "es": "Y 1 aviso nuevo más.",
+    "en": "And 1 more new notice."
+  },
+  "5c2d733b80": {
+    "es": "Y {others} avisos nuevos más.",
+    "en": "And {others} more new notices."
+  },
+  "21536c1ee4": {
+    "es": "Cerrar el aviso",
+    "en": "Close the notice"
+  },
+  "201b6815f4": {
+    "es": "Ver en el asistente",
+    "en": "See in the assistant"
+  },
+  "aa7c8230b8": {
+    "es": "No se pudo deshacer.",
+    "en": "Couldn't undo."
+  },
+  "6cb72e7855": {
+    "es": "Resuelto",
+    "en": "Resolved"
+  },
+  "558f8eace1": {
+    "es": "Recordar mañana",
+    "en": "Remind me tomorrow"
+  },
+  "3cea050b37": {
+    "es": "Recibir por correo por la mañana",
+    "en": "Get it by email in the morning"
+  },
+  "e42dbacabf": {
+    "es": "De lunes a sábado, después de las 7 h, solo cuando haya avisos.",
+    "en": "Monday to Saturday, after 7 a.m., only when there are notices."
+  },
+  "372e2e3413": {
+    "es": "vuelve mañana.",
+    "en": "will be back tomorrow."
+  },
+  "2e8bdb77fd": {
+    "es": "salió de la lista.",
+    "en": "is off the list."
+  },
+  "68c2749f67": {
+    "es": "salió de la lista. Vuelve si entra algo nuevo o si sigue pendiente en 7 días.",
+    "en": "is off the list. It comes back if something new comes in or if it is still pending in 7 days."
   },
   "d95bbb166a": {
     "es": "La imagen todavía se está enviando.",

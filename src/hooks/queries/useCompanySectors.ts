@@ -20,5 +20,20 @@ export function useCompanySectors() {
     [sectors],
   )
 
-  return { sectors: names, isLoading, isError }
+  // O setor em que um cadastro novo começa: o primeiro de produção, porque
+  // é o caso comum de um processo; sem nenhum, o primeiro da lista
+  const defaultSector = useMemo(
+    () =>
+      (sectors || []).find(
+        (sector) =>
+          sector.isActive &&
+          (sector.kind === 'PRODUCTION' ||
+            (sector as { isProductionStage?: boolean }).isProductionStage),
+      )?.name ??
+      names[0] ??
+      '',
+    [sectors, names],
+  )
+
+  return { sectors: names, defaultSector, isLoading, isError }
 }

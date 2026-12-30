@@ -13,13 +13,16 @@ export type {
   DashboardFinanceCards,
   DashboardFinanceWeek,
   DashboardOpenQuotations,
+  DashboardSuspicious,
+  SuspiciousAlert,
+  SuspiciousAnswered,
   SalesGoalData,
   SalesGoalProgress,
   SalesGoalSeller,
   SalesGoalSource,
 } from './dashboard-servidor'
 
-export { updateSalesGoals } from './dashboard-servidor'
+export { updateSalesGoals, reviewSuspicious } from './dashboard-servidor'
 
 export const getDashboardFinancialOverview = pelaRota(
   'painel.getDashboardFinancialOverview',
@@ -64,6 +67,10 @@ export const getDashboardDeliveries = pelaRota(
 export const getDashboardAttention = pelaRota(
   'painel.getDashboardAttention',
   servidor.getDashboardAttention,
+)
+export const getDashboardSuspicious = pelaRota(
+  'painel.getDashboardSuspicious',
+  servidor.getDashboardSuspicious,
 )
 export const getDashboardOpenQuotations = pelaRota(
   'painel.getDashboardOpenQuotations',

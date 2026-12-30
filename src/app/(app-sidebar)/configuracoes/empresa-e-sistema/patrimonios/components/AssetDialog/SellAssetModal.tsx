@@ -5,6 +5,7 @@ import { SaleAccountHint } from '../AssetHints'
 import { useState } from 'react'
 
 // UI
+import { BrlInput } from '@/components/common/BrlInput'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import {
@@ -198,14 +199,12 @@ export function SellAssetModal({ asset, open, onOpenChange }: Props) {
                   <label htmlFor="sell-value" className="text-sm font-medium">
                     Valor recebido
                   </label>
-                  <Input
+                  <BrlInput
                     id="sell-value"
-                    type="number"
-                    min={0}
-                    step="0.01"
-                    startAdornment={<span className="text-sm">R$</span>}
-                    value={value}
-                    onChange={(event) => setValue(event.target.value)}
+                    value={Math.round(Number(value || 0) * 100)}
+                    onChange={(cents) =>
+                      setValue(cents ? String(cents / 100) : '')
+                    }
                   />
                 </div>
                 <div className="space-y-1.5">

@@ -242,7 +242,7 @@ export function PlanTrail({ planStates }: Props) {
                   ? `Cobrança anual de ${formatCurrencyToBrl(recurringCents)}`
                   : 'Cobrança mensal'
               }
-              ctaLabel="Começar"
+              ctaLabel="Contratar"
               onCta={beginContracting}
             />
           </div>

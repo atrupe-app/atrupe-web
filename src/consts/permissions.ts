@@ -190,6 +190,13 @@ export const permissionsData = [
         name: 'Concluir tudo na agenda de entrega',
         key: 'delivery_schedule_finish_all',
       },
+      // Ver todos os gerenciadores de produção, e não só aqueles em que a
+      // pessoa foi adicionada (Maicol, 26/12/2026): o "gerente de produção",
+      // como "ver vendas de outros vendedores" no comercial
+      {
+        name: 'Ver todos os gerenciadores de produção',
+        key: 'all_managers',
+      },
       // Agendar, fechar e cancelar as saídas dos veículos (fase 1)
       {
         name: 'Agendar veículos',

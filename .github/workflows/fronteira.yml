@@ -18,6 +18,9 @@ jobs:
     # esta fronteira)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    # Roda o código do commit (e do PR): token só de leitura, sem segredo
+    permissions:
+      contents: read
     env:
       NEXT_PUBLIC_DEMO_DATA: 'off'
       NEXT_PUBLIC_REVIEW_MARKS: 'off'

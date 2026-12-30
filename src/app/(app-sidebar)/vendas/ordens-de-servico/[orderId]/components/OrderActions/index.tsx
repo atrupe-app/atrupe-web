@@ -9,9 +9,9 @@ import { toast } from 'sonner'
 // dele chegam como undefined na renderização do servidor e derrubam a página
 // com "Element type is invalid". Biblioteca e documento são carregados dentro
 // do clique que gera o PDF
+import { useIconOnlyWhenWrapping } from '@/hooks/useIconOnlyWhenWrapping'
 import { CancelOrder } from './CancelOrder'
 import { EmitNfe } from './EmitNfe'
-import { ReprocessApproval } from './ReprocessApproval'
 import { RedoOrder } from './RedoOrder'
 import { RentalActions } from './RentalActions'
 import { CutPlanButton } from './CutPlanButton'
@@ -19,7 +19,7 @@ import { CustomButton } from '@/components/common/CustomButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { buildPdfFileName } from '@/components/common/PrintQuotation/buildPdfFileName'
 // Icons
-import { IconPrinter } from '@tabler/icons-react'
+import { IconClipboardList, IconPrinter } from '@tabler/icons-react'
 
 // Types
 import { OrderType } from '@/types/sales/order'
@@ -102,15 +102,21 @@ export function OrderActions({ data }: Props) {
   const canCancel = status.notCanceled
 
   const { hasFeature } = usePlanFeatures()
+  // Sem caber numa linha, a fileira mostra só os ícones (29/12/2026)
+  const actionsRow = useIconOnlyWhenWrapping<HTMLDivElement>()
   const hasFiscalModule = hasFeature('nota_fiscal')
 
   return (
     <>
-      <div className="flex flex-wrap justify-between gap-4">
+      <div
+        ref={actionsRow.ref}
+        data-icon-only={actionsRow.iconOnly || undefined}
+        className="flex flex-wrap justify-between gap-4"
+      >
         <div className="flex flex-wrap gap-4">
           <PermissionGate permissions={['sale:order:view']}>
             <CustomButton
-              icon={IconPrinter}
+              icon={IconClipboardList}
               title="Via de produção"
               onClick={handleGeneratePDF}
               isLoading={isLoadingPDF}
@@ -137,13 +143,6 @@ export function OrderActions({ data }: Props) {
           )}
         </div>
         <div className="flex flex-wrap gap-4">
-          {canCancel && data?.quotation?.id ? (
-            <PermissionGate
-              permissions={['sale:order:create', 'sale:quotation:edit']}
-            >
-              <ReprocessApproval quotationId={data.quotation.id} />
-            </PermissionGate>
-          ) : null}
           {/* Refazer a O.S. (GP-51): cancela e cria a nova ligada */}
           {data?.id ? (
             <RedoOrder

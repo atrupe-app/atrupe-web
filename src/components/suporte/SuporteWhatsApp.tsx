@@ -27,18 +27,23 @@ export function SuporteWhatsAppProvider({
 
 /**
  * O link da conversa com o suporte, com a mensagem pronta dizendo de que
- * empresa a pessoa é. Null quando o atendimento não tem número.
+ * empresa a pessoa é. Null quando o atendimento não tem número. Do
+ * assistente de IA, a mensagem leva também a pergunta que ele não resolveu.
  */
-export function useSuporteWhatsApp() {
+export function useSuporteWhatsApp(pergunta?: string) {
   const numero = useContext(NumeroDoSuporte)
   const { data: session } = useSession()
   if (!numero) return null
   const empresa = session?.company?.name?.trim()
+  const saudacao = empresa
+    ? `Olá! Sou da ${empresa} e preciso de ajuda com o Atrupe.`
+    : 'Olá! Preciso de ajuda com o Atrupe.'
+  const duvida = pergunta?.trim().slice(0, 500)
   return linkDoSuporte(
     numero,
-    empresa
-      ? `Olá! Sou da ${empresa} e preciso de ajuda com o Atrupe.`
-      : 'Olá! Preciso de ajuda com o Atrupe.',
+    duvida
+      ? `${saudacao} Perguntei ao assistente e não resolveu: "${duvida}"`
+      : saudacao,
   )
 }
 

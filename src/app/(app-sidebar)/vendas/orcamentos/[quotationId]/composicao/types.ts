@@ -69,6 +69,8 @@ export type ItemComposition = {
   }[]
   // Observação de produção por etapa, para quem produz (MS-13)
   notes?: { blockId: string; text: string }[]
+  // Imagens de produção por etapa: o que cada setor deve produzir (28/12/2026)
+  images?: { blockId: string; url: string; name?: string }[]
   summary: string[]
 }
 

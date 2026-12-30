@@ -10,6 +10,7 @@ import { Fragment, useState } from 'react'
 import { useAlertDialog } from '@/store/useAlertDialog'
 import { StageStatusDropdown } from './Stages/StageStatus'
 import { AddStageButton } from './Stages/AddStage'
+import { SHOW_FREE_STAGE } from '@/consts/chargeStages'
 import { BillServiceDialog } from '../Actions/BillService'
 import { DeliveryScheduleNotesDialog } from '../Actions/Notes'
 import { ActionButton } from '@/components/common/ActionButton'
@@ -136,6 +137,8 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
   const [rowData, setRowData] = useState<DeliveryScheduleType>()
   // As ordens abertas no segundo nível (área 9 §4.7): os itens e as etapas
   // de cada um, sob a linha principal
+  // Toda ordem vem fechada; a linha de produção de cada item aparece ao
+  // abrir (Maicol, 26/12/2026)
   const [expanded, setExpanded] = useState<string[]>([])
   const toggleExpanded = (id: string) =>
     setExpanded((current) =>
@@ -247,6 +250,36 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
   const deliveryScheduleArray: ListDeliveryScheduleDataType[] = data?.data || []
   const hasData = deliveryScheduleArray.length
 
+  // O bloco dos ícones de produção (Maicol, 26/12/2026): tem a largura da
+  // ordem com mais setores da lista e fica no meio da coluna; dentro dele
+  // os ícones de cada linha encostam à direita. O "+" de acrescentar etapa
+  // ocupa uma casa reservada à direita, com outra igual à esquerda para o
+  // bloco continuar centrado
+  const STAGE_BOX = 43
+  const STAGE_GAP = 8
+  const FINISH_WIDTH = 170
+  const mostStages = Math.max(
+    1,
+    ...deliveryScheduleArray.flatMap((group) =>
+      (group?.deliveries ?? []).map(
+        (delivery) => delivery?.productionStages?.length ?? 0,
+      ),
+    ),
+  )
+  const stageSide =
+    SHOW_FREE_STAGE && canChangeStageStatus && canEditSchedule
+      ? STAGE_BOX + STAGE_GAP
+      : 0
+  const stageBlock = {
+    // Nunca mais estreito que o "Finalizar serviço": com poucas etapas na
+    // lista, o botão ficava mais largo que o bloco e saía do alinhamento
+    width: Math.max(
+      FINISH_WIDTH,
+      mostStages * (STAGE_BOX + STAGE_GAP) - STAGE_GAP + stageSide * 2,
+    ),
+    paddingRight: stageSide,
+  }
+
   // Finalizar serviço
   const mutation = useMutation({
     mutationFn: (id: string) =>
@@ -275,6 +308,22 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
     showProductionStages &&
     canChangeStageStatus &&
     hasPermission('production:delivery_schedule_finish_all:edit')
+
+  // As ordens da tela que podem ser marcadas: a mesma regra da caixinha de
+  // cada linha
+  const selectable = deliveryScheduleArray.flatMap((group) =>
+    (group?.deliveries ?? [])
+      .filter(
+        (delivery) =>
+          ((canFinishAll && !delivery?.managedByProduction) ||
+            canFinishDeliveries) &&
+          !['DONE', 'FINISHED'].includes(delivery?.status),
+      )
+      .map((delivery) => delivery.id),
+  )
+  const someSelected = selectable.some((id) => selected.includes(id))
+  const allSelected =
+    selectable.length > 0 && selectable.every((id) => selected.includes(id))
 
   const finishAll = useMutation({
     mutationFn: (scheduleIds: string[]) =>
@@ -472,8 +521,38 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
               <Table>
                 <TableHeader>
                   <TableRow className="bg-gray-50">
-                    <TableHead>Referência</TableHead>
-                    <TableHead>Produção</TableHead>
+                    <TableHead>
+                      <div className="flex items-center gap-2">
+                        {/* Marcar as ordens da tela inteira (Maicol,
+                            26/12/2026): as mesmas que têm a caixinha na
+                            linha */}
+                        {selectable.length > 0 && (
+                          <Checkbox
+                            aria-label="Marcar todos os pedidos da tela"
+                            checked={
+                              allSelected
+                                ? true
+                                : someSelected
+                                  ? 'indeterminate'
+                                  : false
+                            }
+                            onCheckedChange={() =>
+                              setSelected((current) =>
+                                allSelected
+                                  ? current.filter(
+                                      (id) => !selectable.includes(id),
+                                    )
+                                  : Array.from(
+                                      new Set([...current, ...selectable]),
+                                    ),
+                              )
+                            }
+                          />
+                        )}
+                        Referência
+                      </div>
+                    </TableHead>
+                    <TableHead className="text-center">Produção</TableHead>
                     <TableHead>Financeiro</TableHead>
                     <TableHead></TableHead>
                   </TableRow>
@@ -512,6 +591,31 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                               const clientName = `${truncateString(50, quotation?.client?.name)}`
 
                               const items = deliverySchedule?.items || []
+                              // "Finalizar serviço" aparece sem etapas na tela (ou sem
+                              // poder trocá-las) e quando todas estão concluídas
+                              const finishShown =
+                                !showProductionStages ||
+                                !canChangeStageStatus ||
+                                !deliverySchedule?.productionStages?.length ||
+                                deliverySchedule?.productionStages?.every(
+                                  (stage) =>
+                                    stage.status === 'DONE' ||
+                                    stage.status === 'CANCELED',
+                                )
+                              // Com todas as etapas concluídas, o botão toma o lugar
+                              // dos ícones na linha da ordem; os itens, ao abrir,
+                              // continuam com os seus (Maicol, 26/12/2026). Quem não
+                              // pode finalizar segue vendo os ícones
+                              const allDone =
+                                showProductionStages &&
+                                canChangeStageStatus &&
+                                canEditSchedule &&
+                                !!deliverySchedule?.productionStages?.length &&
+                                deliverySchedule.productionStages.every(
+                                  (stage) =>
+                                    stage.status === 'DONE' ||
+                                    stage.status === 'CANCELED',
+                                )
                               const isExpanded = expanded.includes(
                                 deliverySchedule?.id,
                               )
@@ -584,7 +688,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                       {deliverySchedule?.status === 'DONE' ||
                                       deliverySchedule?.status ===
                                         'FINISHED' ? (
-                                        <div className="flex gap-2 items-center">
+                                        <div className="flex items-center justify-center">
                                           <Badge status variant="successLight">
                                             {deliverySchedule?.status ===
                                             'FINISHED'
@@ -593,9 +697,12 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                           </Badge>
                                         </div>
                                       ) : (
-                                        <div className="flex gap-2 items-center">
-                                          {showProductionStages && (
-                                            <div className="flex gap-2">
+                                        <div className="flex items-center justify-center">
+                                          {showProductionStages && !allDone && (
+                                            <div
+                                              className="relative flex justify-end gap-2"
+                                              style={stageBlock}
+                                            >
                                               <TooltipProvider>
                                                 {deliverySchedule?.productionStages?.map(
                                                   (stage) => {
@@ -663,7 +770,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                           tooltip={tooltip}
                                                           variant="neutralLight"
                                                           className={cn(
-                                                            'p-2',
+                                                            'h-[43px] w-[43px] p-2 [&_svg]:!size-[27px]',
                                                             stageStatus[
                                                               stage?.status
                                                             ]?.box,
@@ -698,18 +805,20 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                 {canChangeStageStatus &&
                                                   canEditSchedule &&
                                                   !deliverySchedule?.managedByProduction && (
-                                                    <AddStageButton
-                                                      scheduleId={
-                                                        deliverySchedule?.id
-                                                      }
-                                                      current={(
-                                                        deliverySchedule?.productionStages ??
-                                                        []
-                                                      ).map(
-                                                        (stage) =>
-                                                          stage?.stage?.id,
-                                                      )}
-                                                    />
+                                                    <div className="absolute right-0 top-0">
+                                                      <AddStageButton
+                                                        scheduleId={
+                                                          deliverySchedule?.id
+                                                        }
+                                                        current={(
+                                                          deliverySchedule?.productionStages ??
+                                                          []
+                                                        ).map(
+                                                          (stage) =>
+                                                            stage?.stage?.id,
+                                                        )}
+                                                      />
+                                                    </div>
                                                   )}
                                               </TooltipProvider>
                                             </div>
@@ -719,18 +828,17 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                               'overflow-hidden transition-[width] duration-slow ease-easy-ease',
                                               // Sem etapas na tela (ou sem poder trocá-las), sempre mostrar o botão
                                               // Com elas, mostrar apenas quando etapas estão concluídas
-                                              !showProductionStages ||
-                                                !canChangeStageStatus ||
-                                                !deliverySchedule
-                                                  ?.productionStages?.length ||
-                                                deliverySchedule?.productionStages?.every(
-                                                  (stage) =>
-                                                    stage.status === 'DONE' ||
-                                                    stage.status === 'CANCELED',
-                                                )
-                                                ? 'w-[170px]'
-                                                : 'w-0',
+                                              allDone
+                                                ? 'flex justify-end'
+                                                : finishShown
+                                                  ? 'ml-2 w-[170px]'
+                                                  : 'w-0',
                                             )}
+                                            style={
+                                              allDone
+                                                ? { minWidth: stageBlock.width }
+                                                : undefined
+                                            }
                                           >
                                             <PermissionGate
                                               permissions={[
@@ -921,17 +1029,23 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                         key={item.id}
                                         className="bg-gray-50 hover:bg-gray-50"
                                       >
-                                        <TableCell className="pl-14">
-                                          <p className="text-sm text-gray-800">
+                                        {/* Recuo maior que o da ordem (Maicol, 26/12/2026). O nome
+ fica numa linha e não alarga a coluna: sobra para o lado,
+ no espaço antes dos ícones */}
+                                        <TableCell className="max-w-0 overflow-visible whitespace-nowrap py-2 pl-32">
+                                          <p className="text-xs font-medium text-gray-800">
                                             {item.name || 'Item'}
                                           </p>
                                           <p className="text-xs text-gray">
                                             {item.measure}
                                           </p>
                                         </TableCell>
-                                        <TableCell colSpan={3}>
+                                        <TableCell className="py-2">
                                           {item.stages.length ? (
-                                            <div className="flex gap-2">
+                                            <div
+                                              className="mx-auto flex justify-end gap-2"
+                                              style={stageBlock}
+                                            >
                                               <TooltipProvider>
                                                 {item.stages.map((stage) => {
                                                   // O que o setor faz a mais
@@ -940,7 +1054,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                     stage.complements ?? []
                                                   ).join(', ')
                                                   const done = list
-                                                    ? `Complementos: ${list}`
+                                                    ? `Processos: ${list}`
                                                     : ''
                                                   const button = (
                                                     <ActionButton
@@ -962,7 +1076,7 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                                       tooltip={`${stage.name} · ${stage.sector} ${stageStatus[stage.status]?.tooltip || ''}${done ? ` · ${done}` : ''}`}
                                                       variant="neutralLight"
                                                       className={cn(
-                                                        'p-2',
+                                                        'h-9 w-9 p-1.5 [&_svg]:!size-[22px]',
                                                         stageStatus[
                                                           stage.status
                                                         ]?.box,
@@ -1030,13 +1144,14 @@ export function DeliveryScheduleData({ searchParams, tabs }: Props) {
                                               </TooltipProvider>
                                             </div>
                                           ) : (
-                                            <span className="text-xs text-gray">
+                                            <span className="block text-center text-xs text-gray">
                                               {showProductionStages
                                                 ? 'As etapas deste item seguem as da ordem.'
                                                 : ''}
                                             </span>
                                           )}
                                         </TableCell>
+                                        <TableCell colSpan={2} />
                                       </TableRow>
                                     ))}
                                 </Fragment>

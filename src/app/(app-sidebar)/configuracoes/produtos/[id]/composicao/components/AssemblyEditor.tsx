@@ -137,6 +137,7 @@ import {
   removeLineOption,
   addPartBlock,
   getPartCandidates,
+  addProductField,
   addProductFormula,
   getProductVariants,
   createProductVariant,
@@ -186,6 +187,7 @@ import { ProductFormulas } from './ProductFormulas'
 import { ChargeCosts } from './ChargeCosts'
 import { SuggestedIsCost } from './SuggestedIsCost'
 import { SimulationCard } from './SimulationCard'
+import { CompositionDonut } from '@/components/common/charts/CompositionDonut'
 import { useCompanySectors } from '@/hooks/queries/useCompanySectors'
 
 // Third-party
@@ -222,6 +224,16 @@ import { Icon, ICON_SIZE } from '@/components/ui/icon'
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
 
 const SHOW_SECOND_PART = false
+
+// Os nomes das partes do custo no gráfico. Num objeto de mensagens, cada um
+// na sua linha, para a extração de textos achar (IN-7)
+const costKinds = {
+  material: { label: 'Materiais' },
+  machine: { label: 'Máquinas' },
+  labor: { label: 'Mão de obra' },
+  outsourced: { label: 'Terceiros' },
+  setup: { label: 'Preparo' },
+}
 
 // Do produto da API para a semente da composição: unidade, valor por unidade
 // (guardado por mm², mm, ml… e mostrado por m², m, l), medida padrão em
@@ -869,6 +881,26 @@ function AssemblyEditorBody({
       ),
     )
   const manyCharges = !inVariation && assembly.charges.length > 1
+  // Do que o custo do produto é feito (25/12/2026): cada tipo de recurso
+  // somado, e o que o custo tem a mais que eles (o preparo das etapas)
+  const costOfKind = (kind: ResourceKind) =>
+    assembly.resourceSummary
+      .filter((resource) => resource.kind === kind)
+      .reduce((sum, resource) => sum + resource.cost, 0)
+  const costByKind = [
+    { name: costKinds.material.label, value: costOfKind('MATERIAL') },
+    { name: costKinds.machine.label, value: costOfKind('MACHINE') },
+    { name: costKinds.labor.label, value: costOfKind('LABOR') },
+    { name: costKinds.outsourced.label, value: costOfKind('OUTSOURCED') },
+  ]
+  const costRest =
+    assembly.cost - costByKind.reduce((sum, part) => sum + part.value, 0)
+  const costParts = [
+    ...costByKind,
+    ...(costRest >= 1
+      ? [{ name: costKinds.setup.label, value: costRest }]
+      : []),
+  ]
   // O preço do produto na medida simulada é a soma do que cada linha cobra
   const chargesPrice = assembly.charges.reduce(
     (sum, charge) => sum + (charge.priceForMeasure ?? 0),
@@ -1138,6 +1170,22 @@ function AssemblyEditorBody({
     toast.success('Fórmula criada')
     await refresh()
     return res.data
+  }
+
+  // "Outro cálculo": o campo do orçamento nasce do tipo de cálculo
+  const createField = async (values: {
+    name: string
+    defaultValue: number
+    allowsFraction: boolean
+  }) => {
+    const res = await addProductField({ productId, ...values })
+    if (!res.success) {
+      toast.error(res.message)
+      return false
+    }
+    toast.success('Campo acrescentado')
+    await refresh()
+    return true
   }
 
   const stageDetail = (item: ComputedBlock) => {
@@ -1896,14 +1944,14 @@ function AssemblyEditorBody({
                   })}
                   {item.lines.length === 0 && (
                     <TableRow>
-                      <TableCell
-                        colSpan={7}
-                        className="py-6 text-center text-sm text-gray"
-                      >
-                        Esta etapa ainda não tem recursos. Acrescente abaixo a
-                        máquina, o material e a mão de obra que o setor de{' '}
-                        {item.sector.toLowerCase()} usa nela, cada um com o seu
-                        tipo de cálculo. O custo da etapa é a soma deles.
+                      <TableCell colSpan={7} className="py-6 text-sm text-gray">
+                        {/* A tabela é mais larga que o cartão: o aviso fica
+                            preso à esquerda, numa largura que cabe na tela,
+                            para não sair cortado (30/12/2026) */}
+                        <p className="sticky left-4 max-w-[560px] whitespace-normal">
+                          Esta etapa ainda não tem recursos. Acrescente abaixo a
+                          máquina, o material e a mão de obra que ela usa.
+                        </p>
                       </TableCell>
                     </TableRow>
                   )}
@@ -2560,6 +2608,21 @@ function AssemblyEditorBody({
             ) : undefined
           }
           emptyText="Os valores aparecem quando houver etapa com custo."
+          afterResults={
+            // Com um tipo de recurso só não há o que comparar
+            costParts.filter((part) => part.value > 0).length > 1 ? (
+              <div className="rounded-lg border border-gray-200">
+                <p className="border-b border-gray-200 px-4 py-3 text-center text-sm font-medium text-gray-700">
+                  Composição do custo
+                </p>
+                <CompositionDonut
+                  parts={costParts}
+                  side
+                  className="justify-center px-4 py-4"
+                />
+              </div>
+            ) : null
+          }
           results={
             manyCharges && assembly.blocks.length > 0 && assembly.cost > 0
               ? [
@@ -3229,6 +3292,7 @@ function AssemblyEditorBody({
         lineRefs={Object.keys(dialogRefs)}
         testVars={{ ...testVars, ...dialogRefs }}
         onCreateFormula={createFormula}
+        onCreateField={createField}
         onOpenChange={() => setDialog(null)}
         onSave={(values) => {
           if (dialog?.kind !== 'newLine') return
@@ -3309,6 +3373,7 @@ function AssemblyEditorBody({
         lineRefs={Object.keys(dialogRefs)}
         testVars={{ ...testVars, ...dialogRefs }}
         onCreateFormula={createFormula}
+        onCreateField={createField}
         onOpenChange={() => setDialog(null)}
         variationName={variation?.name}
         ownStage={dialog?.kind === 'line' && dialog.block.processId === null}

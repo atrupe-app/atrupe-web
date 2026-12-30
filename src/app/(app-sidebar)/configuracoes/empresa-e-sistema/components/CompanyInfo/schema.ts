@@ -38,6 +38,8 @@ export const companySchema = z.object({
   personalization: z.object({
     logoUrl: z.string().optional().nullable(),
     logoDarkUrl: z.string().optional().nullable(),
+    // Cabeçalho personalizado dos documentos; vazio = a faixa automática
+    headerImageUrl: z.string().optional().nullable(),
     favIconUrl: z.string().optional().nullable(),
     textsBeforeItems: z.string().optional(),
     textsAfterItems: z.string().optional(),
@@ -106,6 +108,7 @@ export const defaultValues: CompanyFormType = {
   personalization: {
     logoUrl: '',
     logoDarkUrl: '',
+    headerImageUrl: '',
     favIconUrl: '',
     textsBeforeItems: '',
     textsAfterItems: '',
@@ -141,6 +144,7 @@ interface Address {
 interface Personalization {
   logoUrl: string | null
   logoDarkUrl?: string | null
+  headerImageUrl?: string | null
   favIconUrl: string | null
   textsBeforeItems: string | null
   textsAfterItems: string | null

@@ -14,6 +14,7 @@ import { IconArrowRight } from '@tabler/icons-react'
 import { SummaryCards } from '@/app/(app-sidebar)/relatorios/financeiro/components/SummaryCards'
 import { FinancialFlowData } from '@/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData'
 import { EntityBalanceCards } from './EntityBalanceCards'
+import { ClientPurchases } from '@/app/(app-sidebar)/cadastros/clientes/[id]/components/ClientPurchases'
 
 type EntityType = 'client' | 'supplier'
 
@@ -62,6 +63,8 @@ export function EntityFinancialSummary({ entityId, entityType }: Props) {
           endDate={ALL_TIME_END}
         />
       </section>
+
+      {entityType === 'client' && <ClientPurchases clientId={entityId} />}
 
       <section className="space-y-3">
         <h3 className="type-body-strong">Contas a receber</h3>

@@ -112,12 +112,15 @@ export function ItemComplements({
   const [own, setOwn] = useState<{
     [id: string]: { quantity: string; width: string; height: string }
   }>({})
+  // O campo do valor por faixa (folhas por apostila), por complemento
+  const [extra, setExtra] = useState<{ [id: string]: string }>({})
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
     if (open) {
       setPicked([])
       setOwn({})
+      setExtra({})
     }
   }, [open, itemId])
 
@@ -140,6 +143,19 @@ export function ItemComplements({
         productId: complement.id,
         followsBase: false,
         measure: { quantity, width, height },
+      }
+    }
+    // Valor por faixa: o campo (folhas por apostila) e a quantidade
+    // (apostilas), os dois informados aqui
+    if (complement.closedField) {
+      const quantity = toNumber(values.quantity)
+      const value = toNumber(extra[complement.id] ?? '')
+      if (!(quantity > 0) || !(value > 0)) return null
+      return {
+        kind: 'PART',
+        productId: complement.id,
+        measure: { quantity, width: 0, height: 0 },
+        extra: value,
       }
     }
     const quantity = complement.followsItem
@@ -205,7 +221,7 @@ export function ItemComplements({
     toast.success(
       names.length === 1
         ? `${names[0]} acrescentado a ${itemName}`
-        : `${names.length} complementos acrescentados a ${itemName}`,
+        : `${names.length} processos acrescentados a ${itemName}`,
     )
     onClose()
   }
@@ -233,7 +249,7 @@ export function ItemComplements({
     >
       <DialogContent className="sm:max-w-[680px]">
         <DialogHeader>
-          <DialogTitle>Complementos</DialogTitle>
+          <DialogTitle>Processos</DialogTitle>
           <DialogDescription>
             {`Marque o que acrescentar a ${itemName}. O valor soma no item.`}
           </DialogDescription>
@@ -275,11 +291,13 @@ export function ItemComplements({
                         {complement.name}
                       </span>
                       <span className="block text-xs text-gray">
-                        {complement.followsItem
-                          ? measured(complement)
-                            ? 'Na medida do item'
-                            : `Na quantidade do item: ${String(measure.quantity).replace('.', ',')} ${unitOf(complement)}`
-                          : 'Quantidade informada aqui'}
+                        {complement.closedField
+                          ? `Valor por faixa de ${complement.closedField.name.toLowerCase()}`
+                          : complement.followsItem
+                            ? measured(complement)
+                              ? 'Na medida do item'
+                              : `Na quantidade do item: ${String(measure.quantity).replace('.', ',')} ${unitOf(complement)}`
+                            : 'Quantidade informada aqui'}
                         {count > 0
                           ? count === 1
                             ? ' · já acrescentado uma vez'
@@ -291,84 +309,115 @@ export function ItemComplements({
                       <span className="text-sm font-medium text-gray-800">
                         {on && price !== null
                           ? formatCurrencyToBrl(price)
-                          : complement.unitPrice === null
+                          : complement.unitPrice === null ||
+                              complement.closedField
                             ? ''
                             : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitOf(complement)}`}
                       </span>
                     </PermissionGate>
                   </label>
-                  {on && !complement.followsItem && (
-                    <div className="mt-3 flex flex-wrap items-end gap-3 pl-7">
-                      <div className="flex w-[120px] flex-col gap-1.5">
-                        <label
-                          htmlFor={`complement-qty-${complement.id}`}
-                          className="text-sm font-medium text-gray-700"
-                        >
-                          {measured(complement)
-                            ? 'Quantidade'
-                            : `Quantidade (${unitOf(complement)})`}
-                        </label>
-                        <Input
-                          id={`complement-qty-${complement.id}`}
-                          inputMode="decimal"
-                          value={values.quantity}
-                          onChange={(event) =>
-                            setOwnField(
-                              complement.id,
-                              'quantity',
-                              event.target.value,
-                            )
-                          }
-                        />
+                  {on &&
+                    (complement.closedField || !complement.followsItem) && (
+                      <div className="mt-3 flex flex-wrap items-end gap-3 pl-7">
+                        {complement.closedField && (
+                          <div className="flex w-[190px] flex-col gap-1.5">
+                            <label
+                              htmlFor={`complement-extra-${complement.id}`}
+                              className="text-sm font-medium text-gray-700"
+                            >
+                              {complement.closedField.name}
+                            </label>
+                            <Input
+                              id={`complement-extra-${complement.id}`}
+                              inputMode="numeric"
+                              placeholder={
+                                complement.closedField.limit
+                                  ? `Até ${complement.closedField.limit}`
+                                  : undefined
+                              }
+                              value={extra[complement.id] ?? ''}
+                              onChange={(event) =>
+                                setExtra((current) => ({
+                                  ...current,
+                                  [complement.id]: event.target.value.replace(
+                                    /\D/g,
+                                    '',
+                                  ),
+                                }))
+                              }
+                            />
+                          </div>
+                        )}
+                        <div className="flex w-[120px] flex-col gap-1.5">
+                          <label
+                            htmlFor={`complement-qty-${complement.id}`}
+                            className="text-sm font-medium text-gray-700"
+                          >
+                            {measured(complement)
+                              ? 'Quantidade'
+                              : `Quantidade (${unitOf(complement)})`}
+                          </label>
+                          <Input
+                            id={`complement-qty-${complement.id}`}
+                            inputMode="decimal"
+                            value={values.quantity}
+                            onChange={(event) =>
+                              setOwnField(
+                                complement.id,
+                                'quantity',
+                                event.target.value,
+                              )
+                            }
+                          />
+                        </div>
+                        {measured(complement) && (
+                          <div className="flex w-[130px] flex-col gap-1.5">
+                            <label
+                              htmlFor={`complement-w-${complement.id}`}
+                              className="text-sm font-medium text-gray-700"
+                            >
+                              {complement.unitKind === 'LENGTH'
+                                ? 'Comprimento (m)'
+                                : 'Largura (m)'}
+                            </label>
+                            <Input
+                              id={`complement-w-${complement.id}`}
+                              inputMode="decimal"
+                              value={values.width}
+                              onChange={(event) =>
+                                setOwnField(
+                                  complement.id,
+                                  'width',
+                                  event.target.value,
+                                )
+                              }
+                            />
+                          </div>
+                        )}
+                        {complement.unitKind === 'AREA' && (
+                          <div className="flex w-[130px] flex-col gap-1.5">
+                            <label
+                              htmlFor={`complement-h-${complement.id}`}
+                              className="text-sm font-medium text-gray-700"
+                            >
+                              Altura (m)
+                            </label>
+                            <Input
+                              id={`complement-h-${complement.id}`}
+                              inputMode="decimal"
+                              value={values.height}
+                              onChange={(event) =>
+                                setOwnField(
+                                  complement.id,
+                                  'height',
+                                  event.target.value,
+                                )
+                              }
+                            />
+                          </div>
+                        )}
                       </div>
-                      {measured(complement) && (
-                        <div className="flex w-[130px] flex-col gap-1.5">
-                          <label
-                            htmlFor={`complement-w-${complement.id}`}
-                            className="text-sm font-medium text-gray-700"
-                          >
-                            {complement.unitKind === 'LENGTH'
-                              ? 'Comprimento (m)'
-                              : 'Largura (m)'}
-                          </label>
-                          <Input
-                            id={`complement-w-${complement.id}`}
-                            inputMode="decimal"
-                            value={values.width}
-                            onChange={(event) =>
-                              setOwnField(
-                                complement.id,
-                                'width',
-                                event.target.value,
-                              )
-                            }
-                          />
-                        </div>
-                      )}
-                      {complement.unitKind === 'AREA' && (
-                        <div className="flex w-[130px] flex-col gap-1.5">
-                          <label
-                            htmlFor={`complement-h-${complement.id}`}
-                            className="text-sm font-medium text-gray-700"
-                          >
-                            Altura (m)
-                          </label>
-                          <Input
-                            id={`complement-h-${complement.id}`}
-                            inputMode="decimal"
-                            value={values.height}
-                            onChange={(event) =>
-                              setOwnField(
-                                complement.id,
-                                'height',
-                                event.target.value,
-                              )
-                            }
-                          />
-                        </div>
-                      )}
-                    </div>
-                  )}
+                    )}
                   {on && error && (
                     <p className="mt-2 pl-7 text-sm text-error-700">{error}</p>
                   )}
@@ -384,7 +433,7 @@ export function ItemComplements({
           >
             <p className="text-sm text-gray-700">
               {chosen.length > 0
-                ? `Complementos marcados: ${formatCurrencyToBrl(total)}`
+                ? `Processos marcados: ${formatCurrencyToBrl(total)}`
                 : ''}
             </p>
           </PermissionGate>
@@ -432,10 +481,12 @@ export function ComplementLineEdit({
   const { data: complements = [] } = useItemComplements(productId)
   const complement = complements.find((row) => row.id === line?.productId)
   const [values, setValues] = useState({ quantity: '1', width: '', height: '' })
+  const [extraValue, setExtraValue] = useState('')
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
     if (!line) return
+    setExtraValue(line.fields?.[0] ? String(line.fields[0].value) : '')
     setValues({
       quantity: toText(line.measure?.quantity ?? 1),
       width: line.measure?.width ? toText(line.measure.width / 1000) : '',
@@ -448,10 +499,12 @@ export function ComplementLineEdit({
   const quantity = toNumber(values.quantity)
   const width = area || length ? toNumber(values.width) : 0
   const height = area ? toNumber(values.height) : length ? 1 : 0
+  const closedField = complement?.closedField ?? null
   const valid =
     !!complement &&
     quantity > 0 &&
-    (!(area || length) || (width > 0 && height > 0))
+    (!(area || length) || (width > 0 && height > 0)) &&
+    (!closedField || toNumber(extraValue) > 0)
 
   const save = async () => {
     if (!line || !complement || !valid) return
@@ -464,6 +517,7 @@ export function ComplementLineEdit({
         productId: complement.id,
         followsBase: area || length ? false : undefined,
         measure: { quantity, width, height },
+        ...(closedField ? { extra: toNumber(extraValue) } : {}),
       },
     })
     if (!added.success) {
@@ -511,13 +565,34 @@ export function ComplementLineEdit({
     <Dialog open={!!line} onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="sm:max-w-[520px]">
         <DialogHeader>
-          <DialogTitle>{line?.name ?? 'Complemento'}</DialogTitle>
+          <DialogTitle>{line?.name ?? 'Processo'}</DialogTitle>
           <DialogDescription>
-            Altere a quantidade deste complemento. O valor do item é refeito.
+            Altere a quantidade deste processo. O valor do item é refeito.
           </DialogDescription>
         </DialogHeader>
         <DialogBody>
           <div className="flex flex-wrap items-end gap-3">
+            {closedField && (
+              <div className="flex w-[190px] flex-col gap-1.5">
+                <label
+                  htmlFor="complement-edit-extra"
+                  className="text-sm font-medium text-gray-700"
+                >
+                  {closedField.name}
+                </label>
+                <Input
+                  id="complement-edit-extra"
+                  inputMode="numeric"
+                  placeholder={
+                    closedField.limit ? `Até ${closedField.limit}` : undefined
+                  }
+                  value={extraValue}
+                  onChange={(event) =>
+                    setExtraValue(event.target.value.replace(/\D/g, ''))
+                  }
+                />
+              </div>
+            )}
             {field(
               'quantity',
               area || length || !complement

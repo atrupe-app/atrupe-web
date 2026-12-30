@@ -26,6 +26,7 @@ export const LEITURAS: Record<string, (...args: never[]) => Promise<unknown>> =
     'painel.getDashboardFinanceWeek': painel.getDashboardFinanceWeek,
     'painel.getDashboardDeliveries': painel.getDashboardDeliveries,
     'painel.getDashboardAttention': painel.getDashboardAttention,
+    'painel.getDashboardSuspicious': painel.getDashboardSuspicious,
     'painel.getDashboardOpenQuotations': painel.getDashboardOpenQuotations,
 
     'vendas.getSalesReportSummary': vendas.getSalesReportSummary,

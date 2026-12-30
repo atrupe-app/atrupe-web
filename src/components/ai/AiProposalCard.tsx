@@ -389,7 +389,7 @@ export function AiProposalCard({
                       />
                     </div>
                   )}
-                  <div className="space-y-1">
+                  <div className="space-y-2">
                     <Label htmlFor={`ai-qty-${action.id}-${index}`}>
                       Quantidade
                     </Label>
@@ -405,7 +405,7 @@ export function AiProposalCard({
                   </div>
                   {area && (
                     <>
-                      <div className="space-y-1">
+                      <div className="space-y-2">
                         <Label htmlFor={`ai-w-${action.id}-${index}`}>
                           Largura (m)
                         </Label>
@@ -420,7 +420,7 @@ export function AiProposalCard({
                           }
                         />
                       </div>
-                      <div className="space-y-1">
+                      <div className="space-y-2">
                         <Label htmlFor={`ai-h-${action.id}-${index}`}>
                           Altura (m)
                         </Label>
@@ -438,7 +438,7 @@ export function AiProposalCard({
                     </>
                   )}
                   {linear && (
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <Label htmlFor={`ai-m-${action.id}-${index}`}>
                         Medida ({item.unit})
                       </Label>

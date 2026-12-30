@@ -5,6 +5,14 @@
 // no plano ou com a chave global desligada, não aparece; com a cota do mês
 // estourada, mostra o aviso e não envia. As propostas da IA chegam como
 // cartões abaixo da resposta, com Aplicar e Descartar.
+//
+// Desde 15/12/2026: a resposta vem em Markdown, com links para os
+// registros; embaixo, o que foi consultado, a avaliação e o próximo passo
+// sugerido. A conversa vazia mostra o resumo do dia, e o botão flutuante, o
+// número de avisos de hoje. A pergunta também pode ir por áudio.
+//
+// Desde 29/12/2026, o aviso que a pessoa ainda não viu abre um balão ao lado
+// do botão (AiNoticeBalloon).
 
 import {
   FormEvent,
@@ -17,6 +25,7 @@ import {
 import { usePathname } from 'next/navigation'
 import { useRouter } from '@/hooks/useRouter'
 import {
+  IconMessages as Messages,
   IconRobot as Bot,
   IconMessage as MessageSquare,
   IconPlus as Plus,
@@ -48,10 +57,17 @@ import type {
   AiMessage,
   AiConversation,
   AiActionSummary,
+  AiFeedbackValue,
 } from '@/types/ai-chat'
-import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { AiProposalCard } from './AiProposalCard'
+import { AiMarkdown } from './AiMarkdown'
+import { AiAnswerFooter } from './AiAnswerFooter'
+import { AiMediaInput } from './AiMediaInput'
+import { AiNoticeBalloon } from './AiNoticeBalloon'
+import { AiStartPanel, SuggestionChip } from './AiStartPanel'
 import { useAiAccess, quotaText } from '@/hooks/useAiAccess'
+import { useAiDailySummary } from '@/hooks/useAiDailySummary'
+import { useAiNotices } from '@/hooks/useAiNotices'
 import { useAiChat, type AiChatContext } from '@/store/useAiChat'
 import { useQueryClient } from '@tanstack/react-query'
 
@@ -59,7 +75,13 @@ type LocalMessage = AiMessage & {
   pending?: boolean
   // As propostas desta resposta (o histórico traz o id na ferramenta)
   actions?: AiActionSummary[]
+  // O próximo passo sugerido e a avaliação da pessoa
+  suggestions?: string[]
+  feedback?: AiFeedbackValue | null
 }
+
+// Depois disto, o "Pensando..." avisa que a consulta ainda está rodando
+const SLOW_ANSWER_MS = 8000
 
 // As propostas de uma mensagem guardada: o id vem na ferramenta que propôs
 const actionsOf = (message: AiMessage): AiActionSummary[] =>
@@ -71,18 +93,40 @@ const actionsOf = (message: AiMessage): AiActionSummary[] =>
       summary: '',
     }))
 
+// A mensagem guardada como a tela usa: propostas, sugestões e avaliação
+const fromHistory = (message: AiMessage): LocalMessage => {
+  const suggestions = message.metadata?.suggestions
+  return {
+    ...message,
+    actions: actionsOf(message),
+    suggestions: Array.isArray(suggestions) ? suggestions : [],
+    feedback: message.metadata?.feedback?.value ?? null,
+  }
+}
+
+// O conteúdo rolável do Radix é uma tabela, que cresce com o texto mais
+// longo: em bloco, o título é cortado com reticências e nada sai da janela
+const SCROLL_BLOCK = '[&>[data-radix-scroll-area-viewport]>div]:!block'
+
+const isLocal = (id: string) => id.startsWith('local-')
+
 export function AiChatWidget() {
   const pathname = usePathname()
   const router = useRouter()
   const queryClient = useQueryClient()
   const { access, visible, exceeded, refetch, setQuotaExceeded } = useAiAccess()
+  const daily = useAiDailySummary(visible)
+  const { mark } = useAiNotices()
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [slow, setSlow] = useState(false)
   const [loadingMessages, setLoadingMessages] = useState(false)
   const [message, setMessage] = useState('')
   const [conversationId, setConversationId] = useState<string>()
   const [conversations, setConversations] = useState<AiConversation[]>([])
   const [messages, setMessages] = useState<LocalMessage[]>([])
+  // No celular, a lista de conversas toma o lugar do chat
+  const [listOpen, setListOpen] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
 
   const activeConversation = useMemo(
@@ -106,16 +150,48 @@ export function AiChatWidget() {
     refetch()
   }, [loadConversations, open, refetch])
 
+  // Rola só a conversa: o scrollIntoView rolava também a janela, e sobrava
+  // uma faixa branca embaixo. A conversa vazia começa do topo
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    if (!messages.length) return
+    const viewport = bottomRef.current?.closest(
+      '[data-radix-scroll-area-viewport]',
+    )
+    viewport?.scrollTo({ top: viewport.scrollHeight, behavior: 'smooth' })
   }, [messages, loading])
+
+  useEffect(() => {
+    if (!loading) {
+      setSlow(false)
+      return
+    }
+    const timer = window.setTimeout(() => setSlow(true), SLOW_ANSWER_MS)
+    return () => window.clearTimeout(timer)
+  }, [loading])
+
+  // Com a lista de avisos na tela, o que era novo passa a visto
+  const fresh = useMemo(
+    () => (daily.data?.items || []).filter((item) => item.isNew),
+    [daily.data],
+  )
+  const listShown = open && !messages.length && !loadingMessages
+  useEffect(() => {
+    if (listShown && fresh.length) mark('seen', fresh)
+  }, [listShown, fresh, mark])
+
+  // O link de uma resposta ou do resumo do dia: fecha a janela e abre a tela
+  const openPath = (href: string) => {
+    setOpen(false)
+    router.push(href)
+  }
 
   async function selectConversation(id: string) {
     setConversationId(id)
+    setListOpen(false)
     setLoadingMessages(true)
     try {
       const data = await getAiMessages(id)
-      setMessages(data.map((item) => ({ ...item, actions: actionsOf(item) })))
+      setMessages(data.map(fromHistory))
     } catch {
       await refetch()
       toast.error('Não foi possível carregar esta conversa.')
@@ -128,6 +204,7 @@ export function AiChatWidget() {
     setConversationId(undefined)
     setMessages([])
     setMessage('')
+    setListOpen(false)
   }
 
   async function removeConversation(id: string) {
@@ -188,17 +265,21 @@ export function AiChatWidget() {
         item.id === userMessage.id ? { ...item, pending: false } : item,
       ),
       {
-        id: `local-assistant-${Date.now()}`,
+        id: response.messageId || `local-assistant-${Date.now()}`,
         role: 'assistant',
         content: response.message,
         toolCalls: response.toolCalls || [],
         actions: response.actions || [],
+        suggestions: response.suggestions || [],
+        feedback: null,
         createdAt: new Date().toISOString(),
       },
     ])
     await loadConversations()
     refetch()
   }
+
+  const ask = (text: string) => send(text, { currentPath: pathname })
 
   // O pedido de um botão de contexto: abre o chat numa conversa nova e
   // envia na hora
@@ -218,24 +299,65 @@ export function AiChatWidget() {
   if (!visible) return null
 
   const quota = quotaText(access.quota)
+  const attention = daily.data?.attention || 0
+  const shown = messages.filter(
+    (item) => item.role === 'user' || item.role === 'assistant',
+  )
+  // A pergunta de cada resposta (para o suporte) e a última resposta (a
+  // que mostra o próximo passo)
+  const questions: (string | undefined)[] = []
+  let lastAssistant = -1
+  let lastQuestion: string | undefined
+  shown.forEach((item, index) => {
+    if (item.role === 'user') {
+      lastQuestion = item.content
+      return
+    }
+    questions[index] = lastQuestion
+    lastAssistant = index
+  })
 
   return (
     <>
-      <Button
-        type="button"
-        size="iconLg"
-        rounded="full"
-        // A posição fica no layout, que empilha este botão com o do suporte.
-        className="shadow-xl"
-        onClick={() => setOpen(true)}
-        aria-label="Abrir assistente IA"
-      >
-        <Icon icon={Bot} size="lg" />
-      </Button>
+      <span className="relative inline-flex">
+        {!open && fresh.length > 0 && (
+          <AiNoticeBalloon
+            items={fresh}
+            onOpen={() => {
+              startNewConversation()
+              setOpen(true)
+            }}
+            onClose={() => mark('seen', fresh)}
+          />
+        )}
+        <Button
+          type="button"
+          size="iconLg"
+          rounded="full"
+          // A posição fica no layout, que empilha este botão com o do suporte.
+          className="shadow-xl"
+          onClick={() => setOpen(true)}
+          aria-label={
+            attention
+              ? `Abrir assistente IA: ${attention} ${attention === 1 ? 'aviso' : 'avisos'} para hoje`
+              : 'Abrir assistente IA'
+          }
+        >
+          <Icon icon={Bot} size="lg" />
+        </Button>
+        {attention > 0 && (
+          <span
+            className="pointer-events-none absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-error-600 px-1 text-xs font-semibold text-white ring-2 ring-white"
+            aria-hidden="true"
+          >
+            {attention > 9 ? '9+' : attention}
+          </span>
+        )}
+      </span>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-5xl h-[82vh] p-0 gap-0 overflow-hidden">
-          <DialogHeader className="px-5 py-4">
+        <DialogContent className="flex h-[82vh] max-w-5xl flex-col gap-0 overflow-hidden p-0 max-sm:h-[100dvh] max-sm:overflow-hidden">
+          <DialogHeader className="shrink-0 px-5 py-4">
             <DialogTitle>Assistente IA</DialogTitle>
             <DialogDescription>
               Consulte a operação, os relatórios e o uso do sistema. O que ele
@@ -244,8 +366,13 @@ export function AiChatWidget() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid min-h-0 flex-1 grid-cols-[260px_1fr] bg-white">
-            <aside className="border-r border-gray-200 bg-gray-50 min-h-0">
+          <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] bg-white md:grid-cols-[260px_minmax(0,1fr)]">
+            <aside
+              className={cn(
+                'min-h-0 flex-col border-r border-gray-200 bg-gray-50',
+                listOpen ? 'flex' : 'hidden md:flex',
+              )}
+            >
               <div className="p-3 border-b border-gray-200">
                 <Button
                   type="button"
@@ -257,13 +384,13 @@ export function AiChatWidget() {
                   Nova conversa
                 </Button>
               </div>
-              <ScrollArea className="h-[calc(82vh-154px)]">
+              <ScrollArea className={cn('min-h-0 flex-1', SCROLL_BLOCK)}>
                 <div className="p-2 space-y-1">
                   {conversations.map((item) => (
                     <div
                       key={item.id}
                       className={cn(
-                        'group flex items-center gap-1 rounded-md',
+                        'flex items-center gap-1 rounded-md',
                         item.id === conversationId && 'bg-brand-50',
                       )}
                     >
@@ -277,13 +404,15 @@ export function AiChatWidget() {
                           size="sm"
                           className="shrink-0 text-gray-500"
                         />
-                        <span className="truncate">{item.title}</span>
+                        <span className="truncate" title={item.title}>
+                          {item.title}
+                        </span>
                       </button>
                       <Button
                         type="button"
                         variant="neutralGhost"
                         size="iconSm"
-                        className="mr-1 opacity-0 group-hover:opacity-100"
+                        className="mr-1 text-gray-500"
                         onClick={() => removeConversation(item.id)}
                         aria-label="Excluir conversa"
                       >
@@ -300,15 +429,42 @@ export function AiChatWidget() {
               </ScrollArea>
             </aside>
 
-            <section className="flex min-h-0 flex-col">
-              <div className="border-b border-gray-100 px-5 py-3">
-                <p className="text-sm font-semibold text-gray-800 truncate">
+            <section
+              className={cn(
+                'flex min-h-0 min-w-0 flex-col',
+                listOpen && 'max-md:hidden',
+              )}
+            >
+              <div className="flex items-center gap-2 border-b border-gray-100 px-5 py-3">
+                <Button
+                  type="button"
+                  variant="neutralGhost"
+                  size="iconSm"
+                  className="md:hidden"
+                  onClick={() => setListOpen(true)}
+                  aria-label="Ver as conversas"
+                >
+                  <Icon icon={Messages} size="sm" />
+                </Button>
+                <p className="min-w-0 flex-1 truncate text-sm font-semibold text-gray-800">
                   {activeConversation?.title || 'Nova conversa'}
                 </p>
+                <Button
+                  type="button"
+                  variant="neutralGhost"
+                  size="iconSm"
+                  className="md:hidden"
+                  onClick={startNewConversation}
+                  aria-label="Nova conversa"
+                >
+                  <Icon icon={Plus} size="sm" />
+                </Button>
               </div>
 
-              <ScrollArea className="flex-1 bg-gray-50">
-                <div className="space-y-4 p-5">
+              <ScrollArea
+                className={cn('min-h-0 flex-1 bg-gray-50', SCROLL_BLOCK)}
+              >
+                <div className="space-y-4 p-5 max-sm:p-3">
                   {loadingMessages ? (
                     // Esqueleto no formato da conversa
                     <div className="space-y-4" aria-label="Carregando">
@@ -316,13 +472,13 @@ export function AiChatWidget() {
                       <Skeleton className="h-16 w-3/4 rounded-2xl" />
                       <Skeleton className="ml-auto h-10 w-1/2 rounded-2xl" />
                     </div>
-                  ) : messages.length ? (
-                    messages
-                      .filter(
-                        (item) =>
-                          item.role === 'user' || item.role === 'assistant',
-                      )
-                      .map((item) => (
+                  ) : shown.length ? (
+                    shown.map((item, index) => {
+                      const suggestions =
+                        index === lastAssistant && !loading && !exceeded
+                          ? item.suggestions || []
+                          : []
+                      return (
                         <div
                           key={item.id}
                           className={cn(
@@ -332,17 +488,33 @@ export function AiChatWidget() {
                         >
                           <div
                             className={cn(
-                              'max-w-[78%] rounded-lg px-4 py-3 text-sm leading-6 shadow-sm',
+                              'max-w-[78%] rounded-lg px-4 py-3 text-sm leading-6 shadow-sm max-sm:max-w-[92%]',
                               item.role === 'user'
                                 ? 'bg-brand-600 text-white'
                                 : 'bg-white text-gray-800 border border-gray-200',
                               item.pending && 'opacity-70',
                             )}
                           >
-                            <p className="whitespace-pre-wrap">
-                              {item.content}
-                            </p>
+                            {item.role === 'assistant' ? (
+                              <AiMarkdown
+                                content={item.content}
+                                onNavigate={openPath}
+                              />
+                            ) : (
+                              <p className="whitespace-pre-wrap">
+                                {item.content}
+                              </p>
+                            )}
                           </div>
+                          {item.role === 'assistant' && (
+                            <AiAnswerFooter
+                              messageId={isLocal(item.id) ? undefined : item.id}
+                              content={item.content}
+                              toolCalls={item.toolCalls}
+                              feedback={item.feedback}
+                              question={questions[index]}
+                            />
+                          )}
                           {/* O cartão de cada proposta desta resposta */}
                           {item.actions?.map((action) => (
                             <div key={action.id} className="w-full max-w-[92%]">
@@ -352,8 +524,7 @@ export function AiChatWidget() {
                                 onApplied={(_applied, result) => {
                                   queryClient.invalidateQueries()
                                   if (typeof result.quotationId === 'string') {
-                                    setOpen(false)
-                                    router.push(
+                                    openPath(
                                       `/vendas/orcamentos/${result.quotationId}`,
                                     )
                                   }
@@ -361,32 +532,40 @@ export function AiChatWidget() {
                               />
                             </div>
                           ))}
+                          {/* O próximo passo, só na última resposta */}
+                          {suggestions.length > 0 && (
+                            <div className="flex max-w-[92%] flex-wrap gap-2">
+                              {suggestions.map((suggestion) => (
+                                <SuggestionChip
+                                  key={suggestion}
+                                  text={suggestion}
+                                  onClick={() => ask(suggestion)}
+                                />
+                              ))}
+                            </div>
+                          )}
                         </div>
-                      ))
+                      )
+                    })
                   ) : (
-                    <div className="flex h-[46vh] items-center justify-center text-center">
-                      <div>
-                        <FeaturedIcon
-                          tone="brand"
-                          size="lg"
-                          Icon={Bot}
-                          className="mx-auto mb-3 flex"
-                        />
-                        <p className="text-sm font-semibold text-gray-800">
-                          Como posso ajudar?
-                        </p>
-                        <p className="mt-1 text-xs text-gray-500">
-                          Pergunte sobre caixa, vendas, clientes, relatórios ou
-                          uso do sistema. Peça um orçamento a partir do pedido
-                          do cliente.
-                        </p>
-                      </div>
-                    </div>
+                    <AiStartPanel
+                      pathname={pathname}
+                      daily={daily.data}
+                      dailyLoading={daily.isLoading}
+                      disabled={exceeded}
+                      onAsk={ask}
+                      onOpen={openPath}
+                    />
                   )}
                   {loading && (
                     <div className="flex justify-start">
-                      <div className="rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-500 shadow-sm">
-                        Pensando...
+                      <div
+                        className="rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-500 shadow-sm"
+                        role="status"
+                      >
+                        {slow
+                          ? 'Ainda trabalhando na resposta...'
+                          : 'Pensando...'}
                       </div>
                     </div>
                   )}
@@ -396,7 +575,7 @@ export function AiChatWidget() {
 
               <form
                 onSubmit={handleSubmit}
-                className="border-t border-gray-200 bg-white p-4"
+                className="border-t border-gray-200 bg-white p-4 max-sm:p-3"
               >
                 {exceeded && (
                   <p className="mb-3 rounded-lg bg-warning-50 px-4 py-2 text-sm text-warning-700">
@@ -405,7 +584,7 @@ export function AiChatWidget() {
                       ` A cota renova em ${new Date(access.quota.renewsAt).toLocaleDateString('pt-BR')}.`}
                   </p>
                 )}
-                <div className="flex items-end gap-3">
+                <div className="flex items-end gap-2">
                   <Textarea
                     value={message}
                     onChange={(event) => setMessage(event.target.value)}
@@ -420,6 +599,16 @@ export function AiChatWidget() {
                         event.currentTarget.form?.requestSubmit()
                       }
                     }}
+                  />
+                  <AiMediaInput
+                    purpose="chat"
+                    compact
+                    disabled={exceeded || loading}
+                    onText={({ text }) =>
+                      setMessage((current) =>
+                        current.trim() ? `${current.trim()} ${text}` : text,
+                      )
+                    }
                   />
                   <Button
                     type="submit"

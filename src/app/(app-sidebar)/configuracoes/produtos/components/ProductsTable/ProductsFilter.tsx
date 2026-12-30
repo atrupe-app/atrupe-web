@@ -7,6 +7,7 @@ import { useRouter } from '@/hooks/useRouter'
 
 // Components
 import { SelectBasic } from '@/components/common/form/FormSelect'
+import { InfoHint } from '@/components/common/InfoHint'
 import { FeatureGate } from '@/components/common/FeatureGate'
 
 // Hooks / Store / Consts
@@ -25,16 +26,34 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
   const router = useRouter()
   const params = useSearchParams()
   const { data: sectors } = useSector({ isProductionStage: true })
+  // Todos os setores, para saber quais estão inativos ao montar os grupos
+  const { data: allSectors } = useSector()
   const { data: groupsBySector } = useProductGroupWithSector()
 
   if (!searchParams) return null
 
   const sectorId = searchParams?.sectorId || 'all'
-  const sectorOptions = (sectors || []).map((sector) => ({
+  // Só os setores ativos (regra do Maicol, 30/12/2026: toda lista de setor
+  // mostra só os ativos). O setor que já está no filtro continua visível,
+  // para o campo não ficar vazio com a lista filtrada
+  const shownSectors = (sectors || []).filter(
+    (sector) => sector.isActive || sector.id === sectorId,
+  )
+  const sectorOptions = shownSectors.map((sector) => ({
     value: sector.id,
     label: sector.name,
   }))
+  // O grupo de setor inativo também sai da lista
+  const inactiveIds = new Set(
+    (allSectors || [])
+      .filter((sector) => !sector.isActive)
+      .map((sector) => sector.id),
+  )
   const groupOptions = (groupsBySector || [])
+    .filter(
+      (entry) =>
+        !inactiveIds.has(entry.sectorId) || entry.sectorId === sectorId,
+    )
     .filter((entry) => sectorId === 'all' || entry.sectorId === sectorId)
     .flatMap((entry) =>
       (entry.groups || []).map((group) => ({
@@ -91,6 +110,18 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
         <SelectBasic
           name="variacoes"
           label="Variações"
+          labelSuffix={
+            <InfoHint title="Variações">
+              <p>
+                Variação é o mesmo produto em versões diferentes, como tamanhos,
+                cores ou papéis, cada uma com o seu preço.
+              </p>
+              <p>
+                Escolha Mostrar as variações para ver cada versão embaixo do
+                produto.
+              </p>
+            </InfoHint>
+          }
           className={FILTER_FLEX.md}
           options={[
             { value: 'all', label: 'Só os produtos' },

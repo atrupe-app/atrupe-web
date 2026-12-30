@@ -154,6 +154,8 @@ const PERMISSION_FEATURES: Record<string, string[]> = {
   // 14/10/2026)
   // Trocar a etapa (e concluir tudo) é recurso de plano
   'production.delivery_schedule_finish_all': ['delivery_stage_status_change'],
+  // Os gerenciadores por setor existem do LITE em diante
+  'production.all_managers': ['delivery_production_stages'],
   'product_settings.composition': ['product_composition'],
   'invoice.nfse': ['nota_fiscal'],
   'financial.cash_control_reopen': ['cash_control'],

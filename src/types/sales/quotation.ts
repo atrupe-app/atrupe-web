@@ -12,6 +12,8 @@ export type QuotationItemLineView = {
   price?: number
   followsBase: boolean | null
   measure: { quantity: number; width: number; height: number } | null
+  // O campo informado na venda (folhas por apostila, no valor por faixa)
+  fields?: { fieldId: string; value: number }[] | null
   processId: string | null
   productId: string | null
   // A linha que é um complemento do produto do item (20/12/2026)
@@ -223,7 +225,14 @@ export type QuotationPaymentConditionsType = {
 }
 
 // TODO : separar entre listagem e detalhes
+export type ApprovalPending = {
+  at: string
+  failed: { step: string; message: string }[]
+}
+
 export type QuotationType = {
+  // A aprovação que ficou pela metade: o que faltou criar e o motivo
+  approvalPending?: ApprovalPending | null
   id: string
   /** Empresa dona do documento; `company` abaixo é a subempresa fiscal. */
   companyId: string

@@ -8,6 +8,7 @@
 
 // Next
 import { InfoHint } from '@/components/common/InfoHint'
+import { CompositionDonut } from '@/components/common/charts/CompositionDonut'
 import { CollapsibleFilters } from '@/components/common/CollapsibleFilters'
 import Link from 'next/link'
 
@@ -83,6 +84,14 @@ import { cn, formatCurrencyToBrl, getFirstAndLastName } from '@/lib/utils'
 const money = (value: number) => formatCurrencyToBrl(value)
 
 const TODOS = 'todos'
+
+// Os nomes das partes do custo no gráfico. Num objeto de mensagens, para a
+// extração de textos achar (IN-7)
+const costLabels = {
+  salary: { label: 'Salário base' },
+  charges: { label: 'Encargos e outros itens' },
+  provision: { label: 'Provisão do mês' },
+}
 
 const tiposDeCusto: { value: string; label: string }[] = [
   { value: TODOS, label: 'Todos' },
@@ -256,6 +265,18 @@ export function PayrollStructure() {
   const payroll = employee ? employeePayroll(employee) : 0
   // O que custa no mês e é pago depois, como o servidor somou
   const provision = employee ? employeeProvision(employee) : 0
+  // Do que o custo do colaborador é feito (25/12/2026): o salário base, a
+  // provisão e o que sobra (encargos e os outros itens), no mesmo gráfico da
+  // composição do custo
+  const salaryCost = Math.min(salary?.finalCost ?? 0, cost)
+  const costParts = [
+    { name: costLabels.salary.label, value: salaryCost },
+    {
+      name: costLabels.charges.label,
+      value: Math.max(0, cost - salaryCost - provision),
+    },
+    { name: costLabels.provision.label, value: provision },
+  ]
 
   // Os encargos da CLT entram pelo cadastro do colaborador (forma de
   // contratação e salário base). Acrescentar à mão 13º e férias, ou um
@@ -677,6 +698,18 @@ export function PayrollStructure() {
               </CardContent>
             ) : (
               <>
+                {costParts.filter((part) => part.value > 0).length > 1 && (
+                  <div className="mx-6 mb-4 rounded-lg border border-gray-200">
+                    <p className="border-b border-gray-200 px-4 py-3 text-center text-sm font-medium text-gray-700">
+                      Composição do custo do colaborador
+                    </p>
+                    <CompositionDonut
+                      parts={costParts}
+                      side
+                      className="justify-center px-4 py-4"
+                    />
+                  </div>
+                )}
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-gray-50">

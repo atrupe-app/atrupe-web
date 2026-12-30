@@ -55,6 +55,9 @@ interface Props {
   // O que vem logo abaixo da medida: a quantidade das outras cobranças
   afterMeasure?: ReactNode
   footer?: ReactNode
+  // O que vem logo abaixo dos valores, para quem os vê: o gráfico da
+  // composição do custo do produto (25/12/2026)
+  afterResults?: ReactNode
   className?: string
   // Prefixo dos ids dos campos, para o produto e o processo coexistirem
   idPrefix?: string
@@ -80,6 +83,7 @@ export function SimulationCard({
   children,
   afterMeasure,
   footer,
+  afterResults,
   className,
   idPrefix = 'sim',
   hideHeader = false,
@@ -162,6 +166,7 @@ export function SimulationCard({
               {emptyText}
             </p>
           ) : null}
+          {results.length ? afterResults : null}
         </PermissionGate>
       </CardContent>
       {footer && (

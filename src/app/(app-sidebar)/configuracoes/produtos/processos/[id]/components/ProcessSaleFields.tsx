@@ -1,0 +1,310 @@
+'use client'
+
+// O lado da venda na ficha do processo do PRO (Maicol, 30/12/2026). O básico
+// de todo processo é nome, preço e forma de cobrar, como no LITE; aqui ficam
+// a forma de cobrar, o preço e a escolha de como o preço de venda se forma:
+// pelo preço tabelado, ou pela composição do processo. São duas coisas
+// separadas: a composição dá o custo sempre; o preço é escolha à parte.
+// Substitui a faixa "Oferecer no pedido" e os botões de aprovar de 29/12.
+
+import { useEffect, useState } from 'react'
+
+// UI
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+
+// Components
+import { InfoHint } from '@/components/common/InfoHint'
+import { SelectBasic } from '@/components/common/form/FormSelect'
+import { typeBrl } from '@/components/common/BrlInput'
+import {
+  convertRawToUnitCost,
+  convertUnitCostToRaw,
+} from '@/components/common/form/global-inputs/products/UnitCostInput'
+import { PriceTableDialog } from '../../../components/PriceTableDialog'
+import { ComplementFormatPriceDialog } from '../../../components/ComplementFormatPriceDialog'
+import {
+  UNITS,
+  toCents,
+  unitShort,
+} from '../../../components/ComplementFormDialog'
+
+// Actions / Hooks
+import {
+  createProcessSale,
+  getAllComplements,
+  updateComplement,
+} from '@/actions/product-complements'
+import type { ProcessComplement } from '@/actions/processes'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { usePermissions } from '@/hooks/usePermissions'
+import { FEATURES } from '@/consts/features'
+
+// Third-party
+import { toast } from 'sonner'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+
+// Icons
+import { IconDimensions, IconStairs, IconTable } from '@tabler/icons-react'
+
+const EDIT = 'product_settings:composition:edit'
+const VALUES = 'values:values:view'
+
+const TABLED = 'TABLED'
+const COMPOSITION = 'COMPOSITION'
+
+const priceText = (cents: number | null) =>
+  cents === null ? '' : (cents / 100).toFixed(2).replace('.', ',')
+
+interface Props {
+  processId: string
+  processName: string
+  // O nome do setor do processo e se ele usa a medida do item
+  sector: string
+  followsItem: boolean
+  complement: ProcessComplement | null
+  onChanged: () => void
+  onClosedPrice: () => void
+  // Escolher como o preço se forma: pela composição ou pelo preço tabelado
+  onPriceMode: (byComposition: boolean) => void
+}
+
+export function ProcessSaleFields({
+  processId,
+  processName,
+  sector,
+  followsItem,
+  complement,
+  onChanged,
+  onClosedPrice,
+  onPriceMode,
+}: Props) {
+  const queryClient = useQueryClient()
+  const { hasFeature } = usePlanFeatures()
+  const { hasAnyPermission } = usePermissions()
+  const canEdit = hasAnyPermission([EDIT])
+  const canSeeValues = hasAnyPermission([VALUES])
+  const hasPapers = hasFeature(FEATURES.PRODUCTS.PAPER_REGISTER)
+  const { data: all = [], isLoading } = useQuery({
+    queryKey: ['complements'],
+    queryFn: () => getAllComplements(),
+  })
+  const sale = complement
+    ? all.find((item) => item.id === complement.productId)
+    : undefined
+
+  const [unitKind, setUnitKind] = useState('UNITY')
+  const [price, setPrice] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [tableOpen, setTableOpen] = useState(false)
+  const [formatOpen, setFormatOpen] = useState(false)
+
+  // O que está gravado volta para os campos quando a ficha recarrega
+  useEffect(() => {
+    if (!sale) return
+    setUnitKind(sale.unitKind)
+    setPrice(priceText(sale.unitPrice))
+  }, [sale?.id, sale?.unitKind, sale?.unitPrice]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const refresh = () => {
+    queryClient.invalidateQueries({ queryKey: ['product-complements'] })
+    queryClient.invalidateQueries({ queryKey: ['complements'] })
+    onChanged()
+  }
+
+  // Grava a forma de cobrar e o preço. O processo que ainda não tem preço
+  // ganha o cadastro de venda no primeiro preço informado
+  const persist = async (nextUnit: string, nextPrice: string) => {
+    const cents = toCents(nextPrice)
+    if (cents === null) {
+      if (sale) setPrice(priceText(sale.unitPrice))
+      return
+    }
+    if (
+      sale &&
+      sale.unitKind === nextUnit &&
+      (sale.unitPrice ?? -1) === cents
+    ) {
+      return
+    }
+    const rawUnitCost = convertUnitCostToRaw(nextUnit, cents)
+    setSaving(true)
+    const res = sale
+      ? await updateComplement({
+          id: sale.id,
+          values: {
+            name: processName,
+            sectorId: sale.sectorId,
+            stageSectorId: sale.stageSectorId,
+            unitKind: nextUnit,
+            rawUnitCost,
+            followsItem: sale.followsItem,
+          },
+        })
+      : await createProcessSale({
+          processId,
+          name: processName,
+          sector,
+          unitKind: nextUnit,
+          rawUnitCost,
+          followsItem,
+        })
+    setSaving(false)
+    if (!res.success) {
+      toast.error(res.message || 'Não foi possível gravar o preço.')
+      return
+    }
+    toast.success('Preço gravado')
+    refresh()
+  }
+
+  const missing = !isLoading && !sale
+  const byComposition = !!complement?.approved
+  const showFormat =
+    hasPapers && !!sale && (sale.inPrintProduct || sale.hasFormatPrices)
+
+  return (
+    <div className="space-y-3">
+      <fieldset
+        disabled={!canEdit || saving}
+        className="grid grid-cols-1 items-start gap-4 sm:grid-cols-3"
+      >
+        <SelectBasic
+          name="process-unit"
+          label="Como cobra"
+          className="w-full"
+          options={UNITS.map(({ value, label }) => ({ value, label }))}
+          value={unitKind}
+          onChange={(value) => {
+            const next = String(value)
+            setUnitKind(next)
+            persist(next, price)
+          }}
+        />
+        {canSeeValues && (
+          <div className="flex flex-col">
+            <Label htmlFor="process-price" className="mb-2" requiredMark>
+              {`Preço por ${unitShort(unitKind)}`}
+            </Label>
+            <Input
+              id="process-price"
+              inputMode="numeric"
+              placeholder="0,00"
+              startAdornment={<span className="text-sm">R$</span>}
+              value={price}
+              onChange={(event) => setPrice(typeBrl(event.target.value))}
+              onBlur={() => persist(unitKind, price)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') event.currentTarget.blur()
+              }}
+            />
+            {missing && (
+              <p className="mt-1 text-sm text-warning-700">
+                Informe o preço deste processo.
+              </p>
+            )}
+          </div>
+        )}
+        <SelectBasic
+          name="process-price-mode"
+          label="Preço de venda"
+          className="w-full"
+          labelSuffix={
+            <InfoHint title="Preço de venda">
+              <p>
+                Escolha Preço tabelado para vender pelo preço e pelas tabelas
+                deste processo.
+              </p>
+              <p>
+                Escolha Pela composição para o preço sair do que o processo usa.
+                Antes, monte a composição logo abaixo.
+              </p>
+            </InfoHint>
+          }
+          disabled={!sale}
+          options={[
+            { value: TABLED, label: 'Preço tabelado' },
+            { value: COMPOSITION, label: 'Pela composição' },
+          ]}
+          value={byComposition ? COMPOSITION : TABLED}
+          onChange={(value) => {
+            const next = String(value) === COMPOSITION
+            if (next !== byComposition) onPriceMode(next)
+          }}
+        />
+      </fieldset>
+      {sale && canEdit && canSeeValues && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-gray-500">Tabelas</span>
+          <Button
+            type="button"
+            size="sm"
+            variant="neutralGhost"
+            LeftIcon={IconTable}
+            onClick={() => setTableOpen(true)}
+          >
+            {sale.hasTiers ? 'Por quantidade · em uso' : 'Por quantidade'}
+          </Button>
+          {showFormat && (
+            <Button
+              type="button"
+              size="sm"
+              variant="neutralGhost"
+              LeftIcon={IconDimensions}
+              onClick={() => setFormatOpen(true)}
+            >
+              {sale.hasFormatPrices
+                ? 'Por tamanho da folha · em uso'
+                : 'Por tamanho da folha'}
+            </Button>
+          )}
+          <Button
+            type="button"
+            size="sm"
+            variant="neutralGhost"
+            LeftIcon={IconStairs}
+            onClick={onClosedPrice}
+          >
+            {complement?.closedPrice
+              ? `Valor por faixa · ${complement.closedPrice.fieldName}`
+              : 'Valor por faixa'}
+          </Button>
+        </div>
+      )}
+      {sale && tableOpen && (
+        <PriceTableDialog
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setTableOpen(false)
+              refresh()
+            }
+          }}
+          productId={sale.id}
+          productName={sale.name}
+          basePriceCents={
+            sale.unitPrice === null
+              ? 0
+              : convertRawToUnitCost('UNITY', sale.unitPrice)
+          }
+        />
+      )}
+      {sale && formatOpen && (
+        <ComplementFormatPriceDialog
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setFormatOpen(false)
+              refresh()
+            }
+          }}
+          complementId={sale.id}
+          complementName={sale.name}
+          basePriceCents={sale.unitPrice}
+          unit={unitShort(sale.unitKind)}
+        />
+      )}
+    </div>
+  )
+}

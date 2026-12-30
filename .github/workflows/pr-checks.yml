@@ -1,0 +1,63 @@
+name: Checagens do PR
+
+# O PR para o dev passa por estas checagens antes do merge (28/12/2026). Elas
+# são as obrigatórias da regra do dev no GitHub: "checagens" e
+# "fronteira / fronteira". O merge publica o homolog (deploy-homolog.yml), e o
+# e2e roda depois no homolog (e2e.yml).
+#
+# Nenhum job daqui recebe segredo: o código do PR roda com o token só de
+# leitura.
+
+on:
+  pull_request:
+    branches:
+      - dev
+
+permissions:
+  contents: read
+
+# Um push novo no PR cancela a rodada anterior do mesmo PR
+concurrency:
+  group: pr-checks-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  checagens:
+    # O ubuntu-latest virou 26.04 (17/11/2026); o mesmo runner da fronteira
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Dois commits: no PR, o HEAD é o merge com o dev, e HEAD^1 é o dev.
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+          cache: 'npm'
+      - run: npm ci
+
+      # ESLint só nos arquivos que o PR muda, como se faz à mão antes de cada
+      # commit (nunca o npm run lint, que roda com --fix na árvore toda)
+      - name: ESLint nos arquivos do PR
+        run: |
+          mapfile -t ARQUIVOS < <(git diff --name-only --diff-filter=ACMR HEAD^1 HEAD -- 'src/*.ts' 'src/*.tsx' 'src/*.js' 'src/*.jsx')
+          if [ ${#ARQUIVOS[@]} -eq 0 ]; then
+            echo "Nenhum arquivo de código em src/ no PR."
+            exit 0
+          fi
+          printf '%s\n' "${ARQUIVOS[@]}"
+          node node_modules/eslint/bin/eslint.js "${ARQUIVOS[@]}"
+
+      # Regra IN-7 (CLAUDE.md): texto novo ou alterado vai com a tradução no
+      # mesmo PR
+      - name: Traduções em dia
+        run: node scripts/i18n/check.mjs --strict
+
+  # Os tipos e o build: o next build checa os tipos do projeto inteiro. A
+  # fronteira do mock sobe o build sem a flag de demonstração e roda a suíte
+  # dela no runner, sem homolog nem segredo (fronteira.yml)
+  fronteira:
+    uses: ./.github/workflows/fronteira.yml

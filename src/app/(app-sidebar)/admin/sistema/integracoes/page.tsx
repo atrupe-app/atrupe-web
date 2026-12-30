@@ -1,6 +1,7 @@
 import { AsaasForm } from './components/AsaasForm'
 import { AiAccessForm } from './components/AiAccessForm'
 import { AiUsageCard } from './components/AiUsageCard'
+import { AiQualityCard } from './components/AiQualityCard'
 import { getItem } from '@/actions/_cruds'
 import { Topbar } from '@/components/common/Topbar'
 
@@ -18,13 +19,16 @@ export default async function IntegracoesPage() {
   const aiAccessEnabled = aiAccessRes.success
     ? aiAccessRes.data.enabled !== false
     : true
+  // No beta o interruptor é outro: o de sempre não muda
+  const onlyBeta = aiAccessRes.success && aiAccessRes.data.scope === 'beta'
 
   return (
     <div className="space-y-5">
       <Topbar title="Integrações do Sistema" label="Super Admin" />
       <div className="space-y-5">
-        <AiAccessForm initialEnabled={aiAccessEnabled} />
+        <AiAccessForm initialEnabled={aiAccessEnabled} onlyBeta={onlyBeta} />
         <AiUsageCard />
+        <AiQualityCard />
         <AsaasForm initialData={config} />
       </div>
     </div>

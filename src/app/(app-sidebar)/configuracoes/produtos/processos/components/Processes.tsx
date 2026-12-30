@@ -16,8 +16,13 @@ import {
   TableHead,
   TableHeader,
 } from '@/components/ui/table'
-import { Badge } from '@/components/ui/badge'
-import { TooltipProvider } from '@/components/ui/tooltip'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
+import { Icon } from '@/components/ui/icon'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 
 // Components
@@ -36,18 +41,16 @@ import type { SearchParamsType } from '@/types/coreTypes'
 import { getProcessList } from '@/actions/processes'
 
 // Hooks / Store / Consts
-import { resourceKindObj } from '@/consts/processes'
-import {
-  RESOURCE_KIND_ORDER,
-  ResourceKindLabel,
-} from '@/components/common/ResourceKindIcon'
-import { quantityModeObj } from '../../[id]/composicao/assembly'
 
 // Third-party
 import { useQuery } from '@tanstack/react-query'
 
 // Icons
-import { IconStack2, IconListCheck } from '@tabler/icons-react'
+import {
+  IconAlertTriangle,
+  IconListCheck,
+  IconStack2,
+} from '@tabler/icons-react'
 
 // Utils
 
@@ -117,29 +120,24 @@ export function Processes({ searchParams }: SearchParamsType) {
           ) : (
             <>
               <CardContent>
-                <Table className="min-w-[960px]">
+                {/* A lista enxuta (Maicol, 30/12/2026): o nome do processo e os
+                    ícones. O que ele usa, a tarefa e como vende ficam na
+                    página do processo */}
+                <Table>
                   <TableHeader>
                     <TableRow className="bg-gray-50">
-                      <TableHead className="w-[28%] min-w-[220px]">
-                        Processo
-                      </TableHead>
-                      <TableHead className="w-[24%]">Na venda</TableHead>
-                      <TableHead className="w-[22%]">Recursos</TableHead>
-                      <TableHead className="w-[10%]">Tarefa</TableHead>
-                      <TableHead className="w-[10%] text-right">
-                        Usado em
-                      </TableHead>
-                      <TableHead className="w-[6%]" />
+                      <TableHead>Processo</TableHead>
+                      <TableHead className="w-[96px]" />
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {isLoading ? (
-                      <TableSkeletonRows cols={6} rows={6} />
+                      <TableSkeletonRows cols={2} rows={6} />
                     ) : (
                       sectors.map((sector) => (
                         <Fragment key={sector}>
                           <TableRow className="bg-gray-50 hover:bg-gray-50">
-                            <TableCell colSpan={6}>
+                            <TableCell colSpan={2}>
                               <span className="flex items-center gap-2 font-medium">
                                 <SectorIcon name={sector} size="sm" />
                                 {sector}
@@ -151,62 +149,37 @@ export function Processes({ searchParams }: SearchParamsType) {
                             .map((process) => (
                               <TableRow key={process.id}>
                                 <TableCell>
-                                  <p className="font-medium">{process.name}</p>
-                                  <p className="text-sm text-gray">
-                                    {process.category}
-                                  </p>
-                                  {process.incomplete && (
-                                    <Badge
-                                      variant="warningLight"
-                                      className="mt-1"
-                                    >
-                                      Há linhas sem recurso
-                                    </Badge>
-                                  )}
-                                </TableCell>
-                                <TableCell className="text-sm text-gray-700">
-                                  {quantityModeObj[process.rules.quantityMode]}
-                                  <span className="block text-gray">
-                                    {process.rules.followsBase
-                                      ? 'acompanha a quantidade da base'
-                                      : 'uma vez por pedido'}
-                                    {process.rules.extraField !== 'NONE'
-                                      ? ` · ${process.rules.extraFieldName}`
-                                      : ''}
-                                  </span>
-                                </TableCell>
-                                <TableCell>
-                                  {process.kinds.length ? (
-                                    <div className="flex flex-wrap gap-1">
-                                      {/* Na ordem fixa dos tipos, igual em
-                                          toda linha (crítica de 25/11/2026) */}
-                                      {RESOURCE_KIND_ORDER.filter((kind) =>
-                                        process.kinds.includes(kind),
-                                      ).map((kind) => (
-                                        <Badge
-                                          key={kind}
-                                          variant="neutralLight"
-                                        >
-                                          <ResourceKindLabel
-                                            kind={kind}
-                                            label={resourceKindObj[kind]}
-                                          />
-                                        </Badge>
-                                      ))}
-                                    </div>
-                                  ) : (
-                                    <span className="text-sm text-gray">
-                                      sem recursos
+                                  <span className="flex items-center gap-2">
+                                    <span className="font-medium">
+                                      {process.name}
                                     </span>
-                                  )}
-                                </TableCell>
-                                <TableCell className="text-sm text-gray-700">
-                                  {process.taskType}
-                                </TableCell>
-                                <TableCell className="whitespace-nowrap text-right text-sm text-gray-700">
-                                  {process.usedIn
-                                    ? `${process.usedIn} ${process.usedIn === 1 ? 'produto' : 'produtos'}`
-                                    : '-'}
+                                    {/* O único aviso que fica na linha. A
+                                        dica diz o motivo e onde resolver
+                                        (Maicol, 30/12/2026): sem nenhuma
+                                        linha, ou com linha sem o item */}
+                                    {process.incomplete && (
+                                      <Tooltip>
+                                        <TooltipTrigger asChild>
+                                          <span className="inline-flex text-warning-600">
+                                            <Icon
+                                              icon={IconAlertTriangle}
+                                              size="sm"
+                                              label={
+                                                process.lines === 0
+                                                  ? 'Processo sem composição'
+                                                  : 'Composição com linha sem item'
+                                              }
+                                            />
+                                          </span>
+                                        </TooltipTrigger>
+                                        <TooltipContent className="max-w-[280px]">
+                                          {process.lines === 0
+                                            ? 'Este processo ainda não tem composição. Clique nas camadas, no fim da linha, e acrescente a máquina, o material e a mão de obra que ele usa.'
+                                            : 'Há linha da composição sem o item escolhido. Clique nas camadas, no fim da linha, e escolha o item de cada recurso.'}
+                                        </TooltipContent>
+                                      </Tooltip>
+                                    )}
+                                  </span>
                                 </TableCell>
                                 <TableCell>
                                   <div className="flex justify-end gap-1">
@@ -243,8 +216,7 @@ export function Processes({ searchParams }: SearchParamsType) {
               {!isLoading && (
                 <CardFooter className="text-sm text-gray">
                   {processes.length}{' '}
-                  {processes.length === 1 ? 'processo' : 'processos'} · o
-                  produto acompanha o processo e pode ajustar só para ele
+                  {processes.length === 1 ? 'processo' : 'processos'}
                 </CardFooter>
               )}
             </>

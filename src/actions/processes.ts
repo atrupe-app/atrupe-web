@@ -120,6 +120,22 @@ type ApiLine = {
   sale?: number | null
 }
 
+// O processo de um complemento (PRO, 23/12/2026): o produto que ele
+// representa e se o complemento já vende pela conta do processo
+export type ClosedPrice = {
+  // O nome do campo pedido na venda ("Folhas por apostila")
+  fieldName: string
+  // O maior valor aceito no campo; nulo, sem limite
+  limit: number | null
+  // A faixa vale a partir de `from`; o preço é em centavos, por unidade
+  tiers: { from: number; price: number }[]
+}
+export type ProcessComplement = {
+  productId: string
+  approved: boolean
+  closedPrice?: ClosedPrice | null
+}
+
 type ApiDetail = {
   id: string
   name: string
@@ -130,6 +146,7 @@ type ApiDetail = {
   taskType: string
   sellerInstructions: string
   isActive: boolean
+  complement?: ProcessComplement | null
   category: string
   rules: SaleRules
   measure: { quantity: number; width: number; height: number }
@@ -194,6 +211,9 @@ type ApiSector = {
   name: string
   isActive: boolean
   saleUnit?: 'HOUR' | 'M2' | 'M' | 'UN' | 'KM'
+  // Serve de etapa de produção; os do sistema (Entrega, Cliente Retira) não
+  isProductionStage?: boolean
+  isSystem?: boolean
 }
 
 /* --------------------------------------------------------------------------
@@ -329,6 +349,21 @@ const sectorIdOf = async (name: string) => {
   return sectors.find((sector) => sector.isActive && sector.name === name)?.id
 }
 
+/**
+ * O setor ativo com esse nome, para quem está fora deste arquivo: o id e se
+ * ele serve de etapa de produção (os de produção, fora Entrega e Cliente
+ * Retira, que são do sistema).
+ */
+export const sectorByName = async (name: string) => {
+  const { sectors } = await sectorsOf()
+  const sector = sectors.find((item) => item.isActive && item.name === name)
+  if (!sector) return null
+  return {
+    id: sector.id,
+    isStage: !!sector.isProductionStage && !sector.isSystem,
+  }
+}
+
 /* --------------------------------------------------------------------------
  * Lista, detalhe e cadastro
  * ------------------------------------------------------------------------ */
@@ -346,6 +381,7 @@ type ApiListItem = {
   kinds: ResourceKind[]
   incomplete: boolean
   isActive: boolean
+  complement?: ProcessComplement | null
   usedIn: number
 }
 
@@ -362,6 +398,7 @@ const listItem = (item: ApiListItem) => ({
   kinds: item.kinds,
   incomplete: item.incomplete,
   active: item.isActive,
+  complement: item.complement ?? null,
   usedIn: item.usedIn,
 })
 
@@ -446,7 +483,57 @@ export const getProcessDetail = async ({
     resourceSummary: detail.resourceSummary.map(toSummary),
     measure: measureOf(detail.measure),
     usedIn: detail.usedIn,
+    complement: detail.complement ?? null,
   })
+}
+
+// Grava o valor fechado por faixa do complemento; sem faixas, a tabela sai
+export const saveClosedPrice = async ({
+  processId,
+  values,
+}: {
+  processId: string
+  values: ClosedPrice
+}) => {
+  const res: ApiResult = await putItemNew({
+    route: `/process/${idOf(processId)}/closed-price`,
+    data: values,
+  })
+  if (!res.success) return fail(res, null)
+  return ok(null)
+}
+
+// Aprova o processo do complemento para a venda, ou volta atrás
+export const setComplementApproval = async ({
+  processId,
+  approved,
+}: {
+  processId: string
+  approved: boolean
+}) => {
+  const res: ApiResult = await updateItemNew({
+    route: `/process/${idOf(processId)}/complement-approval`,
+    data: { approved },
+  })
+  if (!res.success) return fail(res, null)
+  return ok(null)
+}
+
+// Passa a oferecer no pedido um processo que já existe (29/12/2026): liga
+// o processo ao cadastro de venda dele (preço e tabelas)
+export const offerProcess = async ({
+  processId,
+  productId,
+}: {
+  processId: string
+  productId: string
+}) => {
+  const res: ApiResult = await updateItemNew({
+    route: `/process/${idOf(processId)}/offer`,
+    data: { productId },
+  })
+  if (!res.success) return fail(res, null)
+  return ok(null)
 }
 
 export const createProcessDef = async ({

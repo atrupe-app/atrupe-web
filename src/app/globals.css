@@ -52,8 +52,18 @@
        de 16 px em todo o sistema; os de 32 px eram pequenos demais */
     --campo-h: 2.5rem;
     --campo-texto: 1rem;
-    --surface: rgba(255, 255, 255, 1); /* cartão, barra lateral, campo (bg-white) */
-    --surface-raised: rgba(255, 255, 255, 1); /* menu, modal, aviso: no claro é branco também */
+    --surface: rgba(
+      255,
+      255,
+      255,
+      1
+    ); /* cartão, barra lateral, campo (bg-white) */
+    --surface-raised: rgba(
+      255,
+      255,
+      255,
+      1
+    ); /* menu, modal, aviso: no claro é branco também */
     --on-primary: rgba(255, 255, 255, 1); /* tinta sobre a primária */
     --scrollbar-thumb: rgba(228, 228, 231, 1);
 
@@ -152,8 +162,14 @@
     --chart-brand: #ef4123;
     /* Peças que o whitelabel troca por empresa (valores de hoje são o padrão) */
     --brand-vivid: #ef4123; /* o laranja exato do site, nos cartões vibrantes */
-    --shadow-tint: 2, 26, 42; /* canais RGB do tom das sombras (marinho da Atrupe); com vírgula, para o rgba() ficar igual ao de antes */
-    --ground-1: rgba(239, 65, 35, 0.12); /* fundo da área de trabalho: brilho da marca */
+    --shadow-tint:
+      2, 26, 42; /* canais RGB do tom das sombras (marinho da Atrupe); com vírgula, para o rgba() ficar igual ao de antes */
+    --ground-1: rgba(
+      239,
+      65,
+      35,
+      0.12
+    ); /* fundo da área de trabalho: brilho da marca */
     --ground-2: rgba(250, 200, 73, 0.16); /* … e o âmbar do canto oposto */
     --ground-3: rgba(2, 26, 42, 0.05); /* … e o véu marinho */
     --chart-blue: #2e90fa;
@@ -202,7 +218,7 @@
     --blue-light700: rgba(2, 106, 162, 1);
     --blue-light800: rgba(6, 89, 134, 1);
     --blue-light900: rgba(11, 74, 111, 1);
-  /* Marca: o laranja do site atrupe.com.br (aprovado pelo Maicol). O 400 é o
+    /* Marca: o laranja do site atrupe.com.br (aprovado pelo Maicol). O 400 é o
      #EF4123 exato, para acentos e áreas grandes; o 500, dos botões, escurece só
      até 4,6:1 com o branco. O erro passou a carmim, longe do laranja: uma cor,
      um significado (fundação do redesenho, 26/11/2026) */
@@ -231,7 +247,9 @@
     --focus-ring: rgba(102, 112, 133, 1);
     --focus-ring-4px-error-100: 0px 0px 0px 4px rgba(254, 228, 226, 1);
     --focus-ring-4px-gray-100: 0px 0px 0px 4px rgba(242, 244, 247, 1);
-    --focus-ring-4px-gray-600: 0px 0px 0px 4px rgba(71, 84, 103, 1), 0px 0px 0px 2px rgba(255, 255, 255, 1);
+    --focus-ring-4px-gray-600:
+      0px 0px 0px 4px rgba(71, 84, 103, 1),
+      0px 0px 0px 2px rgba(255, 255, 255, 1);
     --focus-ring-4px-primary-100: 0px 0px 0px 4px rgba(244, 235, 255, 1);
     --focus-ring-4px-primary-600: 0px 0px 0px 4px rgba(127, 86, 217, 1);
     /* Neutros do Fluent 2 (cinzas puros, sem o azulado do kit Untitled):
@@ -243,7 +261,12 @@
     --gray-300: rgba(209, 209, 209, 1);
     --gray-400: rgba(189, 189, 189, 1);
     --gray-50: rgba(250, 250, 250, 1);
-    --gray-60: rgba(235, 235, 235, 1); /* divisórias da sidebar (design.md §2.1) */
+    --gray-60: rgba(
+      235,
+      235,
+      235,
+      1
+    ); /* divisórias da sidebar (design.md §2.1) */
     --gray-500: rgba(112, 112, 112, 1);
     --gray-600: rgba(97, 97, 97, 1);
     --gray-700: rgba(66, 66, 66, 1);
@@ -356,19 +379,46 @@
        (difusa, sem deslocamento) e uma chave (deslocada para baixo, metade do
        desfoque). xs=2, sm=4, md=8, lg=16, xl=28, 2xl/3xl=64; tingidas do
        marinho da marca no claro (fundação do redesenho, 26/11/2026) */
-    --shadow-2xl: 0 0 8px rgba(var(--shadow-tint), 0.20), 0 32px 64px rgba(var(--shadow-tint), 0.24);
-    --shadow-3xl: 0 0 8px rgba(var(--shadow-tint), 0.10), 0 32px 64px rgba(var(--shadow-tint), 0.14);
-    --shadow-lg: 0 0 2px rgba(var(--shadow-tint), 0.12), 0 8px 16px rgba(var(--shadow-tint), 0.14);
-    --shadow-md: 0 0 2px rgba(var(--shadow-tint), 0.12), 0 4px 8px rgba(var(--shadow-tint), 0.14);
-    --shadow-sm: 0 0 2px rgba(var(--shadow-tint), 0.12), 0 2px 4px rgba(var(--shadow-tint), 0.14);
-    --shadow-xl: 0 0 8px rgba(var(--shadow-tint), 0.20), 0 14px 28px rgba(var(--shadow-tint), 0.24);
-    --shadow-xs: 0 0 2px rgba(var(--shadow-tint), 0.12), 0 1px 2px rgba(var(--shadow-tint), 0.14);
-    --shadow-sm-strong: 0px 1px 3px 0px rgba(16, 24, 40, 0.1), 0px 1px 2px -1px rgba(0, 0, 0, 0.1); /* aba segmentada ativa (design.md §2.5) */
-    --shadow-xs-focused-4px-error-100: 0px 0px 0px 4px rgba(254, 228, 226, 1), 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
-    --shadow-xs-focused-4px-gray-100: 0px 0px 0px 4px rgba(242, 244, 247, 1), 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
-    --shadow-xs-focused-4px-primary-100: 0px 0px 0px 4px rgba(244, 235, 255, 1), 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
-    --shadow-sm-focused-4px-gray-100: 0px 0px 0px 4px rgba(242, 244, 247, 1), 0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.1);
-    --shadow-sm-focused-4px-primary-100: 0px 0px 0px 4px rgba(244, 235, 255, 1), 0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.1);
+    --shadow-2xl:
+      0 0 8px rgba(var(--shadow-tint), 0.2),
+      0 32px 64px rgba(var(--shadow-tint), 0.24);
+    --shadow-3xl:
+      0 0 8px rgba(var(--shadow-tint), 0.1),
+      0 32px 64px rgba(var(--shadow-tint), 0.14);
+    --shadow-lg:
+      0 0 2px rgba(var(--shadow-tint), 0.12),
+      0 8px 16px rgba(var(--shadow-tint), 0.14);
+    --shadow-md:
+      0 0 2px rgba(var(--shadow-tint), 0.12),
+      0 4px 8px rgba(var(--shadow-tint), 0.14);
+    --shadow-sm:
+      0 0 2px rgba(var(--shadow-tint), 0.12),
+      0 2px 4px rgba(var(--shadow-tint), 0.14);
+    --shadow-xl:
+      0 0 8px rgba(var(--shadow-tint), 0.2),
+      0 14px 28px rgba(var(--shadow-tint), 0.24);
+    --shadow-xs:
+      0 0 2px rgba(var(--shadow-tint), 0.12),
+      0 1px 2px rgba(var(--shadow-tint), 0.14);
+    --shadow-sm-strong:
+      0px 1px 3px 0px rgba(16, 24, 40, 0.1), 0px 1px 2px -1px rgba(0, 0, 0, 0.1); /* aba segmentada ativa (design.md §2.5) */
+    --shadow-xs-focused-4px-error-100:
+      0px 0px 0px 4px rgba(254, 228, 226, 1),
+      0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    --shadow-xs-focused-4px-gray-100:
+      0px 0px 0px 4px rgba(242, 244, 247, 1),
+      0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    --shadow-xs-focused-4px-primary-100:
+      0px 0px 0px 4px rgba(244, 235, 255, 1),
+      0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    --shadow-sm-focused-4px-gray-100:
+      0px 0px 0px 4px rgba(242, 244, 247, 1),
+      0px 1px 2px 0px rgba(16, 24, 40, 0.06),
+      0px 1px 3px 0px rgba(16, 24, 40, 0.1);
+    --shadow-sm-focused-4px-primary-100:
+      0px 0px 0px 4px rgba(244, 235, 255, 1),
+      0px 1px 2px 0px rgba(16, 24, 40, 0.06),
+      0px 1px 3px 0px rgba(16, 24, 40, 0.1);
   }
 
   /* Tema escuro: os mesmos tokens com os valores do escuro (design/openspec, tema-claro-escuro).
@@ -418,7 +468,12 @@
     --ground-3: rgba(2, 26, 42, 0.55);
 
     /* Primária iluminada: mais clara que o cartão, tinta escura; o mouse acrescenta luz */
-    --brand-primary: rgba(253, 97, 65, 1); /* #FD6141, o laranja da marca iluminado */
+    --brand-primary: rgba(
+      253,
+      97,
+      65,
+      1
+    ); /* #FD6141, o laranja da marca iluminado */
     --brand-primary-hover: rgba(254, 122, 95, 1); /* #FE7A5F */
     --brand-primary-active: rgba(240, 82, 52, 1); /* #F05234 */
     --on-primary: rgba(12, 17, 29, 1);
@@ -742,37 +797,62 @@
     --violet-950-fill: 46 16 101;
 
     /* Sombras e anéis de foco */
-    --shadow-2xl: 0 0 2px rgba(0, 0, 0, 0.20), 0 32px 64px rgba(0, 0, 0, 0.28);
+    --shadow-2xl: 0 0 2px rgba(0, 0, 0, 0.2), 0 32px 64px rgba(0, 0, 0, 0.28);
     --shadow-3xl: 0 0 8px rgba(0, 0, 0, 0.24), 0 32px 64px rgba(0, 0, 0, 0.32);
     --shadow-lg: 0 0 2px rgba(0, 0, 0, 0.24), 0 8px 16px rgba(0, 0, 0, 0.28);
     --shadow-md: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
     --shadow-sm: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
-    --shadow-xl: 0 0 2px rgba(0, 0, 0, 0.20), 0 14px 28px rgba(0, 0, 0, 0.28);
+    --shadow-xl: 0 0 2px rgba(0, 0, 0, 0.2), 0 14px 28px rgba(0, 0, 0, 0.28);
     --shadow-xs: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
-    --shadow-sm-strong: 0px 1px 3px 0px rgba(0, 0, 0, 0.25), 0px 1px 2px -1px rgba(0, 0, 0, 0.25);
-    --shadow-xs-focused-4px-error-100: 0px 0px 0px 4px rgba(80, 41, 47, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.13);
-    --shadow-xs-focused-4px-gray-100: 0px 0px 0px 4px rgba(12, 17, 29, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.13);
-    --shadow-xs-focused-4px-primary-100: 0px 0px 0px 4px rgba(51, 47, 95, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.13);
-    --shadow-sm-focused-4px-gray-100: 0px 0px 0px 4px rgba(12, 17, 29, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.15), 0px 1px 3px 0px rgba(0, 0, 0, 0.25);
-    --shadow-sm-focused-4px-primary-100: 0px 0px 0px 4px rgba(51, 47, 95, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.15), 0px 1px 3px 0px rgba(0, 0, 0, 0.25);
+    --shadow-sm-strong:
+      0px 1px 3px 0px rgba(0, 0, 0, 0.25), 0px 1px 2px -1px rgba(0, 0, 0, 0.25);
+    --shadow-xs-focused-4px-error-100:
+      0px 0px 0px 4px rgba(80, 41, 47, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.13);
+    --shadow-xs-focused-4px-gray-100:
+      0px 0px 0px 4px rgba(12, 17, 29, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.13);
+    --shadow-xs-focused-4px-primary-100:
+      0px 0px 0px 4px rgba(51, 47, 95, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.13);
+    --shadow-sm-focused-4px-gray-100:
+      0px 0px 0px 4px rgba(12, 17, 29, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.15),
+      0px 1px 3px 0px rgba(0, 0, 0, 0.25);
+    --shadow-sm-focused-4px-primary-100:
+      0px 0px 0px 4px rgba(51, 47, 95, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.15),
+      0px 1px 3px 0px rgba(0, 0, 0, 0.25);
     --focus-ring-4px-error-100: 0px 0px 0px 4px rgba(80, 41, 47, 1);
     --focus-ring-4px-gray-100: 0px 0px 0px 4px rgba(12, 17, 29, 1);
-    --focus-ring-4px-gray-600: 0px 0px 0px 4px rgba(167, 172, 181, 1), 0px 0px 0px 2px var(--surface);
+    --focus-ring-4px-gray-600:
+      0px 0px 0px 4px rgba(167, 172, 181, 1), 0px 0px 0px 2px var(--surface);
     --focus-ring-4px-primary-100: 0px 0px 0px 4px rgba(51, 47, 95, 1);
     --focus-ring-4px-primary-600: 0px 0px 0px 4px rgba(155, 138, 251, 1);
   }
 
   /* No claro o texto sobre a marca também lê --on-primary (hoje branco, igual ao
      text-white): é por aqui que o whitelabel troca para tinta escura em marcas claras */
-  :is(.bg-brand, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-brand-800).text-white,
-  :is(.bg-brand, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-brand-800) .text-white {
+  :is(
+      .bg-brand,
+      .bg-brand-500,
+      .bg-brand-600,
+      .bg-brand-700,
+      .bg-brand-800
+    ).text-white,
+  :is(.bg-brand, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-brand-800)
+    .text-white {
     color: var(--on-primary);
   }
 
   /* Sobre a primária iluminada do escuro, a tinta é escura: vale para o texto branco
      dos botões e etiquetas de marca e para os ícones dentro deles (currentColor) */
-  .dark :is(.bg-brand, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-brand-800):is(.text-white, .text-gray-50),
-  .dark :is(.bg-brand, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-brand-800) :is(.text-white, .text-gray-50) {
+  .dark
+    :is(
+      .bg-brand,
+      .bg-brand-500,
+      .bg-brand-600,
+      .bg-brand-700,
+      .bg-brand-800
+    ):is(.text-white, .text-gray-50),
+  .dark
+    :is(.bg-brand, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-brand-800)
+    :is(.text-white, .text-gray-50) {
     color: var(--on-primary);
   }
 
@@ -826,14 +906,30 @@
   .app-ground {
     background-color: var(--gray-100);
     background-image:
-      radial-gradient(1200px 700px at 100% 0%, var(--ground-1), transparent 70%),
-      radial-gradient(1050px 700px at 0% 100%, var(--ground-2), transparent 70%),
+      radial-gradient(
+        1200px 700px at 100% 0%,
+        var(--ground-1),
+        transparent 70%
+      ),
+      radial-gradient(
+        1050px 700px at 0% 100%,
+        var(--ground-2),
+        transparent 70%
+      ),
       radial-gradient(900px 560px at 0% 0%, var(--ground-3), transparent 70%);
   }
   .dark .app-ground {
     background-image:
-      radial-gradient(1200px 720px at 100% 0%, var(--ground-1), transparent 70%),
-      radial-gradient(1150px 780px at 0% 100%, var(--ground-2), transparent 70%),
+      radial-gradient(
+        1200px 720px at 100% 0%,
+        var(--ground-1),
+        transparent 70%
+      ),
+      radial-gradient(
+        1150px 780px at 0% 100%,
+        var(--ground-2),
+        transparent 70%
+      ),
       linear-gradient(160deg, var(--ground-3), transparent 60%);
   }
 }
@@ -846,7 +942,11 @@
     /* 50%: mais claro que o fundo, mas deixando a cor do tema aparecer
        (com 66% o menu parecia sólido sobre os fundos lisos, 30/11/2026) */
     --menu-opacidade: 50%;
-    background-color: color-mix(in srgb, var(--surface) var(--menu-opacidade), transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--surface) var(--menu-opacidade),
+      transparent
+    );
     -webkit-backdrop-filter: blur(12px) saturate(1.2);
     backdrop-filter: blur(12px) saturate(1.2);
     border-right: 1px solid rgba(255, 255, 255, 0.7);
@@ -868,7 +968,11 @@
     backdrop-filter: blur(24px) saturate(1.3);
   }
   .dark .app-acrylic {
-    background-color: color-mix(in srgb, var(--surface-raised, var(--surface)) 86%, transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--surface-raised, var(--surface)) 86%,
+      transparent
+    );
   }
 }
 
@@ -880,7 +984,8 @@
     position: relative;
     border-radius: 4px;
     color: var(--gray-700);
-    transition: background-color var(--duration-faster) var(--curve-easy-ease),
+    transition:
+      background-color var(--duration-faster) var(--curve-easy-ease),
       color var(--duration-faster) var(--curve-easy-ease);
   }
   .nav-item:hover {
@@ -896,6 +1001,16 @@
   }
   .nav-item[data-selected='true'] svg {
     color: var(--brand-500);
+  }
+  /* A linha das listas da produção (o setor do LITE e a fila dos
+     gerenciadores): 10 px, abaixo do mínimo de 12 px da escala. É a única
+     exceção, decidida pelo Maicol em 27/12/2026 para caber mais trabalho na
+     tela do chão de fábrica; não usar em outras telas. type-queue-rows
+     aplica o mesmo às células de uma tabela */
+  .type-queue-row,
+  .type-queue-rows td {
+    font-size: 10px;
+    line-height: 16px;
   }
   /* Sombra interna dos títulos grandes, com a luz do canto superior
      esquerdo (filtro em components/common/TitleInsetFilter.tsx). Só no
@@ -935,11 +1050,26 @@
     fill: var(--duo-fill);
     opacity: 1;
   }
-  .duo-neutral { --duo-line: var(--gray-700); --duo-fill: var(--gray-200); }
-  .duo-brand { --duo-line: var(--brand-600); --duo-fill: var(--brand-100); }
-  .duo-money { --duo-line: var(--success-700); --duo-fill: var(--success-100); }
-  .duo-warning { --duo-line: var(--warning-700); --duo-fill: var(--warning-100); }
-  .duo-error { --duo-line: var(--error-600); --duo-fill: var(--error-100); }
+  .duo-neutral {
+    --duo-line: var(--gray-700);
+    --duo-fill: var(--gray-200);
+  }
+  .duo-brand {
+    --duo-line: var(--brand-600);
+    --duo-fill: var(--brand-100);
+  }
+  .duo-money {
+    --duo-line: var(--success-700);
+    --duo-fill: var(--success-100);
+  }
+  .duo-warning {
+    --duo-line: var(--warning-700);
+    --duo-fill: var(--warning-100);
+  }
+  .duo-error {
+    --duo-line: var(--error-600);
+    --duo-fill: var(--error-100);
+  }
   /* No menu, o módulo aberto ou com a tela atual acende na cor da marca */
   .nav-item[data-state='open'] .duo-icon,
   .nav-item[data-selected='true'] .duo-icon {
@@ -978,4 +1108,90 @@
   .fluent-tab[data-state='active']::after {
     background-color: var(--brand-500);
   }
+}
+
+/* Orçamento e ordem de serviço compactos (Maicol, 29/12/2026): para fazer um
+   orçamento simples sem rolar a tela. Vale só dentro de .sale-compact (a raiz
+   das duas telas): botões de ação baixos e numa linha, cabeçalho das caixas e
+   linhas dos itens com menos altura. Fora do @layer para vencer as classes
+   utilitárias dos componentes, que são compartilhados com outras telas. */
+.sale-compact > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem;
+}
+.sale-compact [data-slot='custom-button'] {
+  height: 2rem;
+  padding: 0 0.625rem;
+  gap: 0.375rem;
+  /* O mesmo canto do botão comum (4 px): lado a lado com o botão vermelho,
+     o canto de 8 px do cartão antigo destoava */
+  border-radius: 0.25rem;
+}
+/* No celular os botões de ação ficam só com o ícone; o nome continua para o
+   leitor de tela e no toque longo (title) */
+@media (max-width: 639px) {
+  .sale-compact [data-slot='custom-button'] {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    justify-content: center;
+  }
+  .sale-compact [data-slot='custom-button-label'] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+.sale-compact [data-slot='custom-button'] [data-slot='featured-icon'] {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.sale-compact [data-slot='custom-button'] [data-slot='featured-icon'] svg,
+.sale-compact [data-slot='card-header'] [data-slot='featured-icon'] svg {
+  width: 1rem;
+  height: 1rem;
+}
+.sale-compact div:has(> [data-slot='custom-button']),
+.sale-compact div:has(> div > [data-slot='custom-button']) {
+  gap: 0.5rem;
+}
+.sale-compact [data-slot='card-header'] {
+  padding: 0.5rem 1rem;
+}
+.sale-compact [data-slot='card-header'] [data-slot='featured-icon'] {
+  width: 2rem;
+  height: 2rem;
+}
+.sale-compact td.py-4,
+.sale-compact td.py-6 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+.sale-compact th {
+  height: 2.25rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+/* Proposta (29/12/2026, ainda sem publicar): o título da tela menor nas telas
+   compactas. No resto do sistema o título segue o padrão (display-lg). */
+.sale-compact .type-page-title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+/* Sem caber numa linha, a fileira de ações mostra só os ícones (o nome
+   aparece ao passar o mouse): mesma forma do celular */
+.sale-compact [data-icon-only='true'] [data-slot='custom-button'] {
+  width: 2rem;
+  padding: 0;
+  justify-content: center;
+}
+.sale-compact [data-icon-only='true'] [data-slot='custom-button-label'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }

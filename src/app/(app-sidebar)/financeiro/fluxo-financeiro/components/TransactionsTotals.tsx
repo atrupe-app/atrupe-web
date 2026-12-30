@@ -8,7 +8,7 @@ import { IconThumbUp, IconThumbDown } from '@tabler/icons-react'
 import { useQuery } from '@tanstack/react-query'
 
 // Libs
-import { formatCurrencyToBrl } from '@/lib/utils'
+import { cn, formatCurrencyToBrl } from '@/lib/utils'
 
 // Components
 import { Skeleton } from '@/components/ui/skeleton'
@@ -66,6 +66,28 @@ export function TransactionsTotalsCard({ searchParams }: Props) {
     totals.payables.open ?? totals.payables.expected - totals.payables.totalPaid
 
   const byPaidDate = searchParams?.dateType === 'paidDate'
+
+  // Quanto do que vence no período já foi realizado (25/12/2026): uma barra
+  // para o recebido e outra para o pago. Só pelo vencimento, em que os dois
+  // lados falam dos mesmos títulos
+  const progress = byPaidDate
+    ? []
+    : [
+        {
+          key: 'received',
+          label: 'Recebido do que vence no período',
+          done: totals.receivables.totalPaid,
+          open: receivablesOpen,
+          color: 'bg-success-500',
+        },
+        {
+          key: 'paid',
+          label: 'Pago do que vence no período',
+          done: totals.payables.totalPaid,
+          open: payablesOpen,
+          color: 'bg-warning-500',
+        },
+      ].filter((item) => item.done + item.open > 0)
 
   if (isLoading) {
     return (
@@ -168,6 +190,35 @@ export function TransactionsTotalsCard({ searchParams }: Props) {
           </div>
         </div>
       </div>
+      {progress.length > 0 && (
+        <div className="grid w-full gap-x-8 gap-y-3 md:grid-cols-2">
+          {progress.map((item) => {
+            const percent = Math.round(
+              (item.done / (item.done + item.open)) * 100,
+            )
+            return (
+              <div key={item.key}>
+                <div className="mb-1 flex items-center justify-between gap-3 text-xs text-gray">
+                  <span>{item.label}</span>
+                  <span className="font-medium tabular-nums text-gray-800">
+                    {percent}%
+                  </span>
+                </div>
+                <div
+                  role="img"
+                  aria-label={`${item.label}: ${percent}%`}
+                  className="h-2 w-full overflow-hidden rounded-full bg-gray-200"
+                >
+                  <span
+                    className={cn('block h-full rounded-full', item.color)}
+                    style={{ width: `${percent}%` }}
+                  />
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

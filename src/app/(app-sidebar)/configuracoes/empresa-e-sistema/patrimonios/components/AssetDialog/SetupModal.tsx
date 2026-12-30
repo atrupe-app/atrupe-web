@@ -131,7 +131,7 @@ export function SetupModal({
           Nova configuração
         </Button>
       )}
-      <DialogContent className="sm:max-w-[560px]">
+      <DialogContent className="sm:max-w-[620px]">
         <DialogHeader>
           <div className="flex items-center gap-4">
             <DialogTitle>
@@ -145,12 +145,16 @@ export function SetupModal({
           </div>
         </DialogHeader>
         <DialogBody className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* As caixas alinham pela base e o rótulo cabe numa linha (Maicol,
+              24/12/2026) */}
+          <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-2">
             <div className="space-y-1.5">
-              <label htmlFor="setup-name" className="text-sm font-medium">
-                Nome
-                <RequiredMark />
-              </label>
+              <div className="flex min-h-5 items-center gap-1.5">
+                <label htmlFor="setup-name" className="text-sm font-medium">
+                  Nome
+                  <RequiredMark />
+                </label>
+              </div>
               <Input
                 id="setup-name"
                 value={name}
@@ -159,7 +163,7 @@ export function SetupModal({
               />
             </div>
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5">
+              <div className="flex min-h-5 items-center gap-1.5">
                 <label htmlFor="setup-abbr" className="text-sm font-medium">
                   Abreviatura
                 </label>
@@ -173,7 +177,7 @@ export function SetupModal({
               />
             </div>
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5">
+              <div className="flex min-h-5 items-center gap-1.5">
                 <label htmlFor="setup-minutes" className="text-sm font-medium">
                   Tempo por {unit}
                 </label>
@@ -190,14 +194,14 @@ export function SetupModal({
               />
             </div>
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5">
+              <div className="flex min-h-5 items-center gap-1.5">
                 <label
                   htmlFor="setup-productivity"
-                  className="text-sm font-medium"
+                  className="whitespace-nowrap text-sm font-medium"
                 >
                   Volume mensal previsto ({unit}/mês)
+                  <RequiredMark />
                 </label>
-                <RequiredMark />
                 <SetupVolumeHint />
               </div>
               <Input

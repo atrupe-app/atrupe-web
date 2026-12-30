@@ -183,36 +183,38 @@ export function Quotation({ id }: Props) {
   if (data.status === 'APPROVED' && isAdmin) {
     return (
       <PermissionGate permissions={['sale:quotation:view']}>
-        <div className="relative space-y-5">
+        <div className="sale-compact relative space-y-5">
           <QuotationTopbar data={data} previousUrl={previousUrl} />
-          <Card className="w-full">
-            <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                <FeaturedIcon Icon={IconReportMoney} size="md" tone="brand" />
-                <div>
-                  <p className="font-semibold text-base text-gray-700">
-                    Orçamento aprovado
-                  </p>
-                  <p className="text-sm text-gray">
-                    A ordem de serviço já foi criada para esta venda.
-                  </p>
+          <div className="space-y-3">
+            <Card className="w-full">
+              <CardContent className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3">
+                  <FeaturedIcon Icon={IconReportMoney} size="md" tone="brand" />
+                  <div>
+                    <p className="font-semibold text-base text-gray-700">
+                      Orçamento aprovado
+                    </p>
+                    <p className="text-sm text-gray">
+                      A ordem de serviço já foi criada para esta venda.
+                    </p>
+                  </div>
                 </div>
-              </div>
-              {data?.orderId && (
-                <Button type="button" asChild>
-                  <Link href={`/vendas/ordens-de-servico/${data?.orderId}`}>
-                    Ver ordem de serviço
-                    <IconExternalLink
-                      aria-hidden
-                      size={ICON_SIZE.md}
-                      className="ml-auto"
-                    />
-                  </Link>
-                </Button>
-              )}
-            </CardContent>
-          </Card>
-          <QuotationSummary data={data} />
+                {data?.orderId && (
+                  <Button type="button" asChild>
+                    <Link href={`/vendas/ordens-de-servico/${data?.orderId}`}>
+                      Ver ordem de serviço
+                      <IconExternalLink
+                        aria-hidden
+                        size={ICON_SIZE.md}
+                        className="ml-auto"
+                      />
+                    </Link>
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
+            <QuotationSummary data={data} />
+          </div>
         </div>
       </PermissionGate>
     )
@@ -224,7 +226,8 @@ export function Quotation({ id }: Props) {
     <PermissionGate permissions={['sale:quotation:view']}>
       <div
         className={cn(
-          'relative space-y-5',
+          // Tela compacta (Maicol, 29/12/2026): ver .sale-compact
+          'sale-compact relative space-y-5',
           // (isMutating > 0 || isFetching > 0) &&
           //   'pointer-events-none opacity-50',
         )}

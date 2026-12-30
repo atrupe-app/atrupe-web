@@ -174,6 +174,17 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
       return false
     }
 
+    // Os gerenciadores do LITE (26/12/2026): some onde a configuração
+    // completa de "Produção" aparece. A mesma regra está em
+    // SidebarComponent e em useNavItemAccess
+    if (
+      item.path === '/configuracoes/gerenciadores-de-producao' &&
+      DEMO_DATA &&
+      (hasFeature('production_manager') || hasFeature('sector_board'))
+    ) {
+      return false
+    }
+
     return true
   }
 

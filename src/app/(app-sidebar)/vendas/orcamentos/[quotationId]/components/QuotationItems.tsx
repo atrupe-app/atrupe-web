@@ -158,7 +158,7 @@ function ItemComplementsButton({
       disabled={disabled}
       onClick={onClick}
     >
-      Complementos
+      Processos
     </Button>
   )
 }
@@ -607,10 +607,21 @@ export function QuotationItems({ data }: Props) {
                         </TableCell>
                         <PermissionGate permissions={['values:values:view']}>
                           <TableCell className="py-4 text-sm text-gray max-sm:hidden">
+                            {/* A primeira linha fala do todo (Maicol,
+                                29/12/2026): o valor unitário leva junto o
+                                que foi acrescentado dentro do item; o
+                                detalhe fica ao abrir o item */}
                             {formatCurrencyToBrl(
                               single
-                                ? calculateItemDisplayUnitValue(item, single)
-                                : item?.totalValue /
+                                ? calculateItemDisplayUnitValue(
+                                    {
+                                      ...item,
+                                      totalValue:
+                                        (item?.totalValue || 0) + addedTotal,
+                                    },
+                                    single,
+                                  )
+                                : ((item?.totalValue || 0) + addedTotal) /
                                     (item?.product?.quantity || 1),
                             )}
                           </TableCell>
@@ -632,12 +643,6 @@ export function QuotationItems({ data }: Props) {
                           </TableCell>
                           <TableCell className="py-4 text-sm text-gray max-sm:hidden">
                             {formatCurrencyToBrl(item?.finalValue)}
-                            {addedTotal > 0 && (
-                              <span className="block text-xs text-brand-700">
-                                inclui {formatCurrencyToBrl(addedTotal)}{' '}
-                                acrescentado
-                              </span>
-                            )}
                           </TableCell>
                         </PermissionGate>
                         <TableCell className="py-4">
@@ -697,6 +702,44 @@ export function QuotationItems({ data }: Props) {
                                     setRowData(item)
                                   }}
                                   disabled={actionDisabled('values', status)}
+                                />
+                              </PermissionGate>
+                              {/* Observações, imagem e duplicar na barra do
+                                  item, como ícones (Maicol, 26/12/2026) */}
+                              <PermissionGate
+                                permissions={['sale:quotation:edit']}
+                              >
+                                <ActionButton
+                                  Icon={IconMessage}
+                                  tooltip="Observações"
+                                  onClick={() => {
+                                    setOpenDialog('notes')
+                                    setRowData(item)
+                                  }}
+                                  disabled={actionDisabled('notes', status)}
+                                />
+                              </PermissionGate>
+                              <PermissionGate
+                                permissions={['sale:quotation:edit']}
+                              >
+                                <ActionButton
+                                  Icon={IconPhoto}
+                                  tooltip="Imagem"
+                                  onClick={() => {
+                                    setOpenDialog('image')
+                                    setRowData(item)
+                                  }}
+                                  disabled={actionDisabled('image', status)}
+                                />
+                              </PermissionGate>
+                              <PermissionGate
+                                permissions={['sale:quotation:create']}
+                              >
+                                <ActionButton
+                                  Icon={IconCopy}
+                                  tooltip="Duplicar"
+                                  onClick={() => handleDuplicateItem(item)}
+                                  disabled={actionDisabled('duplicate', status)}
                                 />
                               </PermissionGate>
                               <PermissionGate
@@ -776,9 +819,9 @@ export function QuotationItems({ data }: Props) {
                                       {line.kind === 'LOOSE'
                                         ? 'Terceirizado'
                                         : line.product?.isComplement
-                                          ? 'Complemento'
+                                          ? 'Processo'
                                           : line.kind === 'PART'
-                                            ? 'Item pronto'
+                                            ? 'Produto'
                                             : line.sector || 'Processo'}
                                     </Badge>
                                     <span className="font-medium text-gray-800">
@@ -1018,60 +1061,6 @@ export function QuotationItems({ data }: Props) {
                                     onClick={() => setComplementsOf(item.id)}
                                   />
                                 </PermissionGate>
-                                <PermissionGate
-                                  permissions={['sale:quotation:edit']}
-                                >
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="neutralOutline"
-                                    LeftIcon={IconMessage}
-                                    onClick={() => {
-                                      setOpenDialog('notes')
-                                      setRowData(item)
-                                    }}
-                                    disabled={actionDisabled('notes', status)}
-                                  >
-                                    Observações
-                                  </Button>
-                                </PermissionGate>
-                                {/* Trocar ou remover a imagem é editar o
-                                    item: quem só visualiza abre o orçamento,
-                                    mas não chega aqui */}
-                                <PermissionGate
-                                  permissions={['sale:quotation:edit']}
-                                >
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="neutralOutline"
-                                    LeftIcon={IconPhoto}
-                                    onClick={() => {
-                                      setOpenDialog('image')
-                                      setRowData(item)
-                                    }}
-                                    disabled={actionDisabled('image', status)}
-                                  >
-                                    Imagem
-                                  </Button>
-                                </PermissionGate>
-                                <PermissionGate
-                                  permissions={['sale:quotation:create']}
-                                >
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="neutralOutline"
-                                    LeftIcon={IconCopy}
-                                    onClick={() => handleDuplicateItem(item)}
-                                    disabled={actionDisabled(
-                                      'duplicate',
-                                      status,
-                                    )}
-                                  >
-                                    Duplicar
-                                  </Button>
-                                </PermissionGate>
                               </div>
                             </div>
                           </TableCell>
@@ -1259,14 +1248,14 @@ export function QuotationItems({ data }: Props) {
             <Button
               type="button"
               variant="none"
-              className="flex justify-center items-center h-full w-full gap-3 py-8 disabled:bg-transparent disabled:opacity-50"
+              className="flex justify-center items-center h-full w-full gap-2 py-2 disabled:bg-transparent disabled:opacity-50"
               onClick={() => openChangeModal(true, 'productsList')}
               disabled={actionDisabled('addItem', status)}
             >
               <FeaturedIcon
                 tone={actionDisabled('addItem', status) ? 'neutral' : 'brand'}
                 Icon={IconPlus}
-                size="lg"
+                size="sm"
               />
               <p className="text-sm text-gray-600 font-medium">
                 Adicionar item

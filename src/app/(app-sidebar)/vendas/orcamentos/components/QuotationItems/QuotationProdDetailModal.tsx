@@ -115,6 +115,7 @@ const choicesOf = (composition: ItemComposition) => ({
   optionals: composition.optionals,
   lists: composition.lists,
   notes: composition.notes ?? [],
+  images: composition.images ?? [],
 })
 
 // Função auxiliar para calcular medida básica baseada no unitKind (valores brutos)

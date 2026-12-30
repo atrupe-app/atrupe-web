@@ -15,6 +15,9 @@ jobs:
   deploy:
     needs: fronteira
     runs-on: ubuntu-latest
+    # O token da Vercel sai dos segredos do repositório e fica nos ambientes,
+    # cada um preso à sua branch (28/12/2026): Production só no main
+    environment: Production
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

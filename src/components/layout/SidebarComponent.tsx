@@ -3,7 +3,7 @@
 // React
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 
 // UI
@@ -93,12 +93,23 @@ export function SidebarComponent(props: Props) {
   const { data: currentSession } = useSession()
   const session = currentSession || props.session
 
-  const [collapsed, setCollapsed] = useState(defaultCollapsed)
+  const pathname = usePathname()
+  // Nas telas do gerenciador de produção (a inicial e a de cada setor), o menu encolhe sozinho para a
+  // lista ganhar tela (Maicol, 27/12/2026): é o padrão sempre que a pessoa
+  // entra no gerenciador; ela expande quando quiser e, ao sair, o menu volta
+  // para como ela deixou
+  const inManager = /^\/producao\/(setores|gerenciador)(\/|$)/.test(
+    pathname || '',
+  )
+  const preferred = useRef(defaultCollapsed)
+  const [collapsed, setCollapsed] = useState(defaultCollapsed || inManager)
+  useEffect(() => {
+    setCollapsed(inManager ? true : preferred.current)
+  }, [inManager])
   const [secondaryNav] = useState<SecondaryNavigationType | undefined>(
     secondaryNavigation,
   )
 
-  const pathname = usePathname()
   // Item ativo marcado no clique, antes de a página nova chegar
   const { currentPath, markPending } = usePendingPath()
 
@@ -177,6 +188,18 @@ export function SidebarComponent(props: Props) {
       return false
     }
 
+    // Os gerenciadores do LITE (26/12/2026): onde a configuração completa de
+    // "Produção" aparece (telas de demonstração, PRO e ELITE), ela toma o
+    // lugar e este item some, para não haver dois "Produção" no menu. A
+    // mesma regra está em useNavItemAccess
+    if (
+      item.path === '/configuracoes/gerenciadores-de-producao' &&
+      DEMO_DATA &&
+      (hasFeature('production_manager') || hasFeature('sector_board'))
+    ) {
+      return false
+    }
+
     // Controle de Colaboradores e Usuários - baseado no limite de usuários
     // (-1 e a chave ausente são ilimitados; só o limite 0 esconde)
     if (item.path?.includes('/colaboradores-e-usuarios')) {
@@ -221,6 +244,10 @@ export function SidebarComponent(props: Props) {
 
     const sidebarCollapsed = !collapsed
 
+    // Dentro do gerenciador a troca vale só para aquela tela
+    if (inManager) return
+    preferred.current = sidebarCollapsed
+
     setCookie('sidebarCollapsed', JSON.stringify(sidebarCollapsed), {
       path: '/',
       maxAge: 60 * 60 * 24 * 365, // 365 days
@@ -245,9 +272,9 @@ export function SidebarComponent(props: Props) {
           <div className="border-b border-gray-200">
             <div
               className={cn(
-                // 16 px acima e abaixo do logo, a mesma distância dos botões
-                // à lateral (Maicol, 18/12/2026)
-                'relative flex h-[76px] items-center transition-all ease-decelerate-mid duration-gentle',
+                // Caixa e logo maiores (Maicol, 24/12/2026): logo de até
+                // 168 × 48 px, com 20 px acima e abaixo
+                'relative flex h-[88px] items-center transition-all ease-decelerate-mid duration-gentle',
                 collapsed ? 'justify-center px-2' : 'justify-between px-4',
               )}
             >
@@ -259,7 +286,7 @@ export function SidebarComponent(props: Props) {
                     // min-h e não h: com altura fixa, o h-full das imagens
                     // passaria a valer e logos mais altos cresceriam
                     className={cn(
-                      'relative flex min-h-11 shrink-0 items-center rounded px-1 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1',
+                      'relative flex min-h-12 shrink-0 items-center rounded px-1 ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1',
                       collapsed ? 'w-10' : 'min-w-16',
                     )}
                   >
@@ -269,10 +296,10 @@ export function SidebarComponent(props: Props) {
                       src={companyLogo || logo}
                       alt="logo empresa"
                       aria-hidden
-                      width={124}
-                      height={30}
+                      width={168}
+                      height={41}
                       className={cn(
-                        'min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
+                        'min-w-[168px] max-h-12 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
                         collapsed
                           ? 'pointer-events-none -ml-44 opacity-0'
                           : 'ml-0',
@@ -286,10 +313,10 @@ export function SidebarComponent(props: Props) {
                         src={darkLogo}
                         alt="logo empresa"
                         aria-hidden
-                        width={124}
-                        height={30}
+                        width={168}
+                        height={41}
                         className={cn(
-                          'hidden dark:block min-w-[124px] max-h-9 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
+                          'hidden dark:block min-w-[168px] max-h-12 h-full transition-all ease-decelerate-mid duration-gentle object-contain',
                           collapsed
                             ? 'pointer-events-none -ml-44 opacity-0'
                             : 'ml-0',
