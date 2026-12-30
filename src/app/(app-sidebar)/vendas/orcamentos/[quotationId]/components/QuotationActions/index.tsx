@@ -22,11 +22,7 @@ import { cn } from '@/lib/utils'
 import { QuotationType } from '@/types/sales/quotation'
 
 // Icons
-import {
-  IconChartPie,
-  IconFileDescription,
-  IconPrinter,
-} from '@tabler/icons-react'
+import { IconFileDescription, IconPrinter } from '@tabler/icons-react'
 import { documentCompanyId } from '@/lib/theme/document'
 import { useIconOnlyWhenWrapping } from '@/hooks/useIconOnlyWhenWrapping'
 
@@ -96,29 +92,15 @@ export function QuotationActions({ data, primaryAction, hidePrint }: Props) {
       >
         <div className="flex flex-wrap gap-4 max-sm:gap-2">
           {setClient}
-          {/* Proposta e resultado pedem ao menos um item (18/12/2026) */}
+          {/* A proposta pede ao menos um item (18/12/2026). O resultado
+              previsto é só um ícone no topo, ao lado do sino: ver
+              QuotationTopbar (30/12/2026) */}
           {!hidePrint && hasItems && (
             <PermissionGate permissions={['sale:quotation:view']}>
               <CustomButton
                 icon={IconPrinter}
                 title={status.done ? 'Proposta' : 'Prévia da proposta'}
                 onClick={() => setOpenPrint(true)}
-              />
-            </PermissionGate>
-          )}
-          {/* Custo e margem da venda (ORC-8): permissão própria, valores e
-              a base de custos */}
-          {hasFeature(FEATURES.COSTS.COST_BASE) && hasItems && (
-            <PermissionGate
-              requireAll
-              permissions={['sale:quotation_result:view', 'values:values:view']}
-            >
-              <CustomButton
-                icon={IconChartPie}
-                title="Resultado previsto"
-                onClick={() =>
-                  router.push(`/vendas/orcamentos/${data.id}/resultado`)
-                }
               />
             </PermissionGate>
           )}

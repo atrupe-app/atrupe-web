@@ -232,7 +232,7 @@ export function Quotation({ id }: Props) {
           //   'pointer-events-none opacity-50',
         )}
       >
-        <QuotationTopbar data={data} previousUrl={previousUrl} />
+        <QuotationTopbar data={data} previousUrl={previousUrl} withResult />
         <div className="space-y-3">
           {/* O motivo da rejeição fica à vista (CRM fase 1) */}
           {data?.status === 'REJECTED' && data?.rejectionReason ? (
