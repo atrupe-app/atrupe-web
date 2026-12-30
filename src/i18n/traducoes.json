@@ -28850,5 +28850,9 @@
   "48d9d03c4b": {
     "es": "Después de guardar, arme los recursos en la pestaña Composición y las etapas de antes y después en la pestaña Etapas.",
     "en": "After saving, set up the resources in the Build-up tab and the steps before and after in the Steps tab."
+  },
+  "9fc5b4f044": {
+    "es": "Este proceso aún no tiene recursos. Agregue arriba la máquina, el material y la mano de obra que usa.",
+    "en": "This process has no resources yet. Add above the machine, the material and the labor it uses."
   }
 }
