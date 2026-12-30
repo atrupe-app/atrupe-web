@@ -7,7 +7,7 @@
 // medida e a quantidade do item, ou com a quantidade informada aqui, pelo
 // preço tabelado dele. O valor soma no item.
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 // UI
 import { Button } from '@/components/ui/button'
@@ -26,6 +26,7 @@ import {
 
 // Components
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { SelectBasic } from '@/components/common/form/FormSelect'
 
 // Actions
 import {
@@ -37,6 +38,7 @@ import {
   previewItemLine,
   removeItemLine,
   type ItemLineInput,
+  type LinePreview,
 } from '@/actions/quotation-lines'
 
 // Libs
@@ -114,6 +116,15 @@ export function ItemComplements({
   }>({})
   // O campo do valor por faixa (folhas por apostila), por complemento
   const [extra, setExtra] = useState<{ [id: string]: string }>({})
+  // O que o vendedor escolheu nas listas "Escolha de um" do processo (a
+  // chapa em que o adesivo é aplicado), por complemento e por linha. Sem
+  // escolha, vale a opção padrão do processo (30/12/2026)
+  const [choices, setChoices] = useState<{
+    [id: string]: { [lineId: string]: string }
+  }>({})
+  const lastChoiceLists = useRef<{
+    [id: string]: NonNullable<LinePreview['choices']>
+  }>({})
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
@@ -121,6 +132,8 @@ export function ItemComplements({
       setPicked([])
       setOwn({})
       setExtra({})
+      setChoices({})
+      lastChoiceLists.current = {}
     }
   }, [open, itemId])
 
@@ -128,6 +141,18 @@ export function ItemComplements({
     own[id] ?? { quantity: '1', width: '', height: '' }
 
   const lineOf = (complement: Complement): ItemLineInput | null => {
+    const line = baseLineOf(complement)
+    const chosenOptions = Object.entries(choices[complement.id] ?? {}).map(
+      ([lineId, optionId]) => ({ lineId, optionId }),
+    )
+    return line && chosenOptions.length
+      ? { ...line, choices: chosenOptions }
+      : line
+  }
+
+  const baseLineOf = (
+    complement: Complement,
+  ): Extract<ItemLineInput, { kind: 'PART' }> | null => {
     const values = ownOf(complement.id)
     if (measured(complement)) {
       if (complement.followsItem) {
@@ -192,6 +217,15 @@ export function ItemComplements({
     const index = chosen.findIndex((complement) => complement.id === id)
     const res = index >= 0 ? previews[index]?.data : undefined
     return res && !res.success ? res.message : null
+  }
+  // As listas "Escolha de um" do processo, que a conta do servidor devolve.
+  // A última lista de cada processo fica guardada: enquanto a conta é
+  // refeita com a escolha nova, as caixas continuam na tela
+  const choiceListsOf = (id: string) => {
+    const index = chosen.findIndex((complement) => complement.id === id)
+    const res = index >= 0 ? previews[index]?.data : undefined
+    if (res?.success) lastChoiceLists.current[id] = res.data?.choices ?? []
+    return lastChoiceLists.current[id] ?? []
   }
   const total = chosen.reduce(
     (sum, complement) => sum + (priceOf(complement.id) ?? 0),
@@ -266,6 +300,7 @@ export function ItemComplements({
               const price = priceOf(complement.id)
               const error = errorOf(complement.id)
               const values = ownOf(complement.id)
+              const choiceLists = on ? choiceListsOf(complement.id) : []
               return (
                 <div
                   key={complement.id}
@@ -424,6 +459,38 @@ export function ItemComplements({
                         )}
                       </div>
                     )}
+                  {/* As listas "Escolha de um" do processo: o vendedor vê
+                      as opções (a chapa) e escolhe; o valor acompanha */}
+                  {on && choiceLists.length > 0 && (
+                    <div className="mt-3 flex flex-wrap items-end gap-3 pl-7">
+                      {choiceLists.map((list) => (
+                        <SelectBasic
+                          key={list.lineId}
+                          name={`complement-choice-${complement.id}-${list.lineId}`}
+                          label={list.name}
+                          className="w-[260px]"
+                          options={list.options.map((option) => ({
+                            value: option.id,
+                            label: option.name,
+                          }))}
+                          value={
+                            choices[complement.id]?.[list.lineId] ??
+                            list.selectedId
+                          }
+                          onChange={(value) =>
+                            value &&
+                            setChoices((current) => ({
+                              ...current,
+                              [complement.id]: {
+                                ...current[complement.id],
+                                [list.lineId]: String(value),
+                              },
+                            }))
+                          }
+                        />
+                      ))}
+                    </div>
+                  )}
                   {on && error && (
                     <p className="mt-2 pl-7 text-sm text-error-700">{error}</p>
                   )}
@@ -524,6 +591,8 @@ export function ComplementLineEdit({
         followsBase: area || length ? false : undefined,
         measure: { quantity, width, height },
         ...(closedField ? { extra: toNumber(extraValue) } : {}),
+        // A escolha feita nas listas do processo continua na linha nova
+        replaces: line.id,
       },
     })
     if (!added.success) {
