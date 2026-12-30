@@ -1,9 +1,10 @@
 'use client'
 
 // O pedido por áudio ou foto (15/12/2026): a pessoa grava ou anexa, o
-// servidor devolve o texto e o texto vai para o campo, para a pessoa
-// conferir antes de enviar. Conta uma mensagem na cota; o arquivo não fica
-// guardado. No "Montar com IA" vale áudio e foto; no chat, só o áudio.
+// servidor devolve o texto. No "Montar com IA" vale áudio e foto, e o texto
+// vai para o campo, para a pessoa conferir. No chat vale só o áudio, e a
+// pergunta segue sozinha ao parar a gravação (30/12/2026). Conta uma
+// mensagem na cota; o arquivo não fica guardado.
 
 import { useRef, useState } from 'react'
 import {
@@ -146,8 +147,8 @@ export function AiMediaInput({
               type="button"
               variant="neutralGhost"
               size="iconSm"
-              aria-label="Parar e transcrever"
-              title="Parar e transcrever"
+              aria-label="Parar e enviar"
+              title="Parar e enviar"
               onClick={recorder.stop}
             >
               <Icon icon={IconPlayerStopFilled} size="sm" />
