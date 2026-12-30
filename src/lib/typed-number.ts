@@ -5,7 +5,8 @@
  * O número digitado. Com vírgula, a vírgula é o decimal e o ponto é o milhar
  * ("45.320,5" → 45320,5). Sem vírgula, o ponto seguido de exatamente três
  * dígitos é o milhar ("45.320" → 45320; "1.234.567" → 1234567) e outro ponto
- * é o decimal ("2.5" → 2,5; "12.50" → 12,5).
+ * é o decimal ("2.5" → 2,5; "12.50" → 12,5). O milhar não começa em zero:
+ * "0.005" é 0,005, e não 5 (30/12/2026).
  *
  * Devolve `undefined` no campo vazio e `null` no que não é número ("12a",
  * "1,2,3", "4.53.2"), para a tela recusar com o motivo em vez de mandar.
@@ -17,7 +18,7 @@ export function parseTypedNumber(value: string): number | null | undefined {
   if (text.includes(',')) {
     if (!/^-?(\d*|\d{1,3}(\.\d{3})+),\d*$/.test(text)) return null
     normalized = text.replace(/\./g, '').replace(',', '.')
-  } else if (/^-?\d{1,3}(\.\d{3})+$/.test(text)) {
+  } else if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(text)) {
     normalized = text.replace(/\./g, '')
   } else {
     if (!/^-?(\d+(\.\d*)?|\.\d+)$/.test(text)) return null

@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
+import { TypedNumberInput } from '@/components/common/TypedNumberInput'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -656,24 +657,18 @@ export function ProcessEditor({
           <div className="grid grid-cols-3 gap-3">
             {(
               [
-                ['quantity', 'Qtd.', '1'],
-                ['width', 'Larg. (m)', '0.01'],
-                ['height', 'Alt. (m)', '0.01'],
+                ['quantity', 'Qtd.'],
+                ['width', 'Larg. (m)'],
+                ['height', 'Alt. (m)'],
               ] as const
-            ).map(([key, label, step]) => (
+            ).map(([key, label]) => (
               <div key={key} className="space-y-2">
                 <Label htmlFor={`sim-base-${key}`}>{label}</Label>
-                <Input
+                <TypedNumberInput
                   id={`sim-base-${key}`}
-                  type="number"
-                  min={0}
-                  step={step}
                   value={baseMeasure[key]}
-                  onChange={(event) =>
-                    setBaseMeasure((current) => ({
-                      ...current!,
-                      [key]: Number(event.target.value) || 0,
-                    }))
+                  onValueChange={(value) =>
+                    setBaseMeasure((current) => ({ ...current!, [key]: value }))
                   }
                 />
               </div>

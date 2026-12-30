@@ -24,6 +24,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
+import { TypedNumberInput } from '@/components/common/TypedNumberInput'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -1181,15 +1182,10 @@ export function NewLineDialog({
                       onChange={(minutes) => set('perUnit', minutes ?? 0)}
                     />
                   ) : (
-                    <Input
+                    <TypedNumberInput
                       id="new-line-per-unit"
-                      type="number"
-                      min={0}
-                      step="0.01"
                       value={values.perUnit}
-                      onChange={(event) =>
-                        set('perUnit', Number(event.target.value) || 0)
-                      }
+                      onValueChange={(value) => set('perUnit', value)}
                     />
                   )}
                 </div>
@@ -1205,15 +1201,10 @@ export function NewLineDialog({
                         <p>Comece com um número aproximado e ajuste depois.</p>
                       </InfoHint>
                     </div>
-                    <Input
+                    <TypedNumberInput
                       id="new-line-loss"
-                      type="number"
-                      min={0}
-                      step="1"
                       value={values.lossPercent}
-                      onChange={(event) =>
-                        set('lossPercent', Number(event.target.value) || 0)
-                      }
+                      onValueChange={(value) => set('lossPercent', value)}
                     />
                   </div>
                 )}
@@ -1582,17 +1573,11 @@ export function LineDialog({
                   }
                 />
               ) : (
-                <Input
+                <TypedNumberInput
                   id="line-per-unit"
-                  type="number"
-                  min={0}
-                  step="0.01"
                   value={values.perUnit}
-                  onChange={(event) =>
-                    setValues((current) => ({
-                      ...current,
-                      perUnit: Number(event.target.value) || 0,
-                    }))
+                  onValueChange={(value) =>
+                    setValues((current) => ({ ...current, perUnit: value }))
                   }
                 />
               )}
@@ -1602,16 +1587,13 @@ export function LineDialog({
                 {!isTime && (
                   <div className="space-y-2">
                     <Label htmlFor="line-loss">Perda (%)</Label>
-                    <Input
+                    <TypedNumberInput
                       id="line-loss"
-                      type="number"
-                      min={0}
-                      step="1"
                       value={values.lossPercent}
-                      onChange={(event) =>
+                      onValueChange={(value) =>
                         setValues((current) => ({
                           ...current,
-                          lossPercent: Number(event.target.value) || 0,
+                          lossPercent: value,
                         }))
                       }
                     />

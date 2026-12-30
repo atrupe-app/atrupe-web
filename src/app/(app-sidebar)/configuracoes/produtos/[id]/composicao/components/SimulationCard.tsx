@@ -11,7 +11,7 @@ import { InfoHint } from '@/components/common/InfoHint'
 import type { ReactNode } from 'react'
 
 // UI
-import { Input } from '@/components/ui/input'
+import { TypedNumberInput } from '@/components/common/TypedNumberInput'
 import { Label } from '@/components/ui/label'
 import {
   Card,
@@ -118,20 +118,14 @@ export function SimulationCard({
             <p className="text-sm text-gray">{measureNote}</p>
           ) : null}
           <div className="grid grid-cols-3 gap-3">
-            {fields.map(([key, label, step]) => (
+            {fields.map(([key, label]) => (
               <div key={key} className="space-y-2">
                 <Label htmlFor={`${idPrefix}-${key}`}>{label}</Label>
-                <Input
+                <TypedNumberInput
                   id={`${idPrefix}-${key}`}
-                  type="number"
-                  min={0}
-                  step={step}
                   value={measure[key]}
-                  onChange={(event) =>
-                    onMeasureChange({
-                      ...measure,
-                      [key]: Number(event.target.value) || 0,
-                    })
+                  onValueChange={(value) =>
+                    onMeasureChange({ ...measure, [key]: value })
                   }
                 />
               </div>

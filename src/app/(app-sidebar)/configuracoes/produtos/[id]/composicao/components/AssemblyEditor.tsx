@@ -35,6 +35,7 @@ import {
   TableHeader,
 } from '@/components/ui/table'
 import { Input } from '@/components/ui/input'
+import { TypedNumberInput } from '@/components/common/TypedNumberInput'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -2582,16 +2583,13 @@ function AssemblyEditorBody({
                         <Label htmlFor={`charge-${charge.id}`}>
                           {charge.name} ({unitSymbol[charge.unitKind]})
                         </Label>
-                        <Input
+                        <TypedNumberInput
                           id={`charge-${charge.id}`}
-                          type="number"
-                          min={0}
-                          step="0.01"
                           value={chargeAmounts[charge.id] ?? charge.amount}
-                          onChange={(event) =>
+                          onValueChange={(value) =>
                             setChargeAmounts({
                               ...chargeAmounts,
-                              [charge.id]: Number(event.target.value) || 0,
+                              [charge.id]: value,
                             })
                           }
                         />
