@@ -61,23 +61,14 @@ import {
   OptionsDialog,
 } from '../../../[id]/composicao/components/AssemblyDialogs'
 import {
-  Select,
-  SelectItem,
-  SelectValue,
-  SelectContent,
-  SelectTrigger,
-} from '@/components/ui/select'
-import {
   DurationInput,
   formatDuration,
   type DurationPrecision,
 } from '@/components/common/DurationInput'
-import { SectorIcon } from '@/components/common/SectorIcon'
 
 // Types
 import {
   formulaInputs,
-  quantityModeObj,
   type SaleRules,
   type QuantityMode,
   type FormulaInput,
@@ -89,7 +80,7 @@ import {
 } from '../../../[id]/composicao/assembly'
 import type { ResourceKind, DimensionRule } from '../../types'
 import { ClosedPriceDialog } from './ClosedPriceDialog'
-import { ProcessSaleStrip } from './ProcessSaleStrip'
+import { ProcessSaleFields } from './ProcessSaleFields'
 import { ResourceKindButtons } from '../../../[id]/composicao/components/ResourceKindButtons'
 import { SimulationCard } from '../../../[id]/composicao/components/SimulationCard'
 import { UsualStepsPicker } from './UsualStepsPicker'
@@ -106,6 +97,7 @@ import {
   updateProcessLine,
   removeProcessLine,
   updateProcessMeta,
+  addProcessField,
   addProcessFormula,
   getProcessResources,
   addProcessLineOption,
@@ -125,6 +117,7 @@ import {
   afterBaseOptions,
 } from '@/consts/processes'
 import { ResourceKindLabel } from '@/components/common/ResourceKindIcon'
+import { setComplementFollows } from '@/actions/product-complements'
 
 // Third-party
 import { toast } from 'sonner'
@@ -148,6 +141,14 @@ import { ICON_SIZE } from '@/components/ui/icon'
 import { cn } from '@/lib/utils'
 
 const EDIT = ['product_settings:composition:edit']
+
+// As opções curtas da quantidade (30/12/2026): o rótulo do campo já diz a
+// pergunta, e a explicação fica na bolinha
+const quantityShort: { [key in QuantityMode]: string } = {
+  HIDDEN_ONE: 'Uma unidade',
+  FREE: 'O vendedor informa',
+  AREA_RATIO: 'Quantas cabem na base',
+}
 
 const num = (value: number, digits = 3) =>
   value.toLocaleString('pt-BR', { maximumFractionDigits: digits })
@@ -232,8 +233,6 @@ export function ProcessEditor({
   const [baseMeasure, setBaseMeasure] = useState<AssemblyMeasure | null>(null)
   const [dialog, setDialog] = useState<Dialog>(null)
   const [savedAt, setSavedAt] = useState<Date | null>(null)
-  // O nome do processo edita no título da etapa, como no produto
-  const [renaming, setRenaming] = useState(false)
   const [meta, setMeta] = useState({
     sector: '',
     afterBase: 'INHERIT' as AfterBase,
@@ -462,6 +461,22 @@ export function ProcessEditor({
     toast.success('Fórmula criada')
     await refresh()
     return res.data
+  }
+
+  // "Outro cálculo": o campo do orçamento nasce do tipo de cálculo
+  const createField = async (values: {
+    name: string
+    defaultValue: number
+    allowsFraction: boolean
+  }) => {
+    const res = await addProcessField({ hostId, ...values })
+    if (!res.success) {
+      toast.error(res.message)
+      return false
+    }
+    toast.success('Campo acrescentado')
+    await refresh()
+    return true
   }
 
   // Salvar e Fechar da página (como na composição do produto): o que pode
@@ -791,17 +806,21 @@ export function ProcessEditor({
                       }
                     />
                   </div>
-                  {/* Os campos do orçamento junto do processo, como no bloco
-                      Produto da composição (IP-4) */}
-                  <div className="border-t border-gray-100 pt-4 sm:col-span-3">
-                    <ProductFields
-                      bare
-                      productId={hostId}
-                      fields={detail.fields}
-                      onSaved={refresh}
-                      description="Os valores que o vendedor informa e que as linhas deste processo leem. O produto que incluir o processo ganha estes campos, uma vez cada."
-                    />
-                  </div>
+                  {/* Os campos do orçamento só aparecem quando o processo
+                      tem algum (30/12/2026): eles nascem do tipo de cálculo
+                      escolhido na linha ("Outro cálculo"); aqui ficam para
+                      ajustar o nome e o valor padrão */}
+                  {detail.fields.length > 0 && (
+                    <div className="border-t border-gray-100 pt-4 sm:col-span-3">
+                      <ProductFields
+                        bare
+                        productId={hostId}
+                        fields={detail.fields}
+                        onSaved={refresh}
+                        description="Os valores que o vendedor informa na venda e que os cálculos deste processo usam."
+                      />
+                    </div>
+                  )}
                 </CardContent>
                 {/* Sem botão próprio (PAD-5): o Salvar do rodapé grava */}
                 {metaChanged && (
@@ -836,12 +855,6 @@ export function ProcessEditor({
                   </p>
                 </InfoHint>
               </div>
-              {/* Os valores das linhas são de uma medida: a tela diz qual
-                  (28/10/2026) */}
-              <p className="text-xs text-gray">
-                Quantidade, custo e venda das linhas calculados em {measureText}
-                .{embedded ? ' Para outra medida, use Simular.' : ''}
-              </p>
               {detail.complement && (
                 <ClosedPriceDialog
                   open={closedOpen}
@@ -857,29 +870,6 @@ export function ProcessEditor({
                   }}
                 />
               )}
-              {/* O processo e a venda (29/12/2026): complemento e processo
-                  são a mesma coisa; a ficha mostra se o pedido oferece este
-                  processo e por quanto ele vende */}
-              <ProcessSaleStrip
-                processId={id}
-                processName={block.name}
-                sector={block.sector}
-                followsItem={detail.meta.afterBase === 'INHERIT'}
-                complement={detail.complement ?? null}
-                onChanged={refresh}
-                onClosedPrice={() => setClosedOpen(true)}
-                onToggleApproval={() =>
-                  run(
-                    setComplementApproval({
-                      processId: id,
-                      approved: !detail.complement!.approved,
-                    }),
-                    detail.complement!.approved
-                      ? 'O processo voltou a vender pelo preço de venda'
-                      : 'O processo passa a vender pela composição',
-                  )
-                }
-              />
               {/* Antes de mexer, quem edita sabe o alcance da mudança (CP-21) */}
               {detail.usedIn.length > 0 && (
                 <Badge variant="warningLight" className="w-fit">
@@ -890,200 +880,252 @@ export function ProcessEditor({
               )}
             </CardHeader>
             <CardContent>
-              {/* O cabeçalho da etapa, igual ao da composição do produto
-                  (03/10/2026): setor em destaque, tarefa, nome editável e as
-                  regras de venda nos seletores */}
-              <div className="flex flex-wrap items-start gap-3 px-6 pb-4">
-                <SectorIcon name={block.sector} size="lg" />
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="neutralLight">{block.sector}</Badge>
-                    <Badge variant="blueLight">
-                      {detail.meta.afterBase === 'INHERIT'
-                        ? 'Origem das medidas: da etapa anterior'
-                        : 'Origem das medidas: medida própria'}
-                    </Badge>
+              {/* A ficha em três partes, cada uma com o seu título (Maicol,
+                  30/12/2026): antes o setor aparecia três vezes, as regras de
+                  venda eram frases dentro dos seletores e a venda era uma
+                  faixa com duas frases. Cada campo tem o rótulo em cima e a
+                  explicação na bolinha */}
+              <div className="space-y-5 px-6 pb-5">
+                <section className="space-y-2">
+                  <p className="type-eyebrow text-gray-500">O processo</p>
+                  <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
+                    <div className="flex flex-col sm:col-span-2">
+                      <Label htmlFor="process-name-field" className="mb-2">
+                        Nome
+                      </Label>
+                      <PermissionGate
+                        permissions={EDIT}
+                        fallback={
+                          <p className="flex h-[var(--campo-h)] items-center text-base font-semibold text-gray-900">
+                            {block.name}
+                          </p>
+                        }
+                      >
+                        <Input
+                          id="process-name-field"
+                          key={block.name}
+                          aria-label="Nome do processo"
+                          defaultValue={block.name}
+                          onBlur={(event) => {
+                            const value = event.target.value.trim()
+                            if (value && value !== block.name) {
+                              saveStage(
+                                {},
+                                { name: value },
+                                'Processo renomeado',
+                              )
+                            } else {
+                              event.target.value = block.name
+                            }
+                          }}
+                          onKeyDown={(event) => {
+                            if (event.key === 'Enter')
+                              event.currentTarget.blur()
+                          }}
+                        />
+                      </PermissionGate>
+                    </div>
                     <PermissionGate
                       permissions={EDIT}
                       fallback={
-                        <Badge variant="neutralLight">
-                          tarefa: {block.taskType.toLowerCase()}
-                        </Badge>
+                        <div className="flex flex-col">
+                          <Label className="mb-2">Tarefa na produção</Label>
+                          <p className="flex h-[var(--campo-h)] items-center text-sm text-gray-800">
+                            {block.taskType}
+                          </p>
+                        </div>
                       }
                     >
-                      <Select
+                      <SelectBasic
+                        name="process-task"
+                        label="Tarefa na produção"
+                        className="w-full"
+                        labelSuffix={
+                          <InfoHint title="Tarefa na produção">
+                            <p>
+                              Escolha o tipo de tarefa que este processo vira na
+                              produção. É ele que leva o trabalho ao gerenciador
+                              certo.
+                            </p>
+                          </InfoHint>
+                        }
+                        options={Array.from(
+                          new Set([block.taskType, ...taskTypes.options]),
+                        ).map((type) => ({ value: type, label: type }))}
                         value={block.taskType}
-                        onValueChange={(value) =>
+                        onChange={(value) =>
+                          value &&
+                          value !== block.taskType &&
                           saveStage(
                             {},
                             { taskType: value },
                             'Tipo de tarefa alterado',
                           )
                         }
-                      >
-                        <SelectTrigger
-                          aria-label="Tipo de tarefa na produção"
-                          className="h-6 w-auto gap-1 rounded-full border-gray-200 bg-gray-50 px-2 text-xs"
-                        >
-                          <span className="text-gray">tarefa:</span>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Array.from(
-                            new Set([block.taskType, ...taskTypes.options]),
-                          ).map((type) => (
-                            <SelectItem key={type} value={type}>
-                              {type}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      />
                     </PermissionGate>
                   </div>
-                  {renaming ? (
-                    <Input
-                      autoFocus
-                      aria-label="Nome do processo"
-                      className="h-9 max-w-sm text-base font-semibold"
-                      defaultValue={block.name}
-                      onBlur={(event) => {
-                        setRenaming(false)
-                        const value = event.target.value.trim()
-                        if (value && value !== block.name) {
-                          saveStage({}, { name: value }, 'Processo renomeado')
-                        }
-                      }}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter') event.currentTarget.blur()
-                        if (event.key === 'Escape') setRenaming(false)
-                      }}
-                    />
-                  ) : (
-                    <PermissionGate
-                      permissions={EDIT}
-                      fallback={
-                        <p className="text-base font-semibold text-gray-900">
-                          {block.name}
-                        </p>
-                      }
-                    >
-                      <button
-                        type="button"
-                        className="group flex items-center gap-2 text-left"
-                        title="Renomear processo"
-                        onClick={() => setRenaming(true)}
-                      >
-                        <span className="text-base font-semibold text-gray-900">
-                          {block.name}
-                        </span>
-                        <IconPencil
-                          size={ICON_SIZE.sm}
-                          aria-hidden="true"
-                          className="text-gray opacity-0 transition-opacity group-hover:opacity-100"
-                        />
-                      </button>
-                    </PermissionGate>
-                  )}
+                </section>
+
+                <section className="space-y-3">
+                  <p className="type-eyebrow text-gray-500">Na venda</p>
+                  <ProcessSaleFields
+                    processId={id}
+                    processName={block.name}
+                    sector={block.sector}
+                    followsItem={rules.followsBase}
+                    complement={detail.complement ?? null}
+                    onChanged={refresh}
+                    onClosedPrice={() => setClosedOpen(true)}
+                    onPriceMode={(byComposition) =>
+                      run(
+                        setComplementApproval({
+                          processId: id,
+                          approved: byComposition,
+                        }),
+                        byComposition
+                          ? 'O preço passa a sair da composição'
+                          : 'O preço volta a ser o tabelado',
+                      )
+                    }
+                  />
                   <PermissionGate
                     permissions={EDIT}
                     fallback={
                       <p className="text-sm text-gray">{measureText}</p>
                     }
                   >
-                    <div className="flex flex-wrap items-center gap-1.5 text-sm text-gray">
-                      <Select
+                    <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
+                      <SelectBasic
+                        name="process-quantity"
+                        label="Quantidade"
+                        className="w-full"
+                        labelSuffix={
+                          <InfoHint title="Quantidade">
+                            <p>
+                              Escolha Uma unidade quando o processo entra uma
+                              vez em cada peça.
+                            </p>
+                            <p>
+                              Escolha O vendedor informa quando a quantidade é
+                              digitada na venda.
+                            </p>
+                          </InfoHint>
+                        }
+                        options={(
+                          Object.keys(quantityShort) as QuantityMode[]
+                        ).map((key) => ({
+                          value: key,
+                          label: quantityShort[key],
+                        }))}
                         value={rules.quantityMode}
-                        onValueChange={(value) =>
+                        onChange={(value) =>
+                          value !== rules.quantityMode &&
                           saveStage({ quantityMode: value as QuantityMode })
                         }
-                      >
-                        <SelectTrigger
-                          aria-label="Quantidade"
-                          className="h-7 w-auto gap-1 rounded-full border-gray-200 bg-white px-2.5 text-xs"
-                        >
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {/* "Quantas cabem na base" vale depois de uma
-                              base; a Simulação mostra o efeito com a base
-                              ligada (§9.1) */}
-                          {(Object.keys(quantityModeObj) as QuantityMode[]).map(
-                            (key) => (
-                              <SelectItem key={key} value={key}>
-                                {quantityModeObj[key]}
-                              </SelectItem>
-                            ),
-                          )}
-                        </SelectContent>
-                      </Select>
-                      <Select
-                        value={rules.followsBase ? 'FOLLOWS' : 'ONCE'}
-                        onValueChange={(value) =>
-                          saveStage({ followsBase: value === 'FOLLOWS' })
+                      />
+                      <SelectBasic
+                        name="process-follows"
+                        label="Em relação ao item"
+                        className="w-full"
+                        labelSuffix={
+                          <InfoHint title="Em relação ao item">
+                            <p>
+                              Escolha Em cada peça quando o processo se repete
+                              em cada peça do item, como um acabamento.
+                            </p>
+                            <p>
+                              Escolha Uma vez só quando ele é feito uma vez no
+                              pedido, como a criação da arte.
+                            </p>
+                          </InfoHint>
                         }
-                      >
-                        <SelectTrigger
-                          aria-label="Em relação à base"
-                          className="h-7 w-auto gap-1 rounded-full border-gray-200 bg-white px-2.5 text-xs"
-                        >
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="FOLLOWS">
-                            Acompanha a quantidade da base
-                          </SelectItem>
-                          <SelectItem value="ONCE">
-                            Uma vez por pedido
-                          </SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <Select
+                        options={[
+                          { value: 'FOLLOWS', label: 'Em cada peça' },
+                          { value: 'ONCE', label: 'Uma vez só' },
+                        ]}
+                        value={rules.followsBase ? 'FOLLOWS' : 'ONCE'}
+                        onChange={(value) => {
+                          const follows = value === 'FOLLOWS'
+                          if (follows === rules.followsBase) return
+                          saveStage({ followsBase: follows })
+                          // O cadastro de venda acompanha: é a mesma regra
+                          if (detail.complement) {
+                            setComplementFollows({
+                              id: detail.complement.productId,
+                              followsItem: follows,
+                            })
+                          }
+                        }}
+                      />
+                      <SelectBasic
+                        name="process-dimension"
+                        label="Medida"
+                        className="w-full"
+                        labelSuffix={
+                          <InfoHint title="Medida">
+                            <p>
+                              Escolha de onde vem a medida deste processo na
+                              venda: sem medida, digitada pelo vendedor ou fixa.
+                            </p>
+                          </InfoHint>
+                        }
+                        options={dimensionRuleOptions
+                          // A medida da base é dada pela posição no
+                          // produto, não pelo processo (03/10/2026): só
+                          // aparece quando já é a que está gravada
+                          .filter(
+                            (option) =>
+                              option.value !== 'SAME_AS_PARENT' ||
+                              rules.dimension === 'SAME_AS_PARENT',
+                          )}
                         value={rules.dimension}
-                        onValueChange={(value) =>
+                        onChange={(value) =>
+                          value !== rules.dimension &&
                           saveStage({ dimension: value as DimensionRule })
                         }
-                      >
-                        <SelectTrigger
-                          aria-label="Medida"
-                          className="h-7 w-auto gap-1 rounded-full border-gray-200 bg-white px-2.5 text-xs"
-                        >
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {dimensionRuleOptions
-                            // A medida da base é dada pela posição no
-                            // produto, não pelo processo (03/10/2026)
-                            .filter(
-                              (option) => option.value !== 'SAME_AS_PARENT',
-                            )
-                            .map((option) => (
-                              <SelectItem
-                                key={option.value}
-                                value={option.value}
-                              >
-                                {option.label}
-                              </SelectItem>
-                            ))}
-                        </SelectContent>
-                      </Select>
-                      <span className="text-xs">= {measureText}</span>
+                      />
                     </div>
                   </PermissionGate>
-                </div>
+                </section>
+
+                <section className="space-y-2">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="type-eyebrow text-gray-500">
+                      O que o processo usa
+                    </p>
+                    {/* Os valores das linhas são de uma medida: a tela diz
+                        qual (28/10/2026) */}
+                    <p className="text-xs text-gray">
+                      Valores em {measureText}
+                    </p>
+                  </div>
+                  {/* Os botões de acrescentar ficam no topo, antes da
+                      tabela, como na etapa do produto (03/10/2026) */}
+                  <PermissionGate permissions={EDIT}>
+                    <ResourceKindButtons
+                      disabled={laborBlocked ? { LABOR: laborBlocked } : {}}
+                      onPick={(lineKind) =>
+                        setDialog({ kind: 'newLine', lineKind })
+                      }
+                    />
+                  </PermissionGate>
+                </section>
               </div>
-              {/* Os botões de acrescentar ficam no topo, antes da tabela,
-                  como na etapa do produto (03/10/2026) */}
-              <PermissionGate permissions={EDIT}>
-                <div className="px-6 pb-4">
-                  <ResourceKindButtons
-                    disabled={laborBlocked ? { LABOR: laborBlocked } : {}}
-                    onPick={(lineKind) =>
-                      setDialog({ kind: 'newLine', lineKind })
-                    }
-                  />
-                </div>
-              </PermissionGate>
-              <Table className="min-w-[860px]">
+              {/* Sem recurso, o aviso ocupa o lugar da tabela: dentro dela ele
+                  herdava a largura das colunas e saía cortado (30/12/2026) */}
+              {block.lines.length === 0 && (
+                <p className="rounded-md bg-gray-50 px-4 py-6 text-center text-sm text-gray">
+                  Este processo ainda não tem recursos. Acrescente acima a
+                  máquina, o material e a mão de obra que ele usa.
+                </p>
+              )}
+              <Table
+                className={cn(
+                  'min-w-[860px]',
+                  block.lines.length === 0 && 'hidden',
+                )}
+              >
                 <TableHeader>
                   <TableRow className="bg-gray-50">
                     <TableHead className="w-[18%]">Recurso</TableHead>
@@ -1311,19 +1353,6 @@ export function ProcessEditor({
                       </TableRow>
                     )
                   })}
-                  {block.lines.length === 0 && (
-                    <TableRow>
-                      <TableCell
-                        colSpan={8}
-                        className="py-6 text-center text-sm text-gray"
-                      >
-                        Este processo ainda não tem recursos. Acrescente abaixo
-                        a máquina, o material e a mão de obra que o setor de{' '}
-                        {block.sector.toLowerCase()} usa, cada um com o seu tipo
-                        de cálculo.
-                      </TableCell>
-                    </TableRow>
-                  )}
                 </TableBody>
               </Table>
               {/* Fórmulas do processo (IP-2, 05/10/2026): recurso avançado,
@@ -1501,6 +1530,7 @@ export function ProcessEditor({
         lineRefs={Object.keys(lineRefs)}
         testVars={testVars}
         onCreateFormula={createFormula}
+        onCreateField={createField}
         onOpenChange={() => setDialog(null)}
         onSave={(values) => {
           setDialog(null)
@@ -1517,6 +1547,7 @@ export function ProcessEditor({
         lineRefs={Object.keys(lineRefs)}
         testVars={testVars}
         onCreateFormula={createFormula}
+        onCreateField={createField}
         ownStage
         onOpenChange={() => setDialog(null)}
         onSave={(values) => {

@@ -6,10 +6,12 @@
 
 import {
   createItemNew,
+  getDataOld,
   getItem,
   putItemNew,
   updateItemNew,
 } from '@/actions/_cruds'
+import { offerProcess, sectorByName } from '@/actions/processes'
 
 export type Complement = {
   id: string
@@ -123,6 +125,77 @@ export const createComplement = async ({
     },
   })
 
+// O básico de todo processo é nome, preço e forma de cobrar (Maicol,
+// 30/12/2026), também no PRO. O preço e as tabelas ficam no cadastro de venda
+// do processo; aqui ele é criado e ligado ao processo que já existe. Fica no
+// primeiro grupo de produtos do setor do processo ou, na falta, da empresa.
+export const createProcessSale = async ({
+  processId,
+  name,
+  sector,
+  unitKind,
+  rawUnitCost,
+  followsItem,
+}: {
+  processId: string
+  name: string
+  // O nome do setor do processo
+  sector: string
+  unitKind: string
+  rawUnitCost: number
+  followsItem: boolean
+}): Promise<{ success: boolean; message?: string }> => {
+  const [sectorOf, groupsRes] = await Promise.all([
+    sectorByName(sector),
+    getDataOld({
+      route: 'productGroupTotalsRouteBySector',
+      perPage: '999999',
+    }),
+  ])
+  const groups = (
+    (groupsRes?.data ?? []) as {
+      sectorId: string
+      groups: { id: string }[]
+    }[]
+  ).filter((group) => group.groups?.length)
+  const sectorId = sectorOf?.id ?? null
+  const home = groups.find((group) => group.sectorId === sectorId) ?? groups[0]
+  if (!home) {
+    return {
+      success: false,
+      message:
+        'Cadastre um grupo de produtos antes de dar preço ao processo. Fica em Cadastros › Produtos, no botão Grupos de produtos.',
+    }
+  }
+  const created = await createComplement({
+    values: {
+      name,
+      sectorId: sectorId ?? home.sectorId,
+      // Só o setor de produção vira etapa; o processo de outro setor
+      // (Administração, Comercial) é cobrado sem passar pela produção
+      stageSectorId: sectorOf?.isStage ? sectorId : null,
+      unitKind,
+      rawUnitCost,
+      followsItem,
+    },
+    categoryId: home.groups[0].id,
+  })
+  const productId = created.success
+    ? (created.data as { id?: string } | undefined)?.id
+    : undefined
+  if (!productId) {
+    return {
+      success: false,
+      message:
+        created.message || 'Não foi possível gravar o preço do processo.',
+    }
+  }
+  const linked = await offerProcess({ processId, productId })
+  return linked.success
+    ? { success: true }
+    : { success: false, message: linked.message }
+}
+
 /** Muda o nome, o setor, a forma de cobrar ou o preço do complemento. */
 export const updateComplement = async ({
   id,
@@ -160,6 +233,19 @@ export const updateComplement = async ({
     },
   })
 }
+
+/** Se o processo usa a medida e a quantidade do item em que entra. */
+export const setComplementFollows = async ({
+  id,
+  followsItem,
+}: {
+  id: string
+  followsItem: boolean
+}) =>
+  updateItemNew({
+    route: `/product/${id}`,
+    data: { complementFollowsItem: followsItem },
+  })
 
 // Preço do complemento por tamanho da folha (Maicol, 23/12/2026): a
 // plastificação custa um valor no A4 e outro no A3. O tamanho vem do papel do

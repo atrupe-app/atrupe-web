@@ -7,6 +7,14 @@
 //
 // Fica à vista, fora do (i): aviso e erro (o que bloqueia diz o caminho),
 // valor calculado ou em uso, estado da tela e as confirmações dos diálogos.
+//
+// Fechar (Maicol, 30/12/2026, vale para todo o sistema): a caixa só fechava
+// com um clique fora e ficava solta na tela, sem dar para ver de onde era.
+// Agora ela fecha sozinha quando o mouse se afasta da bolinha e da caixa, com
+// uma folga em volta, e também ao clicar sobre a própria caixa. No toque
+// (celular) não há mouse: continua fechando ao tocar fora.
+
+import { useEffect, useRef, useState } from 'react'
 
 import { IconInfoCircle } from '@tabler/icons-react'
 
@@ -17,6 +25,16 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover'
 
+// A folga, em px, em volta da bolinha e da caixa antes de fechar
+const AWAY_MARGIN = 56
+
+const isAway = (rect: DOMRect | undefined, x: number, y: number) =>
+  !rect ||
+  x < rect.left - AWAY_MARGIN ||
+  x > rect.right + AWAY_MARGIN ||
+  y < rect.top - AWAY_MARGIN ||
+  y > rect.bottom + AWAY_MARGIN
+
 export function InfoHint({
   title,
   children,
@@ -24,10 +42,31 @@ export function InfoHint({
   title: string
   children: React.ReactNode
 }) {
+  const [open, setOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return
+      const { clientX: x, clientY: y } = event
+      if (
+        isAway(triggerRef.current?.getBoundingClientRect(), x, y) &&
+        isAway(contentRef.current?.getBoundingClientRect(), x, y)
+      ) {
+        setOpen(false)
+      }
+    }
+    document.addEventListener('pointermove', onMove)
+    return () => document.removeEventListener('pointermove', onMove)
+  }, [open])
+
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
+          ref={triggerRef}
           type="button"
           aria-label={`Sobre: ${title}`}
           className="inline-flex shrink-0 items-center justify-center rounded-full max-sm:-m-2 max-sm:p-2 align-middle text-gray-400 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
@@ -35,7 +74,11 @@ export function InfoHint({
           <Icon icon={IconInfoCircle} size="sm" />
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-80 max-w-[calc(100vw-2rem)] space-y-2 text-sm text-gray-700">
+      <PopoverContent
+        ref={contentRef}
+        onClick={() => setOpen(false)}
+        className="w-80 max-w-[calc(100vw-2rem)] cursor-default space-y-2 text-sm text-gray-700"
+      >
         <p className="font-semibold text-gray-900">{title}</p>
         {children}
       </PopoverContent>

@@ -28714,5 +28714,145 @@
   "3edb06d577": {
     "es": "Ejemplos: la doble cara va después del adhesivo, del PVC y del ACM; después de la impresión van el refilado y la laminación.",
     "en": "Examples: double-sided comes after vinyl, PVC and ACM; after printing come trimming and lamination."
+  },
+  "615f8819e4": {
+    "es": "Registre un grupo de productos antes de poner precio al proceso. Está en Registros › Productos, en el botón Grupos de productos.",
+    "en": "Create a product group before pricing the process. It is in Records › Products, under the Product groups button."
+  },
+  "b4a1d6ca90": {
+    "es": "Campo de la cotización",
+    "en": "Quote field"
+  },
+  "462ac1c2f6": {
+    "es": "El valor que el vendedor indica en la venta y que este cálculo usa.",
+    "en": "The value the salesperson enters in the sale and that this calculation uses."
+  },
+  "7a6dd3377d": {
+    "es": "Nombre del campo",
+    "en": "Field name"
+  },
+  "9dc40f076e": {
+    "es": "Ya existe un campo con ese nombre. Elíjalo en la lista de tipos de cálculo.",
+    "en": "A field with that name already exists. Pick it from the list of calculation types."
+  },
+  "e2c5a032da": {
+    "es": "Crear campo",
+    "en": "Create field"
+  },
+  "0e71c52680": {
+    "es": "Los valores que el vendedor indica en la venta y que los cálculos de este proceso usan.",
+    "en": "The values the salesperson enters in the sale and that this process's calculations use."
+  },
+  "0b6b3a0145": {
+    "es": "El proceso",
+    "en": "The process"
+  },
+  "ffc517ba82": {
+    "es": "Tarea en la producción",
+    "en": "Production task"
+  },
+  "d0ba0d3ba1": {
+    "es": "Elija el tipo de tarea en que este proceso se convierte en la producción. Es el que lleva el trabajo al gestor correcto.",
+    "en": "Choose the type of task this process becomes in production. It is what takes the work to the right board."
+  },
+  "cc4976fe09": {
+    "es": "Elija Una unidad cuando el proceso entra una vez en cada pieza.",
+    "en": "Choose One unit when the process goes once into each piece."
+  },
+  "f554c6300f": {
+    "es": "Elija El vendedor indica cuando la cantidad se escribe en la venta.",
+    "en": "Choose The salesperson enters when the quantity is typed in the sale."
+  },
+  "70b2df158b": {
+    "es": "En relación con el ítem",
+    "en": "In relation to the item"
+  },
+  "061d421dd4": {
+    "es": "Elija En cada pieza cuando el proceso se repite en cada pieza del ítem, como un acabado.",
+    "en": "Choose On each piece when the process repeats on every piece of the item, like a finish."
+  },
+  "8a860e82c4": {
+    "es": "Elija Una sola vez cuando se hace una vez en el pedido, como la creación del arte.",
+    "en": "Choose Only once when it is done once in the order, like creating the artwork."
+  },
+  "3ec78e7bfe": {
+    "es": "En cada pieza",
+    "en": "On each piece"
+  },
+  "bd12d7f037": {
+    "es": "Una sola vez",
+    "en": "Only once"
+  },
+  "cc924af429": {
+    "es": "Elija de dónde viene la medida de este proceso en la venta: sin medida, escrita por el vendedor o fija.",
+    "en": "Choose where this process's size comes from in the sale: no size, typed by the salesperson or fixed."
+  },
+  "b88faa91e7": {
+    "es": "Lo que el proceso usa",
+    "en": "What the process uses"
+  },
+  "964d0d3abc": {
+    "es": "Valores en {measureText}",
+    "en": "Values for {measureText}"
+  },
+  "1e4c526fc6": {
+    "es": "Precio guardado",
+    "en": "Price saved"
+  },
+  "c241676483": {
+    "es": "Precio por {unitKind}",
+    "en": "Price per {unitKind}"
+  },
+  "82731b029f": {
+    "es": "Indique el precio de este proceso.",
+    "en": "Enter the price of this process."
+  },
+  "7ca03d72bd": {
+    "es": "Elija Precio de tabla para vender por el precio y por las tablas de este proceso.",
+    "en": "Choose Listed price to sell by this process's price and tables."
+  },
+  "1d3d400ffb": {
+    "es": "Elija Por la composición para que el precio salga de lo que el proceso usa. Antes, arme la composición justo abajo.",
+    "en": "Choose By the build-up so the price comes from what the process uses. First, set up the build-up just below."
+  },
+  "9cc6da3e37": {
+    "es": "Precio de tabla",
+    "en": "Listed price"
+  },
+  "f898b02ed9": {
+    "es": "Por la composición",
+    "en": "By the build-up"
+  },
+  "d493b625da": {
+    "es": "Tablas",
+    "en": "Tables"
+  },
+  "2cbf13fc54": {
+    "es": "Por cantidad · en uso",
+    "en": "By quantity · in use"
+  },
+  "3196fdd5f8": {
+    "es": "Por tamaño de la hoja · en uso",
+    "en": "By sheet size · in use"
+  },
+  "88616319b6": {
+    "es": "Por tamaño de la hoja",
+    "en": "By sheet size"
+  },
+  "fdce67344f": {
+    "es": "Valor por rango · {fieldName}",
+    "en": "Value by tier · {fieldName}"
+  },
+  "08910d5164": {
+    "es": "El proceso fue creado, pero el precio no se guardó: {valor}",
+    "en": "The process was created, but the price was not saved: {valor}"
+  },
+  "48d9d03c4b": {
+    "es": "Después de guardar, arme los recursos en la pestaña Composición y las etapas de antes y después en la pestaña Etapas.",
+    "en": "After saving, set up the resources in the Build-up tab and the steps before and after in the Steps tab."
+  },
+  "9fc5b4f044": {
+    "es": "Este proceso aún no tiene recursos. Agregue arriba la máquina, el material y la mano de obra que usa.",
+    "en": "This process has no resources yet. Add above the machine, the material and the labor it uses."
   }
 }

@@ -183,6 +183,33 @@ const FIELD_FORMULA_ORDER: FormulaKey[] = [
   'TIME_TIMES_EXTRA',
 ]
 
+// "Outro cálculo" (Maicol, 30/12/2026): as fórmulas principais, pela medida,
+// ficam sempre à vista; as que leem um valor informado no orçamento aparecem
+// num grupo à parte mesmo sem campo criado. Ao escolher uma delas, a tela
+// pede o nome do campo e cria o campo na hora. Antes era preciso adivinhar
+// que o campo tinha de ser criado primeiro, em "Campos do orçamento".
+export const NEW_FIELD = '__campo_novo__'
+
+export const otherFormulaOptions = () =>
+  FIELD_FORMULA_ORDER.map((key) => ({
+    value: formulaChoiceValue(key, NEW_FIELD),
+    label: formulaLabel(key, 'campo novo'),
+    group: 'Outro cálculo',
+  }))
+
+// Os nomes de campo que mais se repetem, para não digitar do zero
+export const FIELD_SUGGESTIONS: {
+  name: string
+  defaultValue: number
+  allowsFraction: boolean
+}[] = [
+  { name: 'Distância entre ilhoses', defaultValue: 0.2, allowsFraction: true },
+  { name: 'Número de letras', defaultValue: 6, allowsFraction: false },
+  { name: 'Número de cores', defaultValue: 1, allowsFraction: false },
+  { name: 'Perímetro', defaultValue: 20, allowsFraction: true },
+  { name: 'Folhas por apostila', defaultValue: 100, allowsFraction: false },
+]
+
 // As fórmulas pela medida, para cada campo do produto as que leem campo e,
 // por fim, as fórmulas escritas no produto
 export const formulaOptionsFor = (
