@@ -30,10 +30,7 @@ import { ICON_SIZE } from '@/components/ui/icon'
 import { InfoHint } from '@/components/common/InfoHint'
 import { ActionButton } from '@/components/common/ActionButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
-import {
-  convertRawToUnitCost,
-  convertUnitCostToRaw,
-} from '@/components/common/form/global-inputs/products/UnitCostInput'
+import { convertRawToUnitCost } from '@/components/common/form/global-inputs/products/UnitCostInput'
 import { PriceTableDialog } from './PriceTableDialog'
 import { ComplementFormatPriceDialog } from './ComplementFormatPriceDialog'
 import {
@@ -41,6 +38,8 @@ import {
   COMPLEMENT_VALUES,
   ComplementFormDialog,
   NO_STAGE,
+  chargeOf,
+  chargeValues,
   formOf,
   priceText,
   toCents,
@@ -181,9 +180,7 @@ export function ProductComplements({
       // Sem etapa, o cadastro fica no setor do produto em que ele nasce
       sectorId: form.stage === NO_STAGE ? sectorId : form.stage,
       stageSectorId: form.stage === NO_STAGE ? null : form.stage,
-      unitKind: form.unitKind,
-      rawUnitCost: convertUnitCostToRaw(form.unitKind, cents),
-      followsItem: form.followsItem,
+      ...chargeValues(form.unitKind, cents, form.followsItem),
     }
     setSaving(true)
     if (form.id) {
@@ -454,7 +451,7 @@ export function ProductComplements({
           complementId={formatOf.id}
           complementName={formatOf.name}
           basePriceCents={formatOf.unitPrice}
-          unit={unitShort(formatOf.unitKind)}
+          unit={unitShort(chargeOf(formatOf))}
         />
       )}
     </TooltipProvider>

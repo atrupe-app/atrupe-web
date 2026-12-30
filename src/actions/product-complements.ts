@@ -28,6 +28,9 @@ export type Complement = {
   unitPrice: number | null
   // Usa a medida e a quantidade do item em que entra
   followsItem: boolean
+  // O que o metro linear conta na medida do item: a largura ou o perímetro
+  // (o contorno da peça, 30/12/2026)
+  lengthBy?: 'WIDTH' | 'PERIMETER'
   hasTiers: boolean
   // Tem preço por tamanho da folha
   hasFormatPrices?: boolean
@@ -53,6 +56,8 @@ export type ComplementValues = {
   // O preço como a API guarda (por mm², mm… conforme a unidade)
   rawUnitCost: number
   followsItem: boolean
+  // Só no metro linear: a largura (padrão) ou o perímetro do item
+  lengthBy?: 'WIDTH' | 'PERIMETER'
 }
 
 const listOf = (res: { success: boolean; data?: unknown }): Complement[] =>
@@ -109,6 +114,7 @@ export const createComplement = async ({
       isOutsourced: false,
       isComplement: true,
       complementFollowsItem: values.followsItem,
+      complementLengthBy: values.lengthBy ?? 'WIDTH',
       categoryId,
       sectorId: values.sectorId,
       technicalDescription: '',
@@ -138,6 +144,7 @@ export const createProcessSale = async ({
   unitKind,
   rawUnitCost,
   followsItem,
+  lengthBy,
 }: {
   processId: string
   name: string
@@ -146,6 +153,7 @@ export const createProcessSale = async ({
   unitKind: string
   rawUnitCost: number
   followsItem: boolean
+  lengthBy?: 'WIDTH' | 'PERIMETER'
 }): Promise<{ success: boolean; message?: string }> => {
   const [sectorOf, groupsRes] = await Promise.all([
     sectorByName(sector),
@@ -185,6 +193,7 @@ export const createProcessSale = async ({
       unitKind,
       rawUnitCost,
       followsItem,
+      lengthBy,
     },
     categoryId: home.groups[0].id,
   })
@@ -229,6 +238,8 @@ export const updateComplement = async ({
       name: values.name,
       sectorId: values.sectorId,
       complementFollowsItem: values.followsItem,
+      // Sem informar, fica como está
+      ...(values.lengthBy ? { complementLengthBy: values.lengthBy } : {}),
       items: [
         {
           id: item.id,

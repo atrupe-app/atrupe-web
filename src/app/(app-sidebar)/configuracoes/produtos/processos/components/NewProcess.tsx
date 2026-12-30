@@ -73,9 +73,10 @@ import { ICON_SIZE } from '@/components/ui/icon'
 
 // O básico da venda do processo
 import { typeBrl } from '@/components/common/BrlInput'
-import { convertUnitCostToRaw } from '@/components/common/form/global-inputs/products/UnitCostInput'
 import {
+  PERIMETER,
   UNITS,
+  chargeValues,
   toCents,
   unitShort,
 } from '../../components/ComplementFormDialog'
@@ -244,13 +245,16 @@ export function ProcessDialog({
       return toast.error(res.message)
     }
     // O preço e a forma de cobrar ficam no cadastro de venda do processo
+    // A origem das medidas é a escolhida acima: o perímetro não a muda
+    const charge = chargeValues(unitKind, priceCents ?? 0, false)
     const sale = await createProcessSale({
       processId: res.data,
       name: name.trim(),
       sector,
-      unitKind,
-      rawUnitCost: convertUnitCostToRaw(unitKind, priceCents ?? 0),
+      unitKind: charge.unitKind,
+      rawUnitCost: charge.rawUnitCost,
       followsItem: afterBase === 'INHERIT',
+      lengthBy: charge.lengthBy,
     })
     setSaving(false)
     if (!sale.success) {
@@ -482,6 +486,19 @@ export function ProcessDialog({
                           )
                         })}
                       </div>
+                      {unitKind === PERIMETER && (
+                        <p
+                          className={
+                            afterBase === 'INHERIT'
+                              ? 'mt-2 text-sm text-gray'
+                              : 'mt-2 text-sm text-warning-700'
+                          }
+                        >
+                          {afterBase === 'INHERIT'
+                            ? 'O perímetro é o contorno do item: os quatro lados da medida vendida.'
+                            : 'O perímetro só vale com a medida do item. Com a medida informada na venda, o vendedor digita os metros.'}
+                        </p>
+                      )}
                     </div>
                     {resourcesError && (
                       <p className="w-full text-sm text-error-700">

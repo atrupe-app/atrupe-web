@@ -29210,5 +29210,17 @@
   "1df14dbed0": {
     "es": "Sale de la lista de procesos de {valor} productos que lo ofrecen en el pedido y vuelve cuando se reactive. Las cotizaciones ya hechas no cambian.",
     "en": "It leaves the process list of {valor} products that offer it on the order and comes back when it is reactivated. Existing quotes do not change."
+  },
+  "70d0ab3308": {
+    "es": "Perímetro (m)",
+    "en": "Perimeter (m)"
+  },
+  "955000c704": {
+    "es": "El perímetro es el contorno del ítem: los cuatro lados de la medida vendida.",
+    "en": "The perimeter is the outline of the item: the four sides of the measure sold."
+  },
+  "74e65ec802": {
+    "es": "El perímetro solo vale con la medida del ítem. Con la medida informada en la venta, el vendedor escribe los metros.",
+    "en": "The perimeter only applies with the item's measure. With the measure entered at the sale, the seller types the metres."
   }
 }

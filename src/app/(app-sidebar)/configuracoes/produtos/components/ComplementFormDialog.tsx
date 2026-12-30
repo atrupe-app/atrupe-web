@@ -26,6 +26,7 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 
 import { typeBrl } from '@/components/common/BrlInput'
+import { convertUnitCostToRaw } from '@/components/common/form/global-inputs/products/UnitCostInput'
 
 // Actions / Hooks
 import type { Complement } from '@/actions/product-complements'
@@ -42,6 +43,8 @@ export const UNITS: { value: string; label: string; short: string }[] = [
   { value: 'UNITY', label: 'Unidade (un)', short: 'un' },
   { value: 'AREA', label: 'Metro quadrado (m²)', short: 'm²' },
   { value: 'LENGTH', label: 'Metro linear (m)', short: 'm' },
+  // O metro linear que conta o contorno do item (30/12/2026)
+  { value: 'PERIMETER', label: 'Perímetro (m)', short: 'm de perímetro' },
   { value: 'DURATION', label: 'Tempo (h)', short: 'h' },
   { value: 'DISTANCE', label: 'Distância (km)', short: 'km' },
   { value: 'WEIGHT', label: 'Peso (kg)', short: 'kg' },
@@ -50,6 +53,36 @@ export const UNITS: { value: string; label: string; short: string }[] = [
 export const unitShort = (unitKind: string) =>
   UNITS.find((unit) => unit.value === unitKind)?.short ?? 'un'
 
+// "Perímetro" é uma forma de cobrar da tela. No cadastro é o metro linear
+// com a marca de contar o perímetro do item, e não a largura
+export const PERIMETER = 'PERIMETER'
+
+/** A forma de cobrar como a tela mostra, a partir do que está gravado. */
+export const chargeOf = (complement: {
+  unitKind: string
+  lengthBy?: string | null
+}) =>
+  complement.unitKind === 'LENGTH' && complement.lengthBy === PERIMETER
+    ? PERIMETER
+    : complement.unitKind
+
+/** O que o cadastro guarda da forma de cobrar escolhida na tela. */
+export const chargeValues = (
+  charge: string,
+  cents: number,
+  followsItem: boolean,
+) => {
+  const perimeter = charge === PERIMETER
+  const unitKind = perimeter ? 'LENGTH' : charge
+  return {
+    unitKind,
+    rawUnitCost: convertUnitCostToRaw(unitKind, cents),
+    lengthBy: perimeter ? ('PERIMETER' as const) : ('WIDTH' as const),
+    // O perímetro é sempre o do item em que o processo entra
+    followsItem: perimeter ? true : followsItem,
+  }
+}
+
 // O processo que cobra pela composição não mostra o preço tabelado: ele não
 // é o que será cobrado (30/12/2026)
 export const priceText = (complement: Complement) =>
@@ -57,13 +90,14 @@ export const priceText = (complement: Complement) =>
     ? 'Pela composição'
     : complement.unitPrice === null
       ? 'Sem preço'
-      : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitShort(complement.unitKind)}`
+      : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitShort(chargeOf(complement))}`
 
 export type ComplementForm = {
   id?: string
   name: string
   // A etapa de produção; NO_STAGE quando não passa pela produção
   stage: string
+  // A forma de cobrar escolhida na tela: a unidade, ou "Perímetro"
   unitKind: string
   price: string
   followsItem: boolean
@@ -99,7 +133,7 @@ export const formOf = (complement: Complement): ComplementForm => ({
   id: complement.id,
   name: complement.name,
   stage: complement.stageSectorId ?? NO_STAGE,
-  unitKind: complement.unitKind,
+  unitKind: chargeOf(complement),
   price:
     complement.unitPrice === null
       ? ''
@@ -228,11 +262,18 @@ export function ComplementFormDialog({
                 </InfoHint>
               </div>
               <Switch
-                checked={form.followsItem}
+                checked={form.unitKind === PERIMETER || form.followsItem}
+                disabled={form.unitKind === PERIMETER}
                 onCheckedChange={(on) => setForm({ ...form, followsItem: on })}
                 aria-label="Usar a medida e a quantidade do item"
               />
             </div>
+            {form.unitKind === PERIMETER && (
+              <p className="text-sm text-gray">
+                O perímetro é o contorno do item: os quatro lados da medida
+                vendida.
+              </p>
+            )}
           </DialogBody>
         )}
         <DialogFooter>

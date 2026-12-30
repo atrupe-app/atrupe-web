@@ -65,6 +65,9 @@ const UNIT: Record<string, string> = {
   CAPACITY: 'l',
 }
 const unitOf = (complement: Complement) => UNIT[complement.unitKind] ?? 'un'
+// O metro linear que conta o contorno do item (30/12/2026)
+const byPerimeter = (complement: Complement) =>
+  complement.unitKind === 'LENGTH' && complement.lengthBy === 'PERIMETER'
 const measured = (complement: Complement) =>
   complement.unitKind === 'AREA' || complement.unitKind === 'LENGTH'
 
@@ -330,7 +333,9 @@ export function ItemComplements({
                           ? `Valor por faixa de ${complement.closedField.name.toLowerCase()}`
                           : complement.followsItem
                             ? measured(complement)
-                              ? 'Na medida do item'
+                              ? byPerimeter(complement)
+                                ? 'No perímetro do item'
+                                : 'Na medida do item'
                               : `Na quantidade do item: ${String(measure.quantity).replace('.', ',')} ${unitOf(complement)}`
                             : 'Quantidade informada aqui'}
                         {count > 0
@@ -353,7 +358,7 @@ export function ItemComplements({
                               ? 'Pela composição'
                               : complement.unitPrice === null
                                 ? ''
-                                : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitOf(complement)}`}
+                                : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitOf(complement)}${byPerimeter(complement) ? ' de perímetro' : ''}`}
                       </span>
                     </PermissionGate>
                   </label>
