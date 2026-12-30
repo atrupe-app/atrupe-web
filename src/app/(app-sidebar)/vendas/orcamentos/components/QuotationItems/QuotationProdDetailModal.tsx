@@ -756,6 +756,78 @@ export function QuotationProdDetailModal({
     ) <=
       compositionPrice.unitCost * 1e-6
 
+  // O item de uma linha só que pede apenas a quantidade (sem largura nem
+  // altura): ela sobe para o lado da unidade comercial, junto da imagem, em
+  // vez de ocupar sozinha uma linha da largura da janela (Maicol, 30/12/2026)
+  const quantityOnTop =
+    (watch('items') || []).length === 1 &&
+    ((fixedSize && itemUnitKind === 'UNITY') || !showMeasure(0))
+
+  // Quantas linhas de campos ficam ao lado da imagem: três quando há a
+  // escolha da variação (papel e cores, ou a caixa de variação) ou o nome
+  // dela na edição; duas sem variação. A caixa da imagem muda de tamanho
+  // com isso, sempre em 4:3
+  const threeRowsBesideImage =
+    variations.length > 0 || (editMode && !!data?.variation)
+
+  // O campo da quantidade de uma linha do item. Fica numa função porque
+  // entra em dois lugares: junto da medida, na linha dos campos, ou no topo,
+  // ao lado da unidade comercial, quando o item só pede a quantidade
+  const quantityFieldOf = (index: number, width?: string) => (
+    <FormInput<ProductsFormType>
+      name={`items.${index}.quantity`}
+      label="Quantidade"
+      type="number"
+      min={0}
+      // Abaixo da quantidade mínima do produto, a quantidade
+      // fica em vermelho, junto do aviso (Maicol, 15/12/2026)
+      className={
+        belowMinimum(index)
+          ? // O campo com adorno põe a classe na moldura: o
+            // [&_input] leva a cor ao número
+            'border-error-500 font-semibold text-error-600 [&_input]:font-semibold [&_input]:text-error-600'
+          : undefined
+      }
+      startAdornment={
+        items?.fields?.length > 1 ? (
+          <span className="text-gray-500 text-md">
+            {Number(watch('quantity')) || 1}x
+          </span>
+        ) : undefined
+      }
+      endAdornment={
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger
+              type="button"
+              aria-label="Ajuda sobre a quantidade"
+              // Alvo de 24 px, o mínimo para toque (axe,
+              // crítica de 25/11/2026)
+              className="-m-1 inline-flex rounded p-1"
+            >
+              <IconHelpCircle
+                aria-hidden
+                size={ICON_SIZE.sm}
+                className="text-gray-400"
+              />
+            </TooltipTrigger>
+            <TooltipContent className="w-[205px] text-center">
+              <p>Esta quantidade é multiplicada pela quantidade do item</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      }
+      // 100 px no celular: quantidade, largura e altura
+      // cabem na mesma linha em 390 px
+      width={width ?? 'max-sm:basis-full flex-[1_0_100px] sm:flex-[1_0_130px]'}
+      additionalOnChange={() => {
+        const { total, measurementValue } = calculateSalesValue(index)
+        setValue(`items.${index}.salePrice`, total)
+        setValue(`items.${index}.measurementValue`, measurementValue)
+      }}
+    />
+  )
+
   if (!open) return null
 
   function handleToggleModal(open: boolean) {
@@ -1007,9 +1079,13 @@ export function QuotationProdDetailModal({
                 </Button>
                 <div
                   className={cn(
-                    // Alta o bastante para a caixa de enviar imagem (sem imagem, ela
-                    // invadia a quantidade)
-                    'flex h-[220px] w-full shrink-0 items-stretch justify-stretch sm:w-[220px]',
+                    // A caixa da imagem fica sempre em 4:3, a proporção da
+                    // foto do produto (Maicol, 30/12/2026). Com três linhas
+                    // de campos ao lado (descrição, papel e cores, unidade
+                    // com quantidade) ela tem a altura delas: 352 × 264. Com
+                    // duas, a menor em que a caixa de enviar cabe: 264 × 198
+                    'flex aspect-[4/3] w-full shrink-0 items-stretch justify-stretch',
+                    threeRowsBesideImage ? 'sm:w-[352px]' : 'sm:w-[264px]',
                     !showImage && 'max-sm:hidden',
                   )}
                 >
@@ -1020,9 +1096,20 @@ export function QuotationProdDetailModal({
                     // Reduz sozinha, como o cadastro de produtos: a foto acima
                     // de 50 KB era recusada sem explicação (Lívia, 07/12/2026)
                     compress="small"
+                    // A caixa enche a altura dos campos ao lado
+                    fill
                   />
                 </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-4">
+                <div
+                  className={cn(
+                    'flex min-w-0 flex-1 flex-col gap-4',
+                    // As três linhas ocupam a altura da imagem: a primeira
+                    // no alto dela e a última na base, com ou sem o aviso
+                    // de escolher o papel
+                    threeRowsBesideImage &&
+                      'sm:justify-between sm:self-stretch',
+                  )}
+                >
                   <FormInput<ProductsFormType>
                     name="description"
                     label="Descrição do item"
@@ -1078,13 +1165,26 @@ export function QuotationProdDetailModal({
                       )}
                     </div>
                   ) : null}
-                  {items?.fields?.length === 1 && (
-                    <UnitOfMeasureField
-                      name="items.0.unitKind"
-                      width="w-full"
-                      disabled
-                    />
-                  )}
+                  {items?.fields?.length === 1 &&
+                    (quantityOnTop ? (
+                      <div className="flex w-full flex-wrap gap-4">
+                        <UnitOfMeasureField
+                          name="items.0.unitKind"
+                          width="max-sm:basis-full min-w-[180px] flex-1"
+                          disabled
+                        />
+                        {quantityFieldOf(
+                          0,
+                          'max-sm:basis-full sm:w-[180px] sm:flex-none',
+                        )}
+                      </div>
+                    ) : (
+                      <UnitOfMeasureField
+                        name="items.0.unitKind"
+                        width="w-full"
+                        disabled
+                      />
+                    ))}
                   {/* Produto com mais de uma parte: a quantidade do item fica
                       aqui em cima, ao lado da imagem, e não numa linha só
                       dela (Maicol, 22/12/2026) */}
@@ -1118,67 +1218,7 @@ export function QuotationProdDetailModal({
                         disabled
                       />
                     )
-                  const quantityField = (
-                    <FormInput<ProductsFormType>
-                      name={`items.${index}.quantity`}
-                      label="Quantidade"
-                      type="number"
-                      min={0}
-                      // Abaixo da quantidade mínima do produto, a quantidade
-                      // fica em vermelho, junto do aviso (Maicol, 15/12/2026)
-                      className={
-                        belowMinimum(index)
-                          ? // O campo com adorno põe a classe na moldura: o
-                            // [&_input] leva a cor ao número
-                            'border-error-500 font-semibold text-error-600 [&_input]:font-semibold [&_input]:text-error-600'
-                          : undefined
-                      }
-                      startAdornment={
-                        items?.fields?.length > 1 ? (
-                          <span className="text-gray-500 text-md">
-                            {Number(watch('quantity')) || 1}x
-                          </span>
-                        ) : undefined
-                      }
-                      endAdornment={
-                        <TooltipProvider>
-                          <Tooltip>
-                            <TooltipTrigger
-                              type="button"
-                              aria-label="Ajuda sobre a quantidade"
-                              // Alvo de 24 px, o mínimo para toque (axe,
-                              // crítica de 25/11/2026)
-                              className="-m-1 inline-flex rounded p-1"
-                            >
-                              <IconHelpCircle
-                                aria-hidden
-                                size={ICON_SIZE.sm}
-                                className="text-gray-400"
-                              />
-                            </TooltipTrigger>
-                            <TooltipContent className="w-[205px] text-center">
-                              <p>
-                                Esta quantidade é multiplicada pela quantidade
-                                do item
-                              </p>
-                            </TooltipContent>
-                          </Tooltip>
-                        </TooltipProvider>
-                      }
-                      // 100 px no celular: quantidade, largura e altura
-                      // cabem na mesma linha em 390 px
-                      width="max-sm:basis-full flex-[1_0_100px] sm:flex-[1_0_130px]"
-                      additionalOnChange={() => {
-                        const { total, measurementValue } =
-                          calculateSalesValue(index)
-                        setValue(`items.${index}.salePrice`, total)
-                        setValue(
-                          `items.${index}.measurementValue`,
-                          measurementValue,
-                        )
-                      }}
-                    />
-                  )
+                  const quantityField = quantityFieldOf(index)
                   const measureField = (
                     <MeasurementInput<ProductsFormType>
                       control={control}
@@ -1326,7 +1366,7 @@ export function QuotationProdDetailModal({
                           {unitField}
                           {quantityField}
                         </>
-                      ) : (
+                      ) : quantityOnTop ? null : (
                         <div className="flex w-full flex-wrap gap-4">
                           {unitField}
                           {quantityField}
