@@ -143,11 +143,6 @@ export function OrderActions({ data }: Props) {
           )}
         </div>
         <div className="flex flex-wrap gap-4">
-          {/* "Reprocessar aprovação" saiu do topo (Maicol, 29/12/2026): é
-              conserto raro e ocupava lugar de ação do dia a dia. A rota
-              continua no servidor; o aviso na própria ordem, com a tentativa
-              automática, vem em seguida (ReprocessApproval.tsx fica para
-              ele) */}
           {/* Refazer a O.S. (GP-51): cancela e cria a nova ligada */}
           {data?.id ? (
             <RedoOrder
