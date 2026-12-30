@@ -4,10 +4,14 @@ import React, { useMemo } from 'react'
 import { FormSelect } from '../FormSelect'
 
 // Types
+import { useFormContext } from 'react-hook-form'
 import type { Path, FieldValues } from 'react-hook-form'
 
 // hooks
-import { useProductGroupWithSector } from '@/hooks/queries/useProductGroup'
+import {
+  offeredGroups,
+  useProductGroupWithSector,
+} from '@/hooks/queries/useProductGroup'
 
 interface Props<T extends FieldValues> {
   // O asterisco do campo obrigatório e o (i) ao lado do rótulo
@@ -30,17 +34,19 @@ export function SelectProductGroupWithSectorField<T extends FieldValues>({
   ...props
 }: Props<T>) {
   const { data: productGroups } = useProductGroupWithSector()
+  // O grupo que o cadastro já tem: continua na lista mesmo inativo
+  const chosenId = useFormContext<T>().watch(name) as string | undefined
 
   const options = useMemo(() => {
-    return (
-      productGroups
-        ?.find((group) => group?.sectorId === selectedSectorId)
-        ?.groups.map((group) => ({
-          value: group.id,
-          label: group.name,
-        })) ?? []
-    )
-  }, [productGroups, selectedSectorId])
+    return offeredGroups(
+      productGroups?.find((group) => group?.sectorId === selectedSectorId)
+        ?.groups,
+      chosenId,
+    ).map((group) => ({
+      value: group.id,
+      label: group.name,
+    }))
+  }, [productGroups, selectedSectorId, chosenId])
 
   return (
     <FormSelect<T>

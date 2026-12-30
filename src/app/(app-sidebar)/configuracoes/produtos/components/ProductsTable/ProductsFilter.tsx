@@ -14,7 +14,10 @@ import { FeatureGate } from '@/components/common/FeatureGate'
 import { FEATURES } from '@/consts/features'
 import { updateFilterParam } from '@/lib/filter-utils'
 import { useSector } from '@/hooks/queries/useSector'
-import { useProductGroupWithSector } from '@/hooks/queries/useProductGroup'
+import {
+  offeredGroups,
+  useProductGroupWithSector,
+} from '@/hooks/queries/useProductGroup'
 
 // Types
 import type { SearchParamsType } from '@/types/coreTypes'
@@ -56,7 +59,8 @@ export function ProductsFilter({ searchParams }: SearchParamsType) {
     )
     .filter((entry) => sectorId === 'all' || entry.sectorId === sectorId)
     .flatMap((entry) =>
-      (entry.groups || []).map((group) => ({
+      // Só os grupos ativos; o que já está no filtro continua visível
+      offeredGroups(entry.groups, searchParams?.categoryId).map((group) => ({
         value: group.id,
         label:
           sectorId === 'all' ? `${group.name} · ${entry.sector}` : group.name,

@@ -154,12 +154,18 @@ export const createProcessSale = async ({
       perPage: '999999',
     }),
   ])
+  // Só os grupos ativos servem de casa para o cadastro de venda
   const groups = (
     (groupsRes?.data ?? []) as {
       sectorId: string
-      groups: { id: string }[]
+      groups: { id: string; isActive?: boolean }[]
     }[]
-  ).filter((group) => group.groups?.length)
+  )
+    .map((group) => ({
+      ...group,
+      groups: (group.groups ?? []).filter((row) => row.isActive !== false),
+    }))
+    .filter((group) => group.groups.length)
   const sectorId = sectorOf?.id ?? null
   const home = groups.find((group) => group.sectorId === sectorId) ?? groups[0]
   if (!home) {
