@@ -108,7 +108,9 @@ export function SsoButtons({
     <div className={ladoALado ? 'mb-3.5' : 'mb-5'}>
       <div
         className={
-          ladoALado ? 'grid grid-cols-2 gap-2.5' : 'flex flex-col gap-2.5'
+          ladoALado
+            ? 'grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2'
+            : 'flex flex-col gap-2.5'
         }
       >
         {PROVIDERS.map(({ id, authId, label, short, Mark }) =>

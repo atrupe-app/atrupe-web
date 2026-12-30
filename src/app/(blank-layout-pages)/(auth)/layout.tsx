@@ -41,7 +41,7 @@ export default async function AuthLayout({ children }: PropsWithChildren) {
         </div>
 
         <section className="relative z-10 w-full max-w-[424px] rounded-2xl bg-white px-6 py-6 text-gray-900 shadow-[0_3px_1px_0_#dc340a0f,0_5px_1.5px_0_#dc340a05] sm:w-[424px] sm:px-7 min-[900px]:-ml-[80px]">
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center gap-5">
             <a href={AUTH_BRAND.site} target="_blank" rel="noreferrer">
               <Logo text width={140} />
             </a>
