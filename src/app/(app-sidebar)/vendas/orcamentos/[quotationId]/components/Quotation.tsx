@@ -183,7 +183,7 @@ export function Quotation({ id }: Props) {
   if (data.status === 'APPROVED' && isAdmin) {
     return (
       <PermissionGate permissions={['sale:quotation:view']}>
-        <div className="relative space-y-5">
+        <div className="sale-compact relative space-y-5">
           <QuotationTopbar data={data} previousUrl={previousUrl} />
           <div className="space-y-3">
             <Card className="w-full">
@@ -226,7 +226,8 @@ export function Quotation({ id }: Props) {
     <PermissionGate permissions={['sale:quotation:view']}>
       <div
         className={cn(
-          'relative space-y-5',
+          // Tela compacta (Maicol, 29/12/2026): ver .sale-compact
+          'sale-compact relative space-y-5',
           // (isMutating > 0 || isFetching > 0) &&
           //   'pointer-events-none opacity-50',
         )}

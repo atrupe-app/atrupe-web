@@ -75,7 +75,7 @@ export function QuickSaleQuotation({ data, previousUrl }: Props) {
   if (locked) {
     return (
       <PermissionGate permissions={['sale:quotation:view']}>
-        <div className="space-y-5">
+        <div className="sale-compact space-y-5">
           {topbar}
           <div className="space-y-3">
             {checkout && (
@@ -94,7 +94,7 @@ export function QuickSaleQuotation({ data, previousUrl }: Props) {
 
   return (
     <PermissionGate permissions={['sale:quotation:view']}>
-      <div className="space-y-5">
+      <div className="sale-compact space-y-5">
         {topbar}
         <div className="space-y-3">
           <QuotationActions
