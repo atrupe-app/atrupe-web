@@ -41,6 +41,7 @@ import { updateItemPrice, getPricingParameters } from '@/actions/pricing'
 
 // Hooks / Store / Consts
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
+import { formatCents, parseCents, typeBrl } from '@/components/common/BrlInput'
 import { ProductPriceTiers } from '@/app/(app-sidebar)/configuracoes/produtos/components/ProductPriceTiers'
 
 // Third-party
@@ -94,6 +95,12 @@ interface Props {
 }
 
 const toNumber = (text: string) => Number(text.replace(',', '.')) || 0
+// O que foi digitado no campo de valor, em reais com ponto ("12.34"); sem
+// algarismo, vazio
+const typedReais = (text: string) => {
+  const cents = typeBrl(text)
+  return cents ? (parseCents(cents) / 100).toFixed(2) : ''
+}
 const percentText = (value: number | null) =>
   value === null ? '-' : `${value.toFixed(1).replace('.', ',')}%`
 
@@ -575,10 +582,10 @@ export function EditPriceModal({
               </Label>
               <Input
                 id="pricing-price"
-                type="number"
-                min={0}
-                step="0.01"
-                inputMode="decimal"
+                // O campo de valor padrão: os algarismos entram pelos
+                // centavos, sem digitar vírgula (30/12/2026). O estado
+                // continua em reais com ponto, como as contas desta janela
+                inputMode="numeric"
                 startAdornment={<span className="text-sm">R$</span>}
                 disabled={rule === 'VARIABLE'}
                 placeholder="0,00"
@@ -586,10 +593,12 @@ export function EditPriceModal({
                   rule === 'VARIABLE'
                     ? variablePrice === null
                       ? ''
-                      : (variablePrice / 100).toFixed(2)
-                    : price
+                      : formatCents(variablePrice)
+                    : price === ''
+                      ? ''
+                      : formatCents(Math.round(toNumber(price) * 100))
                 }
-                onChange={(event) => setPrice(event.target.value)}
+                onChange={(event) => setPrice(typedReais(event.target.value))}
               />
             </div>
           </div>

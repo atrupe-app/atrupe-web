@@ -222,6 +222,7 @@ import { Icon, ICON_SIZE } from '@/components/ui/icon'
 
 // Utils
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
+import { formatCents, parseCents, typeBrl } from '@/components/common/BrlInput'
 
 const SHOW_SECOND_PART = false
 
@@ -2378,21 +2379,24 @@ function AssemblyEditorBody({
                         <Input
                           key={`${assembly.unitKind}-${assembly.unitPrice}`}
                           id="assembly-unit-price"
-                          type="number"
-                          min={0}
-                          step="0.01"
+                          // O campo de valor padrão: os algarismos entram
+                          // pelos centavos, sem digitar vírgula (30/12/2026)
+                          inputMode="numeric"
                           startAdornment={<span className="text-sm">R$</span>}
                           placeholder="0,00"
                           defaultValue={
                             assembly.unitPrice === null
                               ? ''
-                              : assembly.unitPrice / 100
+                              : formatCents(assembly.unitPrice)
                           }
+                          onChange={(event) => {
+                            event.target.value = typeBrl(event.target.value)
+                          }}
                           onBlur={(event) => {
                             const value =
                               event.target.value === ''
                                 ? null
-                                : Math.round(Number(event.target.value) * 100)
+                                : parseCents(event.target.value)
                             // Só passar pelo campo não informa preço: o que
                             // acompanha a composição continuaria tabelado
                             if (value === assembly.unitPrice) return
