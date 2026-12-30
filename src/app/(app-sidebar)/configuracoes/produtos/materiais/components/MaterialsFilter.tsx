@@ -67,10 +67,16 @@ export function MaterialsFilter({ searchParams }: SearchParamsType) {
         className={FILTER_FLEX.md}
         options={[
           { value: 'all', label: 'Todos' },
-          ...(sectors || []).map((sector) => ({
-            value: sector.id,
-            label: sector.name,
-          })),
+          // Só os setores ativos, e o que já está no filtro (30/12/2026)
+          ...(sectors || [])
+            .filter(
+              (sector) =>
+                sector.isActive || sector.id === searchParams?.sectorId,
+            )
+            .map((sector) => ({
+              value: sector.id,
+              label: sector.name,
+            })),
         ]}
         value={searchParams?.sectorId || 'all'}
         onChange={(value) => set('sectorId', String(value))}

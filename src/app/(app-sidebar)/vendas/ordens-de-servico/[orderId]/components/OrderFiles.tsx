@@ -14,7 +14,6 @@ import { useSession } from 'next-auth/react'
 // UI
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { Separator } from '@/components/ui/separator'
 import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 
@@ -57,7 +56,6 @@ export function OrderFiles({
   const [files, setFiles] = useState<OrderFile[]>([])
   const [storage, setStorage] = useState<ProductionStorage | null>(null)
   const [loaded, setLoaded] = useState(false)
-  const [chosen, setChosen] = useState<File[]>([])
   const [sending, setSending] = useState<string | null>(null)
   const [inputKey, setInputKey] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -75,7 +73,9 @@ export function OrderFiles({
     if (token) load()
   }, [token, load])
 
-  const send = async () => {
+  // Escolheu, já envia (Maicol, 29/12/2026): antes eram dois botões, escolher
+  // e depois acrescentar, e uma linha de texto entre eles
+  const send = async (chosen: File[]) => {
     for (let index = 0; index < chosen.length; index++) {
       const file = chosen[index]
       setSending(`${index + 1} de ${chosen.length}`)
@@ -86,7 +86,6 @@ export function OrderFiles({
       }
     }
     setSending(null)
-    setChosen([])
     setInputKey((value) => value + 1)
     await load()
   }
@@ -100,83 +99,74 @@ export function OrderFiles({
 
   return (
     <Card className="w-full">
+      {/* Tudo no cabeçalho, como nos outros cartões da venda (Maicol,
+          29/12/2026): o botão de acrescentar à direita e, sem arquivo, o
+          cartão fica só com a linha do título */}
       <CardHeader>
-        <div className="flex items-center gap-3">
-          <FeaturedIcon tone="neutral" Icon={IconFiles} />
-          <CardTitle>Arquivos da O.S.</CardTitle>
-          <InfoHint title="Arquivos da O.S.">
-            <p>
-              Para guardar os arquivos do trabalho: imagens, o PDF da impressão,
-              o projeto. Vê quem vê esta O.S.
-            </p>
-            <p>
-              Os arquivos de cada etapa ficam no gerenciador, para quem tem
-              acesso a ele.
-            </p>
-          </InfoHint>
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="flex items-center gap-3">
+            <FeaturedIcon tone="neutral" Icon={IconFiles} />
+            <CardTitle>Arquivos da O.S.</CardTitle>
+            <InfoHint title="Arquivos da O.S.">
+              <p>
+                Para guardar os arquivos do trabalho: imagens, o PDF da
+                impressão, o projeto. Vê quem vê esta O.S.
+              </p>
+              <p>
+                Os arquivos de cada etapa ficam no gerenciador, para quem tem
+                acesso a ele.
+              </p>
+            </InfoHint>
+            {loaded && !files.length && (
+              <span className="text-sm text-gray">Nenhum arquivo</span>
+            )}
+          </div>
+          {!canceled && (
+            <PermissionGate permissions={['sale:order:edit']}>
+              <div className="flex flex-wrap items-center gap-3">
+                {/* O espaço usado, curto, para caber na linha do título; o
+                    limite por arquivo fica na legenda do botão */}
+                {storage && (
+                  <span className="text-xs text-gray">
+                    {formatBytes(storage.usedBytes)}
+                    {storage.quotaBytes
+                      ? ` de ${formatBytes(storage.quotaBytes)}`
+                      : ''}{' '}
+                    usados
+                  </span>
+                )}
+                <input
+                  key={inputKey}
+                  ref={inputRef}
+                  type="file"
+                  multiple
+                  aria-label="Escolher arquivos"
+                  className="sr-only"
+                  onChange={(event) =>
+                    send(Array.from(event.target.files || []))
+                  }
+                />
+                <Button
+                  type="button"
+                  variant="neutralOutline"
+                  LeftIcon={IconPaperclip}
+                  disabled={!!sending}
+                  title={
+                    storage
+                      ? `Até ${formatBytes(storage.maxFileBytes)} por arquivo`
+                      : undefined
+                  }
+                  onClick={() => inputRef.current?.click()}
+                >
+                  {sending ? `Enviando ${sending}` : 'Acrescentar arquivos'}
+                </Button>
+              </div>
+            </PermissionGate>
+          )}
         </div>
       </CardHeader>
-      {/* O respiro dos outros cartões da venda (Entrega, Condições de
-          pagamento): 24 px dos lados. O campo de arquivo do navegador saía
-          sem margem e no idioma do navegador (07/12/2026) */}
-      <Separator className="mb-4" />
-      <CardContent className="space-y-4 px-6 pb-5">
-        {!canceled && (
-          <PermissionGate permissions={['sale:order:edit']}>
-            <div className="flex flex-wrap items-center gap-3">
-              <input
-                key={inputKey}
-                ref={inputRef}
-                type="file"
-                multiple
-                aria-label="Escolher arquivos"
-                className="sr-only"
-                onChange={(event) =>
-                  setChosen(Array.from(event.target.files || []))
-                }
-              />
-              <Button
-                type="button"
-                variant="neutralOutline"
-                disabled={!!sending}
-                onClick={() => inputRef.current?.click()}
-              >
-                Escolher arquivos
-              </Button>
-              <span className="min-w-0 max-w-sm truncate text-sm text-gray">
-                {chosen.length === 0
-                  ? 'Nenhum arquivo escolhido'
-                  : chosen.length === 1
-                    ? chosen[0].name
-                    : `${chosen.length} arquivos escolhidos`}
-              </span>
-              <Button
-                type="button"
-                LeftIcon={IconPaperclip}
-                disabled={!chosen.length || !!sending}
-                onClick={send}
-              >
-                {sending ? `Enviando ${sending}` : 'Acrescentar'}
-              </Button>
-              {storage && (
-                <span className="text-xs text-gray">
-                  Até {formatBytes(storage.maxFileBytes)} por arquivo ·{' '}
-                  {formatBytes(storage.usedBytes)}
-                  {storage.quotaBytes
-                    ? ` de ${formatBytes(storage.quotaBytes)}`
-                    : ''}{' '}
-                  usados
-                </span>
-              )}
-            </div>
-          </PermissionGate>
-        )}
-
-        {loaded && !files.length && (
-          <p className="text-sm text-gray">Nenhum arquivo nesta O.S.</p>
-        )}
-
-        {!!files.length && (
+      {!!files.length && (
+        <CardContent className="px-4 pb-3">
           <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200">
             {files.map((file) => (
               <li
@@ -220,8 +210,8 @@ export function OrderFiles({
               </li>
             ))}
           </ul>
-        )}
-      </CardContent>
+        </CardContent>
+      )}
     </Card>
   )
 }

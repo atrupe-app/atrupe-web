@@ -66,7 +66,10 @@ import {
   parseFormulaChoice,
   resourceKindOptions,
   dimensionRuleOptions,
+  NEW_FIELD,
+  otherFormulaOptions,
 } from '@/consts/processes'
+import { NewFieldPrompt, type NewFieldValues } from './NewFieldPrompt'
 
 // Icons
 import {
@@ -592,6 +595,7 @@ export function NewLineDialog({
   lineRefs = [],
   testVars = {},
   onCreateFormula,
+  onCreateField,
   initialKind = 'LABOR',
   allowPrint = true,
   paperFirst = false,
@@ -616,6 +620,9 @@ export function NewLineDialog({
   lineRefs?: string[]
   testVars?: { [name: string]: number }
   onCreateFormula?: (values: FormulaValues) => Promise<string | null>
+  // "Outro cálculo" (30/12/2026): cria o campo do orçamento a partir do tipo
+  // de cálculo escolhido, sem passar antes por "Campos do orçamento"
+  onCreateField?: (values: NewFieldValues) => Promise<boolean>
   // O botão que abriu o diálogo já diz o tipo: Máquina, Material, Mão de
   // obra ou Terceirizado, como no item pronto do legado
   initialKind?: ResourceKind
@@ -626,6 +633,8 @@ export function NewLineDialog({
   const [unitFilter, setUnitFilter] = useState('')
   const [typeFilter, setTypeFilter] = useState('')
   const [formulaOpen, setFormulaOpen] = useState(false)
+  // O cálculo escolhido em "Outro cálculo", à espera do campo novo
+  const [fieldFor, setFieldFor] = useState<FormulaKey | null>(null)
   const [values, setValues] = useState<NewLineValues>(emptyLine(initialKind))
   // O recurso que falta é cadastrado daqui, sem sair da composição
   // (20/11/2026): o material abre o cadastro por cima; máquina e mão de obra
@@ -1052,6 +1061,7 @@ export function NewLineDialog({
                         ? { ...option, label: 'Prints da folha' }
                         : option,
                     ),
+                  ...(onCreateField ? otherFormulaOptions() : []),
                   ...(onCreateFormula
                     ? [
                         {
@@ -1074,6 +1084,10 @@ export function NewLineDialog({
                   }
                   const { formula, fieldName, formulaId } =
                     parseFormulaChoice(value)
+                  if (fieldName === NEW_FIELD) {
+                    setFieldFor(formula)
+                    return
+                  }
                   setValues((current) => ({
                     ...current,
                     formula,
@@ -1086,10 +1100,28 @@ export function NewLineDialog({
                 {values.formula === 'CUSTOM'
                   ? `Consumo × (${formulas.find((item) => item.id === values.formulaId)?.expression || '…'})`
                   : formulaHelp(values.formula, values.fieldName || undefined)}
-                {!fields.length &&
+                {!onCreateField &&
+                  !fields.length &&
                   values.formula !== 'CUSTOM' &&
                   ' Para calcular por um valor que o vendedor informa (nº de letras, distância entre ilhoses…), crie o campo em "Campos do orçamento" e ele passa a aparecer aqui.'}
               </p>
+              {onCreateField && (
+                <NewFieldPrompt
+                  open={fieldFor !== null}
+                  takenNames={fields.map((field) => field.name)}
+                  onOpenChange={(next) => !next && setFieldFor(null)}
+                  onSave={async (field) => {
+                    if (!fieldFor || !(await onCreateField(field))) return false
+                    setValues((current) => ({
+                      ...current,
+                      formula: fieldFor,
+                      fieldName: field.name,
+                      formulaId: undefined,
+                    }))
+                    return true
+                  }}
+                />
+              )}
               {onCreateFormula && (
                 <FormulaDialog
                   open={formulaOpen}
@@ -1328,6 +1360,7 @@ export function LineDialog({
   lineRefs = [],
   testVars = {},
   onCreateFormula,
+  onCreateField,
   variationName,
   ownStage,
   onOpenChange,
@@ -1339,6 +1372,7 @@ export function LineDialog({
   lineRefs?: string[]
   testVars?: { [name: string]: number }
   onCreateFormula?: (values: FormulaValues) => Promise<string | null>
+  onCreateField?: (values: NewFieldValues) => Promise<boolean>
   // Na variação só o consumo muda: o 4x4 passa a folha duas vezes (PV-7)
   variationName?: string
   // A etapa foi montada no produto: não há processo por trás
@@ -1355,6 +1389,8 @@ export function LineDialog({
     optionalDefault: true,
   })
   const [formulaOpen, setFormulaOpen] = useState(false)
+  // O cálculo escolhido em "Outro cálculo", à espera do campo novo
+  const [fieldFor, setFieldFor] = useState<FormulaKey | null>(null)
 
   useEffect(() => {
     if (line) {
@@ -1417,6 +1453,7 @@ export function LineDialog({
               label="Tipo de cálculo"
               options={[
                 ...formulaOptionsFor(fields, formulas),
+                ...(onCreateField ? otherFormulaOptions() : []),
                 ...(onCreateFormula
                   ? [{ value: NEW_FORMULA, label: 'Nova fórmula…', group: '' }]
                   : []),
@@ -1433,6 +1470,10 @@ export function LineDialog({
                 }
                 const { formula, fieldName, formulaId } =
                   parseFormulaChoice(value)
+                if (fieldName === NEW_FIELD) {
+                  setFieldFor(formula)
+                  return
+                }
                 setValues((current) => ({
                   ...current,
                   formula,
@@ -1447,10 +1488,28 @@ export function LineDialog({
               {values.formula === 'CUSTOM'
                 ? `Consumo × (${formulas.find((item) => item.id === values.formulaId)?.expression || '…'})`
                 : formulaHelp(values.formula, values.fieldName || undefined)}
-              {!fields.length &&
+              {!onCreateField &&
+                !fields.length &&
                 values.formula !== 'CUSTOM' &&
                 ' Para calcular por um valor que o vendedor informa, crie o campo em "Campos do orçamento" e ele passa a aparecer aqui.'}
             </p>
+          )}
+          {!variationName && onCreateField && (
+            <NewFieldPrompt
+              open={fieldFor !== null}
+              takenNames={fields.map((field) => field.name)}
+              onOpenChange={(next) => !next && setFieldFor(null)}
+              onSave={async (field) => {
+                if (!fieldFor || !(await onCreateField(field))) return false
+                setValues((current) => ({
+                  ...current,
+                  formula: fieldFor,
+                  fieldName: field.name,
+                  formulaId: undefined,
+                }))
+                return true
+              }}
+            />
           )}
           {!variationName && onCreateFormula && (
             <FormulaDialog

@@ -153,6 +153,7 @@ export function SelectBasic({
   emptyMessage = 'Vazio',
   value,
   onChange,
+  disabled,
 }: SelectBasicProps) {
   return (
     <div className={cn('flex flex-col', className)}>
@@ -174,7 +175,7 @@ export function SelectBasic({
           {label}
         </Label>
       )}
-      <Select value={value} onValueChange={onChange}>
+      <Select value={value} onValueChange={onChange} disabled={disabled}>
         <SelectTrigger id={name}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>

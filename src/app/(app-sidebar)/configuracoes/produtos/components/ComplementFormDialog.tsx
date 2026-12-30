@@ -25,6 +25,8 @@ import { InfoHint } from '@/components/common/InfoHint'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 
+import { typeBrl } from '@/components/common/BrlInput'
+
 // Actions / Hooks
 import type { Complement } from '@/actions/product-complements'
 import { useSector } from '@/hooks/queries/useSector'
@@ -195,12 +197,12 @@ export function ComplementFormDialog({
                 </Label>
                 <Input
                   id="complement-price"
-                  inputMode="decimal"
+                  inputMode="numeric"
                   placeholder="0,00"
                   startAdornment={<span className="text-sm">R$</span>}
                   value={form.price}
                   onChange={(event) =>
-                    setForm({ ...form, price: event.target.value })
+                    setForm({ ...form, price: typeBrl(event.target.value) })
                   }
                 />
               </div>

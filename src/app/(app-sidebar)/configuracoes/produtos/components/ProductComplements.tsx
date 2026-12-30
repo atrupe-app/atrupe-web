@@ -83,9 +83,17 @@ interface Props {
   // O grupo e o setor do produto: o complemento novo nasce neles
   categoryId: string
   sectorId: string
+  // O produto é de gráfica (impresso em folha): só nele o preço por tamanho
+  // da folha tem uso
+  printProduct?: boolean
 }
 
-export function ProductComplements({ productId, categoryId, sectorId }: Props) {
+export function ProductComplements({
+  productId,
+  categoryId,
+  sectorId,
+  printProduct = false,
+}: Props) {
   const queryClient = useQueryClient()
   const { data: linked = [] } = useQuery({
     queryKey: ['product-complements', productId],
@@ -263,14 +271,15 @@ export function ProductComplements({ productId, categoryId, sectorId }: Props) {
                       tooltip={`Preço por quantidade de ${complement.name}`}
                       onClick={() => setTableOf(complement)}
                     />
-                    {hasPapers && (
-                      <ActionButton
-                        Icon={IconDimensions}
-                        variant="ghost"
-                        tooltip={`Preço por tamanho da folha de ${complement.name}`}
-                        onClick={() => setFormatOf(complement)}
-                      />
-                    )}
+                    {hasPapers &&
+                      (printProduct || complement.hasFormatPrices) && (
+                        <ActionButton
+                          Icon={IconDimensions}
+                          variant="ghost"
+                          tooltip={`Preço por tamanho da folha de ${complement.name}`}
+                          onClick={() => setFormatOf(complement)}
+                        />
+                      )}
                     <ActionButton
                       Icon={IconPencil}
                       variant="ghost"

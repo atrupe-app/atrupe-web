@@ -539,10 +539,12 @@ function NewTripDialog({
                 name="trip-free-sector"
                 label=""
                 placeholder="Setor que pediu"
-                options={(sectors || []).map((item) => ({
-                  value: item.id,
-                  label: item.name,
-                }))}
+                options={(sectors || [])
+                  .filter((item) => item.isActive)
+                  .map((item) => ({
+                    value: item.id,
+                    label: item.name,
+                  }))}
                 value={freeSector || undefined}
                 onChange={(value) => setFreeSector(String(value))}
               />
@@ -1064,10 +1066,12 @@ function RequestDialog({
             name="request-sector"
             label="Setor"
             placeholder="Escolher"
-            options={(sectors || []).map((item) => ({
-              value: item.id,
-              label: item.name,
-            }))}
+            options={(sectors || [])
+              .filter((item) => item.isActive)
+              .map((item) => ({
+                value: item.id,
+                label: item.name,
+              }))}
             value={sectorId || undefined}
             onChange={(value) => setSectorId(String(value))}
           />

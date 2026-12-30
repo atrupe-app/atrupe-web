@@ -136,6 +136,7 @@ import {
   removeLineOption,
   addPartBlock,
   getPartCandidates,
+  addProductField,
   addProductFormula,
   getProductVariants,
   createProductVariant,
@@ -1150,6 +1151,22 @@ function AssemblyEditorBody({
     return res.data
   }
 
+  // "Outro cálculo": o campo do orçamento nasce do tipo de cálculo
+  const createField = async (values: {
+    name: string
+    defaultValue: number
+    allowsFraction: boolean
+  }) => {
+    const res = await addProductField({ productId, ...values })
+    if (!res.success) {
+      toast.error(res.message)
+      return false
+    }
+    toast.success('Campo acrescentado')
+    await refresh()
+    return true
+  }
+
   const stageDetail = (item: ComputedBlock) => {
     // Os campos do orçamento que as linhas desta etapa leem (IP-4)
     const blockFields = Array.from(
@@ -1906,14 +1923,14 @@ function AssemblyEditorBody({
                   })}
                   {item.lines.length === 0 && (
                     <TableRow>
-                      <TableCell
-                        colSpan={7}
-                        className="py-6 text-center text-sm text-gray"
-                      >
-                        Esta etapa ainda não tem recursos. Acrescente abaixo a
-                        máquina, o material e a mão de obra que o setor de{' '}
-                        {item.sector.toLowerCase()} usa nela, cada um com o seu
-                        tipo de cálculo. O custo da etapa é a soma deles.
+                      <TableCell colSpan={7} className="py-6 text-sm text-gray">
+                        {/* A tabela é mais larga que o cartão: o aviso fica
+                            preso à esquerda, numa largura que cabe na tela,
+                            para não sair cortado (30/12/2026) */}
+                        <p className="sticky left-4 max-w-[560px] whitespace-normal">
+                          Esta etapa ainda não tem recursos. Acrescente abaixo a
+                          máquina, o material e a mão de obra que ela usa.
+                        </p>
                       </TableCell>
                     </TableRow>
                   )}
@@ -3245,6 +3262,7 @@ function AssemblyEditorBody({
         lineRefs={Object.keys(dialogRefs)}
         testVars={{ ...testVars, ...dialogRefs }}
         onCreateFormula={createFormula}
+        onCreateField={createField}
         onOpenChange={() => setDialog(null)}
         onSave={(values) => {
           if (dialog?.kind !== 'newLine') return
@@ -3325,6 +3343,7 @@ function AssemblyEditorBody({
         lineRefs={Object.keys(dialogRefs)}
         testVars={{ ...testVars, ...dialogRefs }}
         onCreateFormula={createFormula}
+        onCreateField={createField}
         onOpenChange={() => setDialog(null)}
         variationName={variation?.name}
         ownStage={dialog?.kind === 'line' && dialog.block.processId === null}

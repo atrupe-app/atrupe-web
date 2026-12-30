@@ -225,7 +225,14 @@ export type QuotationPaymentConditionsType = {
 }
 
 // TODO : separar entre listagem e detalhes
+export type ApprovalPending = {
+  at: string
+  failed: { step: string; message: string }[]
+}
+
 export type QuotationType = {
+  // A aprovação que ficou pela metade: o que faltou criar e o motivo
+  approvalPending?: ApprovalPending | null
   id: string
   /** Empresa dona do documento; `company` abaixo é a subempresa fiscal. */
   companyId: string

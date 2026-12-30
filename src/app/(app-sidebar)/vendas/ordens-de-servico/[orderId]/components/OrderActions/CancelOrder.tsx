@@ -185,6 +185,7 @@ export function CancelOrder({ data }: Props) {
       <CustomButton
         icon={IconX}
         title="Cancelar venda"
+        shortTitle="Cancelar"
         iconTone="error"
         onClick={handleCancel}
       />
@@ -195,7 +196,12 @@ export function CancelOrder({ data }: Props) {
     <>
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogTrigger asChild>
-          <CustomButton icon={IconX} title="Cancelar venda" iconTone="error" />
+          <CustomButton
+            icon={IconX}
+            title="Cancelar venda"
+            shortTitle="Cancelar"
+            iconTone="error"
+          />
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>

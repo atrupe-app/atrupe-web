@@ -12685,7 +12685,7 @@
   },
   "c9c7e06eff": {
     "es": "Quién accede",
-    "en": "Who can access"
+    "en": "Who has access"
   },
   "c9e5c918ef": {
     "es": "No se encontró ningún activo.",
@@ -20841,7 +20841,7 @@
   },
   "a4b61225fe": {
     "es": "Sector: {name}",
-    "en": "Sector: {name}"
+    "en": "Department: {name}"
   },
   "b625d6af99": {
     "es": "; responsable: {responsibleName}",
@@ -28550,6 +28550,330 @@
   "5c8d5a3e45": {
     "es": "Cambie la cantidad de este proceso. El valor del ítem se recalcula.",
     "en": "Change the quantity of this process. The item value is recalculated."
+  },
+  "abe9b13c9b": {
+    "es": "Una variación es el mismo producto en versiones diferentes, como tamaños, colores o papeles, cada una con su precio.",
+    "en": "A variation is the same product in different versions, such as sizes, colors or papers, each with its own price."
+  },
+  "8e1f02bba6": {
+    "es": "Elija Mostrar las variaciones para ver cada versión debajo del producto.",
+    "en": "Choose Show variations to see each version under the product."
+  },
+  "0fe67f5fc8": {
+    "es": "Marca Ver para que Por cobrar y Por pagar aparezcan en el menú del administrador. Editar, crear y eliminar se habilitan junto.",
+    "en": "Check View to show Receivable and Payable in the administrator's menu. Edit, create and delete are granted along with it."
+  },
+  "d99f6b9b0e": {
+    "es": "No se encontró ningún cargo.",
+    "en": "No positions found."
+  },
+  "3c77f4c122": {
+    "es": "Desactivar junto",
+    "en": "Deactivate with it"
+  },
+  "f9e7bd3b08": {
+    "es": "Mover a {name}",
+    "en": "Move to {name}"
+  },
+  "390449c853": {
+    "es": "Elija qué ocurre con cada material y producto de este sector: desactivarlo junto o moverlo a otro sector. Lo que ya se vendió no cambia.",
+    "en": "Choose what happens to each material and product in this department: deactivate it with the department or move it to another one. What has already been sold does not change."
+  },
+  "fb933379d0": {
+    "es": "Materiales de este sector ({valor})",
+    "en": "Materials in this department ({valor})"
+  },
+  "41cdf5c181": {
+    "es": "El material desactivado sale de la composición de los productos y procesos que lo usan. El que cambia de sector sigue en ellos.",
+    "en": "A deactivated material is removed from the build-up of the products and processes that use it. One that moves to another department stays in them."
+  },
+  "b33d848b1f": {
+    "es": "Aplicar a todos",
+    "en": "Apply to all"
+  },
+  "f064394a34": {
+    "es": "Saldrá de la composición:",
+    "en": "Will be removed from the build-up:"
+  },
+  "ecea62196f": {
+    "es": "Usado en la composición:",
+    "en": "Used in the build-up:"
+  },
+  "4d273eb424": {
+    "es": "Elija el destino",
+    "en": "Choose the destination"
+  },
+  "b20d8f890c": {
+    "es": "Productos de este sector ({valor})",
+    "en": "Products in this department ({valor})"
+  },
+  "5d0976bea8": {
+    "es": "El producto desactivado sigue inactivo si el sector vuelve. El que cambia de sector entra en un grupo del sector nuevo.",
+    "en": "A deactivated product stays inactive if the department comes back. One that moves goes into a group of the new department."
+  },
+  "0347a03a2c": {
+    "es": "Grupo: {group}",
+    "en": "Group: {group}"
+  },
+  "ff54774b36": {
+    "es": "Grupo en el sector nuevo",
+    "en": "Group in the new department"
+  },
+  "4e83e12029": {
+    "es": "Elija el grupo",
+    "en": "Choose the group"
+  },
+  "9d35719ad4": {
+    "es": "Crear un grupo nuevo",
+    "en": "Create a new group"
+  },
+  "727755aff6": {
+    "es": "Nombre del grupo nuevo",
+    "en": "Name of the new group"
+  },
+  "da426efa0a": {
+    "es": "Productos de otros sectores que pasan por este ({valor})",
+    "en": "Products from other departments that go through this one ({valor})"
+  },
+  "124a6156ad": {
+    "es": "Siguen activos y solo pierden esta etapa.",
+    "en": "They stay active and only lose this stage."
+  },
+  "c2247ee6bd": {
+    "es": "Grupos de este sector ({valor})",
+    "en": "Groups in this department ({valor})"
+  },
+  "2d0064f61a": {
+    "es": "Quedan inactivos junto con el sector:",
+    "en": "They become inactive along with the department:"
+  },
+  "44f96e87be": {
+    "es": "Ítems sin destino: {pending}",
+    "en": "Items without a destination: {pending}"
+  },
+  "a7c5f9fc45": {
+    "es": "Aún no fue posible completar: {valor}",
+    "en": "Still could not complete: {valor}"
+  },
+  "d1401b8c55": {
+    "es": "Orden completada.",
+    "en": "Order completed."
+  },
+  "bd61745d8b": {
+    "es": "Esta orden aún no se completó",
+    "en": "This order has not been completed yet"
+  },
+  "3bdfc65ac1": {
+    "es": "Faltó crear:",
+    "en": "Still to create:"
+  },
+  "fe367edca2": {
+    "es": ". Motivo:",
+    "en": ". Reason:"
+  },
+  "7bfa742a05": {
+    "es": "El sistema vuelve a intentar por sí solo. Si el motivo es un registro, corríjalo y use Intentar ahora.",
+    "en": "The system retries on its own. If the reason is a record, fix it and use Try now."
+  },
+  "50e55096dc": {
+    "es": "Intentar ahora",
+    "en": "Try now"
+  },
+  "e27a8994e1": {
+    "es": "Ningún archivo",
+    "en": "No files"
+  },
+  "4c65040ec7": {
+    "es": "Añadir archivos",
+    "en": "Add files"
+  },
+  "58710b6db7": {
+    "es": "Orden de los sectores",
+    "en": "Department order"
+  },
+  "871024b943": {
+    "es": "Use las flechas al final de cada línea para poner los sectores en el orden en que el trabajo pasa por la empresa.",
+    "en": "Use the arrows at the end of each row to put the departments in the order the work goes through the company."
+  },
+  "453c988c71": {
+    "es": "Ese orden aparece en las listas de sectores, en la producción y en la cotización. En la cotización, Creación va siempre primero e Instalación al final.",
+    "en": "This order shows in department lists, in production and in the quote. In the quote, Creation always comes first and Installation last."
+  },
+  "45aa49320a": {
+    "es": "La preparación cuenta una vez por pedido.",
+    "en": "Setup counts once per order."
+  },
+  "3cb6342640": {
+    "es": "Monte aquí lo que este proceso usa para hacerse: la máquina, el material y la mano de obra. Añada cada uno e informe el consumo.",
+    "en": "Build here what this process uses to be done: the machine, the material and the labor. Add each one and enter the consumption."
+  },
+  "8d29c60871": {
+    "es": "Lo que monte vale para todos los productos que usan este proceso.",
+    "en": "What you build applies to every product that uses this process."
+  },
+  "3edb06d577": {
+    "es": "Ejemplos: la doble cara va después del adhesivo, del PVC y del ACM; después de la impresión van el refilado y la laminación.",
+    "en": "Examples: double-sided comes after vinyl, PVC and ACM; after printing come trimming and lamination."
+  },
+  "615f8819e4": {
+    "es": "Registre un grupo de productos antes de poner precio al proceso. Está en Registros › Productos, en el botón Grupos de productos.",
+    "en": "Create a product group before pricing the process. It is in Records › Products, under the Product groups button."
+  },
+  "b4a1d6ca90": {
+    "es": "Campo de la cotización",
+    "en": "Quote field"
+  },
+  "462ac1c2f6": {
+    "es": "El valor que el vendedor indica en la venta y que este cálculo usa.",
+    "en": "The value the salesperson enters in the sale and that this calculation uses."
+  },
+  "7a6dd3377d": {
+    "es": "Nombre del campo",
+    "en": "Field name"
+  },
+  "9dc40f076e": {
+    "es": "Ya existe un campo con ese nombre. Elíjalo en la lista de tipos de cálculo.",
+    "en": "A field with that name already exists. Pick it from the list of calculation types."
+  },
+  "e2c5a032da": {
+    "es": "Crear campo",
+    "en": "Create field"
+  },
+  "0e71c52680": {
+    "es": "Los valores que el vendedor indica en la venta y que los cálculos de este proceso usan.",
+    "en": "The values the salesperson enters in the sale and that this process's calculations use."
+  },
+  "0b6b3a0145": {
+    "es": "El proceso",
+    "en": "The process"
+  },
+  "ffc517ba82": {
+    "es": "Tarea en la producción",
+    "en": "Production task"
+  },
+  "d0ba0d3ba1": {
+    "es": "Elija el tipo de tarea en que este proceso se convierte en la producción. Es el que lleva el trabajo al gestor correcto.",
+    "en": "Choose the type of task this process becomes in production. It is what takes the work to the right board."
+  },
+  "cc4976fe09": {
+    "es": "Elija Una unidad cuando el proceso entra una vez en cada pieza.",
+    "en": "Choose One unit when the process goes once into each piece."
+  },
+  "f554c6300f": {
+    "es": "Elija El vendedor indica cuando la cantidad se escribe en la venta.",
+    "en": "Choose The salesperson enters when the quantity is typed in the sale."
+  },
+  "70b2df158b": {
+    "es": "En relación con el ítem",
+    "en": "In relation to the item"
+  },
+  "061d421dd4": {
+    "es": "Elija En cada pieza cuando el proceso se repite en cada pieza del ítem, como un acabado.",
+    "en": "Choose On each piece when the process repeats on every piece of the item, like a finish."
+  },
+  "8a860e82c4": {
+    "es": "Elija Una sola vez cuando se hace una vez en el pedido, como la creación del arte.",
+    "en": "Choose Only once when it is done once in the order, like creating the artwork."
+  },
+  "3ec78e7bfe": {
+    "es": "En cada pieza",
+    "en": "On each piece"
+  },
+  "bd12d7f037": {
+    "es": "Una sola vez",
+    "en": "Only once"
+  },
+  "cc924af429": {
+    "es": "Elija de dónde viene la medida de este proceso en la venta: sin medida, escrita por el vendedor o fija.",
+    "en": "Choose where this process's size comes from in the sale: no size, typed by the salesperson or fixed."
+  },
+  "b88faa91e7": {
+    "es": "Lo que el proceso usa",
+    "en": "What the process uses"
+  },
+  "964d0d3abc": {
+    "es": "Valores en {measureText}",
+    "en": "Values for {measureText}"
+  },
+  "1e4c526fc6": {
+    "es": "Precio guardado",
+    "en": "Price saved"
+  },
+  "c241676483": {
+    "es": "Precio por {unitKind}",
+    "en": "Price per {unitKind}"
+  },
+  "82731b029f": {
+    "es": "Indique el precio de este proceso.",
+    "en": "Enter the price of this process."
+  },
+  "7ca03d72bd": {
+    "es": "Elija Precio de tabla para vender por el precio y por las tablas de este proceso.",
+    "en": "Choose Listed price to sell by this process's price and tables."
+  },
+  "1d3d400ffb": {
+    "es": "Elija Por la composición para que el precio salga de lo que el proceso usa. Antes, arme la composición justo abajo.",
+    "en": "Choose By the build-up so the price comes from what the process uses. First, set up the build-up just below."
+  },
+  "9cc6da3e37": {
+    "es": "Precio de tabla",
+    "en": "Listed price"
+  },
+  "f898b02ed9": {
+    "es": "Por la composición",
+    "en": "By the build-up"
+  },
+  "d493b625da": {
+    "es": "Tablas",
+    "en": "Tables"
+  },
+  "2cbf13fc54": {
+    "es": "Por cantidad · en uso",
+    "en": "By quantity · in use"
+  },
+  "3196fdd5f8": {
+    "es": "Por tamaño de la hoja · en uso",
+    "en": "By sheet size · in use"
+  },
+  "88616319b6": {
+    "es": "Por tamaño de la hoja",
+    "en": "By sheet size"
+  },
+  "fdce67344f": {
+    "es": "Valor por rango · {fieldName}",
+    "en": "Value by tier · {fieldName}"
+  },
+  "08910d5164": {
+    "es": "El proceso fue creado, pero el precio no se guardó: {valor}",
+    "en": "The process was created, but the price was not saved: {valor}"
+  },
+  "48d9d03c4b": {
+    "es": "Después de guardar, arme los recursos en la pestaña Composición y las etapas de antes y después en la pestaña Etapas.",
+    "en": "After saving, set up the resources in the Build-up tab and the steps before and after in the Steps tab."
+  },
+  "9fc5b4f044": {
+    "es": "Este proceso aún no tiene recursos. Agregue arriba la máquina, el material y la mano de obra que usa.",
+    "en": "This process has no resources yet. Add above the machine, the material and the labor it uses."
+  },
+  "4648bd8fef": {
+    "es": "Esta etapa aún no tiene recursos. Agregue abajo la máquina, el material y la mano de obra que usa.",
+    "en": "This step has no resources yet. Add below the machine, the material and the labor it uses."
+  },
+  "452c8adce9": {
+    "es": "Proceso sin composición",
+    "en": "Process without build-up"
+  },
+  "28bcc9ce8a": {
+    "es": "Composición con línea sin ítem",
+    "en": "Build-up with a line without an item"
+  },
+  "619dd8213e": {
+    "es": "Este proceso aún no tiene composición. Haga clic en las capas, al final de la línea, y agregue la máquina, el material y la mano de obra que usa.",
+    "en": "This process has no build-up yet. Click the layers icon at the end of the row and add the machine, the material and the labor it uses."
+  },
+  "045eba365e": {
+    "es": "Hay una línea de la composición sin el ítem elegido. Haga clic en las capas, al final de la línea, y elija el ítem de cada recurso.",
+    "en": "There is a build-up line without the item chosen. Click the layers icon at the end of the row and choose the item for each resource."
   },
   "6354dfe12b": {
     "es": "Pegue el pedido del cliente tal como llegó, grabe un audio o adjunte el audio o la foto del pedido. La IA arma el borrador con los productos de su catálogo; usted revisa y aplica. Nada se guarda antes de eso.",

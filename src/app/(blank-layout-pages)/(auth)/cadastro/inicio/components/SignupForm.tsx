@@ -169,10 +169,14 @@ export function SignupForm({
         origem="cadastro"
         provedores={provedores}
         redirectTo={redirectTo}
+        ladoALado
       />
+      {/* O cartão mais baixo (Maicol, 30/12/2026): menos espaço entre os
+          campos, Nome fantasia e Celular na mesma linha e o rodapé junto,
+          para o cadastro caber na janela sem rolar */}
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col gap-6"
+        className="flex flex-col gap-3.5"
         noValidate
       >
         <FormInput
@@ -209,28 +213,30 @@ export function SignupForm({
           ) : null}
         </div>
 
-        <FormInput
-          name="company"
-          label="Nome fantasia *"
-          placeholder="Digite aqui"
-          width="w-full"
-          className={AUTH_FIELD}
-        />
+        <div className="grid grid-cols-1 items-start gap-3.5 min-[420px]:grid-cols-2 min-[420px]:gap-3">
+          <FormInput
+            name="company"
+            label="Nome fantasia *"
+            placeholder="Digite aqui"
+            width="w-full"
+            className={AUTH_FIELD}
+          />
 
-        <FormInput
-          name="mobile"
-          label="Celular *"
-          inputMode="tel"
-          placeholder="Digite aqui"
-          additionalOnChange={(value) => {
-            setValue('mobile', MaskPhoneNumber(value) || '')
-          }}
-          width="w-full"
-          className={AUTH_FIELD}
-          maxLength={15}
-        />
+          <FormInput
+            name="mobile"
+            label="Celular *"
+            inputMode="tel"
+            placeholder="Digite aqui"
+            additionalOnChange={(value) => {
+              setValue('mobile', MaskPhoneNumber(value) || '')
+            }}
+            width="w-full"
+            className={AUTH_FIELD}
+            maxLength={15}
+          />
+        </div>
 
-        <p className="text-xs text-gray-500 -mt-2">
+        <p className="-mt-1.5 text-xs text-gray-500">
           Campos com * são obrigatórios.
         </p>
 
@@ -271,7 +277,7 @@ export function SignupForm({
         />
 
         {entersBeta && (
-          <p className="-mt-2 rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-gray-700">
+          <p className="-mt-1 rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 text-xs leading-[1.45] text-gray-700">
             Sua conta começa no beta do Atrupe, onde os novos recursos e
             melhorias chegam antes da publicação para todos. Os Termos de Uso do
             teste explicam como ele funciona.
@@ -296,14 +302,14 @@ export function SignupForm({
           Avançar
         </Button>
 
-        <div className="text-center text-sm font-medium text-gray-700 mb-2">
+        <div className="text-center text-sm font-medium text-gray-700">
           Já possui uma conta?{' '}
           <Link href="/login" className="text-brand hover:underline">
             Entre agora!
           </Link>
         </div>
 
-        <div className="text-sm text-gray-700 text-center">
+        <div className="-mt-1.5 text-balance text-center text-xs text-gray-600">
           {/* A política é a do site (Maicol, 29/11/2026). Os Termos de Uso
               do teste são aceitos na caixa acima (09/12/2026); o contrato,
               na contratação */}

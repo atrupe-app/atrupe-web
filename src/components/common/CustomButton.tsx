@@ -16,6 +16,9 @@ interface Props extends ButtonProps {
   icon?: IconComponentType
   caption?: string
   title: string
+  // O nome curto que aparece no botão; o `title` inteiro fica na legenda e
+  // para o leitor de tela ("Contrato" × "Contrato de locação")
+  shortTitle?: string
   iconTone?: FeaturedIconTone
   isLoading?: boolean
 }
@@ -26,6 +29,7 @@ export const CustomButton = forwardRef<HTMLButtonElement, Props>(
       icon,
       caption,
       title,
+      shortTitle,
       iconTone = 'neutral',
       className,
       isLoading,
@@ -54,7 +58,7 @@ export const CustomButton = forwardRef<HTMLButtonElement, Props>(
           <FeaturedIcon tone={iconTone} Icon={icon} isLoading={isLoading} />
         )}
         <div className="text-start" data-slot="custom-button-label">
-          <p className="type-body-strong">{title}</p>
+          <p className="type-body-strong">{shortTitle ?? title}</p>
           {caption ? <p className="type-caption">{caption}</p> : null}
         </div>
       </Button>

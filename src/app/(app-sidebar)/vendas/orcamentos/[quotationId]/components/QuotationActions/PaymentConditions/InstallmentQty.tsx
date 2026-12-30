@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react'
 
 import { splitCents } from '@/lib/paymentFee'
 import { loadCondition, withFees } from './fees'
+import { dueIntervalDays } from './utils'
 
 export function InstallmentQty() {
   const form = useFormContext<QuotationPaymentConditionsType>()
@@ -33,12 +34,10 @@ export function InstallmentQty() {
     const valueToDistribute =
       totalValue - (hasDownPayment === 'true' ? downPaymentValue : 0)
 
-    // O prazo vem da própria condição: o `dayInterval` do formulário só existe
-    // depois que a escolha da forma de pagamento termina de carregar, e esta
-    // conta (que roda junto, ao escolher a forma) caía nos 30 dias padrão e
-    // sobrescrevia o vencimento certo (PIX à vista ia para +30 dias).
+    // O intervalo sai da condição: na primeira escolha da forma de pagamento o
+    // formulário ainda não o tem, e a parcela à vista (Pix) ganhava 30 dias
     const condition = await loadCondition(paymentConditionId)
-    const interval = condition ? (condition.dayInterval ?? 30) : dayInterval
+    const interval = condition ? dueIntervalDays(condition) : dayInterval
 
     const draft = splitCents(valueToDistribute, qty).map((amount, i) => ({
       id: installments?.[i]?.id,
