@@ -37,6 +37,8 @@ export type Complement = {
   // Valor fechado por faixa (PRO): o campo que a venda preenche, o limite
   // dele e onde a tabela começa; nulo, o complemento não tem a tabela
   closedField?: { name: string; limit: number | null; from: number } | null
+  // O preço sai da composição do processo (PRO): o tabelado não é o cobrado
+  byComposition?: boolean
   // Em quantos produtos este complemento é oferecido
   usedIn: number
 }

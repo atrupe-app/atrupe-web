@@ -110,7 +110,7 @@ const afterBaseCards: { value: AfterBase; Icon: typeof IconLink }[] = [
 function UsedInLine({
   usedIn,
 }: {
-  usedIn: { productId: string; name: string }[]
+  usedIn: { productId: string; name: string; offered?: boolean }[]
 }) {
   if (!usedIn.length)
     return (
@@ -137,12 +137,21 @@ function UsedInLine({
         <ul className="max-h-[240px] space-y-1 overflow-y-auto">
           {usedIn.map((item) => (
             <li key={item.productId}>
-              <Link
-                href={`/configuracoes/produtos/${item.productId}/composicao`}
-                className="block rounded-md px-2 py-1.5 text-sm text-gray-800 hover:bg-gray-50"
-              >
-                {item.name}
-              </Link>
+              {/* O produto que só oferece o processo no pedido não tem a
+                  etapa dele: sem atalho para a composição */}
+              {item.offered ? (
+                <span className="block px-2 py-1.5 text-sm text-gray-800">
+                  {item.name}
+                  <span className="text-gray"> · oferecido no pedido</span>
+                </span>
+              ) : (
+                <Link
+                  href={`/configuracoes/produtos/${item.productId}/composicao`}
+                  className="block rounded-md px-2 py-1.5 text-sm text-gray-800 hover:bg-gray-50"
+                >
+                  {item.name}
+                </Link>
+              )}
             </li>
           ))}
         </ul>

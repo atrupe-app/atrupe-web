@@ -50,10 +50,14 @@ export const UNITS: { value: string; label: string; short: string }[] = [
 export const unitShort = (unitKind: string) =>
   UNITS.find((unit) => unit.value === unitKind)?.short ?? 'un'
 
+// O processo que cobra pela composição não mostra o preço tabelado: ele não
+// é o que será cobrado (30/12/2026)
 export const priceText = (complement: Complement) =>
-  complement.unitPrice === null
-    ? 'Sem preço'
-    : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitShort(complement.unitKind)}`
+  complement.byComposition
+    ? 'Pela composição'
+    : complement.unitPrice === null
+      ? 'Sem preço'
+      : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitShort(complement.unitKind)}`
 
 export type ComplementForm = {
   id?: string

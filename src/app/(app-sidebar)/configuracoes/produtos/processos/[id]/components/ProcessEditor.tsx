@@ -1405,15 +1405,29 @@ export function ProcessEditor({
             <CardContent className="px-6 pb-6">
               {detail.usedIn.length ? (
                 <div className="flex flex-wrap gap-2">
-                  {detail.usedIn.map((item) => (
-                    <Link
-                      key={item.productId}
-                      href={`/configuracoes/produtos/${item.productId}/composicao`}
-                      className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-700 hover:border-brand-300 hover:bg-brand-25"
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+                  {detail.usedIn.map((item) =>
+                    // Só oferecido no pedido: sem a etapa, sem o atalho
+                    item.offered ? (
+                      <span
+                        key={item.productId}
+                        className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-700"
+                      >
+                        {item.name}
+                        <span className="text-gray">
+                          {' '}
+                          · oferecido no pedido
+                        </span>
+                      </span>
+                    ) : (
+                      <Link
+                        key={item.productId}
+                        href={`/configuracoes/produtos/${item.productId}/composicao`}
+                        className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-700 hover:border-brand-300 hover:bg-brand-25"
+                      >
+                        {item.name}
+                      </Link>
+                    ),
+                  )}
                 </div>
               ) : (
                 <p className="text-sm text-gray">

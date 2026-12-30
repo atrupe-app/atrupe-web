@@ -307,12 +307,18 @@ export function ItemComplements({
                     </span>
                     <PermissionGate permissions={['values:values:view']}>
                       <span className="text-sm font-medium text-gray-800">
+                        {/* Antes de marcar: o preço tabelado, ou "Pela
+                            composição" no processo que cobra por ela (o
+                            tabelado dele não é o que será cobrado) */}
                         {on && price !== null
                           ? formatCurrencyToBrl(price)
-                          : complement.unitPrice === null ||
-                              complement.closedField
+                          : complement.closedField
                             ? ''
-                            : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitOf(complement)}`}
+                            : complement.byComposition
+                              ? 'Pela composição'
+                              : complement.unitPrice === null
+                                ? ''
+                                : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitOf(complement)}`}
                       </span>
                     </PermissionGate>
                   </label>

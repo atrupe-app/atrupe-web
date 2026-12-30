@@ -254,8 +254,11 @@ export function ProductComplements({
                     >
                       {priceText(complement)}
                     </PermissionGate>
-                    {complement.hasTiers ? ' · tabelado por quantidade' : ''}
-                    {complement.hasFormatPrices
+                    {/* Pela composição, as tabelas do cadastro não valem */}
+                    {complement.hasTiers && !complement.byComposition
+                      ? ' · tabelado por quantidade'
+                      : ''}
+                    {complement.hasFormatPrices && !complement.byComposition
                       ? ' · tabelado por tamanho'
                       : ''}
                     {complement.usedIn > 1

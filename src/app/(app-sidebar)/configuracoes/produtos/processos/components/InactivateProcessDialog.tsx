@@ -52,6 +52,9 @@ export function InactivateProcessDialog({
     enabled: open && inactivating,
   })
   const usage = data?.data || []
+  // As etapas da composição e os produtos que oferecem o processo no pedido
+  const stages = usage.filter((item) => !item.offered)
+  const offers = usage.filter((item) => item.offered)
 
   const confirm = async () => {
     setSaving(true)
@@ -101,13 +104,22 @@ export function InactivateProcessDialog({
             </p>
           ) : (
             <>
-              <p className="text-sm text-gray">
-                Ele é usado em {usage.length}{' '}
-                {usage.length === 1 ? 'etapa' : 'etapas'}. A etapa continua nos
-                produtos, marcada &quot;processo inativo&quot;; o processo só
-                deixa de ser oferecido em composições novas e no orçamento. Os
-                orçamentos já feitos não mudam.
-              </p>
+              {stages.length > 0 && (
+                <p className="text-sm text-gray">
+                  Ele é usado em {stages.length}{' '}
+                  {stages.length === 1 ? 'etapa' : 'etapas'}. A etapa continua
+                  nos produtos, marcada &quot;processo inativo&quot;; o processo
+                  só deixa de ser oferecido em composições novas e no orçamento.
+                  Os orçamentos já feitos não mudam.
+                </p>
+              )}
+              {offers.length > 0 && (
+                <p className="text-sm text-gray">
+                  {offers.length === 1
+                    ? 'Ele sai da lista de processos de 1 produto que o oferece no pedido e volta quando for reativado. Os orçamentos já feitos não mudam.'
+                    : `Ele sai da lista de processos de ${offers.length} produtos que o oferecem no pedido e volta quando for reativado. Os orçamentos já feitos não mudam.`}
+                </p>
+              )}
               <ul className="max-h-64 divide-y divide-gray-100 overflow-y-auto rounded-lg border border-gray-200">
                 {usage.map((item, index) => (
                   <li
@@ -119,7 +131,11 @@ export function InactivateProcessDialog({
                         {item.name}
                       </span>
                       <span className="block text-xs text-gray">
-                        Etapa {item.stage}
+                        {item.offered ? (
+                          'Oferecido no pedido'
+                        ) : (
+                          <>Etapa {item.stage}</>
+                        )}
                       </span>
                     </span>
                     <Badge variant="neutralLight">Produto</Badge>

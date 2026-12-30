@@ -29198,5 +29198,17 @@
   "e5ef68de39": {
     "es": "El saldo de {name} es {balance}. Con esta transferencia la cuenta queda con saldo negativo. Puede transferir de todos modos.",
     "en": "The balance of {name} is {balance}. With this transfer the account will have a negative balance. You can transfer anyway."
+  },
+  "d10b5aba27": {
+    "es": "· ofrecido en el pedido",
+    "en": "· offered on the order"
+  },
+  "e635d0b9f9": {
+    "es": "Sale de la lista de procesos de 1 producto que lo ofrece en el pedido y vuelve cuando se reactive. Las cotizaciones ya hechas no cambian.",
+    "en": "It leaves the process list of 1 product that offers it on the order and comes back when it is reactivated. Existing quotes do not change."
+  },
+  "1df14dbed0": {
+    "es": "Sale de la lista de procesos de {valor} productos que lo ofrecen en el pedido y vuelve cuando se reactive. Las cotizaciones ya hechas no cambian.",
+    "en": "It leaves the process list of {valor} products that offer it on the order and comes back when it is reactivated. Existing quotes do not change."
   }
 }
