@@ -136,6 +136,7 @@ import {
   removeLineOption,
   addPartBlock,
   getPartCandidates,
+  addProductField,
   addProductFormula,
   getProductVariants,
   createProductVariant,
@@ -1148,6 +1149,22 @@ function AssemblyEditorBody({
     toast.success('Fórmula criada')
     await refresh()
     return res.data
+  }
+
+  // "Outro cálculo": o campo do orçamento nasce do tipo de cálculo
+  const createField = async (values: {
+    name: string
+    defaultValue: number
+    allowsFraction: boolean
+  }) => {
+    const res = await addProductField({ productId, ...values })
+    if (!res.success) {
+      toast.error(res.message)
+      return false
+    }
+    toast.success('Campo acrescentado')
+    await refresh()
+    return true
   }
 
   const stageDetail = (item: ComputedBlock) => {
@@ -3245,6 +3262,7 @@ function AssemblyEditorBody({
         lineRefs={Object.keys(dialogRefs)}
         testVars={{ ...testVars, ...dialogRefs }}
         onCreateFormula={createFormula}
+        onCreateField={createField}
         onOpenChange={() => setDialog(null)}
         onSave={(values) => {
           if (dialog?.kind !== 'newLine') return
@@ -3325,6 +3343,7 @@ function AssemblyEditorBody({
         lineRefs={Object.keys(dialogRefs)}
         testVars={{ ...testVars, ...dialogRefs }}
         onCreateFormula={createFormula}
+        onCreateField={createField}
         onOpenChange={() => setDialog(null)}
         variationName={variation?.name}
         ownStage={dialog?.kind === 'line' && dialog.block.processId === null}

@@ -346,6 +346,10 @@ const sectorIdOf = async (name: string) => {
   return sectors.find((sector) => sector.isActive && sector.name === name)?.id
 }
 
+/** O id do setor ativo com esse nome, para quem está fora deste arquivo. */
+export const sectorIdByName = async (name: string) =>
+  (await sectorIdOf(name)) ?? null
+
 /* --------------------------------------------------------------------------
  * Lista, detalhe e cadastro
  * ------------------------------------------------------------------------ */

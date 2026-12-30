@@ -45,8 +45,10 @@ export function ResourceKindButtons({
           <Button
             key={kind}
             type="button"
-            size="sm"
             variant="neutralGhost"
+            // Os ícones coloridos de cada tipo, um pouco maiores (Maicol,
+            // 30/12/2026): é por eles que a pessoa acha onde acrescentar
+            className="h-10 gap-2 px-3 text-sm [&_svg]:size-6"
             LeftIcon={resourceKindIcon[kind]}
             disabled={!!reason}
             aria-describedby={reason ? `kind-${kind}-reason` : undefined}
