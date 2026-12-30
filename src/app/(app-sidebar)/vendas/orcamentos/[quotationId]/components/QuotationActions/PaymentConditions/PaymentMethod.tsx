@@ -9,6 +9,7 @@ import { QuotationPaymentConditionsType } from './schema'
 import { QuotationType } from '@/types/sales/quotation'
 import { installmentFee } from '@/lib/paymentFee'
 import { loadCondition } from './fees'
+import { dueIntervalDays } from './utils'
 
 interface Props {
   quotationData: QuotationType
@@ -35,7 +36,7 @@ export function PaymentMethodAndCondition({ quotationData: _ }: Props) {
 
     const minInstallments = data.minInstallments || 1
     const maxInstallments = data.maxInstallments || 1
-    const dayInterval = data.dayInterval ?? 30
+    const dayInterval = dueIntervalDays(data)
     const amount = totalValue - downPaymentValue
     const additionalFee = installmentFee(data, 1, amount)
 
