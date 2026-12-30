@@ -1339,6 +1339,9 @@ export function QuotationProdDetailModal({
                           width="max-sm:basis-full flex-[1_0_130px]"
                           index={index}
                           disabled={!canEditValue}
+                          // O mínimo do produto vale também na conta deste
+                          // campo: é ela que fica no valor gravado
+                          minimumQuantity={minimumRaw(index)}
                           onHasChanged={() => {
                             if (!canEditValue) return
 

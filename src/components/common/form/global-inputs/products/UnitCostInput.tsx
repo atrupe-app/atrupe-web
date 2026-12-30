@@ -20,6 +20,12 @@ interface Props extends React.InputHTMLAttributes<HTMLInputElement> {
   className?: string
   index: number
   onHasChanged?: () => void
+  /**
+   * A quantidade mínima cobrada do item, na unidade bruta (mm², mm, un…).
+   * Abaixo dela o item vale o mínimo: o preço de venda e o valor por unidade
+   * são calculados sobre ela, e não sobre a medida digitada
+   */
+  minimumQuantity?: number
 }
 
 // Função para obter o label baseado na unidade visual (amigável para o usuário)
@@ -276,6 +282,7 @@ export function UnitCostInput({
   className,
   index,
   onHasChanged,
+  minimumQuantity = 0,
   ...props
 }: Props) {
   const { watch, setValue, getValues } = useFormContext()
@@ -315,6 +322,12 @@ export function UnitCostInput({
     productQuantity,
   )
 
+  // O que é cobrado: a medida do item ou, abaixo dela, a quantidade mínima
+  // do produto. Sem isto, os recálculos daqui regravavam preço × medida por
+  // cima do valor com o mínimo que a janela do orçamento mostra, e o item
+  // era salvo abaixo do mínimo (30/12/2026)
+  const billedQuantity = Math.max(totalQuantity, minimumQuantity || 0)
+
   // Determinar o label dinâmico
   const dynamicLabel = label || getUnitLabel(unitKind)
 
@@ -345,8 +358,8 @@ export function UnitCostInput({
   // Recalcular valor de venda quando quantidade total mudar (mantém valor unitário bruto)
   useEffect(() => {
     const currentRawUnitCost = getValues(`items.${index}.unitCost`)
-    if (totalQuantity > 0 && currentRawUnitCost > 0) {
-      const newSalePriceInCents = currentRawUnitCost * totalQuantity
+    if (billedQuantity > 0 && currentRawUnitCost > 0) {
+      const newSalePriceInCents = currentRawUnitCost * billedQuantity
       const currentSalePrice = getValues(`items.${index}.salePrice`)
 
       // Só atualiza se o valor for diferente para evitar loops (tolerância de 1 centavo)
@@ -357,13 +370,13 @@ export function UnitCostInput({
         })
       }
     }
-  }, [totalQuantity, setValue, index, getValues])
+  }, [billedQuantity, setValue, index, getValues])
 
   // Recalcular custo unitário apenas quando preço de venda mudar manualmente
   useEffect(() => {
-    if (totalQuantity > 0 && salePrice > 0) {
+    if (billedQuantity > 0 && salePrice > 0) {
       // salePrice está em centavos, calculatedRawUnitCost deve estar em centavos também
-      const calculatedRawUnitCost = salePrice / totalQuantity
+      const calculatedRawUnitCost = salePrice / billedQuantity
       const currentUnitCost = getValues(`items.${index}.unitCost`)
 
       // Tolerância para ruído de ponto flutuante (não há risco de loop, pois os
@@ -430,8 +443,8 @@ export function UnitCostInput({
               })
 
               // Calcular novo preço de venda baseado no custo unitário bruto (ambos em centavos)
-              if (totalQuantity > 0 && rawUnitCostInCents > 0) {
-                const newSalePriceInCents = rawUnitCostInCents * totalQuantity
+              if (billedQuantity > 0 && rawUnitCostInCents > 0) {
+                const newSalePriceInCents = rawUnitCostInCents * billedQuantity
                 setValue(`items.${index}.salePrice`, newSalePriceInCents, {
                   shouldValidate: false,
                   shouldDirty: true,
