@@ -29,10 +29,7 @@ import { ActionButton } from '@/components/common/ActionButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { TableSkeletonRows } from '@/components/common/TableSkeleton'
 import { ListDataTotalEmpty } from '@/components/common/TableEmptyState'
-import {
-  convertRawToUnitCost,
-  convertUnitCostToRaw,
-} from '@/components/common/form/global-inputs/products/UnitCostInput'
+import { convertRawToUnitCost } from '@/components/common/form/global-inputs/products/UnitCostInput'
 import { PriceTableDialog } from '@/app/(app-sidebar)/configuracoes/produtos/components/PriceTableDialog'
 import { ComplementFormatPriceDialog } from '@/app/(app-sidebar)/configuracoes/produtos/components/ComplementFormatPriceDialog'
 import {
@@ -40,6 +37,8 @@ import {
   COMPLEMENT_VALUES,
   ComplementFormDialog,
   NO_STAGE,
+  chargeOf,
+  chargeValues,
   formOf,
   priceText,
   toCents,
@@ -171,9 +170,7 @@ export function SimpleProcesses() {
       name,
       sectorId,
       stageSectorId,
-      unitKind: form.unitKind,
-      rawUnitCost: convertUnitCostToRaw(form.unitKind, cents),
-      followsItem: form.followsItem,
+      ...chargeValues(form.unitKind, cents, form.followsItem),
     }
     setSaving(true)
     const res = form.id
@@ -355,7 +352,7 @@ export function SimpleProcesses() {
           complementId={formatOf.id}
           complementName={formatOf.name}
           basePriceCents={formatOf.unitPrice}
-          unit={unitShort(formatOf.unitKind)}
+          unit={unitShort(chargeOf(formatOf))}
         />
       )}
     </TooltipProvider>

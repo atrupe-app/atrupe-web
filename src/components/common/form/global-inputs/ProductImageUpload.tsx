@@ -31,6 +31,8 @@ interface Props<T extends FieldValues> {
   name: Path<T>
   className?: string
   maxHeight?: string
+  /** A caixa de enviar ocupa a altura toda de quem a contém */
+  fill?: boolean
   customHelpText?: string
   maxSize?: number
   /**
@@ -55,6 +57,7 @@ export function ProductImageUpload<T extends FieldValues>({
   control,
   className,
   maxHeight,
+  fill,
   customHelpText,
   maxSize = 1024 * 50, // 50KB
   compress,
@@ -130,6 +133,7 @@ export function ProductImageUpload<T extends FieldValues>({
                   }
                   disabled={isUploading || isCompressing}
                   className={cn(className)}
+                  fill={fill}
                 />
               </FormControl>
               <FormMessage />

@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
+import { TypedNumberInput } from '@/components/common/TypedNumberInput'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -240,7 +241,7 @@ export function ProcessEditor({
     sellerInstructions: '',
   })
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isFetchedAfterMount } = useQuery({
     queryKey: ['process-detail', id, measure, baseMeasure],
     queryFn: () =>
       getProcessDetail({
@@ -284,7 +285,11 @@ export function ProcessEditor({
   const block = detail?.block
 
   useEffect(() => {
-    if (detail && !measure) {
+    // O cartão só é preenchido com a leitura feita nesta abertura. O dado
+    // guardado de uma abertura anterior pode estar velho: depois de salvar
+    // "Da etapa anterior", reabrir mostrava "Medida própria", e o Salvar
+    // seguinte regravava o valor antigo (30/12/2026)
+    if (detail && !measure && isFetchedAfterMount) {
       setMeasure(detail.measure)
       // O processo que acompanha a base já abre simulado depois dela: é
       // assim que ele é usado, e a medida vem da base (08/10/2026)
@@ -296,7 +301,7 @@ export function ProcessEditor({
         sellerInstructions: detail.meta.sellerInstructions,
       })
     }
-  }, [detail, measure])
+  }, [detail, measure, isFetchedAfterMount])
 
   // A janela do valor fechado por faixa do complemento (23/12/2026)
   const [closedOpen, setClosedOpen] = useState(false)
@@ -652,24 +657,18 @@ export function ProcessEditor({
           <div className="grid grid-cols-3 gap-3">
             {(
               [
-                ['quantity', 'Qtd.', '1'],
-                ['width', 'Larg. (m)', '0.01'],
-                ['height', 'Alt. (m)', '0.01'],
+                ['quantity', 'Qtd.'],
+                ['width', 'Larg. (m)'],
+                ['height', 'Alt. (m)'],
               ] as const
-            ).map(([key, label, step]) => (
+            ).map(([key, label]) => (
               <div key={key} className="space-y-2">
                 <Label htmlFor={`sim-base-${key}`}>{label}</Label>
-                <Input
+                <TypedNumberInput
                   id={`sim-base-${key}`}
-                  type="number"
-                  min={0}
-                  step={step}
                   value={baseMeasure[key]}
-                  onChange={(event) =>
-                    setBaseMeasure((current) => ({
-                      ...current!,
-                      [key]: Number(event.target.value) || 0,
-                    }))
+                  onValueChange={(value) =>
+                    setBaseMeasure((current) => ({ ...current!, [key]: value }))
                   }
                 />
               </div>
@@ -1401,15 +1400,29 @@ export function ProcessEditor({
             <CardContent className="px-6 pb-6">
               {detail.usedIn.length ? (
                 <div className="flex flex-wrap gap-2">
-                  {detail.usedIn.map((item) => (
-                    <Link
-                      key={item.productId}
-                      href={`/configuracoes/produtos/${item.productId}/composicao`}
-                      className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-700 hover:border-brand-300 hover:bg-brand-25"
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+                  {detail.usedIn.map((item) =>
+                    // Só oferecido no pedido: sem a etapa, sem o atalho
+                    item.offered ? (
+                      <span
+                        key={item.productId}
+                        className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-700"
+                      >
+                        {item.name}
+                        <span className="text-gray">
+                          {' '}
+                          · oferecido no pedido
+                        </span>
+                      </span>
+                    ) : (
+                      <Link
+                        key={item.productId}
+                        href={`/configuracoes/produtos/${item.productId}/composicao`}
+                        className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-700 hover:border-brand-300 hover:bg-brand-25"
+                      >
+                        {item.name}
+                      </Link>
+                    ),
+                  )}
                 </div>
               ) : (
                 <p className="text-sm text-gray">

@@ -8,6 +8,7 @@
 
 // Types
 import type {
+  AccountMovements,
   CashDay,
   BankAccount,
   MethodRule,
@@ -320,6 +321,33 @@ export const transferBetweenAccounts = async (values: {
   const res: ApiResult = await createItemNew({
     route: '/financial/cash-control/transfer',
     data: values,
+  })
+  return res.success ? ok(null) : fail(res.message, null)
+}
+
+// Os lançamentos de uma conta num período (30/12/2026): onde a conta sem
+// controle de caixa mostra o que entrou e saiu, e onde a transferência entre
+// contas pode ser estornada
+export const getAccountMovements = async (
+  accountId: string,
+  from: string,
+  to: string,
+) => {
+  const res: ApiResult = await getItem({
+    route: `/financial/cash-control/account/${accountId}/movements`,
+    params: { from, to },
+  })
+  if (!res.success) return fail(res.message, null as AccountMovements | null)
+  return ok(res.data as AccountMovements)
+}
+
+// Estornar a transferência entre contas (30/12/2026): só o administrador,
+// com o motivo. Nada é apagado: entram os dois lançamentos inversos, no caixa
+// de hoje
+export const reverseTransfer = async (movementId: string, reason: string) => {
+  const res: ApiResult = await createItemNew({
+    route: `/financial/cash-control/transfer/${movementId}/reverse`,
+    data: { reason },
   })
   return res.success ? ok(null) : fail(res.message, null)
 }

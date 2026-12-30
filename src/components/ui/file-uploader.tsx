@@ -37,6 +37,11 @@ export interface FileUploaderProps
   onRemove?: (file: File) => void
   onRetry?: (file: File) => void
   errorStatus?: boolean // manually force dropzone error state
+  /**
+   * A caixa ocupa a altura toda de quem a contém, com o conteúdo no meio.
+   * Sem isto, ela tem a altura do próprio conteúdo
+   */
+  fill?: boolean
 }
 
 const IconUploadCloud = () => (
@@ -143,6 +148,7 @@ export function FileUploader(props: FileUploaderProps) {
     onRemove,
     onRetry,
     errorStatus = false,
+    fill = false,
     ...rest
   } = props
 
@@ -218,7 +224,9 @@ export function FileUploader(props: FileUploaderProps) {
   const hideDropzone = isDisabled && maxFileCount === 1 && files.length > 0
 
   return (
-    <div className={cn('flex flex-col gap-4 w-full', className)}>
+    <div
+      className={cn('flex flex-col gap-4 w-full', className, fill && '!h-full')}
+    >
       {!hideDropzone && (
         <Dropzone
           onDrop={onDrop}
@@ -255,6 +263,8 @@ export function FileUploader(props: FileUploaderProps) {
                   // A área inteira é o alvo do clique (react-dropzone): o
                   // foco do teclado fica nela, com o contorno dos botões
                   'group/dropzone justify-between items-center self-stretch flex-grow-0 flex-shrink-0 px-6 py-4 rounded-lg border border-dashed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1',
+                  // O `!` vence o flex-grow-0 da caixa, que vem na mesma lista
+                  fill && 'flex !flex-grow flex-col justify-center',
                   bgClass,
                   borderClass,
                   isDisabled &&

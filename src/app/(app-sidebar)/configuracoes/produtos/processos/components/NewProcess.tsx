@@ -73,9 +73,10 @@ import { ICON_SIZE } from '@/components/ui/icon'
 
 // O básico da venda do processo
 import { typeBrl } from '@/components/common/BrlInput'
-import { convertUnitCostToRaw } from '@/components/common/form/global-inputs/products/UnitCostInput'
 import {
+  PERIMETER,
   UNITS,
+  chargeValues,
   toCents,
   unitShort,
 } from '../../components/ComplementFormDialog'
@@ -110,7 +111,7 @@ const afterBaseCards: { value: AfterBase; Icon: typeof IconLink }[] = [
 function UsedInLine({
   usedIn,
 }: {
-  usedIn: { productId: string; name: string }[]
+  usedIn: { productId: string; name: string; offered?: boolean }[]
 }) {
   if (!usedIn.length)
     return (
@@ -137,12 +138,21 @@ function UsedInLine({
         <ul className="max-h-[240px] space-y-1 overflow-y-auto">
           {usedIn.map((item) => (
             <li key={item.productId}>
-              <Link
-                href={`/configuracoes/produtos/${item.productId}/composicao`}
-                className="block rounded-md px-2 py-1.5 text-sm text-gray-800 hover:bg-gray-50"
-              >
-                {item.name}
-              </Link>
+              {/* O produto que só oferece o processo no pedido não tem a
+                  etapa dele: sem atalho para a composição */}
+              {item.offered ? (
+                <span className="block px-2 py-1.5 text-sm text-gray-800">
+                  {item.name}
+                  <span className="text-gray"> · oferecido no pedido</span>
+                </span>
+              ) : (
+                <Link
+                  href={`/configuracoes/produtos/${item.productId}/composicao`}
+                  className="block rounded-md px-2 py-1.5 text-sm text-gray-800 hover:bg-gray-50"
+                >
+                  {item.name}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -235,13 +245,16 @@ export function ProcessDialog({
       return toast.error(res.message)
     }
     // O preço e a forma de cobrar ficam no cadastro de venda do processo
+    // A origem das medidas é a escolhida acima: o perímetro não a muda
+    const charge = chargeValues(unitKind, priceCents ?? 0, false)
     const sale = await createProcessSale({
       processId: res.data,
       name: name.trim(),
       sector,
-      unitKind,
-      rawUnitCost: convertUnitCostToRaw(unitKind, priceCents ?? 0),
+      unitKind: charge.unitKind,
+      rawUnitCost: charge.rawUnitCost,
       followsItem: afterBase === 'INHERIT',
+      lengthBy: charge.lengthBy,
     })
     setSaving(false)
     if (!sale.success) {
@@ -473,6 +486,19 @@ export function ProcessDialog({
                           )
                         })}
                       </div>
+                      {unitKind === PERIMETER && (
+                        <p
+                          className={
+                            afterBase === 'INHERIT'
+                              ? 'mt-2 text-sm text-gray'
+                              : 'mt-2 text-sm text-warning-700'
+                          }
+                        >
+                          {afterBase === 'INHERIT'
+                            ? 'O perímetro é o contorno do item: os quatro lados da medida vendida.'
+                            : 'O perímetro só vale com a medida do item. Com a medida informada na venda, o vendedor digita os metros.'}
+                        </p>
+                      )}
                     </div>
                     {resourcesError && (
                       <p className="w-full text-sm text-error-700">

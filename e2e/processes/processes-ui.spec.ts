@@ -55,7 +55,13 @@ test.describe('Processos (PRO)', () => {
 
     const dialog = page.getByRole('dialog')
     await dialog.getByLabel('Nome do processo').fill(name)
-    await dialog.getByRole('button', { name: 'Salvar' }).click()
+    // O básico de todo processo é o nome, o preço e a forma de cobrar
+    // (30/12/2026): sem o preço, o Salvar fica desligado
+    const save = dialog.getByRole('button', { name: 'Salvar' })
+    await expect(save).toBeDisabled()
+    await dialog.getByLabel(/^Preço por/).fill('1000')
+    await expect(save).toBeEnabled()
+    await save.click()
 
     await expect(page.getByText('Processo criado')).toBeVisible()
     // Reabre na aba Composição; a simulação fica no botão Simular, separada
@@ -69,10 +75,11 @@ test.describe('Processos (PRO)', () => {
 
     const row = processRow(page, name)
     await expect(row).toBeVisible()
-    await expect(row).toContainText('Primário')
-    await expect(row).toContainText('sem recursos')
-    // Sem linha, o processo avisa (IP-37)
-    await expect(row).toContainText('Há linhas sem recurso')
+    // Sem linha, o processo avisa (IP-37). A linha da lista ficou só com o
+    // nome e o aviso, e a dica do aviso diz o motivo (30/12/2026)
+    await expect(
+      row.getByRole('img', { name: 'Processo sem composição' }),
+    ).toBeVisible()
   })
 
   test('a página do processo mostra a simulação', async ({ page }) => {

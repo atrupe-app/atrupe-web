@@ -190,7 +190,8 @@ type ApiDetail = {
   }[]
   cost?: number
   sale?: number
-  usedIn: { productId: string; name: string }[]
+  // `offered`: o produto só oferece o processo no pedido, sem etapa dele
+  usedIn: { productId: string; name: string; offered?: boolean }[]
 }
 
 type ApiResource = {
@@ -614,7 +615,9 @@ export const getProcessUsage = async ({ processId }: { processId: string }) => {
       productId: string
       name: string
       variation: string | null
-      stage: string
+      // Nulo no produto que só oferece o processo no pedido (`offered`)
+      stage: string | null
+      offered?: boolean
     }[],
   )
 }

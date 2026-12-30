@@ -59,6 +59,7 @@ export function QuickSaleQuotation({ data, previousUrl }: Props) {
       data={data}
       previousUrl={previousUrl}
       status={view.status}
+      withResult={!locked}
       primaryCta={
         data?.orderId ? (
           <Button type="button" variant="neutralOutline" asChild>

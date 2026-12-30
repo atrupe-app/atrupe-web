@@ -46,7 +46,8 @@ export function DangerActionProductGroupDialog(props: Props) {
     queryClient.invalidateQueries({
       queryKey: ['productGroup', groupId],
     })
-    queryClient.invalidateQueries({ queryKey: ['product-group-list', {}] })
+    // Todas as listas de grupos, inclusive a do cadastro do produto
+    queryClient.invalidateQueries({ queryKey: ['product-group-list'] })
     onSuccess?.()
   }
 
