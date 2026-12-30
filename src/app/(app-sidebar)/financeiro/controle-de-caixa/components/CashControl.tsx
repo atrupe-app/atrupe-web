@@ -38,12 +38,15 @@ import { TableSkeletonRows } from '@/components/common/TableSkeleton'
 import {
   OpenDayDialog,
   CloseDayDialog,
+  ReverseTransferDialog,
   TransferDialog,
   ReopenDayDialog,
   AdjustmentDialog,
 } from './CashDayDialogs'
 import { CashDayDetail } from './CashDayDetail'
 import { AccountIcon } from './AccountIcon'
+
+import { useSession } from 'next-auth/react'
 
 // Types
 import type { SearchParamsType } from '@/types/coreTypes'
@@ -119,6 +122,11 @@ export function CashControl(_: SearchParamsType) {
   const canEdit = hasPermission('financial:cash_control:edit')
 
   const [dialog, setDialog] = useState<Dialog>(null)
+  // O estorno da transferência entre contas (30/12/2026): só o administrador
+  // vê o botão; a janela abre por cima do caixa do dia
+  const { data: session } = useSession()
+  const isAdmin = !!session?.user?.isAdmin
+  const [reversing, setReversing] = useState<Movement | undefined>()
   // Os saldos ficam escondidos até alguém pedir, como no Fluxo financeiro:
   // valor grande à vista na tela é informação para quem passa por ela
   const [showTotals, setShowTotals] = useState(false)
@@ -852,6 +860,13 @@ export function CashControl(_: SearchParamsType) {
                 ? () => setDialog({ kind: 'close', day: dialogDay })
                 : undefined
             }
+            onReverse={isAdmin ? setReversing : undefined}
+          />
+          <ReverseTransferDialog
+            open={!!reversing}
+            movement={reversing}
+            onOpenChange={() => setReversing(undefined)}
+            onDone={refresh}
           />
         </div>
       </TooltipProvider>

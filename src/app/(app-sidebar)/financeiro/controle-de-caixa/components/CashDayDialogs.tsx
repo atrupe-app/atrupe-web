@@ -30,7 +30,12 @@ import {
 } from '../../_components/cash/CashCountCheck'
 
 // Types
-import { cashDayTotals, type CashDay, type BankAccount } from '../types'
+import {
+  cashDayTotals,
+  type CashDay,
+  type BankAccount,
+  type Movement,
+} from '../types'
 
 // Actions
 import {
@@ -38,6 +43,7 @@ import {
   closeCashDay,
   reopenCashDay,
   addAdjustment,
+  reverseTransfer,
   transferBetweenAccounts,
 } from '@/actions/cash-accounts'
 
@@ -582,6 +588,72 @@ export function ReopenDayDialog({
       <p className="text-sm text-gray">
         Para um lançamento esquecido, não é preciso reabrir: lance no caixa de
         hoje com a data certa, e ele aparece como retroativo neste dia.
+      </p>
+    </Shell>
+  )
+}
+
+/* ---------------------------------------------------------------------------
+ * Estornar a transferência entre contas (30/12/2026): só o administrador,
+ * com o motivo. As duas pontas voltam juntas e nada some da lista
+ * ------------------------------------------------------------------------- */
+
+export function ReverseTransferDialog({
+  open,
+  onOpenChange,
+  onDone,
+  movement,
+}: Base & { movement?: Movement }) {
+  const [reason, setReason] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    if (open) setReason('')
+  }, [open])
+
+  if (!movement) return null
+
+  const save = async () => {
+    setSaving(true)
+    const res = await reverseTransfer(movement.id, reason)
+    setSaving(false)
+    if (!res.success) return toast.error(res.message)
+    toast.success('Transferência estornada nas duas contas')
+    onDone()
+    onOpenChange(false)
+  }
+
+  return (
+    <Shell
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Estornar transferência"
+      description={`${movement.description} · ${money(Math.abs(movement.amount))}`}
+      footer={
+        <Button
+          type="button"
+          variant="error"
+          isLoading={saving}
+          disabled={!reason.trim()}
+          onClick={save}
+        >
+          Estornar
+        </Button>
+      }
+    >
+      <div className="space-y-2">
+        <Label htmlFor="reverse-transfer-reason">Por que estornar?</Label>
+        <Textarea
+          id="reverse-transfer-reason"
+          placeholder="Ex.: transferência lançada em dobro"
+          value={reason}
+          onChange={(event) => setReason(event.target.value)}
+        />
+      </div>
+      <p className="text-sm text-gray">
+        O valor volta para a conta de origem e sai da conta de destino, no caixa
+        de hoje. A transferência e o estorno continuam na lista, com quem fez e
+        o motivo.
       </p>
     </Shell>
   )

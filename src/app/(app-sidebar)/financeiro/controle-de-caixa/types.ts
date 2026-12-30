@@ -125,6 +125,10 @@ export type Movement = {
   responsible: string
   // Transferência e estorno andam em par (CX-2)
   linkedId?: string
+  // A transferência entre contas (30/12/2026): a que pode ser estornada (o
+  // par entre duas contas, ainda de pé) e a que já foi
+  reversible?: boolean
+  reversed?: boolean
   // O dinheiro que vem do fechamento da frente de caixa chega pendente: uma
   // pessoa responsável pelo caixa principal confere e aprova (4.2). Fica o
   // registro dos dois lados

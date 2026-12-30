@@ -65,6 +65,10 @@ function questionOf(alert: SuspiciousAlert): { label: string } {
       return {
         label: `É normal ${who} cancelar uma conta a receber que já tinha recebimento?`,
       }
+    case 'transfer_reversed':
+      return {
+        label: `É normal ${who} estornar uma transferência entre contas?`,
+      }
     default:
       return { label: alert.kind }
   }
@@ -237,6 +241,21 @@ export function SuspiciousActions({ className }: { className?: string }) {
             Fluxo financeiro
           </Link>
           .
+          {/* O estorno de transferência não é um título: fica no caixa do
+              dia de cada conta (30/12/2026) */}
+          {rows.some((row) => row.kind === 'transfer_reversed') ? (
+            <>
+              {' '}
+              O estorno de transferência fica em{' '}
+              <Link
+                href="/financeiro/controle-de-caixa"
+                className="underline hover:text-gray-900"
+              >
+                Controle de caixa
+              </Link>
+              .
+            </>
+          ) : null}
         </p>
       </CardContent>
     </Card>

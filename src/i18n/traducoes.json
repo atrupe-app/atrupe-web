@@ -29126,5 +29126,41 @@
   "272c9b8433": {
     "es": "Detener y enviar",
     "en": "Stop and send"
+  },
+  "0e0109d568": {
+    "es": "¿Es normal que {who} revierta una transferencia entre cuentas?",
+    "en": "Is it normal for {who} to reverse a transfer between accounts?"
+  },
+  "684439bcae": {
+    "es": "La reversión de transferencia queda en",
+    "en": "Transfer reversals are in"
+  },
+  "708d7953a1": {
+    "es": "Revertir",
+    "en": "Reverse"
+  },
+  "af3387b281": {
+    "es": "Transferencia revertida en las dos cuentas",
+    "en": "Transfer reversed in both accounts"
+  },
+  "881ee06ba5": {
+    "es": "Revertir transferencia",
+    "en": "Reverse transfer"
+  },
+  "aa0993f75b": {
+    "es": "{description} · {valor}",
+    "en": "{description} · {valor}"
+  },
+  "97d52a9fd5": {
+    "es": "¿Por qué revertir?",
+    "en": "Why reverse it?"
+  },
+  "2e92fb4263": {
+    "es": "Ej.: transferencia registrada dos veces",
+    "en": "E.g.: transfer entered twice"
+  },
+  "506a4f241b": {
+    "es": "El valor vuelve a la cuenta de origen y sale de la cuenta de destino, en la caja de hoy. La transferencia y la reversión siguen en la lista, con quién la hizo y el motivo.",
+    "en": "The amount goes back to the source account and leaves the destination account, in today's cash register. The transfer and the reversal stay on the list, with who did it and the reason."
   }
 }

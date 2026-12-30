@@ -324,6 +324,17 @@ export const transferBetweenAccounts = async (values: {
   return res.success ? ok(null) : fail(res.message, null)
 }
 
+// Estornar a transferência entre contas (30/12/2026): só o administrador,
+// com o motivo. Nada é apagado: entram os dois lançamentos inversos, no caixa
+// de hoje
+export const reverseTransfer = async (movementId: string, reason: string) => {
+  const res: ApiResult = await createItemNew({
+    route: `/financial/cash-control/transfer/${movementId}/reverse`,
+    data: { reason },
+  })
+  return res.success ? ok(null) : fail(res.message, null)
+}
+
 // Fechamento de acordo com o tipo da conta (CX-3)
 export const closeCashDay = async (
   dayId: string,

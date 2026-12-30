@@ -54,6 +54,7 @@ function Section({
   items,
   showDate,
   onApprove,
+  onReverse,
 }: {
   title: string
   hint?: string
@@ -62,6 +63,8 @@ function Section({
   // O dinheiro da frente de caixa chega pendente; quem é do caixa principal
   // confere e aprova (4.2)
   onApprove?: (movement: Movement) => void
+  // Estornar a transferência entre contas: só o administrador (30/12/2026)
+  onReverse?: (movement: Movement) => void
 }) {
   return (
     <section className="space-y-2">
@@ -88,6 +91,11 @@ function Section({
                 {item.awaitingApproval && (
                   <Badge className="mt-1" variant="warningLight">
                     Aguardando aprovação
+                  </Badge>
+                )}
+                {item.reversed && (
+                  <Badge className="mt-1" variant="neutralLight">
+                    Estornada
                   </Badge>
                 )}
                 {/* A quebra do fechamento como detalhe do pedido (4.1.3):
@@ -125,6 +133,16 @@ function Section({
                     Aprovar
                   </Button>
                 )}
+                {item.reversible && onReverse && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="neutralOutline"
+                    onClick={() => onReverse(item)}
+                  >
+                    Estornar
+                  </Button>
+                )}
               </span>
             </li>
           ))}
@@ -144,12 +162,15 @@ export function CashDayDetail({
   account,
   onOpenChange,
   onApprove,
+  onReverse,
   onCloseDay,
 }: {
   day?: CashDay
   account?: BankAccount
   onOpenChange: (open: boolean) => void
   onApprove?: (movement: Movement) => void
+  // Estornar a transferência entre contas: só o administrador (30/12/2026)
+  onReverse?: (movement: Movement) => void
   // Fechar o dia daqui: é o fim do "Aprovar e fechar" do caixa de um dia
   // anterior, depois de aprovar o que veio da frente de caixa
   onCloseDay?: () => void
@@ -291,10 +312,12 @@ export function CashDayDetail({
           <Section
             title="Entradas compensadas"
             items={current.filter((item) => item.amount > 0)}
+            onReverse={onReverse}
           />
           <Section
             title="Saídas compensadas"
             items={current.filter((item) => item.amount < 0)}
+            onReverse={onReverse}
           />
           <Section
             title="Previstas"
@@ -307,6 +330,7 @@ export function CashDayDetail({
             hint="lançados depois, com data de um dia já fechado"
             items={settled.filter((item) => item.retroactive)}
             showDate
+            onReverse={onReverse}
           />
 
           {day.reopenings.length > 0 && (
