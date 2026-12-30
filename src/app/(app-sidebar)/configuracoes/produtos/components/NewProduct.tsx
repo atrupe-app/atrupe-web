@@ -1452,6 +1452,10 @@ function NewProductModal({
                                 productId={productId}
                                 categoryId={watch('categoryId') || ''}
                                 sectorId={watch('sectorId') || ''}
+                                printProduct={
+                                  structure === 'SHEET' ||
+                                  structure === 'OFFSET'
+                                }
                               />
                             ) : (
                               <div className="space-y-1">
