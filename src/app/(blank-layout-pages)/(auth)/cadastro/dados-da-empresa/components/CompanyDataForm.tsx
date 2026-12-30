@@ -292,10 +292,7 @@ export function CompanyDataForm({
         <Button
           type="submit"
           disabled={
-            isSubmitting ||
-            entrando ||
-            !isValid ||
-            aguardandoVerificacao
+            isSubmitting || entrando || !isValid || aguardandoVerificacao
           }
           className={AUTH_BUTTON}
           RightIcon={verificando ? undefined : IconArrowNarrowRight}

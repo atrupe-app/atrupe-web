@@ -75,12 +75,14 @@ const DEMORA_MS = 10_000
 
 let apiScript: HTMLScriptElement | null = null
 let apiPromise: Promise<void> | null = null
+let apiRetries = 0
 
 /** Joga fora um carregamento que falhou ou não terminou, para tentar outro. */
 function descartarApi() {
   apiScript?.remove()
   apiScript = null
   apiPromise = null
+  apiRetries += 1
 }
 
 /**
@@ -97,7 +99,9 @@ function carregarApi(): Promise<void> {
         if (apiScript === script) descartarApi()
         reject(new Error('turnstile-not-loaded'))
       }
-      script.src = API_SRC
+      // Com o mesmo endereço, o navegador reaproveita o pedido que ficou
+      // pendurado, e a nova tentativa espera junto com ele
+      script.src = apiRetries ? `${API_SRC}&retry=${apiRetries}` : API_SRC
       script.async = true
       // Há bloqueador que devolve um script vazio no lugar do verdadeiro
       script.onload = () => (window.turnstile ? resolve() : falhou())

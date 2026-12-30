@@ -306,9 +306,7 @@ export function SignupForm({
 
         <Button
           type="submit"
-          disabled={
-            isSubmitting || !isValid || aguardandoVerificacao
-          }
+          disabled={isSubmitting || !isValid || aguardandoVerificacao}
           className={AUTH_BUTTON}
           RightIcon={verificando ? undefined : IconArrowNarrowRight}
           isLoading={isSubmitting}

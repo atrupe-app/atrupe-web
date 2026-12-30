@@ -12748,21 +12748,21 @@
  "cadastro.dadosDaEmpresa.backToSignUp": {
   "pt": "Voltar ao cadastro",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:310 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:307 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.checkingYourConnection": {
   "pt": "Verificando sua conexão…",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:304 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:316 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:301 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:314 (jsx)",
    "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:436 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.createAccount": {
   "pt": "Criar conta",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:304 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:301 (jsx)",
    "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:315 (jsx)"
   ]
  },
@@ -12813,29 +12813,29 @@
  "cadastro.dadosDaEmpresa.ofAtrupe": {
   "pt": "da Atrupe.",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:324 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:339 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:321 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:337 (jsx)",
    "src/app/(blank-layout-pages)/assinatura/components/checkout/CheckoutLayout.tsx:354 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.preferToUseAnotherEmail": {
   "pt": "Prefere usar outro e-mail?",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:308 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:305 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.privacyPolicy": {
   "pt": "Política de Privacidade",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:322 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:337 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:319 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:335 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.seeHowWeHandleYour": {
   "pt": "Veja como tratamos os seus dados na",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:315 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:330 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:312 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:328 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.tradeName": {
@@ -12874,7 +12874,7 @@
  "cadastro.inicio.alreadyHaveAnAccount": {
   "pt": "Já possui uma conta?",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:320 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:318 (jsx)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/verificar-email/components/VerifyEmailForm.tsx:193 (jsx)"
   ]
  },
@@ -12899,7 +12899,7 @@
  "cadastro.inicio.logInNow": {
   "pt": "Entre agora!",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:322 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:320 (jsx)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/verificar-email/components/VerifyEmailForm.tsx:195 (jsx)"
   ]
  },
@@ -15380,7 +15380,7 @@
    "errorCode"
   ],
   "usos": [
-   "src/components/seguranca/Turnstile.tsx:322 (frase)"
+   "src/components/seguranca/Turnstile.tsx:325 (frase)"
   ]
  },
  "comum.components.codigoEDescricaoSaoObrigatorios": {
@@ -18197,25 +18197,25 @@
  "comum.components.theSecurityCheckDidNot": {
   "pt": "A verificação de segurança não carregou. Um bloqueador de anúncios, o antivírus, a VPN ou a rede pode estar impedindo. Desative o bloqueio ou use outra rede e tente de novo.",
   "usos": [
-   "src/components/seguranca/Turnstile.tsx:147 (propriedade:message)"
+   "src/components/seguranca/Turnstile.tsx:151 (propriedade:message)"
   ]
  },
  "comum.components.theSecurityCheckIsTaking": {
   "pt": "A verificação de segurança está demorando mais que o normal. Aguarde mais um pouco ou tente de novo.",
   "usos": [
-   "src/components/seguranca/Turnstile.tsx:135 (propriedade:message)"
+   "src/components/seguranca/Turnstile.tsx:139 (propriedade:message)"
   ]
  },
  "comum.components.theSecurityCheckWasNot": {
   "pt": "A verificação de segurança não foi concluída. Tente de novo. Se continuar, desative a VPN e as extensões do navegador ou use outro navegador.",
   "usos": [
-   "src/components/seguranca/Turnstile.tsx:139 (propriedade:message)"
+   "src/components/seguranca/Turnstile.tsx:143 (propriedade:message)"
   ]
  },
  "comum.components.theSecurityCheckWasNot2": {
   "pt": "A verificação de segurança não foi concluída porque a data ou a hora deste aparelho parece errada. Acerte o relógio e tente de novo.",
   "usos": [
-   "src/components/seguranca/Turnstile.tsx:151 (propriedade:message)"
+   "src/components/seguranca/Turnstile.tsx:155 (propriedade:message)"
   ]
  },
  "comum.components.theSellerCanChangeThis": {
@@ -18260,7 +18260,7 @@
  "comum.components.thisBrowserDoesNotSupport": {
   "pt": "Este navegador não é compatível com a verificação de segurança. Atualize o navegador ou use outro.",
   "usos": [
-   "src/components/seguranca/Turnstile.tsx:143 (propriedade:message)"
+   "src/components/seguranca/Turnstile.tsx:147 (propriedade:message)"
   ]
  },
  "comum.components.thisFeatureIsBeingDeveloped": {
@@ -18297,7 +18297,7 @@
  "comum.components.toContinueCompleteTheSecurity": {
   "pt": "Para continuar, conclua a verificação de segurança abaixo.",
   "usos": [
-   "src/components/seguranca/Turnstile.tsx:132 (propriedade:message)"
+   "src/components/seguranca/Turnstile.tsx:136 (propriedade:message)"
   ]
  },
  "comum.components.today": {
@@ -25029,7 +25029,7 @@
    "src/app/(blank-layout-pages)/acesso-bloqueado/page.tsx:76 (jsx)",
    "src/app/(blank-layout-pages)/conta-em-analise/page.tsx:73 (jsx)",
    "src/components/ai/AiAnswerFooter.tsx:185 (jsx)",
-   "src/components/seguranca/Turnstile.tsx:317 (jsx)"
+   "src/components/seguranca/Turnstile.tsx:320 (jsx)"
   ]
  },
  "comum.geral.teamMember": {
@@ -33901,7 +33901,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/ActivationWizardModal.tsx:640 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:316 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:314 (jsx)"
   ]
  },
  "configuracoes.notaFiscal.cadaAmbienteTemSequenciaIndependente": {
@@ -45541,7 +45541,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/NewProcess.tsx:485 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:189 (jsx)",
-   "src/components/seguranca/Turnstile.tsx:308 (jsx)"
+   "src/components/seguranca/Turnstile.tsx:311 (jsx)"
   ]
  },
  "configuracoes.produtos.turnItOffWhenThe": {
