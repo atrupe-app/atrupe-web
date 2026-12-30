@@ -29126,5 +29126,37 @@
   "272c9b8433": {
     "es": "Detener y enviar",
     "en": "Stop and send"
+  },
+  "65dec21de9": {
+    "es": "Verificando su conexión…",
+    "en": "Checking your connection…"
+  },
+  "f4c1d225d0": {
+    "es": "Para continuar, complete la verificación de seguridad a continuación.",
+    "en": "To continue, complete the security check below."
+  },
+  "512dbfe669": {
+    "es": "La verificación de seguridad está tardando más de lo normal. Espere un poco más o intente de nuevo.",
+    "en": "The security check is taking longer than usual. Wait a little longer or try again."
+  },
+  "b9e967d579": {
+    "es": "La verificación de seguridad no se completó. Intente de nuevo. Si continúa, desactive la VPN y las extensiones del navegador o use otro navegador.",
+    "en": "The security check was not completed. Try again. If it continues, turn off your VPN and browser extensions or use another browser."
+  },
+  "03ef296cc1": {
+    "es": "Este navegador no es compatible con la verificación de seguridad. Actualice el navegador o use otro.",
+    "en": "This browser does not support the security check. Update your browser or use another one."
+  },
+  "0d9e79a1f0": {
+    "es": "La verificación de seguridad no se cargó. Un bloqueador de anuncios, el antivirus, la VPN o la red puede estar impidiéndolo. Desactive el bloqueo o use otra red e intente de nuevo.",
+    "en": "The security check did not load. An ad blocker, your antivirus, a VPN or the network may be blocking it. Turn off the blocker or use another network and try again."
+  },
+  "bd881f16b1": {
+    "es": "La verificación de seguridad no se completó porque la fecha o la hora de este dispositivo parece incorrecta. Ajuste el reloj e intente de nuevo.",
+    "en": "The security check was not completed because the date or time on this device looks wrong. Fix the clock and try again."
+  },
+  "a67c395576": {
+    "es": "Código para soporte: {errorCode}",
+    "en": "Code for support: {errorCode}"
   }
 }

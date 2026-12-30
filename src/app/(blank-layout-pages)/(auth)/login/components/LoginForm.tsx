@@ -15,6 +15,7 @@ import { FormInput } from '@/components/common/form/FormInput'
 import { FormCheckbox } from '@/components/common/form/FormCheckbox'
 import {
   Turnstile,
+  type TurnstileStatus,
   chaveDeAutomacao,
   navegadorAutomatizado,
   turnstileEnabled,
@@ -29,6 +30,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { type LoginType, loginSchema } from './schema'
 import { cn } from '@/lib/utils'
 import { safeRedirectPath } from '@/lib/safeRedirect'
+import { linkDoSuporte } from '@/lib/suporte-whatsapp'
 import { SsoButtons } from '@/components/auth/SsoButtons'
 import type { ProvedoresAtivos } from '@/lib/provedores-de-entrada'
 import { AUTH_BUTTON, AUTH_FIELD } from '@/components/auth/estilos'
@@ -93,21 +95,29 @@ async function rememberAcademyOnLogin() {
 export function LoginForm({
   provedores,
   emailSemConta = null,
+  numeroDoSuporte = null,
 }: {
   /** Os provedores (Google, Microsoft) configurados no ambiente. */
   provedores?: ProvedoresAtivos
   /** O e-mail do provedor que ainda não tem conta no Atrupe. */
   emailSemConta?: string | null
+  /** O WhatsApp do suporte, para quem não passa da verificação. */
+  numeroDoSuporte?: string | null
 }) {
   const [errorState, setErrorState] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   // O token do Turnstile vale um envio; a `key` nova gera outro.
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const [turnstileKey, setTurnstileKey] = useState(0)
+  const [verificacao, setVerificacao] = useState<TurnstileStatus>('checking')
   // A chave de acesso para automação (nossos testes e o Super Admin por
   // programa) libera o botão sem a verificação; o servidor é quem a confere.
   const [automationKey, setAutomationKey] = useState('')
   useEffect(() => setAutomationKey(chaveDeAutomacao()), [])
+  const aguardandoVerificacao =
+    turnstileEnabled() && !turnstileToken && !automationKey
+  // O botão diz por que está travado; na falha, quem explica é o Turnstile
+  const verificando = aguardandoVerificacao && verificacao === 'checking'
 
   const router = useRouter()
 
@@ -406,16 +416,24 @@ export function LoginForm({
           key={turnstileKey}
           action="login"
           onToken={setTurnstileToken}
+          onStatus={setVerificacao}
+          suporte={
+            numeroDoSuporte &&
+            linkDoSuporte(
+              numeroDoSuporte,
+              'Olá! Não consigo entrar no Atrupe: a verificação de segurança não conclui.',
+            )
+          }
         />
         <Button
           type="submit"
           variant="default"
           className={cn(AUTH_BUTTON, 'mt-2')}
-          RightIcon={IconArrowRight}
+          RightIcon={verificando ? undefined : IconArrowRight}
           isLoading={isLoading || isSubmitting}
-          disabled={turnstileEnabled() && !turnstileToken && !automationKey}
+          disabled={aguardandoVerificacao}
         >
-          Entrar
+          {verificando ? 'Verificando sua conexão…' : 'Entrar'}
         </Button>
       </form>
       <div className="flex justify-center items-center mt-5 w-full gap-1">

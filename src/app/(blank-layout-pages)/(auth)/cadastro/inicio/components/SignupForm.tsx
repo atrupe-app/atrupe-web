@@ -21,6 +21,7 @@ import { toast } from 'sonner'
 import { FormInput } from '@/components/common/form/FormInput'
 import {
   Turnstile,
+  type TurnstileStatus,
   navegadorAutomatizado,
   turnstileEnabled,
 } from '@/components/seguranca/Turnstile'
@@ -79,6 +80,7 @@ export function SignupForm({
   // O token da verificação contra robôs vale uma vez: a cada envio, outro.
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const [turnstileKey, setTurnstileKey] = useState(0)
+  const [verificacao, setVerificacao] = useState<TurnstileStatus>('checking')
   // E-mail pessoal recusado: o aviso mostra o caminho do suporte.
   const [emailPessoal, setEmailPessoal] = useState(false)
 
@@ -101,10 +103,14 @@ export function SignupForm({
     setValue,
     setError,
     handleSubmit,
-    formState: { isSubmitting },
+    formState: { isSubmitting, isValid },
   } = form
 
   const aguardandoVerificacao = turnstileEnabled() && !turnstileToken
+  // Com o formulário pronto, o botão diz que só falta a verificação; na
+  // falha, quem explica é o Turnstile
+  const verificando =
+    isValid && aguardandoVerificacao && verificacao === 'checking'
 
   const onSubmit = async (data: SignupType) => {
     setEmailPessoal(false)
@@ -288,18 +294,24 @@ export function SignupForm({
           key={turnstileKey}
           action="cadastro"
           onToken={setTurnstileToken}
+          onStatus={setVerificacao}
+          suporte={
+            numeroDoSuporte &&
+            linkDoSuporte(
+              numeroDoSuporte,
+              'Olá! Não consigo criar minha conta no Atrupe: a verificação de segurança não conclui.',
+            )
+          }
         />
 
         <Button
           type="submit"
-          disabled={
-            isSubmitting || !form.formState.isValid || aguardandoVerificacao
-          }
+          disabled={isSubmitting || !isValid || aguardandoVerificacao}
           className={AUTH_BUTTON}
-          RightIcon={IconArrowNarrowRight}
+          RightIcon={verificando ? undefined : IconArrowNarrowRight}
           isLoading={isSubmitting}
         >
-          Avançar
+          {verificando ? 'Verificando sua conexão…' : 'Avançar'}
         </Button>
 
         <div className="text-center text-sm font-medium text-gray-700">

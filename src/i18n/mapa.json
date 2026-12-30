@@ -945,6 +945,7 @@
    "src/app/(app-sidebar)/admin/atendimento/_components/RoboAtendimento.tsx:597 (propriedade:label)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/[companyId]/components/BetaVersion.tsx:53 (jsx)",
    "src/app/(app-sidebar)/admin/sistema/acessos-bloqueados/components/AccessGuardPanel.tsx:95 (propriedade:label)",
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:132 (atributo:label)",
    "src/app/sandbox/tema/page.tsx:289 (jsx)"
   ]
  },
@@ -2174,7 +2175,7 @@
    "src/app/(app-sidebar)/admin/sistema/acessos-bloqueados/page.tsx:29 (atributo:label)",
    "src/app/(app-sidebar)/admin/sistema/cupons/page.tsx:283 (atributo:label)",
    "src/app/(app-sidebar)/admin/sistema/fiscal/page.tsx:22 (atributo:label)",
-   "src/app/(app-sidebar)/admin/sistema/integracoes/page.tsx:27 (atributo:label)",
+   "src/app/(app-sidebar)/admin/sistema/integracoes/page.tsx:29 (atributo:label)",
    "src/app/(app-sidebar)/admin/sistema/migracao/page.tsx:235 (atributo:label)",
    "src/app/(app-sidebar)/admin/sistema/planos/page.tsx:40 (atributo:label)",
    "src/app/(app-sidebar)/admin/sistema/registro/page.tsx:30 (atributo:label)",
@@ -2796,7 +2797,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/avaliacao/contas-trial/components/TrialAccountHistoryDialog/index.tsx:147 (jsx)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/ClientHistoryDialog/index.tsx:216 (jsx)",
-   "src/components/ai/AiChatWidget.tsx:618 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:635 (atributo:aria-label)"
   ]
  },
  "admin.avaliacao.estaAcaoEIrreversivel": {
@@ -5837,6 +5838,15 @@
    "src/app/(app-sidebar)/admin/sistema/migracao/page.tsx:672 (jsx)"
   ]
  },
+ "admin.sistema.aChaveEConferidaNo": {
+  "pt": "A chave é conferida no provedor, guardada cifrada e vale já na próxima pergunta. Depois de salva, ela não aparece mais aqui.",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:133 (jsx)"
+  ]
+ },
  "admin.sistema.aContaFoiCriadaSo": {
   "pt": "A conta foi criada só para receber a migração e o cliente não a usou.",
   "marcas": [
@@ -5971,22 +5981,13 @@
    "src/app/(app-sidebar)/admin/sistema/registro/components/AuditPanel.tsx:164 (jsx)"
   ]
  },
- "admin.sistema.acessoAoAssistente": {
-  "pt": "Acesso ao assistente",
-  "marcas": [
-   "interno"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:72 (jsx)"
-  ]
- },
  "admin.sistema.acessoAoAssistenteIaAtualizado": {
   "pt": "Acesso ao Assistente IA atualizado.",
   "marcas": [
    "interno"
   ],
   "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:43 (aviso)"
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:98 (aviso)"
   ]
  },
  "admin.sistema.acessosBloqueados": {
@@ -6015,6 +6016,15 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/novidades/page.tsx:575 (jsx)"
+  ]
+ },
+ "admin.sistema.adicionarConta": {
+  "pt": "Adicionar conta",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:151 (atributo:label)"
   ]
  },
  "admin.sistema.agendada": {
@@ -6135,6 +6145,15 @@
    "src/app/(app-sidebar)/admin/sistema/integracoes/components/AsaasForm.tsx:137 (atributo:label)"
   ]
  },
+ "admin.sistema.anthropic": {
+  "pt": "Anthropic",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:34 (propriedade:label)"
+  ]
+ },
  "admin.sistema.aoAceitarAEmpresaEntra": {
   "pt": "Ao aceitar, a empresa entra no beta na hora (todos os usuários dela passam a entrar pelo endereço do beta)",
   "marcas": [
@@ -6181,6 +6200,15 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/tela-de-entrada/components/LoginPanelEditor.tsx:190 (jsx)"
+  ]
+ },
+ "admin.sistema.apareceParaQuemTemO": {
+  "pt": "Aparece para quem tem o assistente no plano.",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:143 (atributo:hint)"
   ]
  },
  "admin.sistema.apiToken": {
@@ -6297,8 +6325,8 @@
    "interno"
   ],
   "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:59 (jsx)",
-   "src/components/ai/AiChatWidget.tsx:361 (jsx)"
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:114 (jsx)",
+   "src/components/ai/AiChatWidget.tsx:380 (jsx)"
   ]
  },
  "admin.sistema.ate": {
@@ -6320,15 +6348,6 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/tela-de-entrada/components/LoginPanelEditor.tsx:414 (jsx)"
-  ]
- },
- "admin.sistema.ativarAcessoAoAssistenteIa": {
-  "pt": "Ativar acesso ao Assistente IA",
-  "marcas": [
-   "interno"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:83 (atributo:aria-label)"
   ]
  },
  "admin.sistema.ativeOuDesativeADisponibilidade": {
@@ -6447,6 +6466,16 @@
    "src/app/(app-sidebar)/admin/sistema/cupons/page.tsx:290 (atributo:placeholder)"
   ]
  },
+ "admin.sistema.busquePeloNomeOuCnpj": {
+  "pt": "Busque pelo nome ou CNPJ",
+  "marcas": [
+   "pais-br",
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:152 (atributo:placeholder)"
+  ]
+ },
  "admin.sistema.cadaSinalVistoBloqueandoOu": {
   "pt": "Cada sinal visto, bloqueando ou só observando. O mesmo sinal da mesma pessoa aparece no máximo uma vez a cada 10 minutos. Antes de passar um sinal para &quot;Bloquear&quot;, confira aqui se ele pegaria gente usando o sistema normalmente.",
   "marcas": [
@@ -6472,6 +6501,15 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/migracao/page.tsx:595 (jsx)"
+  ]
+ },
+ "admin.sistema.chavesDoAssistenteIa": {
+  "pt": "Chaves do Assistente IA",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:130 (jsx)"
   ]
  },
  "admin.sistema.cliqueEmCriarCupomPara": {
@@ -6532,6 +6570,33 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/cupons/page.tsx:503 (jsx)"
+  ]
+ },
+ "admin.sistema.coleAChave": {
+  "pt": "Cole a chave",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:159 (atributo:placeholder)"
+  ]
+ },
+ "admin.sistema.coleAoMenosUmaChave": {
+  "pt": "Cole ao menos uma chave.",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:114 (aviso)"
+  ]
+ },
+ "admin.sistema.coleOutraChaveParaTrocar": {
+  "pt": "Cole outra chave para trocar",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:158 (atributo:placeholder)"
   ]
  },
  "admin.sistema.comEle": {
@@ -6596,6 +6661,15 @@
    "src/app/(app-sidebar)/admin/sistema/planos/components/ComparisonEditor.tsx:115 (jsx)"
   ]
  },
+ "admin.sistema.conferindoComOProvedor": {
+  "pt": "Conferindo com o provedor...",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:78 (aviso)"
+  ]
+ },
  "admin.sistema.configuracaoDoAsaas": {
   "pt": "Configuração do Asaas",
   "marcas": [
@@ -6639,15 +6713,6 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/novidades/page.tsx:472 (atributo:label)"
-  ]
- },
- "admin.sistema.controleADisponibilidadeGeralDo": {
-  "pt": "Controle a disponibilidade geral do assistente para os usuarios do Atrupe.",
-  "marcas": [
-   "interno"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:64 (jsx)"
   ]
  },
  "admin.sistema.copieEstaListaEEnvie": {
@@ -6891,6 +6956,15 @@
    "src/app/(app-sidebar)/admin/sistema/registro/components/AuditPanel.tsx:292 (jsx)"
   ]
  },
+ "admin.sistema.digiteASuaSenha": {
+  "pt": "Digite a sua senha.",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:47 (validacao)"
+  ]
+ },
  "admin.sistema.disponibilidade": {
   "pt": "Disponibilidade",
   "marcas": [
@@ -7124,6 +7198,15 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/tela-de-entrada/components/LoginPanelEditor.tsx:480 (jsx)"
+  ]
+ },
+ "admin.sistema.escolhaAoMenosUmaConta": {
+  "pt": "Escolha ao menos uma conta.",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:82 (aviso)"
   ]
  },
  "admin.sistema.estaNaListaNegra": {
@@ -7411,6 +7494,15 @@
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:260 (atributo:label)"
   ]
  },
+ "admin.sistema.gemini": {
+  "pt": "Gemini",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:38 (propriedade:label)"
+  ]
+ },
  "admin.sistema.gerencieAsChavesDeApi": {
   "pt": "Gerencie as chaves de API e URLs do Asaas para os ambientes de Sandbox e Produção.",
   "marcas": [
@@ -7599,7 +7691,7 @@
    "interno"
   ],
   "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/page.tsx:27 (atributo:title)"
+   "src/app/(app-sidebar)/admin/sistema/integracoes/page.tsx:29 (atributo:title)"
   ]
  },
  "admin.sistema.integracoesSistema": {
@@ -7608,7 +7700,7 @@
    "interno"
   ],
   "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/page.tsx:10 (propriedade:title)"
+   "src/app/(app-sidebar)/admin/sistema/integracoes/page.tsx:11 (propriedade:title)"
   ]
  },
  "admin.sistema.ip": {
@@ -7975,12 +8067,12 @@
   ]
  },
  "admin.sistema.naoFoiPossivelAtualizarO": {
-  "pt": "Nao foi possivel atualizar o acesso ao Assistente IA.",
+  "pt": "Não foi possível atualizar o acesso ao Assistente IA.",
   "marcas": [
    "interno"
   ],
   "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:46 (aviso)"
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:101 (aviso)"
   ]
  },
  "admin.sistema.naoFoiPossivelCarregarAs": {
@@ -8085,6 +8177,15 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/migracao/page.tsx:364 (frase)"
+  ]
+ },
+ "admin.sistema.nenhumaContaEscolhida": {
+  "pt": "Nenhuma conta escolhida.",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:190 (jsx)"
   ]
  },
  "admin.sistema.nenhumaNovidadeAindaCrieA": {
@@ -8212,6 +8313,15 @@
    "src/app/(app-sidebar)/admin/sistema/planos/components/EditLimitDialog.tsx:145 (jsx)"
   ]
  },
+ "admin.sistema.oAssistenteNaoAparecePara": {
+  "pt": "O assistente não aparece para ninguém.",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:133 (atributo:hint)"
+  ]
+ },
  "admin.sistema.oBeneficioDoJeitoQue": {
   "pt": "O benefício, do jeito que o cliente entende",
   "marcas": [
@@ -8219,24 +8329,6 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/novidades/page.tsx:542 (atributo:placeholder)"
-  ]
- },
- "admin.sistema.oChatEstaDisponivelPara": {
-  "pt": "O chat esta disponivel para usuarios autenticados.",
-  "marcas": [
-   "interno"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:76 (jsx)"
-  ]
- },
- "admin.sistema.oChatEstaOcultoE": {
-  "pt": "O chat esta oculto e as consultas estao bloqueadas.",
-  "marcas": [
-   "interno"
-  ],
-  "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:77 (jsx)"
   ]
  },
  "admin.sistema.oCodigoDoCupomE": {
@@ -8617,6 +8709,24 @@
    "src/app/(app-sidebar)/admin/sistema/tela-de-entrada/components/LoginPanelEditor.tsx:233 (atributo:placeholder)"
   ]
  },
+ "admin.sistema.paraSalvarOuRemoverUma": {
+  "pt": "Para salvar ou remover uma chave",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:189 (atributo:placeholder)"
+  ]
+ },
+ "admin.sistema.paraValidarComUmCliente": {
+  "pt": "Para validar com um cliente antes de liberar para todos.",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:138 (atributo:hint)"
+  ]
+ },
  "admin.sistema.parametrosFiscais": {
   "pt": "Parâmetros Fiscais",
   "marcas": [
@@ -8773,6 +8883,18 @@
    "src/app/(app-sidebar)/admin/sistema/fiscal/components/IcmsAliquotasForm.tsx:141 (jsx)"
   ]
  },
+ "admin.sistema.pronto": {
+  "pt": "Pronto: {valor}.",
+  "vars": [
+   "valor"
+  ],
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:103 (aviso)"
+  ]
+ },
  "admin.sistema.proposals": {
   "pt": "Propostas",
   "marcas": [
@@ -8860,6 +8982,15 @@
    "src/app/(app-sidebar)/admin/sistema/acessos-bloqueados/components/AccessGuardPanel.tsx:186 (jsx)"
   ]
  },
+ "admin.sistema.quemPodeUsarOAssistente": {
+  "pt": "Quem pode usar o assistente no Atrupe.",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:119 (jsx)"
+  ]
+ },
  "admin.sistema.quemPos": {
   "pt": "Quem pôs",
   "marcas": [
@@ -8867,6 +8998,24 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/acessos-bloqueados/components/AccessGuardPanel.tsx:317 (jsx)"
+  ]
+ },
+ "admin.sistema.quemRespondeNaOrdem": {
+  "pt": "Quem responde, na ordem",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:198 (jsx)"
+  ]
+ },
+ "admin.sistema.quemUsaOAssistenteIa": {
+  "pt": "Quem usa o Assistente IA",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:127 (atributo:aria-label)"
   ]
  },
  "admin.sistema.rascunho": {
@@ -8955,6 +9104,30 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/migracao/page.tsx:580 (frase)"
+  ]
+ },
+ "admin.sistema.remover": {
+  "pt": "Remover {label}",
+  "vars": [
+   "label"
+  ],
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:177 (atributo:aria-label)"
+  ]
+ },
+ "admin.sistema.removerAChave": {
+  "pt": "Remover a chave: {label}",
+  "vars": [
+   "label"
+  ],
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:169 (atributo:aria-label)"
   ]
  },
  "admin.sistema.removerGrupo": {
@@ -9173,12 +9346,12 @@
   ]
  },
  "admin.sistema.salvandoConfiguracao": {
-  "pt": "Salvando configuracao...",
+  "pt": "Salvando configuração...",
   "marcas": [
    "interno"
   ],
   "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:34 (aviso)"
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:86 (aviso)"
   ]
  },
  "admin.sistema.salvandoConfiguracoes": {
@@ -9203,13 +9376,22 @@
    "src/app/sandbox/modal/page.tsx:55 (propriedade:label)"
   ]
  },
- "admin.sistema.salvarConfiguracao": {
-  "pt": "Salvar configuracao",
+ "admin.sistema.salvarChaves": {
+  "pt": "Salvar chaves",
   "marcas": [
    "interno"
   ],
   "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:94 (jsx)"
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:196 (jsx)"
+  ]
+ },
+ "admin.sistema.salvarConfiguracao": {
+  "pt": "Salvar configuração",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:225 (jsx)"
   ]
  },
  "admin.sistema.salvarConfiguracoes": {
@@ -9302,6 +9484,15 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/integracoes/components/AsaasForm.tsx:35 (propriedade:required_error)"
+  ]
+ },
+ "admin.sistema.semChave": {
+  "pt": "sem chave",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:210 (jsx)"
   ]
  },
  "admin.sistema.semEfeitoAinda": {
@@ -9413,6 +9604,15 @@
    "src/app/(app-sidebar)/admin/sistema/acessos-bloqueados/components/AccessGuardPanel.tsx:94 (propriedade:label)"
   ]
  },
+ "admin.sistema.soParaContasEscolhidas": {
+  "pt": "Só para contas escolhidas",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:137 (atributo:label)"
+  ]
+ },
  "admin.sistema.somenteNa1Fatura": {
   "pt": "Somente na 1ª fatura",
   "marcas": [
@@ -9420,6 +9620,15 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/cupons/page.tsx:594 (jsx)"
+  ]
+ },
+ "admin.sistema.suaSenha": {
+  "pt": "Sua senha",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:186 (atributo:label)"
   ]
  },
  "admin.sistema.suaSenhaDeSuperadmin": {
@@ -9705,6 +9914,15 @@
    "src/app/(app-sidebar)/admin/sistema/registro/components/AuditPanel.tsx:95 (jsx)"
   ]
  },
+ "admin.sistema.todasAsContasDoBeta": {
+  "pt": "Todas as contas do beta",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:142 (atributo:label)"
+  ]
+ },
  "admin.sistema.todosOsPlanos": {
   "pt": "Todos os planos",
   "marcas": [
@@ -9787,6 +10005,15 @@
    "src/app/(app-sidebar)/admin/sistema/tela-de-entrada/components/LoginPanelEditor.tsx:256 (jsx)"
   ]
  },
+ "admin.sistema.useAChaveDeUm": {
+  "pt": "Use a chave de um projeto com faturamento ativo: no plano gratuito, o Google pode usar os dados.",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiProviderKeysForm.tsx:39 (propriedade:hint)"
+  ]
+ },
  "admin.sistema.usos": {
   "pt": "Usos",
   "marcas": [
@@ -9850,7 +10077,7 @@
    "interno"
   ],
   "usos": [
-   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:63 (jsx)"
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:118 (jsx)"
   ]
  },
  "admin.sistema.validade": {
@@ -10118,7 +10345,7 @@
   "usos": [
    "src/app/(app-sidebar)/loading.tsx:10 (atributo:aria-label)",
    "src/app/loading.tsx:10 (atributo:aria-label)",
-   "src/components/ai/AiChatWidget.tsx:470 (atributo:aria-label)",
+   "src/components/ai/AiChatWidget.tsx:489 (atributo:aria-label)",
    "src/components/ai/AiStartPanel.tsx:195 (atributo:aria-label)"
   ]
  },
@@ -12521,125 +12748,133 @@
  "cadastro.dadosDaEmpresa.backToSignUp": {
   "pt": "Voltar ao cadastro",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:292 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:307 (jsx)"
+  ]
+ },
+ "cadastro.dadosDaEmpresa.checkingYourConnection": {
+  "pt": "Verificando sua conexão…",
+  "usos": [
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:301 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:314 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:436 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.createAccount": {
   "pt": "Criar conta",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:286 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:305 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:301 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:315 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.createYourAccount": {
   "pt": "Crie sua conta",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/page.tsx:25 (propriedade:description)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/page.tsx:26 (propriedade:description)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/page.tsx:22 (propriedade:description)"
   ]
  },
  "cadastro.dadosDaEmpresa.fieldsMarkedWithAreRequired": {
   "pt": "Campos com * são obrigatórios.",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:221 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:240 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:231 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:246 (jsx)",
    "src/app/(blank-layout-pages)/(auth)/convite-de-transferencia/components/TransferInvite.tsx:591 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.freeTrialTermsOfUse": {
   "pt": "Termos de Uso do teste gratuito",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:250 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:269 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:260 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:275 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.fullName": {
   "pt": "Nome completo *",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:192 (atributo:label)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:184 (atributo:label)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:202 (atributo:label)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:190 (atributo:label)"
   ]
  },
  "cadastro.dadosDaEmpresa.iHaveReadAndAccept": {
   "pt": "Li e aceito os",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:244 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:263 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:254 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:269 (jsx)",
    "src/app/(blank-layout-pages)/(auth)/convite-de-transferencia/components/TransferInvite.tsx:578 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.mobilePhone": {
   "pt": "Celular *",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:209 (atributo:label)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:227 (atributo:label)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:219 (atributo:label)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:233 (atributo:label)"
   ]
  },
  "cadastro.dadosDaEmpresa.ofAtrupe": {
   "pt": "da Atrupe.",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:306 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:325 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:321 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:337 (jsx)",
    "src/app/(blank-layout-pages)/assinatura/components/checkout/CheckoutLayout.tsx:354 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.preferToUseAnotherEmail": {
   "pt": "Prefere usar outro e-mail?",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:290 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:305 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.privacyPolicy": {
   "pt": "Política de Privacidade",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:304 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:323 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:319 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:335 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.seeHowWeHandleYour": {
   "pt": "Veja como tratamos os seus dados na",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:297 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:316 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:312 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:328 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.tradeName": {
   "pt": "Nome fantasia *",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:200 (atributo:label)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:219 (atributo:label)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:210 (atributo:label)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:225 (atributo:label)"
   ]
  },
  "cadastro.dadosDaEmpresa.youAreAlmostReadyTo": {
   "pt": "Falta pouco para começar o seu teste grátis de 7 dias.",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/page.tsx:51 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/page.tsx:55 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.youAreCreatingTheAccount": {
   "pt": "Você está criando a conta com o",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:186 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:196 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.yourAccountStartsInThe": {
   "pt": "Sua conta começa no beta do Atrupe, onde os novos recursos e melhorias chegam antes da publicação para todos. Os Termos de Uso do teste explicam como ele funciona.",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:262 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:281 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:272 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:287 (jsx)"
   ]
  },
  "cadastro.dadosDaEmpresa.yourCompanyDetails": {
   "pt": "Dados da sua empresa",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/page.tsx:24 (propriedade:title)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/page.tsx:48 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/page.tsx:25 (propriedade:title)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/page.tsx:52 (jsx)"
   ]
  },
  "cadastro.inicio.alreadyHaveAnAccount": {
   "pt": "Já possui uma conta?",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:306 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:318 (jsx)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/verificar-email/components/VerifyEmailForm.tsx:193 (jsx)"
   ]
  },
@@ -12652,7 +12887,7 @@
  "cadastro.inicio.email": {
   "pt": "E-mail *",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:195 (atributo:label)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:201 (atributo:label)"
   ]
  },
  "cadastro.inicio.letSGetStarted": {
@@ -12664,7 +12899,7 @@
  "cadastro.inicio.logInNow": {
   "pt": "Entre agora!",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:308 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:320 (jsx)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/verificar-email/components/VerifyEmailForm.tsx:195 (jsx)"
   ]
  },
@@ -14412,7 +14647,7 @@
  "comum.actions.aiAssistantAccessUpdated": {
   "pt": "Acesso ao Assistente IA atualizado",
   "usos": [
-   "src/actions/systemSettings.ts:68 (propriedade:message)"
+   "src/actions/systemSettings.ts:72 (propriedade:message)"
   ]
  },
  "comum.actions.card": {
@@ -14521,7 +14756,7 @@
  "comum.actions.ratesUpdated": {
   "pt": "Alíquotas atualizadas",
   "usos": [
-   "src/actions/systemSettings.ts:122 (propriedade:message)"
+   "src/actions/systemSettings.ts:165 (propriedade:message)"
   ]
  },
  "comum.actions.requestRecordedAnotherPersonApproves": {
@@ -14533,7 +14768,7 @@
  "comum.actions.settingsUpdated": {
   "pt": "Configurações atualizadas",
   "usos": [
-   "src/actions/systemSettings.ts:31 (propriedade:message)"
+   "src/actions/systemSettings.ts:35 (propriedade:message)"
   ]
  },
  "comum.actions.stepNotFound": {
@@ -14840,7 +15075,7 @@
  "comum.components.askAboutOperationsReportsAnd": {
   "pt": "Consulte a operação, os relatórios e o uso do sistema. O que ele propõe, você confere e aplica.",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:363 (jsx)"
+   "src/components/ai/AiChatWidget.tsx:382 (jsx)"
   ]
  },
  "comum.components.atBy": {
@@ -14857,13 +15092,13 @@
  "comum.components.attachAudio": {
   "pt": "Anexar áudio",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:227 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:229 (jsx)"
   ]
  },
  "comum.components.attachAudioOrPhoto": {
   "pt": "Anexar áudio ou foto",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:227 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:229 (jsx)"
   ]
  },
  "comum.components.balanceDueOnPickup": {
@@ -14959,8 +15194,8 @@
  "comum.components.cancelRecording": {
   "pt": "Cancelar a gravação",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:120 (atributo:aria-label)",
-   "src/components/ai/AiMediaInput.tsx:159 (atributo:aria-label)"
+   "src/components/ai/AiMediaInput.tsx:122 (atributo:aria-label)",
+   "src/components/ai/AiMediaInput.tsx:161 (atributo:aria-label)"
   ]
  },
  "comum.components.cannotPost": {
@@ -15137,6 +15372,15 @@
   ],
   "usos": [
    "src/components/common/fiscal/ListaServicosNfse.tsx:545 (jsx)"
+  ]
+ },
+ "comum.components.codeForSupport": {
+  "pt": "Código para o suporte: {errorCode}",
+  "vars": [
+   "errorCode"
+  ],
+  "usos": [
+   "src/components/seguranca/Turnstile.tsx:325 (frase)"
   ]
  },
  "comum.components.codigoEDescricaoSaoObrigatorios": {
@@ -15533,7 +15777,7 @@
  "comum.components.deleteConversation": {
   "pt": "Excluir conversa",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:417 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:436 (atributo:aria-label)"
   ]
  },
  "comum.components.deliveryAndPaymentTermsWill": {
@@ -16438,7 +16682,7 @@
  "comum.components.monthlyQuotaUsedUp": {
   "pt": "Cota do mês esgotada",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:592 (atributo:placeholder)"
+   "src/components/ai/AiChatWidget.tsx:611 (atributo:placeholder)"
   ]
  },
  "comum.components.moreFilters": {
@@ -16596,8 +16840,8 @@
  "comum.components.newConversation": {
   "pt": "Nova conversa",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:384 (jsx)",
-   "src/components/ai/AiChatWidget.tsx:458 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:403 (jsx)",
+   "src/components/ai/AiChatWidget.tsx:477 (atributo:aria-label)"
   ]
  },
  "comum.components.newPaymentMethod": {
@@ -16653,7 +16897,7 @@
  "comum.components.noConversationsYet": {
   "pt": "Nenhuma conversa ainda.",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:425 (jsx)"
+   "src/components/ai/AiChatWidget.tsx:444 (jsx)"
   ]
  },
  "comum.components.noCustomersFound": {
@@ -16815,7 +17059,7 @@
  "comum.components.openAiAssistant": {
   "pt": "Abrir assistente IA",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:343 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:362 (atributo:aria-label)"
   ]
  },
  "comum.components.openAiAssistantForToday": {
@@ -16825,7 +17069,7 @@
    "valor"
   ],
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:342 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:361 (atributo:aria-label)"
   ]
  },
  "comum.components.openThePart": {
@@ -16843,7 +17087,7 @@
  "comum.components.openingTheMicrophone": {
   "pt": "Abrindo o microfone…",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:114 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:116 (jsx)"
   ]
  },
  "comum.components.osProdutosConstantesDaNota": {
@@ -17134,7 +17378,7 @@
  "comum.components.readingTheFile": {
   "pt": "Lendo o arquivo...",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:231 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:233 (jsx)"
   ]
  },
  "comum.components.recebemosDe": {
@@ -17149,7 +17393,7 @@
  "comum.components.recordAudio": {
   "pt": "Gravar áudio",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:217 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:219 (jsx)"
   ]
  },
  "comum.components.recordFromBeforeSeptember22": {
@@ -17161,8 +17405,8 @@
  "comum.components.recordYourQuestionAsAudio": {
   "pt": "Gravar a pergunta por áudio",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:198 (atributo:aria-label)",
-   "src/components/ai/AiMediaInput.tsx:199 (atributo:title)"
+   "src/components/ai/AiMediaInput.tsx:200 (atributo:aria-label)",
+   "src/components/ai/AiMediaInput.tsx:201 (atributo:title)"
   ]
  },
  "comum.components.remindMeTomorrow": {
@@ -17302,7 +17546,7 @@
  "comum.components.seeConversations": {
   "pt": "Ver as conversas",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:445 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:464 (atributo:aria-label)"
   ]
  },
  "comum.components.seeInTheAssistant": {
@@ -17626,15 +17870,20 @@
  "comum.components.stillWorkingOnTheAnswer": {
   "pt": "Ainda trabalhando na resposta...",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:567 (jsx)"
+   "src/components/ai/AiChatWidget.tsx:586 (jsx)"
+  ]
+ },
+ "comum.components.stopAndSend": {
+  "pt": "Parar e enviar",
+  "usos": [
+   "src/components/ai/AiMediaInput.tsx:151 (atributo:aria-label)",
+   "src/components/ai/AiMediaInput.tsx:152 (atributo:title)"
   ]
  },
  "comum.components.stopAndTranscribe": {
   "pt": "Parar e transcrever",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:149 (atributo:aria-label)",
-   "src/components/ai/AiMediaInput.tsx:150 (atributo:title)",
-   "src/components/ai/AiMediaInput.tsx:174 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:176 (jsx)"
   ]
  },
  "comum.components.subscriptionInThisSystemSince": {
@@ -17917,7 +18166,7 @@
  "comum.components.theFileIsOver4": {
   "pt": "O arquivo passa de 4 MB. Envie um áudio mais curto ou uma foto menor.",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:56 (aviso)"
+   "src/components/ai/AiMediaInput.tsx:58 (aviso)"
   ]
  },
  "comum.components.theFirstContractWasAccepted": {
@@ -17948,6 +18197,30 @@
   "pt": "· o orçamento abre sem cliente",
   "usos": [
    "src/components/ai/AiProposalCard.tsx:283 (jsx)"
+  ]
+ },
+ "comum.components.theSecurityCheckDidNot": {
+  "pt": "A verificação de segurança não carregou. Um bloqueador de anúncios, o antivírus, a VPN ou a rede pode estar impedindo. Desative o bloqueio ou use outra rede e tente de novo.",
+  "usos": [
+   "src/components/seguranca/Turnstile.tsx:151 (propriedade:message)"
+  ]
+ },
+ "comum.components.theSecurityCheckIsTaking": {
+  "pt": "A verificação de segurança está demorando mais que o normal. Aguarde mais um pouco ou tente de novo.",
+  "usos": [
+   "src/components/seguranca/Turnstile.tsx:139 (propriedade:message)"
+  ]
+ },
+ "comum.components.theSecurityCheckWasNot": {
+  "pt": "A verificação de segurança não foi concluída. Tente de novo. Se continuar, desative a VPN e as extensões do navegador ou use outro navegador.",
+  "usos": [
+   "src/components/seguranca/Turnstile.tsx:143 (propriedade:message)"
+  ]
+ },
+ "comum.components.theSecurityCheckWasNot2": {
+  "pt": "A verificação de segurança não foi concluída porque a data ou a hora deste aparelho parece errada. Acerte o relógio e tente de novo.",
+  "usos": [
+   "src/components/seguranca/Turnstile.tsx:155 (propriedade:message)"
   ]
  },
  "comum.components.theSellerCanChangeThis": {
@@ -17989,6 +18262,12 @@
    "src/components/ai/useAiRecorder.ts:83 (erro)"
   ]
  },
+ "comum.components.thisBrowserDoesNotSupport": {
+  "pt": "Este navegador não é compatível com a verificação de segurança. Atualize o navegador ou use outro.",
+  "usos": [
+   "src/components/seguranca/Turnstile.tsx:147 (propriedade:message)"
+  ]
+ },
  "comum.components.thisFeatureIsBeingDeveloped": {
   "pt": "Esta funcionalidade está sendo desenvolvida e estará disponível em breve.",
   "usos": [
@@ -18018,6 +18297,12 @@
   "usos": [
    "src/components/common/PrintQuotation/GeneratePdf.tsx:1752 (jsx)",
    "src/components/common/PrintQuotation/GeneratePdf.tsx:1944 (jsx)"
+  ]
+ },
+ "comum.components.toContinueCompleteTheSecurity": {
+  "pt": "Para continuar, conclua a verificação de segurança abaixo.",
+  "usos": [
+   "src/components/seguranca/Turnstile.tsx:136 (propriedade:message)"
   ]
  },
  "comum.components.today": {
@@ -18054,7 +18339,7 @@
  "comum.components.typeYourQuestion": {
   "pt": "Digite sua pergunta",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:592 (atributo:placeholder)"
+   "src/components/ai/AiChatWidget.tsx:611 (atributo:placeholder)"
   ]
  },
  "comum.components.unitPrice": {
@@ -19944,6 +20229,17 @@
    "src/components/common/form/global-inputs/PaymentMethodsSelectField.tsx:267 (propriedade:label)"
   ]
  },
+ "comum.geral.allAccounts": {
+  "pt": "Todas as contas",
+  "marcas": [
+   "interno"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:142 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:594 (propriedade:label)",
+   "src/consts/cost-base.ts:102 (propriedade:label)"
+  ]
+ },
  "comum.geral.anterior": {
   "pt": "Anterior",
   "marcas": [
@@ -20581,9 +20877,9 @@
    "src/app/sandbox/modal/page.tsx:432 (propriedade:label)",
    "src/app/sandbox/modal/page.tsx:444 (propriedade:label)",
    "src/app/sandbox/modal/page.tsx:456 (propriedade:label)",
-   "src/components/ai/AiMediaInput.tsx:121 (atributo:title)",
-   "src/components/ai/AiMediaInput.tsx:160 (atributo:title)",
-   "src/components/ai/AiMediaInput.tsx:182 (jsx)",
+   "src/components/ai/AiMediaInput.tsx:123 (atributo:title)",
+   "src/components/ai/AiMediaInput.tsx:162 (atributo:title)",
+   "src/components/ai/AiMediaInput.tsx:184 (jsx)",
    "src/components/common/DuplicateQuotationButton.tsx:191 (jsx)",
    "src/components/common/fiscal/CorrectionLetterDialog.tsx:430 (jsx)",
    "src/components/common/fiscal/ExportXmlButton.tsx:157 (jsx)",
@@ -21571,14 +21867,14 @@
    "src/app/(app-sidebar)/vendas/orcamentos/components/NewClient/PersonFields.tsx:104 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1030 (atributo:placeholder)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationProdDetailModal.tsx:1560 (atributo:placeholder)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:193 (atributo:placeholder)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:201 (atributo:placeholder)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:203 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:211 (atributo:placeholder)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:185 (atributo:placeholder)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:220 (atributo:placeholder)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:229 (atributo:placeholder)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/dados-da-empresa/components/CompanyDataForm.tsx:221 (atributo:placeholder)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:191 (atributo:placeholder)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:226 (atributo:placeholder)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:235 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/(auth)/esqueci-minha-senha/components/ForgotPasswordForm.tsx:70 (atributo:placeholder)",
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:347 (atributo:placeholder)",
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:357 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/assinatura/contratacao/components/ContractorStep.tsx:171 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/assinatura/contratacao/components/ContractorStep.tsx:177 (atributo:placeholder)",
    "src/app/(blank-layout-pages)/assinatura/contratacao/components/ContractorStep.tsx:231 (atributo:placeholder)",
@@ -24484,7 +24780,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/Actions/NewUser/index.tsx:179 (atributo:label)",
    "src/app/(app-sidebar)/dashboard/components/FiscalSetupModal.tsx:676 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:355 (atributo:label)",
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:365 (atributo:label)",
    "src/app/(blank-layout-pages)/(auth)/_components/NewPasswordForm.tsx:50 (atributo:label)",
    "src/lib/auth.ts:382 (propriedade:label)"
   ]
@@ -24734,10 +25030,11 @@
  "comum.geral.talkToSupport": {
   "pt": "Falar com o suporte",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:211 (jsx)",
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:217 (jsx)",
    "src/app/(blank-layout-pages)/acesso-bloqueado/page.tsx:76 (jsx)",
    "src/app/(blank-layout-pages)/conta-em-analise/page.tsx:73 (jsx)",
-   "src/components/ai/AiAnswerFooter.tsx:185 (jsx)"
+   "src/components/ai/AiAnswerFooter.tsx:185 (jsx)",
+   "src/components/seguranca/Turnstile.tsx:320 (jsx)"
   ]
  },
  "comum.geral.teamMember": {
@@ -30438,7 +30735,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/CancelSubscriptionDialog.tsx:224 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/NewAsset/index.tsx:307 (atributo:placeholder)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/NewAsset/index.tsx:392 (atributo:placeholder)",
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:357 (atributo:placeholder)"
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:367 (atributo:placeholder)"
   ]
  },
  "configuracoes.empresaESistema.type2": {
@@ -33609,7 +33906,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/nota-fiscal/emissores/components/ActivationWizardModal.tsx:640 (jsx)",
-   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:302 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/cadastro/inicio/components/SignupForm.tsx:314 (jsx)"
   ]
  },
  "configuracoes.notaFiscal.cadaAmbienteTemSequenciaIndependente": {
@@ -45248,7 +45545,8 @@
   "pt": "Tentar de novo",
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/NewProcess.tsx:485 (jsx)",
-   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:189 (jsx)"
+   "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:189 (jsx)",
+   "src/components/seguranca/Turnstile.tsx:311 (jsx)"
   ]
  },
  "configuracoes.produtos.turnItOffWhenThe": {
@@ -52099,13 +52397,6 @@
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:263 (aviso)"
   ]
  },
- "financeiro.controleDeCaixa.allAccounts": {
-  "pt": "Todas as contas",
-  "usos": [
-   "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:594 (propriedade:label)",
-   "src/consts/cost-base.ts:102 (propriedade:label)"
-  ]
- },
  "financeiro.controleDeCaixa.allDays": {
   "pt": "Todos os dias",
   "usos": [
@@ -55165,51 +55456,51 @@
  "login.inicio.directAccessToTheBeta": {
   "pt": "O acesso direto ao beta expirou. Entre com seu e-mail e senha.",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:373 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:383 (jsx)"
   ]
  },
  "login.inicio.donTHaveAnAccount": {
   "pt": "Não tem uma conta?",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:422 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:440 (jsx)"
   ]
  },
  "login.inicio.forgotMyPassword": {
   "pt": "Esqueci minha senha",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:402 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:412 (jsx)"
   ]
  },
  "login.inicio.logIn": {
   "pt": "Entrar",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:418 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:436 (jsx)"
   ]
  },
  "login.inicio.logInToYourAccount": {
   "pt": "Entre em sua conta",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/page.tsx:22 (propriedade:description)"
+   "src/app/(blank-layout-pages)/(auth)/login/page.tsx:23 (propriedade:description)"
   ]
  },
  "login.inicio.login": {
   "pt": "Login",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/page.tsx:21 (propriedade:title)",
-   "src/app/(blank-layout-pages)/(auth)/login/page.tsx:42 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/login/page.tsx:22 (propriedade:title)",
+   "src/app/(blank-layout-pages)/(auth)/login/page.tsx:45 (jsx)"
   ]
  },
  "login.inicio.stayLoggedIn": {
   "pt": "Continuar conectado",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:397 (atributo:label)",
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:407 (atributo:label)",
    "src/lib/auth.ts:383 (propriedade:label)"
   ]
  },
  "login.inicio.tryItFree": {
   "pt": "Experimente grátis!",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:431 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:449 (jsx)"
   ]
  },
  "login.inicio.weCouldNotFindAn": {
@@ -55218,25 +55509,25 @@
    "emailSemConta"
   ],
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:295 (frase)"
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:305 (frase)"
   ]
  },
  "login.inicio.yourAccountWasCreatedAnd": {
   "pt": "Sua conta foi criada e já começa no beta do Atrupe. Para entrar, clique no mesmo botão que você usou no cadastro: Google ou Microsoft.",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:326 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:336 (jsx)"
   ]
  },
  "login.inicio.yourAccountWasCreatedAnd2": {
   "pt": "Sua conta foi criada e já começa no beta do Atrupe. Entre com o e-mail e a senha que você acabou de cadastrar.",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:332 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:342 (jsx)"
   ]
  },
  "login.inicio.yourCompanyJoinedTheAtrupe": {
   "pt": "Sua empresa entrou no beta do Atrupe. Entre com o mesmo usuário e senha de sempre.",
   "usos": [
-   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:337 (jsx)"
+   "src/app/(blank-layout-pages)/(auth)/login/components/LoginForm.tsx:347 (jsx)"
   ]
  },
  "notaFiscal.emitir.aNfEReferenciadaDeve": {
@@ -78224,7 +78515,7 @@
   "pt": "Sua empresa usou as mensagens do assistente deste mês.",
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/components/AiQuotationDraftDialog.tsx:120 (jsx)",
-   "src/components/ai/AiChatWidget.tsx:582 (jsx)"
+   "src/components/ai/AiChatWidget.tsx:601 (jsx)"
   ]
  },
  "vendas.ordensDeServico.addFiles": {
