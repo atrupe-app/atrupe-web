@@ -3,8 +3,9 @@
 // O pedido por áudio ou foto (15/12/2026): a pessoa grava ou anexa, o
 // servidor devolve o texto. No "Montar com IA" vale áudio e foto, e o texto
 // vai para o campo, para a pessoa conferir. No chat vale só o áudio, e a
-// pergunta segue sozinha ao parar a gravação (30/12/2026). Conta uma
-// mensagem na cota; o arquivo não fica guardado.
+// pergunta segue sozinha ao parar a gravação (30/12/2026). O arquivo não
+// fica guardado. No "Montar com IA" a leitura conta uma mensagem na cota; no
+// chat, só a pergunta conta.
 
 import { useRef, useState } from 'react'
 import {
