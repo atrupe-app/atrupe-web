@@ -6,14 +6,18 @@
 // descarta; o servidor aplica pelos serviços das telas.
 
 import apiInstance from '@/lib/api'
-import { getItem, createItemNew } from '@/actions/_cruds'
+import { getItem, createItemNew, putItemNew } from '@/actions/_cruds'
 import type {
   AiQuota,
   AiAction,
   AiMessage,
+  AiQuality,
   AiConversation,
   AiChatResponse,
   AiAccessStatus,
+  AiNoticeAction,
+  AiFeedbackValue,
+  AiTranscription,
   QuotationDraftEdits,
 } from '@/types/ai-chat'
 
@@ -173,6 +177,81 @@ export const discardAiAction = async (id: string) => {
     return { success: false, data: null, message: res.message }
   }
   return { success: true, data: res.data, message: '' }
+}
+
+// --- A avaliação, a qualidade e a transcrição ---------------------------------
+
+// A avaliação de uma resposta; null tira a avaliação
+export const sendAiFeedback = async ({
+  messageId,
+  value,
+  comment,
+}: {
+  messageId: string
+  value: AiFeedbackValue | null
+  comment?: string
+}) => {
+  const res = await createItemNew({
+    route: `${BASE_ROUTE}/messages/${messageId}/feedback`,
+    data: { value: value ?? 'none', ...(comment ? { comment } : {}) },
+  })
+  return { success: res.success, message: res.success ? '' : res.message }
+}
+
+// --- Os avisos ---------------------------------------------------------------
+
+// O que a pessoa fez com um ou mais avisos do dia; vale só para ela
+export const markAiNotices = async (
+  action: AiNoticeAction,
+  items: { key: string; refs: string[] }[],
+) => {
+  const res = await createItemNew({
+    route: `${BASE_ROUTE}/notices`,
+    data: { action, items },
+  })
+  return { success: res.success, message: res.success ? '' : res.message }
+}
+
+// O resumo da manhã no e-mail do login da própria pessoa
+export const setAiMorningEmail = async (enabled: boolean) => {
+  const res = await putItemNew({
+    route: `${BASE_ROUTE}/notices/email`,
+    data: { enabled },
+  })
+  return { success: res.success, message: res.success ? '' : res.message }
+}
+
+// O painel de qualidade do mês (só superadmin)
+export const getAiQuality = async (month?: string) => {
+  const res = await getItem({
+    route: `${BASE_ROUTE}/quality`,
+    params: month ? { month } : undefined,
+  })
+  if (!res.success) {
+    return { success: false, data: null, message: res.message }
+  }
+  return { success: true, data: res.data as AiQuality, message: '' }
+}
+
+// O áudio ou a foto do pedido vira texto para a pessoa conferir. O
+// formulário leva `file` e `purpose` (order: o "Montar com IA"; chat: o
+// microfone do chat, só áudio). Conta uma mensagem na cota; a cota
+// estourada volta 429. O arquivo não fica guardado
+export const transcribeAiMedia = async (formData: FormData) => {
+  const res = await createItemNew({
+    route: `${BASE_ROUTE}/transcribe`,
+    data: formData,
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
+  if (!res.success) {
+    return {
+      success: false,
+      data: null,
+      message: res.message,
+      status: res.status as number | undefined,
+    }
+  }
+  return { success: true, data: res.data as AiTranscription, message: '' }
 }
 
 // "Montar com IA": o texto do cliente vira a proposta, sem passar pelo chat.

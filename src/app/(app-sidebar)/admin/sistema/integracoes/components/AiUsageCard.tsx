@@ -73,7 +73,7 @@ export function AiUsageCard() {
       <Separator />
       <CardContent className="pt-4">
         {usage && (
-          <p className="mb-3 text-sm text-gray">
+          <p className="mb-3 px-6 text-sm text-gray">
             {int(usage.totals.companies)} empresa(s) ·{' '}
             {int(usage.totals.messages)} mensagens ·{' '}
             {int(usage.totals.promptTokens + usage.totals.completionTokens)}{' '}
