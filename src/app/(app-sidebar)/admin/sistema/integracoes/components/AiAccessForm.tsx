@@ -18,7 +18,13 @@ import {
 import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
 
-export function AiAccessForm({ initialEnabled }: { initialEnabled: boolean }) {
+export function AiAccessForm({
+  initialEnabled,
+  onlyBeta = false,
+}: {
+  initialEnabled: boolean
+  onlyBeta?: boolean
+}) {
   const router = useRouter()
   const [enabled, setEnabled] = useState(initialEnabled)
   const [isSaving, setIsSaving] = useState(false)
@@ -53,8 +59,9 @@ export function AiAccessForm({ initialEnabled }: { initialEnabled: boolean }) {
           <CardTitle>Assistente IA</CardTitle>
         </div>
         <CardDescription>
-          Controle a disponibilidade geral do assistente para os usuarios do
-          Atrupe.
+          {onlyBeta
+            ? 'Vale só para as empresas que estão no beta. Quem usa o endereço de sempre segue o interruptor de lá.'
+            : 'Controle a disponibilidade geral do assistente para os usuarios do Atrupe.'}
         </CardDescription>
       </CardHeader>
       <Separator />
