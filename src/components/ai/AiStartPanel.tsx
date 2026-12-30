@@ -208,7 +208,7 @@ export function AiStartPanel({
                       'size-2 shrink-0 rounded-full',
                       item.tone === 'attention'
                         ? 'bg-warning-500'
-                        : 'bg-gray-300',
+                        : 'bg-gray-400',
                     )}
                     aria-hidden="true"
                   />
