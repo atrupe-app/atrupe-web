@@ -1923,14 +1923,14 @@ function AssemblyEditorBody({
                   })}
                   {item.lines.length === 0 && (
                     <TableRow>
-                      <TableCell
-                        colSpan={7}
-                        className="py-6 text-center text-sm text-gray"
-                      >
-                        Esta etapa ainda não tem recursos. Acrescente abaixo a
-                        máquina, o material e a mão de obra que o setor de{' '}
-                        {item.sector.toLowerCase()} usa nela, cada um com o seu
-                        tipo de cálculo. O custo da etapa é a soma deles.
+                      <TableCell colSpan={7} className="py-6 text-sm text-gray">
+                        {/* A tabela é mais larga que o cartão: o aviso fica
+                            preso à esquerda, numa largura que cabe na tela,
+                            para não sair cortado (30/12/2026) */}
+                        <p className="sticky left-4 max-w-[560px] whitespace-normal">
+                          Esta etapa ainda não tem recursos. Acrescente abaixo a
+                          máquina, o material e a mão de obra que ela usa.
+                        </p>
                       </TableCell>
                     </TableRow>
                   )}

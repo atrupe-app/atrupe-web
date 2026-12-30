@@ -557,10 +557,12 @@ function LotDialog({
                       : lot.sectorName || 'Escolher'
                   }
                   value={sectorId || undefined}
-                  options={(sectors || []).map((sector) => ({
-                    value: sector.id,
-                    label: sector.name,
-                  }))}
+                  options={(sectors || [])
+                    .filter((sector) => sector.isActive)
+                    .map((sector) => ({
+                      value: sector.id,
+                      label: sector.name,
+                    }))}
                   onChange={(value) => setSectorId(String(value))}
                 />
                 <Button

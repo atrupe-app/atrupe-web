@@ -76,7 +76,13 @@ const swatchSizes = {
   sm: { box: 'size-4 rounded', icon: 11 },
   md: { box: 'size-5 rounded-md', icon: 13 },
   lg: { box: 'size-6 rounded-md', icon: ICON_SIZE.sm },
+  // O dos botões de acrescentar recurso (30/12/2026): quadrado de 28 px
+  xl: { box: 'size-7 rounded', icon: 16 },
 }
+
+// O pictograma do terceirizado tem mais margem em volta que os do Tabler:
+// no quadrado grande ele entra um pouco maior, para pesar igual aos outros
+const XL_OUTSOURCED_ICON = 21
 
 export function ResourceKindSwatch({
   kind,
@@ -98,7 +104,13 @@ export function ResourceKindSwatch({
       )}
       style={{ backgroundColor: color }}
     >
-      <Icon size={swatchSizes[size].icon} />
+      <Icon
+        size={
+          size === 'xl' && kind === 'OUTSOURCED'
+            ? XL_OUTSOURCED_ICON
+            : swatchSizes[size].icon
+        }
+      />
     </span>
   )
 }

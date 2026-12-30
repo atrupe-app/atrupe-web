@@ -153,8 +153,10 @@ export function Processes({ searchParams }: SearchParamsType) {
                                     <span className="font-medium">
                                       {process.name}
                                     </span>
-                                    {/* O único aviso que fica na linha: é um
-                                        fato, a linha sem recurso conta zero */}
+                                    {/* O único aviso que fica na linha. A
+                                        dica diz o motivo e onde resolver
+                                        (Maicol, 30/12/2026): sem nenhuma
+                                        linha, ou com linha sem o item */}
                                     {process.incomplete && (
                                       <Tooltip>
                                         <TooltipTrigger asChild>
@@ -162,12 +164,18 @@ export function Processes({ searchParams }: SearchParamsType) {
                                             <Icon
                                               icon={IconAlertTriangle}
                                               size="sm"
-                                              label="Há linhas sem recurso"
+                                              label={
+                                                process.lines === 0
+                                                  ? 'Processo sem composição'
+                                                  : 'Composição com linha sem item'
+                                              }
                                             />
                                           </span>
                                         </TooltipTrigger>
-                                        <TooltipContent>
-                                          Há linhas sem recurso
+                                        <TooltipContent className="max-w-[280px]">
+                                          {process.lines === 0
+                                            ? 'Este processo ainda não tem composição. Clique nas camadas, no fim da linha, e acrescente a máquina, o material e a mão de obra que ele usa.'
+                                            : 'Há linha da composição sem o item escolhido. Clique nas camadas, no fim da linha, e escolha o item de cada recurso.'}
                                         </TooltipContent>
                                       </Tooltip>
                                     )}
