@@ -240,7 +240,7 @@ export function ProcessEditor({
     sellerInstructions: '',
   })
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isFetchedAfterMount } = useQuery({
     queryKey: ['process-detail', id, measure, baseMeasure],
     queryFn: () =>
       getProcessDetail({
@@ -284,7 +284,11 @@ export function ProcessEditor({
   const block = detail?.block
 
   useEffect(() => {
-    if (detail && !measure) {
+    // O cartão só é preenchido com a leitura feita nesta abertura. O dado
+    // guardado de uma abertura anterior pode estar velho: depois de salvar
+    // "Da etapa anterior", reabrir mostrava "Medida própria", e o Salvar
+    // seguinte regravava o valor antigo (30/12/2026)
+    if (detail && !measure && isFetchedAfterMount) {
       setMeasure(detail.measure)
       // O processo que acompanha a base já abre simulado depois dela: é
       // assim que ele é usado, e a medida vem da base (08/10/2026)
@@ -296,7 +300,7 @@ export function ProcessEditor({
         sellerInstructions: detail.meta.sellerInstructions,
       })
     }
-  }, [detail, measure])
+  }, [detail, measure, isFetchedAfterMount])
 
   // A janela do valor fechado por faixa do complemento (23/12/2026)
   const [closedOpen, setClosedOpen] = useState(false)
