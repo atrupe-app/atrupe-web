@@ -19,7 +19,7 @@ import { CustomButton } from '@/components/common/CustomButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { buildPdfFileName } from '@/components/common/PrintQuotation/buildPdfFileName'
 // Icons
-import { IconPrinter } from '@tabler/icons-react'
+import { IconClipboardList, IconPrinter } from '@tabler/icons-react'
 
 // Types
 import { OrderType } from '@/types/sales/order'
@@ -116,7 +116,7 @@ export function OrderActions({ data }: Props) {
         <div className="flex flex-wrap gap-4">
           <PermissionGate permissions={['sale:order:view']}>
             <CustomButton
-              icon={IconPrinter}
+              icon={IconClipboardList}
               title="Via de produção"
               onClick={handleGeneratePDF}
               isLoading={isLoadingPDF}

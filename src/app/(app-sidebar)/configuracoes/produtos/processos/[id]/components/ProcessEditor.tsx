@@ -761,6 +761,7 @@ export function ProcessEditor({
                           ajustar.
                         </p>
                         <p>Use a média; dá para corrigir depois.</p>
+                        <p>O preparo conta uma vez por pedido.</p>
                       </InfoHint>
                     </div>
                     <DurationInput
@@ -803,12 +804,11 @@ export function ProcessEditor({
                   </div>
                 </CardContent>
                 {/* Sem botão próprio (PAD-5): o Salvar do rodapé grava */}
-                <CardFooter className="text-sm text-gray">
-                  O preparo entra uma vez por pedido, com o custo-hora do setor.
-                  {metaChanged
-                    ? ' O que mudou aqui é gravado pelo Salvar do rodapé.'
-                    : ''}
-                </CardFooter>
+                {metaChanged && (
+                  <CardFooter className="text-sm text-gray">
+                    O que mudou aqui é gravado pelo Salvar do rodapé.
+                  </CardFooter>
+                )}
               </Card>
             )}
 
@@ -826,9 +826,13 @@ export function ProcessEditor({
                 <CardTitle>Composição</CardTitle>
                 <InfoHint title="Composição">
                   <p>
-                    A etapa de um setor: a máquina, o material e a mão de obra
-                    que ele usa, cada um com o seu tipo de cálculo. O produto
-                    que incluir o processo acompanha esta montagem.
+                    Monte aqui o que este processo usa para ser feito: a
+                    máquina, o material e a mão de obra. Acrescente cada um e
+                    informe o consumo.
+                  </p>
+                  <p>
+                    O que você montar vale para todos os produtos que usam este
+                    processo.
                   </p>
                 </InfoHint>
               </div>
@@ -1404,13 +1408,17 @@ export function ProcessEditor({
                     Marcar de um lado aparece no outro. Sem marcação, valem os
                     acabamentos do mesmo setor.
                   </p>
+                  <p>
+                    Exemplos: a dupla face vem depois do adesivo, do PVC e do
+                    ACM; depois da impressão vêm o refile e a laminação.
+                  </p>
                 </InfoHint>
               </div>
             </CardHeader>
             <CardContent className="grid grid-cols-1 gap-6 px-6 pb-6 lg:grid-cols-2">
               <UsualStepsPicker
                 label="Etapas anteriores"
-                help="Os processos que costumam vir antes deste. Ex.: a dupla face vem depois do adesivo, do PVC e do ACM."
+                help="Processos que costumam vir antes deste."
                 items={usualRes?.data?.before}
                 canEdit={canEdit}
                 onToggle={(otherId, usual) =>
@@ -1419,7 +1427,7 @@ export function ProcessEditor({
               />
               <UsualStepsPicker
                 label="Etapas seguintes"
-                help="Os processos que costumam vir depois deste. Ex.: depois da impressão, o refile e a laminação."
+                help="Processos que costumam vir depois deste."
                 items={usualRes?.data?.after}
                 canEdit={canEdit}
                 onToggle={(otherId, usual) =>

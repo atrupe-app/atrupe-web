@@ -93,36 +93,31 @@ export function getUnitSymbol(unitKind: string | null | undefined): string {
   }
 }
 
-// Ordem fixa dos setores: Criação → Impressão → Gráfica → CNC → Serralheria →
-// (outros) → Instalação
-const SECTOR_ORDER: Array<string[]> = [
-  ['criação', 'criacao'],
-  ['impressão', 'impressao'],
-  ['gráfica', 'grafica'],
-  ['cnc'],
-  ['serralheria'],
-]
+// A ordem dos setores na janela (Maicol, 30/12/2026): começa sempre pela
+// Criação e termina sempre pela Instalação; o que fica no meio segue a ordem
+// dos setores da empresa (Configurações › Setores), que é a ordem em que a
+// lista chega. Composição e Terceirizado vêm depois, fora desta lista. Antes
+// a sequência do meio era fixa no código e ignorava a ordem da empresa.
+const FIRST_KEYWORDS = ['criação', 'criacao']
+const LAST_KEYWORDS = ['instalação', 'instalacao']
 
-const INSTALACAO_KEYWORDS = ['instalação', 'instalacao']
-
-function getSectorPriority(name: string): number {
+const sectorRank = (name: string) => {
   const lower = name.toLowerCase()
-  if (INSTALACAO_KEYWORDS.some((kw) => lower.includes(kw))) {
-    return SECTOR_ORDER.length + 1
-  }
-  for (let i = 0; i < SECTOR_ORDER.length; i++) {
-    if (SECTOR_ORDER[i].some((kw) => lower.includes(kw))) return i
-  }
-  return SECTOR_ORDER.length
+  if (FIRST_KEYWORDS.some((keyword) => lower.includes(keyword))) return 0
+  if (LAST_KEYWORDS.some((keyword) => lower.includes(keyword))) return 2
+  return 1
 }
 
 export function sortSectors<T extends { name: string }>(sectors: T[]) {
-  return [...sectors].sort((a, b) => {
-    const priorityA = getSectorPriority(a.name)
-    const priorityB = getSectorPriority(b.name)
-    if (priorityA !== priorityB) return priorityA - priorityB
-    return a.name.localeCompare(b.name)
-  })
+  // A ordenação é estável: dentro de cada faixa vale a ordem de chegada
+  return sectors
+    .map((sector, index) => ({ sector, index }))
+    .sort(
+      (a, b) =>
+        sectorRank(a.sector.name) - sectorRank(b.sector.name) ||
+        a.index - b.index,
+    )
+    .map(({ sector }) => sector)
 }
 
 const normalize = (value: string) =>
