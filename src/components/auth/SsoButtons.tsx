@@ -49,18 +49,22 @@ const PROVIDERS = [
     id: 'google',
     authId: 'google',
     label: 'Continuar com Google',
+    short: 'Google',
     Mark: GoogleMark,
   },
   {
     id: 'microsoft',
     authId: 'microsoft-entra-id',
     label: 'Continuar com Microsoft',
+    short: 'Microsoft',
     Mark: MicrosoftMark,
   },
 ] as const
 
 const BUTTON =
   'flex h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 shadow-xs'
+// Na mesma linha cada botão tem metade da largura: menos folga dos lados
+const LADO_A_LADO = '!gap-1.5 !px-2'
 
 export function SsoButtons({
   divider,
@@ -68,7 +72,10 @@ export function SsoButtons({
   provedores,
   redirectTo,
   novo = false,
+  ladoALado = false,
 }: {
+  /** Os dois botões na mesma linha, com o nome curto: para o cartão alto. */
+  ladoALado?: boolean
   /** A conta acabou de nascer na outra versão: começa com o Academy ligado. */
   novo?: boolean
   divider: string
@@ -98,44 +105,56 @@ export function SsoButtons({
   const algumEmBreve = PROVIDERS.some(({ id }) => !provedores?.[id])
 
   return (
-    <div className="mb-5 flex flex-col gap-2.5">
-      {PROVIDERS.map(({ id, authId, label, Mark }) =>
-        provedores?.[id] ? (
-          <button
-            key={id}
-            type="button"
-            disabled={saindo !== null}
-            aria-busy={saindo === authId}
-            onClick={() => entrar(authId)}
-            className={`${BUTTON} transition-colors hover:bg-gray-50 disabled:cursor-wait disabled:opacity-60`}
-          >
-            <Mark />
-            {label}
-          </button>
-        ) : (
-          <button
-            key={id}
-            type="button"
-            disabled
-            aria-describedby="sso-em-breve"
-            className={`${BUTTON} cursor-not-allowed opacity-60`}
-          >
-            <span className="grayscale">
+    <div className={ladoALado ? 'mb-3.5' : 'mb-5'}>
+      <div
+        className={
+          ladoALado ? 'grid grid-cols-2 gap-2.5' : 'flex flex-col gap-2.5'
+        }
+      >
+        {PROVIDERS.map(({ id, authId, label, short, Mark }) =>
+          provedores?.[id] ? (
+            <button
+              key={id}
+              type="button"
+              disabled={saindo !== null}
+              aria-busy={saindo === authId}
+              aria-label={ladoALado ? label : undefined}
+              onClick={() => entrar(authId)}
+              className={`${BUTTON} ${ladoALado ? LADO_A_LADO : ''} transition-colors hover:bg-gray-50 disabled:cursor-wait disabled:opacity-60`}
+            >
               <Mark />
-            </span>
-            {label}
-            <span className="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">
-              Em breve
-            </span>
-          </button>
-        ),
-      )}
+              {ladoALado ? short : label}
+            </button>
+          ) : (
+            <button
+              key={id}
+              type="button"
+              disabled
+              aria-label={ladoALado ? label : undefined}
+              aria-describedby="sso-em-breve"
+              className={`${BUTTON} ${ladoALado ? LADO_A_LADO : ''} cursor-not-allowed opacity-60`}
+            >
+              <span className="grayscale">
+                <Mark />
+              </span>
+              {ladoALado ? short : label}
+              <span
+                className={`shrink-0 rounded-full bg-gray-100 py-0.5 text-xs font-medium text-gray-500 ${ladoALado ? 'px-1.5' : 'px-2'}`}
+              >
+                Em breve
+              </span>
+            </button>
+          ),
+        )}
+      </div>
       {algumEmBreve && (
         <span id="sso-em-breve" className="sr-only">
           Entrar com Google ou Microsoft ainda não está disponível.
         </span>
       )}
-      <div className="mt-3 flex items-center gap-3 text-xs text-gray-500 before:h-px before:flex-1 before:bg-gray-300 after:h-px after:flex-1 after:bg-gray-300">
+      <div
+        className={`flex items-center gap-3 text-xs text-gray-500 before:h-px before:flex-1 before:bg-gray-300 after:h-px after:flex-1 after:bg-gray-300 ${ladoALado ? 'mt-3' : 'mt-[22px]'}`}
+      >
         {divider}
       </div>
     </div>
