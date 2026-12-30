@@ -49,6 +49,8 @@ interface Props {
   value?: Option | null
   onChange: (value: Option | null) => void
   minChars?: number
+  /** O texto de cada opção; sem ele, o nome. */
+  optionLabel?: (item: Record<string, unknown>) => string
 }
 
 export function AsyncSelectBasic({
@@ -59,6 +61,7 @@ export function AsyncSelectBasic({
   value,
   onChange,
   minChars = 1,
+  optionLabel = (item) => item.name as string,
 }: Props) {
   const loadOptions = async (query: string) => {
     if (query.length < minChars) return []
@@ -69,7 +72,7 @@ export function AsyncSelectBasic({
     })
     return (data?.data || []).map((c: Record<string, unknown>) => ({
       value: c.id as string,
-      label: c.name as string,
+      label: optionLabel(c),
     }))
   }
 
@@ -79,7 +82,7 @@ export function AsyncSelectBasic({
     return sortByLabel(
       (data?.data || []).map((c: Record<string, unknown>) => ({
         value: c.id as string,
-        label: c.name as string,
+        label: optionLabel(c),
       })),
     )
   }

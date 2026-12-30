@@ -15,8 +15,12 @@ export interface UpdateSystemSettingsPayload {
   password?: string
 }
 
+/** Desligado, só para as contas escolhidas, ou para todas. */
+export type AiAccessMode = 'off' | 'selected' | 'all'
+
 export interface AiAccessSettingsData {
-  enabled: boolean
+  mode: AiAccessMode
+  companyIds: string[]
 }
 
 export async function updateSystemSettings(
@@ -89,6 +93,45 @@ export async function updateAiAccessSettings(payload: AiAccessSettingsData) {
         userMessage?.message ||
         err?.response?.data?.message ||
         'Erro ao atualizar o acesso ao Assistente IA.',
+    }
+  }
+}
+
+/** Os provedores cuja chave o Super Admin guarda. */
+export type AiKeyProvider = 'anthropic' | 'openai' | 'gemini'
+
+/** Troca a chave de um provedor; `null` remove. Pede a senha de quem muda. */
+export async function updateAiProviderKey(
+  provider: AiKeyProvider,
+  payload: { apiKey: string | null; password: string },
+) {
+  const api = await apiInstance()
+
+  try {
+    await api.put(`/ai/providers/${provider}/key`, payload)
+    return { success: true as const }
+  } catch (error: unknown) {
+    const response = (
+      error as {
+        response?: {
+          status?: number
+          data?: {
+            message?: string | string[]
+            userMessage?: { message?: string | string[] } | string
+          }
+        }
+      }
+    )?.response
+    const userMessage = response?.data?.userMessage
+    const raw =
+      (typeof userMessage === 'string' ? userMessage : userMessage?.message) ||
+      response?.data?.message
+    return {
+      success: false as const,
+      code: response?.status ?? 500,
+      message:
+        (Array.isArray(raw) ? raw[0] : raw) ||
+        'Não foi possível salvar a chave.',
     }
   }
 }
