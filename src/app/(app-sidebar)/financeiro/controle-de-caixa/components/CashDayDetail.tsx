@@ -165,10 +165,12 @@ export function CashDayDetail({
   const count = isClosed ? countDifference(day) : null
   const awaitingApproval = day.movements.some((item) => item.awaitingApproval)
   // As entradas do dia por forma de pagamento (25/12/2026), no mesmo gráfico
-  // da composição do custo
+  // da composição do custo. A transferência recebida de outra conta não é
+  // recebimento e fica fora do gráfico; ela continua na lista de entradas
+  // (30/12/2026)
   const byMethod = new Map<string, number>()
   for (const item of current) {
-    if (item.amount <= 0) continue
+    if (item.amount <= 0 || item.kind === 'TRANSFER_IN') continue
     const name = item.method || noMethod.label
     byMethod.set(name, (byMethod.get(name) ?? 0) + item.amount)
   }

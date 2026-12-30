@@ -596,11 +596,19 @@ export function TransferLineDialog({
     const res = await transferLine(line.id, { accountId: otherId })
     setSaving(false)
     if (!res.success) return toast.error(res.message)
-    const paired = !!(res.data as { pairLineId?: string | null })?.pairLineId
+    const result = res.data as {
+      pairLineId?: string | null
+      reused?: boolean
+    } | null
+    const paired = !!result?.pairLineId
     toast.success(
-      paired
-        ? 'Transferência lançada · a linha do extrato da outra conta também foi conciliada'
-        : 'Transferência lançada',
+      // A transferência já estava no sistema (feita no Controle de caixa, ou
+      // de um casamento desfeito): a linha casa com ela, sem lançar outra
+      result?.reused
+        ? 'Esta transferência já estava lançada · a linha foi conciliada com ela'
+        : paired
+          ? 'Transferência lançada · a linha do extrato da outra conta também foi conciliada'
+          : 'Transferência lançada',
     )
     onDone()
     onOpenChange(false)
