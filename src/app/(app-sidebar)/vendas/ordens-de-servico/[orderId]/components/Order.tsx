@@ -139,7 +139,8 @@ export function Order({ id }: Props) {
     <PermissionGate permissions={['sale:order:view']}>
       <div
         className={cn(
-          'space-y-5',
+          // Tela compacta (Maicol, 29/12/2026): ver .sale-compact
+          'sale-compact space-y-5',
           // (isMutating || isFetching) && 'pointer-events-none',
         )}
       >

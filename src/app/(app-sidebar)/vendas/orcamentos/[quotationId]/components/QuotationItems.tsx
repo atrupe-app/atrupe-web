@@ -1248,14 +1248,14 @@ export function QuotationItems({ data }: Props) {
             <Button
               type="button"
               variant="none"
-              className="flex justify-center items-center h-full w-full gap-3 py-8 disabled:bg-transparent disabled:opacity-50"
+              className="flex justify-center items-center h-full w-full gap-2 py-2 disabled:bg-transparent disabled:opacity-50"
               onClick={() => openChangeModal(true, 'productsList')}
               disabled={actionDisabled('addItem', status)}
             >
               <FeaturedIcon
                 tone={actionDisabled('addItem', status) ? 'neutral' : 'brand'}
                 Icon={IconPlus}
-                size="lg"
+                size="sm"
               />
               <p className="text-sm text-gray-600 font-medium">
                 Adicionar item

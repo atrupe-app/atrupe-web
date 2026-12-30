@@ -70,7 +70,9 @@ export function CutPlanButton({ quotationId }: { quotationId?: string }) {
       return res.success ? (res.data as CutPlan) : { items: [] }
     },
   })
-  if (!quotationId || !hasFeature(FEATURES.PRODUCTS.PRODUCT_COMPOSITION)) {
+  // Só com a base de custos (PRO): o plano sai dos materiais da composição,
+  // que o LITE não tem; lá o botão abria vazio (Maicol, 29/12/2026)
+  if (!quotationId || !hasFeature(FEATURES.COSTS.COST_BASE)) {
     return null
   }
   // Só as listas: um corpo de outro formato não derruba a janela

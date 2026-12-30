@@ -11,7 +11,6 @@ import { toast } from 'sonner'
 // do clique que gera o PDF
 import { CancelOrder } from './CancelOrder'
 import { EmitNfe } from './EmitNfe'
-import { ReprocessApproval } from './ReprocessApproval'
 import { RedoOrder } from './RedoOrder'
 import { RentalActions } from './RentalActions'
 import { CutPlanButton } from './CutPlanButton'
@@ -137,13 +136,11 @@ export function OrderActions({ data }: Props) {
           )}
         </div>
         <div className="flex flex-wrap gap-4">
-          {canCancel && data?.quotation?.id ? (
-            <PermissionGate
-              permissions={['sale:order:create', 'sale:quotation:edit']}
-            >
-              <ReprocessApproval quotationId={data.quotation.id} />
-            </PermissionGate>
-          ) : null}
+          {/* "Reprocessar aprovação" saiu do topo (Maicol, 29/12/2026): é
+              conserto raro e ocupava lugar de ação do dia a dia. A rota
+              continua no servidor; o aviso na própria ordem, com a tentativa
+              automática, vem em seguida (ReprocessApproval.tsx fica para
+              ele) */}
           {/* Refazer a O.S. (GP-51): cancela e cria a nova ligada */}
           {data?.id ? (
             <RedoOrder
