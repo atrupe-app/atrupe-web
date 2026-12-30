@@ -11,7 +11,8 @@ import { Button } from '@/components/ui/button'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { formatCurrencyToBrl } from '@/lib/utils'
 
-import { unitSymbol, type ChargeLine } from '../assembly'
+import { SuggestedIsCost } from './SuggestedIsCost'
+import { suggestedCoversCost, unitSymbol, type ChargeLine } from '../assembly'
 
 const money = (value: number | null) =>
   value === null ? '-' : formatCurrencyToBrl(value)
@@ -97,6 +98,8 @@ export function ChargeCosts({
                     {charge.suggestedUnitPrice ? (
                       same ? (
                         <span className="text-xs text-gray">Já é o preço.</span>
+                      ) : !suggestedCoversCost(charge.sale, charge.cost) ? (
+                        <SuggestedIsCost />
                       ) : (
                         <PermissionGate permissions={canEdit}>
                           <Button

@@ -81,6 +81,7 @@ import { QUOTATION_DATA_QUERY_KEY } from '../../[quotationId]/components/Quotati
 import { FeatureGate } from '@/components/common/FeatureGate'
 import { FEATURES } from '@/consts/features'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { useCompositionPrice } from '@/hooks/useCompositionPrice'
 import { SaleCompositionFields } from './SaleCompositionFields'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { PrintCountPanel } from './PrintCountPanel'
@@ -495,7 +496,37 @@ export function QuotationProdDetailModal({
     width: Number(watch('items.0.width') || 0) / 1000,
     height: Number(watch('items.0.height') || 0) / 1000,
   }
-  const baseUnitCost = product?.items?.[0]?.unitCost ?? null
+  // O produto que acompanha a composição (DC-14, 29/12/2026): o preço é o que
+  // ela calcula na medida e com as escolhas do item. Sem o cálculo (faixa de
+  // quantidade, sugerido abaixo do custo), vale o do cadastro
+  const followsComposition =
+    open &&
+    !!product?.priceFromComposition &&
+    product.compositionStatus === 'RELEASED' &&
+    !!composition &&
+    (watch('items') || []).length === 1 &&
+    compositionMeasure.quantity > 0 &&
+    ((watch('items.0.unitKind') ?? 'UNITY') !== 'AREA' ||
+      (compositionMeasure.width > 0 && compositionMeasure.height > 0))
+  const {
+    key: priceKey,
+    pending: pricePending,
+    price: compositionPrice,
+  } = useCompositionPrice(
+    followsComposition && product && composition
+      ? {
+          productId: product.id,
+          measure: compositionMeasure,
+          extras: composition.extras,
+          times: composition.times,
+          choices: composition.choices,
+          optionals: composition.optionals,
+          lists: composition.lists,
+        }
+      : null,
+  )
+  const baseUnitCost =
+    compositionPrice?.unitCost ?? product?.items?.[0]?.unitCost ?? null
 
   // Variações do produto (PV-6, do LITE em diante): o vendedor escolhe uma,
   // e o preço e o nome do item seguem a escolha. Com variação escolhida,
@@ -617,6 +648,30 @@ export function QuotationProdDetailModal({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [itemQuantity, activeTier?.from, tiers.length, tiersRes, variationId])
 
+  // Na edição, o preço gravado fica até a medida ou a escolha mudar
+  const savedPriceKey = React.useRef<string | null>(null)
+  useEffect(() => {
+    savedPriceKey.current = null
+  }, [open, data?.id])
+  useEffect(() => {
+    if (!priceKey || pricePending) return
+    if (editMode && savedPriceKey.current === null) {
+      savedPriceKey.current = priceKey
+      return
+    }
+    if (editMode && savedPriceKey.current === priceKey) return
+    // Mudou uma vez: daqui em diante o preço segue a medida, mesmo que ela
+    // volte à gravada
+    if (editMode) savedPriceKey.current = ''
+    // Com faixa de quantidade, o preço é o dela (efeito acima)
+    if (activeTier || baseUnitCost === null) return
+    setValue('items.0.unitCost', baseUnitCost)
+    const { total, measurementValue } = calculateSalesValue(0)
+    setValue('items.0.salePrice', total)
+    setValue('items.0.measurementValue', measurementValue)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [priceKey, pricePending, baseUnitCost, open, product?.id])
+
   // Limite de desconto já na janela do produto (ALT-8, decisão de
   // 24/10/2026): com o preço editado abaixo do cadastro, o orçamento inteiro
   // é medido contra o preço base, a mesma conta da janela Valores. O preço do
@@ -692,6 +747,15 @@ export function QuotationProdDetailModal({
   const exceedsPriceLimit =
     !!priceLimit && priceLimit.percentage > (maxDiscount ?? 0)
 
+  // O aviso só vale com o preço calculado no campo: o gravado e o digitado
+  // são do vendedor
+  const usesCompositionPrice =
+    !!compositionPrice &&
+    Math.abs(
+      Number(watch('items.0.unitCost') || 0) - compositionPrice.unitCost,
+    ) <=
+      compositionPrice.unitCost * 1e-6
+
   if (!open) return null
 
   function handleToggleModal(open: boolean) {
@@ -749,6 +813,8 @@ export function QuotationProdDetailModal({
       // servidor calcula o retrato da venda (ORC-10)
       variationId: !editMode && variationId ? variationId : undefined,
       composition: composition ? choicesOf(composition) : undefined,
+      // O valor já saiu da composição: o servidor não o calcula de novo
+      compositionPriced: !editMode && compositionPrice ? true : undefined,
     })
     if (printSpec !== undefined || offsetSpec !== undefined) {
       // A sangria do item e as cores do trabalho offset vão juntas
@@ -1294,6 +1360,13 @@ export function QuotationProdDetailModal({
                           width="max-sm:basis-full flex-[1_0_130px]"
                         />
                       </PermissionGate>
+                      {index === 0 && usesCompositionPrice && (
+                        <PermissionGate permissions={['values:values:view']}>
+                          <p className="w-full text-xs text-gray">
+                            Preço calculado pela composição para esta medida.
+                          </p>
+                        </PermissionGate>
+                      )}
                       {belowMinimum(index) && (
                         <p
                           className="w-full text-xs text-error-600"
@@ -1563,7 +1636,7 @@ export function QuotationProdDetailModal({
               className="gap-2"
               form="new-product"
               RightIcon={IconCircleCheck}
-              disabled={isLoading || exceedsPriceLimit}
+              disabled={isLoading || exceedsPriceLimit || pricePending}
               isLoading={isSubmitting}
             >
               Salvar

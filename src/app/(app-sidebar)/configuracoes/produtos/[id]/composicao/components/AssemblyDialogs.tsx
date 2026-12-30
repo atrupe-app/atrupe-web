@@ -487,6 +487,12 @@ const emptyLine = (kind: ResourceKind): NewLineValues => ({
   people: 1,
 })
 
+// O recurso por m² já entra calculado pela área (29/12/2026): em "Unidade",
+// uma lona de 3 m² custava 1 m², sem aviso. Nas outras unidades o cálculo
+// depende do uso (metro pode ser perímetro ou largura) e fica com a pessoa
+const defaultFormula = (unit?: string): FormulaKey =>
+  unit === 'm²' ? 'PER_AREA' : 'PER_UNIT'
+
 // Pessoas na mão de obra (IP-13, decidido em 05/10/2026): quantas trabalham
 // ao mesmo tempo. Multiplica o tempo da linha: duas pessoas por 30 minutos
 // são 60 minutos de mão de obra. Inteiro, padrão 1
@@ -635,6 +641,8 @@ export function NewLineDialog({
   const [formulaOpen, setFormulaOpen] = useState(false)
   // O cálculo escolhido em "Outro cálculo", à espera do campo novo
   const [fieldFor, setFieldFor] = useState<FormulaKey | null>(null)
+  // O tipo de cálculo acompanha o recurso até a pessoa escolher o dela
+  const [formulaChosen, setFormulaChosen] = useState(false)
   const [values, setValues] = useState<NewLineValues>(emptyLine(initialKind))
   // O recurso que falta é cadastrado daqui, sem sair da composição
   // (20/11/2026): o material abre o cadastro por cima; máquina e mão de obra
@@ -657,6 +665,7 @@ export function NewLineDialog({
   useEffect(() => {
     if (block) {
       setValues(emptyLine(initialKind))
+      setFormulaChosen(false)
       // Busca e filtro são de uma abertura só: o "m" escolhido no material
       // não pode esconder a mão de obra na próxima
       setSearch('')
@@ -731,8 +740,11 @@ export function NewLineDialog({
   // (a lona, a impressora) e a pessoa edita se quiser. Se ela já escreveu
   // um nome seu, a escolha não o apaga
   const toggle = (id: string) => {
+    const picked = available.find((item) => item.id === id)
+    // Na escolha entre vários, vale a unidade do primeiro marcado
+    const first = values.mode === 'SINGLE' ? picked : (chosen[0] ?? picked)
+    if (!formulaChosen) set('formula', defaultFormula(first?.unit))
     if (values.mode === 'SINGLE' && !paperPick) {
-      const picked = available.find((item) => item.id === id)
       const previous = chosen[0]?.name || ''
       const keepsOwnName =
         values.name.trim() !== '' && values.name.trim() !== previous
@@ -1088,6 +1100,7 @@ export function NewLineDialog({
                     setFieldFor(formula)
                     return
                   }
+                  setFormulaChosen(true)
                   setValues((current) => ({
                     ...current,
                     formula,
@@ -1112,6 +1125,7 @@ export function NewLineDialog({
                   onOpenChange={(next) => !next && setFieldFor(null)}
                   onSave={async (field) => {
                     if (!fieldFor || !(await onCreateField(field))) return false
+                    setFormulaChosen(true)
                     setValues((current) => ({
                       ...current,
                       formula: fieldFor,
@@ -1132,6 +1146,7 @@ export function NewLineDialog({
                   onSave={async (formulaValues) => {
                     const id = await onCreateFormula(formulaValues)
                     if (!id) return false
+                    setFormulaChosen(true)
                     setValues((current) => ({
                       ...current,
                       formula: 'CUSTOM',

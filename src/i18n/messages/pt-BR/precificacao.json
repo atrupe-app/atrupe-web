@@ -1,6 +1,6 @@
 {
   "inicio": {
-    "thePriceBecomesTheBuild": "O preço passa a ser o da composição na medida padrão.",
+    "thePriceBecomesTheComposition": "O preço passa a ser o da composição e a acompanha. No produto com variação ou com mais de uma cobrança, ele fica fixo no valor de agora.",
     "thePriceBecomesCostMarkup": "O preço passa a ser custo × markup, como preço variável: ele acompanha o custo e preserva o lucro desejado.",
     "currentPrice": "Preço atual",
     "marginBefore": "Margem antes",
@@ -56,6 +56,7 @@
     "costUpdatedOn": "Custo atualizado em",
     "priceType": "Tipo de preço",
     "priceCharged": "Preço praticado",
+    "setupNeeded": "Falta configurar",
     "theProductPriceIsSet": "O preço do produto é definido no cadastro do produto",
     "youDonTHavePermission": "Você não tem permissão para visualizar a precificação.",
     "bringsLaborMachineMaterialAnd": "Reúne o preço de mão de obra, máquinas, materiais e produtos num lugar só."

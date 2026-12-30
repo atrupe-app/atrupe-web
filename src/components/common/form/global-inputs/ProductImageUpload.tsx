@@ -39,6 +39,15 @@ interface Props<T extends FieldValues> {
    * a foto acima dele é recusada
    */
   compress?: ImageSize
+  /** Avisa quando o envio começa e termina, para a tela segurar o salvar */
+  onBusyChange?: (busy: boolean) => void
+}
+
+/** O que a foto aceita: PDF e SVG não abrem como imagem no sistema. */
+const ACCEPTED_IMAGES = {
+  'image/png': [],
+  'image/jpeg': [],
+  'image/webp': [],
 }
 
 export function ProductImageUpload<T extends FieldValues>({
@@ -49,6 +58,7 @@ export function ProductImageUpload<T extends FieldValues>({
   customHelpText,
   maxSize = 1024 * 50, // 50KB
   compress,
+  onBusyChange,
 }: Props<T>) {
   const { handleUpload, isUploading, setUploadedFiles, uploadedFiles } =
     useUploadFile()
@@ -88,23 +98,29 @@ export function ProductImageUpload<T extends FieldValues>({
                 <FileUploader
                   multiple={false}
                   maxFileCount={1}
+                  accept={ACCEPTED_IMAGES}
                   // Com a redução, quem recusa acima de 10 MB é o
                   // compressImage, com o tamanho da imagem e a sugestão
                   maxSize={compress ? Infinity : maxSize}
                   onUpload={async (files: File[]) => {
-                    let toSend = files
-                    if (compress) {
-                      try {
-                        toSend = await Promise.all(
-                          files.map((file) => compressImage(file, compress)),
-                        )
-                      } catch {
-                        // O erro aparece abaixo da caixa (compressionError)
-                        return
+                    onBusyChange?.(true)
+                    try {
+                      let toSend = files
+                      if (compress) {
+                        try {
+                          toSend = await Promise.all(
+                            files.map((file) => compressImage(file, compress)),
+                          )
+                        } catch {
+                          // O erro aparece abaixo da caixa (compressionError)
+                          return
+                        }
                       }
+                      const res = await handleUpload(toSend)
+                      if (res) field.onChange(res)
+                    } finally {
+                      onBusyChange?.(false)
                     }
-                    const res = await handleUpload(toSend)
-                    if (res) field.onChange(res)
                   }}
                   customHelpText={
                     customHelpText ??

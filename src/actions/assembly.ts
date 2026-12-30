@@ -190,6 +190,8 @@ type ApiAssembly = {
   code: string
   unitKind: UnitKind
   unitPrice: number | null
+  priceFromComposition?: boolean
+  canFollowComposition?: boolean
   unitAmount: number
   technicalDescription: string
   allowEditValues: boolean
@@ -372,6 +374,8 @@ const toAssembly = (hostId: string, api: ApiAssembly): ComputedAssembly => ({
   dimension: api.dimension,
   unitKind: api.unitKind,
   unitPrice: api.unitPrice,
+  priceFromComposition: !!api.priceFromComposition,
+  canFollowComposition: !!api.canFollowComposition,
   measure: measureOf(api.measure),
   unitAmount: api.unitAmount,
   allowEditValues: api.allowEditValues,
@@ -559,6 +563,7 @@ const AMOUNT_FIELD: Partial<Record<UnitKind, string>> = {
 
 type ApiItem = {
   id: string
+  name: string
   unitKind: UnitKind | null
   unitCost: number | null
   width: number | null
@@ -627,6 +632,10 @@ export const updateAssembly = async ({
   ] as const) {
     if (values[key] !== undefined) product[key] = values[key]
   }
+  // O preço informado é tabelado: deixa de acompanhar a composição (DC-14)
+  if (!host.variationId && values.unitPrice !== undefined) {
+    product.priceFromComposition = false
+  }
   const touchesItem =
     (!host.variationId && values.unitPrice !== undefined) ||
     values.unitKind !== undefined ||
@@ -666,6 +675,8 @@ export const updateAssembly = async ({
     product.items = [
       {
         id: main.id,
+        // Sem o nome a API recusava a gravação ("Erro desconhecido")
+        name: main.name,
         unitKind,
         unitCost: next.unitCost,
         salePrice,
@@ -673,7 +684,7 @@ export const updateAssembly = async ({
         height: next.height,
         ...(field ? { [field]: (next as Record<string, unknown>)[field] } : {}),
       },
-      ...items.slice(1).map((item) => ({ id: item.id })),
+      ...items.slice(1).map((item) => ({ id: item.id, name: item.name })),
     ]
   }
   if (Object.keys(product).length) {

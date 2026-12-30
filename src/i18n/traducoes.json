@@ -29074,5 +29074,53 @@
   "68c2749f67": {
     "es": "salió de la lista. Vuelve si entra algo nuevo o si sigue pendiente en 7 días.",
     "en": "is off the list. It comes back if something new comes in or if it is still pending in 7 days."
+  },
+  "d95bbb166a": {
+    "es": "La imagen todavía se está enviando.",
+    "en": "The image is still uploading."
+  },
+  "619b81fa90": {
+    "es": "Espere a que aparezca en la pestaña Personalización y guarde.",
+    "en": "Wait for it to appear in the Customization tab, then save."
+  },
+  "e78da474b2": {
+    "es": "CNPJ no válido. Revise los números.",
+    "en": "Invalid CNPJ. Check the numbers."
+  },
+  "da2387c49b": {
+    "es": "{name} no se envió.",
+    "en": "{name} was not uploaded."
+  },
+  "8212b2df0a": {
+    "es": "El precio sugerido no supera el costo. Complete los impuestos y el margen en Precios o el precio de los recursos.",
+    "en": "The suggested price does not exceed the cost. Fill in taxes and margin in Pricing, or the price of the resources."
+  },
+  "41412385e5": {
+    "es": "Abrir Precios",
+    "en": "Open Pricing"
+  },
+  "9622369f2e": {
+    "es": "Falta configurar",
+    "en": "Setup needed"
+  },
+  "0ad0db2858": {
+    "es": "Aparece en el menú lateral contraído y en la pestaña del navegador. Utilice solo el símbolo de su marca.",
+    "en": "Shown in the collapsed side menu and in the browser tab. Use only your brand's symbol."
+  },
+  "6bc987c373": {
+    "es": "El valor de venta sigue la composición. Para fijarlo, escriba un precio.",
+    "en": "The selling price follows the composition. To fix it, enter a price."
+  },
+  "db245fdcce": {
+    "es": "El valor de venta vuelve a seguir la composición cuando el precio sugerido supere el costo.",
+    "en": "The selling price follows the composition again once the suggested price exceeds the cost."
+  },
+  "fb78155684": {
+    "es": "El precio pasa a ser el de la composición y la sigue. En el producto con variación o con más de un cobro, queda fijo en el valor actual.",
+    "en": "The price becomes the composition price and follows it. For products with variations or more than one charge, it stays fixed at the current value."
+  },
+  "a55fab3bd2": {
+    "es": "Precio calculado por la composición para esta medida.",
+    "en": "Price calculated from the composition for this size."
   }
 }

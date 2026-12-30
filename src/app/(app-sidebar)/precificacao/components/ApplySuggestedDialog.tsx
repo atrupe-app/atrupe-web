@@ -30,6 +30,7 @@ import {
 } from '@/components/ui/dialog'
 
 // Components
+import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
 // Types
@@ -62,6 +63,7 @@ export function ApplySuggestedDialog({
   onOpenChange,
   onApplied,
 }: Props) {
+  const queryClient = useQueryClient()
   const [items, setItems] = useState<SuggestedPriceItem[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
@@ -101,6 +103,12 @@ export function ApplySuggestedDialog({
         ? '1 item passou a usar o preço sugerido'
         : `${result.data.applied} itens passaram a usar o preço sugerido`,
     )
+    if (group === 'products') {
+      queryClient.invalidateQueries({
+        queryKey: ['product'],
+        refetchType: 'none',
+      })
+    }
     onApplied()
     onOpenChange(false)
   }
@@ -112,7 +120,7 @@ export function ApplySuggestedDialog({
           <DialogTitle>Usar preço sugerido</DialogTitle>
           <DialogDescription>
             {group === 'products'
-              ? 'O preço passa a ser o da composição na medida padrão.'
+              ? 'O preço passa a ser o da composição e a acompanha. No produto com variação ou com mais de uma cobrança, ele fica fixo no valor de agora.'
               : 'O preço passa a ser custo × markup, como preço variável: ele acompanha o custo e preserva o lucro desejado.'}
           </DialogDescription>
         </DialogHeader>

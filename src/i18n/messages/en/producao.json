@@ -73,9 +73,6 @@
   },
   "gerenciador": {
     "sectorManager": "Sector manager",
-    "youDonTHavePermission": "You don't have permission to view production.",
-    "productionBoard": "Production board",
-    "eachDepartmentSQueueWith": "Each department's queue, with the schedule, who is working and the measured time.",
     "m": "{code} · {material}{valor} · {valor2} × {valor3} m",
     "logPrintRun": "Log print run",
     "jobsInASinglePrint": "{valor} jobs in a single print run. The length used, including waste, is split by the area of each one.",
@@ -112,6 +109,7 @@
     "schedule": "Schedule",
     "teamMemberSchedule": "Team member schedule",
     "occupancy": "Occupancy",
+    "productionBoard": "Production board",
     "helloTheDepartmentsYouWork": "Hello, {name}: the departments you work in",
     "yourUserIsNotLinked": "Your user is not linked to a production employee",
     "noManagerConfiguredCreateOne": "No manager configured. Create one per sector in Settings › Production.",
@@ -327,7 +325,9 @@
     "minutesOnTheFirstDay": "Minutes on the first day",
     "stayOnTheFirstDay": "{valor} stay on the first day and {valor2} move to the other.",
     "adjustmentReworkMissingMaterial": "Adjustment, rework, missing material…",
-    "texto10": "{asset} ·"
+    "texto10": "{asset} ·",
+    "youDonTHavePermission": "You don't have permission to view production.",
+    "eachDepartmentSQueueWith": "Each department's queue, with the schedule, who is working and the measured time."
   },
   "produtividade": {
     "productivity": "Productivity",
@@ -354,12 +354,10 @@
     "finish": "Finish",
     "theDeliveryDeadlineHasPassed": "The delivery deadline has passed.",
     "deliveryIsAtRiskWhat": "Delivery is at risk: what's left in the chain doesn't fit within the deadline.",
-    "approval": "Approval",
     "changeDelivery": "Change delivery",
     "cancelProject": "Cancel project",
     "firstDeadline": "First deadline",
     "currentDeadline": "Current deadline",
-    "overdue": "Overdue",
     "atRisk": "At risk",
     "oneForEachStepOf": "One for each step of the items' build-up, in the size sold. Finishing waits for the base when its type requires it.",
     "typeCurrentStep": "Type · current step",
@@ -384,12 +382,13 @@
     "noProjectsFoundFor": "No projects found for \"{search}\"",
     "noProjectsWithStatus": "No projects with status: {label}",
     "theProjectIsCreatedWhen2": "The project is created when the sale is approved.",
+    "approval": "Approval",
+    "overdue": "Overdue",
     "deliveryAtRisk": "Delivery at risk",
     "open2": "Open {number}",
     "projectsInProduction": "Projects in production"
   },
   "setores": {
-    "eachDepartmentSJobList": "Each department’s job list, to complete what belongs to it.",
     "jobsForProductsWithoutAn": "Jobs for products without an approved composition stay here. Those with a composition are in the Production manager.",
     "noActiveProductionDepartmentTick": "No active production department. Tick the departments in Settings › Departments.",
     "thisSectorSJobsCompleting": "This sector's jobs. Completing here completes the sector icon in the Delivery schedule.",
@@ -420,7 +419,8 @@
     "orderDescription": "Order description",
     "note": "Note",
     "itemWorkflow": "Item workflow",
-    "openTheOrder": "Open the order"
+    "openTheOrder": "Open the order",
+    "eachDepartmentSJobList": "Each department’s job list, to complete what belongs to it."
   },
   "veiculos": {
     "requestAVehicle": "Request a vehicle",
