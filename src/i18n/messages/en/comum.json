@@ -145,6 +145,7 @@
     "theFileIsOver4": "The file is over 4 MB. Send a shorter audio or a smaller photo.",
     "openingTheMicrophone": "Opening the microphone…",
     "cancelRecording": "Cancel recording",
+    "stopAndSend": "Stop and send",
     "stopAndTranscribe": "Stop and transcribe",
     "recordYourQuestionAsAudio": "Record your question as audio",
     "recordAudio": "Record audio",

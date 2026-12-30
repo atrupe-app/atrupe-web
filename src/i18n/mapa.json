@@ -2797,7 +2797,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/avaliacao/contas-trial/components/TrialAccountHistoryDialog/index.tsx:147 (jsx)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/ClientHistoryDialog/index.tsx:216 (jsx)",
-   "src/components/ai/AiChatWidget.tsx:618 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:635 (atributo:aria-label)"
   ]
  },
  "admin.avaliacao.estaAcaoEIrreversivel": {
@@ -6326,7 +6326,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/integracoes/components/AiAccessForm.tsx:114 (jsx)",
-   "src/components/ai/AiChatWidget.tsx:361 (jsx)"
+   "src/components/ai/AiChatWidget.tsx:380 (jsx)"
   ]
  },
  "admin.sistema.ate": {
@@ -10345,7 +10345,7 @@
   "usos": [
    "src/app/(app-sidebar)/loading.tsx:10 (atributo:aria-label)",
    "src/app/loading.tsx:10 (atributo:aria-label)",
-   "src/components/ai/AiChatWidget.tsx:470 (atributo:aria-label)",
+   "src/components/ai/AiChatWidget.tsx:489 (atributo:aria-label)",
    "src/components/ai/AiStartPanel.tsx:195 (atributo:aria-label)"
   ]
  },
@@ -15075,7 +15075,7 @@
  "comum.components.askAboutOperationsReportsAnd": {
   "pt": "Consulte a operação, os relatórios e o uso do sistema. O que ele propõe, você confere e aplica.",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:363 (jsx)"
+   "src/components/ai/AiChatWidget.tsx:382 (jsx)"
   ]
  },
  "comum.components.atBy": {
@@ -15092,13 +15092,13 @@
  "comum.components.attachAudio": {
   "pt": "Anexar áudio",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:227 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:229 (jsx)"
   ]
  },
  "comum.components.attachAudioOrPhoto": {
   "pt": "Anexar áudio ou foto",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:227 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:229 (jsx)"
   ]
  },
  "comum.components.balanceDueOnPickup": {
@@ -15194,8 +15194,8 @@
  "comum.components.cancelRecording": {
   "pt": "Cancelar a gravação",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:120 (atributo:aria-label)",
-   "src/components/ai/AiMediaInput.tsx:159 (atributo:aria-label)"
+   "src/components/ai/AiMediaInput.tsx:122 (atributo:aria-label)",
+   "src/components/ai/AiMediaInput.tsx:161 (atributo:aria-label)"
   ]
  },
  "comum.components.cannotPost": {
@@ -15777,7 +15777,7 @@
  "comum.components.deleteConversation": {
   "pt": "Excluir conversa",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:417 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:436 (atributo:aria-label)"
   ]
  },
  "comum.components.deliveryAndPaymentTermsWill": {
@@ -16682,7 +16682,7 @@
  "comum.components.monthlyQuotaUsedUp": {
   "pt": "Cota do mês esgotada",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:592 (atributo:placeholder)"
+   "src/components/ai/AiChatWidget.tsx:611 (atributo:placeholder)"
   ]
  },
  "comum.components.moreFilters": {
@@ -16840,8 +16840,8 @@
  "comum.components.newConversation": {
   "pt": "Nova conversa",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:384 (jsx)",
-   "src/components/ai/AiChatWidget.tsx:458 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:403 (jsx)",
+   "src/components/ai/AiChatWidget.tsx:477 (atributo:aria-label)"
   ]
  },
  "comum.components.newPaymentMethod": {
@@ -16897,7 +16897,7 @@
  "comum.components.noConversationsYet": {
   "pt": "Nenhuma conversa ainda.",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:425 (jsx)"
+   "src/components/ai/AiChatWidget.tsx:444 (jsx)"
   ]
  },
  "comum.components.noCustomersFound": {
@@ -17059,7 +17059,7 @@
  "comum.components.openAiAssistant": {
   "pt": "Abrir assistente IA",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:343 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:362 (atributo:aria-label)"
   ]
  },
  "comum.components.openAiAssistantForToday": {
@@ -17069,7 +17069,7 @@
    "valor"
   ],
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:342 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:361 (atributo:aria-label)"
   ]
  },
  "comum.components.openThePart": {
@@ -17087,7 +17087,7 @@
  "comum.components.openingTheMicrophone": {
   "pt": "Abrindo o microfone…",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:114 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:116 (jsx)"
   ]
  },
  "comum.components.osProdutosConstantesDaNota": {
@@ -17378,7 +17378,7 @@
  "comum.components.readingTheFile": {
   "pt": "Lendo o arquivo...",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:231 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:233 (jsx)"
   ]
  },
  "comum.components.recebemosDe": {
@@ -17393,7 +17393,7 @@
  "comum.components.recordAudio": {
   "pt": "Gravar áudio",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:217 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:219 (jsx)"
   ]
  },
  "comum.components.recordFromBeforeSeptember22": {
@@ -17405,8 +17405,8 @@
  "comum.components.recordYourQuestionAsAudio": {
   "pt": "Gravar a pergunta por áudio",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:198 (atributo:aria-label)",
-   "src/components/ai/AiMediaInput.tsx:199 (atributo:title)"
+   "src/components/ai/AiMediaInput.tsx:200 (atributo:aria-label)",
+   "src/components/ai/AiMediaInput.tsx:201 (atributo:title)"
   ]
  },
  "comum.components.remindMeTomorrow": {
@@ -17546,7 +17546,7 @@
  "comum.components.seeConversations": {
   "pt": "Ver as conversas",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:445 (atributo:aria-label)"
+   "src/components/ai/AiChatWidget.tsx:464 (atributo:aria-label)"
   ]
  },
  "comum.components.seeInTheAssistant": {
@@ -17870,15 +17870,20 @@
  "comum.components.stillWorkingOnTheAnswer": {
   "pt": "Ainda trabalhando na resposta...",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:567 (jsx)"
+   "src/components/ai/AiChatWidget.tsx:586 (jsx)"
+  ]
+ },
+ "comum.components.stopAndSend": {
+  "pt": "Parar e enviar",
+  "usos": [
+   "src/components/ai/AiMediaInput.tsx:151 (atributo:aria-label)",
+   "src/components/ai/AiMediaInput.tsx:152 (atributo:title)"
   ]
  },
  "comum.components.stopAndTranscribe": {
   "pt": "Parar e transcrever",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:149 (atributo:aria-label)",
-   "src/components/ai/AiMediaInput.tsx:150 (atributo:title)",
-   "src/components/ai/AiMediaInput.tsx:174 (jsx)"
+   "src/components/ai/AiMediaInput.tsx:176 (jsx)"
   ]
  },
  "comum.components.subscriptionInThisSystemSince": {
@@ -18161,7 +18166,7 @@
  "comum.components.theFileIsOver4": {
   "pt": "O arquivo passa de 4 MB. Envie um áudio mais curto ou uma foto menor.",
   "usos": [
-   "src/components/ai/AiMediaInput.tsx:56 (aviso)"
+   "src/components/ai/AiMediaInput.tsx:58 (aviso)"
   ]
  },
  "comum.components.theFirstContractWasAccepted": {
@@ -18334,7 +18339,7 @@
  "comum.components.typeYourQuestion": {
   "pt": "Digite sua pergunta",
   "usos": [
-   "src/components/ai/AiChatWidget.tsx:592 (atributo:placeholder)"
+   "src/components/ai/AiChatWidget.tsx:611 (atributo:placeholder)"
   ]
  },
  "comum.components.unitPrice": {
@@ -20872,9 +20877,9 @@
    "src/app/sandbox/modal/page.tsx:432 (propriedade:label)",
    "src/app/sandbox/modal/page.tsx:444 (propriedade:label)",
    "src/app/sandbox/modal/page.tsx:456 (propriedade:label)",
-   "src/components/ai/AiMediaInput.tsx:121 (atributo:title)",
-   "src/components/ai/AiMediaInput.tsx:160 (atributo:title)",
-   "src/components/ai/AiMediaInput.tsx:182 (jsx)",
+   "src/components/ai/AiMediaInput.tsx:123 (atributo:title)",
+   "src/components/ai/AiMediaInput.tsx:162 (atributo:title)",
+   "src/components/ai/AiMediaInput.tsx:184 (jsx)",
    "src/components/common/DuplicateQuotationButton.tsx:191 (jsx)",
    "src/components/common/fiscal/CorrectionLetterDialog.tsx:430 (jsx)",
    "src/components/common/fiscal/ExportXmlButton.tsx:157 (jsx)",
@@ -78510,7 +78515,7 @@
   "pt": "Sua empresa usou as mensagens do assistente deste mês.",
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/components/AiQuotationDraftDialog.tsx:120 (jsx)",
-   "src/components/ai/AiChatWidget.tsx:582 (jsx)"
+   "src/components/ai/AiChatWidget.tsx:601 (jsx)"
   ]
  },
  "vendas.ordensDeServico.addFiles": {

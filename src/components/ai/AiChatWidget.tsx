@@ -281,6 +281,25 @@ export function AiChatWidget() {
 
   const ask = (text: string) => send(text, { currentPath: pathname })
 
+  // A pergunta por áudio vai assim que a gravação termina, junto do que já
+  // estava digitado. Se nesse meio tempo a pessoa trocou de conversa ou já
+  // enviou outra pergunta, o texto fica no campo, para não se perder
+  const receiveAudio = (text: string, recordedIn?: string) => {
+    const typed = message.trim()
+    const full = typed ? `${typed} ${text}` : text
+    if (loading || exceeded || recordedIn !== conversationId) {
+      setMessage(full)
+      return
+    }
+    send(full, { currentPath: pathname })
+  }
+  // A transcrição demora: na volta vale o estado da tela de agora, e não o
+  // de quando a gravação parou
+  const latestAudio = useRef(receiveAudio)
+  useEffect(() => {
+    latestAudio.current = receiveAudio
+  })
+
   // O pedido de um botão de contexto: abre o chat numa conversa nova e
   // envia na hora
   const request = useAiChat((state) => state.request)
@@ -605,9 +624,7 @@ export function AiChatWidget() {
                     compact
                     disabled={exceeded || loading}
                     onText={({ text }) =>
-                      setMessage((current) =>
-                        current.trim() ? `${current.trim()} ${text}` : text,
-                      )
+                      latestAudio.current(text, conversationId)
                     }
                   />
                   <Button
