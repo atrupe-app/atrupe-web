@@ -551,22 +551,10 @@ export function QuotationItems({ data }: Props) {
                                 Produto inativo
                               </Badge>
                             )}
-                            {/* A composição em montagem não entra no custo
-                                (IP-14 revisto em 29/10/2026): o item vende
-                                pelo cadastro e avisa. Só do PRO em diante:
-                                o LITE não tem a composição nem o custo
-                                (Lista Lite 30/11/2026, item 6) */}
-                            {hasFeature(FEATURES.COSTS.COST_BASE) &&
-                              item.product?.hasComposition &&
-                              item.product?.compositionStatus === 'DRAFT' && (
-                                <Badge
-                                  status
-                                  variant="warningLight"
-                                  title="A composição deste produto ainda não foi aprovada: o item usa o preço do cadastro, sem custo"
-                                >
-                                  Custo não conferido
-                                </Badge>
-                              )}
+                            {/* O aviso de composição em montagem ("Custo não
+                                conferido") saiu do orçamento (Maicol,
+                                30/12/2026): é assunto do cadastro do produto,
+                                não de quem vende */}
                             {item?.notes ? (
                               <IconMessage
                                 size={ICON_SIZE.sm}
