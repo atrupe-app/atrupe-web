@@ -23,16 +23,12 @@ import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 
 // Components
 import { PermissionGate } from '@/components/common/PermissionGate'
+
+// Components
+import { VariationPicker } from './VariationPicker'
 
 // Actions
 import {
@@ -143,40 +139,18 @@ export function MaterialItemDialog({
                 Vendido por {material.unit} · {material.sector}
               </p>
               {material.variations.length > 0 && (
-                <div className="space-y-2">
-                  {/* Numa caixa de escolha, como no produto (12/12/2026) */}
-                  <label
-                    htmlFor="material-variation"
-                    className="text-sm font-medium text-gray-700"
-                  >
-                    Variação
-                  </label>
-                  <Select
-                    value={variationId ?? undefined}
-                    onValueChange={setVariationId}
-                  >
-                    <SelectTrigger id="material-variation">
-                      <SelectValue placeholder="Escolha a variação" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {material.variations.map((item) => (
-                        <SelectItem
-                          key={item.id}
-                          value={item.id}
-                          disabled={item.price === null}
-                        >
-                          {item.price === null
-                            ? `${item.name} (sem preço de venda)`
-                            : item.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  {needsVariation && (
-                    <p className="text-xs text-gray">
-                      Escolha a variação para o preço e o nome do item.
-                    </p>
-                  )}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <VariationPicker
+                    name="material"
+                    options={material.variations.map((item) => ({
+                      id: item.id,
+                      brand: item.brand,
+                      color: item.color,
+                      disabled: item.price === null,
+                    }))}
+                    value={variationId ?? ''}
+                    onChange={(id) => setVariationId(id || null)}
+                  />
                 </div>
               )}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -845,6 +845,13 @@ export function QuotationProdDetailModal({
       toast.error('Escolha a variação do produto')
       return
     }
+    // O material do produto com marca e cor: a produção precisa saber qual
+    if (composition?.missing?.length) {
+      toast.error(
+        `Falta escolher a marca ou a cor de ${composition.missing[0]}.`,
+      )
+      return
+    }
     // Função auxiliar para omitir campos undefined (null é mantido para limpar campos no backend)
     // eslint-disable-next-line
     const omitUndefined = (obj: Record<string, any>) => {

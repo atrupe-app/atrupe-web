@@ -66,7 +66,9 @@ export type LinePreview = {
     lineId: string
     name: string
     selectedId: string
-    options: { id: string; name: string }[]
+    // A marca e a cor do material: o vendedor escolhe sempre
+    required?: boolean
+    options: { id: string; name: string; brand?: string; color?: string }[]
   }[]
 }
 

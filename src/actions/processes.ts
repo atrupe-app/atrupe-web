@@ -203,6 +203,7 @@ type ApiResource = {
   profile?: { x: number; y: number; barLength: number | null }
   weight?: number
   materialType?: 'papel' | 'chapa' | 'perfil' | 'outros'
+  variationCount?: number
 }
 
 type ApiSector = {
@@ -701,6 +702,9 @@ export const getProcessResources = async () => {
         ...(resource.weight ? { weight: resource.weight } : {}),
         ...(resource.materialType
           ? { materialType: resource.materialType }
+          : {}),
+        ...(resource.variationCount
+          ? { variationCount: resource.variationCount }
           : {}),
       }),
     ),

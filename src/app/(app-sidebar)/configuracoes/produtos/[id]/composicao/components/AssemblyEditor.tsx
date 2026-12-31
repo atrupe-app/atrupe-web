@@ -1673,6 +1673,12 @@ function AssemblyEditorBody({
                                   </p>
                                 )
                               )}
+                              {line.saleVariations && (
+                                <p className="text-xs text-gray-500">
+                                  Marca e cor na venda:{' '}
+                                  {line.saleVariations.length} opções
+                                </p>
+                              )}
                               {/* No celular a tabela fica com Recurso e
                                   Venda: a quantidade vem aqui embaixo */}
                               {line.quantity !== null && (

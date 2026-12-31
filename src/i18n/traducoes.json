@@ -39,6 +39,10 @@
     "es": "Ya existe una serie de venta con este código.",
     "en": "A sales series with this code already exists."
   },
+  "2305085028": {
+    "es": "Falta elegir la marca o el color de {valor}.",
+    "en": "Choose the brand or the color of {valor}."
+  },
   "2457716835": {
     "es": "Error al crear el grupo",
     "en": "Error creating the group"
@@ -29266,5 +29270,41 @@
   "c742fc5f7f": {
     "es": "Para crear las variaciones, informe las marcas y los colores.",
     "en": "To create the variations, enter the brands and the colors."
+  },
+  "96ba98eb84": {
+    "es": "El vendedor elige la marca y el color en la venta",
+    "en": "The seller chooses the brand and the color at the sale"
+  },
+  "e30790c4e4": {
+    "es": "Marca y color en la venta: {valor} opciones",
+    "en": "Brand and color at the sale: {valor} options"
+  },
+  "4d7801a1b5": {
+    "es": "Escriba las marcas y los colores separados por coma. Puede ser solo la marca, solo el color o los dos: con los dos, el sistema crea una variación para cada combinación.",
+    "en": "Type the brands and the colors separated by commas. It can be only the brand, only the color or both: with both, the system creates one variation for each combination."
+  },
+  "9a2f75a812": {
+    "es": "En la venta aparecen los campos de marca y de color para que el vendedor elija.",
+    "en": "At the sale, the brand and color fields appear for the seller to choose."
+  },
+  "394aaf72f7": {
+    "es": "{prefix} · Marca",
+    "en": "{prefix} · Brand"
+  },
+  "9e776bf490": {
+    "es": "{prefix} · Color",
+    "en": "{prefix} · Color"
+  },
+  "7c9899d372": {
+    "es": "Elija la marca",
+    "en": "Choose the brand"
+  },
+  "e4b87cbd71": {
+    "es": "Elija primero la marca",
+    "en": "Choose the brand first"
+  },
+  "aa35894df9": {
+    "es": "Elija el color",
+    "en": "Choose the color"
   }
 }

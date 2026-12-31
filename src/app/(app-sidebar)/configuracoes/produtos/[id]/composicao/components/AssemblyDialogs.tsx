@@ -684,6 +684,9 @@ export function NewLineDialog({
   // A mão de obra do próprio setor aparece primeiro
   const available = resources
     .filter((item) => item.kind === values.kind && !takenIds.includes(item.id))
+    // O material inteiro, com a marca e a cor escolhidas na venda, é um
+    // recurso único; na escolha e na lista, cada variação é uma opção
+    .filter((item) => values.mode === 'SINGLE' || !item.variationCount)
     .sort((a, b) =>
       a.name.includes(block?.sector || '#')
         ? -1
@@ -1002,7 +1005,14 @@ export function NewLineDialog({
                         checked={values.optionIds.includes(item.id)}
                         onChange={() => toggle(item.id)}
                       />
-                      <span className="text-sm text-gray-800">{item.name}</span>
+                      <span className="text-sm text-gray-800">
+                        {item.name}
+                        {!!item.variationCount && (
+                          <span className="block text-xs text-gray">
+                            O vendedor escolhe a marca e a cor na venda
+                          </span>
+                        )}
+                      </span>
                     </span>
                     <span className="text-sm text-gray">{item.unit}</span>
                   </label>
@@ -2263,6 +2273,7 @@ export function OptionsDialog({
   const available = resources.filter(
     (item) =>
       item.kind === line.kind &&
+      !item.variationCount &&
       (line.mode !== 'CHOOSE' || !unit || item.unit === unit),
   )
   const repeated = line.options.some(

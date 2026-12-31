@@ -73,7 +73,12 @@ export function VariationsModal({ material, open, onOpenChange }: Props) {
   // o preço sai do modal de precificação, preço variável pelo markup ou fixo
   const pricingItemOf = (variation: MaterialVariation): PricingItem => ({
     id: `mat:${material?.id}:${variation.id}`,
-    name: `${material?.name} · ${variation.brand} ${variation.color}`.trim(),
+    name: [
+      material?.name,
+      [variation.brand, variation.color].filter(Boolean).join(' '),
+    ]
+      .filter(Boolean)
+      .join(' · '),
     code: material?.code || '',
     sector: material?.sector || '',
     unit: material ? materialUnitSymbol(material.unit) : '',
@@ -161,9 +166,9 @@ export function VariationsModal({ material, open, onOpenChange }: Props) {
                   {material.variations.map((variation) => (
                     <TableRow key={variation.id}>
                       <TableCell className="font-medium">
-                        {variation.brand}
+                        {variation.brand || '-'}
                       </TableCell>
-                      <TableCell>{variation.color}</TableCell>
+                      <TableCell>{variation.color || '-'}</TableCell>
                       <TableCell>
                         <Input
                           type="number"

@@ -216,7 +216,7 @@ export const registerMaterial = async ({
   const materialId = created.data.id
 
   let variationIds: string[] = []
-  if (brands.length && colors.length) {
+  if (brands.length || colors.length) {
     const res = await createItemNew({
       route: `/material/${materialId}/variation`,
       data: { brands, colors, cost: values.cost ?? null, price: null },

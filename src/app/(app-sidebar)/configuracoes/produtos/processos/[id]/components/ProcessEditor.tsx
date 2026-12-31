@@ -1221,6 +1221,12 @@ export function ProcessEditor({
                               {line.selected?.name}
                             </p>
                           )}
+                          {line.saleVariations && (
+                            <p className="text-xs text-gray-500">
+                              Marca e cor na venda: {line.saleVariations.length}{' '}
+                              opções
+                            </p>
+                          )}
                         </TableCell>
                         <TableCell>
                           {line.mode === 'LIST' ? (

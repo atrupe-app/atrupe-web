@@ -72,6 +72,8 @@ export type ItemComposition = {
   // Imagens de produção por etapa: o que cada setor deve produzir (28/12/2026)
   images?: { blockId: string; url: string; name?: string }[]
   summary: string[]
+  // Os materiais sem marca e cor escolhidas: o item não salva sem elas
+  missing?: string[]
 }
 
 export type QuotationItem = {

@@ -19,6 +19,7 @@ import { SelectBasic } from '@/components/common/form/FormSelect'
 import { InfoHint } from '@/components/common/InfoHint'
 import { useSectorColor } from '@/hooks/useSectorColor'
 import { StageImagesField } from './StageImagesField'
+import { VariationPicker } from './VariationPicker'
 
 // Types
 import type { ItemComposition } from '../../[quotationId]/composicao/types'
@@ -70,6 +71,10 @@ const NO_USAGE: SaleSheetUsage[] = []
 // (20/11/2026); a API antiga não manda `used`, e aí vale como usado
 const isUsed = (extra: { used?: boolean }) => extra.used !== false
 
+// A marca e a cor do material; com uma variação só, não há o que perguntar
+const asksVariation = (choice: { required?: boolean; options: unknown[] }) =>
+  !!choice.required && choice.options.length > 1
+
 const num = (value: number) =>
   value.toLocaleString('pt-BR', { maximumFractionDigits: 3 })
 
@@ -120,11 +125,14 @@ export function SaleCompositionFields({
       })),
     )
     setChoices(
-      saleForm.choices.map((choice) => ({
-        blockId: choice.blockId,
-        lineId: choice.lineId,
-        optionId: choice.defaultId,
-      })),
+      saleForm.choices
+        // A marca e a cor nascem em branco: é o vendedor quem escolhe
+        .filter((choice) => !asksVariation(choice))
+        .map((choice) => ({
+          blockId: choice.blockId,
+          lineId: choice.lineId,
+          optionId: choice.defaultId,
+        })),
     )
     setOptionals(
       saleForm.optionals.map((optional) => ({
@@ -167,6 +175,17 @@ export function SaleCompositionFields({
     extras.find((extra) => extra.fieldId === fieldId)?.value ?? 0
   const choiceValue = (lineId: string) =>
     choices.find((choice) => choice.lineId === lineId)?.optionId || ''
+  const setChoice = (
+    choice: { blockId: string; lineId: string },
+    optionId: string,
+  ) =>
+    setChoices((current) => [
+      ...current.filter((item) => item.lineId !== choice.lineId),
+      // Sem a cor, ainda não há escolha
+      ...(optionId
+        ? [{ blockId: choice.blockId, lineId: choice.lineId, optionId }]
+        : []),
+    ])
   const listValue = (lineId: string, optionId: string) =>
     lists.find(
       (entry) => entry.lineId === lineId && entry.optionId === optionId,
@@ -237,6 +256,15 @@ export function SaleCompositionFields({
             notes: notes.filter((item) => item.text.trim()),
             images,
             summary: summary(),
+            missing: saleForm.choices
+              .filter(
+                (choice) =>
+                  asksVariation(choice) &&
+                  !choice.options.some(
+                    (option) => option.id === choiceValue(choice.lineId),
+                  ),
+              )
+              .map((choice) => choice.name),
           }
         : undefined,
     )
@@ -361,29 +389,33 @@ export function SaleCompositionFields({
               )}
             </div>
           ))}
-          {saleForm.choices.map((choice) => (
-            <SelectBasic
+          {saleForm.choices
+            .filter((choice) => !choice.required)
+            .map((choice) => (
+              <SelectBasic
+                key={choice.lineId}
+                name={`choice-${choice.lineId}`}
+                label={choice.name}
+                options={choice.options.map((item) => ({
+                  value: item.id,
+                  label: item.name,
+                }))}
+                value={choiceValue(choice.lineId)}
+                onChange={(value) =>
+                  // Dentro de um <form>, o select recebe vazio quando o
+                  // formulário é reiniciado; a escolha sempre tem uma opção
+                  value && setChoice(choice, String(value))
+                }
+              />
+            ))}
+          {saleForm.choices.filter(asksVariation).map((choice) => (
+            <VariationPicker
               key={choice.lineId}
               name={`choice-${choice.lineId}`}
-              label={choice.name}
-              options={choice.options.map((item) => ({
-                value: item.id,
-                label: item.name,
-              }))}
+              prefix={choice.name}
+              options={choice.options}
               value={choiceValue(choice.lineId)}
-              onChange={(value) =>
-                // Dentro de um <form>, o select recebe vazio quando o
-                // formulário é reiniciado; a escolha sempre tem uma opção
-                value &&
-                setChoices((current) => [
-                  ...current.filter((item) => item.lineId !== choice.lineId),
-                  {
-                    blockId: choice.blockId,
-                    lineId: choice.lineId,
-                    optionId: String(value),
-                  },
-                ])
-              }
+              onChange={(id) => setChoice(choice, id)}
             />
           ))}
         </div>

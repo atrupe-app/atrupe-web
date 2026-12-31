@@ -286,6 +286,7 @@ const toLine = (line: ApiLine): ComputedLine => ({
   name: line.name,
   kind: line.kind,
   mode: line.mode,
+  ...(line.saleVariations ? { saleVariations: line.saleVariations } : {}),
   options: line.options.map(toOption),
   selectedId: line.selectedId ?? '',
   perUnit: line.perUnit,

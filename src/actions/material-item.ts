@@ -17,7 +17,13 @@ export type DirectSaleMaterial = {
   // Preço por unidade de venda, em centavos; vazio quando só as variações
   // têm preço
   price: number | null
-  variations: { id: string; name: string; price: number | null }[]
+  variations: {
+    id: string
+    name: string
+    brand: string
+    color: string
+    price: number | null
+  }[]
 }
 
 type ApiResult = {
@@ -100,6 +106,8 @@ export const getDirectSaleMaterials = async () => {
         variations: material.variations.map((variation) => ({
           id: variation.id,
           name: [variation.brand, variation.color].filter(Boolean).join(' · '),
+          brand: variation.brand ?? '',
+          color: variation.color ?? '',
           price: variation.price ?? null,
         })),
       })

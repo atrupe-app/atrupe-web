@@ -119,12 +119,6 @@ const BAD_COST = {
   data: null,
 }
 
-const HALF_VARIATION = {
-  success: false as const,
-  message: 'Para criar as variações, informe as marcas e as cores.',
-  data: null,
-}
-
 const numberOrNull = (value: string) =>
   value.trim() === '' ? null : Number(value.replace(',', '.'))
 // O separador decimal do país (vírgula no Brasil): é com ele que o valor
@@ -211,7 +205,11 @@ export function NewMaterialModal({
   const [variationCost, setVariationCost] = useState('')
   const brandList = splitList(brands)
   const colorList = splitList(colors)
-  const combinations = brandList.length * colorList.length
+  // Só marcas, só cores ou as duas (Maicol, 31/12/2026)
+  const combinations =
+    brandList.length || colorList.length
+      ? (brandList.length || 1) * (colorList.length || 1)
+      : 0
   const [name, setName] = useState(material?.name || defaultName || '')
   // Aberto de fora com um nome (o que a pessoa buscou), o campo já vem com ele
   useEffect(() => {
@@ -378,8 +376,6 @@ export function NewMaterialModal({
           : { ...updated, pending: priced.message }
       }
 
-      // A variação é marca × cor: com uma só, não há o que criar
-      if (!brandList.length !== !colorList.length) return HALF_VARIATION
       return registerMaterial({
         values,
         brands: brandList,
@@ -397,14 +393,7 @@ export function NewMaterialModal({
       // A composição e o processo leem os materiais pela lista de recursos
       queryClient.invalidateQueries({ queryKey: ['assembly-resources'] })
       queryClient.invalidateQueries({ queryKey: ['process-resources'] })
-      // Com variações, quem abriu escolhe uma delas na lista
-      if (
-        !isEdit &&
-        response.data &&
-        !('hasVariations' in response && response.hasVariations)
-      ) {
-        onCreated?.(response.data)
-      }
+      if (!isEdit && response.data) onCreated?.(response.data)
 
       if (!isEdit) {
         setName('')
@@ -583,17 +572,17 @@ export function NewMaterialModal({
               <p className="text-sm font-medium">Variações</p>
               <InfoHint title="Variações do material">
                 <p>
-                  Digite as marcas e as cores separadas por vírgula. O sistema
-                  cria uma variação para cada combinação de marca e cor, todas
-                  com o mesmo custo.
+                  Digite as marcas e as cores separadas por vírgula. Pode ser só
+                  a marca, só a cor ou as duas: com as duas, o sistema cria uma
+                  variação para cada combinação.
                 </p>
                 <p>
                   Exemplo: marcas 3M, Oracal e cores branco, preto criam quatro
                   variações.
                 </p>
                 <p>
-                  Com variações, o orçamento passa a pedir a escolha de uma
-                  delas.
+                  Na venda, aparecem os campos de marca e de cor para o vendedor
+                  escolher.
                 </p>
               </InfoHint>
             </div>
@@ -601,7 +590,9 @@ export function NewMaterialModal({
               <div className="flex flex-wrap gap-1">
                 {material.variations.map((variation) => (
                   <Badge key={variation.id} variant="neutralLight">
-                    {variation.brand} · {variation.color}
+                    {[variation.brand, variation.color]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </Badge>
                 ))}
               </div>
@@ -659,7 +650,9 @@ export function NewMaterialModal({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-gray">
                 {combinations > 0
-                  ? `Serão criadas ${combinations} combinações (${brandList.length} marcas × ${colorList.length} cores).`
+                  ? brandList.length && colorList.length
+                    ? `Serão criadas ${combinations} combinações (${brandList.length} marcas × ${colorList.length} cores).`
+                    : `Variações que serão criadas: ${combinations}.`
                   : isEdit
                     ? 'Custo e preço de cada combinação ficam no R$ da lista.'
                     : 'Opcional. Espessuras e tamanhos diferentes são materiais diferentes.'}

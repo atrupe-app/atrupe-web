@@ -131,6 +131,8 @@ export type ResourceOption = {
   // refile aparece como "Refile lona", "Refile PVC" e "Refile ACM" (IP-27)
   resourceId?: string
   configName?: string
+  // O material inteiro: quantas marcas e cores a venda oferece
+  variationCount?: number
   name: string
   unit: string
   // Custo por unidade do recurso. Mão de obra: por minuto
@@ -189,6 +191,8 @@ export type AssemblyLine = {
   kind: ResourceKind
   mode: LineMode
   options: ResourceOption[]
+  // As marcas e cores do material, que o vendedor escolhe na venda
+  saleVariations?: string[]
   selectedId: string
   // Consumo por unidade da fórmula (2,2 m de madeira por metro de largura)
   perUnit: number
@@ -676,7 +680,9 @@ export type SaleForm = {
     name: string
     stage: string
     defaultId: string
-    options: { id: string; name: string }[]
+    // A marca e a cor do material: o vendedor escolhe sempre, sem padrão
+    required?: boolean
+    options: { id: string; name: string; brand?: string; color?: string }[]
   }[]
   // Opcionais: o vendedor marca se entram nesta venda
   optionals: {
