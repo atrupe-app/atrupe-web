@@ -67,6 +67,8 @@ export type Material = {
   directSale: boolean
   productionMaterial: boolean
   priceRule: 'FIXED' | 'VARIABLE'
+  // A margem que o preço variável preserva, em décimos de ponto
+  desiredMargin?: number | null
   // Quando há variação, custo e preço vivem nela (MT-3)
   cost: number | null
   price: number | null

@@ -36,11 +36,21 @@ import type {
 import type { SheetFormat } from '@/app/(app-sidebar)/cadastros/papeis/types'
 
 // Components
+import {
+  MaterialPriceFields,
+  marginText,
+  materialPriceOf,
+  type MaterialPriceForm,
+} from './MaterialPriceFields'
+import { formatCents } from '@/components/common/BrlInput'
+import { getPricingParameters } from '@/actions/pricing'
+import { usePermissions } from '@/hooks/usePermissions'
 import { InactivateMaterialDialog } from './InactivateMaterialDialog'
 
 // Actions
 import {
-  createMaterial,
+  registerMaterial,
+  updateMaterialPrice,
   updateMaterial,
   createMaterialVariations,
 } from '@/actions/materials'
@@ -48,13 +58,14 @@ import {
 // Hooks / Store / Consts
 import { assetUnitOptions } from '@/consts/assets'
 import { sheetFormatObj, sheetFormatOptions } from '@/consts/papers'
+import { cn } from '@/lib/utils'
 import { useSector } from '@/hooks/queries/useSector'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
 
 // Third-party
 import { toast } from 'sonner'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 // Icons
 import { IconPlus, IconPencil } from '@tabler/icons-react'
@@ -105,6 +116,12 @@ const weightUnitLabel: { [key: string]: string } = {
 const BAD_COST = {
   success: false as const,
   message: 'Confira o custo: use só números, com vírgula ou ponto.',
+  data: null,
+}
+
+const HALF_VARIATION = {
+  success: false as const,
+  message: 'Para criar as variações, informe as marcas e as cores.',
   data: null,
 }
 
@@ -166,7 +183,8 @@ interface Props {
   onCreated?: (material: Material) => void
 }
 
-// Marca e cor são variações (MT-2), cadastradas aqui na edição; espessura e
+// Marca e cor são variações (MT-2), cadastradas aqui, já no primeiro cadastro
+// (Maicol, 31/12/2026: antes só na edição); espessura e
 // tamanho viram materiais diferentes. Inativar e reativar também vivem aqui,
 // num botão do rodapé (05/10/2026): a linha da lista fica com editar e R$.
 export function NewMaterialModal({
@@ -293,11 +311,48 @@ export function NewMaterialModal({
       }
     : undefined
 
+  // O preço de venda (ORG-16), a partir do PRO e para quem vê valores. O
+  // material com variação tem o preço de cada uma, pelo R$ da lista
+  const { hasAnyPermission } = usePermissions()
+  const showPrice =
+    hasFeature(FEATURES.COSTS.PRICING_CENTER) &&
+    hasAnyPermission(['values:values:view']) &&
+    !material?.variations.length
+  const { data: parametersData, isLoading: isLoadingPrice } = useQuery({
+    staleTime: Infinity,
+    enabled: open && showPrice,
+    queryKey: ['pricing-parameters'],
+    queryFn: () => getPricingParameters(),
+  })
+  const parameters = parametersData?.data
+  // Nulo enquanto ninguém mexe: vale o gravado ou, no material novo, a
+  // margem desejada da empresa
+  const [touchedPrice, setPriceForm] = useState<MaterialPriceForm | null>(null)
+  const priceTouched = touchedPrice !== null
+  const priceForm: MaterialPriceForm = touchedPrice ?? {
+    rule: material?.price ? material.priceRule : 'VARIABLE',
+    margin: material
+      ? material.price
+        ? marginText(material.desiredMargin)
+        : ''
+      : marginText(parameters?.desiredMargin || null),
+    price: material?.price ? formatCents(material.price) : '',
+  }
+  const priceResult = materialPriceOf(priceForm, centsOrNull(cost), parameters)
+  const priceToSave =
+    showPrice && priceResult.price && centsOrNull(cost)
+      ? {
+          rule: priceResult.rule,
+          price: priceResult.price,
+          desiredMargin: priceResult.desiredMargin,
+        }
+      : null
+
   const { mutate, isPending } = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       // Custo digitado que não é número: avisa, em vez de gravar em branco
       if (Number.isNaN(moneyOrNull(cost))) {
-        return Promise.resolve(BAD_COST)
+        return BAD_COST
       }
       const values = {
         name,
@@ -311,23 +366,52 @@ export function NewMaterialModal({
         ...paper,
       }
 
-      return material
-        ? updateMaterial({ id: material.id, ...values })
-        : createMaterial(values)
+      if (material) {
+        const updated = await updateMaterial({ id: material.id, ...values })
+        if (!updated.success || !priceToSave || !priceTouched) return updated
+        const priced = await updateMaterialPrice({
+          materialId: material.id,
+          ...priceToSave,
+        })
+        return priced.success
+          ? updated
+          : { ...updated, pending: priced.message }
+      }
+
+      // A variação é marca × cor: com uma só, não há o que criar
+      if (!brandList.length !== !colorList.length) return HALF_VARIATION
+      return registerMaterial({
+        values,
+        brands: brandList,
+        colors: colorList,
+        pricing: priceToSave,
+      })
     },
     onSuccess: (response) => {
       if (!response.success) return toast.error(response.message)
 
-      toast.success(isEdit ? 'Material atualizado' : 'Material cadastrado')
+      const pending = 'pending' in response ? response.pending : ''
+      if (pending) toast.error(pending)
+      else toast.success(isEdit ? 'Material atualizado' : 'Material cadastrado')
       queryClient.invalidateQueries({ queryKey: ['materials'] })
       // A composição e o processo leem os materiais pela lista de recursos
       queryClient.invalidateQueries({ queryKey: ['assembly-resources'] })
       queryClient.invalidateQueries({ queryKey: ['process-resources'] })
-      if (!isEdit && response.data) onCreated?.(response.data)
+      // Com variações, quem abriu escolhe uma delas na lista
+      if (
+        !isEdit &&
+        response.data &&
+        !('hasVariations' in response && response.hasVariations)
+      ) {
+        onCreated?.(response.data)
+      }
 
       if (!isEdit) {
         setName('')
         setCost('')
+        setBrands('')
+        setColors('')
+        setPriceForm(null)
       }
 
       setOpen(false)
@@ -445,6 +529,16 @@ export function NewMaterialModal({
             </div>
           </div>
 
+          {/* Espera os encargos: sem eles a margem sairia errada */}
+          {showPrice && !isLoadingPrice && (
+            <MaterialPriceFields
+              form={priceForm}
+              onChange={setPriceForm}
+              cost={centsOrNull(cost)}
+              parameters={parameters}
+            />
+          )}
+
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-4 rounded-lg border border-gray-200 px-4 py-3">
               <div className="flex items-center gap-1.5">
@@ -478,6 +572,110 @@ export function NewMaterialModal({
                 onCheckedChange={setProductionMaterial}
                 aria-label="Material de produção"
               />
+            </div>
+          </div>
+
+          {/* Variações (MT-2, MT-3, MT-4): cadastro aqui, custo e preço de
+              cada combinação pelo R$ da lista. No material novo, são criadas
+              junto com ele, com o custo informado acima */}
+          <div className="space-y-3 rounded-lg border border-gray-200 p-3">
+            <div className="flex items-center gap-1.5">
+              <p className="text-sm font-medium">Variações</p>
+              <InfoHint title="Variações do material">
+                <p>
+                  Digite as marcas e as cores separadas por vírgula. O sistema
+                  cria uma variação para cada combinação de marca e cor, todas
+                  com o mesmo custo.
+                </p>
+                <p>
+                  Exemplo: marcas 3M, Oracal e cores branco, preto criam quatro
+                  variações.
+                </p>
+                <p>
+                  Com variações, o orçamento passa a pedir a escolha de uma
+                  delas.
+                </p>
+              </InfoHint>
+            </div>
+            {material && material.variations.length > 0 && (
+              <div className="flex flex-wrap gap-1">
+                {material.variations.map((variation) => (
+                  <Badge key={variation.id} variant="neutralLight">
+                    {variation.brand} · {variation.color}
+                  </Badge>
+                ))}
+              </div>
+            )}
+            <div
+              className={cn(
+                'grid grid-cols-1 gap-3 md:items-end',
+                isEdit ? 'md:grid-cols-3' : 'md:grid-cols-2',
+              )}
+            >
+              <div className="space-y-1.5">
+                <label htmlFor="brands" className="text-sm font-medium">
+                  Marcas
+                </label>
+                <Input
+                  id="brands"
+                  value={brands}
+                  placeholder="Marca X, Marca Y"
+                  onChange={(event) => setBrands(event.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="colors" className="text-sm font-medium">
+                  Cores
+                </label>
+                <Input
+                  id="colors"
+                  value={colors}
+                  placeholder="Branca, Preta"
+                  onChange={(event) => setColors(event.target.value)}
+                />
+              </div>
+              {isEdit && (
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="variation-cost"
+                    className="text-sm font-medium"
+                  >
+                    Custo por combinação
+                  </label>
+                  <Input
+                    id="variation-cost"
+                    inputMode="decimal"
+                    placeholder="0,00"
+                    startAdornment={<span className="text-sm">R$</span>}
+                    value={variationCost}
+                    onChange={(event) => setVariationCost(event.target.value)}
+                    onBlur={() =>
+                      setVariationCost((current) => tidyMoney(current))
+                    }
+                  />
+                </div>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-gray">
+                {combinations > 0
+                  ? `Serão criadas ${combinations} combinações (${brandList.length} marcas × ${colorList.length} cores).`
+                  : isEdit
+                    ? 'Custo e preço de cada combinação ficam no R$ da lista.'
+                    : 'Opcional. Espessuras e tamanhos diferentes são materiais diferentes.'}
+              </p>
+              {isEdit && (
+                <Button
+                  type="button"
+                  variant="neutralOutline"
+                  LeftIcon={IconPlus}
+                  isLoading={isAddingVariations}
+                  disabled={!combinations || !variationCost}
+                  onClick={() => addVariations()}
+                >
+                  Cadastrar variações
+                </Button>
+              )}
             </div>
           </div>
 
@@ -799,106 +997,6 @@ export function NewMaterialModal({
               </div>
             )}
           </div>
-
-          {/* Variações (MT-2, MT-3, MT-4): cadastro aqui, custo e preço de
-              cada combinação pelo R$ da lista */}
-          {isEdit && material ? (
-            <div className="space-y-3 rounded-lg border border-gray-200 p-3">
-              <div className="flex items-center gap-1.5">
-                <p className="text-sm font-medium">Variações</p>
-                <InfoHint title="Variações do material">
-                  <p>
-                    Digite as marcas e as cores separadas por vírgula. O sistema
-                    cria uma variação para cada combinação de marca e cor, todas
-                    com o mesmo custo.
-                  </p>
-                  <p>
-                    Exemplo: marcas 3M, Oracal e cores branco, preto criam
-                    quatro variações.
-                  </p>
-                  <p>
-                    Com variações, o orçamento passa a pedir a escolha de uma
-                    delas.
-                  </p>
-                </InfoHint>
-              </div>
-              {material.variations.length > 0 && (
-                <div className="flex flex-wrap gap-1">
-                  {material.variations.map((variation) => (
-                    <Badge key={variation.id} variant="neutralLight">
-                      {variation.brand} · {variation.color}
-                    </Badge>
-                  ))}
-                </div>
-              )}
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:items-end">
-                <div className="space-y-1.5">
-                  <label htmlFor="brands" className="text-sm font-medium">
-                    Marcas
-                  </label>
-                  <Input
-                    id="brands"
-                    value={brands}
-                    placeholder="Marca X, Marca Y"
-                    onChange={(event) => setBrands(event.target.value)}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label htmlFor="colors" className="text-sm font-medium">
-                    Cores
-                  </label>
-                  <Input
-                    id="colors"
-                    value={colors}
-                    placeholder="Branca, Preta"
-                    onChange={(event) => setColors(event.target.value)}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="variation-cost"
-                    className="text-sm font-medium"
-                  >
-                    Custo por combinação
-                  </label>
-                  <Input
-                    id="variation-cost"
-                    inputMode="decimal"
-                    placeholder="0,00"
-                    startAdornment={<span className="text-sm">R$</span>}
-                    value={variationCost}
-                    onChange={(event) => setVariationCost(event.target.value)}
-                    onBlur={() =>
-                      setVariationCost((current) => tidyMoney(current))
-                    }
-                  />
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-gray">
-                  {combinations > 0
-                    ? `Serão criadas ${combinations} combinações (${brandList.length} marcas × ${colorList.length} cores).`
-                    : 'Custo e preço de cada combinação ficam no R$ da lista.'}
-                </p>
-                <Button
-                  type="button"
-                  variant="neutralOutline"
-                  LeftIcon={IconPlus}
-                  isLoading={isAddingVariations}
-                  disabled={!combinations || !variationCost}
-                  onClick={() => addVariations()}
-                >
-                  Cadastrar variações
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <p className="text-sm text-gray">
-              Marca e cor entram depois do cadastro, como variações, na edição
-              do material. Espessuras e tamanhos diferentes são materiais
-              diferentes.
-            </p>
-          )}
         </DialogBody>
         <DialogFooter className="sm:justify-between">
           <div>
@@ -920,7 +1018,11 @@ export function NewMaterialModal({
             </DialogClose>
             <Button
               isLoading={isPending}
-              disabled={!name || !sectorId}
+              disabled={
+                !name ||
+                !sectorId ||
+                (showPrice && (isLoadingPrice || !!priceResult.problem))
+              }
               onClick={() => mutate()}
             >
               {isEdit ? 'Salvar' : 'Cadastrar material'}

@@ -29254,5 +29254,17 @@
   "ff0500c2bf": {
     "es": "Los procesos y las composiciones usan estos valores para el costo de la mano de obra, hasta que la Base de costos calcule la hora real.",
     "en": "Processes and compositions use these values for the labor cost until the Cost base calculates the real hour."
+  },
+  "7d6c6ac87f": {
+    "es": "El precio de venta está por debajo del costo.",
+    "en": "The sale price is below the cost."
+  },
+  "c00550e68d": {
+    "es": "Informe el costo para calcular el precio de venta.",
+    "en": "Enter the cost to calculate the sale price."
+  },
+  "c742fc5f7f": {
+    "es": "Para crear las variaciones, informe las marcas y los colores.",
+    "en": "To create the variations, enter the brands and the colors."
   }
 }
