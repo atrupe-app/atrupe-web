@@ -84,6 +84,7 @@ import {
 import type { ResourceKind, DimensionRule } from '../../types'
 import { ClosedPriceDialog } from './ClosedPriceDialog'
 import { ProcessSaleFields } from './ProcessSaleFields'
+import type { PriceEditHandle } from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
 import { ResourceKindButtons } from '../../../[id]/composicao/components/ResourceKindButtons'
 import { SimulationCard } from '../../../[id]/composicao/components/SimulationCard'
 import { UsualStepsPicker } from './UsualStepsPicker'
@@ -310,6 +311,8 @@ export function ProcessEditor({
 
   // A janela do valor fechado por faixa do complemento (23/12/2026)
   const [closedOpen, setClosedOpen] = useState(false)
+  // O preço mudado no quadro de precificação, que o Salvar da página grava
+  const [priceHandle, setPriceHandle] = useState<PriceEditHandle | null>(null)
 
   const refresh = () =>
     Promise.all([
@@ -491,15 +494,19 @@ export function ProcessEditor({
 
   // Salvar e Fechar da página (como na composição do produto): o que pode
   // estar pendente é o card Processo; as linhas gravam por ação (IP-40)
+  const pendingPrice = !!priceHandle?.dirty
   const savePage = async () => {
+    // O quadro avisa o que impediu
+    if (priceHandle?.dirty && !(await priceHandle.save())) return
     if (await saveMeta()) router.push(PROCESSES_PATH)
   }
   const closePage = () => {
-    if (!metaChanged) return router.push(PROCESSES_PATH)
+    if (!metaChanged && !pendingPrice) return router.push(PROCESSES_PATH)
     alertDialog.open({
       title: 'Sair sem salvar o processo?',
-      description:
-        'As linhas da composição já estão gravadas. Só o que foi mudado no card Processo ainda não foi salvo.',
+      description: pendingPrice
+        ? 'As linhas da composição já estão gravadas. Só o preço mudado no quadro de precificação ainda não foi salvo.'
+        : 'As linhas da composição já estão gravadas. Só o que foi mudado no card Processo ainda não foi salvo.',
       confirmLabel: 'Sair',
       cancelLabel: 'Cancelar',
       onConfirm: async () => {
@@ -1291,6 +1298,8 @@ export function ProcessEditor({
                     }
                     onChanged={refresh}
                     onClosedPrice={() => setClosedOpen(true)}
+                    // No diálogo o quadro tem o Salvar dele
+                    onPriceHandle={embedded ? undefined : setPriceHandle}
                     onPriceMode={(byComposition) =>
                       run(
                         setComplementApproval({
@@ -1517,11 +1526,13 @@ export function ProcessEditor({
             <CardContent className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
               <p className="inline-flex items-center gap-1.5 text-sm text-gray">
                 <IconClock size={ICON_SIZE.sm} aria-hidden="true" />
-                {metaChanged
-                  ? 'O card Processo ainda não foi salvo. As linhas já estão gravadas.'
-                  : savedAt
-                    ? `Salvo automaticamente às ${savedAt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
-                    : 'As linhas gravam a cada alteração'}
+                {pendingPrice
+                  ? 'Preço ainda não salvo. As linhas já estão gravadas.'
+                  : metaChanged
+                    ? 'O card Processo ainda não foi salvo. As linhas já estão gravadas.'
+                    : savedAt
+                      ? `Salvo automaticamente às ${savedAt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
+                      : 'As linhas gravam a cada alteração'}
               </p>
               <div className="flex gap-3">
                 <Button

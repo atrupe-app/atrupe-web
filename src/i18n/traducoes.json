@@ -29354,5 +29354,25 @@
   "259584d8c9": {
     "es": "Busque el producto o el material por el nombre",
     "en": "Search for the product or material by name"
+  },
+  "8f01c8458b": {
+    "es": "La simulación tiene otra medida. Vuelva al estándar para definir el precio.",
+    "en": "The simulation uses a different size. Go back to the default to set the price."
+  },
+  "e5cd36eddd": {
+    "es": "No se pudo guardar el precio.",
+    "en": "The price could not be saved."
+  },
+  "c04db90d1e": {
+    "es": "Aparece cuando hay costo y precio.",
+    "en": "Shown when there is a cost and a price."
+  },
+  "a6b8e74d28": {
+    "es": "Precio aún no guardado. Lo demás ya está guardado.",
+    "en": "Price not saved yet. Everything else is already saved."
+  },
+  "fed791e279": {
+    "es": "Precio aún no guardado. Las líneas ya están guardadas.",
+    "en": "Price not saved yet. The lines are already saved."
   }
 }
