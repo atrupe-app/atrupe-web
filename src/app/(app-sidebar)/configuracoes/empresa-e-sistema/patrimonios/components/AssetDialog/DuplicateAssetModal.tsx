@@ -5,7 +5,7 @@
 // junta as duas: um custo e um preço só, para vender o trabalho sem escolher
 // a máquina. É o caminho fácil para o que antes pedia criar um grupo de bens.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // UI
 import { Input } from '@/components/ui/input'
@@ -53,6 +53,9 @@ export function DuplicateAssetModal({
   const [name, setName] = useState('')
   const [link, setLink] = useState(false)
   const [saving, setSaving] = useState(false)
+  // Trava na hora do clique: dois cliques seguidos gravavam duas vezes, como
+  // no lançamento de custo (30/12/2026)
+  const savingRef = useRef(false)
   // As composições que passam a usar as duas máquinas: pede o ok
   const [conflict, setConflict] = useState<AssetComposition[]>()
 
@@ -64,14 +67,18 @@ export function DuplicateAssetModal({
   }, [open, asset.name])
 
   const submit = async () => {
+    if (savingRef.current) return
+    savingRef.current = true
     setSaving(true)
     const res = await duplicateAsset({
       id: asset.id,
       name,
       link,
       confirmed: !!conflict,
+    }).finally(() => {
+      savingRef.current = false
+      setSaving(false)
     })
-    setSaving(false)
     if (!res.success || !res.data) {
       if (res.compositions.length) return setConflict(res.compositions)
       return toast.error(res.message)

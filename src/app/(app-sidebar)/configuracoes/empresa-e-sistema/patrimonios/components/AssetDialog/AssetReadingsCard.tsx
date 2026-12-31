@@ -6,7 +6,7 @@
 
 // React
 import { InfoHint } from '@/components/common/InfoHint'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 // UI
 import {
@@ -67,6 +67,9 @@ export function AssetReadingsCard({
   const [date, setDate] = useState(today)
   const [value, setValue] = useState('')
   const [saving, setSaving] = useState(false)
+  // Trava na hora do clique: dois cliques seguidos gravavam duas vezes, como
+  // no lançamento de custo (30/12/2026)
+  const savingRef = useRef(false)
 
   const { data, isLoading } = useQuery({
     queryKey: ['asset-readings', assetId],
@@ -81,10 +84,18 @@ export function AssetReadingsCard({
     queryClient.invalidateQueries({ queryKey: ['asset-readings', assetId] })
 
   const save = async () => {
+    if (savingRef.current) return
+    savingRef.current = true
     const number = Number(value.replace(',', '.'))
     setSaving(true)
-    const res = await createAssetReading({ assetId, date, value: number })
-    setSaving(false)
+    const res = await createAssetReading({
+      assetId,
+      date,
+      value: number,
+    }).finally(() => {
+      savingRef.current = false
+      setSaving(false)
+    })
     if (!res.success) return toast.error(res.message)
     toast.success('Leitura registrada')
     setValue('')
