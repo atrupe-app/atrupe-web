@@ -192,7 +192,9 @@ export type AssemblyLine = {
   mode: LineMode
   options: ResourceOption[]
   // As marcas e cores do material, que o vendedor escolhe na venda
-  saleVariations?: string[]
+  saleVariations?: { id: string; brand?: string; color?: string }[]
+  // No item montado na hora: a marca e a cor já foram escolhidas
+  variationPicked?: boolean
   selectedId: string
   // Consumo por unidade da fórmula (2,2 m de madeira por metro de largura)
   perUnit: number
@@ -587,6 +589,14 @@ export type ComposedItemView = {
       quantity: number | null
       unit: string
       sale: number | null
+      // O que o vendedor escolhe nesta linha: a opção da lista do processo
+      // ou a marca e a cor do material. A linha de uma parte não se escolhe
+      choice?: {
+        kind: 'OPTION' | 'VARIATION'
+        // Vazio enquanto falta a marca e a cor
+        selectedId: string
+        options: { id: string; name: string; brand?: string; color?: string }[]
+      }
     }[]
   }[]
   // Soma do preço de venda de todas as etapas

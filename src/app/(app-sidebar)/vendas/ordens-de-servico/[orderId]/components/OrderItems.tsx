@@ -26,6 +26,7 @@ import {
   AccordionContent,
   AccordionTrigger,
 } from '@/components/ui/accordion'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { TooltipProvider } from '@/components/ui/tooltip'
 
@@ -168,6 +169,7 @@ export function OrderItems({ data }: Props) {
                                   <p>{item?.description || '-'}</p>
                                   {/* As folhas da gráfica rápida (AP-6) */}
                                   <SheetCountBadges counts={item.sheetCounts} />
+                                  <ItemChoices item={item} />
                                 </div>
                               </TableCell>
                               <TableCell className="py-4 text-sm text-gray">
@@ -338,6 +340,7 @@ export function OrderItems({ data }: Props) {
                                 <AccordionTrigger className="flex-row-reverse justify-end px-1 [&>svg]:text-gray [&>svg]:size-5 gap-3">
                                   {item?.description || '-'}
                                 </AccordionTrigger>
+                                <ItemChoices item={item} />
                               </TableCell>
                               <TableCell className="text-sm text-gray">
                                 {item?.product?.quantity || 1}
@@ -562,5 +565,32 @@ export function OrderItems({ data }: Props) {
         </CardFooter>
       </Card>
     </>
+  )
+}
+
+// O que o vendedor escolheu (a marca e a cor, a opção da lista) e os
+// processos acrescentados no item: sem isto a O.S. não dizia o que produzir
+// (31/12/2026)
+function ItemChoices({ item }: { item: QuotationItemType }) {
+  const choices = item.choices ?? []
+  const lines = item.lines ?? []
+  if (!choices.length && !lines.length) return null
+  return (
+    <div className="space-y-1">
+      {choices.length > 0 && (
+        <div className="flex flex-wrap gap-1">
+          {choices.map((choice) => (
+            <Badge key={choice} variant="neutralLight">
+              {choice}
+            </Badge>
+          ))}
+        </div>
+      )}
+      {lines.map((line) => (
+        <p key={line.id} className="text-xs font-normal text-gray">
+          + {[line.name, ...(line.tags ?? [])].join(' · ')}
+        </p>
+      ))}
+    </div>
   )
 }

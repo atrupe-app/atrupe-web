@@ -13,6 +13,8 @@
 
 // React
 import { InfoHint } from '@/components/common/InfoHint'
+import { VariationPicker } from './VariationPicker'
+import { SelectBasic } from '@/components/common/form/FormSelect'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
 import { useEffect, useState } from 'react'
@@ -76,6 +78,7 @@ import {
   replaceBlockProcess,
   getAssemblyResources,
   getNextStepCandidates,
+  chooseDraftLine,
 } from '@/actions/assembly'
 import {
   addComposedItem,
@@ -251,6 +254,17 @@ export function QuotationComposeModal({
     await refresh()
   }
 
+  const choose = (blockId: string, lineId: string, selectedId: string) =>
+    run(chooseDraftLine({ productId: draftId!, blockId, lineId, selectedId }))
+
+  // O material sem marca e cor escolhidas: a produção precisa saber qual
+  const missing = stages
+    .flatMap((stage) => stage.lines.map((line) => ({ stage, line })))
+    .find(
+      ({ line }) =>
+        line.choice?.kind === 'VARIATION' && !line.choice.selectedId,
+    )
+
   const selected =
     stages.find((stage) => stage.id === selectedId) || stages[0] || null
   const nameOf = (id: string) =>
@@ -346,6 +360,12 @@ export function QuotationComposeModal({
   const confirm = async () => {
     if (!draftId) return
     if (!name.trim()) return toast.error('Informe o nome do item')
+    if (missing) {
+      setSelectedId(missing.stage.id)
+      return toast.error(
+        `Falta escolher a marca ou a cor de ${missing.line.name}.`,
+      )
+    }
     setSaving(true)
     try {
       await updateDraftAssembly({
@@ -595,6 +615,36 @@ export function QuotationComposeModal({
                                 label={resourceKindObj[line.kind]}
                               />
                             </p>
+                            {/* A opção da lista e a marca e a cor do material
+                                são do vendedor (31/12/2026) */}
+                            {line.choice?.kind === 'VARIATION' && (
+                              <div className="mt-2 flex flex-wrap gap-3">
+                                <VariationPicker
+                                  name={`composed-${line.id}`}
+                                  className="w-[180px]"
+                                  options={line.choice.options}
+                                  value={line.choice.selectedId}
+                                  onChange={(id) =>
+                                    id && choose(selected.id, line.id, id)
+                                  }
+                                />
+                              </div>
+                            )}
+                            {line.choice?.kind === 'OPTION' && (
+                              <SelectBasic
+                                name={`composed-${line.id}`}
+                                label=""
+                                className="mt-2 w-full max-w-xs"
+                                options={line.choice.options.map((option) => ({
+                                  value: option.id,
+                                  label: option.name,
+                                }))}
+                                value={line.choice.selectedId}
+                                onChange={(id) =>
+                                  id && choose(selected.id, line.id, String(id))
+                                }
+                              />
+                            )}
                           </TableCell>
                           <TableCell
                             numeric

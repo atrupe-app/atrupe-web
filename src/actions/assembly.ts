@@ -286,7 +286,12 @@ const toLine = (line: ApiLine): ComputedLine => ({
   name: line.name,
   kind: line.kind,
   mode: line.mode,
-  ...(line.saleVariations ? { saleVariations: line.saleVariations } : {}),
+  ...(line.saleVariations
+    ? {
+        saleVariations: line.saleVariations,
+        variationPicked: !!line.variationPicked,
+      }
+    : {}),
   options: line.options.map(toOption),
   selectedId: line.selectedId ?? '',
   perUnit: line.perUnit,
@@ -1458,4 +1463,24 @@ export const getSaleSheetUsage = async ({
         })),
     ),
   )
+}
+
+// A escolha do vendedor numa linha do item montado na hora: a opção da lista
+// ou a marca e a cor do material (31/12/2026)
+export const chooseDraftLine = async ({
+  productId,
+  blockId,
+  lineId,
+  selectedId,
+}: {
+  productId: string
+  blockId: string
+  lineId: string
+  selectedId: string
+}) => {
+  const res: ApiResult = await updateItemNew({
+    route: `${hostOf(productId).base}/assembly/block/${blockId}/line/${lineId}`,
+    data: { selectedId },
+  })
+  return res.success ? ok(null) : fail(res, null)
 }

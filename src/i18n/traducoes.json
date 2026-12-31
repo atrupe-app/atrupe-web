@@ -29306,5 +29306,9 @@
   "aa35894df9": {
     "es": "Elija el color",
     "en": "Choose the color"
+  },
+  "189487b98e": {
+    "es": "Falta elegir la marca o el color de {name}.",
+    "en": "Choose the brand or the color of {name}."
   }
 }
