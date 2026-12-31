@@ -57,6 +57,7 @@
     "allocatedByItemInOverhead": "{allocated} prorrateados por ítem · {allocated2} en lo administrativo",
     "enterTheMonthlyAmount": "Ingresar el valor mensual",
     "criterionUpdated": "Criterio actualizado",
+    "theOtherOptionsAppearHere": "Las demás opciones aparecen aquí a medida que la cuenta acumula meses de pago.",
     "monthlyAmount": "Valor mensual",
     "saveCriterion": "Guardar criterio",
     "enterThisAccountSMonthly": "Ingrese el valor mensual de esta cuenta",

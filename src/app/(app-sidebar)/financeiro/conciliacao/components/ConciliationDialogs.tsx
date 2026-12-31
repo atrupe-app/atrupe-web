@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { SelectBasic } from '@/components/common/form/FormSelect'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { MoneyInput } from '../../_components/cash/CashCountCheck'
 
 // Types
@@ -246,6 +247,14 @@ export function CreateFromLineDialog({ line, onDone, onOpenChange }: Base) {
  * A conta em aberto é baixada na data e no banco do extrato. O valor que vale
  * é o do extrato: se a conta tem outro valor, a diferença (juros, multa,
  * desconto) é lançada à parte, com natureza e categoria, como na baixa.
+ *
+ * Dois destinos a mais para a diferença (Maicol, 31/12/2026); o caminho de
+ * cima continua sendo o padrão:
+ * - "Pagar mais de uma conta": o extrato é maior que a conta (o PIX de
+ *   R$ 300 que paga duas contas de R$ 150). A pessoa marca as outras contas e
+ *   o mesmo lançamento baixa todas;
+ * - "Ficou devendo": o extrato é menor (R$ 80 de uma conta de R$ 100). A
+ *   conta é baixada pelo que foi pago e o resto continua em aberto.
  */
 export function MatchLineDialog({
   line,
@@ -254,7 +263,12 @@ export function MatchLineDialog({
   onOpenChange,
 }: Base & { candidates: SystemEntry[] }) {
   const [targetId, setTargetId] = useState('')
-  const [open, setOpen] = useState<OpenInstallment | null>(null)
+  // As contas em aberto marcadas, na ordem em que foram marcadas
+  const [picked, setPicked] = useState<OpenInstallment[]>([])
+  // "Pagar mais de uma conta": a lista aceita mais de uma marcada
+  const [multi, setMulti] = useState(false)
+  // "Ficou devendo": o que falta continua em aberto, sem virar desconto
+  const [owing, setOwing] = useState(false)
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
   const [natureId, setNatureId] = useState('')
@@ -265,7 +279,9 @@ export function MatchLineDialog({
   useEffect(() => {
     if (!line) return
     setTargetId('')
-    setOpen(null)
+    setPicked([])
+    setMulti(false)
+    setOwing(false)
     setSearch('')
     setQuery('')
   }, [line])
@@ -282,61 +298,111 @@ export function MatchLineDialog({
     enabled: !!line,
   })
   const openItems = openRes?.data?.items ?? []
+  // As marcadas continuam à vista quando a busca muda
+  const shownItems = [
+    ...picked.filter((item) => !openItems.some((row) => row.id === item.id)),
+    ...openItems,
+  ]
 
-  const difference = open?.difference ?? 0
+  const kind = picked[0]?.kind
+  const lineValue = Math.abs(line?.amount ?? 0)
+  const total = picked.reduce((sum, item) => sum + item.amount, 0)
+  // O extrato menos as contas marcadas: positivo, sobrou; negativo, faltou
+  const difference = picked.length ? lineValue - total : 0
+  const owingOn = owing && difference < 0
+  // Quando fica devendo, a última conta marcada recebe só o que sobrou
+  const last = picked[picked.length - 1]
+  const lastPaid = last ? last.amount + difference : 0
   // A diferença é despesa quando saiu a mais (a pagar) ou entrou a menos (a
   // receber); receita no contrário, como na baixa
   const differenceType =
-    (open?.kind === 'payable') === difference > 0 ? 'payable' : 'receivable'
+    (kind === 'payable') === difference > 0 ? 'payable' : 'receivable'
   const { data: natures } = useTransactionNature(differenceType)
   const { data: categories } = useTransactionCategory({ natureId })
 
   // A diferença já vem identificada (juros ou desconto), com a natureza e a
   // categoria da empresa: ninguém precisa preencher, só troca se for outra
-  // coisa (31/12/2026)
-  const suggestion = open?.differenceSuggestion ?? null
+  // coisa (31/12/2026). Com mais de uma conta, vale a diferença da soma
+  const side = difference > 0 ? 'more' : 'less'
+  const suggestion =
+    difference === 0
+      ? null
+      : (openRes?.data?.suggestions?.[side] ??
+        (picked.length === 1 ? picked[0].differenceSuggestion : null) ??
+        null)
+  const differenceLabel =
+    difference === 0
+      ? null
+      : (openRes?.data?.labels?.[side] ??
+        (picked.length === 1 ? picked[0].differenceLabel : null) ??
+        null)
+  const pickedKey = picked.map((item) => item.id).join(',')
   useEffect(() => {
     setNatureId(suggestion?.natureId ?? '')
     setCategoryId(suggestion?.categoryId ?? '')
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open?.id])
+  }, [pickedKey, side])
 
   const choose = (item: OpenInstallment) => {
     setTargetId('')
-    setOpen((current) => (current?.id === item.id ? null : item))
+    setOwing(false)
+    setPicked((current) => {
+      const marked = current.some((row) => row.id === item.id)
+      if (multi) {
+        return marked
+          ? current.filter((row) => row.id !== item.id)
+          : [...current, item]
+      }
+      return marked ? [] : [item]
+    })
   }
 
   const save = async () => {
     if (!line) return
     setSaving(true)
-    const res = open
+    const res = picked.length
       ? await settleLine(line.id, {
-          kind: open.kind,
-          installmentId: open.id,
-          ...(difference !== 0
-            ? {
-                differenceNatureId: natureId,
-                differenceCategoryId: categoryId,
-              }
+          kind: picked[0].kind,
+          installmentId: picked[0].id,
+          ...(picked.length > 1
+            ? { extraInstallmentIds: picked.slice(1).map((item) => item.id) }
             : {}),
+          ...(owingOn
+            ? { owing: true }
+            : difference !== 0
+              ? {
+                  differenceNatureId: natureId,
+                  differenceCategoryId: categoryId,
+                }
+              : {}),
         })
       : await matchLine(line.id, targetId)
     setSaving(false)
     if (!res.success) return toast.error(res.message)
+    const done =
+      picked.length > 1
+        ? `${picked.length} contas baixadas com o valor do extrato`
+        : 'Conta baixada com o valor do extrato'
     toast.success(
-      open
-        ? difference !== 0
-          ? open.differenceLabel
-            ? `Conta baixada com o valor do extrato · ${open.differenceLabel}: ${money(Math.abs(difference))}`
-            : `Conta baixada com o valor do extrato · diferença de ${money(Math.abs(difference))}`
-          : 'Conta baixada e conciliada'
-        : 'Linha casada',
+      !picked.length
+        ? 'Linha casada'
+        : owingOn
+          ? `${done} · ${money(-difference)} continuam em aberto`
+          : difference !== 0
+            ? differenceLabel
+              ? `${done} · ${differenceLabel}: ${money(Math.abs(difference))}`
+              : `${done} · diferença de ${money(Math.abs(difference))}`
+            : picked.length > 1
+              ? `${picked.length} contas baixadas e conciliadas`
+              : 'Conta baixada e conciliada',
     )
     onDone()
     onOpenChange(false)
   }
 
-  const ready = open ? difference === 0 || !!categoryId : !!targetId
+  const ready = picked.length
+    ? difference === 0 || (owingOn ? lastPaid > 0 : !!categoryId)
+    : !!targetId
 
   return (
     <Shell
@@ -351,7 +417,7 @@ export function MatchLineDialog({
           disabled={!ready}
           onClick={save}
         >
-          {open ? 'Baixar e casar' : 'Casar'}
+          {picked.length ? 'Baixar e casar' : 'Casar'}
         </Button>
       }
     >
@@ -370,7 +436,8 @@ export function MatchLineDialog({
           value={targetId}
           onChange={(value) => {
             setTargetId(value)
-            setOpen(null)
+            setPicked([])
+            setOwing(false)
           }}
           options={options.map((entry) => ({
             value: entry.id,
@@ -390,41 +457,50 @@ export function MatchLineDialog({
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
+        {multi && (
+          <p className="text-sm text-gray-600">
+            {`Marque as contas que este lançamento paga. Marcadas: ${picked.length}, somando ${money(total)} de ${money(lineValue)} do extrato.`}
+          </p>
+        )}
         <div className="max-h-56 space-y-1 overflow-y-auto">
-          {openItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => choose(item)}
-              className={`flex w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left text-sm ${
-                open?.id === item.id
-                  ? 'border-primary bg-primary/5'
-                  : 'border-transparent hover:bg-gray-50'
-              }`}
-            >
-              <span className="min-w-0">
-                <span className="block truncate">
-                  {item.description || 'Sem descrição'}
-                  {item.installment !== '1/1' ? ` · ${item.installment}` : ''}
+          {shownItems.map((item) => {
+            const marked = picked.some((row) => row.id === item.id)
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={marked}
+                onClick={() => choose(item)}
+                className={`flex w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left text-sm ${
+                  marked
+                    ? 'border-primary bg-primary/5'
+                    : 'border-transparent hover:bg-gray-50'
+                }`}
+              >
+                <span className="min-w-0">
+                  <span className="block truncate">
+                    {item.description || 'Sem descrição'}
+                    {item.installment !== '1/1' ? ` · ${item.installment}` : ''}
+                  </span>
+                  <span className="block truncate text-xs text-gray">
+                    Vence {brDate(item.dueDate)}
+                    {item.party ? ` · ${item.party}` : ''}
+                  </span>
                 </span>
-                <span className="block truncate text-xs text-gray">
-                  Vence {brDate(item.dueDate)}
-                  {item.party ? ` · ${item.party}` : ''}
+                <span className="shrink-0 text-right">
+                  <span className="block">{money(item.amount)}</span>
+                  <span className="block text-xs text-gray">
+                    {item.difference === 0
+                      ? 'Mesmo valor'
+                      : item.differenceLabel
+                        ? `${item.differenceLabel}: ${money(Math.abs(item.difference))}`
+                        : `Diferença de ${money(Math.abs(item.difference))}`}
+                  </span>
                 </span>
-              </span>
-              <span className="shrink-0 text-right">
-                <span className="block">{money(item.amount)}</span>
-                <span className="block text-xs text-gray">
-                  {item.difference === 0
-                    ? 'Mesmo valor'
-                    : item.differenceLabel
-                      ? `${item.differenceLabel}: ${money(Math.abs(item.difference))}`
-                      : `Diferença de ${money(Math.abs(item.difference))}`}
-                </span>
-              </span>
-            </button>
-          ))}
-          {!openItems.length && !isFetching && (
+              </button>
+            )
+          })}
+          {!shownItems.length && !isFetching && (
             <p className="text-sm text-gray">
               {query
                 ? 'Nenhuma conta em aberto com esta busca.'
@@ -433,67 +509,127 @@ export function MatchLineDialog({
           )}
         </div>
       </div>
-      {open && difference !== 0 && (
+      {picked.length > 0 && difference !== 0 && (
         <div className="space-y-3 rounded-md border p-3">
           <p className="text-sm">
-            O extrato tem {money(Math.abs(line?.amount ?? 0))} e a conta,{' '}
-            {money(open.amount)}. A conta é baixada e a diferença de{' '}
-            {money(Math.abs(difference))} é lançada à parte, como{' '}
-            {differenceType === 'payable' ? 'despesa' : 'receita'} (juros,
-            multa, tarifa ou desconto).
+            {picked.length === 1
+              ? `O extrato tem ${money(lineValue)} e a conta, ${money(total)}.`
+              : `O extrato tem ${money(lineValue)} e as ${picked.length} contas marcadas somam ${money(total)}.`}
           </p>
-          {suggestion ? (
-            <p className="text-sm font-medium">
-              Identificada como {suggestion.label}, em {suggestion.nature} ›{' '}
-              {suggestion.category}. Se for outra coisa, troque abaixo.
+          {difference > 0 && !multi && (
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-sm text-gray-600">
+                Este lançamento paga outras contas também?
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setMulti(true)}
+              >
+                Pagar mais de uma conta
+              </Button>
+            </div>
+          )}
+          {difference < 0 && (
+            <RadioGroup
+              value={owingOn ? 'owing' : 'difference'}
+              onValueChange={(value) => setOwing(value === 'owing')}
+              className="space-y-2"
+            >
+              <div className="flex items-start gap-2">
+                <RadioGroupItem value="difference" id="line-less-difference" />
+                <Label
+                  htmlFor="line-less-difference"
+                  className="font-normal leading-snug text-gray-700"
+                >
+                  {`Lançar a diferença: a conta é baixada inteira e os ${money(-difference)} entram à parte, como desconto.`}
+                </Label>
+              </div>
+              <div className="flex items-start gap-2">
+                <RadioGroupItem value="owing" id="line-less-owing" />
+                <Label
+                  htmlFor="line-less-owing"
+                  className="font-normal leading-snug text-gray-700"
+                >
+                  {picked.length === 1
+                    ? `Ficou devendo: a conta é baixada por ${money(Math.max(lastPaid, 0))} e os ${money(-difference)} continuam em aberto, com o mesmo vencimento.`
+                    : `Ficou devendo: a última conta marcada é baixada por ${money(Math.max(lastPaid, 0))} e os ${money(-difference)} continuam em aberto, com o mesmo vencimento.`}
+                </Label>
+              </div>
+            </RadioGroup>
+          )}
+          {owingOn && lastPaid <= 0 && (
+            <p className="text-sm font-medium text-error-700">
+              O extrato não chega à última conta marcada. Desmarque-a.
             </p>
-          ) : open.differenceLabel ? (
-            <p className="text-sm font-medium">
-              Parece ser {open.differenceLabel}. Escolha abaixo onde lançar.
-            </p>
-          ) : null}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <SelectBasic
-              name="line-difference-nature"
-              labelSuffix={
-                <InfoHint title="Natureza da diferença">
-                  <p>
-                    Quando o valor do extrato é diferente do título, escolha
-                    onde lançar a diferença: juros, multa, tarifa do banco ou
-                    desconto.
-                  </p>
-                </InfoHint>
-              }
-              label="Natureza da diferença"
-              placeholder="Escolha a natureza"
-              options={(Array.isArray(natures) ? natures : []).map(
-                (item: { id: string; description: string }) => ({
-                  value: item.id,
-                  label: item.description,
-                }),
-              )}
-              value={natureId}
-              onChange={(value) => {
-                setNatureId(value)
-                setCategoryId('')
-              }}
-            />
-            <SelectBasic
-              name="line-difference-category"
-              label="Categoria da diferença"
-              placeholder={
-                natureId ? 'Escolha a categoria' : 'Escolha a natureza antes'
-              }
-              options={(Array.isArray(categories) ? categories : []).map(
-                (item: { id: string; description: string }) => ({
-                  value: item.id,
-                  label: item.description,
-                }),
-              )}
-              value={categoryId}
-              onChange={setCategoryId}
-            />
-          </div>
+          )}
+          {!owingOn && (
+            <>
+              <p className="text-sm">
+                {picked.length === 1
+                  ? `A conta é baixada e a diferença de ${money(Math.abs(difference))} é lançada à parte.`
+                  : `As contas são baixadas e a diferença de ${money(Math.abs(difference))} é lançada à parte.`}{' '}
+                {differenceType === 'payable'
+                  ? 'Ela entra como despesa (juros, multa, tarifa ou desconto).'
+                  : 'Ela entra como receita (juros, multa, tarifa ou desconto).'}
+              </p>
+              {suggestion ? (
+                <p className="text-sm font-medium">
+                  Identificada como {suggestion.label}, em {suggestion.nature} ›{' '}
+                  {suggestion.category}. Se for outra coisa, troque abaixo.
+                </p>
+              ) : differenceLabel ? (
+                <p className="text-sm font-medium">
+                  Parece ser {differenceLabel}. Escolha abaixo onde lançar.
+                </p>
+              ) : null}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <SelectBasic
+                  name="line-difference-nature"
+                  labelSuffix={
+                    <InfoHint title="Natureza da diferença">
+                      <p>
+                        Quando o valor do extrato é diferente do título, escolha
+                        onde lançar a diferença: juros, multa, tarifa do banco
+                        ou desconto.
+                      </p>
+                    </InfoHint>
+                  }
+                  label="Natureza da diferença"
+                  placeholder="Escolha a natureza"
+                  options={(Array.isArray(natures) ? natures : []).map(
+                    (item: { id: string; description: string }) => ({
+                      value: item.id,
+                      label: item.description,
+                    }),
+                  )}
+                  value={natureId}
+                  onChange={(value) => {
+                    setNatureId(value)
+                    setCategoryId('')
+                  }}
+                />
+                <SelectBasic
+                  name="line-difference-category"
+                  label="Categoria da diferença"
+                  placeholder={
+                    natureId
+                      ? 'Escolha a categoria'
+                      : 'Escolha a natureza antes'
+                  }
+                  options={(Array.isArray(categories) ? categories : []).map(
+                    (item: { id: string; description: string }) => ({
+                      value: item.id,
+                      label: item.description,
+                    }),
+                  )}
+                  value={categoryId}
+                  onChange={setCategoryId}
+                />
+              </div>
+            </>
+          )}
         </div>
       )}
     </Shell>
