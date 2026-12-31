@@ -211,7 +211,7 @@ type ApiSector = {
   id: string
   name: string
   isActive: boolean
-  saleUnit?: 'HOUR' | 'M2' | 'M' | 'UN' | 'KM'
+  saleUnit?: 'HOUR' | 'MACHINE_HOUR' | 'M2' | 'M' | 'UN' | 'KM'
   // Serve de etapa de produção; os do sistema (Entrega, Cliente Retira) não
   isProductionStage?: boolean
   isSystem?: boolean
@@ -329,6 +329,7 @@ const toSummary = (
 const SALE_UNIT_LABEL: { [key in NonNullable<ApiSector['saleUnit']>]: string } =
   {
     HOUR: 'hora',
+    MACHINE_HOUR: 'hora do equipamento',
     M2: 'm²',
     M: 'metro',
     UN: 'unidade',

@@ -29222,5 +29222,29 @@
   "74e65ec802": {
     "es": "El perímetro solo vale con la medida del ítem. Con la medida informada en la venta, el vendedor escribe los metros.",
     "en": "The perimeter only applies with the item's measure. With the measure entered at the sale, the seller types the metres."
+  },
+  "dcf46a5f28": {
+    "es": "Por hora de mano de obra",
+    "en": "By labor hour"
+  },
+  "6eefdf648f": {
+    "es": "Por hora del equipo",
+    "en": "By equipment hour"
+  },
+  "c455f508b7": {
+    "es": "No vende (administrativo)",
+    "en": "Does not sell (administrative)"
+  },
+  "18879d0afe": {
+    "es": "Elija cómo vende el sector.",
+    "en": "Choose how the department sells."
+  },
+  "fae9222ccf": {
+    "es": "Elija cómo se cobra el trabajo de este sector: por la hora de las personas, por la hora de la máquina, por lo que ella produce (m², metro, unidad) o por el kilómetro recorrido.",
+    "en": "Choose how this department's work is charged: by people's hours, by machine hours, by what the machine produces (m², metre, unit) or by kilometre driven."
+  },
+  "5a70065d92": {
+    "es": "Solo el sector que vende por hora de mano de obra aparece en la mano de obra de las composiciones. El administrativo no vende.",
+    "en": "Only departments that sell by labor hour appear under labor in compositions. Administrative departments do not sell."
   }
 }
