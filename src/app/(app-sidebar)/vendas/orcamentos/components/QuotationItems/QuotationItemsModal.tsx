@@ -217,30 +217,31 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
       )
   }, [productsList, sectorId, categoryId, term])
 
-  // Os materiais do setor escolhido primeiro e os dos outros depois, com o
-  // nome do setor: o material de um setor sem produto não tem botão na grade.
-  // O setor vai pelo nome (o cadastro de materiais guarda o nome, não o id)
+  // Os materiais de venda direta do setor escolhido. O setor vai pelo nome (o
+  // cadastro de materiais guarda o nome, não o id)
   const sectorKey = normalize(currentSector?.name || '')
-  const allMaterials = useMemo(
-    () => (targetItem ? [] : materialsRes?.data || []),
-    [materialsRes, targetItem],
+  const sectorMaterials = useMemo(
+    () =>
+      targetItem
+        ? []
+        : (materialsRes?.data || []).filter(
+            (material) => normalize(material.sector) === sectorKey,
+          ),
+    [materialsRes, targetItem, sectorKey],
   )
-  const materials = useMemo(() => {
-    const found = allMaterials.filter(
-      (material) =>
-        !term ||
-        normalize(material.name).includes(term) ||
-        normalize(material.code).includes(term),
-    )
-    const inSector = (material: (typeof found)[number]) =>
-      normalize(material.sector) === sectorKey
-    return [
-      ...found.filter(inSector),
-      ...found.filter((material) => !inSector(material)),
-    ]
-  }, [allMaterials, sectorKey, term])
-  // Sem material de venda direta não há o que dividir: só a lista de produtos
-  const hasTabs = allMaterials.length > 0
+  const materials = useMemo(
+    () =>
+      sectorMaterials.filter(
+        (material) =>
+          !term ||
+          normalize(material.name).includes(term) ||
+          normalize(material.code).includes(term),
+      ),
+    [sectorMaterials, term],
+  )
+  // A aba Materiais só existe no setor que tem material de venda direta
+  // (31/12/2026); sem ela não há o que dividir, e fica só a lista de produtos
+  const hasTabs = sectorMaterials.length > 0
   const showMaterials = hasTabs && tab === 'materials'
 
   const handleSelectProduct = (product: IProduct) => {
@@ -612,11 +613,6 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                         </TableCell>
                         <TableCell className="truncate text-left text-gray-900">
                           {material.name}
-                          {normalize(material.sector) !== sectorKey && (
-                            <span className="ml-2 text-xs text-gray">
-                              {material.sector}
-                            </span>
-                          )}
                         </TableCell>
                         <TableCell className="w-[14%] text-right">
                           <Badge variant="blueLight" size="lg">
