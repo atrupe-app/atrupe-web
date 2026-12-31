@@ -337,7 +337,7 @@ export function OrderItems({ data }: Props) {
                               )}
                             >
                               <TableCell>
-                                <AccordionTrigger className="flex-row-reverse justify-end px-1 [&>svg]:text-gray [&>svg]:size-5 gap-3">
+                                <AccordionTrigger className="flex-row-reverse justify-end px-1 text-left [&>svg]:text-gray [&>svg]:size-5 gap-3">
                                   {item?.description || '-'}
                                 </AccordionTrigger>
                                 <ItemChoices item={item} />
