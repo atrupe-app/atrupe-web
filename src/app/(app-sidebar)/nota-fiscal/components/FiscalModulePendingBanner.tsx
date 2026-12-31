@@ -26,16 +26,24 @@ export function FiscalModulePendingBanner() {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="w-full rounded-lg border border-error-200 bg-error-50 p-4 flex items-center gap-3 hover:bg-error-100 transition-colors group text-left"
+          className="w-full rounded-lg border border-error-200 bg-error-50 p-4 flex items-center gap-3 hover:bg-error-100 transition-colors group text-left animate-in fade-in-0 duration-fast"
         >
-          <IconAlertTriangle className="h-5 w-5 text-error-600 flex-shrink-0" />
+          <Icon
+            icon={IconAlertTriangle}
+            size="md"
+            className="text-error-600 flex-shrink-0"
+          />
           <div className="flex-1">
             <p className="text-sm font-semibold text-error-800">
               Módulo fiscal não foi ativado
             </p>
             <p className="text-xs text-error-600">{pendingMessage}</p>
           </div>
-          <IconArrowRight className="h-4 w-4 text-error-400 group-hover:text-error-600 transition-colors" />
+          <Icon
+            icon={IconArrowRight}
+            size="sm"
+            className="text-error-400 group-hover:text-error-600 transition-colors"
+          />
         </button>
 
         <FiscalOnboardingModal open={modalOpen} onOpenChange={setModalOpen} />

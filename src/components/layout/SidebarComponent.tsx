@@ -134,8 +134,12 @@ export function SidebarComponent(props: Props) {
   const { hasFeature, hasAnyFeature } = usePlanFeatures()
   // "Usar venda rápida" desligado em Configurações › Vendas tira o item
   const quickSaleEnabled = useQuickSaleEnabled()
-  const { isPending: isFiscalPending, needsSetup: isFiscalNeedsSetup } =
-    useFiscalOnboardingStatus()
+  const {
+    isPending,
+    needsFix,
+    needsSetup: isFiscalNeedsSetup,
+  } = useFiscalOnboardingStatus()
+  const isFiscalPending = isPending || needsFix
 
   // Checks if a subscription module (additional feature) is contracted by the company
   const hasContractedModule = (requiredModule?: string): boolean => {

@@ -92,8 +92,12 @@ export function MobileSidebar({ className }: MobileSidebarProps) {
   const { hasFeature, hasAnyFeature } = usePlanFeatures()
   // "Usar venda rápida" desligado em Configurações › Vendas tira o item
   const quickSaleEnabled = useQuickSaleEnabled()
-  const { isPending: isFiscalPending, needsSetup: isFiscalNeedsSetup } =
-    useFiscalOnboardingStatus()
+  const {
+    isPending,
+    needsFix,
+    needsSetup: isFiscalNeedsSetup,
+  } = useFiscalOnboardingStatus()
+  const isFiscalPending = isPending || needsFix
 
   useEffect(() => {
     if (!open) return
