@@ -25,6 +25,10 @@ import { PermissionGate } from '@/components/common/PermissionGate'
 import { TableFiltersHeader } from '@/components/common/TableHeader'
 import { FiscalPendenciasAlert } from './FiscalPendenciasAlert'
 import { ActionButton } from '@/components/common/ActionButton'
+import {
+  ActivateSectorsButton,
+  useCanActivateSectors,
+} from '@/components/common/ActivateSectorsButton'
 import { ExportDataButton } from '@/components/common/ExportDataButton'
 
 // Types
@@ -152,6 +156,7 @@ export function Products({ searchParams }: SearchParamsType) {
   const [selectedProductName, setSelectedProductName] = useState<string>('')
   const { hasAllPermissions } = usePermissions()
   const { hasFiscalModule, hasFeature } = usePlanFeatures()
+  const canActivateSectors = useCanActivateSectors()
 
   const canConfigureProductFiscalData =
     hasFiscalModule() && hasAllPermissions(['nota_fiscal:config:edit'])
@@ -317,20 +322,12 @@ export function Products({ searchParams }: SearchParamsType) {
               <ListDataTotalEmpty
                 icon={IconPackageOff}
                 title="Nenhum produto cadastrado"
-                description="Cadastre seu primeiro produto"
-                cta={
-                  <NewProduct
-                    open={openDialog === 'new-product'}
-                    onOpenChange={() => setOpenDialog('')}
-                    onSuccess={(product, intent) => {
-                      if (intent === 'compose') openComposition(product)
-                      else if (intent === 'table') openTableAfterCreate(product)
-                      else if (canCompose || canConfigureProductFiscalData) {
-                        openAfterCreate(product)
-                      }
-                    }}
-                  />
+                description={
+                  canActivateSectors
+                    ? 'Ative os setores da sua empresa e escolha, entre os produtos sugeridos de cada um, os que você vende.'
+                    : 'Peça ao administrador da conta para ativar os setores da empresa, que já vêm com produtos sugeridos.'
                 }
+                cta={canActivateSectors ? <ActivateSectorsButton /> : undefined}
               />
             )}
           </Card>

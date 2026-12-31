@@ -219,14 +219,16 @@ export function AiStartPanel({
                     )}
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center gap-1 max-sm:w-full max-sm:pl-4">
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="neutralOutline"
-                      onClick={() => onOpen(item.href)}
-                    >
-                      Abrir
-                    </Button>
+                    {item.href && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="neutralOutline"
+                        onClick={() => onOpen(item.href as string)}
+                      >
+                        Abrir
+                      </Button>
+                    )}
                     {item.ask && !disabled && (
                       <Button
                         type="button"
