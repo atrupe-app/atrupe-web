@@ -106,6 +106,10 @@ export function EditCriterionModal({ account, open, onOpenChange }: Props) {
     },
   ]
 
+  const isMissingHistory = averageFields.some(
+    ({ key }) => account?.[key] === null,
+  )
+
   const handleFormSubmit = handleSubmit(async (values) => {
     if (!account) return
 
@@ -151,6 +155,12 @@ export function EditCriterionModal({ account, open, onOpenChange }: Props) {
                 options={options}
                 groupClassName="flex-col gap-2"
               />
+              {isMissingHistory ? (
+                <p className="text-sm text-gray">
+                  As outras opções aparecem aqui conforme a conta acumula meses
+                  de pagamento.
+                </p>
+              ) : null}
               {watch('criterion') === 'MANUAL' ? (
                 <FormBrlInput<EditCriterionFormType>
                   name="manualValue"

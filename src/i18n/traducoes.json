@@ -29338,5 +29338,9 @@
   "3f94835459": {
     "es": "Después de guardar, arme los recursos en la pestaña Composición. Cómo cobra y el precio de venta vienen a continuación, con el costo ya calculado.",
     "en": "After saving, build the resources in the Composition tab. How it charges and the sale price come next, with the cost already calculated."
+  },
+  "e57889c8f6": {
+    "es": "Las demás opciones aparecen aquí a medida que la cuenta acumula meses de pago.",
+    "en": "The other options appear here as the account builds up months of payments."
   }
 }
