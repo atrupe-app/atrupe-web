@@ -262,6 +262,16 @@ export type OpenInstallment = {
   amount: number
   /** O extrato menos a conta: positivo, pagou ou recebeu a mais */
   difference: number
+  /** O que é a diferença (juros ou desconto), identificado pelo servidor */
+  differenceLabel?: string | null
+  /** A natureza e a categoria que a empresa já tem para essa diferença */
+  differenceSuggestion?: {
+    label: string
+    natureId: string
+    categoryId: string
+    nature: string
+    category: string
+  } | null
 }
 
 export const getOpenInstallments = async (id: string, search?: string) => {

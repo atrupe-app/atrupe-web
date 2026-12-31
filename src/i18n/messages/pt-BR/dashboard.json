@@ -107,6 +107,7 @@
     "isItNormalForTo10": "É normal {who} desfazer a baixa de um recebimento?",
     "isItNormalForTo11": "É normal {who} cancelar uma conta a pagar que já tinha pagamento?",
     "isItNormalForTo12": "É normal {who} cancelar uma conta a receber que já tinha recebimento?",
+    "isItNormalForTo13": "É normal {who} estornar uma transferência entre contas?",
     "at": "{at} às {at2} · {detail}",
     "answeredBy": "Respondido por",
     "itIsNormal": "É normal",
@@ -118,7 +119,8 @@
     "nothingToReviewRightNow": "Nada para conferir agora.",
     "noAnswersYet": "Nenhuma resposta ainda.",
     "showingTheMostRecent": "Mostrando as {valor} mais recentes.",
-    "toSeeTheEntrySearch": "Para ver o lançamento, procure pela descrição no"
+    "toSeeTheEntrySearch": "Para ver o lançamento, procure pela descrição no",
+    "transferReversalsAreIn": "O estorno de transferência fica em"
   },
   "Commercial": {
     "cumulativeSales": "Vendido acumulado",

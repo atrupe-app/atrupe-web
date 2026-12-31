@@ -29222,5 +29222,25 @@
   "74e65ec802": {
     "es": "El perímetro solo vale con la medida del ítem. Con la medida informada en la venta, el vendedor escribe los metros.",
     "en": "The perimeter only applies with the item's measure. With the measure entered at the sale, the seller types the metres."
+  },
+  "5e3074eaa2": {
+    "es": "Identificada como {label}, en {nature} › {category}. Si es otra cosa, cámbiela abajo.",
+    "en": "Identified as {label}, under {nature} › {category}. If it is something else, change it below."
+  },
+  "79a2048857": {
+    "es": "Parece ser {differenceLabel}. Elija abajo dónde registrarla.",
+    "en": "It looks like {differenceLabel}. Choose below where to post it."
+  },
+  "ee5525fb33": {
+    "es": "Qué entra en Entradas y Salidas",
+    "en": "What counts as Inflows and Outflows"
+  },
+  "4ac680f593": {
+    "es": "Suman todo lo que movió el saldo de la cuenta: cobros, pagos, transferencias entre cuentas, reversiones y ajustes.",
+    "en": "They add up everything that moved the account balance: receipts, payments, transfers between accounts, reversals and adjustments."
+  },
+  "63b1ff1043": {
+    "es": "Por eso pueden ser diferentes de lo Cobrado y lo Pagado del Flujo de caja, que cuentan solo las cuentas por cobrar y por pagar.",
+    "en": "That is why they can differ from Received and Paid in the Cash flow, which count only receivables and payables."
   }
 }

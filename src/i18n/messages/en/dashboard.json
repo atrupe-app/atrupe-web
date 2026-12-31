@@ -91,6 +91,7 @@
     "isItNormalForTo10": "Is it normal for {who} to undo a settled receipt?",
     "isItNormalForTo11": "Is it normal for {who} to cancel a payable that already had a payment?",
     "isItNormalForTo12": "Is it normal for {who} to cancel a receivable that already had a receipt?",
+    "isItNormalForTo13": "Is it normal for {who} to reverse a transfer between accounts?",
     "at": "{at} at {at2} · {detail}",
     "answeredBy": "Answered by",
     "itIsNormal": "It is normal",
@@ -102,7 +103,8 @@
     "nothingToReviewRightNow": "Nothing to review right now.",
     "noAnswersYet": "No answers yet.",
     "showingTheMostRecent": "Showing the {valor} most recent.",
-    "toSeeTheEntrySearch": "To see the entry, search for its description in"
+    "toSeeTheEntrySearch": "To see the entry, search for its description in",
+    "transferReversalsAreIn": "Transfer reversals are in"
   },
   "Commercial": {
     "cumulativeSales": "Cumulative sales",

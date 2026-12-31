@@ -91,6 +91,7 @@
     "isItNormalForTo10": "¿Es normal que {who} deshaga el registro de un cobro?",
     "isItNormalForTo11": "¿Es normal que {who} cancele una cuenta por pagar que ya tenía pago?",
     "isItNormalForTo12": "¿Es normal que {who} cancele una cuenta por cobrar que ya tenía cobro?",
+    "isItNormalForTo13": "¿Es normal que {who} revierta una transferencia entre cuentas?",
     "at": "{at} a las {at2} · {detail}",
     "answeredBy": "Respondido por",
     "itIsNormal": "Es normal",
@@ -102,7 +103,8 @@
     "nothingToReviewRightNow": "Nada para revisar ahora.",
     "noAnswersYet": "Ninguna respuesta todavía.",
     "showingTheMostRecent": "Mostrando las {valor} más recientes.",
-    "toSeeTheEntrySearch": "Para ver el registro, búsquelo por la descripción en"
+    "toSeeTheEntrySearch": "Para ver el registro, búsquelo por la descripción en",
+    "transferReversalsAreIn": "La reversión de transferencia queda en"
   },
   "Commercial": {
     "cumulativeSales": "Vendido acumulado",
