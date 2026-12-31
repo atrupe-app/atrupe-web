@@ -1,6 +1,8 @@
 'use client'
 
 import { InfoHint } from '@/components/common/InfoHint'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -234,7 +236,6 @@ const costKinds = {
   machine: { label: 'Máquinas' },
   labor: { label: 'Mão de obra' },
   outsourced: { label: 'Terceiros' },
-  setup: { label: 'Preparo' },
 }
 
 // Do produto da API para a semente da composição: unidade, valor por unidade
@@ -541,6 +542,9 @@ function AssemblyEditorBody({
   variantTabs?: ReactNode
   topbarExtra?: ReactNode
 }) {
+  // O preparo é só tempo, do gerenciador de produção: sem ele, não aparece
+  const { hasFeature } = usePlanFeatures()
+  const hasProduction = hasFeature(FEATURES.PRODUCTION.PRODUCTION_MANAGER)
   const queryClient = useQueryClient()
   const alertDialog = useAlertDialog()
   // Os tipos de tarefa cadastrados, no lugar da lista fixa (item 22)
@@ -884,24 +888,16 @@ function AssemblyEditorBody({
     )
   const manyCharges = !inVariation && assembly.charges.length > 1
   // Do que o custo do produto é feito (25/12/2026): cada tipo de recurso
-  // somado, e o que o custo tem a mais que eles (o preparo das etapas)
+  // somado
   const costOfKind = (kind: ResourceKind) =>
     assembly.resourceSummary
       .filter((resource) => resource.kind === kind)
       .reduce((sum, resource) => sum + resource.cost, 0)
-  const costByKind = [
+  const costParts = [
     { name: costKinds.material.label, value: costOfKind('MATERIAL') },
     { name: costKinds.machine.label, value: costOfKind('MACHINE') },
     { name: costKinds.labor.label, value: costOfKind('LABOR') },
     { name: costKinds.outsourced.label, value: costOfKind('OUTSOURCED') },
-  ]
-  const costRest =
-    assembly.cost - costByKind.reduce((sum, part) => sum + part.value, 0)
-  const costParts = [
-    ...costByKind,
-    ...(costRest >= 1
-      ? [{ name: costKinds.setup.label, value: costRest }]
-      : []),
   ]
   // O preço do produto na medida simulada é a soma do que cada linha cobra
   const chargesPrice = assembly.charges.reduce(
@@ -2007,17 +2003,9 @@ function AssemblyEditorBody({
             )}
           </CardContent>
         )}
-        {item.setupMinutes > 0 && (
-          <CardFooter className="justify-between text-sm text-gray">
-            <span>Preparo: {item.setupMinutes} min, uma vez por pedido</span>
-            <PermissionGate permissions={['values:values:view']}>
-              <span>
-                {money(item.setupCost)} ·{' '}
-                <span className="text-success-700">
-                  {money(item.setupSale)}
-                </span>
-              </span>
-            </PermissionGate>
+        {hasProduction && item.setupMinutes > 0 && (
+          <CardFooter className="text-sm text-gray">
+            Preparo: {item.setupMinutes} min, uma vez por pedido
           </CardFooter>
         )}
       </Card>

@@ -29246,5 +29246,13 @@
   "5a70065d92": {
     "es": "Solo el sector que vende por hora de mano de obra aparece en la mano de obra de las composiciones. El administrativo no vende.",
     "en": "Only departments that sell by labor hour appear under labor in compositions. Administrative departments do not sell."
+  },
+  "b146ab44ae": {
+    "es": "Cuenta una vez por pedido, solo en el tiempo de producción. No cambia el costo ni el precio.",
+    "en": "Counts once per order, only in the production time. It does not change the cost or the price."
+  },
+  "ff0500c2bf": {
+    "es": "Los procesos y las composiciones usan estos valores para el costo de la mano de obra, hasta que la Base de costos calcule la hora real.",
+    "en": "Processes and compositions use these values for the labor cost until the Cost base calculates the real hour."
   }
 }

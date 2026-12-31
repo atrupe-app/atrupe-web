@@ -262,8 +262,6 @@ export type AssemblyBlock = {
   // (MS-5): a primeira de que ela depende, por padrão
   baseBlockId: string | null
   setupMinutes: number
-  // Custo-hora do setor, para o preparo. Vem da Base de custos
-  sectorHourCost: number
   taskType: string
   // Tipo de tarefa escolhido só neste produto; sem ele, vale o do processo
   localTaskType?: string
@@ -452,8 +450,6 @@ export type ComputedBlock = Omit<AssemblyBlock, 'lines'> & {
   chargeItemId: string | null
   rules: SaleRules
   measure: AssemblyMeasure
-  setupCost: number
-  setupSale: number
   cost: number
   sale: number
   lines: ComputedLine[]

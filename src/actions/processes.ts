@@ -158,8 +158,6 @@ type ApiDetail = {
     taskType: string
     rules: SaleRules
     measure: { quantity: number; width: number; height: number }
-    setupCost?: number
-    setupSale?: number
     cost?: number
     sale?: number
     lines: ApiLine[]
@@ -293,14 +291,11 @@ const toBlock = (detail: ApiDetail): ComputedBlock => ({
   baseBlockId: null,
   chargeItemId: null,
   setupMinutes: detail.setupMinutes,
-  sectorHourCost: 0,
   taskType: detail.taskType,
   originalRules: detail.rules,
   localRules: null,
   rules: detail.block.rules,
   measure: measureOf(detail.block.measure),
-  setupCost: detail.block.setupCost ?? 0,
-  setupSale: detail.block.setupSale ?? 0,
   cost: detail.block.cost ?? 0,
   sale: detail.block.sale ?? 0,
   lines: detail.block.lines.map(toLine),

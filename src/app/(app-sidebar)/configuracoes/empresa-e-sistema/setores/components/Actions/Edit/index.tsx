@@ -129,7 +129,7 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
   const { notifyActionError } = usePlanErrorToast()
 
   const canConfigProductionStages = canManageProductionStages()
-  // A composição custeia a mão de obra e o preparo pela hora do setor
+  // A composição custeia a mão de obra pela hora do setor
   const composition = hasFeature(FEATURES.COSTS.COST_BASE)
   const seesValues = hasAnyPermission(['values:values:view'])
   const [saleUnit, setSaleUnit] = useState<SaleChoice | ''>('')
@@ -343,8 +343,8 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                         </p>
                         <p>
                           Os processos e as composições usam estes valores para
-                          o custo da mão de obra e do preparo, até a Base de
-                          custos calcular a hora de verdade.
+                          o custo da mão de obra, até a Base de custos calcular
+                          a hora de verdade.
                         </p>
                       </InfoHint>
                     </div>

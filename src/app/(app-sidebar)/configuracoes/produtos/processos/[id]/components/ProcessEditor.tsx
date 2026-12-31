@@ -11,6 +11,8 @@
 
 // React / Next
 import { InfoHint } from '@/components/common/InfoHint'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 import { RiskHint } from '@/components/common/RiskHint'
 import Link from 'next/link'
 import { useRouter } from '@/hooks/useRouter'
@@ -263,6 +265,9 @@ export function ProcessEditor({
     queryKey: ['usual-next', id],
     queryFn: () => getUsualNext({ processId: id }),
   })
+  // O preparo é só tempo, do gerenciador de produção: sem ele, não aparece
+  const { hasFeature } = usePlanFeatures()
+  const hasProduction = hasFeature(FEATURES.PRODUCTION.PRODUCTION_MANAGER)
   const { hasAnyPermission } = usePermissions()
   const canEdit = hasAnyPermission(EDIT)
 
@@ -765,30 +770,37 @@ export function ProcessEditor({
                       }))
                     }
                   />
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-1.5 mb-2">
-                      <Label htmlFor="process-setup">Preparo (hh:mm)</Label>
-                      <InfoHint title="Preparo">
-                        <p>
-                          Informe o tempo para preparar o trabalho antes de
-                          produzir: ligar a máquina, carregar o material,
-                          ajustar.
-                        </p>
-                        <p>Use a média; dá para corrigir depois.</p>
-                        <p>O preparo conta uma vez por pedido.</p>
-                      </InfoHint>
+                  {/* Só tempo, para o gerenciador de produção (ELITE): não soma
+                      custo nem preço (31/12/2026) */}
+                  {hasProduction && (
+                    <div className="flex flex-col">
+                      <div className="flex items-center gap-1.5 mb-2">
+                        <Label htmlFor="process-setup">Preparo (hh:mm)</Label>
+                        <InfoHint title="Preparo">
+                          <p>
+                            Informe o tempo para preparar o trabalho antes de
+                            produzir: ligar a máquina, carregar o material,
+                            ajustar.
+                          </p>
+                          <p>Use a média; dá para corrigir depois.</p>
+                          <p>
+                            Conta uma vez por pedido, só no tempo da produção.
+                            Não muda o custo nem o preço.
+                          </p>
+                        </InfoHint>
+                      </div>
+                      <DurationInput
+                        id="process-setup"
+                        value={meta.setupMinutes}
+                        onChange={(minutes) =>
+                          setMeta((current) => ({
+                            ...current,
+                            setupMinutes: minutes ?? 0,
+                          }))
+                        }
+                      />
                     </div>
-                    <DurationInput
-                      id="process-setup"
-                      value={meta.setupMinutes}
-                      onChange={(minutes) =>
-                        setMeta((current) => ({
-                          ...current,
-                          setupMinutes: minutes ?? 0,
-                        }))
-                      }
-                    />
-                  </div>
+                  )}
                   <div className="space-y-2 sm:col-span-3">
                     <Label htmlFor="process-instructions">
                       Instruções para o vendedor
@@ -1374,7 +1386,7 @@ export function ProcessEditor({
                 </div>
               )}
             </CardContent>
-            {block.setupMinutes > 0 && (
+            {hasProduction && block.setupMinutes > 0 && (
               <CardFooter className="text-sm text-gray">
                 Preparo: {amount(block.setupMinutes, 'min')}, uma vez por pedido
               </CardFooter>

@@ -173,8 +173,6 @@ type ApiBlock = {
   processInactive: boolean
   partInactive: boolean
   measure: { quantity: number; width: number; height: number }
-  setupCost?: number
-  setupSale?: number
   cost?: number
   sale?: number
   part: { productId: string; name: string; stages: number } | null
@@ -340,7 +338,6 @@ const toBlock = (block: ApiBlock): ComputedBlock => {
     baseBlockId: block.baseBlockId,
     chargeItemId: block.chargeItemId ?? null,
     setupMinutes: block.setupMinutes,
-    sectorHourCost: 0,
     taskType: block.taskType,
     // A tela só lê a quantidade: "restaurar as linhas do processo"
     removedSourceLineIds: Array.from(
@@ -351,8 +348,6 @@ const toBlock = (block: ApiBlock): ComputedBlock => {
     localRules: block.rulesOverridden ? block.rules : null,
     rules: block.rules,
     measure: measureOf(block.measure),
-    setupCost: block.setupCost ?? 0,
-    setupSale: block.setupSale ?? 0,
     cost: block.cost ?? 0,
     sale: block.sale ?? 0,
     lines,

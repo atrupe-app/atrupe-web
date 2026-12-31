@@ -13,6 +13,8 @@
 
 // React
 import { InfoHint } from '@/components/common/InfoHint'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 import { useEffect, useState } from 'react'
 
 // UI
@@ -151,6 +153,9 @@ export function QuotationComposeModal({
   editing,
   onClose,
 }: Props) {
+  // O preparo é só tempo, do gerenciador de produção: sem ele, não aparece
+  const { hasFeature } = usePlanFeatures()
+  const hasProduction = hasFeature(FEATURES.PRODUCTION.PRODUCTION_MANAGER)
   const queryClient = useQueryClient()
   const alertDialog = useAlertDialog()
 
@@ -547,7 +552,7 @@ export function QuotationComposeModal({
                     </p>
                     <p className="text-xs text-gray">
                       {selected.sector}
-                      {selected.setupMinutes
+                      {hasProduction && selected.setupMinutes
                         ? ` · preparo ${amount(selected.setupMinutes, 'min')}`
                         : ''}
                     </p>
