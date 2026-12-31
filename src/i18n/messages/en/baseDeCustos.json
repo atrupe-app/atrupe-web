@@ -57,6 +57,7 @@
     "allocatedByItemInOverhead": "{allocated} allocated by item · {allocated2} in overhead",
     "enterTheMonthlyAmount": "Enter the monthly amount",
     "criterionUpdated": "Criterion updated",
+    "theOtherOptionsAppearHere": "The other options appear here as the account builds up months of payments.",
     "monthlyAmount": "Monthly amount",
     "saveCriterion": "Save criterion",
     "enterThisAccountSMonthly": "Enter this account's monthly amount",

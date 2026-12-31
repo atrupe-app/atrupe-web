@@ -250,6 +250,15 @@ export const liquidateCard = async (
 export const transferLine = async (id: string, values: { accountId: string }) =>
   lineAction(id, 'transfer', values)
 
+/** A natureza e a categoria que a empresa já tem para uma diferença. */
+export type DifferenceSuggestion = {
+  label: string
+  natureId: string
+  categoryId: string
+  nature: string
+  category: string
+}
+
 /** Uma conta em aberto do fluxo para a linha que sobrou (11/12/2026). */
 export type OpenInstallment = {
   kind: 'payable' | 'receivable'
@@ -265,13 +274,23 @@ export type OpenInstallment = {
   /** O que é a diferença (juros ou desconto), identificado pelo servidor */
   differenceLabel?: string | null
   /** A natureza e a categoria que a empresa já tem para essa diferença */
-  differenceSuggestion?: {
-    label: string
-    natureId: string
-    categoryId: string
-    nature: string
-    category: string
-  } | null
+  differenceSuggestion?: DifferenceSuggestion | null
+}
+
+/**
+ * As contas em aberto para a linha. Com mais de uma conta marcada (31/12/2026),
+ * a diferença é a da soma: por isso a sugestão e o nome da diferença também
+ * vêm soltos, para o que sobrou (`more`) e para o que faltou (`less`).
+ */
+export type OpenInstallmentsResult = {
+  kind: 'payable' | 'receivable'
+  lineAmount?: number
+  items: OpenInstallment[]
+  suggestions?: {
+    more: DifferenceSuggestion | null
+    less: DifferenceSuggestion | null
+  }
+  labels?: { more: string | null; less: string | null }
 }
 
 export const getOpenInstallments = async (id: string, search?: string) => {
@@ -280,14 +299,16 @@ export const getOpenInstallments = async (id: string, search?: string) => {
     params: search?.trim() ? { search: search.trim() } : {},
   })
   if (!res.success) {
-    return fail(res.message, null as { items: OpenInstallment[] } | null)
+    return fail(res.message, null as OpenInstallmentsResult | null)
   }
-  return ok<{ kind: 'payable' | 'receivable'; items: OpenInstallment[] }>(
-    res.data,
-  )
+  return ok<OpenInstallmentsResult>(res.data)
 }
 
-/** Baixa a conta em aberto com o valor do extrato; a diferença vai à parte. */
+/**
+ * Baixa a conta em aberto com o valor do extrato; a diferença vai à parte.
+ * `extraInstallmentIds`: as outras contas que o mesmo lançamento paga.
+ * `owing`: ficou devendo, e o que falta continua em aberto.
+ */
 export const settleLine = async (
   id: string,
   values: {
@@ -295,5 +316,7 @@ export const settleLine = async (
     installmentId: string
     differenceNatureId?: string
     differenceCategoryId?: string
+    extraInstallmentIds?: string[]
+    owing?: boolean
   },
 ) => lineAction(id, 'settle', values)
