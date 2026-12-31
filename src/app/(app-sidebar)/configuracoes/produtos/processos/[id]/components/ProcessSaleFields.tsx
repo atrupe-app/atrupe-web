@@ -42,6 +42,7 @@ import { usePermissions } from '@/hooks/usePermissions'
 import { FEATURES } from '@/consts/features'
 
 // Third-party
+import { formatCurrencyToBrl } from '@/lib/utils'
 import { toast } from 'sonner'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
@@ -64,6 +65,11 @@ interface Props {
   sector: string
   followsItem: boolean
   complement: ProcessComplement | null
+  // O que a composição dá, na medida mostrada: em centavos
+  composed: boolean
+  cost: number
+  suggested: number
+  unitMeasure: boolean
   onChanged: () => void
   onClosedPrice: () => void
   // Escolher como o preço se forma: pela composição ou pelo preço tabelado
@@ -76,6 +82,10 @@ export function ProcessSaleFields({
   sector,
   followsItem,
   complement,
+  composed,
+  cost,
+  suggested,
+  unitMeasure,
   onChanged,
   onClosedPrice,
   onPriceMode,
@@ -119,14 +129,14 @@ export function ProcessSaleFields({
     const cents = toCents(nextPrice)
     if (cents === null) {
       if (sale) setPrice(priceText(sale.unitPrice))
-      return
+      return false
     }
     if (
       sale &&
       chargeOf(sale) === nextUnit &&
       (sale.unitPrice ?? -1) === cents
     ) {
-      return
+      return true
     }
     // Aqui a origem das medidas é a da ficha do processo: o perímetro não
     // a muda
@@ -157,13 +167,32 @@ export function ProcessSaleFields({
     setSaving(false)
     if (!res.success) {
       toast.error(res.message || 'Não foi possível gravar o preço.')
-      return
+      return false
     }
     toast.success('Preço gravado')
     refresh()
+    return true
   }
 
   const missing = !isLoading && !sale
+  // O sugerido por unidade de cobrança, na peça de 1 × 1 m: por m², por metro
+  // e por unidade é o próprio valor; o contorno dela tem 4 m
+  const perUnit = ['AREA', 'LENGTH', 'UNITY'].includes(unitKind)
+    ? 1
+    : unitKind === PERIMETER
+      ? 4
+      : null
+  const suggestion =
+    composed && unitMeasure && perUnit && suggested > cost
+      ? Math.round(suggested / perUnit)
+      : null
+
+  // Vender pela composição não depende do preço tabelado: o cadastro de venda
+  // nasce aqui, com o sugerido guardado como preço de tabela
+  const pickMode = async (next: boolean) => {
+    if (!sale && !(await persist(unitKind, priceText(suggestion ?? 0)))) return
+    onPriceMode(next)
+  }
   const byComposition = !!complement?.approved
   const showFormat =
     hasPapers && !!sale && (sale.inPrintProduct || sale.hasFormatPrices)
@@ -203,9 +232,30 @@ export function ProcessSaleFields({
                 if (event.key === 'Enter') event.currentTarget.blur()
               }}
             />
+            {suggestion !== null && !byComposition && (
+              <p className="mt-1 text-sm text-gray">
+                Custo {formatCurrencyToBrl(Math.round(cost / perUnit!))} ·
+                sugerido {formatCurrencyToBrl(suggestion)}
+                {unitKind === 'UNITY' ? ' (peça de 1 × 1 m) ' : ' '}
+                {canEdit && sale?.unitPrice !== suggestion && (
+                  <button
+                    type="button"
+                    className="font-semibold text-brand-600 underline underline-offset-2"
+                    onClick={() => {
+                      setPrice(priceText(suggestion))
+                      persist(unitKind, priceText(suggestion))
+                    }}
+                  >
+                    Usar
+                  </button>
+                )}
+              </p>
+            )}
             {missing && (
               <p className="mt-1 text-sm text-warning-700">
-                Informe o preço deste processo.
+                {composed
+                  ? 'Informe o preço deste processo, ou venda pela composição.'
+                  : 'Monte a composição acima e depois informe o preço.'}
               </p>
             )}
             {unitKind === PERIMETER && (
@@ -235,11 +285,11 @@ export function ProcessSaleFields({
               </p>
               <p>
                 Escolha Pela composição para o preço sair do que o processo usa.
-                Antes, monte a composição logo abaixo.
+                Antes, monte a composição logo acima.
               </p>
             </InfoHint>
           }
-          disabled={!sale}
+          disabled={!sale && !composed}
           options={[
             { value: TABLED, label: 'Preço tabelado' },
             { value: COMPOSITION, label: 'Pela composição' },
@@ -247,7 +297,7 @@ export function ProcessSaleFields({
           value={byComposition ? COMPOSITION : TABLED}
           onChange={(value) => {
             const next = String(value) === COMPOSITION
-            if (next !== byComposition) onPriceMode(next)
+            if (next !== byComposition) pickMode(next)
           }}
         />
       </fieldset>

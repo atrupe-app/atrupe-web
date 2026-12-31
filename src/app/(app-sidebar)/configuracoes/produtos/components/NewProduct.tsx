@@ -167,7 +167,7 @@ interface Props {
   initialValues?: Partial<NewProductsFormType>
   // O que fazer depois de criar: 'table' abre o produto na tabela de valores
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onSuccess?: (product: any, intent?: 'table') => void
+  onSuccess?: (product: any, intent?: 'table' | 'compose') => void
   // Na edição, a tabela de valores já abre (o produto acabou de ser criado
   // pelo botão do preço por quantidade)
   autoOpenTable?: boolean
@@ -476,13 +476,19 @@ function NewProductModal({
   // No LITE, o Produto de gráfica vende só pela tabela: sem unidade comercial
   // nem preço único na tela, e sempre por unidade
   const tableOnlyPrice = printTable && !showCompositionTab
+  // Do PRO em diante, primeiro a composição e depois o preço (Maicol,
+  // 31/12/2026): o produto novo não pergunta a unidade comercial nem o valor.
+  // Com o custo montado, os dois são definidos em Dados de venda, na página
+  // da composição. A gráfica, a locação e o terceirizado têm o preço próprio
+  const composeFirst =
+    showCompositionTab && !editMode && (!structure || structure === 'STANDARD')
   useEffect(() => {
-    if (!open || !tableOnlyPrice) return
+    if (!open || !(tableOnlyPrice || composeFirst)) return
     if (form.getValues('items.0.unitKind') !== 'UNITY') {
       form.setValue('items.0.unitKind', 'UNITY', { shouldValidate: true })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, tableOnlyPrice])
+  }, [open, tableOnlyPrice, composeFirst])
   // A quantidade mínima (27/10/2026), na unidade do produto, do LITE em
   // diante: abaixo dela o item é cobrado pelo mínimo (0,5 m² a R$ 100 o m² =
   // R$ 50). No PRO é também a base mínima dos materiais
@@ -647,7 +653,8 @@ function NewProductModal({
         id: editMode ? item.id : undefined,
         name: item.name,
         unitKind: item.unitKind,
-        unitCost: item.unitCost,
+        // Sem preço, e não preço zero: ele vem depois da composição
+        unitCost: composeFirst ? null : item.unitCost,
         salePrice: item.salePrice,
         // ✅ Valores brutos das dimensões (enviados conforme preenchidos pelo usuário)
         // No impresso (tipo Gráfica) a largura e a altura são o tamanho da
@@ -820,7 +827,10 @@ function NewProductModal({
       afterSave.current = null
       if (!insertAnother || intent) {
         if (onSuccess && createdProduct) {
-          onSuccess(createdProduct, intent ?? undefined)
+          onSuccess(
+            createdProduct,
+            intent ?? (composeFirst ? 'compose' : undefined),
+          )
         }
         handleCleanForm()
         handleToggleModal()
@@ -1090,7 +1100,7 @@ function NewProductModal({
                               preço único não aparece (Maicol, 20/12/2026) */}
                           <div
                             className={
-                              tableOnlyPrice
+                              tableOnlyPrice || composeFirst
                                 ? 'hidden'
                                 : 'flex flex-[3_0_380px] flex-wrap gap-4'
                             }
@@ -1143,7 +1153,8 @@ function NewProductModal({
                             />
                           )}
                           {/* Seção "Padrão de medidas do produto" */}
-                          {watch('items.0.unitKind') &&
+                          {!composeFirst &&
+                            watch('items.0.unitKind') &&
                             watch('items.0.unitKind') !== 'UNITY' && (
                               <div className="w-full">
                                 <div className="mb-2 flex items-center gap-1.5">
@@ -1275,6 +1286,13 @@ function NewProductModal({
                             </Button>
                           </div>
                         )}
+                      {composeFirst && (
+                        <p className="w-full rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray">
+                          Ao salvar, você monta a composição. A unidade
+                          comercial e o preço de venda vêm depois, em Dados de
+                          venda, já com o custo calculado.
+                        </p>
+                      )}
                       {isOutsourced && <OutsourcedProductFields />}
                       {!printTable && (
                         <>

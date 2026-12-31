@@ -29310,5 +29310,33 @@
   "189487b98e": {
     "es": "Falta elegir la marca o el color de {name}.",
     "en": "Choose the brand or the color of {name}."
+  },
+  "c4537474d4": {
+    "es": "Al guardar, usted arma la composición. La unidad comercial y el precio de venta vienen después, en Datos de venta, ya con el costo calculado.",
+    "en": "When you save, you build the composition. The commercial unit and the sale price come next, in Sales data, with the cost already calculated."
+  },
+  "6df38dec20": {
+    "es": "· sugerido",
+    "en": "· suggested"
+  },
+  "fc54e00817": {
+    "es": "(pieza de 1 × 1 m)",
+    "en": "(1 × 1 m piece)"
+  },
+  "b9baff657c": {
+    "es": "Informe el precio de este proceso, o venda por la composición.",
+    "en": "Enter the price of this process, or sell by the composition."
+  },
+  "9f665d446a": {
+    "es": "Arme la composición arriba y después informe el precio.",
+    "en": "Build the composition above and then enter the price."
+  },
+  "ee1dc93178": {
+    "es": "Elija Por la composición para que el precio salga de lo que usa el proceso. Antes, arme la composición arriba.",
+    "en": "Choose By composition for the price to come from what the process uses. First, build the composition above."
+  },
+  "3f94835459": {
+    "es": "Después de guardar, arme los recursos en la pestaña Composición. Cómo cobra y el precio de venta vienen a continuación, con el costo ya calculado.",
+    "en": "After saving, build the resources in the Composition tab. How it charges and the sale price come next, with the cost already calculated."
   }
 }

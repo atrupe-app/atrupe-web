@@ -72,15 +72,6 @@ import {
 import { ICON_SIZE } from '@/components/ui/icon'
 
 // O básico da venda do processo
-import { typeBrl } from '@/components/common/BrlInput'
-import {
-  PERIMETER,
-  UNITS,
-  chargeValues,
-  toCents,
-  unitShort,
-} from '../../components/ComplementFormDialog'
-import { createProcessSale } from '@/actions/product-complements'
 
 // Utils
 import { cn } from '@/lib/utils'
@@ -185,9 +176,6 @@ export function ProcessDialog({
   const [name, setName] = useState('')
   const [sector, setSector] = useState('')
   const [afterBase, setAfterBase] = useState<AfterBase>('INHERIT')
-  // O básico de todo processo: nome, preço e forma de cobrar (30/12/2026)
-  const [unitKind, setUnitKind] = useState('UNITY')
-  const [price, setPrice] = useState('')
   const [saving, setSaving] = useState(false)
   // O que o card Processo tem pendente e como gravar (PAD-5)
   const [saveHandle, setSaveHandle] = useState<ProcessSaveHandle | null>(null)
@@ -222,16 +210,12 @@ export function ProcessDialog({
     setName('')
     setSector(defaultSector)
     setAfterBase('INHERIT')
-    setUnitKind('UNITY')
-    setPrice('')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, initialTab])
 
   useEffect(() => {
     if (open && !sector && defaultSector) setSector(defaultSector)
   }, [open, sector, defaultSector])
-
-  const priceCents = toCents(price)
 
   const save = async () => {
     setSaving(true)
@@ -244,26 +228,10 @@ export function ProcessDialog({
       setSaving(false)
       return toast.error(res.message)
     }
-    // O preço e a forma de cobrar ficam no cadastro de venda do processo
-    // A origem das medidas é a escolhida acima: o perímetro não a muda
-    const charge = chargeValues(unitKind, priceCents ?? 0, false)
-    const sale = await createProcessSale({
-      processId: res.data,
-      name: name.trim(),
-      sector,
-      unitKind: charge.unitKind,
-      rawUnitCost: charge.rawUnitCost,
-      followsItem: afterBase === 'INHERIT',
-      lengthBy: charge.lengthBy,
-    })
     setSaving(false)
-    if (!sale.success) {
-      toast.error(
-        `O processo foi criado, mas o preço não foi gravado: ${sale.message || 'tente de novo na página do processo'}`,
-      )
-    } else {
-      toast.success('Processo criado')
-    }
+    // Primeiro a composição, depois como cobra e o preço (Maicol,
+    // 31/12/2026): eles ficam em Na venda, depois do que o processo usa
+    toast.success('Processo criado')
     await queryClient.invalidateQueries({ queryKey: ['process-list'] })
     onOpenChange(false)
     onCreated?.(res.data)
@@ -406,33 +374,6 @@ export function ProcessDialog({
                       value={sector}
                       onChange={(value) => value && setSector(String(value))}
                     />
-                    <SelectBasic
-                      name="process-new-unit"
-                      label="Como cobra"
-                      className="flex-[1_0_190px]"
-                      options={UNITS.map(({ value, label }) => ({
-                        value,
-                        label,
-                      }))}
-                      value={unitKind}
-                      onChange={(value) => value && setUnitKind(String(value))}
-                    />
-                    <div className="flex flex-[1_0_190px] flex-col">
-                      <Label htmlFor="process-new-price" className="mb-2">
-                        {`Preço por ${unitShort(unitKind)}`}
-                        <RequiredMark />
-                      </Label>
-                      <Input
-                        id="process-new-price"
-                        inputMode="numeric"
-                        placeholder="0,00"
-                        startAdornment={<span className="text-sm">R$</span>}
-                        value={price}
-                        onChange={(event) =>
-                          setPrice(typeBrl(event.target.value))
-                        }
-                      />
-                    </div>
                     <div className="flex w-full flex-col">
                       <Label className="mb-2">Origem das medidas</Label>
                       <div
@@ -486,19 +427,6 @@ export function ProcessDialog({
                           )
                         })}
                       </div>
-                      {unitKind === PERIMETER && (
-                        <p
-                          className={
-                            afterBase === 'INHERIT'
-                              ? 'mt-2 text-sm text-gray'
-                              : 'mt-2 text-sm text-warning-700'
-                          }
-                        >
-                          {afterBase === 'INHERIT'
-                            ? 'O perímetro é o contorno do item: os quatro lados da medida vendida.'
-                            : 'O perímetro só vale com a medida do item. Com a medida informada na venda, o vendedor digita os metros.'}
-                        </p>
-                      )}
                     </div>
                     {resourcesError && (
                       <p className="w-full text-sm text-error-700">
@@ -513,8 +441,9 @@ export function ProcessDialog({
                       </p>
                     )}
                     <p className="w-full text-sm text-gray">
-                      Depois de salvar, monte os recursos na aba Composição e as
-                      etapas de antes e depois na aba Etapas.
+                      Depois de salvar, monte os recursos na aba Composição.
+                      Como cobra e o preço de venda vêm em seguida, com o custo
+                      já calculado.
                     </p>
                   </div>
                 )}
@@ -579,7 +508,7 @@ export function ProcessDialog({
                 type="button"
                 RightIcon={IconCircleCheck}
                 isLoading={saving}
-                disabled={!name.trim() || !sector || priceCents === null}
+                disabled={!name.trim() || !sector}
                 onClick={save}
               >
                 Salvar
