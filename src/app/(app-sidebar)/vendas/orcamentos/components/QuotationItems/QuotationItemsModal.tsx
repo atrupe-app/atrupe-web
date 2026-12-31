@@ -70,7 +70,7 @@ import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { getDirectSaleMaterials } from '@/actions/material-item'
 
 // Utils
-import { cn, parseCurrencyToBrl } from '@/lib/utils'
+import { parseCurrencyToBrl } from '@/lib/utils'
 
 // Helper para converter unitKind para símbolo da unidade
 export function getUnitSymbol(unitKind: string | null | undefined): string {
@@ -647,37 +647,18 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
           </div>
         </DialogBody>
         <DialogFooter className="sm:justify-between max-sm:flex-row max-sm:flex-wrap max-sm:justify-between">
-          {/* Composição é o último botão, e é a exceção (ORC-1, ORC-11): para
-              quando o produto não existe pronto. Tracejado, para não
-              disputar atenção com a busca. O item montado vai para a API
-              desde a Fase 4.5 */}
-          <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="neutralOutline"
-              LeftIcon={IconArrowLeft}
-              onClick={() => {
-                setSearch('')
-                setStep('sectors')
-              }}
-            >
-              Voltar
-            </Button>
-            <FeatureGate features={composeFeatures}>
-              <Button
-                type="button"
-                variant="neutralOutline"
-                LeftIcon={IconPuzzle}
-                className={cn(
-                  'border-dashed border-brand-200 bg-brand-50 text-brand-600 shadow-none hover:bg-brand-100',
-                )}
-                title="Montar um item que não existe pronto"
-                onClick={() => openChangeModal(true, 'composeItem')}
-              >
-                Composição
-              </Button>
-            </FeatureGate>
-          </div>
+          {/* A Composição fica só na grade de setores (31/12/2026) */}
+          <Button
+            type="button"
+            variant="neutralOutline"
+            LeftIcon={IconArrowLeft}
+            onClick={() => {
+              setSearch('')
+              setStep('sectors')
+            }}
+          >
+            Voltar
+          </Button>
           <Button
             type="button"
             variant="neutralOutline"
