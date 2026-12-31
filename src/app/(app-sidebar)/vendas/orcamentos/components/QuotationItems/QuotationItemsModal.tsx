@@ -60,6 +60,7 @@ import { useQuery } from '@tanstack/react-query'
 
 // Hooks / Store / Consts
 import { IProduct, useProducts } from '@/hooks/queries/useProduct'
+import { useSector } from '@/hooks/queries/useSector'
 import { useSectorWithProducts } from '@/hooks/queries/useSectorWithProducts'
 import { useQuotation } from '@/contexts/quotationContext'
 import { sectorIcons } from '@/consts/sectors'
@@ -164,7 +165,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
   } = useProducts()
   // Os materiais de venda direta, do cadastro de materiais (Fase 4.4): sem
   // a base de custos no plano, a API devolve a lista vazia
-  const { data: materialsRes } = useQuery({
+  const { data: materialsRes, isLoading: loadingMaterials } = useQuery({
     queryKey: ['direct-sale-materials'],
     queryFn: () => getDirectSaleMaterials(),
     enabled: open,
@@ -195,10 +196,41 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
   })
   const categoryId = form.watch('categoryId')
 
-  const sectors = useMemo(
-    () => (sectorsRes ? sortSectors(sectorsRes) : []),
-    [sectorsRes],
-  )
+  // A grade traz os setores com produto e os que só têm material de venda
+  // direta (Maicol, 31/12/2026), na ordem dos setores da empresa. Dentro de um
+  // item não entra material, e ficam só os com produto
+  const { data: companySectors, isLoading: loadingCompanySectors } = useSector()
+  const sectors = useMemo(() => {
+    const withProducts = sectorsRes || []
+    if (targetItem || !materialsRes?.data.length) {
+      return sortSectors(withProducts)
+    }
+    const names = new Set(
+      materialsRes.data.map((material) => normalize(material.sector)),
+    )
+    const ids = new Set(withProducts.map((sector) => sector.id))
+    const onlyMaterials = (companySectors || []).filter(
+      (sector) =>
+        sector.isActive &&
+        !ids.has(sector.id) &&
+        names.has(normalize(sector.name)),
+    )
+    if (!onlyMaterials.length) return sortSectors(withProducts)
+    const position = new Map(
+      (companySectors || []).map((sector) => [sector.id, sector.position ?? 0]),
+    )
+    return sortSectors(
+      [...withProducts, ...onlyMaterials].sort(
+        (a, b) =>
+          (position.get(a.id) ?? 0) - (position.get(b.id) ?? 0) ||
+          a.name.localeCompare(b.name),
+      ),
+    )
+  }, [sectorsRes, companySectors, materialsRes, targetItem])
+  // Espera tudo que entra na grade: ela cresceria depois de aberta
+  const loadingGrid =
+    loadingSectors ||
+    (!targetItem && (loadingMaterials || loadingCompanySectors))
   const currentSector = sectors.find((sector) => sector.id === sectorId)
 
   const term = normalize(search.trim())
@@ -348,7 +380,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
             </DialogDescription>
           </DialogHeader>
           <DialogBody>
-            {loadingSectors ? (
+            {loadingGrid ? (
               <div className="flex justify-center py-8">
                 <span className="size-6 animate-spin rounded-full border-2 border-gray-300 border-t-transparent" />
               </div>
@@ -371,7 +403,16 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                     onClick={() => {
                       setSectorId(sector.id)
                       form.setValue('categoryId', '')
-                      setTab('products')
+                      // O setor só com material abre direto nele
+                      setTab(
+                        productsList?.some(
+                          (product) =>
+                            product.sectorId === sector.id &&
+                            product.isActive !== false,
+                        ) || loadingProducts
+                          ? 'products'
+                          : 'materials',
+                      )
                       setStep('list')
                     }}
                   >
