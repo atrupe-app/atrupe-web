@@ -1035,7 +1035,7 @@ function NewProductModal({
                             name="name"
                             label="Nome do produto"
                             requiredMark
-                            width="flex-[1_0_100%] sm:flex-[2_0_260px]"
+                            width="flex-[1_0_100%] sm:flex-[3_0_240px]"
                             additionalOnChange={(value) => {
                               if (items?.fields?.length === 1) {
                                 form.setValue('items.0.name', String(value))
@@ -1049,49 +1049,52 @@ function NewProductModal({
                               }
                             }}
                           />
+                          {/* O código é curto: fica ao lado do nome (Maicol,
+                              31/12/2026) */}
+                          <FormInput
+                            name="code"
+                            label="Código"
+                            labelSuffix={
+                              <span className="ml-1 inline-flex align-middle">
+                                <InfoHint title="Código do produto">
+                                  <p>
+                                    No produto novo, o código é sugerido a
+                                    partir do nome: as primeiras letras das
+                                    palavras principais, com 5 letras. Você pode
+                                    trocar antes de salvar. Se o sugerido já
+                                    existir, ganha um número no fim.
+                                  </p>
+                                  <p>
+                                    Depois de salvar, o código continua
+                                    editável. Ele é único na empresa e serve
+                                    para achar o produto rápido na busca e na
+                                    planilha.
+                                  </p>
+                                </InfoHint>
+                              </span>
+                            }
+                            width="flex-[1_0_120px]"
+                            placeholder={
+                              editMode ? undefined : 'Sugerido pelo nome'
+                            }
+                            additionalOnChange={(value) => {
+                              const code = String(value ?? '').toUpperCase()
+                              form.setValue('code', code)
+                              if (!editMode) setOwnCode(!!code)
+                            }}
+                            onBlur={() => {
+                              // Campo apagado volta a acompanhar o nome
+                              if (editMode || form.getValues('code')) return
+                              form.setValue(
+                                'code',
+                                suggestProductCode(
+                                  form.getValues('name') || '',
+                                ),
+                              )
+                            }}
+                          />
                         </div>
                       </div>
-                      {/* Código e unidade comercial na mesma linha: os dois
-                          são curtos (Maicol, 22/12/2026) */}
-                      <FormInput
-                        name="code"
-                        label="Código"
-                        labelSuffix={
-                          <span className="ml-1 inline-flex align-middle">
-                            <InfoHint title="Código do produto">
-                              <p>
-                                No produto novo, o código é sugerido a partir do
-                                nome: as primeiras letras das palavras
-                                principais, com 5 letras. Você pode trocar antes
-                                de salvar. Se o sugerido já existir, ganha um
-                                número no fim.
-                              </p>
-                              <p>
-                                Depois de salvar, o código continua editável.
-                                Ele é único na empresa e serve para achar o
-                                produto rápido na busca e na planilha.
-                              </p>
-                            </InfoHint>
-                          </span>
-                        }
-                        width="flex-[1_0_160px]"
-                        placeholder={
-                          editMode ? undefined : 'Sugerido pelo nome'
-                        }
-                        additionalOnChange={(value) => {
-                          const code = String(value ?? '').toUpperCase()
-                          form.setValue('code', code)
-                          if (!editMode) setOwnCode(!!code)
-                        }}
-                        onBlur={() => {
-                          // Campo apagado volta a acompanhar o nome
-                          if (editMode || form.getValues('code')) return
-                          form.setValue(
-                            'code',
-                            suggestProductCode(form.getValues('name') || ''),
-                          )
-                        }}
-                      />
                       {items?.fields?.length === 1 && (
                         <>
                           {/* Primeira linha: Seletor de unidade comercial e valor unitário */}
