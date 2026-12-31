@@ -50,6 +50,7 @@ import {
 // Lib
 import { formatDateOnly } from '@/lib/formatDate'
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
+import { installmentTotal } from '@/lib/installment-value'
 
 // Consts
 import { transactionStatus } from '@/consts/receivables'
@@ -226,7 +227,7 @@ export function TransactionDetailsDialog({
                                   : 'text-error-700',
                               )}
                             >
-                              {formatCurrencyToBrl(item?.amount)}
+                              {formatCurrencyToBrl(installmentTotal(item))}
                             </p>
                             <p className="text-gray">
                               {formatDateOnly(item?.dueDate)}
@@ -332,7 +333,9 @@ export function TransactionDetailsDialog({
             </div>
             <div>
               <p className="text-lg font-semibold">
-                {formatCurrencyToBrl(rowData?.currentInstallment?.value)}
+                {formatCurrencyToBrl(
+                  installmentTotal(rowData?.currentInstallment),
+                )}
               </p>
               <p className="text-sm font-medium text-gray-700">
                 Valor da movimentação

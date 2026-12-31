@@ -6,6 +6,7 @@ export interface ISector {
   name: string
   icon: string
   isActive: boolean
+  position?: number
   kind: string
   companyId: string
 }

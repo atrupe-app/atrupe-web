@@ -11,6 +11,8 @@
 
 // React / Next
 import { InfoHint } from '@/components/common/InfoHint'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 import { RiskHint } from '@/components/common/RiskHint'
 import Link from 'next/link'
 import { useRouter } from '@/hooks/useRouter'
@@ -263,6 +265,9 @@ export function ProcessEditor({
     queryKey: ['usual-next', id],
     queryFn: () => getUsualNext({ processId: id }),
   })
+  // O preparo é só tempo, do gerenciador de produção: sem ele, não aparece
+  const { hasFeature } = usePlanFeatures()
+  const hasProduction = hasFeature(FEATURES.PRODUCTION.PRODUCTION_MANAGER)
   const { hasAnyPermission } = usePermissions()
   const canEdit = hasAnyPermission(EDIT)
 
@@ -765,30 +770,37 @@ export function ProcessEditor({
                       }))
                     }
                   />
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-1.5 mb-2">
-                      <Label htmlFor="process-setup">Preparo (hh:mm)</Label>
-                      <InfoHint title="Preparo">
-                        <p>
-                          Informe o tempo para preparar o trabalho antes de
-                          produzir: ligar a máquina, carregar o material,
-                          ajustar.
-                        </p>
-                        <p>Use a média; dá para corrigir depois.</p>
-                        <p>O preparo conta uma vez por pedido.</p>
-                      </InfoHint>
+                  {/* Só tempo, para o gerenciador de produção (ELITE): não soma
+                      custo nem preço (31/12/2026) */}
+                  {hasProduction && (
+                    <div className="flex flex-col">
+                      <div className="flex items-center gap-1.5 mb-2">
+                        <Label htmlFor="process-setup">Preparo (hh:mm)</Label>
+                        <InfoHint title="Preparo">
+                          <p>
+                            Informe o tempo para preparar o trabalho antes de
+                            produzir: ligar a máquina, carregar o material,
+                            ajustar.
+                          </p>
+                          <p>Use a média; dá para corrigir depois.</p>
+                          <p>
+                            Conta uma vez por pedido, só no tempo da produção.
+                            Não muda o custo nem o preço.
+                          </p>
+                        </InfoHint>
+                      </div>
+                      <DurationInput
+                        id="process-setup"
+                        value={meta.setupMinutes}
+                        onChange={(minutes) =>
+                          setMeta((current) => ({
+                            ...current,
+                            setupMinutes: minutes ?? 0,
+                          }))
+                        }
+                      />
                     </div>
-                    <DurationInput
-                      id="process-setup"
-                      value={meta.setupMinutes}
-                      onChange={(minutes) =>
-                        setMeta((current) => ({
-                          ...current,
-                          setupMinutes: minutes ?? 0,
-                        }))
-                      }
-                    />
-                  </div>
+                  )}
                   <div className="space-y-2 sm:col-span-3">
                     <Label htmlFor="process-instructions">
                       Instruções para o vendedor
@@ -966,128 +978,6 @@ export function ProcessEditor({
                   </div>
                 </section>
 
-                <section className="space-y-3">
-                  <p className="type-eyebrow text-gray-500">Na venda</p>
-                  <ProcessSaleFields
-                    processId={id}
-                    processName={block.name}
-                    sector={block.sector}
-                    followsItem={rules.followsBase}
-                    complement={detail.complement ?? null}
-                    onChanged={refresh}
-                    onClosedPrice={() => setClosedOpen(true)}
-                    onPriceMode={(byComposition) =>
-                      run(
-                        setComplementApproval({
-                          processId: id,
-                          approved: byComposition,
-                        }),
-                        byComposition
-                          ? 'O preço passa a sair da composição'
-                          : 'O preço volta a ser o tabelado',
-                      )
-                    }
-                  />
-                  <PermissionGate
-                    permissions={EDIT}
-                    fallback={
-                      <p className="text-sm text-gray">{measureText}</p>
-                    }
-                  >
-                    <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
-                      <SelectBasic
-                        name="process-quantity"
-                        label="Quantidade"
-                        className="w-full"
-                        labelSuffix={
-                          <InfoHint title="Quantidade">
-                            <p>
-                              Escolha Uma unidade quando o processo entra uma
-                              vez em cada peça.
-                            </p>
-                            <p>
-                              Escolha O vendedor informa quando a quantidade é
-                              digitada na venda.
-                            </p>
-                          </InfoHint>
-                        }
-                        options={(
-                          Object.keys(quantityShort) as QuantityMode[]
-                        ).map((key) => ({
-                          value: key,
-                          label: quantityShort[key],
-                        }))}
-                        value={rules.quantityMode}
-                        onChange={(value) =>
-                          value !== rules.quantityMode &&
-                          saveStage({ quantityMode: value as QuantityMode })
-                        }
-                      />
-                      <SelectBasic
-                        name="process-follows"
-                        label="Em relação ao item"
-                        className="w-full"
-                        labelSuffix={
-                          <InfoHint title="Em relação ao item">
-                            <p>
-                              Escolha Em cada peça quando o processo se repete
-                              em cada peça do item, como um acabamento.
-                            </p>
-                            <p>
-                              Escolha Uma vez só quando ele é feito uma vez no
-                              pedido, como a criação da arte.
-                            </p>
-                          </InfoHint>
-                        }
-                        options={[
-                          { value: 'FOLLOWS', label: 'Em cada peça' },
-                          { value: 'ONCE', label: 'Uma vez só' },
-                        ]}
-                        value={rules.followsBase ? 'FOLLOWS' : 'ONCE'}
-                        onChange={(value) => {
-                          const follows = value === 'FOLLOWS'
-                          if (follows === rules.followsBase) return
-                          saveStage({ followsBase: follows })
-                          // O cadastro de venda acompanha: é a mesma regra
-                          if (detail.complement) {
-                            setComplementFollows({
-                              id: detail.complement.productId,
-                              followsItem: follows,
-                            })
-                          }
-                        }}
-                      />
-                      <SelectBasic
-                        name="process-dimension"
-                        label="Medida"
-                        className="w-full"
-                        labelSuffix={
-                          <InfoHint title="Medida">
-                            <p>
-                              Escolha de onde vem a medida deste processo na
-                              venda: sem medida, digitada pelo vendedor ou fixa.
-                            </p>
-                          </InfoHint>
-                        }
-                        options={dimensionRuleOptions
-                          // A medida da base é dada pela posição no
-                          // produto, não pelo processo (03/10/2026): só
-                          // aparece quando já é a que está gravada
-                          .filter(
-                            (option) =>
-                              option.value !== 'SAME_AS_PARENT' ||
-                              rules.dimension === 'SAME_AS_PARENT',
-                          )}
-                        value={rules.dimension}
-                        onChange={(value) =>
-                          value !== rules.dimension &&
-                          saveStage({ dimension: value as DimensionRule })
-                        }
-                      />
-                    </div>
-                  </PermissionGate>
-                </section>
-
                 <section className="space-y-2">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="type-eyebrow text-gray-500">
@@ -1207,6 +1097,12 @@ export function ProcessEditor({
                           ) : (
                             <p className="text-sm text-gray-800">
                               {line.selected?.name}
+                            </p>
+                          )}
+                          {line.saleVariations && (
+                            <p className="text-xs text-gray-500">
+                              Marca e cor na venda: {line.saleVariations.length}{' '}
+                              opções
                             </p>
                           )}
                         </TableCell>
@@ -1373,8 +1269,142 @@ export function ProcessEditor({
                   />
                 </div>
               )}
+              {/* Com o custo montado, como cobra e por quanto (Maicol,
+                  31/12/2026): antes vinha antes dos recursos */}
+              <div className="border-t border-gray-100 px-6 py-5">
+                <section className="space-y-3">
+                  <p className="type-eyebrow text-gray-500">Na venda</p>
+                  <ProcessSaleFields
+                    processId={id}
+                    processName={block.name}
+                    sector={block.sector}
+                    followsItem={rules.followsBase}
+                    complement={detail.complement ?? null}
+                    composed={block.lines.length > 0}
+                    cost={block.cost}
+                    suggested={block.sale}
+                    // Os valores são por unidade só na medida de 1 × 1 m
+                    unitMeasure={
+                      block.measure.quantity === 1 &&
+                      block.measure.width === 1 &&
+                      block.measure.height === 1
+                    }
+                    onChanged={refresh}
+                    onClosedPrice={() => setClosedOpen(true)}
+                    onPriceMode={(byComposition) =>
+                      run(
+                        setComplementApproval({
+                          processId: id,
+                          approved: byComposition,
+                        }),
+                        byComposition
+                          ? 'O preço passa a sair da composição'
+                          : 'O preço volta a ser o tabelado',
+                      )
+                    }
+                  />
+                  <PermissionGate
+                    permissions={EDIT}
+                    fallback={
+                      <p className="text-sm text-gray">{measureText}</p>
+                    }
+                  >
+                    <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
+                      <SelectBasic
+                        name="process-quantity"
+                        label="Quantidade"
+                        className="w-full"
+                        labelSuffix={
+                          <InfoHint title="Quantidade">
+                            <p>
+                              Escolha Uma unidade quando o processo entra uma
+                              vez em cada peça.
+                            </p>
+                            <p>
+                              Escolha O vendedor informa quando a quantidade é
+                              digitada na venda.
+                            </p>
+                          </InfoHint>
+                        }
+                        options={(
+                          Object.keys(quantityShort) as QuantityMode[]
+                        ).map((key) => ({
+                          value: key,
+                          label: quantityShort[key],
+                        }))}
+                        value={rules.quantityMode}
+                        onChange={(value) =>
+                          value !== rules.quantityMode &&
+                          saveStage({ quantityMode: value as QuantityMode })
+                        }
+                      />
+                      <SelectBasic
+                        name="process-follows"
+                        label="Em relação ao item"
+                        className="w-full"
+                        labelSuffix={
+                          <InfoHint title="Em relação ao item">
+                            <p>
+                              Escolha Em cada peça quando o processo se repete
+                              em cada peça do item, como um acabamento.
+                            </p>
+                            <p>
+                              Escolha Uma vez só quando ele é feito uma vez no
+                              pedido, como a criação da arte.
+                            </p>
+                          </InfoHint>
+                        }
+                        options={[
+                          { value: 'FOLLOWS', label: 'Em cada peça' },
+                          { value: 'ONCE', label: 'Uma vez só' },
+                        ]}
+                        value={rules.followsBase ? 'FOLLOWS' : 'ONCE'}
+                        onChange={(value) => {
+                          const follows = value === 'FOLLOWS'
+                          if (follows === rules.followsBase) return
+                          saveStage({ followsBase: follows })
+                          // O cadastro de venda acompanha: é a mesma regra
+                          if (detail.complement) {
+                            setComplementFollows({
+                              id: detail.complement.productId,
+                              followsItem: follows,
+                            })
+                          }
+                        }}
+                      />
+                      <SelectBasic
+                        name="process-dimension"
+                        label="Medida"
+                        className="w-full"
+                        labelSuffix={
+                          <InfoHint title="Medida">
+                            <p>
+                              Escolha de onde vem a medida deste processo na
+                              venda: sem medida, digitada pelo vendedor ou fixa.
+                            </p>
+                          </InfoHint>
+                        }
+                        options={dimensionRuleOptions
+                          // A medida da base é dada pela posição no
+                          // produto, não pelo processo (03/10/2026): só
+                          // aparece quando já é a que está gravada
+                          .filter(
+                            (option) =>
+                              option.value !== 'SAME_AS_PARENT' ||
+                              rules.dimension === 'SAME_AS_PARENT',
+                          )}
+                        value={rules.dimension}
+                        onChange={(value) =>
+                          value !== rules.dimension &&
+                          saveStage({ dimension: value as DimensionRule })
+                        }
+                      />
+                    </div>
+                  </PermissionGate>
+                </section>
+              </div>
             </CardContent>
-            {block.setupMinutes > 0 && (
+            {hasProduction && block.setupMinutes > 0 && (
               <CardFooter className="text-sm text-gray">
                 Preparo: {amount(block.setupMinutes, 'min')}, uma vez por pedido
               </CardFooter>

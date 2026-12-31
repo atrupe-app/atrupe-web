@@ -18,6 +18,7 @@ import { ProductsFilter } from './ProductsTable/ProductsFilter'
 import { NewProduct, NewProductTriggerButton } from './NewProduct'
 import { ProductFiscalDataDialog } from './ProductFiscalData'
 import { usePermissions } from '@/hooks/usePermissions'
+import { useRouter } from '@/hooks/useRouter'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { FEATURES } from '@/consts/features'
 import { PermissionGate } from '@/components/common/PermissionGate'
@@ -156,6 +157,12 @@ export function Products({ searchParams }: SearchParamsType) {
     hasFiscalModule() && hasAllPermissions(['nota_fiscal:config:edit'])
   // No PRO o produto recém-criado reabre na aba Composição (CP-16)
   const canCompose = hasFeature(FEATURES.COSTS.COST_BASE)
+  const router = useRouter()
+
+  // No PRO, o produto novo segue para a página da composição, que termina em
+  // Dados de venda: a unidade e o preço (Maicol, 31/12/2026)
+  const openComposition = (product: { id: string }) =>
+    router.push(`/configuracoes/produtos/${product.id}/composicao`)
 
   const openAfterCreate = (product: { id: string; name: string }) => {
     setTimeout(() => {
@@ -316,7 +323,8 @@ export function Products({ searchParams }: SearchParamsType) {
                     open={openDialog === 'new-product'}
                     onOpenChange={() => setOpenDialog('')}
                     onSuccess={(product, intent) => {
-                      if (intent === 'table') openTableAfterCreate(product)
+                      if (intent === 'compose') openComposition(product)
+                      else if (intent === 'table') openTableAfterCreate(product)
                       else if (canCompose || canConfigureProductFiscalData) {
                         openAfterCreate(product)
                       }
@@ -331,7 +339,8 @@ export function Products({ searchParams }: SearchParamsType) {
           open={openDialog === 'new-product'}
           onOpenChange={() => setOpenDialog('')}
           onSuccess={(product, intent) => {
-            if (intent === 'table') openTableAfterCreate(product)
+            if (intent === 'compose') openComposition(product)
+            else if (intent === 'table') openTableAfterCreate(product)
             else if (canCompose || canConfigureProductFiscalData) {
               openAfterCreate(product)
             }
@@ -344,7 +353,8 @@ export function Products({ searchParams }: SearchParamsType) {
           initialValues={{ structure: 'OUTSOURCED' }}
           onOpenChange={() => setOpenDialog('')}
           onSuccess={(product, intent) => {
-            if (intent === 'table') openTableAfterCreate(product)
+            if (intent === 'compose') openComposition(product)
+            else if (intent === 'table') openTableAfterCreate(product)
             else if (canCompose || canConfigureProductFiscalData) {
               openAfterCreate(product)
             }

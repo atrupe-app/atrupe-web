@@ -39,6 +39,8 @@ interface PrintReceiptButtonProps {
   installmentId?: string
   paidDate?: Date | null
   paidAmount?: number | null
+  // O valor informado já traz o acréscimo da parcela (a janela de baixa)
+  feeIncluded?: boolean
   variant?: 'outline' | 'default' | 'neutralOutline'
   className?: string
 }
@@ -48,6 +50,7 @@ export function PrintReceiptButton({
   installmentId,
   paidDate,
   paidAmount,
+  feeIncluded,
   variant = 'outline',
   className,
 }: PrintReceiptButtonProps) {
@@ -66,6 +69,7 @@ export function PrintReceiptButton({
       if (paidDate) params.append('paidDate', paidDate.toISOString())
       if (paidAmount !== undefined && paidAmount !== null)
         params.append('paidAmount', paidAmount.toString())
+      if (feeIncluded) params.append('feeIncluded', 'true')
 
       const queryString = params.toString() ? `?${params.toString()}` : ''
 

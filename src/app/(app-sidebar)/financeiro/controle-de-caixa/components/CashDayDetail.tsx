@@ -34,6 +34,7 @@ import { IconPrinter } from '@tabler/icons-react'
 
 // Consts
 import { cashControlStatusObj } from '@/consts/cashControl'
+import { EntriesExitsHint } from './EntriesExitsHint'
 
 // Utils
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
@@ -242,7 +243,10 @@ export function CashDayDetail({
                   label === 'Saldo' && 'border-brand-200 bg-brand-50',
                 )}
               >
-                <p className="text-xs text-gray">{label}</p>
+                <p className="flex items-center gap-1 text-xs text-gray">
+                  {label}
+                  {label === 'Entradas' && <EntriesExitsHint />}
+                </p>
                 <p
                   className={cn(
                     'font-semibold',

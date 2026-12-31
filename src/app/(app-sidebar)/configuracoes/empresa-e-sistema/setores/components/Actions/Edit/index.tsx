@@ -84,16 +84,29 @@ const iconOptions = Object.entries(sectorIcons).map(([key, value]) => ({
 }))
 
 // Como o setor vende (AB-19): por hora, ou pela produção do equipamento.
-// O setor que vende pelo equipamento não tem linha de mão de obra
+// O setor que vende pelo equipamento não tem linha de mão de obra, e o
+// administrativo não vende: a escolha grava a natureza dele (31/12/2026)
+const ADMINISTRATIVE = 'ADMINISTRATIVE'
 const saleUnitOptions = [
-  { value: 'HOUR', label: 'Por hora' },
+  { value: 'HOUR', label: 'Por hora de mão de obra' },
+  { value: 'MACHINE_HOUR', label: 'Por hora do equipamento' },
   { value: 'M2', label: 'Por m² do equipamento' },
   { value: 'M', label: 'Por metro do equipamento' },
   { value: 'UN', label: 'Por unidade do equipamento' },
   { value: 'KM', label: 'Por km' },
+  { value: ADMINISTRATIVE, label: 'Não vende (administrativo)' },
 ]
 
 type SaleUnit = NonNullable<ListSectorDataType['saleUnit']>
+type SaleChoice = SaleUnit | typeof ADMINISTRATIVE
+
+// O setor novo começa sem escolha: cada um vende de um jeito
+const saleChoiceOf = (sector?: ListSectorDataType): SaleChoice | '' =>
+  !sector?.id
+    ? ''
+    : sector.nature === ADMINISTRATIVE
+      ? ADMINISTRATIVE
+      : sector.saleUnit || 'HOUR'
 
 const moneyText = (cents?: number | null) =>
   cents === null || cents === undefined ? '' : String(cents / 100)
@@ -103,6 +116,12 @@ const centsOrNull = (value: string) => {
   return Number.isFinite(number) ? Math.round(number * 100) : null
 }
 
+// O administrativo guarda o jeito de vender que tinha, para quando voltar
+const saleBodyOf = (choice: SaleChoice) =>
+  choice === ADMINISTRATIVE
+    ? { nature: ADMINISTRATIVE as 'ADMINISTRATIVE' }
+    : { nature: 'PRODUCTIVE' as const, saleUnit: choice }
+
 export function EditItemDialog({ open, setOpen, rowData }: Props) {
   const queryClient = useQueryClient()
   const { canManageProductionStages, hasFeature } = usePlanFeatures()
@@ -110,15 +129,15 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
   const { notifyActionError } = usePlanErrorToast()
 
   const canConfigProductionStages = canManageProductionStages()
-  // A composição custeia a mão de obra e o preparo pela hora do setor
+  // A composição custeia a mão de obra pela hora do setor
   const composition = hasFeature(FEATURES.COSTS.COST_BASE)
   const seesValues = hasAnyPermission(['values:values:view'])
-  const [saleUnit, setSaleUnit] = useState<SaleUnit>('HOUR')
+  const [saleUnit, setSaleUnit] = useState<SaleChoice | ''>('')
   const [hourCost, setHourCost] = useState('')
   const [hourSale, setHourSale] = useState('')
   useEffect(() => {
     if (!open) return
-    setSaleUnit(rowData?.saleUnit || 'HOUR')
+    setSaleUnit(saleChoiceOf(rowData))
     setHourCost(moneyText(rowData?.hourCost))
     setHourSale(moneyText(rowData?.hourSale))
   }, [open, rowData])
@@ -157,14 +176,15 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
       const body: FormType & {
         color?: string | null
         saleUnit?: SaleUnit
+        nature?: ListSectorDataType['nature']
         hourCost?: number | null
         hourSale?: number | null
       } = { ...data }
       // Vai só o que mudou: gravar custo ou venda da hora pede a permissão
       // de valores
       if (composition) {
-        if (saleUnit !== (rowData?.saleUnit || 'HOUR')) {
-          body.saleUnit = saleUnit
+        if (saleUnit && saleUnit !== saleChoiceOf(rowData)) {
+          Object.assign(body, saleBodyOf(saleUnit))
         }
         if (seesValues) {
           const cost = centsOrNull(hourCost)
@@ -185,6 +205,7 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
           data: {
             name: data.name.trim(),
             icon: data.icon,
+            ...(composition && saleUnit ? saleBodyOf(saleUnit) : {}),
             ...(canConfigProductionStages
               ? { isProductionStage: !!data.isProductionStage }
               : {}),
@@ -215,6 +236,10 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
 
   const onSubmit = async (data: FormType) => {
     if (mutation.isPending) return
+    if (composition && !saleUnit) {
+      toast.error('Escolha como o setor vende.')
+      return
+    }
 
     await mutation.mutateAsync(data)
   }
@@ -306,7 +331,7 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                   </div>
                 </div>
               </div>
-              {composition && rowData?.id && (
+              {composition && (
                 <div className="w-full space-y-3 rounded-lg border border-gray-200 p-3">
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -318,8 +343,8 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                         </p>
                         <p>
                           Os processos e as composições usam estes valores para
-                          o custo da mão de obra e do preparo, até a Base de
-                          custos calcular a hora de verdade.
+                          o custo da mão de obra, até a Base de custos calcular
+                          a hora de verdade.
                         </p>
                       </InfoHint>
                     </div>
@@ -330,19 +355,26 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
                       <InfoHint title="Como o setor vende">
                         <p>
                           Escolha como o trabalho deste setor é cobrado: pela
-                          hora das pessoas, pelo que a máquina produz (m²,
-                          metro, unidade) ou pelo quilômetro rodado.
+                          hora das pessoas, pela hora da máquina, pelo que ela
+                          produz (m², metro, unidade) ou pelo quilômetro rodado.
+                        </p>
+                        <p>
+                          Só o setor que vende por hora de mão de obra aparece
+                          na mão de obra das composições. O administrativo não
+                          vende.
                         </p>
                       </InfoHint>
                     }
                     label="Como o setor vende"
                     options={saleUnitOptions}
+                    placeholder="Selecione"
+                    requiredMark
                     value={saleUnit}
                     onChange={(value) =>
-                      value && setSaleUnit(String(value) as SaleUnit)
+                      value && setSaleUnit(String(value) as SaleChoice)
                     }
                   />
-                  {seesValues && (
+                  {rowData?.id && seesValues && saleUnit !== ADMINISTRATIVE && (
                     <div className="flex flex-wrap gap-4">
                       <div className="flex-[1_0_160px] space-y-1.5">
                         <label
@@ -408,7 +440,8 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
               <CheckboxBasic
                 name="isProductionStage"
                 label="Exibir nas etapas de produção"
-                defaultChecked={rowData?.isProductionStage}
+                // O setor novo nasce como etapa, igual ao valor do formulário
+                defaultChecked={rowData ? rowData.isProductionStage : true}
                 onCheckedChange={(value) => {
                   setValue('isProductionStage', !!value)
                 }}

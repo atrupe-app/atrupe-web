@@ -58,6 +58,9 @@ test.describe('Materiais (PRO)', () => {
     await expect(
       dialog.getByText(/Espessuras e tamanhos diferentes são materiais/),
     ).toBeVisible()
+    // As variações já aparecem no primeiro cadastro (31/12/2026)
+    await expect(dialog.getByLabel('Marcas')).toBeVisible()
+    await expect(dialog.getByLabel('Cores')).toBeVisible()
     // "Tipo de cálculo" era o nome do legado e não deve aparecer (MT-6)
     await expect(dialog.getByText('Tipo de Cálculo')).toHaveCount(0)
 

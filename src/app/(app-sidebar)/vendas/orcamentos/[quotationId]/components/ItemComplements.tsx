@@ -26,6 +26,7 @@ import {
 
 // Components
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { VariationPicker } from '../../components/QuotationItems/VariationPicker'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 
 // Actions
@@ -230,6 +231,20 @@ export function ItemComplements({
     if (res?.success) lastChoiceLists.current[id] = res.data?.choices ?? []
     return lastChoiceLists.current[id] ?? []
   }
+  // A marca e a cor do material: sem elas o processo não entra
+  const missingVariation = (id: string) =>
+    choiceListsOf(id).some(
+      (list) =>
+        list.required && list.options.length > 1 && !choices[id]?.[list.lineId],
+    )
+  const setChoice = (id: string, lineId: string, optionId: string) =>
+    setChoices((current) => {
+      const { [lineId]: _old, ...rest } = current[id] ?? {}
+      return {
+        ...current,
+        [id]: optionId ? { ...rest, [lineId]: optionId } : rest,
+      }
+    })
   const total = chosen.reduce(
     (sum, complement) => sum + (priceOf(complement.id) ?? 0),
     0,
@@ -237,6 +252,7 @@ export function ItemComplements({
   const ready =
     chosen.length > 0 &&
     chosen.every((complement) => !!lineOf(complement)) &&
+    !chosen.some((complement) => missingVariation(complement.id)) &&
     !chosen.some((complement) => errorOf(complement.id))
 
   const add = async () => {
@@ -468,32 +484,44 @@ export function ItemComplements({
                       as opções (a chapa) e escolhe; o valor acompanha */}
                   {on && choiceLists.length > 0 && (
                     <div className="mt-3 flex flex-wrap items-end gap-3 pl-7">
-                      {choiceLists.map((list) => (
-                        <SelectBasic
-                          key={list.lineId}
-                          name={`complement-choice-${complement.id}-${list.lineId}`}
-                          label={list.name}
-                          className="w-[260px]"
-                          options={list.options.map((option) => ({
-                            value: option.id,
-                            label: option.name,
-                          }))}
-                          value={
-                            choices[complement.id]?.[list.lineId] ??
-                            list.selectedId
-                          }
-                          onChange={(value) =>
-                            value &&
-                            setChoices((current) => ({
-                              ...current,
-                              [complement.id]: {
-                                ...current[complement.id],
-                                [list.lineId]: String(value),
-                              },
-                            }))
-                          }
-                        />
-                      ))}
+                      {choiceLists.map((list) =>
+                        list.required ? (
+                          <VariationPicker
+                            key={list.lineId}
+                            name={`complement-choice-${complement.id}-${list.lineId}`}
+                            prefix={list.name}
+                            className="w-[200px]"
+                            options={list.options}
+                            value={choices[complement.id]?.[list.lineId] ?? ''}
+                            onChange={(id) =>
+                              setChoice(complement.id, list.lineId, id)
+                            }
+                          />
+                        ) : (
+                          <SelectBasic
+                            key={list.lineId}
+                            name={`complement-choice-${complement.id}-${list.lineId}`}
+                            label={list.name}
+                            className="w-[260px]"
+                            options={list.options.map((option) => ({
+                              value: option.id,
+                              label: option.name,
+                            }))}
+                            value={
+                              choices[complement.id]?.[list.lineId] ??
+                              list.selectedId
+                            }
+                            onChange={(value) =>
+                              value &&
+                              setChoice(
+                                complement.id,
+                                list.lineId,
+                                String(value),
+                              )
+                            }
+                          />
+                        ),
+                      )}
                     </div>
                   )}
                   {on && error && (

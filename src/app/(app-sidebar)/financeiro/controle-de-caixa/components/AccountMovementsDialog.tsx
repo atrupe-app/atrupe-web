@@ -26,6 +26,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 // Components
 import { MovementSection } from './CashDayDetail'
+import { EntriesExitsHint } from './EntriesExitsHint'
 
 // Actions
 import { getAccountMovements } from '@/actions/cash-accounts'
@@ -120,7 +121,10 @@ export function AccountMovementsDialog({
                   label === 'Saldo de hoje' && 'border-brand-200 bg-brand-50',
                 )}
               >
-                <p className="text-xs text-gray">{label}</p>
+                <p className="flex items-center gap-1 text-xs text-gray">
+                  {label}
+                  {label === 'Entradas no período' && <EntriesExitsHint />}
+                </p>
                 <p
                   className={cn(
                     'font-semibold',

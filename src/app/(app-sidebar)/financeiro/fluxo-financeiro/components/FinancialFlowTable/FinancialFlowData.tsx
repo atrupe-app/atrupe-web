@@ -50,6 +50,7 @@ import { useNotifyPlanErrorOnce } from '@/hooks/usePlanErrorToast'
 // Libs
 import { formatToWeekDate } from '@/lib/formatDate'
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
+import { installmentTotal } from '@/lib/installment-value'
 
 // Third-party
 import { toast } from 'sonner'
@@ -333,7 +334,7 @@ export function FinancialFlowData({ searchParams, showTotals }: Props) {
                                     )}
                                   >
                                     {formatCurrencyToBrl(
-                                      currentInstallment?.value,
+                                      installmentTotal(currentInstallment),
                                     )}
                                   </TableCell>
                                   <TableCell>

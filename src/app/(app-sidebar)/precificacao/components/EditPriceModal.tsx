@@ -35,6 +35,7 @@ import {
 
 // Types
 import type { PriceRule, PricingGroup, PricingItem } from '../types'
+import { chargesOf, marginPercentOf, variablePriceOf } from '../price'
 
 // Actions
 import { updateItemPrice, getPricingParameters } from '@/actions/pricing'
@@ -158,9 +159,7 @@ export function EditPriceModal({
   const cost = item?.cost ?? null
   // Encargos em décimos de ponto: tributação + custo financeiro + comissão
   // (PR-4)
-  const chargesTenths = parameters
-    ? parameters.taxation + parameters.financialCost + parameters.commission
-    : 0
+  const chargesTenths = chargesOf(parameters)
 
   // Ao abrir: a regra e o preço do item; o lucro é o gravado no preço
   // variável, senão o que o preço praticado deixa, ou a margem desejada da
@@ -177,7 +176,7 @@ export function EditPriceModal({
       item.rule === 'VARIABLE' && typeof item.profit === 'number'
         ? item.profit / 10
         : item.price && item.cost !== null
-          ? (1 - item.cost / item.price - chargesTenths / 1000) * 100
+          ? marginPercentOf(item.price, item.cost, chargesTenths)
           : parameters
             ? parameters.desiredMargin / 10
             : 0
@@ -202,9 +201,8 @@ export function EditPriceModal({
   // na mesma ordem de contas da API (ela confere o preço com 1 centavo de
   // folga). O lucro vale com uma casa (décimos de ponto), como é guardado
   const profitTenths = Math.round(toNumber(profit) * 10)
-  const divisor = 1 - (chargesTenths + profitTenths) / 1000
   const variablePrice =
-    cost !== null && divisor > 0 ? Math.round(cost / divisor) : null
+    cost !== null ? variablePriceOf(cost, chargesTenths, profitTenths) : null
   const fixedPrice = Math.round(toNumber(price) * 100) || null
   const effectivePrice = rule === 'VARIABLE' ? variablePrice : fixedPrice
 

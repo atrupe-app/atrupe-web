@@ -449,6 +449,8 @@ type PdfItemExtras = {
     items: { name: string; quantity: number | null; unit: string }[]
   }[]
   lines?: { name: string; sector: string; tags: string[]; price?: number }[]
+  // A marca e a cor escolhidas, na proposta sem as etapas
+  materials?: string[]
   // As folhas da gráfica rápida (AP-5, 12/11/2026): uma por parte impressa
   sheetCounts?: PrintCount[]
   // A locação (área 14): o período e os dados do ponto
@@ -490,10 +492,12 @@ function ItemExtras({
   const stages = item.stages ?? []
   const lines = showLines ? (item.lines ?? []) : []
   const counts = item.sheetCounts ?? []
+  const materials = item.materials ?? []
   const rental = item.rental?.start && item.rental.end ? item.rental : null
   if (
     !stages.length &&
     !lines.length &&
+    !materials.length &&
     !item.variation &&
     !counts.length &&
     !rental
@@ -506,6 +510,12 @@ function ItemExtras({
         <Text style={styles.itemTechnicalDescription}>
           <Text style={styles.itemTechnicalLabel}>Variação: </Text>
           {item.variation.name}
+        </Text>
+      )}
+      {materials.length > 0 && (
+        <Text style={styles.itemTechnicalDescription}>
+          <Text style={styles.itemTechnicalLabel}>Material: </Text>
+          {materials.join('; ')}
         </Text>
       )}
       {rental && (

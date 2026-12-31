@@ -131,6 +131,8 @@ export type ResourceOption = {
   // refile aparece como "Refile lona", "Refile PVC" e "Refile ACM" (IP-27)
   resourceId?: string
   configName?: string
+  // O material inteiro: quantas marcas e cores a venda oferece
+  variationCount?: number
   name: string
   unit: string
   // Custo por unidade do recurso. Mão de obra: por minuto
@@ -189,6 +191,10 @@ export type AssemblyLine = {
   kind: ResourceKind
   mode: LineMode
   options: ResourceOption[]
+  // As marcas e cores do material, que o vendedor escolhe na venda
+  saleVariations?: { id: string; brand?: string; color?: string }[]
+  // No item montado na hora: a marca e a cor já foram escolhidas
+  variationPicked?: boolean
   selectedId: string
   // Consumo por unidade da fórmula (2,2 m de madeira por metro de largura)
   perUnit: number
@@ -262,8 +268,6 @@ export type AssemblyBlock = {
   // (MS-5): a primeira de que ela depende, por padrão
   baseBlockId: string | null
   setupMinutes: number
-  // Custo-hora do setor, para o preparo. Vem da Base de custos
-  sectorHourCost: number
   taskType: string
   // Tipo de tarefa escolhido só neste produto; sem ele, vale o do processo
   localTaskType?: string
@@ -452,8 +456,6 @@ export type ComputedBlock = Omit<AssemblyBlock, 'lines'> & {
   chargeItemId: string | null
   rules: SaleRules
   measure: AssemblyMeasure
-  setupCost: number
-  setupSale: number
   cost: number
   sale: number
   lines: ComputedLine[]
@@ -587,6 +589,14 @@ export type ComposedItemView = {
       quantity: number | null
       unit: string
       sale: number | null
+      // O que o vendedor escolhe nesta linha: a opção da lista do processo
+      // ou a marca e a cor do material. A linha de uma parte não se escolhe
+      choice?: {
+        kind: 'OPTION' | 'VARIATION'
+        // Vazio enquanto falta a marca e a cor
+        selectedId: string
+        options: { id: string; name: string; brand?: string; color?: string }[]
+      }
     }[]
   }[]
   // Soma do preço de venda de todas as etapas
@@ -680,7 +690,9 @@ export type SaleForm = {
     name: string
     stage: string
     defaultId: string
-    options: { id: string; name: string }[]
+    // A marca e a cor do material: o vendedor escolhe sempre, sem padrão
+    required?: boolean
+    options: { id: string; name: string; brand?: string; color?: string }[]
   }[]
   // Opcionais: o vendedor marca se entram nesta venda
   optionals: {

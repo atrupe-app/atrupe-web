@@ -52,7 +52,18 @@ export function SummaryCards({ searchParams, tab }: SummaryCardsProps) {
       }),
   })
 
-  const cards = [
+  // O relatório mostra o vencido do período e o painel, tudo o que está
+  // vencido (Maicol, 31/12/2026): o cartão diz que é do período e avisa
+  // quanto há vencido fora dele, para os dois números fecharem
+  const overdueOutside = data?.overdueOutside || 0
+
+  const cards: {
+    icon: typeof IconCircleCheck
+    label: string
+    value: string
+    /** O vencido fora do período, em centavos: vira a linha pequena */
+    outside?: number
+  }[] = [
     {
       icon: IconCircleCheck,
       label: `${tab === 'receitas' ? 'Recebidos' : 'Pagos'} (${data?.receivedCount || 0})`,
@@ -70,10 +81,11 @@ export function SummaryCards({ searchParams, tab }: SummaryCardsProps) {
     },
     {
       icon: IconAlertCircle,
-      label: `Vencidas (${data?.overdueCount || 0})`,
+      label: `Vencidas no período (${data?.overdueCount || 0})`,
       value: formatCurrencyToBrl(data?.overdue || 0),
+      outside: overdueOutside,
     },
-  ] as const
+  ]
 
   const visibleCards = canProvision() ? cards : cards.filter((_, i) => i !== 1)
 
@@ -111,6 +123,11 @@ export function SummaryCards({ searchParams, tab }: SummaryCardsProps) {
           <div className="flex flex-col min-w-0">
             <span className="type-kpi-label truncate">{card.label}</span>
             <span className="type-kpi-value">{card.value}</span>
+            {!!card.outside && (
+              <span className="text-xs text-gray-500">
+                {`Mais ${formatCurrencyToBrl(card.outside)} vencidos fora do período`}
+              </span>
+            )}
           </div>
         </Card>
       ))}

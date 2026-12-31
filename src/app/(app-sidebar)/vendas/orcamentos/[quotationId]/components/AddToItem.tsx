@@ -24,6 +24,8 @@
 // O preço de cada caminho vem da prévia do servidor (POST …/line/preview,
 // contrato do módulo 2): a tela não calcula preço nem recebe custo.
 
+import { SelectBasic } from '@/components/common/form/FormSelect'
+import { VariationPicker } from '../../components/QuotationItems/VariationPicker'
 import { InfoHint } from '@/components/common/InfoHint'
 import { useEffect, useMemo, useState } from 'react'
 
@@ -300,6 +302,16 @@ export function AddToItem({
     !(pickedProduct.single && loadingVariations) &&
     (!partVariations.length || !!partVariationId)
 
+  // As listas do processo e a marca e a cor do material (31/12/2026): antes
+  // esta janela não perguntava, e valia sempre a primeira opção
+  const [choices, setChoices] = useState<{ [lineId: string]: string }>({})
+  const choiceKey = picked?.id ?? pickedProduct?.id ?? ''
+  useEffect(() => setChoices({}), [choiceKey])
+  const chosenOptions = Object.entries(choices).map(([lineId, optionId]) => ({
+    lineId,
+    optionId,
+  }))
+
   // O que vai para a API: a medida própria só quando não acompanha a base
   const lineInput: ItemLineInput | null = picked
     ? {
@@ -307,12 +319,14 @@ export function AddToItem({
         processId: picked.id,
         followsBase,
         measure: followsBase ? undefined : chosenMeasure,
+        ...(chosenOptions.length ? { choices: chosenOptions } : {}),
       }
     : pickedProduct && partReady
       ? {
           kind: 'PART',
           productId: pickedProduct.id,
           variationId: partVariationId ?? undefined,
+          ...(chosenOptions.length ? { choices: chosenOptions } : {}),
           // O vendido por unidade acompanha a quantidade do item; com a
           // quantidade digitada, fica como está se o item mudar
           followsBase: measuredPart ? followsBase : followsBase || undefined,
@@ -348,6 +362,16 @@ export function AddToItem({
   const preview = previewRes?.success ? previewRes.data : null
   const previewError =
     previewRes && !previewRes.success ? previewRes.message : null
+
+  const choiceLists = preview?.choices ?? []
+  const missingVariation = choiceLists.some(
+    (list) => list.required && list.options.length > 1 && !choices[list.lineId],
+  )
+  const setChoice = (lineId: string, optionId: string) =>
+    setChoices((current) => {
+      const { [lineId]: _old, ...rest } = current
+      return optionId ? { ...rest, [lineId]: optionId } : rest
+    })
 
   /* --------------------------- terceirizado ---------------------------- */
 
@@ -459,6 +483,36 @@ export function AddToItem({
   // texto de apoio, só leitura. E o motivo, quando a linha não pode entrar
   const instructionsBox = (
     <>
+      {choiceLists.length > 0 && (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {choiceLists.map((list) =>
+            list.required ? (
+              <VariationPicker
+                key={list.lineId}
+                name={`line-choice-${list.lineId}`}
+                prefix={list.name}
+                options={list.options}
+                value={choices[list.lineId] ?? ''}
+                onChange={(id) => setChoice(list.lineId, id)}
+              />
+            ) : (
+              <SelectBasic
+                key={list.lineId}
+                name={`line-choice-${list.lineId}`}
+                label={list.name}
+                options={list.options.map((option) => ({
+                  value: option.id,
+                  label: option.name,
+                }))}
+                value={choices[list.lineId] ?? list.selectedId}
+                onChange={(value) =>
+                  value && setChoice(list.lineId, String(value))
+                }
+              />
+            ),
+          )}
+        </div>
+      )}
       {!!preview?.instructions?.length && (
         <div className="space-y-1 rounded-lg border border-gray-200 bg-white px-3 py-2">
           <p className="type-eyebrow">Instruções para o vendedor</p>
@@ -627,7 +681,7 @@ export function AddToItem({
               size="sm"
               type="button"
               isLoading={saving}
-              disabled={!preview || isFetching}
+              disabled={!preview || isFetching || missingVariation}
               onClick={addProcess}
             >
               Acrescentar ao item
@@ -738,7 +792,9 @@ export function AddToItem({
               size="sm"
               type="button"
               isLoading={saving}
-              disabled={!preview || isFetching || !partReady}
+              disabled={
+                !preview || isFetching || !partReady || missingVariation
+              }
               onClick={addPart}
             >
               Acrescentar ao item

@@ -11,6 +11,7 @@
 import type {
   AssemblyMeasure,
   ComposedItemView,
+  ComputedLine,
 } from '@/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/assembly'
 
 // Actions
@@ -88,6 +89,28 @@ export const updateDraftAssembly = async ({
  * O que o vendedor vê ao montar: as etapas e o preço de venda de cada
  * recurso, na medida pedida. O preço só vem para quem vê valores.
  */
+const choiceOf = (line: ComputedLine) => {
+  if (line.saleVariations && line.saleVariations.length > 1) {
+    return {
+      choice: {
+        kind: 'VARIATION' as const,
+        selectedId: line.variationPicked ? line.selectedId : '',
+        options: line.saleVariations.map((item) => ({ ...item, name: '' })),
+      },
+    }
+  }
+  if (line.mode === 'CHOOSE' && line.options.length > 1) {
+    return {
+      choice: {
+        kind: 'OPTION' as const,
+        selectedId: line.selectedId,
+        options: line.options.map(({ id, name }) => ({ id, name })),
+      },
+    }
+  }
+  return {}
+}
+
 export const getComposedItemView = async ({
   productId,
   measure,
@@ -114,7 +137,11 @@ export const getComposedItemView = async ({
       partFlow: block.partFlow,
       sale: block.sale,
       setupMinutes: block.setupMinutes + block.partSetupMinutes,
-      lines: [...block.partLines, ...block.lines].map((line) => ({
+      lines: [
+        ...block.partLines.map((line) => ({ line, own: false })),
+        ...block.lines.map((line) => ({ line, own: true })),
+      ].map(({ line, own }) => ({
+        ...(own ? choiceOf(line) : {}),
         id: line.id,
         name: line.name,
         kind: line.kind,

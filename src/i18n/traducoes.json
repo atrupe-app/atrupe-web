@@ -39,6 +39,10 @@
     "es": "Ya existe una serie de venta con este código.",
     "en": "A sales series with this code already exists."
   },
+  "2305085028": {
+    "es": "Falta elegir la marca o el color de {valor}.",
+    "en": "Choose the brand or the color of {valor}."
+  },
   "2457716835": {
     "es": "Error al crear el grupo",
     "en": "Error creating the group"
@@ -29254,5 +29258,225 @@
   "74e65ec802": {
     "es": "El perímetro solo vale con la medida del ítem. Con la medida informada en la venta, el vendedor escribe los metros.",
     "en": "The perimeter only applies with the item's measure. With the measure entered at the sale, the seller types the metres."
+  },
+  "1eeab19a37": {
+    "es": "Marque las cuentas que este movimiento paga. Marcadas: {valor}, sumando {total} de {lineValue} del extracto.",
+    "en": "Select the bills this entry pays. Selected: {valor}, adding up to {total} of {lineValue} on the statement."
+  },
+  "0d9929d97a": {
+    "es": "El extracto tiene {lineValue} y la cuenta, {total}.",
+    "en": "The statement shows {lineValue} and the bill, {total}."
+  },
+  "3ce2793c51": {
+    "es": "El extracto tiene {lineValue} y las {valor} cuentas marcadas suman {total}.",
+    "en": "The statement shows {lineValue} and the {valor} selected bills add up to {total}."
+  },
+  "79b91d95ff": {
+    "es": "¿Este movimiento paga otras cuentas también?",
+    "en": "Does this entry pay other bills too?"
+  },
+  "d1e0ae8b57": {
+    "es": "Pagar más de una cuenta",
+    "en": "Pay more than one bill"
+  },
+  "033c56d2e9": {
+    "es": "Registrar la diferencia: la cuenta se da de baja completa y los {difference} entran aparte, como descuento.",
+    "en": "Book the difference: the bill is settled in full and the {difference} is recorded separately, as a discount."
+  },
+  "4fb85b01f7": {
+    "es": "Quedó debiendo: la cuenta se da de baja por {valor} y los {difference} siguen abiertos, con el mismo vencimiento.",
+    "en": "Still owed: the bill is settled for {valor} and the {difference} stays open, with the same due date."
+  },
+  "e961e48198": {
+    "es": "Quedó debiendo: la última cuenta marcada se da de baja por {valor} y los {difference} siguen abiertos, con el mismo vencimiento.",
+    "en": "Still owed: the last selected bill is settled for {valor} and the {difference} stays open, with the same due date."
+  },
+  "d2c5e51f82": {
+    "es": "El extracto no alcanza la última cuenta marcada. Desmárquela.",
+    "en": "The statement does not reach the last selected bill. Unselect it."
+  },
+  "dd9d1e0fbe": {
+    "es": "La cuenta se da de baja y la diferencia de {valor} se registra aparte.",
+    "en": "The bill is settled and the difference of {valor} is recorded separately."
+  },
+  "4402f29e43": {
+    "es": "Las cuentas se dan de baja y la diferencia de {valor} se registra aparte.",
+    "en": "The bills are settled and the difference of {valor} is recorded separately."
+  },
+  "87398b898d": {
+    "es": "Entra como gasto (intereses, multa, tarifa o descuento).",
+    "en": "It is booked as an expense (interest, penalty, fee, or discount)."
+  },
+  "f74efcc38e": {
+    "es": "Entra como ingreso (intereses, multa, tarifa o descuento).",
+    "en": "It is booked as income (interest, penalty, fee, or discount)."
+  },
+  "5e3074eaa2": {
+    "es": "Identificada como {label}, en {nature} › {category}. Si es otra cosa, cámbiela abajo.",
+    "en": "Identified as {label}, under {nature} › {category}. If it is something else, change it below."
+  },
+  "79a2048857": {
+    "es": "Parece ser {differenceLabel}. Elija abajo dónde registrarla.",
+    "en": "It looks like {differenceLabel}. Choose below where to post it."
+  },
+  "ee5525fb33": {
+    "es": "Qué entra en Entradas y Salidas",
+    "en": "What counts as Inflows and Outflows"
+  },
+  "4ac680f593": {
+    "es": "Suman todo lo que movió el saldo de la cuenta: cobros, pagos, transferencias entre cuentas, reversiones y ajustes.",
+    "en": "They add up everything that moved the account balance: receipts, payments, transfers between accounts, reversals and adjustments."
+  },
+  "63b1ff1043": {
+    "es": "Por eso pueden ser diferentes de lo Cobrado y lo Pagado del Flujo de caja, que cuentan solo las cuentas por cobrar y por pagar.",
+    "en": "That is why they can differ from Received and Paid in the Cash flow, which count only receivables and payables."
+  },
+  "45e8e4a0ba": {
+    "es": "Vencidas por cobrar (total)",
+    "en": "Overdue receivables (total)"
+  },
+  "5dbf68a1ff": {
+    "es": "Vencidas por pagar (total)",
+    "en": "Overdue payables (total)"
+  },
+  "8b6ee6b71d": {
+    "es": "El valor incluye {additionalFee} de recargo.",
+    "en": "The amount includes a {additionalFee} surcharge."
+  },
+  "28381e4832": {
+    "es": "Vencidas en el período ({valor})",
+    "en": "Past due in the period ({valor})"
+  },
+  "02fee9b302": {
+    "es": "Más {outside} vencidos fuera del período",
+    "en": "Plus {outside} past due outside the period"
+  },
+  "dcf46a5f28": {
+    "es": "Por hora de mano de obra",
+    "en": "By labor hour"
+  },
+  "6eefdf648f": {
+    "es": "Por hora del equipo",
+    "en": "By equipment hour"
+  },
+  "c455f508b7": {
+    "es": "No vende (administrativo)",
+    "en": "Does not sell (administrative)"
+  },
+  "18879d0afe": {
+    "es": "Elija cómo vende el sector.",
+    "en": "Choose how the department sells."
+  },
+  "fae9222ccf": {
+    "es": "Elija cómo se cobra el trabajo de este sector: por la hora de las personas, por la hora de la máquina, por lo que ella produce (m², metro, unidad) o por el kilómetro recorrido.",
+    "en": "Choose how this department's work is charged: by people's hours, by machine hours, by what the machine produces (m², metre, unit) or by kilometre driven."
+  },
+  "5a70065d92": {
+    "es": "Solo el sector que vende por hora de mano de obra aparece en la mano de obra de las composiciones. El administrativo no vende.",
+    "en": "Only departments that sell by labor hour appear under labor in compositions. Administrative departments do not sell."
+  },
+  "b146ab44ae": {
+    "es": "Cuenta una vez por pedido, solo en el tiempo de producción. No cambia el costo ni el precio.",
+    "en": "Counts once per order, only in the production time. It does not change the cost or the price."
+  },
+  "ff0500c2bf": {
+    "es": "Los procesos y las composiciones usan estos valores para el costo de la mano de obra, hasta que la Base de costos calcule la hora real.",
+    "en": "Processes and compositions use these values for the labor cost until the Cost base calculates the real hour."
+  },
+  "7d6c6ac87f": {
+    "es": "El precio de venta está por debajo del costo.",
+    "en": "The sale price is below the cost."
+  },
+  "c00550e68d": {
+    "es": "Informe el costo para calcular el precio de venta.",
+    "en": "Enter the cost to calculate the sale price."
+  },
+  "c742fc5f7f": {
+    "es": "Para crear las variaciones, informe las marcas y los colores.",
+    "en": "To create the variations, enter the brands and the colors."
+  },
+  "96ba98eb84": {
+    "es": "El vendedor elige la marca y el color en la venta",
+    "en": "The seller chooses the brand and the color at the sale"
+  },
+  "e30790c4e4": {
+    "es": "Marca y color en la venta: {valor} opciones",
+    "en": "Brand and color at the sale: {valor} options"
+  },
+  "4d7801a1b5": {
+    "es": "Escriba las marcas y los colores separados por coma. Puede ser solo la marca, solo el color o los dos: con los dos, el sistema crea una variación para cada combinación.",
+    "en": "Type the brands and the colors separated by commas. It can be only the brand, only the color or both: with both, the system creates one variation for each combination."
+  },
+  "9a2f75a812": {
+    "es": "En la venta aparecen los campos de marca y de color para que el vendedor elija.",
+    "en": "At the sale, the brand and color fields appear for the seller to choose."
+  },
+  "394aaf72f7": {
+    "es": "{prefix} · Marca",
+    "en": "{prefix} · Brand"
+  },
+  "9e776bf490": {
+    "es": "{prefix} · Color",
+    "en": "{prefix} · Color"
+  },
+  "7c9899d372": {
+    "es": "Elija la marca",
+    "en": "Choose the brand"
+  },
+  "e4b87cbd71": {
+    "es": "Elija primero la marca",
+    "en": "Choose the brand first"
+  },
+  "aa35894df9": {
+    "es": "Elija el color",
+    "en": "Choose the color"
+  },
+  "189487b98e": {
+    "es": "Falta elegir la marca o el color de {name}.",
+    "en": "Choose the brand or the color of {name}."
+  },
+  "c4537474d4": {
+    "es": "Al guardar, usted arma la composición. La unidad comercial y el precio de venta vienen después, en Datos de venta, ya con el costo calculado.",
+    "en": "When you save, you build the composition. The commercial unit and the sale price come next, in Sales data, with the cost already calculated."
+  },
+  "6df38dec20": {
+    "es": "· sugerido",
+    "en": "· suggested"
+  },
+  "fc54e00817": {
+    "es": "(pieza de 1 × 1 m)",
+    "en": "(1 × 1 m piece)"
+  },
+  "b9baff657c": {
+    "es": "Informe el precio de este proceso, o venda por la composición.",
+    "en": "Enter the price of this process, or sell by the composition."
+  },
+  "9f665d446a": {
+    "es": "Arme la composición arriba y después informe el precio.",
+    "en": "Build the composition above and then enter the price."
+  },
+  "ee1dc93178": {
+    "es": "Elija Por la composición para que el precio salga de lo que usa el proceso. Antes, arme la composición arriba.",
+    "en": "Choose By composition for the price to come from what the process uses. First, build the composition above."
+  },
+  "3f94835459": {
+    "es": "Después de guardar, arme los recursos en la pestaña Composición. Cómo cobra y el precio de venta vienen a continuación, con el costo ya calculado.",
+    "en": "After saving, build the resources in the Composition tab. How it charges and the sale price come next, with the cost already calculated."
+  },
+  "e57889c8f6": {
+    "es": "Las demás opciones aparecen aquí a medida que la cuenta acumula meses de pago.",
+    "en": "The other options appear here as the account builds up months of payments."
+  },
+  "60b19b7380": {
+    "es": "Nombre o código del material",
+    "en": "Material name or code"
+  },
+  "21241e5fe6": {
+    "es": "Pruebe con otro nombre.",
+    "en": "Try another name."
+  },
+  "259584d8c9": {
+    "es": "Busque el producto o el material por el nombre",
+    "en": "Search for the product or material by name"
   }
 }

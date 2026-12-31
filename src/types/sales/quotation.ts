@@ -64,6 +64,8 @@ export type QuotationItemType = {
   // O fornecedor do terceirizado escolhido no item; nulo = o primeiro
   supplier?: { id: string; name: string } | null
   sheetCounts?: import('@/actions/print').PrintCount[]
+  // Na O.S.: o que o vendedor escolheu na composição do item
+  choices?: string[]
   // As linhas acrescentadas dentro do item (ORC-5) e a soma delas, que já
   // está no valor final; o preço só vem com a permissão de valores
   linesTotal?: number

@@ -417,8 +417,12 @@ export function Materials({ searchParams }: SearchParamsType) {
                                           <TableCell />
                                           <TableCell colSpan={3}>
                                             <span className="text-sm font-medium">
-                                              {variation.brand} ·{' '}
-                                              {variation.color}
+                                              {[
+                                                variation.brand,
+                                                variation.color,
+                                              ]
+                                                .filter(Boolean)
+                                                .join(' · ')}
                                             </span>
                                           </TableCell>
                                           <TableCell
