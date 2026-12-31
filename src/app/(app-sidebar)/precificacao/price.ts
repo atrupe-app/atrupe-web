@@ -47,6 +47,8 @@ export const priceFormOf = (
     const price = Math.round(toNumber(form.price) * 100) || null
     return { price, marginTenths, problem: '' }
   }
+  // Margem em branco não é margem zero: sem ela não há preço para mostrar
+  if (!form.margin.trim()) return { price: null, marginTenths, problem: '' }
   const price =
     cost !== null
       ? variablePriceOf(cost, chargesOf(parameters), marginTenths)
