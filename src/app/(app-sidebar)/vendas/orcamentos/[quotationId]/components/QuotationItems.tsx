@@ -1257,16 +1257,23 @@ export function QuotationItems({ data }: Props) {
             <Separator />
           )}
         </CardContent>
-        <CardFooter className="justify-center py-3">
+        <CardFooter className="justify-center p-0">
           <PermissionGate permissions={['sale:quotation:edit']}>
             <Button
               type="button"
-              variant="outline"
-              LeftIcon={IconPlus}
+              variant="none"
+              className="flex justify-center items-center h-full w-full gap-3 py-5 disabled:bg-transparent disabled:opacity-50"
               onClick={() => openChangeModal(true, 'productsList')}
               disabled={actionDisabled('addItem', status)}
             >
-              Adicionar item
+              <FeaturedIcon
+                tone={actionDisabled('addItem', status) ? 'neutral' : 'brand'}
+                Icon={IconLayoutGridAdd}
+                size="md"
+              />
+              <p className="text-md text-gray-600 font-medium">
+                Adicionar item
+              </p>
             </Button>
           </PermissionGate>
         </CardFooter>
