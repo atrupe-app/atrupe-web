@@ -8,7 +8,7 @@ export type ListSectorDataType = {
   companyId: string
   // Nulo = padrão do ícone (src/consts/sectors.ts)
   color?: string | null
-  saleUnit?: 'HOUR' | 'M2' | 'M' | 'UN' | 'KM'
+  saleUnit?: 'HOUR' | 'MACHINE_HOUR' | 'M2' | 'M' | 'UN' | 'KM'
   nature?: 'PRODUCTIVE' | 'ADMINISTRATIVE'
   // Custo e venda da hora, em centavos (composição). Só vêm para quem tem
   // a permissão de valores

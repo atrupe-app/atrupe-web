@@ -158,8 +158,6 @@ type ApiDetail = {
     taskType: string
     rules: SaleRules
     measure: { quantity: number; width: number; height: number }
-    setupCost?: number
-    setupSale?: number
     cost?: number
     sale?: number
     lines: ApiLine[]
@@ -205,13 +203,14 @@ type ApiResource = {
   profile?: { x: number; y: number; barLength: number | null }
   weight?: number
   materialType?: 'papel' | 'chapa' | 'perfil' | 'outros'
+  variationCount?: number
 }
 
 type ApiSector = {
   id: string
   name: string
   isActive: boolean
-  saleUnit?: 'HOUR' | 'M2' | 'M' | 'UN' | 'KM'
+  saleUnit?: 'HOUR' | 'MACHINE_HOUR' | 'M2' | 'M' | 'UN' | 'KM'
   // Serve de etapa de produção; os do sistema (Entrega, Cliente Retira) não
   isProductionStage?: boolean
   isSystem?: boolean
@@ -293,14 +292,11 @@ const toBlock = (detail: ApiDetail): ComputedBlock => ({
   baseBlockId: null,
   chargeItemId: null,
   setupMinutes: detail.setupMinutes,
-  sectorHourCost: 0,
   taskType: detail.taskType,
   originalRules: detail.rules,
   localRules: null,
   rules: detail.block.rules,
   measure: measureOf(detail.block.measure),
-  setupCost: detail.block.setupCost ?? 0,
-  setupSale: detail.block.setupSale ?? 0,
   cost: detail.block.cost ?? 0,
   sale: detail.block.sale ?? 0,
   lines: detail.block.lines.map(toLine),
@@ -329,6 +325,7 @@ const toSummary = (
 const SALE_UNIT_LABEL: { [key in NonNullable<ApiSector['saleUnit']>]: string } =
   {
     HOUR: 'hora',
+    MACHINE_HOUR: 'hora do equipamento',
     M2: 'm²',
     M: 'metro',
     UN: 'unidade',
@@ -705,6 +702,9 @@ export const getProcessResources = async () => {
         ...(resource.weight ? { weight: resource.weight } : {}),
         ...(resource.materialType
           ? { materialType: resource.materialType }
+          : {}),
+        ...(resource.variationCount
+          ? { variationCount: resource.variationCount }
           : {}),
       }),
     ),

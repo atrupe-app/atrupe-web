@@ -1262,14 +1262,15 @@ export function QuotationItems({ data }: Props) {
             <Button
               type="button"
               variant="none"
-              className="flex justify-center items-center h-full w-full gap-2 py-2 disabled:bg-transparent disabled:opacity-50"
+              className="flex justify-center items-center h-full w-full gap-2.5 py-3 disabled:bg-transparent disabled:opacity-50"
               onClick={() => openChangeModal(true, 'productsList')}
               disabled={actionDisabled('addItem', status)}
             >
               <FeaturedIcon
                 tone={actionDisabled('addItem', status) ? 'neutral' : 'brand'}
-                Icon={IconPlus}
-                size="sm"
+                Icon={IconLayoutGridAdd}
+                size="md"
+                className="size-9"
               />
               <p className="text-sm text-gray-600 font-medium">
                 Adicionar item

@@ -1,10 +1,10 @@
 // O modal "Qual item deseja adicionar?". O primeiro passo é a grade de
 // setores (decisão do dono do produto, 23/10/2026, que volta atrás no ORC-1
 // de 06/10): o vendedor escolhe o setor e cai na lista dele, com a busca pelo
-// nome e os setores em abas para trocar sem voltar. "Composição" é o último
-// botão da grade, tracejado, para o que não existe pronto (ORC-11). Os
-// materiais de venda direta aparecem na busca, marcados como material
-// (ORG-1).
+// nome. A lista se divide em duas abas, Produtos e Materiais (31/12/2026: antes
+// eram os setores em abas); para trocar de setor, Voltar. "Composição" é o
+// último botão da grade, tracejado, para o que não existe pronto (ORC-11). Os
+// materiais são os de venda direta (ORG-1).
 
 // React
 import {
@@ -60,6 +60,7 @@ import { useQuery } from '@tanstack/react-query'
 
 // Hooks / Store / Consts
 import { IProduct, useProducts } from '@/hooks/queries/useProduct'
+import { useSector } from '@/hooks/queries/useSector'
 import { useSectorWithProducts } from '@/hooks/queries/useSectorWithProducts'
 import { useQuotation } from '@/contexts/quotationContext'
 import { sectorIcons } from '@/consts/sectors'
@@ -70,7 +71,7 @@ import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { getDirectSaleMaterials } from '@/actions/material-item'
 
 // Utils
-import { cn, parseCurrencyToBrl } from '@/lib/utils'
+import { parseCurrencyToBrl } from '@/lib/utils'
 
 // Helper para converter unitKind para símbolo da unidade
 export function getUnitSymbol(unitKind: string | null | undefined): string {
@@ -135,7 +136,7 @@ type SheetProduct = {
   variations?: { unitPrice: number | null }[]
 }
 
-const ALL = 'todos'
+type ListTab = 'products' | 'materials'
 
 export function QuotationItemsModal({ open }: { open: boolean }) {
   const { updateQuotationData, openChangeModal, targetItem } = useQuotation()
@@ -164,14 +165,15 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
   } = useProducts()
   // Os materiais de venda direta, do cadastro de materiais (Fase 4.4): sem
   // a base de custos no plano, a API devolve a lista vazia
-  const { data: materialsRes } = useQuery({
+  const { data: materialsRes, isLoading: loadingMaterials } = useQuery({
     queryKey: ['direct-sale-materials'],
     queryFn: () => getDirectSaleMaterials(),
     enabled: open,
   })
 
   const [search, setSearch] = useState('')
-  const [sectorId, setSectorId] = useState(ALL)
+  const [sectorId, setSectorId] = useState('')
+  const [tab, setTab] = useState<ListTab>('products')
   // Primeiro a grade de setores; escolhido o setor, a lista dele
   const [step, setStep] = useState<'sectors' | 'list'>('sectors')
   const { hasFeature } = usePlanFeatures()
@@ -182,7 +184,8 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
     if (open) {
       refetch()
       setSearch('')
-      setSectorId(ALL)
+      setSectorId('')
+      setTab('products')
       setStep('sectors')
     }
   }, [open, refetch])
@@ -193,12 +196,41 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
   })
   const categoryId = form.watch('categoryId')
 
-  const sectors = useMemo(
-    () => (sectorsRes ? sortSectors(sectorsRes) : []),
-    [sectorsRes],
-  )
-  const sectorName = (id: string) =>
-    sectors.find((sector) => sector.id === id)?.name || ''
+  // A grade traz os setores com produto e os que só têm material de venda
+  // direta (Maicol, 31/12/2026), na ordem dos setores da empresa. Dentro de um
+  // item não entra material, e ficam só os com produto
+  const { data: companySectors, isLoading: loadingCompanySectors } = useSector()
+  const sectors = useMemo(() => {
+    const withProducts = sectorsRes || []
+    if (targetItem || !materialsRes?.data.length) {
+      return sortSectors(withProducts)
+    }
+    const names = new Set(
+      materialsRes.data.map((material) => normalize(material.sector)),
+    )
+    const ids = new Set(withProducts.map((sector) => sector.id))
+    const onlyMaterials = (companySectors || []).filter(
+      (sector) =>
+        sector.isActive &&
+        !ids.has(sector.id) &&
+        names.has(normalize(sector.name)),
+    )
+    if (!onlyMaterials.length) return sortSectors(withProducts)
+    const position = new Map(
+      (companySectors || []).map((sector) => [sector.id, sector.position ?? 0]),
+    )
+    return sortSectors(
+      [...withProducts, ...onlyMaterials].sort(
+        (a, b) =>
+          (position.get(a.id) ?? 0) - (position.get(b.id) ?? 0) ||
+          a.name.localeCompare(b.name),
+      ),
+    )
+  }, [sectorsRes, companySectors, materialsRes, targetItem])
+  // Espera tudo que entra na grade: ela cresceria depois de aberta
+  const loadingGrid =
+    loadingSectors ||
+    (!targetItem && (loadingMaterials || loadingCompanySectors))
   const currentSector = sectors.find((sector) => sector.id === sectorId)
 
   const term = normalize(search.trim())
@@ -207,7 +239,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
     if (!productsList) return []
     return productsList
       .filter((product) => product.isActive !== false)
-      .filter((product) => sectorId === ALL || product.sectorId === sectorId)
+      .filter((product) => product.sectorId === sectorId)
       .filter((product) => !categoryId || product.categoryId === categoryId)
       .filter(
         (product) =>
@@ -217,28 +249,32 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
       )
   }, [productsList, sectorId, categoryId, term])
 
-  // O material entra pelo nome do setor (o cadastro de materiais guarda o
-  // nome, não o id). Com um grupo de produtos escolhido, não há material
-  const materials = useMemo(() => {
-    const list = materialsRes?.data || []
-    if (categoryId || targetItem) return []
-    return list.filter(
-      (material) =>
-        (sectorId === ALL ||
-          normalize(material.sector) ===
-            normalize(currentSector?.name || '')) &&
-        (!term ||
+  // Os materiais de venda direta do setor escolhido. O setor vai pelo nome (o
+  // cadastro de materiais guarda o nome, não o id)
+  const sectorKey = normalize(currentSector?.name || '')
+  const sectorMaterials = useMemo(
+    () =>
+      targetItem
+        ? []
+        : (materialsRes?.data || []).filter(
+            (material) => normalize(material.sector) === sectorKey,
+          ),
+    [materialsRes, targetItem, sectorKey],
+  )
+  const materials = useMemo(
+    () =>
+      sectorMaterials.filter(
+        (material) =>
+          !term ||
           normalize(material.name).includes(term) ||
-          normalize(material.code).includes(term)),
-    )
-  }, [
-    materialsRes,
-    sectorId,
-    categoryId,
-    term,
-    currentSector?.name,
-    targetItem,
-  ])
+          normalize(material.code).includes(term),
+      ),
+    [sectorMaterials, term],
+  )
+  // A aba Materiais só existe no setor que tem material de venda direta
+  // (31/12/2026); sem ela não há o que dividir, e fica só a lista de produtos
+  const hasTabs = sectorMaterials.length > 0
+  const showMaterials = hasTabs && tab === 'materials'
 
   const handleSelectProduct = (product: IProduct) => {
     updateQuotationData({
@@ -283,7 +319,8 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
   )
 
   const loading = loadingSectors || loadingProducts
-  const empty = !loading && !products.length && !materials.length
+  const empty =
+    !loading && !(showMaterials ? materials.length : products.length)
   const rowProps = (select: () => void) => ({
     role: 'button' as const,
     tabIndex: 0,
@@ -343,7 +380,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
             </DialogDescription>
           </DialogHeader>
           <DialogBody>
-            {loadingSectors ? (
+            {loadingGrid ? (
               <div className="flex justify-center py-8">
                 <span className="size-6 animate-spin rounded-full border-2 border-gray-300 border-t-transparent" />
               </div>
@@ -366,6 +403,16 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                     onClick={() => {
                       setSectorId(sector.id)
                       form.setValue('categoryId', '')
+                      // O setor só com material abre direto nele
+                      setTab(
+                        productsList?.some(
+                          (product) =>
+                            product.sectorId === sector.id &&
+                            product.isActive !== false,
+                        ) || loadingProducts
+                          ? 'products'
+                          : 'materials',
+                      )
                       setStep('list')
                     }}
                   >
@@ -435,6 +482,11 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
           <DialogTitle>
             <div className="flex items-center gap-4">
               <span>Qual item deseja adicionar?</span>
+              {currentSector && (
+                <span className="text-sm font-normal text-gray-600">
+                  {currentSector.name}
+                </span>
+              )}
               {into && (
                 <span className="text-sm font-normal text-gray-600">
                   {into}
@@ -443,7 +495,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
             </div>
           </DialogTitle>
           <DialogDescription className="sr-only">
-            Busque o produto pelo nome ou filtre pelo setor
+            Busque o produto ou o material pelo nome
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="space-y-4">
@@ -454,7 +506,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
             searchClassName="sm:flex-[1_0_260px]"
             contentClassName="sm:flex-[1_0_200px]"
             searchActive={!!search}
-            activeCount={categoryId ? 1 : 0}
+            activeCount={categoryId && !showMaterials ? 1 : 0}
             search={
               <div className="space-y-1.5">
                 <label
@@ -467,14 +519,18 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                   id="quotation-item-search"
                   autoFocus
                   value={search}
-                  placeholder="Nome ou código do produto"
+                  placeholder={
+                    showMaterials
+                      ? 'Nome ou código do material'
+                      : 'Nome ou código do produto'
+                  }
                   startAdornment={<Icon icon={IconSearch} size="md" />}
                   onChange={(event) => setSearch(event.target.value)}
                 />
               </div>
             }
           >
-            {sectorId !== ALL ? (
+            {!showMaterials ? (
               <Form {...form}>
                 <form
                   className="flex flex-[1_0_200px]"
@@ -491,31 +547,21 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
             ) : null}
           </CollapsibleFilters>
 
-          {/* Os setores como filtro (ORC-1): abas segmentadas, na ordem fixa */}
-          <Tabs
-            value={sectorId}
-            variant="pill"
-            className="overflow-x-auto"
-            onValueChange={(value) => {
-              setSectorId(value)
-              form.setValue('categoryId', '')
-            }}
-          >
-            <TabsList>
-              <TabsTrigger value={ALL}>Todos</TabsTrigger>
-              {sectors.map((sector) => (
-                <TabsTrigger key={sector.id} value={sector.id}>
-                  <span className="flex items-center gap-1.5">
-                    <Icon
-                      icon={sectorIcons[sector.icon]?.icon || IconQuestionMark}
-                      size="sm"
-                    />
-                    {sector.name}
-                  </span>
+          {hasTabs && (
+            <Tabs
+              value={tab}
+              onValueChange={(value) => setTab(value as ListTab)}
+            >
+              <TabsList>
+                <TabsTrigger value="products" badge={products.length}>
+                  Produtos
                 </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+                <TabsTrigger value="materials" badge={materials.length}>
+                  Materiais
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+          )}
 
           <div className="rounded-xl border border-gray-200 bg-white h-[calc(50vh-100px)] min-h-[220px] overflow-y-auto">
             {/* Sem a lista ainda, "Nada encontrado" seria falso: a forma da
@@ -534,16 +580,18 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                     Nada encontrado
                   </p>
                   <p className="text-sm text-gray">
-                    {term
-                      ? 'Tente outro nome ou outro setor.'
-                      : 'Nenhum produto liberado para venda neste setor.'}
+                    {showMaterials
+                      ? 'Tente outro nome.'
+                      : term
+                        ? 'Tente outro nome ou outro setor.'
+                        : 'Nenhum produto liberado para venda neste setor.'}
                   </p>
                 </div>
               </div>
             ) : (
               <Table className="table-fixed">
                 <TableBody>
-                  {products.map((item) => {
+                  {(showMaterials ? [] : products).map((item) => {
                     const price = getDisplayPrice(item)
                     // O impresso do PRO é vendido pela tabela de valores
                     // (19/12/2026): o preço único do cadastro não vale para
@@ -564,11 +612,6 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                         </TableCell>
                         <TableCell className="truncate text-left text-gray-900">
                           {item.name}
-                          {sectorId === ALL && sectorName(item.sectorId) && (
-                            <span className="ml-2 text-xs text-gray">
-                              {sectorName(item.sectorId)}
-                            </span>
-                          )}
                         </TableCell>
                         <TableCell className="w-[14%] text-right">
                           <Badge variant="blueLight" size="lg">
@@ -594,8 +637,8 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                       </TableRow>
                     )
                   })}
-                  {/* Material de venda direta, marcado como material (ORG-1) */}
-                  {materials.map((material) => {
+                  {/* Material de venda direta (ORG-1) */}
+                  {(showMaterials ? materials : []).map((material) => {
                     const prices = [
                       material.price,
                       ...material.variations.map((item) => item.price),
@@ -610,13 +653,7 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
                           {material.code}
                         </TableCell>
                         <TableCell className="truncate text-left text-gray-900">
-                          <span className="mr-2">{material.name}</span>
-                          <Badge variant="warningLight">Material</Badge>
-                          {sectorId === ALL && (
-                            <span className="ml-2 text-xs text-gray">
-                              {material.sector}
-                            </span>
-                          )}
+                          {material.name}
                         </TableCell>
                         <TableCell className="w-[14%] text-right">
                           <Badge variant="blueLight" size="lg">
@@ -651,37 +688,18 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
           </div>
         </DialogBody>
         <DialogFooter className="sm:justify-between max-sm:flex-row max-sm:flex-wrap max-sm:justify-between">
-          {/* Composição é o último botão, e é a exceção (ORC-1, ORC-11): para
-              quando o produto não existe pronto. Tracejado, para não
-              disputar atenção com a busca. O item montado vai para a API
-              desde a Fase 4.5 */}
-          <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="neutralOutline"
-              LeftIcon={IconArrowLeft}
-              onClick={() => {
-                setSearch('')
-                setStep('sectors')
-              }}
-            >
-              Voltar
-            </Button>
-            <FeatureGate features={composeFeatures}>
-              <Button
-                type="button"
-                variant="neutralOutline"
-                LeftIcon={IconPuzzle}
-                className={cn(
-                  'border-dashed border-brand-200 bg-brand-50 text-brand-600 shadow-none hover:bg-brand-100',
-                )}
-                title="Montar um item que não existe pronto"
-                onClick={() => openChangeModal(true, 'composeItem')}
-              >
-                Composição
-              </Button>
-            </FeatureGate>
-          </div>
+          {/* A Composição fica só na grade de setores (31/12/2026) */}
+          <Button
+            type="button"
+            variant="neutralOutline"
+            LeftIcon={IconArrowLeft}
+            onClick={() => {
+              setSearch('')
+              setStep('sectors')
+            }}
+          >
+            Voltar
+          </Button>
           <Button
             type="button"
             variant="neutralOutline"

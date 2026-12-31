@@ -173,8 +173,6 @@ type ApiBlock = {
   processInactive: boolean
   partInactive: boolean
   measure: { quantity: number; width: number; height: number }
-  setupCost?: number
-  setupSale?: number
   cost?: number
   sale?: number
   part: { productId: string; name: string; stages: number } | null
@@ -288,6 +286,12 @@ const toLine = (line: ApiLine): ComputedLine => ({
   name: line.name,
   kind: line.kind,
   mode: line.mode,
+  ...(line.saleVariations
+    ? {
+        saleVariations: line.saleVariations,
+        variationPicked: !!line.variationPicked,
+      }
+    : {}),
   options: line.options.map(toOption),
   selectedId: line.selectedId ?? '',
   perUnit: line.perUnit,
@@ -340,7 +344,6 @@ const toBlock = (block: ApiBlock): ComputedBlock => {
     baseBlockId: block.baseBlockId,
     chargeItemId: block.chargeItemId ?? null,
     setupMinutes: block.setupMinutes,
-    sectorHourCost: 0,
     taskType: block.taskType,
     // A tela só lê a quantidade: "restaurar as linhas do processo"
     removedSourceLineIds: Array.from(
@@ -351,8 +354,6 @@ const toBlock = (block: ApiBlock): ComputedBlock => {
     localRules: block.rulesOverridden ? block.rules : null,
     rules: block.rules,
     measure: measureOf(block.measure),
-    setupCost: block.setupCost ?? 0,
-    setupSale: block.setupSale ?? 0,
     cost: block.cost ?? 0,
     sale: block.sale ?? 0,
     lines,
@@ -1462,4 +1463,24 @@ export const getSaleSheetUsage = async ({
         })),
     ),
   )
+}
+
+// A escolha do vendedor numa linha do item montado na hora: a opção da lista
+// ou a marca e a cor do material (31/12/2026)
+export const chooseDraftLine = async ({
+  productId,
+  blockId,
+  lineId,
+  selectedId,
+}: {
+  productId: string
+  blockId: string
+  lineId: string
+  selectedId: string
+}) => {
+  const res: ApiResult = await updateItemNew({
+    route: `${hostOf(productId).base}/assembly/block/${blockId}/line/${lineId}`,
+    data: { selectedId },
+  })
+  return res.success ? ok(null) : fail(res, null)
 }

@@ -70,6 +70,7 @@ const toMaterial = (material: ApiMaterial): Material => ({
   directSale: material.directSale,
   productionMaterial: material.productionMaterial,
   priceRule: material.priceRule,
+  desiredMargin: material.desiredMargin ?? null,
   cost: material.cost ?? null,
   price: material.price ?? null,
   variations: (material.variations || []).map(toVariation),
@@ -185,6 +186,72 @@ export const createMaterialVariations = async ({
     return { success: false, data: null, message: res.message }
   }
   return { success: true, data: Number(res.data?.created || 0), message: '' }
+}
+
+// O preço do material novo: no preço variável vai a margem, em décimos
+export type NewMaterialPrice = {
+  rule: PriceRule
+  price: number
+  desiredMargin?: number
+}
+
+// O cadastro completo num clique (31/12/2026): o material, as variações e o
+// preço de venda. O material nasce primeiro; se o resto falhar, ele fica e
+// `pending` diz o que faltou, para ninguém cadastrar de novo
+export const registerMaterial = async ({
+  values,
+  brands,
+  colors,
+  pricing,
+}: {
+  values: MaterialValues
+  brands: string[]
+  colors: string[]
+  pricing: NewMaterialPrice | null
+}) => {
+  const created = await createMaterial(values)
+  if (!created.success || !created.data) {
+    return { ...created, hasVariations: false, pending: '' }
+  }
+  const materialId = created.data.id
+
+  let variationIds: string[] = []
+  if (brands.length || colors.length) {
+    const res = await createItemNew({
+      route: `/material/${materialId}/variation`,
+      data: { brands, colors, cost: values.cost ?? null, price: null },
+    })
+    if (!res.success) {
+      return {
+        ...created,
+        hasVariations: false,
+        pending:
+          'O material foi cadastrado, mas as variações não. Abra a edição dele para criar.',
+      }
+    }
+    variationIds = (
+      (res.data as { variations?: { id: string }[] })?.variations ?? []
+    ).map((variation) => variation.id)
+  }
+
+  let pending = ''
+  if (pricing) {
+    // Com variações, o preço é de cada uma: nasce igual em todas (MT-3)
+    const targets = variationIds.length ? variationIds : [undefined]
+    for (const variationId of targets) {
+      const priced = await updateMaterialPrice({
+        materialId,
+        variationId,
+        ...pricing,
+      })
+      if (!priced.success) {
+        pending =
+          'O material foi cadastrado, mas o preço de venda não. Informe pelo R$ da lista.'
+        break
+      }
+    }
+  }
+  return { ...created, hasVariations: variationIds.length > 0, pending }
 }
 
 export const updateMaterialVariation = async ({

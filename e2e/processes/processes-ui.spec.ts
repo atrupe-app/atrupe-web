@@ -55,11 +55,10 @@ test.describe('Processos (PRO)', () => {
 
     const dialog = page.getByRole('dialog')
     await dialog.getByLabel('Nome do processo').fill(name)
-    // O básico de todo processo é o nome, o preço e a forma de cobrar
-    // (30/12/2026): sem o preço, o Salvar fica desligado
+    // Primeiro a composição, depois o preço (31/12/2026): o processo novo não
+    // pergunta como cobra nem quanto
+    await expect(dialog.getByLabel(/^Preço por/)).toHaveCount(0)
     const save = dialog.getByRole('button', { name: 'Salvar' })
-    await expect(save).toBeDisabled()
-    await dialog.getByLabel(/^Preço por/).fill('1000')
     await expect(save).toBeEnabled()
     await save.click()
 

@@ -138,7 +138,9 @@ export function AdminExpensesData({
                   </Tooltip>
                 </span>
               </TableHead>
-              <TableHead className="w-[6%]" />
+              {/* Presa à direita, como na fila de produção: em janela estreita
+                  o lápis do critério ficava fora da vista (31/12/2026) */}
+              <TableHead className="sticky right-0 w-[6%] bg-white" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -146,7 +148,7 @@ export function AdminExpensesData({
               <TableSkeletonRows cols={9} />
             ) : (
               accounts.map((account) => (
-                <TableRow key={account.id}>
+                <TableRow key={account.id} className="group">
                   <TableCell>
                     <div className="flex flex-col">
                       <span className="font-medium">{account.name}</span>
@@ -223,7 +225,7 @@ export function AdminExpensesData({
                       ) : null}
                     </div>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="sticky right-0 bg-white transition-colors group-hover:bg-gray-100">
                     <div className="flex justify-end gap-1">
                       <ActionButton
                         tooltip={

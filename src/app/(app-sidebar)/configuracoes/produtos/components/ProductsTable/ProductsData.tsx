@@ -47,6 +47,7 @@ import { unitSymbol } from '../../[id]/composicao/assembly'
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
 import { Badge } from '@/components/ui/badge'
 import { usePermissions } from '@/hooks/usePermissions'
+import { useRouter } from '@/hooks/useRouter'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 
 // Icons
@@ -86,6 +87,7 @@ export function ProductsData({ searchParams, tabs }: Props) {
   // A composição é recurso do PRO e vive dentro do produto, sem cadastro
   // paralelo: o mesmo produto do START ganha custo e margem (CP-16, CP-17).
   // A composição lê a API: aparece para quem tem a base de custos
+  const router = useRouter()
   const showComposition = hasFeature(FEATURES.COSTS.COST_BASE)
 
   // EC-26: a permissão "Valores" também vale aqui — quem não pode ver preço
@@ -538,7 +540,11 @@ export function ProductsData({ searchParams, tabs }: Props) {
       <NewProduct
         open={openDialog === 'new-product'}
         onOpenChange={() => setOpenDialog('')}
-        onSuccess={(product) => {
+        onSuccess={(product, intent) => {
+          if (intent === 'compose') {
+            router.push(`/configuracoes/produtos/${product.id}/composicao`)
+            return
+          }
           const canConfigureFiscalData =
             hasFiscalModule() && hasAllPermissions(['nota_fiscal:config:edit'])
 

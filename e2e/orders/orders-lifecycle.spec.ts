@@ -55,25 +55,27 @@ test.describe('Ciclo de Vida do Pedido (Orçamento -> OS)', () => {
 
     // Passo B (23/10/2026, volta atrás no ORC-1): o dialog "Qual item deseja
     // adicionar?" abre na grade de setores; "Composição", o último botão, é o
-    // item montado (ORC-11). O setor leva à lista, com os setores em abas
+    // item montado (ORC-11). O setor leva à lista dele
     const itemTypeDialog = page.getByRole('dialog', {
       name: /qual item deseja adicionar/i,
     })
     await expect(itemTypeDialog).toBeVisible({ timeout: 8000 })
-    const firstSectorBtn = itemTypeDialog
+    // Passo C: a lista é só do setor escolhido (31/12/2026). O setor pode não
+    // ter produto ativo: volta e tenta o próximo, até achar uma linha-produto
+    const sectorBtns = itemTypeDialog
       .getByRole('button')
-      .filter({ hasNotText: /composição|fechar|close|cancelar/i })
-      .first()
-    await expect(firstSectorBtn).toBeVisible({ timeout: 15000 })
-    await firstSectorBtn.click()
-
-    // Passo C: na aba "Todos" (o setor pode não ter produto), clicar na
-    // primeira linha-produto (a linha é um botão)
-    await itemTypeDialog
-      .getByRole('tab', { name: 'Todos', exact: true })
-      .click()
+      .filter({ hasNotText: /composição|terceirizado|fechar|close|cancelar/i })
+    await expect(sectorBtns.first()).toBeVisible({ timeout: 15000 })
     const productRowBtn = itemTypeDialog.locator('tr[role="button"]').first()
-    await expect(productRowBtn).toBeVisible({ timeout: 15000 })
+    const sectorCount = await sectorBtns.count()
+    for (let index = 0; index < sectorCount; index++) {
+      await sectorBtns.nth(index).click()
+      const nothing = itemTypeDialog.getByText('Nada encontrado')
+      await expect(productRowBtn.or(nothing)).toBeVisible({ timeout: 15000 })
+      if (await productRowBtn.isVisible()) break
+      await itemTypeDialog.getByRole('button', { name: 'Voltar' }).click()
+    }
+    await expect(productRowBtn).toBeVisible()
     await productRowBtn.click()
     await page.waitForTimeout(2000)
 
