@@ -440,7 +440,8 @@ export function EditItemDialog({ open, setOpen, rowData }: Props) {
               <CheckboxBasic
                 name="isProductionStage"
                 label="Exibir nas etapas de produção"
-                defaultChecked={rowData?.isProductionStage}
+                // O setor novo nasce como etapa, igual ao valor do formulário
+                defaultChecked={rowData ? rowData.isProductionStage : true}
                 onCheckedChange={(value) => {
                   setValue('isProductionStage', !!value)
                 }}
