@@ -232,45 +232,6 @@ export function ProcessSaleFields({
                 if (event.key === 'Enter') event.currentTarget.blur()
               }}
             />
-            {suggestion !== null && !byComposition && (
-              <p className="mt-1 text-sm text-gray">
-                Custo {formatCurrencyToBrl(Math.round(cost / perUnit!))} ·
-                sugerido {formatCurrencyToBrl(suggestion)}
-                {unitKind === 'UNITY' ? ' (peça de 1 × 1 m) ' : ' '}
-                {canEdit && sale?.unitPrice !== suggestion && (
-                  <button
-                    type="button"
-                    className="font-semibold text-brand-600 underline underline-offset-2"
-                    onClick={() => {
-                      setPrice(priceText(suggestion))
-                      persist(unitKind, priceText(suggestion))
-                    }}
-                  >
-                    Usar
-                  </button>
-                )}
-              </p>
-            )}
-            {missing && (
-              <p className="mt-1 text-sm text-warning-700">
-                {composed
-                  ? 'Informe o preço deste processo, ou venda pela composição.'
-                  : 'Monte a composição acima e depois informe o preço.'}
-              </p>
-            )}
-            {unitKind === PERIMETER && (
-              <p
-                className={
-                  followsItem
-                    ? 'mt-1 text-sm text-gray'
-                    : 'mt-1 text-sm text-warning-700'
-                }
-              >
-                {followsItem
-                  ? 'O perímetro é o contorno do item: os quatro lados da medida vendida.'
-                  : 'O perímetro só vale com a medida do item. Com a medida informada na venda, o vendedor digita os metros.'}
-              </p>
-            )}
           </div>
         )}
         <SelectBasic
@@ -301,6 +262,36 @@ export function ProcessSaleFields({
           }}
         />
       </fieldset>
+      {/* Uma linha só, na largura toda: embaixo do campo, os textos
+          empurravam as linhas de baixo (Maicol, 31/12/2026) */}
+      {unitKind === PERIMETER && !followsItem ? (
+        <p className="text-sm text-warning-700">
+          O perímetro só vale com a medida do item. Com a medida informada na
+          venda, o vendedor digita os metros.
+        </p>
+      ) : canSeeValues && suggestion !== null && !byComposition ? (
+        <p className="text-sm text-gray">
+          Custo {formatCurrencyToBrl(Math.round(cost / perUnit!))} · sugerido{' '}
+          {formatCurrencyToBrl(suggestion)}
+          {unitKind === 'UNITY' ? ' (peça de 1 × 1 m) ' : ' '}
+          {canEdit && sale?.unitPrice !== suggestion && (
+            <button
+              type="button"
+              className="font-semibold text-brand-600 underline underline-offset-2"
+              onClick={() => {
+                setPrice(priceText(suggestion))
+                persist(unitKind, priceText(suggestion))
+              }}
+            >
+              Usar
+            </button>
+          )}
+        </p>
+      ) : canSeeValues && missing && !composed ? (
+        <p className="text-sm text-gray">
+          Monte a composição acima e depois informe o preço.
+        </p>
+      ) : null}
       {sale && canEdit && canSeeValues && (
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm text-gray-500">Tabelas</span>
