@@ -56,6 +56,7 @@
     "chooseThePaymentMethod": "Choose the payment method",
     "noAccountPaysWithThis": "No account pays with this method",
     "noAccountReceivesWithThis": "No account receives with this method",
+    "theAmountIncludesASurcharge": "The amount includes a {additionalFee} surcharge.",
     "theAdvanceBecomesOnThe": "The advance becomes {amount} on the payroll",
     "theAmountPaidUpdatesThe": "The amount paid updates the advance and the salary due. It cannot exceed what the employee is due on this payroll.",
     "cardProcessorFee2": "Card processor fee: {difference}",

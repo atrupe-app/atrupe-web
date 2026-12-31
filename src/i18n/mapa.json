@@ -2410,7 +2410,7 @@
    "src/app/(app-sidebar)/admin/avaliacao/contas-trial/components/ChangeStatusDialog/index.tsx:143 (jsx)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/ChangeStatusDialog/index.tsx:273 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/ChangeValue/ChangeValueAlert.tsx:172 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:320 (propriedade:confirmLabel)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:324 (propriedade:confirmLabel)"
   ]
  },
  "admin.avaliacao.alterarStatus": {
@@ -20447,7 +20447,7 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/BankAccounts.tsx:223 (jsx)",
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:156 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:498 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:508 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:564 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:662 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:153 (jsx)",
@@ -20462,8 +20462,8 @@
   "usos": [
    "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSuppiler/PaymentTab.tsx:36 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/financeiro/contas-bancarias/components/AccountDialog.tsx:437 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:282 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:389 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:283 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:393 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PaymentSplit.tsx:323 (atributo:label)"
   ]
  },
@@ -20722,12 +20722,12 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/ChangeValue/ChangeValueAlert.tsx:165 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:444 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Notes/index.tsx:127 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:319 (propriedade:cancelLabel)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:547 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:136 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:323 (propriedade:cancelLabel)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:560 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:140 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:221 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/PendencyNotice.tsx:151 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:101 (propriedade:cancelLabel)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:102 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/UnpayInstallment.tsx:38 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:424 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/ConciliationDialogs.tsx:94 (jsx)",
@@ -20847,7 +20847,7 @@
   "usos": [
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:57 (propriedade:text)",
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:64 (propriedade:text)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:303 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:304 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:206 (propriedade:label)",
    "src/consts/financial.ts:9 (propriedade:text)",
    "src/consts/productionManager.ts:94 (propriedade:text)",
@@ -20899,7 +20899,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/CostModal.tsx:426 (atributo:placeholder)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetHints.tsx:212 (atributo:title)",
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:226 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:523 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:533 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:202 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:299 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:310 (atributo:label)",
@@ -21029,8 +21029,8 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:331 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:459 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:524 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:460 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:525 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceTransport.tsx:169 (jsx)"
   ]
  },
@@ -21267,8 +21267,8 @@
  "comum.geral.completed": {
   "pt": "Realizado",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:193 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:178 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:194 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:179 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:163 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:75 (jsx)",
    "src/app/(app-sidebar)/relatorios/dfc/config.ts:4 (propriedade:label)",
@@ -21376,8 +21376,8 @@
    "src/app/(app-sidebar)/base-de-custos/comparativo/components/Comparison.tsx:188 (jsx)",
    "src/app/(app-sidebar)/base-de-custos/despesas-administrativas/components/AdminExpensesData.tsx:86 (jsx)",
    "src/app/(app-sidebar)/cadastros/fornecedores/components/NewSuppiler/PaymentTab.tsx:46 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:289 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:400 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:290 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:404 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:328 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:559 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:614 (atributo:label)",
@@ -21599,7 +21599,7 @@
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:527 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:724 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollPdf.tsx:370 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:995 (atributo:tooltip)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:991 (atributo:tooltip)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:18 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/config.ts:22 (propriedade:label)",
    "src/app/sandbox/forms/page.tsx:307 (atributo:label)",
@@ -21868,7 +21868,7 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:695 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:691 (jsx)",
    "src/app/(app-sidebar)/producao/setores/components/SectorWork.tsx:454 (jsx)",
    "src/app/(app-sidebar)/producao/setores/components/SectorWork.tsx:558 (jsx)",
    "src/app/sandbox/table-cells/page.tsx:318 (atributo:label)",
@@ -22266,7 +22266,7 @@
    "src/app/(app-sidebar)/cadastros/fornecedores/[id]/layout.tsx:67 (propriedade:label)",
    "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:128 (atributo:aria-label)",
    "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:129 (atributo:title)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:556 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:552 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialReport.tsx:45 (atributo:title)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:64 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:86 (jsx)",
@@ -22281,7 +22281,7 @@
  "comum.geral.finish": {
   "pt": "Finalizar",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:300 (propriedade:confirmLabel)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:296 (propriedade:confirmLabel)",
    "src/app/(blank-layout-pages)/(auth)/_components/NewPasswordForm.tsx:89 (jsx)",
    "src/consts/deliverySchedule.ts:213 (propriedade:text)"
   ]
@@ -22396,8 +22396,8 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/TableData.tsx:272 (atributo:tooltip)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:839 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/History.tsx:54 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:421 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:486 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:422 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:487 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:157 (atributo:tooltip)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1701 (jsx)",
    "src/app/(app-sidebar)/producao/setores/components/SectorWork.tsx:629 (jsx)",
@@ -22938,7 +22938,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/avaliacao/contas-trial/components/Main.tsx:104 (atributo:title)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Main.tsx:146 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:585 (atributo:title)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:586 (atributo:title)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:968 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:534 (jsx)"
   ]
@@ -23094,7 +23094,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:519 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:161 (atributo:text)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:162 (atributo:text)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/avulsa/page.tsx:36 (propriedade:title)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceTypeSelectModal.tsx:44 (propriedade:title)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/IssueInvoice.tsx:103 (propriedade:title)"
@@ -23173,7 +23173,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/NewCompanyInfo.tsx:75 (propriedade:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/components/CompanyInfo/NewCompanyInfo.tsx:327 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:496 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:418 (propriedade:title)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:414 (propriedade:title)",
    "src/app/sandbox/estados-de-plano/page.tsx:117 (propriedade:title)",
    "src/app/sandbox/estados-de-plano/page.tsx:125 (propriedade:title)",
    "src/app/sandbox/nav-menu/page.tsx:311 (propriedade:label)",
@@ -23207,9 +23207,9 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/ResponsibilitiesTab.tsx:100 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:407 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:472 (atributo:tooltip)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:976 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:408 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:473 (atributo:tooltip)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:972 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Delivery/index.tsx:445 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:728 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:219 (atributo:tooltip)",
@@ -23396,8 +23396,8 @@
    "fiscal-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:234 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:356 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:235 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:360 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollPdf.tsx:386 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoicePayment.tsx:203 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:133 (jsx)",
@@ -23501,15 +23501,15 @@
    "src/app/(app-sidebar)/configuracoes/financeiro/config-despesas-fixas/components/EditFixedExpense.tsx:263 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/PaymentConditionsTable/PaymentConditionsData.tsx:129 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/limite-de-credito/CreditLimit.tsx:374 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:275 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:276 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:310 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:383 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:191 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:387 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:192 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/InstallmentsForm.tsx:82 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:323 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:165 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:166 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:171 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:179 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:180 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/BillingDialog.tsx:214 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PaymentSplit.tsx:307 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PaymentSplit.tsx:308 (atributo:placeholder)",
@@ -23721,13 +23721,13 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/assinatura/components/SubscriptionManagementClient.tsx:126 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/BulkPrintReceiptButton.tsx:128 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:145 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:149 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:767 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDetail.tsx:368 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollActions.tsx:174 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollActions.tsx:184 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollItems.tsx:267 (atributo:tooltip)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1004 (atributo:tooltip)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1000 (atributo:tooltip)",
    "src/app/(app-sidebar)/producao/projetos/[id]/ficha/components/ProductionSheet.tsx:72 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:288 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:501 (atributo:tooltip)",
@@ -23801,7 +23801,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/MaterialsFilter.tsx:104 (propriedade:label)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:935 (jsx)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliverySchedule.tsx:86 (propriedade:label)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:555 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:551 (jsx)",
    "src/app/sandbox/locacao/page.tsx:121 (jsx)",
    "src/components/common/fiscal/FiscalEnvironmentBadge.tsx:74 (jsx)",
    "src/consts/nav.ts:265 (propriedade:title)",
@@ -24017,13 +24017,13 @@
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/NewProcess.tsx:429 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/perfil-de-vendedor/components/Actions/ConfigureProfile/index.tsx:163 (jsx)",
    "src/app/(app-sidebar)/dashboard/components/Commercial/SalesGoalDialog.tsx:142 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:298 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:306 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:323 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:299 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:307 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:324 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:317 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:324 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:424 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:432 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:428 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:436 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/InstallmentsForm.tsx:89 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:237 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:167 (jsx)",
@@ -24109,8 +24109,8 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:530 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/configuracoes-de-pagamento/condicoes-de-pagamento/components/NewPaymentCondition/index.tsx:531 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:234 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:356 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:235 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:360 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/ReceiveSaleDialog.tsx:146 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuickSaleCheckout.tsx:264 (jsx)"
   ]
@@ -24164,14 +24164,14 @@
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/PayrollStructure.tsx:587 (jsx)",
    "src/app/(app-sidebar)/configuracoes/financeiro/folhas-de-pagamento/components/PayrollStructure.tsx:716 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/Main.tsx:97 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:162 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:163 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/FixedExpenses.tsx:361 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:175 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:176 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/NewItem/index.tsx:154 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollItems.tsx:212 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:72 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceItems.tsx:146 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:552 (jsx)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:548 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:470 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:242 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderItems.tsx:138 (jsx)",
@@ -24901,7 +24901,7 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/ImportMaterialsDialog.tsx:295 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/status-de-orcamento/components/NewItem/index.tsx:134 (atributo:label)",
    "src/app/(app-sidebar)/estoque/components/Stock.tsx:170 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:194 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:195 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:197 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:73 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/components/Payroll.tsx:193 (jsx)",
@@ -25227,7 +25227,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/ReceiptPdf.tsx:248 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:331 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:332 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir-nfse/[orderId]/components/NfseTomadorSection.tsx:104 (jsx)",
    "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:64 (jsx)",
    "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:95 (jsx)",
@@ -25383,16 +25383,16 @@
    "src/app/(app-sidebar)/configuracoes/produtos/components/ImportProduct/ImportProductModal.tsx:422 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1179 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/produtos/components/NewProduct.tsx:1248 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:297 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:423 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:192 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:164 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:298 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:427 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:193 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:165 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:529 (jsx)",
    "src/app/(app-sidebar)/financeiro/conciliacao/components/Conciliation.tsx:726 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:314 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDialogs.tsx:807 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/LaunchMovementModal.tsx:165 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:177 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:178 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/ImportFinancial/ImportFinancialModal.tsx:467 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/NewItem/index.tsx:179 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:300 (atributo:label)",
@@ -25547,8 +25547,8 @@
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/EditItem/index.tsx:394 (jsx)",
    "src/app/(app-sidebar)/estoque/solicitacoes/components/Requests.tsx:749 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/CancelTransaction/Alert.tsx:162 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:349 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/ViewPayment/index.tsx:147 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:352 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/ViewPayment/index.tsx:148 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:676 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/CashDialogs.tsx:783 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/IssueInvoice.tsx:344 (jsx)",
@@ -26315,9 +26315,9 @@
   "usos": [
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/SellAssetModal.tsx:167 (jsx)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/SellAssetModal.tsx:200 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:305 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:306 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:437 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:431 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:435 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PaymentSplit.tsx:340 (atributo:label)"
   ]
  },
@@ -30695,7 +30695,7 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/CostModal.tsx:408 (atributo:label)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetDialog/CostModal.tsx:411 (atributo:placeholder)",
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/components/AssetHints.tsx:187 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:512 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:522 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/EditTransaction/EditData.tsx:196 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:280 (atributo:title)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/NewTransaction/index.tsx:291 (atributo:label)",
@@ -47468,7 +47468,7 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/Main.tsx:121 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:359 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:363 (jsx)"
   ]
  },
  "configuracoes.vendas.theCallOnWhatsappButton": {
@@ -48903,8 +48903,8 @@
    "src/app/(app-sidebar)/dashboard/components/Attention.tsx:39 (propriedade:label)"
   ]
  },
- "dashboard.inicio.overduePayables2": {
-  "pt": "Vencidas a pagar",
+ "dashboard.inicio.overduePayablesTotal": {
+  "pt": "Vencidas a pagar (total)",
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:166 (atributo:title)"
   ]
@@ -48927,8 +48927,8 @@
    "src/app/(app-sidebar)/dashboard/components/Attention.tsx:31 (propriedade:label)"
   ]
  },
- "dashboard.inicio.overdueReceivables": {
-  "pt": "Vencidas a receber",
+ "dashboard.inicio.overdueReceivablesTotal": {
+  "pt": "Vencidas a receber (total)",
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:108 (atributo:title)",
    "src/app/(app-sidebar)/dashboard/components/FinanceCards.tsx:218 (atributo:title)"
@@ -49440,7 +49440,7 @@
   "usos": [
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:56 (propriedade:text)",
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:63 (propriedade:text)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:696 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:692 (jsx)"
   ]
  },
  "estoque.compras.everyDays": {
@@ -50835,22 +50835,22 @@
  "financeiro.components.amountChanged": {
   "pt": "Valor alterado!",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:324 (propriedade:success)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:328 (propriedade:success)"
   ]
  },
  "financeiro.components.amountDeposited": {
   "pt": "Valor que caiu na conta",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:315 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:322 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:316 (atributo:title)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:323 (atributo:label)"
   ]
  },
  "financeiro.components.amountPaid": {
   "pt": "Valor pago",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:305 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:306 (atributo:label)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:437 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:431 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:435 (atributo:label)"
   ]
  },
  "financeiro.components.andForTheRecordI": {
@@ -50863,7 +50863,7 @@
  "financeiro.components.areYouSureYouWant": {
   "pt": "Tem certeza que deseja desfazer o cancelamento desta movimentação?",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:98 (propriedade:description)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:99 (propriedade:description)"
   ]
  },
  "financeiro.components.balanceToCarryOver": {
@@ -50893,7 +50893,7 @@
    "fee"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:330 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:331 (jsx)"
   ]
  },
  "financeiro.components.cardProcessorFee2": {
@@ -50902,7 +50902,7 @@
    "difference"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:448 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:458 (jsx)"
   ]
  },
  "financeiro.components.carryBalanceOverToThis": {
@@ -50915,7 +50915,7 @@
  "financeiro.components.changeTheAmount": {
   "pt": "Alterar valor?",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:317 (propriedade:title)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:321 (propriedade:title)"
   ]
  },
  "financeiro.components.changeTheBillAmount": {
@@ -50943,7 +50943,7 @@
    "pais-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:460 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:470 (jsx)"
   ]
  },
  "financeiro.components.chooseTheCategoryThatBest": {
@@ -50961,32 +50961,32 @@
  "financeiro.components.chooseThePaymentMethod": {
   "pt": "Escolha a forma de pagamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:404 (atributo:placeholder)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:408 (atributo:placeholder)"
   ]
  },
  "financeiro.components.clear": {
   "pt": "Compensar",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:370 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:371 (jsx)"
   ]
  },
  "financeiro.components.clearingDate": {
   "pt": "Data da compensação",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:263 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:270 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:264 (atributo:title)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:271 (atributo:label)"
   ]
  },
  "financeiro.components.confirmPayment": {
   "pt": "Confirmar pagamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:557 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:570 (jsx)"
   ]
  },
  "financeiro.components.confirmReceipt": {
   "pt": "Confirmar recebimento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:558 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:571 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/ReceiveSaleDialog.tsx:259 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuickSaleCheckout.tsx:310 (jsx)"
   ]
@@ -51003,8 +51003,8 @@
    "pais-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:99 (aviso)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:132 (aviso)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:100 (aviso)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:133 (aviso)"
   ]
  },
  "financeiro.components.dataChanged": {
@@ -51075,10 +51075,10 @@
   "pt": "Editar parcelas",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:217 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:385 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:386 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/FixedExpenses.tsx:475 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:454 (atributo:tooltip)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:880 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:455 (atributo:tooltip)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:876 (atributo:tooltip)"
   ]
  },
  "financeiro.components.enterTheAmountForInstallment": {
@@ -51093,13 +51093,13 @@
  "financeiro.components.enterTheAmountShownOn": {
   "pt": "Informe o valor que aparece no extrato do banco, já sem a taxa da operadora.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:317 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:318 (jsx)"
   ]
  },
  "financeiro.components.enterTheDayTheMoney": {
   "pt": "Informe o dia em que o dinheiro caiu de verdade na conta, como aparece no extrato.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:265 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:266 (jsx)"
   ]
  },
  "financeiro.components.enterTheDueDateFor": {
@@ -51129,8 +51129,8 @@
  "financeiro.components.enterTheSupplierThatKeeps": {
   "pt": "Informe o fornecedor que fica com a taxa (a operadora de cartão).",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:187 (aviso)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:310 (aviso)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:188 (aviso)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:314 (aviso)"
   ]
  },
  "financeiro.components.entryError": {
@@ -51142,7 +51142,7 @@
  "financeiro.components.errorGeneratingTheReceipt": {
   "pt": "Erro ao gerar recibo",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:94 (aviso)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:98 (aviso)"
   ]
  },
  "financeiro.components.errorProcessing": {
@@ -51151,7 +51151,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:325 (propriedade:error)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:329 (propriedade:error)"
   ]
  },
  "financeiro.components.exampleJanuarySRentPaid": {
@@ -51173,8 +51173,8 @@
  "financeiro.components.hasANote": {
   "pt": "Possui observação",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:406 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:471 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:407 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:472 (atributo:tooltip)"
   ]
  },
  "financeiro.components.ifInDoubtPickThe": {
@@ -51186,7 +51186,7 @@
  "financeiro.components.ifItDoesNotExist": {
   "pt": "Se ainda não existe, cadastre em Cadastros › Fornecedores e volte aqui.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:464 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:474 (jsx)"
   ]
  },
  "financeiro.components.installmentAmount": {
@@ -51203,8 +51203,8 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:443 (frase)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:508 (frase)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:444 (frase)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:509 (frase)"
   ]
  },
  "financeiro.components.installmentsSaved": {
@@ -51273,13 +51273,13 @@
  "financeiro.components.noAccountPaysWithThis": {
   "pt": "Nenhuma conta paga nesta forma",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:411 (atributo:emptyMessage)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:415 (atributo:emptyMessage)"
   ]
  },
  "financeiro.components.noAccountReceivesWithThis": {
   "pt": "Nenhuma conta recebe nesta forma",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:412 (atributo:emptyMessage)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:416 (atributo:emptyMessage)"
   ]
  },
  "financeiro.components.noFilesKeepThePayment": {
@@ -51312,7 +51312,7 @@
    "typePt"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:517 (atributo:title)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:518 (atributo:title)"
   ]
  },
  "financeiro.components.notesSaved": {
@@ -51350,8 +51350,8 @@
  "financeiro.components.paymentDate": {
   "pt": "Data do pagamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:254 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:376 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:255 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:380 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:229 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:44 (propriedade:label)"
   ]
@@ -51368,14 +51368,14 @@
  "financeiro.components.planned": {
   "pt": "Previsto",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:210 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:211 (jsx)"
   ]
  },
  "financeiro.components.printOptions": {
   "pt": "Opções de impressão",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/BulkPrintReceiptButton.tsx:95 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:112 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:116 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollActions.tsx:141 (jsx)",
    "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:398 (jsx)"
   ]
@@ -51392,8 +51392,8 @@
  "financeiro.components.printReceipt2": {
   "pt": "Imprimir recibo",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:114 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:158 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:118 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:162 (jsx)"
   ]
  },
  "financeiro.components.printReceiptForInstallmentS": {
@@ -51414,8 +51414,8 @@
  "financeiro.components.receiptDate": {
   "pt": "Data do recebimento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:255 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:377 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:256 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:381 (atributo:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/config.ts:7 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/comissoes/config.ts:12 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:228 (jsx)",
@@ -51499,28 +51499,28 @@
    "pais-br"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:117 (aviso)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:151 (aviso)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:118 (aviso)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:152 (aviso)"
   ]
  },
  "financeiro.components.selectTheTypeAndCategory": {
   "pt": "Selecione a natureza e categoria para a diferença",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:338 (aviso)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:342 (aviso)"
   ]
  },
  "financeiro.components.selected": {
   "pt": "selecionada(s)",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:446 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:511 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:447 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:512 (jsx)"
   ]
  },
  "financeiro.components.showDigitalSignature": {
   "pt": "Exibir assinatura digital",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/BulkPrintReceiptButton.tsx:108 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:125 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/PrintReceiptButton.tsx:129 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollActions.tsx:154 (jsx)",
    "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:450 (atributo:label)"
   ]
@@ -51548,9 +51548,9 @@
  "financeiro.components.supplierThatKeepsTheFee": {
   "pt": "Fornecedor que fica com a taxa",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:339 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:458 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:469 (atributo:label)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:340 (atributo:label)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:468 (atributo:title)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:479 (atributo:label)"
   ]
  },
  "financeiro.components.texto": {
@@ -51559,8 +51559,8 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:216 (aviso)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:296 (aviso)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:217 (aviso)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:300 (aviso)"
   ]
  },
  "financeiro.components.texto2": {
@@ -51570,7 +51570,7 @@
    "description"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:237 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:238 (jsx)"
   ]
  },
  "financeiro.components.texto3": {
@@ -51603,8 +51603,8 @@
    "installmentsQuantity"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:270 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:326 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:271 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:327 (jsx)"
   ]
  },
  "financeiro.components.texto6": {
@@ -51613,8 +51613,8 @@
    "clientName"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:448 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:513 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:449 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:514 (jsx)"
   ]
  },
  "financeiro.components.theAdvanceBecomesOnThe": {
@@ -51623,25 +51623,34 @@
    "amount"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:440 (atributo:title)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:450 (atributo:title)"
   ]
  },
  "financeiro.components.theAmountDepositedCannotBe": {
   "pt": "O valor que caiu na conta não pode ser maior que o recebido.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:181 (aviso)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:182 (aviso)"
+  ]
+ },
+ "financeiro.components.theAmountIncludesASurcharge": {
+  "pt": "O valor inclui {additionalFee} de acréscimo.",
+  "vars": [
+   "additionalFee"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:442 (jsx)"
   ]
  },
  "financeiro.components.theAmountPaidUpdatesThe": {
   "pt": "O valor pago corrige o vale e o salário a receber. Ele não pode passar do que o colaborador tem a receber nesta folha.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:441 (atributo:description)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:451 (atributo:description)"
   ]
  },
  "financeiro.components.theAmountReceivedAlreadyComes": {
   "pt": "O valor recebido já vem sem a taxa cadastrada nesta forma de pagamento. Confira com o que caiu na conta e corrija se for diferente. A taxa sai como despesa do fornecedor abaixo.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:451 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:461 (jsx)"
   ]
  },
  "financeiro.components.theDifferenceIsRecordedAt": {
@@ -51656,13 +51665,13 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:318 (propriedade:description)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:322 (propriedade:description)"
   ]
  },
  "financeiro.components.theReceiptIsRecordedAt": {
   "pt": "O recebimento entra pelo valor cheio e a taxa sai como despesa do fornecedor abaixo. Na conta fica o valor que caiu.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:333 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Compensate/index.tsx:334 (jsx)"
   ]
  },
  "financeiro.components.theSaleWasApprovedWith": {
@@ -51704,7 +51713,7 @@
  "financeiro.components.transaction": {
   "pt": "Movimentação",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:124 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:125 (jsx)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/FixedExpenses.tsx:364 (jsx)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowTable.tsx:89 (atributo:label)"
   ]
@@ -51712,15 +51721,15 @@
  "financeiro.components.transactionAmount": {
   "pt": "Valor da movimentação",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:338 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:341 (jsx)"
   ]
  },
  "financeiro.components.transactionCanceled": {
   "pt": "Movimentação cancelada",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/CancelTransaction/Alert.tsx:102 (aviso)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:362 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:429 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:363 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:430 (atributo:tooltip)",
    "src/consts/receivables.ts:58 (propriedade:tooltip)"
   ]
  },
@@ -51733,8 +51742,8 @@
  "financeiro.components.transactionDetails": {
   "pt": "Detalhes da movimentação",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:363 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:430 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:364 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:431 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:144 (atributo:tooltip)"
   ]
  },
@@ -51774,9 +51783,9 @@
  "financeiro.components.undoCancellation": {
   "pt": "Desfazer cancelamento",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:97 (propriedade:title)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:100 (propriedade:confirmLabel)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:360 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:98 (propriedade:title)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:101 (propriedade:confirmLabel)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:363 (jsx)"
   ]
  },
  "financeiro.components.upToPerFile": {
@@ -51823,7 +51832,7 @@
    "typePt"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:518 (atributo:description)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:519 (atributo:description)"
   ]
  },
  "financeiro.conciliacao.amountDateAndAccountAlready": {
@@ -53707,13 +53716,13 @@
  "financeiro.fluxoFinanceiro.expectedExpense": {
   "pt": "Despesa prevista",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:242 (jsx)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:243 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.expectedIncome": {
   "pt": "Receita prevista",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:212 (jsx)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:213 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.importFinancialTransactionsSpreadsheet": {
@@ -53823,13 +53832,13 @@
  "financeiro.fluxoFinanceiro.realizedExpense": {
   "pt": "Despesa realizada",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:252 (jsx)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:253 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.realizedIncome": {
   "pt": "Receita realizada",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:222 (jsx)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:223 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.received": {
@@ -53947,7 +53956,7 @@
  "financeiro.fluxoFinanceiro.yourSearchReturnedNoResults": {
   "pt": "Sua busca não encontrou nenhum resultado.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:586 (atributo:description)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:587 (atributo:description)"
   ]
  },
  "financeiro.folhaDePagamento.aPayrollHasAlreadyBeen": {
@@ -61029,7 +61038,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:372 (propriedade:description)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:368 (propriedade:description)"
   ]
  },
  "producao.agendaDeEntrega.alsoGoesThrough": {
@@ -61046,20 +61055,20 @@
    "count"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:758 (propriedade:message)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:754 (propriedade:message)"
   ]
  },
  "producao.agendaDeEntrega.areYouSureYouWant": {
   "pt": "Tem certeza que deseja finalizar o serviço?",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:299 (propriedade:description)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:295 (propriedade:description)"
   ]
  },
  "producao.agendaDeEntrega.bill": {
   "pt": "Faturar",
   "usos": [
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/Actions/BillService.tsx:106 (jsx)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:931 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:927 (atributo:tooltip)"
   ]
  },
  "producao.agendaDeEntrega.billThisService": {
@@ -61083,29 +61092,29 @@
  "producao.agendaDeEntrega.clearSelection": {
   "pt": "Desmarcar",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:492 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:488 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.collapseItems": {
   "pt": "Recolher os itens",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:663 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:659 (atributo:tooltip)"
   ]
  },
  "producao.agendaDeEntrega.completeDelivery": {
   "pt": "Concluir a entrega",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:409 (propriedade:title)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:411 (propriedade:confirmLabel)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:515 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:405 (propriedade:title)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:407 (propriedade:confirmLabel)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:511 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.completeTheStages": {
   "pt": "Concluir as etapas",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:371 (propriedade:title)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:373 (propriedade:confirmLabel)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:504 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:367 (propriedade:title)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:369 (propriedade:confirmLabel)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:500 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.dateSaved": {
@@ -61120,7 +61129,7 @@
    "finished"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:398 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:394 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.deliveryCompletedForOrdersWere": {
@@ -61130,7 +61139,7 @@
    "skipped"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:394 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:390 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.deliveryDate": {
@@ -61142,7 +61151,7 @@
  "producao.agendaDeEntrega.deliveryNotFound": {
   "pt": "Entrega não encontrada",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1208 (atributo:title)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1204 (atributo:title)"
   ]
  },
  "producao.agendaDeEntrega.deliverySchedule": {
@@ -61168,14 +61177,14 @@
  "producao.agendaDeEntrega.featureNotAvailableAtThe": {
   "pt": "Recurso indisponível no momento.",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:419 (propriedade:description)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:415 (propriedade:description)"
   ]
  },
  "producao.agendaDeEntrega.finishService": {
   "pt": "Finalizar serviço",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:298 (propriedade:title)",
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:860 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:294 (propriedade:title)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:856 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.hideOccupancy": {
@@ -61264,7 +61273,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:484 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:480 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.readyToDeliver": {
@@ -61276,7 +61285,7 @@
  "producao.agendaDeEntrega.receive": {
   "pt": "Receber",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:905 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:901 (atributo:tooltip)"
   ]
  },
  "producao.agendaDeEntrega.removeFromTheOrder": {
@@ -61307,13 +61316,13 @@
  "producao.agendaDeEntrega.selectAllOrdersOnScreen": {
   "pt": "Marcar todos os pedidos da tela",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:531 (atributo:aria-label)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:527 (atributo:aria-label)"
   ]
  },
  "producao.agendaDeEntrega.selectTheOrder": {
   "pt": "Marcar o pedido",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:642 (atributo:aria-label)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:638 (atributo:aria-label)"
   ]
  },
  "producao.agendaDeEntrega.serviceBilled": {
@@ -61325,7 +61334,7 @@
  "producao.agendaDeEntrega.serviceFinished": {
   "pt": "Serviço finalizado",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:288 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:284 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.serviceNote": {
@@ -61340,7 +61349,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:664 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:660 (atributo:tooltip)"
   ]
  },
  "producao.agendaDeEntrega.stagesFinishedInOrders": {
@@ -61349,7 +61358,7 @@
    "finished"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:359 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:355 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.stagesFinishedInOrdersFollow": {
@@ -61359,7 +61368,7 @@
    "skipped"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:355 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:351 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.stagesFinishedInOrdersWere": {
@@ -61369,7 +61378,7 @@
    "closed"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:351 (aviso)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:347 (aviso)"
   ]
  },
  "producao.agendaDeEntrega.statusChanged": {
@@ -61398,7 +61407,7 @@
  "producao.agendaDeEntrega.texto1OrderSelected": {
   "pt": "1 pedido marcado",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:483 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:479 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.texto2": {
@@ -61410,7 +61419,7 @@
    "valor2"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1076 (atributo:tooltip)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1072 (atributo:tooltip)"
   ]
  },
  "producao.agendaDeEntrega.theInstallmentsGoIntoThe": {
@@ -61425,7 +61434,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:410 (propriedade:description)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:406 (propriedade:description)"
   ]
  },
  "producao.agendaDeEntrega.thisCustomerIsBlockedIn": {
@@ -61443,7 +61452,7 @@
  "producao.agendaDeEntrega.thisItemSStepsFollow": {
   "pt": "As etapas deste item seguem as da ordem.",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1149 (jsx)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1145 (jsx)"
   ]
  },
  "producao.agendaDeEntrega.thisStepFollowsTheTasks": {
@@ -61473,7 +61482,7 @@
  "producao.agendaDeEntrega.viewWorkOrder": {
   "pt": "Ver ordem de serviço",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1017 (atributo:tooltip)",
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1013 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuickSaleQuotation.tsx:67 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/Quotation.tsx:168 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/Quotation.tsx:205 (jsx)"
@@ -61494,7 +61503,7 @@
  "producao.agendaDeEntrega.yourSearchFoundNoResults": {
   "pt": "Sua busca não encontrou nenhum resultado. Tente novamente.",
   "usos": [
-   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1209 (atributo:description)"
+   "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1205 (atributo:description)"
   ]
  },
  "producao.gerenciador.aNoteForWhoeverPicks": {
@@ -65078,7 +65087,7 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/financeiro/components/SummaryCards.tsx:63 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/financeiro/components/SummaryCards.tsx:74 (propriedade:label)"
   ]
  },
  "relatorios.financeiro.customer": {
@@ -65153,13 +65162,13 @@
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/CashFlowChart.tsx:86 (jsx)"
   ]
  },
- "relatorios.financeiro.pastDue": {
-  "pt": "Vencidas ({valor})",
+ "relatorios.financeiro.pastDueInThePeriod": {
+  "pt": "Vencidas no período ({valor})",
   "vars": [
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/financeiro/components/SummaryCards.tsx:73 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/financeiro/components/SummaryCards.tsx:84 (propriedade:label)"
   ]
  },
  "relatorios.financeiro.payments": {
@@ -65172,6 +65181,15 @@
   "pt": "Tipo de período",
   "usos": [
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/AdvancedReportDialog/index.tsx:263 (atributo:label)"
+  ]
+ },
+ "relatorios.financeiro.plusPastDueOutsideThe": {
+  "pt": "Mais {outside} vencidos fora do período",
+  "vars": [
+   "outside"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/financeiro/components/SummaryCards.tsx:128 (jsx)"
   ]
  },
  "relatorios.financeiro.setTheFiltersToGenerate": {
@@ -65223,7 +65241,7 @@
    "valor2"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/financeiro/components/SummaryCards.tsx:58 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/financeiro/components/SummaryCards.tsx:69 (propriedade:label)"
   ]
  },
  "relatorios.financeiro.to": {
@@ -65233,7 +65251,7 @@
    "valor2"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/financeiro/components/SummaryCards.tsx:68 (propriedade:label)"
+   "src/app/(app-sidebar)/relatorios/financeiro/components/SummaryCards.tsx:79 (propriedade:label)"
   ]
  },
  "relatorios.financeiro.youDonTHavePermission": {

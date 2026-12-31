@@ -29242,5 +29242,25 @@
   "63b1ff1043": {
     "es": "Por eso pueden ser diferentes de lo Cobrado y lo Pagado del Flujo de caja, que cuentan solo las cuentas por cobrar y por pagar.",
     "en": "That is why they can differ from Received and Paid in the Cash flow, which count only receivables and payables."
+  },
+  "45e8e4a0ba": {
+    "es": "Vencidas por cobrar (total)",
+    "en": "Overdue receivables (total)"
+  },
+  "5dbf68a1ff": {
+    "es": "Vencidas por pagar (total)",
+    "en": "Overdue payables (total)"
+  },
+  "8b6ee6b71d": {
+    "es": "El valor incluye {additionalFee} de recargo.",
+    "en": "The amount includes a {additionalFee} surcharge."
+  },
+  "28381e4832": {
+    "es": "Vencidas en el período ({valor})",
+    "en": "Past due in the period ({valor})"
+  },
+  "02fee9b302": {
+    "es": "Más {outside} vencidos fuera del período",
+    "en": "Plus {outside} past due outside the period"
   }
 }

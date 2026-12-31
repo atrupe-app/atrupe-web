@@ -119,12 +119,8 @@ function openInstallment(
       installment.status !== 'CANCELED' &&
       installment.status !== 'PROVISIONED',
   )
-  if (!next) return undefined
-  return {
-    ...next,
-    // O que falta receber da parcela: o valor mais o acréscimo
-    value: next.value ?? (next.amount ?? 0) + (next.additionalFee ?? 0),
-  }
+  // O acréscimo entra na janela de baixa (lib/installment-value)
+  return next
 }
 
 interface Props extends SearchParamsType {

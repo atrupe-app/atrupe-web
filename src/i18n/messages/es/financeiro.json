@@ -56,6 +56,7 @@
     "chooseThePaymentMethod": "Elija la forma de pago",
     "noAccountPaysWithThis": "Ninguna cuenta paga con esta forma",
     "noAccountReceivesWithThis": "Ninguna cuenta cobra con esta forma",
+    "theAmountIncludesASurcharge": "El valor incluye {additionalFee} de recargo.",
     "theAdvanceBecomesOnThe": "El vale pasa a ser de {amount} en la nómina",
     "theAmountPaidUpdatesThe": "El valor pagado corrige el vale y el salario a recibir. No puede superar lo que el colaborador tiene a recibir en esta nómina.",
     "cardProcessorFee2": "Tasa de la operadora: {difference}",

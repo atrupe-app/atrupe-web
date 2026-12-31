@@ -105,7 +105,7 @@ export function ReceivableCards({
         links={links(open, 'parcelas')}
       />
       <StatCard
-        title="Vencidas a receber"
+        title="Vencidas a receber (total)"
         tone="danger"
         isLoading={isLoading}
         value={formatValue(overdue.amount)}
@@ -163,7 +163,7 @@ export function PayableCards({
         links={links(open, 'contas')}
       />
       <StatCard
-        title="Vencidas a pagar"
+        title="Vencidas a pagar (total)"
         tone="danger"
         isLoading={isLoading}
         value={formatValue(overdue.amount)}
@@ -215,7 +215,7 @@ export function CompanyFinanceCards({
         links={links(open, 'parcelas')}
       />
       <StatCard
-        title="Vencidas a receber"
+        title="Vencidas a receber (total)"
         tone="danger"
         isLoading={isLoading}
         value={formatValue(overdue.amount)}
