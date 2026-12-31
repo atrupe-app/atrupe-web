@@ -29342,5 +29342,17 @@
   "e57889c8f6": {
     "es": "Las demás opciones aparecen aquí a medida que la cuenta acumula meses de pago.",
     "en": "The other options appear here as the account builds up months of payments."
+  },
+  "60b19b7380": {
+    "es": "Nombre o código del material",
+    "en": "Material name or code"
+  },
+  "21241e5fe6": {
+    "es": "Pruebe con otro nombre.",
+    "en": "Try another name."
+  },
+  "259584d8c9": {
+    "es": "Busque el producto o el material por el nombre",
+    "en": "Search for the product or material by name"
   }
 }
