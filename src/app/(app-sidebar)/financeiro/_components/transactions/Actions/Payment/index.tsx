@@ -60,6 +60,7 @@ import { usePlanErrorToast } from '@/hooks/usePlanErrorToast'
 // Lib
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
 import { accountsForMethod } from '@/lib/accountsForMethod'
+import { installmentTotal } from '@/lib/installment-value'
 import { InfoHint } from '@/components/common/InfoHint'
 
 interface Props {
@@ -200,8 +201,10 @@ export function PaymentDialog({
         paidDate: new Date(),
         paymentConditionId: rowData?.paymentCondition?.id || '',
         bankAccountId: rowData?.bankAccount?.id,
-        totalValue: rowData?.value || 0,
-        amount: rowData?.value || 0,
+        // O valor da parcela já com o acréscimo (31/12/2026): a venda de
+        // R$ 1.000 com R$ 50 de acréscimo recebe R$ 1.050
+        totalValue: installmentTotal(rowData),
+        amount: installmentTotal(rowData),
         differenceNatureId: '',
         differenceCategoryId: '',
       })
@@ -249,6 +252,7 @@ export function PaymentDialog({
   }, [differenceType, setValue])
 
   const paymentLabel = type === 'payable' ? 'Valor pago' : 'Valor recebido'
+  const additionalFee = rowData?.additionalFee || 0
 
   const submitPayment = async ({ feeSupplierId, ...data }: FormType) => {
     delete data.totalValue
@@ -433,6 +437,12 @@ export function PaymentDialog({
                 width="flex-[1_0_250px]"
               />
 
+              {additionalFee > 0 && (
+                <p className="w-full text-sm text-gray-600">
+                  {`O valor inclui ${formatCurrencyToBrl(additionalFee)} de acréscimo.`}
+                </p>
+              )}
+
               {advanceChanged && (
                 <AlertBanner
                   variant="info"
@@ -538,7 +548,10 @@ export function PaymentDialog({
               type={type}
               installmentId={rowData?.id}
               paidDate={watch('paidDate')}
-              paidAmount={watch('amount')}
+              // O recibo é do que o cliente pagou: com a taxa da operadora, o
+              // valor da parcela, e não o que caiu na conta
+              paidAmount={isCardFee ? totalValue : amount}
+              feeIncluded
             />
           </div>
           <div className="space-x-4">

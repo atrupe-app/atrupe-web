@@ -1,5 +1,6 @@
 // React
 import { suggestedCardFee } from '@/lib/card-fee'
+import { installmentPaid, installmentTotal } from '@/lib/installment-value'
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
 import { usePaymentConditions } from '@/hooks/queries/usePaymentConditions'
@@ -143,8 +144,8 @@ export function CompensateDialog({
       paymentConditionId: rowData?.paymentCondition?.id || '',
       bankId: '',
       bankAccountId: '',
-      totalValue: rowData?.value || 0,
-      amount: rowData?.paidValue || 0,
+      totalValue: installmentTotal(rowData),
+      amount: installmentPaid(rowData),
     })
   }, [open, rowData, reset])
 

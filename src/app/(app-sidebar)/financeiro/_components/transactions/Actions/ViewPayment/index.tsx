@@ -30,6 +30,7 @@ import { DetailCardRowItem } from '@/app/(app-sidebar)/cadastros/clientes/[id]/c
 // Utils
 import { formatDateOnly } from '@/lib/formatDate'
 import { formatCurrencyToBrl } from '@/lib/utils'
+import { installmentTotal } from '@/lib/installment-value'
 import { PermissionGate } from '@/components/common/PermissionGate'
 
 interface Props {
@@ -114,7 +115,7 @@ export function ViewPaymentDialog({
             />
             <TextSupportingText
               supporting="Valor"
-              text={formatCurrencyToBrl(rowData?.value || rowData?.amount)}
+              text={formatCurrencyToBrl(installmentTotal(rowData))}
             />
             <TextSupportingText
               supporting="Realizado"

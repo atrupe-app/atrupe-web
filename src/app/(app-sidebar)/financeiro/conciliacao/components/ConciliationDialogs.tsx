@@ -291,9 +291,14 @@ export function MatchLineDialog({
   const { data: natures } = useTransactionNature(differenceType)
   const { data: categories } = useTransactionCategory({ natureId })
 
+  // A diferença já vem identificada (juros ou desconto), com a natureza e a
+  // categoria da empresa: ninguém precisa preencher, só troca se for outra
+  // coisa (31/12/2026)
+  const suggestion = open?.differenceSuggestion ?? null
   useEffect(() => {
-    setNatureId('')
-    setCategoryId('')
+    setNatureId(suggestion?.natureId ?? '')
+    setCategoryId(suggestion?.categoryId ?? '')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open?.id])
 
   const choose = (item: OpenInstallment) => {
@@ -321,7 +326,9 @@ export function MatchLineDialog({
     toast.success(
       open
         ? difference !== 0
-          ? `Conta baixada com o valor do extrato · diferença de ${money(Math.abs(difference))}`
+          ? open.differenceLabel
+            ? `Conta baixada com o valor do extrato · ${open.differenceLabel}: ${money(Math.abs(difference))}`
+            : `Conta baixada com o valor do extrato · diferença de ${money(Math.abs(difference))}`
           : 'Conta baixada e conciliada'
         : 'Linha casada',
     )
@@ -410,7 +417,9 @@ export function MatchLineDialog({
                 <span className="block text-xs text-gray">
                   {item.difference === 0
                     ? 'Mesmo valor'
-                    : `Diferença de ${money(Math.abs(item.difference))}`}
+                    : item.differenceLabel
+                      ? `${item.differenceLabel}: ${money(Math.abs(item.difference))}`
+                      : `Diferença de ${money(Math.abs(item.difference))}`}
                 </span>
               </span>
             </button>
@@ -433,6 +442,16 @@ export function MatchLineDialog({
             {differenceType === 'payable' ? 'despesa' : 'receita'} (juros,
             multa, tarifa ou desconto).
           </p>
+          {suggestion ? (
+            <p className="text-sm font-medium">
+              Identificada como {suggestion.label}, em {suggestion.nature} ›{' '}
+              {suggestion.category}. Se for outra coisa, troque abaixo.
+            </p>
+          ) : open.differenceLabel ? (
+            <p className="text-sm font-medium">
+              Parece ser {open.differenceLabel}. Escolha abaixo onde lançar.
+            </p>
+          ) : null}
           <div className="grid gap-4 sm:grid-cols-2">
             <SelectBasic
               name="line-difference-nature"

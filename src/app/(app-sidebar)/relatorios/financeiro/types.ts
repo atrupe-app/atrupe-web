@@ -9,6 +9,10 @@ export interface FinancialSummary {
   confirmedCount: number
   toReceiveCount: number
   overdueCount: number
+  // O vencido com vencimento fora do período: somado ao `overdue`, dá o
+  // total vencido que o painel mostra (31/12/2026)
+  overdueOutside?: number
+  overdueOutsideCount?: number
 }
 
 export interface FinancialChartDataPoint {
