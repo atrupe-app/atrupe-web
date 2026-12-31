@@ -138,7 +138,8 @@ export function Processes({ searchParams }: SearchParamsType) {
                         <Fragment key={sector}>
                           <TableRow className="bg-gray-50 hover:bg-gray-50">
                             <TableCell colSpan={2}>
-                              <span className="flex items-center gap-2 font-medium">
+                              {/* eslint-disable-next-line no-restricted-syntax -- título do setor 1 px acima do nome do processo, pedido do Maicol em 31/12/2026 */}
+                              <span className="flex items-center gap-2 text-[15px] font-semibold text-gray-900">
                                 <SectorIcon name={sector} size="sm" />
                                 {sector}
                               </span>
