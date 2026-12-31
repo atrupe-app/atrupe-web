@@ -18,14 +18,14 @@ import { Label } from '@/components/ui/label'
 import { InfoHint } from '@/components/common/InfoHint'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { typeBrl } from '@/components/common/BrlInput'
-import {
-  convertRawToUnitCost,
-  convertUnitCostToRaw,
-} from '@/components/common/form/global-inputs/products/UnitCostInput'
+import { convertRawToUnitCost } from '@/components/common/form/global-inputs/products/UnitCostInput'
 import { PriceTableDialog } from '../../../components/PriceTableDialog'
 import { ComplementFormatPriceDialog } from '../../../components/ComplementFormatPriceDialog'
 import {
+  PERIMETER,
   UNITS,
+  chargeOf,
+  chargeValues,
   toCents,
   unitShort,
 } from '../../../components/ComplementFormDialog'
@@ -103,9 +103,9 @@ export function ProcessSaleFields({
   // O que está gravado volta para os campos quando a ficha recarrega
   useEffect(() => {
     if (!sale) return
-    setUnitKind(sale.unitKind)
+    setUnitKind(chargeOf(sale))
     setPrice(priceText(sale.unitPrice))
-  }, [sale?.id, sale?.unitKind, sale?.unitPrice]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sale?.id, sale?.unitKind, sale?.lengthBy, sale?.unitPrice]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ['product-complements'] })
@@ -123,12 +123,14 @@ export function ProcessSaleFields({
     }
     if (
       sale &&
-      sale.unitKind === nextUnit &&
+      chargeOf(sale) === nextUnit &&
       (sale.unitPrice ?? -1) === cents
     ) {
       return
     }
-    const rawUnitCost = convertUnitCostToRaw(nextUnit, cents)
+    // Aqui a origem das medidas é a da ficha do processo: o perímetro não
+    // a muda
+    const charge = chargeValues(nextUnit, cents, followsItem)
     setSaving(true)
     const res = sale
       ? await updateComplement({
@@ -137,18 +139,20 @@ export function ProcessSaleFields({
             name: processName,
             sectorId: sale.sectorId,
             stageSectorId: sale.stageSectorId,
-            unitKind: nextUnit,
-            rawUnitCost,
+            unitKind: charge.unitKind,
+            rawUnitCost: charge.rawUnitCost,
             followsItem: sale.followsItem,
+            lengthBy: charge.lengthBy,
           },
         })
       : await createProcessSale({
           processId,
           name: processName,
           sector,
-          unitKind: nextUnit,
-          rawUnitCost,
+          unitKind: charge.unitKind,
+          rawUnitCost: charge.rawUnitCost,
           followsItem,
+          lengthBy: charge.lengthBy,
         })
     setSaving(false)
     if (!res.success) {
@@ -202,6 +206,19 @@ export function ProcessSaleFields({
             {missing && (
               <p className="mt-1 text-sm text-warning-700">
                 Informe o preço deste processo.
+              </p>
+            )}
+            {unitKind === PERIMETER && (
+              <p
+                className={
+                  followsItem
+                    ? 'mt-1 text-sm text-gray'
+                    : 'mt-1 text-sm text-warning-700'
+                }
+              >
+                {followsItem
+                  ? 'O perímetro é o contorno do item: os quatro lados da medida vendida.'
+                  : 'O perímetro só vale com a medida do item. Com a medida informada na venda, o vendedor digita os metros.'}
               </p>
             )}
           </div>
@@ -302,7 +319,7 @@ export function ProcessSaleFields({
           complementId={sale.id}
           complementName={sale.name}
           basePriceCents={sale.unitPrice}
-          unit={unitShort(sale.unitKind)}
+          unit={unitShort(chargeOf(sale))}
         />
       )}
     </div>

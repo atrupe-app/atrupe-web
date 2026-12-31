@@ -43,6 +43,9 @@ interface Props {
   paramName?: string
   primaryCta?: JSX.Element
   secondaryCta?: JSX.Element
+  // Atalho só com o ícone, ao lado do sino: para o que a tela oferece mas
+  // não deve ficar à vista com o nome escrito (30/12/2026)
+  iconCta?: ReactNode
   label?: string
   previousPage?: string
   badge?: BadgeType
@@ -62,6 +65,7 @@ export function Topbar({
   title,
   primaryCta,
   secondaryCta,
+  iconCta,
   label,
   activeTab = 'todos',
   paramName = 'status',
@@ -157,6 +161,7 @@ export function Topbar({
           {hasHelpContent && !label ? <HelpButton data={helpData} /> : null}
           {secondaryCta || null}
           {primaryCta || null}
+          {iconCta || null}
           {/* As novidades do sistema (19/11/2026), no topo de toda tela */}
           {!label ? <ReleaseNotesBell /> : null}
         </div>

@@ -125,6 +125,10 @@ export type Movement = {
   responsible: string
   // Transferência e estorno andam em par (CX-2)
   linkedId?: string
+  // A transferência entre contas (30/12/2026): a que pode ser estornada (o
+  // par entre duas contas, ainda de pé) e a que já foi
+  reversible?: boolean
+  reversed?: boolean
   // O dinheiro que vem do fechamento da frente de caixa chega pendente: uma
   // pessoa responsável pelo caixa principal confere e aprova (4.2). Fica o
   // registro dos dois lados
@@ -207,4 +211,19 @@ export const countDifference = (day: CashDay) => {
     // Lançada como quebra, ou só registrada (dentro da tolerância)
     posted: quebra !== 0,
   }
+}
+
+// Os lançamentos de uma conta num período (30/12/2026): a consulta da conta
+// com ou sem controle de caixa. Valores em centavos
+export type AccountMovements = {
+  account: { id: string; name: string; kind: AccountKind; cashControl: boolean }
+  from: string
+  to: string
+  entries: number
+  exits: number
+  // O saldo de hoje da conta
+  balance: number
+  // A lista foi cortada: há mais lançamentos no período do que os mostrados
+  truncated: boolean
+  movements: Movement[]
 }

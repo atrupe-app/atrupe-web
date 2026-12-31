@@ -94,8 +94,11 @@ export function NewProductGroup({
         toast.success('Grupo criado')
       }
 
+      // Todas as listas de grupos, e não só a desta tela: o cadastro do
+      // produto e o filtro da lista de produtos guardam a deles sem prazo, e
+      // o grupo criado aqui não aparecia lá para escolher (30/12/2026)
       await queryClient.invalidateQueries({
-        queryKey: ['product-group-list', {}],
+        queryKey: ['product-group-list'],
       })
       handleToggleModal()
     } catch (error) {

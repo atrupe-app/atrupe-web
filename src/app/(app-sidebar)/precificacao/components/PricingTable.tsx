@@ -124,6 +124,22 @@ export function PricingTable({
                 <p className="text-sm text-gray">
                   {[item.code, item.sector].filter(Boolean).join(' · ') || '-'}
                 </p>
+                {/* Junto do nome, e não na coluna Status: numa janela estreita
+                    as últimas colunas ficam fora da vista (30/12/2026). O
+                    custo e o preço são de cada configuração produtiva */}
+                {item.needsSetup && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <Badge status variant="warningLight">
+                      Falta configurar
+                    </Badge>
+                    <Link
+                      href={`/configuracoes/empresa-e-sistema/patrimonios?patrimonio=${encodeURIComponent(item.id.replace('asset:', ''))}`}
+                      className="whitespace-nowrap text-sm font-semibold text-brand-600 underline underline-offset-2"
+                    >
+                      Configurar
+                    </Link>
+                  </div>
+                )}
               </TableCell>
               <TableCell className="text-sm">{item.unit || '-'}</TableCell>
               <TableCell numeric>{formatValue(item.cost)}</TableCell>
@@ -150,9 +166,7 @@ export function PricingTable({
               </TableCell>
               <TableCell>
                 {item.needsSetup ? (
-                  <Badge status variant="warningLight">
-                    Falta configurar
-                  </Badge>
+                  '-'
                 ) : (
                   <Badge
                     status
@@ -164,15 +178,7 @@ export function PricingTable({
               </TableCell>
               <TableCell>
                 <div className="flex justify-end gap-1">
-                  {item.needsSetup ? (
-                    // O custo e o preço são de cada configuração produtiva
-                    <Link
-                      href={`/configuracoes/empresa-e-sistema/patrimonios?patrimonio=${encodeURIComponent(item.id.replace('asset:', ''))}`}
-                      className="whitespace-nowrap text-sm font-semibold text-brand-600 underline underline-offset-2"
-                    >
-                      Configurar
-                    </Link>
-                  ) : (
+                  {!item.needsSetup && (
                     <PermissionGate permissions={['cost:pricing:edit']}>
                       {group === 'products' ? (
                         // Só leitura nesta etapa. Não é `disabled` porque o

@@ -9,10 +9,16 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
 
+import { IconChartPie } from '@tabler/icons-react'
+
 import { Button } from '@/components/ui/button'
+import { Icon } from '@/components/ui/icon'
 import { Topbar } from '@/components/common/Topbar'
+import { PermissionGate } from '@/components/common/PermissionGate'
 import { QuickSaleBadge } from '@/components/common/QuickSaleBadge'
 import { getQuickSaleSettings } from '@/actions/quick-sale'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
+import { FEATURES } from '@/consts/features'
 import { quotationsStatusObj } from '@/consts/quotations'
 import type { QuotationType } from '@/types/sales/quotation'
 
@@ -23,6 +29,9 @@ interface Props {
   // caixa aparece como aprovada)
   status?: string
   primaryCta?: JSX.Element
+  // O atalho do resultado previsto, nas telas em que a venda ainda está
+  // sendo negociada
+  withResult?: boolean
 }
 
 export function QuotationTopbar({
@@ -30,7 +39,9 @@ export function QuotationTopbar({
   previousUrl,
   status,
   primaryCta,
+  withResult,
 }: Props) {
+  const { hasFeature } = usePlanFeatures()
   const quickSale = !!data?.quickSale
   const { data: settingsRes } = useQuery({
     staleTime: Infinity,
@@ -47,6 +58,28 @@ export function QuotationTopbar({
 
   const reference = `${data?.serie?.quotation || ''}-${data?.serie?.code || ''}`
   const tags: ReactNode = quickSale ? <QuickSaleBadge size="default" /> : null
+
+  // Custo e margem da venda (ORC-8): permissão própria, valores e a base de
+  // custos, e ao menos um item (18/12/2026). Só o ícone, ao lado do sino: o
+  // resultado não fica à vista de quem está ao lado na tela (30/12/2026)
+  const hasItems = (data?.quotationItems?.length ?? 0) > 0
+  const resultCta: ReactNode =
+    withResult && hasItems && hasFeature(FEATURES.COSTS.COST_BASE) ? (
+      <PermissionGate
+        requireAll
+        permissions={['sale:quotation_result:view', 'values:values:view']}
+      >
+        <Button asChild type="button" size="iconMd" variant="neutralOutline">
+          <Link
+            href={`/vendas/orcamentos/${data.id}/resultado`}
+            aria-label="Resultado previsto"
+            title="Resultado previsto"
+          >
+            <Icon icon={IconChartPie} size="md" />
+          </Link>
+        </Button>
+      </PermissionGate>
+    ) : null
 
   return (
     <Topbar
@@ -79,6 +112,7 @@ export function QuotationTopbar({
         ) : undefined
       }
       primaryCta={primaryCta}
+      iconCta={resultCta}
     />
   )
 }

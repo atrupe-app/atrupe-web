@@ -434,11 +434,14 @@ export type SuspiciousKind =
   | 'same_day_cash'
   | 'undo_payment'
   | 'canceled_after_paid'
+  // O estorno de uma transferência entre contas (30/12/2026)
+  | 'transfer_reversed'
 
 export type SuspiciousAlert = {
   key: string
   kind: SuspiciousKind
-  side: 'payable' | 'receivable'
+  // 'transfer': o aviso não é de um título
+  side: 'payable' | 'receivable' | 'transfer'
   at: string
   userId: string
   userName: string | null

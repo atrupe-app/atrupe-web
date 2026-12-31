@@ -29158,5 +29158,101 @@
   "a67c395576": {
     "es": "Código para soporte: {errorCode}",
     "en": "Code for support: {errorCode}"
+  },
+  "0e0109d568": {
+    "es": "¿Es normal que {who} revierta una transferencia entre cuentas?",
+    "en": "Is it normal for {who} to reverse a transfer between accounts?"
+  },
+  "684439bcae": {
+    "es": "La reversión de transferencia queda en",
+    "en": "Transfer reversals are in"
+  },
+  "708d7953a1": {
+    "es": "Revertir",
+    "en": "Reverse"
+  },
+  "af3387b281": {
+    "es": "Transferencia revertida en las dos cuentas",
+    "en": "Transfer reversed in both accounts"
+  },
+  "881ee06ba5": {
+    "es": "Revertir transferencia",
+    "en": "Reverse transfer"
+  },
+  "aa0993f75b": {
+    "es": "{description} · {valor}",
+    "en": "{description} · {valor}"
+  },
+  "97d52a9fd5": {
+    "es": "¿Por qué revertir?",
+    "en": "Why reverse it?"
+  },
+  "2e92fb4263": {
+    "es": "Ej.: transferencia registrada dos veces",
+    "en": "E.g.: transfer entered twice"
+  },
+  "506a4f241b": {
+    "es": "El valor vuelve a la cuenta de origen y sale de la cuenta de destino, en la caja de hoy. La transferencia y la reversión siguen en la lista, con quién la hizo y el motivo.",
+    "en": "The amount goes back to the source account and leaves the destination account, in today's cash register. The transfer and the reversal stay on the list, with who did it and the reason."
+  },
+  "6af252af49": {
+    "es": "{name} · Movimientos",
+    "en": "{name} · Entries"
+  },
+  "490adb1c3b": {
+    "es": "{valor} · lo que entró y lo que salió de la cuenta en el período",
+    "en": "{valor} · what came in and what went out of the account in the period"
+  },
+  "8203fb4a58": {
+    "es": "Elija la fecha inicial y la final del período.",
+    "en": "Choose the start and end dates of the period."
+  },
+  "e5ee1afcd3": {
+    "es": "Movimientos del período",
+    "en": "Entries in the period"
+  },
+  "e6a8437ea6": {
+    "es": "del más nuevo al más antiguo",
+    "en": "newest to oldest"
+  },
+  "bc501a4cbd": {
+    "es": "El período tiene más movimientos que los mostrados. Elija un período más corto para ver los más antiguos.",
+    "en": "The period has more entries than the ones shown. Choose a shorter period to see the older ones."
+  },
+  "a81e8f31db": {
+    "es": "Movimientos",
+    "en": "Entries"
+  },
+  "2f00470a94": {
+    "es": "· {method}",
+    "en": "· {method}"
+  },
+  "e5ef68de39": {
+    "es": "El saldo de {name} es {balance}. Con esta transferencia la cuenta queda con saldo negativo. Puede transferir de todos modos.",
+    "en": "The balance of {name} is {balance}. With this transfer the account will have a negative balance. You can transfer anyway."
+  },
+  "d10b5aba27": {
+    "es": "· ofrecido en el pedido",
+    "en": "· offered on the order"
+  },
+  "e635d0b9f9": {
+    "es": "Sale de la lista de procesos de 1 producto que lo ofrece en el pedido y vuelve cuando se reactive. Las cotizaciones ya hechas no cambian.",
+    "en": "It leaves the process list of 1 product that offers it on the order and comes back when it is reactivated. Existing quotes do not change."
+  },
+  "1df14dbed0": {
+    "es": "Sale de la lista de procesos de {valor} productos que lo ofrecen en el pedido y vuelve cuando se reactive. Las cotizaciones ya hechas no cambian.",
+    "en": "It leaves the process list of {valor} products that offer it on the order and comes back when it is reactivated. Existing quotes do not change."
+  },
+  "70d0ab3308": {
+    "es": "Perímetro (m)",
+    "en": "Perimeter (m)"
+  },
+  "955000c704": {
+    "es": "El perímetro es el contorno del ítem: los cuatro lados de la medida vendida.",
+    "en": "The perimeter is the outline of the item: the four sides of the measure sold."
+  },
+  "74e65ec802": {
+    "es": "El perímetro solo vale con la medida del ítem. Con la medida informada en la venta, el vendedor escribe los metros.",
+    "en": "The perimeter only applies with the item's measure. With the measure entered at the sale, the seller types the metres."
   }
 }

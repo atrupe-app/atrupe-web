@@ -1195,3 +1195,10 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
 }
+/* No celular o botão só com ícone continua quadrado (40 px): sem isto a
+   largura de 32 px acima vencia a do celular */
+@media (max-width: 639px) {
+  .sale-compact [data-icon-only='true'] [data-slot='custom-button'] {
+    width: 2.5rem;
+  }
+}

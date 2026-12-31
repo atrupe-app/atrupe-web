@@ -10,6 +10,9 @@ import { createItemNew, deleteItemNew } from '@/actions/_cruds'
 
 type Measure = { quantity: number; width: number; height: number }
 
+// A opção escolhida numa linha "Escolha de um" do processo (a chapa)
+export type LineChoice = { lineId: string; optionId: string }
+
 export type ItemLineInput =
   | {
       kind: 'PROCESS'
@@ -17,6 +20,7 @@ export type ItemLineInput =
       followsBase: boolean
       measure?: Measure
       fields?: { fieldId: string; value: number }[]
+      choices?: LineChoice[]
     }
   | {
       kind: 'PART'
@@ -27,6 +31,10 @@ export type ItemLineInput =
       measure?: Measure
       // O campo do valor fechado por faixa (folhas por apostila)
       extra?: number
+      // O que o vendedor escolheu nas listas do processo do complemento
+      choices?: LineChoice[]
+      // A linha que esta substitui (edição da quantidade): mantém a escolha
+      replaces?: string
     }
   | {
       kind: 'LOOSE'
@@ -53,6 +61,13 @@ export type LinePreview = {
     tierFrom: number | null
     minimum: number | null
   } | null
+  // As listas "Escolha de um" do processo, com a opção que valeu na conta
+  choices?: {
+    lineId: string
+    name: string
+    selectedId: string
+    options: { id: string; name: string }[]
+  }[]
 }
 
 export type LineItemTotals = { id: string; linesTotal?: number; total?: number }

@@ -42,12 +42,14 @@ function ConversionTable({
         <Table>
           <TableHeader>
             <TableRow>
+              {/* Seis colunas em meio cartão: as do meio com menos respiro,
+                  para a última não sair cortada (30/12/2026) */}
               <TableHead>{nameLabel}</TableHead>
-              <TableHead className="text-right">Orçamentos</TableHead>
-              <TableHead className="text-right">Aprovados</TableHead>
-              <TableHead className="text-right">Taxa</TableHead>
-              <TableHead className="text-right">Valor aprovado</TableHead>
-              <TableHead className="text-right">Dias até fechar</TableHead>
+              <TableHead className="px-2 text-right">Orçamentos</TableHead>
+              <TableHead className="px-2 text-right">Aprovados</TableHead>
+              <TableHead className="px-2 text-right">Taxa</TableHead>
+              <TableHead className="px-2 text-right">Valor aprovado</TableHead>
+              <TableHead className="pl-2 text-right">Dias até fechar</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -57,15 +59,19 @@ function ConversionTable({
               rows.map((row) => (
                 <TableRow key={row.id ?? 'none'}>
                   <TableCell className="font-medium">{row.name}</TableCell>
-                  <TableCell className="text-right">{row.quotations}</TableCell>
-                  <TableCell className="text-right">{row.approved}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="px-2 text-right">
+                    {row.quotations}
+                  </TableCell>
+                  <TableCell className="px-2 text-right">
+                    {row.approved}
+                  </TableCell>
+                  <TableCell className="px-2 text-right">
                     {row.rate.toLocaleString('pt-BR')}%
                   </TableCell>
-                  <TableCell className="text-right text-success-700">
+                  <TableCell className="whitespace-nowrap px-2 text-right text-success-700">
                     {formatCurrencyToBrl(row.value)}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="pl-2 text-right">
                     {row.averageDays === null
                       ? '-'
                       : row.averageDays.toLocaleString('pt-BR')}
@@ -111,7 +117,9 @@ export function ConversionTables({ searchParams }: SearchParamsType) {
   })
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    // Lado a lado só na janela larga: com o menu aberto, meio cartão não
+    // comporta as seis colunas e a última saía cortada (30/12/2026)
+    <div className="grid grid-cols-1 2xl:grid-cols-2 gap-4">
       <ConversionTable
         title="Conversão por origem de contato"
         nameLabel="Origem"

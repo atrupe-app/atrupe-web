@@ -13,7 +13,7 @@
 // impressora gráfica pergunta também o processo (gráfica rápida ou offset),
 // que não existia no desenho original.
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { IconPlus } from '@tabler/icons-react'
@@ -227,6 +227,9 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
     setAcquisitionValue('')
   }
 
+  // Trava na hora do clique: dois cliques seguidos gravavam duas vezes, como
+  // no lançamento de custo (30/12/2026)
+  const savingRef = useRef(false)
   const { mutate, isPending } = useMutation({
     mutationFn: async () =>
       createAsset({
@@ -255,7 +258,15 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
       if (response.data) onCreated?.(response.data, picked)
     },
     onError: () => toast.error('Erro ao cadastrar o patrimônio'),
+    onSettled: () => {
+      savingRef.current = false
+    },
   })
+  const save = () => {
+    if (savingRef.current) return
+    savingRef.current = true
+    mutate()
+  }
 
   const ready =
     !!current && !!name.trim() && !!sectorId && toNumber(acquisitionValue) > 0
@@ -407,11 +418,7 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
               Cancelar
             </Button>
           </DialogClose>
-          <Button
-            isLoading={isPending}
-            disabled={!ready}
-            onClick={() => mutate()}
-          >
+          <Button isLoading={isPending} disabled={!ready} onClick={save}>
             Salvar
           </Button>
         </DialogFooter>
