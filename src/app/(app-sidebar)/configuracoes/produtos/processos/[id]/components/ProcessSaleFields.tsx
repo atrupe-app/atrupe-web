@@ -40,6 +40,7 @@ import type { ProcessComplement } from '@/actions/processes'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { usePermissions } from '@/hooks/usePermissions'
 import { FEATURES } from '@/consts/features'
+import { PriceSummary } from '@/app/(app-sidebar)/precificacao/components/PriceSummary'
 
 // Third-party
 import { formatCurrencyToBrl } from '@/lib/utils'
@@ -194,6 +195,23 @@ export function ProcessSaleFields({
     onPriceMode(next)
   }
   const byComposition = !!complement?.approved
+  // O resumo de precificação (Maicol, 01/01/2027), a partir do PRO: do que o
+  // preço do processo é feito, com o custo da composição. Preço variável ou
+  // fixo é da base (máquina, material e mão de obra), não do processo
+  const unitCost = perUnit ? Math.round(cost / perUnit) : 0
+  const showSummary =
+    hasFeature(FEATURES.COSTS.PRICING_CENTER) &&
+    canSeeValues &&
+    !isLoading &&
+    composed &&
+    unitMeasure &&
+    unitCost > 0
+  // Pela composição, o preço é a soma da venda dos recursos; tabelado, o
+  // do cadastro
+  const summaryPrice =
+    byComposition && perUnit
+      ? Math.round(suggested / perUnit)
+      : (sale?.unitPrice ?? null)
   const showFormat =
     hasPapers && !!sale && (sale.inPrintProduct || sale.hasFormatPrices)
 
@@ -292,6 +310,7 @@ export function ProcessSaleFields({
           Monte a composição acima e depois informe o preço.
         </p>
       ) : null}
+      {showSummary && <PriceSummary cost={unitCost} price={summaryPrice} />}
       {sale && canEdit && canSeeValues && (
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm text-gray-500">Tabelas</span>

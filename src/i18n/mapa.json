@@ -20456,8 +20456,8 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/index.tsx:508 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:564 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:662 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:153 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:184 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:154 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:217 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:76 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/components/Payroll.tsx:192 (jsx)",
    "src/components/common/entity-financial/EntityFinancialSummary.tsx:59 (jsx)"
@@ -20852,7 +20852,7 @@
   "usos": [
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:57 (propriedade:text)",
    "src/app/(app-sidebar)/estoque/compras/components/shared.tsx:64 (propriedade:text)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:304 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:308 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:206 (propriedade:label)",
    "src/consts/financial.ts:9 (propriedade:text)",
    "src/consts/productionManager.ts:94 (propriedade:text)",
@@ -21034,8 +21034,8 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:331 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:460 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:525 (jsx)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:466 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:529 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/[orderId]/components/InvoiceTransport.tsx:169 (jsx)"
   ]
  },
@@ -21285,7 +21285,7 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:194 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:179 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:163 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:164 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:75 (jsx)",
    "src/app/(app-sidebar)/relatorios/dfc/config.ts:4 (propriedade:label)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/Financial.tsx:123 (jsx)",
@@ -22413,8 +22413,8 @@
    "src/app/(app-sidebar)/configuracoes/empresa-e-sistema/colaboradores-e-usuarios/components/TableData.tsx:272 (atributo:tooltip)",
    "src/app/(app-sidebar)/estoque/lotes/components/Lots.tsx:839 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/History.tsx:54 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:422 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:487 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:428 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:491 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:157 (atributo:tooltip)",
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1701 (jsx)",
    "src/app/(app-sidebar)/producao/setores/components/SectorWork.tsx:629 (jsx)",
@@ -22967,7 +22967,7 @@
   "usos": [
    "src/app/(app-sidebar)/admin/avaliacao/contas-trial/components/Main.tsx:104 (atributo:title)",
    "src/app/(app-sidebar)/admin/clientes/gerenciar-contas/components/Main.tsx:146 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:586 (atributo:title)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:590 (atributo:title)",
    "src/app/(app-sidebar)/nota-fiscal/emitir/components/InvoiceResultsTable.tsx:968 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationItems/QuotationItemsModal.tsx:580 (jsx)"
   ]
@@ -23236,8 +23236,8 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/cadastros/clientes/components/NewClient/tabs/ResponsibilitiesTab.tsx:100 (atributo:label)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:408 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:473 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:414 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:477 (atributo:tooltip)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:972 (atributo:tooltip)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Delivery/index.tsx:445 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationItems.tsx:728 (atributo:tooltip)",
@@ -23502,7 +23502,7 @@
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:143 (atributo:aria-label)",
    "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:144 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:147 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:148 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:145 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:286 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/config.ts:21 (propriedade:label)",
@@ -24150,7 +24150,7 @@
   "usos": [
    "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:139 (atributo:aria-label)",
    "src/app/(app-sidebar)/dashboard/components/Dashboard.tsx:140 (atributo:title)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:141 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:142 (jsx)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:145 (jsx)",
    "src/app/(app-sidebar)/financeiro/frente-de-caixa/components/PDV.tsx:271 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialChart.tsx:286 (jsx)",
@@ -51189,9 +51189,9 @@
   "pt": "Editar parcelas",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/EditInstallments/index.tsx:217 (jsx)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:386 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:392 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/despesas-fixas/components/FixedExpenses.tsx:475 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:455 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:459 (atributo:tooltip)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:876 (atributo:tooltip)"
   ]
  },
@@ -51287,8 +51287,8 @@
  "financeiro.components.hasANote": {
   "pt": "Possui observação",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:407 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:472 (atributo:tooltip)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:413 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:476 (atributo:tooltip)"
   ]
  },
  "financeiro.components.ifInDoubtPickThe": {
@@ -51317,8 +51317,8 @@
    "valor"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:444 (frase)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:509 (frase)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:450 (frase)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:513 (frase)"
   ]
  },
  "financeiro.components.installmentsSaved": {
@@ -51426,7 +51426,7 @@
    "typePt"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:518 (atributo:title)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:524 (atributo:title)"
   ]
  },
  "financeiro.components.notesSaved": {
@@ -51626,8 +51626,8 @@
  "financeiro.components.selected": {
   "pt": "selecionada(s)",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:447 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:512 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:453 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:516 (jsx)"
   ]
  },
  "financeiro.components.showDigitalSignature": {
@@ -51717,8 +51717,8 @@
    "installmentsQuantity"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:271 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:327 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:277 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:331 (jsx)"
   ]
  },
  "financeiro.components.texto6": {
@@ -51727,8 +51727,8 @@
    "clientName"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:449 (jsx)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:514 (jsx)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:455 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:518 (jsx)"
   ]
  },
  "financeiro.components.theAdvanceBecomesOnThe": {
@@ -51842,8 +51842,8 @@
   "pt": "Movimentação cancelada",
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/CancelTransaction/Alert.tsx:102 (aviso)",
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:363 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:430 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:369 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:434 (atributo:tooltip)",
    "src/consts/receivables.ts:58 (propriedade:tooltip)"
   ]
  },
@@ -51856,8 +51856,8 @@
  "financeiro.components.transactionDetails": {
   "pt": "Detalhes da movimentação",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:364 (atributo:tooltip)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:431 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:370 (atributo:tooltip)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:435 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollMovement.tsx:144 (atributo:tooltip)"
   ]
  },
@@ -51946,7 +51946,7 @@
    "typePt"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:519 (atributo:description)"
+   "src/app/(app-sidebar)/financeiro/_components/transactions/TransactionsTable/TransactionsData.tsx:525 (atributo:description)"
   ]
  },
  "financeiro.conciliacao.amountDateAndAccountAlready": {
@@ -53896,7 +53896,7 @@
  "financeiro.fluxoFinanceiro.dueInThePeriodAnd": {
   "pt": "vence no período e está em aberto",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:136 (jsx)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:137 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.entriesWithoutACategory": {
@@ -53904,6 +53904,12 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TopActions.tsx:88 (atributo:tooltip)",
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:105 (jsx)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.exampleAnInvoiceDueIn": {
+  "pt": "Exemplo: a conta que vence em dezembro e foi paga em novembro aparece no Recebido de dezembro.",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:187 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.expectedExpense": {
@@ -53924,6 +53930,18 @@
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/ImportFinancial/ImportFinancialModal.tsx:333 (jsx)"
   ]
  },
+ "financeiro.fluxoFinanceiro.itAddsUpTheMoney": {
+  "pt": "Soma o dinheiro que entrou e saiu no período, pela data do pagamento, mesmo de contas que vencem em outro mês.",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:172 (jsx)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.itAddsUpWhatHas": {
+  "pt": "Soma o que já foi recebido e pago das contas que vencem no período, mesmo quando o pagamento aconteceu em outro mês.",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:183 (jsx)"
+  ]
+ },
  "financeiro.fluxoFinanceiro.month": {
   "pt": "Mês passado",
   "usos": [
@@ -53934,7 +53952,7 @@
  "financeiro.fluxoFinanceiro.movedInThePeriod": {
   "pt": "movimentado no período",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:166 (jsx)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:199 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.newestFirst": {
@@ -53958,7 +53976,7 @@
  "financeiro.fluxoFinanceiro.noPaymentInThePeriod": {
   "pt": "sem pagamento no período",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:135 (jsx)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:136 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.noSuggestionClassifyItIn": {
@@ -53970,7 +53988,7 @@
  "financeiro.fluxoFinanceiro.notRealized": {
   "pt": "Não realizado",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:132 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:133 (jsx)",
    "src/consts/receivables.ts:29 (propriedade:text)",
    "src/consts/receivables.ts:50 (propriedade:text)"
   ]
@@ -53978,7 +53996,7 @@
  "financeiro.fluxoFinanceiro.ofInvoicesDueInThe": {
   "pt": "de títulos que vencem no período",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:167 (jsx)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:200 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.oldestFirst": {
@@ -53998,7 +54016,7 @@
   "pt": "Pago",
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:203 (propriedade:label)",
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:178 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:211 (jsx)",
    "src/components/common/PrintQuotation/GeneratePdf.tsx:1879 (jsx)",
    "src/consts/financial.ts:12 (propriedade:text)"
   ]
@@ -54006,7 +54024,7 @@
  "financeiro.fluxoFinanceiro.paidOutOfWhatFalls": {
   "pt": "Pago do que vence no período",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:85 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:86 (propriedade:label)"
   ]
  },
  "financeiro.fluxoFinanceiro.paymentHolds": {
@@ -54040,14 +54058,14 @@
    "vitrine"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:172 (jsx)",
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:205 (jsx)",
    "src/app/sandbox/locacao/components/RentalComposition.tsx:344 (jsx)"
   ]
  },
  "financeiro.fluxoFinanceiro.receivedOutOfWhatFalls": {
   "pt": "Recebido do que vence no período",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:78 (propriedade:label)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:79 (propriedade:label)"
   ]
  },
  "financeiro.fluxoFinanceiro.recordSCreated": {
@@ -54125,7 +54143,7 @@
    "percent"
   ],
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:209 (atributo:aria-label)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:242 (atributo:aria-label)"
   ]
  },
  "financeiro.fluxoFinanceiro.theSuggestedCategoryComesFrom": {
@@ -54134,10 +54152,28 @@
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/UncategorizedDialog.tsx:107 (jsx)"
   ]
  },
+ "financeiro.fluxoFinanceiro.toSeeHowMuchHas": {
+  "pt": "Para ver quanto já foi recebido e pago das contas que vencem no período, use Mais filtros › Ver por › Data de vencimento.",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:176 (jsx)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.toSeeTheMoneyThat": {
+  "pt": "Para ver o dinheiro que entrou e saiu no período, use Mais filtros › Ver por › Data de pagamento.",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:191 (jsx)"
+  ]
+ },
  "financeiro.fluxoFinanceiro.viewBy": {
   "pt": "Ver por",
   "usos": [
    "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowFilter.tsx:214 (atributo:label)"
+  ]
+ },
+ "financeiro.fluxoFinanceiro.whatCountsAsCompleted": {
+  "pt": "O que entra em Realizado",
+  "usos": [
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/TransactionsTotals.tsx:168 (atributo:title)"
   ]
  },
  "financeiro.fluxoFinanceiro.whenAnIncomeOrExpense": {
@@ -54149,7 +54185,7 @@
  "financeiro.fluxoFinanceiro.yourSearchReturnedNoResults": {
   "pt": "Sua busca não encontrou nenhum resultado.",
   "usos": [
-   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:587 (atributo:description)"
+   "src/app/(app-sidebar)/financeiro/fluxo-financeiro/components/FinancialFlowTable/FinancialFlowData.tsx:591 (atributo:description)"
   ]
  },
  "financeiro.folhaDePagamento.aPayrollHasAlreadyBeen": {

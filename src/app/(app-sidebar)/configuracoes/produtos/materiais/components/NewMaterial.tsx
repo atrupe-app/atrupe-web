@@ -40,9 +40,8 @@ import {
   MaterialPriceFields,
   marginText,
   materialPriceOf,
-  type MaterialPriceForm,
 } from './MaterialPriceFields'
-import { formatCents } from '@/components/common/BrlInput'
+import type { PriceForm } from '@/app/(app-sidebar)/precificacao/price'
 import { getPricingParameters } from '@/actions/pricing'
 import { usePermissions } from '@/hooks/usePermissions'
 import { InactivateMaterialDialog } from './InactivateMaterialDialog'
@@ -57,6 +56,7 @@ import {
 
 // Hooks / Store / Consts
 import { assetUnitOptions } from '@/consts/assets'
+import { materialUnitSymbol } from '@/consts/materials'
 import { sheetFormatObj, sheetFormatOptions } from '@/consts/papers'
 import { cn } from '@/lib/utils'
 import { useSector } from '@/hooks/queries/useSector'
@@ -325,16 +325,16 @@ export function NewMaterialModal({
   const parameters = parametersData?.data
   // Nulo enquanto ninguém mexe: vale o gravado ou, no material novo, a
   // margem desejada da empresa
-  const [touchedPrice, setPriceForm] = useState<MaterialPriceForm | null>(null)
+  const [touchedPrice, setPriceForm] = useState<PriceForm | null>(null)
   const priceTouched = touchedPrice !== null
-  const priceForm: MaterialPriceForm = touchedPrice ?? {
+  const priceForm: PriceForm = touchedPrice ?? {
     rule: material?.price ? material.priceRule : 'VARIABLE',
     margin: material
       ? material.price
         ? marginText(material.desiredMargin)
         : ''
       : marginText(parameters?.desiredMargin || null),
-    price: material?.price ? formatCents(material.price) : '',
+    price: material?.price ? (material.price / 100).toFixed(2) : '',
   }
   const priceResult = materialPriceOf(priceForm, centsOrNull(cost), parameters)
   const priceToSave =
@@ -450,7 +450,11 @@ export function NewMaterialModal({
           Novo material
         </Button>
       )}
-      <DialogContent className="sm:max-w-[640px]">
+      {/* Com o quadro de precificação ao lado do resumo, a janela tem a
+          largura da "Editar precificação" */}
+      <DialogContent
+        className={showPrice ? 'sm:max-w-[960px]' : 'sm:max-w-[640px]'}
+      >
         <DialogHeader>
           <div className="flex items-center gap-4">
             <DialogTitle>
@@ -525,6 +529,7 @@ export function NewMaterialModal({
               onChange={setPriceForm}
               cost={centsOrNull(cost)}
               parameters={parameters}
+              unit={materialUnitSymbol(unit)}
             />
           )}
 

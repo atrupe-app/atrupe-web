@@ -59,8 +59,10 @@ export function Installments() {
 
     const currentAmount = Number(value) || 0
 
-    const totalAvailable =
-      totalValue - (hasDownPayment === 'true' ? downPaymentAmount : 0)
+    // Em centavos inteiros: a última parcela é o que sobra do total
+    const totalAvailable = Math.round(
+      totalValue - (hasDownPayment === 'true' ? downPaymentAmount : 0),
+    )
 
     // Soma de todas as parcelas exceto a última, aplicando o novo valor na parcela editada
     const sumExceptLast = installments.reduce((sum, inst, idx) => {

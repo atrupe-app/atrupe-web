@@ -69,6 +69,12 @@ const styles = StyleSheet.create({
   colQuantity: { width: '18%', textAlign: 'right', paddingRight: 8 },
   colUnit: { width: '16%' },
   colValue: { width: '20%', textAlign: 'right' },
+  // Com o custo (01/01/2027), seis colunas: produto, quantidade, unidade,
+  // valor, custo e resultado
+  colProductNarrow: { width: '30%', paddingRight: 4 },
+  colQuantityNarrow: { width: '13%', textAlign: 'right', paddingRight: 8 },
+  colUnitNarrow: { width: '12%' },
+  colFigure: { width: '15%', textAlign: 'right' },
   // Table Row
   tableRow: {
     flexDirection: 'row',
@@ -116,26 +122,56 @@ interface Props {
 }
 
 export function ProductsReportPdf({ data, exportSignature }: Props) {
+  // A API manda o custo só com a base de custos e a permissão do resultado
+  const withCost = data.totalCost !== undefined
+  const col = withCost
+    ? {
+        product: styles.colProductNarrow,
+        quantity: styles.colQuantityNarrow,
+        unit: styles.colUnitNarrow,
+        value: styles.colFigure,
+      }
+    : {
+        product: styles.colProduct,
+        quantity: styles.colQuantity,
+        unit: styles.colUnit,
+        value: styles.colValue,
+      }
+
   const renderProduct = (product: ProductSold) => (
     <View
       key={`${product.productId ?? product.name}-${product.unit}`}
       style={styles.tableRow}
       wrap={false}
     >
-      <View style={styles.colProduct}>
+      <View style={col.product}>
         <Text style={styles.cellText}>{product.name}</Text>
       </View>
-      <View style={styles.colQuantity}>
+      <View style={col.quantity}>
         <Text style={styles.cellText}>{formatQuantity(product.quantity)}</Text>
       </View>
-      <View style={styles.colUnit}>
+      <View style={col.unit}>
         <Text style={styles.cellMuted}>{formatUnit(product.unit)}</Text>
       </View>
-      <View style={styles.colValue}>
+      <View style={col.value}>
         <Text style={styles.cellText}>
           {formatCurrencyToBrl(product.value)}
         </Text>
       </View>
+      {withCost && (
+        <>
+          <View style={styles.colFigure}>
+            <Text style={styles.cellText}>
+              {formatCurrencyToBrl(product.cost ?? 0)}
+            </Text>
+          </View>
+          <View style={styles.colFigure}>
+            <Text style={styles.cellText}>
+              {formatCurrencyToBrl(product.result ?? 0)}
+            </Text>
+          </View>
+        </>
+      )}
     </View>
   )
 
@@ -162,18 +198,28 @@ export function ProductsReportPdf({ data, exportSignature }: Props) {
 
           {/* Table Header */}
           <View style={styles.tableHeader} fixed>
-            <View style={styles.colProduct}>
+            <View style={col.product}>
               <Text style={styles.tableHeaderCell}>Produto</Text>
             </View>
-            <View style={styles.colQuantity}>
+            <View style={col.quantity}>
               <Text style={styles.tableHeaderCell}>Qtd. vendida</Text>
             </View>
-            <View style={styles.colUnit}>
+            <View style={col.unit}>
               <Text style={styles.tableHeaderCell}>Un. comercial</Text>
             </View>
-            <View style={styles.colValue}>
+            <View style={col.value}>
               <Text style={styles.tableHeaderCell}>Valor total</Text>
             </View>
+            {withCost && (
+              <>
+                <View style={styles.colFigure}>
+                  <Text style={styles.tableHeaderCell}>Custo</Text>
+                </View>
+                <View style={styles.colFigure}>
+                  <Text style={styles.tableHeaderCell}>Resultado</Text>
+                </View>
+              </>
+            )}
           </View>
 
           {/* Products */}
@@ -181,18 +227,32 @@ export function ProductsReportPdf({ data, exportSignature }: Props) {
 
           {/* Total */}
           <View style={styles.totalRow} wrap={false}>
-            <View style={styles.colProduct}>
+            <View style={col.product}>
               <Text style={styles.totalText}>
                 Total dos produtos no período
               </Text>
             </View>
-            <View style={styles.colQuantity} />
-            <View style={styles.colUnit} />
-            <View style={styles.colValue}>
+            <View style={col.quantity} />
+            <View style={col.unit} />
+            <View style={col.value}>
               <Text style={styles.totalText}>
                 {formatCurrencyToBrl(data.totalValue)}
               </Text>
             </View>
+            {withCost && (
+              <>
+                <View style={styles.colFigure}>
+                  <Text style={styles.totalText}>
+                    {formatCurrencyToBrl(data.totalCost ?? 0)}
+                  </Text>
+                </View>
+                <View style={styles.colFigure}>
+                  <Text style={styles.totalText}>
+                    {formatCurrencyToBrl(data.totalResult ?? 0)}
+                  </Text>
+                </View>
+              </>
+            )}
           </View>
         </View>
         <PdfFooter signature={exportSignature} />
