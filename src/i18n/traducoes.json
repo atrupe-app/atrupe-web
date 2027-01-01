@@ -29570,5 +29570,13 @@
   "f138e8a34e": {
     "es": "No hay ninguna configuración productiva registrada. Sin ella, el bien usa el volumen mensual previsto de la sección Precios, en {unit}/mes.",
     "en": "No production setup registered. Without one, the asset uses the expected monthly volume from the Pricing section, in {unit}/month."
+  },
+  "c821c5499c": {
+    "es": "Markup - Parámetros de referencia",
+    "en": "Markup - Reference parameters"
+  },
+  "fc47a3ec6a": {
+    "es": "Editar markup",
+    "en": "Edit markup"
   }
 }
