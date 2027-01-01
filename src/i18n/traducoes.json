@@ -14827,6 +14827,74 @@
     "es": "Formato de correo electrónico inválido",
     "en": "Invalid email format"
   },
+  "d206b675ef": {
+    "es": "Compensar solo en la fecha en {methodName}",
+    "en": "Clear on its own on the date for {methodName}"
+  },
+  "5307f0ad12": {
+    "es": "Compensar solo en la fecha",
+    "en": "Clear on its own on the date"
+  },
+  "0cc2978438": {
+    "es": "En la fecha de cada cuota, la Provisionada pasa a Pagada sola, y el valor entra en esta cuenta.",
+    "en": "On each installment’s date, a Provisioned one becomes Paid on its own, and the amount goes into this account."
+  },
+  "20dd8a1a68": {
+    "es": "La tasa registrada en la forma de pago sale como gasto, a nombre del proveedor que se queda con ella.",
+    "en": "The fee registered for the payment method is recorded as an expense, under the supplier that keeps it."
+  },
+  "fc51a196ad": {
+    "es": "Vale desde el día en que se activa la opción en adelante. Las cuotas con fecha anterior siguen esperando el botón Compensar o la conciliación.",
+    "en": "It applies from the day the option is turned on. Installments with an earlier date still wait for the Clear button or reconciliation."
+  },
+  "7c4550f4dc": {
+    "es": "Desactivada, nada cambia solo: usted confirma cada cobro con el botón Compensar o con la conciliación.",
+    "en": "When off, nothing changes on its own: you confirm each receipt with the Clear button or through reconciliation."
+  },
+  "990255bcfe": {
+    "es": "· compensa en la fecha",
+    "en": "· clears on the date"
+  },
+  "bca79d4b04": {
+    "es": "Para dar de baja todas las cuotas de una vez, el valor recibido debe ser el total de ellas. Con diferencia por registrar, dé de baja una cuota a la vez.",
+    "en": "To settle all installments at once, the amount received must be their total. With a difference to post, settle one installment at a time."
+  },
+  "2d9677e68e": {
+    "es": "Dar de baja las {valor} cuotas abiertas de una vez ({openTotal})",
+    "en": "Settle the {valor} open installments at once ({openTotal})"
+  },
+  "51257741ee": {
+    "es": "Dar de baja todas las cuotas",
+    "en": "Settle all installments"
+  },
+  "7129aa5d89": {
+    "es": "Úselo cuando el cliente pasó la tarjeta una sola vez, por el valor de todas las cuotas.",
+    "en": "Use it when the customer’s card was charged only once, for the amount of all installments."
+  },
+  "9759728225": {
+    "es": "En la cuenta que provisiona, las cuotas quedan Provisionadas, y cada una pasa a Pagada cuando se compensa. En la cuenta que compensa al dar de baja, todas quedan Pagadas ahora.",
+    "en": "In an account that provisions, the installments become Provisioned, and each one becomes Paid when it is cleared. In an account that clears on settlement, all of them become Paid now."
+  },
+  "f8e0fcc827": {
+    "es": "Ninguna queda abierta para vencer. Las Observaciones de la cuenta por cobrar guardan lo que se hizo.",
+    "en": "None is left open to become overdue. The receivable’s Notes keep a record of what was done."
+  },
+  "e3dc89a8b6": {
+    "es": "¿El cliente pasó la tarjeta una sola vez? Marque para no dejar ninguna cuota abierta.",
+    "en": "Was the customer’s card charged only once? Check this so no installment is left open."
+  },
+  "f546881755": {
+    "es": "El valor recibido debe ser el total de las cuotas",
+    "en": "The amount received must be the total of the installments"
+  },
+  "9435adba07": {
+    "es": "Para dar de baja todas de una vez, no puede haber diferencia por registrar. Con intereses, descuento u otra diferencia, dé de baja una cuota a la vez.",
+    "en": "To settle all at once, there can be no difference to post. With interest, a discount or another difference, settle one installment at a time."
+  },
+  "839cc54b84": {
+    "es": "El valor pasa a ser el de las cuotas {openNumbers}. El recibo sigue siendo el de cada cuota.",
+    "en": "The amount becomes that of installments {openNumbers}. The receipt is still the one for each installment."
+  },
   "edb27bc2fd": {
     "es": "Déjelo activado solo en los productos de precio variable. Para vender algo que no está registrado, use el Producto base del sector.",
     "en": "Keep it on only for variable-price products. To sell something not registered, use the sector Base product."
