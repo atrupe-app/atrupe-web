@@ -20,3 +20,29 @@ export function suggestedCardFee(
     rows[Math.min(Math.max(parts, 1), rows.length) - 1].operatorFeeRate || 0
   return Math.round((received * rate) / 100)
 }
+
+/**
+ * A taxa de várias parcelas recebidas de uma vez (01/01/2027): a soma da taxa
+ * de cada uma, a mesma conta de baixar uma por vez.
+ */
+export const suggestedCardFeeOfAll = (
+  condition: PaymentConditionsType | undefined,
+  values: number[],
+  parts = 1,
+): number =>
+  values.reduce(
+    (sum, value) => sum + suggestedCardFee(condition, value, parts),
+    0,
+  )
+
+/**
+ * A forma é cartão, de crédito ou de débito? Vale o tipo da forma (CRD, DEB),
+ * que toda forma tem. O servidor que ainda não manda o tipo também não sabe
+ * baixar várias parcelas de uma vez: sem o tipo, a resposta é não.
+ */
+export function isCardCondition(
+  condition: PaymentConditionsType | undefined,
+): boolean {
+  const code = condition?.paymentMethod?.code
+  return code === 'CRD' || code === 'DEB'
+}

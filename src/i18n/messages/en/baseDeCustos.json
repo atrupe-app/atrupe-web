@@ -10,7 +10,6 @@
     "accountsComeFromTheChart": "Accounts come from the chart of accounts, except overhead, which has its own tab.",
     "plannedInThePeriod": "Planned in the period",
     "actualInThePeriod": "Actual in the period",
-    "collapse": "Collapse {name}",
     "showDetailsFor": "Show details for {name}",
     "noForecast": "no forecast",
     "noComparison": "no comparison",
