@@ -56,7 +56,7 @@ export function PricingSummaryView() {
       <div className="space-y-5">
         <Card>
           <CardHeader>
-            <CardTitle>Parâmetros de referência</CardTitle>
+            <CardTitle>Markup - Parâmetros de referência</CardTitle>
             <Skeleton className="h-4 w-2/3" />
           </CardHeader>
           <CardContent className="space-y-6 px-6 pb-6">
@@ -199,8 +199,8 @@ export function PricingSummaryView() {
         <CardHeader className="gap-4 space-y-0 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-1.5">
             <div className="flex items-center gap-1.5">
-              <CardTitle>Parâmetros de referência</CardTitle>
-              <InfoHint title="Parâmetros de referência">
+              <CardTitle>Markup - Parâmetros de referência</CardTitle>
+              <InfoHint title="Markup - Parâmetros de referência">
                 <p>
                   Usados para calcular o preço sugerido. O preço praticado pode
                   ser ajustado conforme o mercado.{' '}
@@ -219,7 +219,7 @@ export function PricingSummaryView() {
               LeftIcon={IconPencil}
               onClick={() => setEditing(true)}
             >
-              Editar parâmetros
+              Editar markup
             </Button>
           </PermissionGate>
         </CardHeader>

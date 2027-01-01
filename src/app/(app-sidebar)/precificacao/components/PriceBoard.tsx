@@ -47,6 +47,18 @@ const typedReais = (text: string) => {
 const percentText = (value: number | null) =>
   value === null ? '-' : `${value.toFixed(1).replace('.', ',')}%`
 
+// O desenho dos quadros de resumo, o mesmo aqui e no patrimônio (Maicol,
+// 01/01/2027: "muito branca, pouco contraste nas linhas"). Só o que o sistema
+// já usa: a faixa cinza do cabeçalho das janelas no título e a linha das
+// tabelas entre os valores
+export const SUMMARY_CARD =
+  'overflow-hidden rounded-lg border border-gray-300 bg-white'
+export const SUMMARY_TITLE =
+  'border-b border-gray-300 bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-900'
+export const SUMMARY_ROW =
+  'flex items-center justify-between gap-3 px-4 py-2.5 text-sm'
+export const SUMMARY_LINE = 'border-b border-gray-200'
+
 interface Props {
   form: PriceForm
   onChange: (form: PriceForm) => void
@@ -58,14 +70,18 @@ interface Props {
   unit: string
   // A unidade já é um campo da tela em volta
   hideUnit?: boolean
-  volume: string
-  onVolumeChange: (volume: string) => void
+  // O volume do mês e a "Estimativa do mês": só no patrimônio, onde o volume
+  // já vem da carga de produção. Na janela e no material começava sempre
+  // vazio e não dizia nada (Maicol, 01/01/2027)
+  withEstimate?: boolean
+  volume?: string
+  onVolumeChange?: (volume: string) => void
   // Quem grava exige o custo (a rota da Precificação)
   needsCost?: boolean
   // O que dizer quando ainda não há custo, no lugar das frases do quadro
   noCostText?: string
-  // Onde desenhar a "Estimativa do mês", quando a tela em volta a quer
-  // noutro lugar
+  // Onde desenhar a composição do preço e a "Estimativa do mês", quando a
+  // tela em volta as quer noutro lugar (o alto da seção do patrimônio)
   estimateSlot?: HTMLElement | null
   // Só o resumo e a composição do preço, sem os campos (01/01/2027): no
   // produto e no processo, que não têm preço variável ou fixo próprio
@@ -80,7 +96,8 @@ export function PriceBoard({
   sector,
   unit,
   hideUnit,
-  volume,
+  withEstimate,
+  volume = '',
   onVolumeChange,
   needsCost,
   noCostText,
@@ -190,24 +207,22 @@ export function PriceBoard({
   // Custo e venda do mês pela média de venda (PT-12). Dentro de outra tela,
   // o quadro pode ser desenhado fora do corpo (no alto da seção do patrimônio)
   const estimateCard = (
-    <div className="overflow-hidden rounded-lg border border-gray-200">
-      <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
-        Estimativa do mês
-      </p>
-      <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 text-sm">
+    <div className={cn(SUMMARY_CARD, 'flex flex-1 flex-col')}>
+      <p className={SUMMARY_TITLE}>Estimativa do mês</p>
+      <div className={cn(SUMMARY_ROW, SUMMARY_LINE, 'flex-1')}>
         <span className="text-gray-900">Custo</span>
         <span className="font-medium text-warning-600">
           {monthlyCost === null ? '-' : formatCurrencyToBrl(monthlyCost)}
         </span>
       </div>
-      <div className="flex items-center justify-between px-4 py-2.5 text-sm">
+      <div className={cn(SUMMARY_ROW, 'flex-1')}>
         <span className="text-gray-900">Venda</span>
         <span className="font-medium text-blue-600">
           {monthlySale === null ? '-' : formatCurrencyToBrl(monthlySale)}
         </span>
       </div>
       {!monthly && (
-        <p className="border-t border-gray-100 px-4 py-2 text-xs text-gray">
+        <p className="border-t border-gray-200 px-4 py-2 text-xs text-gray">
           Informe a média de venda do mês para ver a estimativa.
         </p>
       )}
@@ -234,14 +249,12 @@ export function PriceBoard({
       part.percent !== null && part.percent > 0,
   )
   const priceBar = (
-    <div className="overflow-hidden rounded-lg border border-gray-200">
-      <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
-        Composição do preço
-      </p>
+    <div className={cn(SUMMARY_CARD, 'flex flex-1 flex-col')}>
+      <p className={SUMMARY_TITLE}>Composição do preço</p>
       {effectivePrice && barParts.length ? (
-        <CompositionBar parts={barParts} className="px-4 py-4" />
+        <CompositionBar parts={barParts} className="my-auto px-4 py-4" />
       ) : (
-        <p className="px-4 py-3 text-sm text-gray">
+        <p className="my-auto px-4 py-4 text-center text-sm text-gray">
           Aparece quando há custo e preço.
         </p>
       )}
@@ -251,16 +264,15 @@ export function PriceBoard({
   // O resumo decompõe o preço nos quatro parâmetros oficiais (PR-4), em %
   // do preço e em R$
   const summaryCard = (
-    <div className="overflow-hidden rounded-lg border border-gray-200">
-      <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
-        Resumo de precificação
-      </p>
+    <div className={cn(SUMMARY_CARD, 'flex flex-1 flex-col')}>
+      <p className={SUMMARY_TITLE}>Resumo de precificação</p>
       {rows.map((row, index) => (
         <div
           key={row.label}
           className={cn(
-            'flex items-center justify-between gap-3 px-4 py-2.5 text-sm',
-            index < rows.length - 1 && 'border-b border-gray-100',
+            SUMMARY_ROW,
+            'flex-1',
+            index < rows.length - 1 && SUMMARY_LINE,
           )}
         >
           <span className="text-gray-900">{row.label}</span>
@@ -291,110 +303,119 @@ export function PriceBoard({
 
   const board = (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
-      <div className="space-y-5">
+      <div className="flex flex-col gap-5">
         {/* A regra: variável calcula o preço pelo lucro, fixo calcula o
                   lucro pelo preço (PR-2) */}
-        <div className="flex items-center gap-1.5 text-xs text-gray">
-          Preço variável ou fixo
-          <InfoHint title="Preço variável ou fixo">
-            <p>
-              <strong>Variável:</strong> você informa a margem que quer e o
-              sistema sugere o preço.
-            </p>
-            <p>
-              <strong>Fixo:</strong> você informa o preço que quer cobrar.
-            </p>
-          </InfoHint>
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {options.map(({ value, label, Icon }) => {
-            const selected = rule === value
-            return (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => pickRule(value)}
-                className={cn(
-                  'flex items-center gap-3 rounded-lg border bg-white p-3 text-left transition-colors',
-                  selected
-                    ? 'border-brand bg-success-25'
-                    : 'border-gray-200 hover:border-gray-300',
-                )}
-              >
-                <FeaturedIcon
-                  tone={selected ? 'brand' : 'neutral'}
-                  size="sm"
-                  Icon={Icon}
-                />
-                <span className="flex-1 text-sm font-medium text-gray-900">
-                  {label}
-                </span>
-                {selected ? (
-                  <IconCircleCheckFilled
-                    size={ICON_SIZE.md}
-                    className="text-brand-600"
-                    aria-hidden="true"
+        <div>
+          <div className="mb-2 flex items-center gap-1.5">
+            <span className="text-sm font-medium text-gray-900">
+              Preço variável ou fixo
+            </span>
+            <InfoHint title="Preço variável ou fixo">
+              <p>
+                <strong>Variável:</strong> você informa a margem que quer e o
+                sistema sugere o preço.
+              </p>
+              <p>
+                <strong>Fixo:</strong> você informa o preço que quer cobrar.
+              </p>
+            </InfoHint>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {options.map(({ value, label, Icon }) => {
+              const selected = rule === value
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => pickRule(value)}
+                  className={cn(
+                    'flex items-center gap-3 rounded-lg border bg-white p-3 text-left transition-colors',
+                    selected
+                      ? 'border-brand-500 bg-brand-50'
+                      : 'border-gray-300 hover:bg-gray-50',
+                  )}
+                >
+                  <FeaturedIcon
+                    tone={selected ? 'brand' : 'neutral'}
+                    size="sm"
+                    Icon={Icon}
+                    // No cartão marcado o fundo já é o tom da marca
+                    className={selected ? 'bg-white' : undefined}
                   />
-                ) : (
-                  <IconCircle
-                    size={ICON_SIZE.md}
-                    className="text-gray-300"
-                    aria-hidden="true"
-                  />
-                )}
-              </button>
-            )
-          })}
+                  <span className="flex-1 text-sm font-medium text-gray-900">
+                    {label}
+                  </span>
+                  {selected ? (
+                    <IconCircleCheckFilled
+                      size={ICON_SIZE.md}
+                      className="text-brand-600"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <IconCircle
+                      size={ICON_SIZE.md}
+                      className="text-gray-300"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
-        {sector !== undefined && (
-          <div className="flex flex-col">
-            <Label htmlFor="pricing-sector" className="mb-2">
-              Setor
-            </Label>
-            <Input id="pricing-sector" value={sector} disabled />
+        {(sector !== undefined || !hideUnit || withEstimate) && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {sector !== undefined && (
+              <div className="flex flex-col">
+                <Label htmlFor="pricing-sector" className="mb-2">
+                  Setor
+                </Label>
+                <Input id="pricing-sector" value={sector} disabled />
+              </div>
+            )}
+            {!hideUnit && (
+              <div className="flex flex-col">
+                <Label htmlFor="pricing-unit" className="mb-2">
+                  Unidade comercial
+                </Label>
+                <Input id="pricing-unit" value={unit} disabled />
+              </div>
+            )}
+            {withEstimate && (
+              <div className="flex flex-col">
+                {/* Volume mensal (17/11/2026, P-21): o mesmo número do
+                      patrimônio, aqui só para simular o mês; não grava */}
+                <div className="flex items-center gap-1.5 mb-2">
+                  <Label htmlFor="pricing-volume">Volume mensal</Label>
+                  <InfoHint title="Volume mensal">
+                    <p>
+                      Informe um volume para simular o resultado do mês nesta
+                      janela. Não é gravado.
+                    </p>
+                  </InfoHint>
+                </div>
+                <Input
+                  id="pricing-volume"
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  inputMode="decimal"
+                  placeholder="para simular o mês"
+                  endAdornment={
+                    <span className="whitespace-nowrap text-sm text-gray">
+                      {unit}
+                    </span>
+                  }
+                  value={volume}
+                  onChange={(event) => onVolumeChange?.(event.target.value)}
+                />
+              </div>
+            )}
           </div>
         )}
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {!hideUnit && (
-            <div className="flex flex-col">
-              <Label htmlFor="pricing-unit" className="mb-2">
-                Unidade comercial
-              </Label>
-              <Input id="pricing-unit" value={unit} disabled />
-            </div>
-          )}
-          <div className="flex flex-col">
-            {/* Volume mensal (17/11/2026, P-21): o mesmo número do
-                      patrimônio, aqui só para simular o mês; não grava */}
-            <div className="flex items-center gap-1.5 mb-2">
-              <Label htmlFor="pricing-volume">Volume mensal</Label>
-              <InfoHint title="Volume mensal">
-                <p>
-                  Informe um volume para simular o resultado do mês nesta
-                  janela. Não é gravado.
-                </p>
-              </InfoHint>
-            </div>
-            <Input
-              id="pricing-volume"
-              type="number"
-              min={0}
-              step="0.01"
-              inputMode="decimal"
-              placeholder="para simular o mês"
-              endAdornment={
-                <span className="whitespace-nowrap text-sm text-gray">
-                  {unit}
-                </span>
-              }
-              value={volume}
-              onChange={(event) => onVolumeChange(event.target.value)}
-            />
-          </div>
-        </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col">
@@ -473,26 +494,29 @@ export function PriceBoard({
         {variableProblem && (
           <p className="text-sm text-error-700">{variableProblem}</p>
         )}
+
+        {/* A composição do preço fecha o quadro (Maicol, 01/01/2027): embaixo
+            dos campos quando eles são poucos, na largura toda na janela. No
+            patrimônio ela sobe com a estimativa */}
+        {estimateSlot === undefined && sector === undefined && priceBar}
       </div>
 
-      <div className="space-y-4">
+      <div className="flex flex-col gap-4">
         {summaryCard}
 
-        {estimateSlot ? (
+        {estimateSlot &&
           createPortal(
-            <div className="space-y-4">
-              {estimateCard}
+            <div className="flex h-full flex-col gap-4">
+              {withEstimate && estimateCard}
               {priceBar}
             </div>,
             estimateSlot,
-          )
-        ) : (
-          <div className="space-y-4">
-            {estimateCard}
-            {priceBar}
-          </div>
-        )}
+          )}
       </div>
+
+      {estimateSlot === undefined && sector !== undefined && (
+        <div className="flex lg:col-span-2">{priceBar}</div>
+      )}
     </div>
   )
   return board

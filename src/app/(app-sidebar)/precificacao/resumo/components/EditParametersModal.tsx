@@ -143,7 +143,7 @@ export function EditParametersModal({ parameters, open, onOpenChange }: Props) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[640px]">
         <DialogHeader>
-          <DialogTitle>Editar parâmetros</DialogTitle>
+          <DialogTitle>Editar markup</DialogTitle>
           <DialogDescription>
             Valem para a empresa inteira e formam o markup de referência.
           </DialogDescription>

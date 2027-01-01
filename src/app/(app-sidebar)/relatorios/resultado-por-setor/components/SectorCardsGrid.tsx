@@ -180,7 +180,13 @@ function GeneralCard({
   )
 }
 
-export function SectorCardsGrid({ searchParams }: SearchParamsType) {
+export function SectorCardsGrid({
+  searchParams,
+  side,
+}: SearchParamsType & {
+  // O que vai embaixo do "Geral", na coluna que sobra ao lado dos cartões
+  side?: React.ReactNode
+}) {
   const filters = periodFiltersOf(searchParams)
 
   const { data, isLoading } = useQuery({
@@ -235,7 +241,9 @@ export function SectorCardsGrid({ searchParams }: SearchParamsType) {
         ))}
       </div>
       <div>
-        <div className="md:sticky md:top-4">
+        {/* Sozinho, o "Geral" acompanha a rolagem. Com um quadro embaixo, os
+            dois ficam parados: juntos podem passar da altura da janela */}
+        <div className={side ? 'space-y-4' : 'md:sticky md:top-4'}>
           <GeneralCard
             total={data.generalTotal}
             cost={data.generalCost}
@@ -246,6 +254,7 @@ export function SectorCardsGrid({ searchParams }: SearchParamsType) {
               outsourced: data.generalOutsourced,
             }}
           />
+          {side}
         </div>
       </div>
     </div>
