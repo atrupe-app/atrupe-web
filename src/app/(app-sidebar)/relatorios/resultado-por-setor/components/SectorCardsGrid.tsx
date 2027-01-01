@@ -17,16 +17,107 @@ import { getSectorResults } from '@/actions/sector-report'
 
 // Utils
 import { formatCurrencyToBrl } from '@/lib/utils'
-import {
-  calculatePeriodDates,
-  formatDateToISO,
-  type PeriodType,
-} from '@/lib/filter-utils'
+import { periodFiltersOf } from '../period'
 
 // Types
-import type { SectorResult } from '../types'
+import type { SectorPortion, SectorResult } from '../types'
 import type { SearchParamsType } from '@/types/coreTypes'
 import { Separator } from '@/components/ui/separator'
+
+// Com a base de custos (PRO em diante) e a permissão do resultado da venda,
+// a API manda o custo gravado nas vendas e o que sobra (01/01/2027): o cartão
+// mostra vendas, custo e resultado. Sem isso, o cartão de sempre
+function Figures({
+  value,
+  cost,
+  result,
+  parts,
+  strong,
+}: {
+  value: number
+  cost?: number
+  result?: number
+  // A venda por natureza, como no legado: o que o setor cobrou pelo próprio
+  // trabalho separado do material e do terceirizado
+  parts?: {
+    work?: SectorPortion
+    material?: SectorPortion
+    outsourced?: SectorPortion
+  }
+  strong?: boolean
+}) {
+  const label = strong ? 'type-kpi-label' : 'text-sm text-gray'
+  const figure = strong ? 'type-kpi-value' : 'text-sm'
+  if (cost === undefined || result === undefined) {
+    return (
+      <div className="flex items-center justify-between mt-8">
+        <span className={label}>Resultado</span>
+        <span className={`${figure} text-success-700`}>
+          {formatCurrencyToBrl(value)}
+        </span>
+      </div>
+    )
+  }
+  const margin = value > 0 ? (result / value) * 100 : null
+  return (
+    <div className="mt-6 space-y-2">
+      <div className="flex items-center justify-between">
+        <span className="text-sm text-gray">Vendas</span>
+        <span className="text-sm text-gray-900">
+          {formatCurrencyToBrl(value)}
+        </span>
+      </div>
+      {/* Do que a venda é feita: só aparece no setor que vendeu. O
+          terceirizado, só quando houve */}
+      {value > 0 &&
+        parts?.work &&
+        (
+          [
+            // O serviço do setor: o que ele cobrou por máquina e mão de obra
+            ['Serviço', parts.work.value],
+            ['Material', parts.material?.value ?? 0],
+            ['Terceirizado', parts.outsourced?.value ?? 0],
+          ] as const
+        )
+          .filter(([name, part]) => name !== 'Terceirizado' || part > 0)
+          .map(([name, part]) => (
+            <div
+              key={name}
+              className="flex items-center justify-between gap-3 pl-3"
+            >
+              <span className="text-sm text-gray">{name}</span>
+              <span className="whitespace-nowrap text-sm text-gray-700">
+                {formatCurrencyToBrl(part)}
+              </span>
+            </div>
+          ))}
+      <div className="flex items-center justify-between">
+        <span className="text-sm text-gray">Custo</span>
+        <span className="text-sm text-gray-900">
+          {formatCurrencyToBrl(cost)}
+        </span>
+      </div>
+      {/* A margem embaixo do valor: ao lado, os dois não cabem no cartão */}
+      <div className="flex items-baseline justify-between gap-3">
+        <span className={label}>Resultado</span>
+        <span className="text-right">
+          <span
+            className={`${figure} block whitespace-nowrap ${
+              result < 0 ? 'text-error-700' : 'text-success-700'
+            }`}
+          >
+            {formatCurrencyToBrl(result)}
+          </span>
+          {margin !== null && (
+            <span className="block text-xs text-gray">
+              {margin.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%
+            </span>
+          )}
+        </span>
+      </div>
+    </div>
+  )
+}
 
 function SectorCard({ sector }: { sector: SectorResult }) {
   const sectorConfig = sectorIcons[sector.icon]
@@ -44,17 +135,31 @@ function SectorCard({ sector }: { sector: SectorResult }) {
         {sector.isActive === false && <Badge variant="neutral">Inativo</Badge>}
       </div>
       <Separator />
-      <div className="flex items-center justify-between mt-8">
-        <span className="text-sm text-gray">Resultado</span>
-        <span className="text-sm text-success-700">
-          {formatCurrencyToBrl(sector.value)}
-        </span>
-      </div>
+      <Figures
+        value={sector.value}
+        cost={sector.cost}
+        result={sector.result}
+        parts={sector}
+      />
     </Card>
   )
 }
 
-function GeneralCard({ total }: { total: number }) {
+function GeneralCard({
+  total,
+  cost,
+  result,
+  parts,
+}: {
+  total: number
+  cost?: number
+  result?: number
+  parts?: {
+    work?: SectorPortion
+    material?: SectorPortion
+    outsourced?: SectorPortion
+  }
+}) {
   return (
     <Card className="p-6">
       <div className="flex items-center gap-3 mb-4">
@@ -70,36 +175,13 @@ function GeneralCard({ total }: { total: number }) {
         <span className="font-semibold text-gray-900">Geral</span>
       </div>
       <Separator />
-      <div className="flex items-center justify-between mt-8">
-        <span className="type-kpi-label">Resultado</span>
-        <span className="type-kpi-value text-success-700">
-          {formatCurrencyToBrl(total)}
-        </span>
-      </div>
+      <Figures value={total} cost={cost} result={result} parts={parts} strong />
     </Card>
   )
 }
 
 export function SectorCardsGrid({ searchParams }: SearchParamsType) {
-  const period = (searchParams?.period as PeriodType) || 'current_month'
-  const hasExplicitDates = searchParams?.startDate && searchParams?.endDate
-
-  const filters = (() => {
-    if (hasExplicitDates) {
-      return {
-        startDate: searchParams.startDate as string,
-        endDate: searchParams.endDate as string,
-      }
-    }
-    const dates = calculatePeriodDates(period)
-    if (dates) {
-      return {
-        startDate: formatDateToISO(dates.startDate),
-        endDate: formatDateToISO(dates.endDate),
-      }
-    }
-    return {}
-  })()
+  const filters = periodFiltersOf(searchParams)
 
   const { data, isLoading } = useQuery({
     queryKey: ['sector-results', filters],
@@ -154,7 +236,16 @@ export function SectorCardsGrid({ searchParams }: SearchParamsType) {
       </div>
       <div>
         <div className="md:sticky md:top-4">
-          <GeneralCard total={data.generalTotal} />
+          <GeneralCard
+            total={data.generalTotal}
+            cost={data.generalCost}
+            result={data.generalResult}
+            parts={{
+              work: data.generalWork,
+              material: data.generalMaterial,
+              outsourced: data.generalOutsourced,
+            }}
+          />
         </div>
       </div>
     </div>

@@ -11,20 +11,55 @@ export function generateSectorExcel(
   signature?: ExportSignature,
 ) {
   const rows: (string | number)[][] = []
+  // A API manda o custo só com a base de custos e a permissão do resultado
+  // da venda (01/01/2027): aí saem vendas, custo e resultado
+  const withCost = data.generalCost !== undefined
 
   // Header row
-  rows.push(['Setor', 'Resultado'])
+  rows.push(
+    withCost
+      ? [
+          'Setor',
+          'Serviço',
+          'Material',
+          'Terceirizado',
+          'Vendas',
+          'Custo',
+          'Resultado',
+        ]
+      : ['Setor', 'Resultado'],
+  )
 
   // Sector rows
   data.sectors.forEach((sector) => {
     rows.push([
       sector.isActive === false ? `${sector.name} (inativo)` : sector.name,
+      // A venda por natureza, antes do total
+      ...(withCost
+        ? [
+            sector.work?.value ?? 0,
+            sector.material?.value ?? 0,
+            sector.outsourced?.value ?? 0,
+          ]
+        : []),
       sector.value,
+      ...(withCost ? [sector.cost ?? 0, sector.result ?? 0] : []),
     ])
   })
 
   // Total row
-  rows.push(['TOTAL GERAL', data.generalTotal])
+  rows.push([
+    'TOTAL GERAL',
+    ...(withCost
+      ? [
+          data.generalWork?.value ?? 0,
+          data.generalMaterial?.value ?? 0,
+          data.generalOutsourced?.value ?? 0,
+        ]
+      : []),
+    data.generalTotal,
+    ...(withCost ? [data.generalCost ?? 0, data.generalResult ?? 0] : []),
+  ])
 
   // SEG-3: a identificação no rodapé, como nas planilhas das listas
   rows.push(...buildSignatureRows(signature))
@@ -33,16 +68,20 @@ export function generateSectorExcel(
   // Set column widths
   ws['!cols'] = [
     { wch: 35 }, // Setor
-    { wch: 20 }, // Resultado
+    // Sem o custo: só o Resultado. Com ele: as três partes da venda, Vendas,
+    // Custo e Resultado
+    ...Array.from({ length: withCost ? 6 : 1 }, () => ({ wch: 22 })),
   ]
 
-  // Format value column as currency
+  // Format value columns as currency
   const range = XLSX.utils.decode_range(ws['!ref'] || 'A1')
   for (let r = 1; r <= range.e.r; r++) {
-    const valueCell = ws[XLSX.utils.encode_cell({ r, c: 1 })]
-    if (valueCell && typeof valueCell.v === 'number') {
-      valueCell.t = 's'
-      valueCell.v = formatCurrencyToBrl(valueCell.v as number)
+    for (let c = 1; c <= (withCost ? 6 : 1); c++) {
+      const valueCell = ws[XLSX.utils.encode_cell({ r, c })]
+      if (valueCell && typeof valueCell.v === 'number') {
+        valueCell.t = 's'
+        valueCell.v = formatCurrencyToBrl(valueCell.v as number)
+      }
     }
   }
 
