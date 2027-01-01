@@ -66,7 +66,7 @@ export function MonthlyPaidChart({ accounts, referenceMonth }: Props) {
   )
 
   return (
-    // Sem espaço ao lado da rosca, desce para a linha de baixo
+    // Sem espaço para os dois lado a lado, a rosca desce para a linha de baixo
     <div className="min-w-[min(100%,420px)] flex-1">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
         <p className="text-sm font-medium text-gray-700">

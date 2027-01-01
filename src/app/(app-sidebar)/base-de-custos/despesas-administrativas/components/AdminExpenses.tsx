@@ -87,16 +87,16 @@ export function AdminExpenses({ searchParams }: SearchParamsType) {
         <SummaryCards totals={totals?.data} isLoading={isLoadingTotals} />
         {ranked.length > 1 && (
           <Card className="flex flex-wrap gap-x-10 gap-y-6 p-5">
+            <MonthlyPaidChart
+              accounts={accounts}
+              referenceMonth={data?.data?.referenceMonth ?? ''}
+            />
             <div>
               <p className="mb-3 text-sm font-medium text-gray-700">
                 Composição do custo mensal de referência
               </p>
               <CompositionDonut parts={shareParts} side />
             </div>
-            <MonthlyPaidChart
-              accounts={accounts}
-              referenceMonth={data?.data?.referenceMonth ?? ''}
-            />
           </Card>
         )}
         <Card>
