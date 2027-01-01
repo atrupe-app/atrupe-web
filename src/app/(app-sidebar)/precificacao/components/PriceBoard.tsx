@@ -3,11 +3,15 @@
 // O quadro "Editar precificação" do Figma (PR-2, PR-4), sem estado e sem
 // gravar: a regra, a margem e o preço de um lado; do outro, o resumo, a
 // estimativa do mês e a composição do preço. É o mesmo na janela da
-// Precificação, no patrimônio, no material, no produto e no processo (Maicol,
-// 31/12/2026). Não mostra "markup" (DC-13).
+// Precificação, no patrimônio e no material (Maicol, 31/12/2026). No produto
+// e no processo, que não têm preço variável ou fixo próprio, entra só o
+// resumo (`summaryOnly`, 01/01/2027). Não mostra "markup" (DC-13).
 
 // React / Next
 import { createPortal } from 'react-dom'
+
+// Charts
+import { CompositionBar } from '@/components/common/charts/CompositionBar'
 
 // UI
 import { Input } from '@/components/ui/input'
@@ -235,37 +239,7 @@ export function PriceBoard({
         Composição do preço
       </p>
       {effectivePrice && barParts.length ? (
-        <div className="space-y-3 px-4 py-4">
-          <div
-            role="img"
-            aria-label={barParts
-              .map((part) => `${part.label} ${percentText(part.percent)}`)
-              .join(', ')}
-            className="flex h-3 w-full gap-0.5 overflow-hidden rounded-full"
-          >
-            {barParts.map((part) => (
-              <span
-                key={part.label}
-                className={cn('h-full', part.color)}
-                style={{ width: `${part.percent}%` }}
-              />
-            ))}
-          </div>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            {barParts.map((part) => (
-              <li key={part.label} className="flex items-center gap-1.5">
-                <span
-                  aria-hidden
-                  className={cn('h-2.5 w-2.5 rounded-sm', part.color)}
-                />
-                <span className="text-gray-700">{part.label}</span>
-                <span className="font-medium tabular-nums text-gray-900">
-                  {percentText(part.percent)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <CompositionBar parts={barParts} className="px-4 py-4" />
       ) : (
         <p className="px-4 py-3 text-sm text-gray">
           Aparece quando há custo e preço.
@@ -307,7 +281,7 @@ export function PriceBoard({
   if (summaryOnly) {
     return (
       <div className="[container-type:inline-size]">
-        <div className="grid content-start gap-4 [@container(min-width:620px)]:grid-cols-2">
+        <div className="grid content-start items-start gap-4 [@container(min-width:620px)]:grid-cols-2">
           {summaryCard}
           {priceBar}
         </div>

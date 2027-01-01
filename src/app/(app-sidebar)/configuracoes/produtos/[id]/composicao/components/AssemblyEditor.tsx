@@ -2278,11 +2278,16 @@ function AssemblyEditorBody({
           </button>
           {productOpen && (
             <CardContent className="px-6 pb-5 pt-1">
-              {/* O mesmo desenho do item do orçamento (pedido do time,
-                03/10/2026): imagem à esquerda; à direita unidade, quantidade
-                e medidas, depois área, valor por unidade e valor de venda */}
+              {/* A imagem 4:3 à esquerda e, ao lado, os campos numa grade só,
+                  em duas linhas e alinhados pela base (um rótulo de duas
+                  linhas não desce o campo dele): unidade e valores, depois
+                  a medida. O que é
+                  frase ou chave vai embaixo, cada um numa linha na largura
+                  toda, para não abrir buracos entre os campos (Maicol,
+                  01/01/2027; antes, 03/10/2026, a grade seguia a janela
+                  inteira e sobrava meia linha em branco a 1.085 px) */}
               <div className="flex flex-col gap-5 md:flex-row">
-                <div className="relative h-[180px] w-full shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-50 md:w-[240px]">
+                <div className="relative aspect-[4/3] w-full shrink-0 self-start overflow-hidden rounded-xl border border-gray-200 bg-gray-50 md:w-[200px]">
                   {catalogProduct?.imageUrl ? (
                     <Image
                       src={catalogProduct.imageUrl}
@@ -2301,238 +2306,229 @@ function AssemblyEditorBody({
                   )}
                 </div>
 
-                <div className="min-w-0 flex-1 space-y-4">
-                  {/* Quantidade, largura e altura saíram daqui: são a
-                      medida da Simulação, com "Salvar como padrão" lá
-                      (PAD-6, 05/10/2026) */}
-                  <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                    <SelectBasic
-                      name="assembly-unit"
-                      className="col-span-2 w-full"
-                      label="Unidade comercial"
-                      options={toOptions(unitKindObj)}
-                      value={assembly.unitKind}
-                      onChange={(value) =>
-                        run(
-                          updateAssembly({
-                            productId,
-                            values: { unitKind: value as UnitKind },
-                          }),
-                        )
-                      }
-                    />
-                    {assembly.unitKind !== 'AREA' &&
-                      assembly.unitKind !== 'UNITY' && (
-                        <div className="flex flex-col">
-                          <Label
-                            htmlFor="assembly-unit-amount"
-                            className="mb-2"
-                          >
-                            {unitAmountLabel[assembly.unitKind]}
-                          </Label>
-                          <Input
-                            key={`amount-${assembly.unitAmount}`}
-                            id="assembly-unit-amount"
-                            type="number"
-                            min={0}
-                            step="0.01"
-                            endAdornment={
-                              <span className="text-sm text-gray">
-                                {unitSymbol[assembly.unitKind]}
-                              </span>
-                            }
-                            defaultValue={assembly.unitAmount}
-                            onBlur={(event) =>
-                              run(
-                                updateAssembly({
-                                  productId,
-                                  values: {
-                                    unitAmount: Number(event.target.value) || 0,
-                                  },
-                                }),
-                              )
-                            }
-                          />
-                        </div>
-                      )}
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-                    {assembly.unitKind === 'AREA' && (
+                {/* Quantidade, largura e altura saíram daqui: são a medida
+                    da Simulação, com "Salvar como padrão" lá (PAD-6,
+                    05/10/2026) */}
+                <div className="grid min-w-0 flex-1 grid-cols-2 content-start items-end gap-4 sm:grid-cols-4">
+                  <SelectBasic
+                    name="assembly-unit"
+                    className="col-span-2 w-full"
+                    label="Unidade comercial"
+                    options={toOptions(unitKindObj)}
+                    value={assembly.unitKind}
+                    onChange={(value) =>
+                      run(
+                        updateAssembly({
+                          productId,
+                          values: { unitKind: value as UnitKind },
+                        }),
+                      )
+                    }
+                  />
+                  {assembly.unitKind !== 'AREA' &&
+                    assembly.unitKind !== 'UNITY' && (
                       <div className="flex flex-col">
-                        <Label className="mb-2">Área total</Label>
-                        <Input
-                          value={`${num(assembly.saleAmount)} m²`}
-                          disabled
-                        />
-                      </div>
-                    )}
-                    <PermissionGate permissions={['values:values:view']}>
-                      <div className="flex flex-col">
-                        <Label htmlFor="assembly-unit-price" className="mb-2">
-                          {unitSaleLabel[assembly.unitKind]}
+                        <Label htmlFor="assembly-unit-amount" className="mb-2">
+                          {unitAmountLabel[assembly.unitKind]}
                         </Label>
                         <Input
-                          key={`${assembly.unitKind}-${assembly.unitPrice}`}
-                          id="assembly-unit-price"
-                          // O campo de valor padrão: os algarismos entram
-                          // pelos centavos, sem digitar vírgula (30/12/2026)
-                          inputMode="numeric"
-                          startAdornment={<span className="text-sm">R$</span>}
-                          placeholder="0,00"
-                          defaultValue={
-                            assembly.unitPrice === null
-                              ? ''
-                              : formatCents(assembly.unitPrice)
+                          key={`amount-${assembly.unitAmount}`}
+                          id="assembly-unit-amount"
+                          type="number"
+                          min={0}
+                          step="0.01"
+                          endAdornment={
+                            <span className="text-sm text-gray">
+                              {unitSymbol[assembly.unitKind]}
+                            </span>
                           }
-                          onChange={(event) => {
-                            event.target.value = typeBrl(event.target.value)
-                          }}
-                          onBlur={(event) => {
-                            const value =
-                              event.target.value === ''
-                                ? null
-                                : parseCents(event.target.value)
-                            // Só passar pelo campo não informa preço: o que
-                            // acompanha a composição continuaria tabelado
-                            if (value === assembly.unitPrice) return
+                          defaultValue={assembly.unitAmount}
+                          onBlur={(event) =>
                             run(
                               updateAssembly({
                                 productId,
-                                values: { unitPrice: value },
+                                values: {
+                                  unitAmount: Number(event.target.value) || 0,
+                                },
                               }),
                             )
-                          }}
-                        />
-                        {/* O sugerido ao lado de onde se define a cobrança
-                            (17/11/2026): quem olha o valor de venda vê o que
-                            a composição sugere, sem descer à simulação */}
-                        {!manyCharges &&
-                          assembly.blocks.length > 0 &&
-                          assembly.cost > 0 &&
-                          assembly.suggestedUnitPrice !== null && (
-                            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-brand-25 px-3 py-2 text-xs text-gray-700">
-                              <span>
-                                Sugerido pela composição:{' '}
-                                <strong className="whitespace-nowrap text-gray-900">
-                                  {money(assembly.suggestedUnitPrice)} por{' '}
-                                  {unitSymbol[assembly.unitKind]}
-                                </strong>
-                              </span>
-                              {followsPrice ? (
-                                <span className="text-gray">
-                                  {suggestedPays
-                                    ? 'O valor de venda acompanha a composição. Para fixar, digite um preço.'
-                                    : 'O valor de venda volta a acompanhar a composição quando o sugerido passar do custo.'}
-                                </span>
-                              ) : suggestedInUse ? (
-                                <span className="text-gray">
-                                  Já é o valor de venda.
-                                </span>
-                              ) : !suggestedPays ? (
-                                <SuggestedIsCost />
-                              ) : (
-                                <PermissionGate permissions={EDIT}>
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="link"
-                                    className="h-auto p-0 text-xs font-semibold text-brand-600 underline underline-offset-2"
-                                    onClick={adoptSuggested}
-                                  >
-                                    Usar preço sugerido
-                                  </Button>
-                                </PermissionGate>
-                              )}
-                            </div>
-                          )}
-                      </div>
-                      <div className="flex flex-col">
-                        <Label className="mb-2">Preço de venda</Label>
-                        <Input
-                          value={money(assembly.priceForMeasure)}
-                          disabled
-                          className="font-semibold text-gray-900"
+                          }
                         />
                       </div>
-                    </PermissionGate>
-                  </div>
-
-                  {manyCharges && assembly.blocks.length > 0 && (
-                    <PermissionGate permissions={['values:values:view']}>
-                      <ChargeCosts
-                        charges={assembly.charges}
-                        unassigned={assembly.unassigned}
-                        onAdopt={adoptChargeSuggested}
-                        canEdit={EDIT}
+                    )}
+                  {assembly.unitKind === 'AREA' && (
+                    <div className="flex flex-col">
+                      <Label className="mb-2">Área total</Label>
+                      <Input
+                        value={`${num(assembly.saleAmount)} m²`}
+                        disabled
                       />
-                    </PermissionGate>
+                    </div>
                   )}
-
-                  <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
-                    <SelectBasic
-                      name="assembly-dimension"
-                      label="Medida no orçamento"
-                      options={toOptions(productDimensionObj)}
-                      value={assembly.dimension}
-                      onChange={(value) =>
-                        run(
-                          updateAssembly({
-                            productId,
-                            values: { dimension: value as ProductDimension },
-                          }),
-                        )
-                      }
-                    />
-                    <PermissionGate permissions={EDIT}>
-                      <div className="flex flex-wrap gap-5 pb-3">
-                        {(
-                          [
-                            ['allowEditValues', 'Permitir editar valor'],
-                            [
-                              'allowEditDescription',
-                              'Permitir editar descrição',
-                            ],
-                            ['allowRenameStages', 'Permitir renomear etapas'],
-                          ] as const
-                        ).map(([key, label]) => (
-                          <label
-                            key={key}
-                            className="flex items-center gap-2 text-sm font-medium"
-                          >
-                            <Switch
-                              checked={assembly[key] ?? true}
-                              onCheckedChange={(checked) =>
-                                run(
-                                  updateAssembly({
-                                    productId,
-                                    values: { [key]: checked },
-                                  }),
-                                )
-                              }
-                              aria-label={label}
-                            />
-                            {label}
-                            {key === 'allowEditValues' && (
-                              <AllowEditValueHint />
-                            )}
-                            {key === 'allowEditDescription' && (
-                              <AllowEditDescriptionHint />
-                            )}
-                          </label>
-                        ))}
-                      </div>
-                    </PermissionGate>
-                  </div>
-                  <p className="text-sm text-gray">
-                    Padrão de medidas: {num(saved.quantity)} ×{' '}
-                    {num(saved.width)} × {num(saved.height)} m. Para mudar,
-                    simule outra medida e use &quot;Salvar como padrão&quot;.
-                    {assembly.unitKind !== 'AREA'
-                      ? ' Largura e altura não mudam o valor de venda: servem para calcular a composição.'
-                      : ''}
-                  </p>
+                  <PermissionGate permissions={['values:values:view']}>
+                    <div className="flex flex-col">
+                      <Label htmlFor="assembly-unit-price" className="mb-2">
+                        {unitSaleLabel[assembly.unitKind]}
+                      </Label>
+                      <Input
+                        key={`${assembly.unitKind}-${assembly.unitPrice}`}
+                        id="assembly-unit-price"
+                        // O campo de valor padrão: os algarismos entram
+                        // pelos centavos, sem digitar vírgula (30/12/2026)
+                        inputMode="numeric"
+                        startAdornment={<span className="text-sm">R$</span>}
+                        placeholder="0,00"
+                        defaultValue={
+                          assembly.unitPrice === null
+                            ? ''
+                            : formatCents(assembly.unitPrice)
+                        }
+                        onChange={(event) => {
+                          event.target.value = typeBrl(event.target.value)
+                        }}
+                        onBlur={(event) => {
+                          const value =
+                            event.target.value === ''
+                              ? null
+                              : parseCents(event.target.value)
+                          // Só passar pelo campo não informa preço: o que
+                          // acompanha a composição continuaria tabelado
+                          if (value === assembly.unitPrice) return
+                          run(
+                            updateAssembly({
+                              productId,
+                              values: { unitPrice: value },
+                            }),
+                          )
+                        }}
+                      />
+                    </div>
+                    <div className="flex flex-col">
+                      <Label className="mb-2">Preço de venda</Label>
+                      <Input
+                        value={money(assembly.priceForMeasure)}
+                        disabled
+                        className="font-semibold text-gray-900"
+                      />
+                    </div>
+                  </PermissionGate>
+                  <SelectBasic
+                    name="assembly-dimension"
+                    className="col-span-2 w-full sm:col-span-3"
+                    label="Medida no orçamento"
+                    options={toOptions(productDimensionObj)}
+                    value={assembly.dimension}
+                    onChange={(value) =>
+                      run(
+                        updateAssembly({
+                          productId,
+                          values: { dimension: value as ProductDimension },
+                        }),
+                      )
+                    }
+                  />
                 </div>
+              </div>
+
+              <div className="mt-5 space-y-4">
+                <PermissionGate permissions={EDIT}>
+                  <div className="flex flex-wrap gap-x-5 gap-y-3">
+                    {(
+                      [
+                        ['allowEditValues', 'Permitir editar valor'],
+                        ['allowEditDescription', 'Permitir editar descrição'],
+                        ['allowRenameStages', 'Permitir renomear etapas'],
+                      ] as const
+                    ).map(([key, label]) => (
+                      <label
+                        key={key}
+                        className="flex items-center gap-2 whitespace-nowrap text-sm font-medium"
+                      >
+                        <Switch
+                          checked={assembly[key] ?? true}
+                          onCheckedChange={(checked) =>
+                            run(
+                              updateAssembly({
+                                productId,
+                                values: { [key]: checked },
+                              }),
+                            )
+                          }
+                          aria-label={label}
+                        />
+                        {label}
+                        {key === 'allowEditValues' && <AllowEditValueHint />}
+                        {key === 'allowEditDescription' && (
+                          <AllowEditDescriptionHint />
+                        )}
+                      </label>
+                    ))}
+                  </div>
+                </PermissionGate>
+                {/* O sugerido numa linha só, na largura toda: embaixo do
+                    campo do valor, empurrava os campos de baixo. Quem olha
+                    o valor de venda vê o que a composição sugere, sem descer
+                    à simulação (17/11/2026) */}
+                <PermissionGate permissions={['values:values:view']}>
+                  {!manyCharges &&
+                    assembly.blocks.length > 0 &&
+                    assembly.cost > 0 &&
+                    assembly.suggestedUnitPrice !== null && (
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-brand-25 px-3 py-2 text-xs text-gray-700">
+                        <span>
+                          Sugerido pela composição:{' '}
+                          <strong className="whitespace-nowrap text-gray-900">
+                            {money(assembly.suggestedUnitPrice)} por{' '}
+                            {unitSymbol[assembly.unitKind]}
+                          </strong>
+                        </span>
+                        {followsPrice ? (
+                          <span className="text-gray">
+                            {suggestedPays
+                              ? 'O valor de venda acompanha a composição. Para fixar, digite um preço.'
+                              : 'O valor de venda volta a acompanhar a composição quando o sugerido passar do custo.'}
+                          </span>
+                        ) : suggestedInUse ? (
+                          <span className="text-gray">
+                            Já é o valor de venda.
+                          </span>
+                        ) : !suggestedPays ? (
+                          <SuggestedIsCost />
+                        ) : (
+                          <PermissionGate permissions={EDIT}>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="link"
+                              className="h-auto p-0 text-xs font-semibold text-brand-600 underline underline-offset-2"
+                              onClick={adoptSuggested}
+                            >
+                              Usar preço sugerido
+                            </Button>
+                          </PermissionGate>
+                        )}
+                      </div>
+                    )}
+                </PermissionGate>
+                {manyCharges && assembly.blocks.length > 0 && (
+                  <PermissionGate permissions={['values:values:view']}>
+                    <ChargeCosts
+                      charges={assembly.charges}
+                      unassigned={assembly.unassigned}
+                      onAdopt={adoptChargeSuggested}
+                      canEdit={EDIT}
+                    />
+                  </PermissionGate>
+                )}
+
+                <p className="text-sm text-gray">
+                  Padrão de medidas: {num(saved.quantity)} × {num(saved.width)}{' '}
+                  × {num(saved.height)} m. Para mudar, simule outra medida e use
+                  &quot;Salvar como padrão&quot;.
+                  {assembly.unitKind !== 'AREA'
+                    ? ' Largura e altura não mudam o valor de venda: servem para calcular a composição.'
+                    : ''}
+                </p>
               </div>
 
               {/* Os campos do orçamento (IP-4, IP-6) ficam junto de largura,

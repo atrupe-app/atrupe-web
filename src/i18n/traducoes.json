@@ -29486,5 +29486,29 @@
   "9a10f4ac93": {
     "es": "Indique el sector",
     "en": "Enter the department"
+  },
+  "cf6e1429cc": {
+    "es": "Participación en las ventas",
+    "en": "Share of sales"
+  },
+  "b1151fa9e4": {
+    "es": "Costo y resultado de las ventas",
+    "en": "Cost and result of sales"
+  },
+  "e8d65867c3": {
+    "es": "+ {periodRequired}",
+    "en": "+ {periodRequired}"
+  },
+  "7caf1ccf0a": {
+    "es": "Costo y punto de equilibrio por sector",
+    "en": "Cost and break-even point by department"
+  },
+  "3b3b75b114": {
+    "es": "{percentage} del administrativo",
+    "en": "{percentage} of administrative cost"
+  },
+  "da654f3df5": {
+    "es": ", es cuánto necesita vender cada sector para pagar su propio costo. La cuenta no descuenta el material de cada trabajo.",
+    "en": ", this is how much each department needs to sell to cover its own cost. The calculation does not deduct the material of each job."
   }
 }

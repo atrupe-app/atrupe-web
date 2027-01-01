@@ -1,7 +1,5 @@
 'use client'
 
-import { useQuery } from '@tanstack/react-query'
-
 // UI
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import {
@@ -18,29 +16,16 @@ import { Skeleton } from '@/components/ui/skeleton'
 // Components
 import { FilteredDataEmpty } from '@/components/common/TableEmptyState'
 
-// Actions
-import { getProductsSold } from '@/actions/products-report'
-
 // Types
 import type { SearchParamsType } from '@/types/coreTypes'
 
 // Utils
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { formatQuantity, formatUnit } from '../utils'
+import { useProductsSold } from '../useProductsSold'
 
 export function ProductsTable({ searchParams }: SearchParamsType) {
-  const { data, isLoading } = useQuery({
-    queryKey: ['products-sold', searchParams],
-    queryFn: () =>
-      getProductsSold({
-        sellerId: searchParams?.sellerId as string,
-        originId: searchParams?.originId as string,
-        clientId: searchParams?.clientId as string,
-        serieId: searchParams?.serieId as string,
-        startDate: searchParams?.startDate as string,
-        endDate: searchParams?.endDate as string,
-      }),
-  })
+  const { data, isLoading } = useProductsSold(searchParams)
 
   const products = data?.products ?? []
   const totalValue = data?.totalValue ?? 0

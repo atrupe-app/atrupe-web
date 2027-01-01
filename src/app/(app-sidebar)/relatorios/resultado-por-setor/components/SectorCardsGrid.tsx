@@ -17,11 +17,7 @@ import { getSectorResults } from '@/actions/sector-report'
 
 // Utils
 import { formatCurrencyToBrl } from '@/lib/utils'
-import {
-  calculatePeriodDates,
-  formatDateToISO,
-  type PeriodType,
-} from '@/lib/filter-utils'
+import { periodFiltersOf } from '../period'
 
 // Types
 import type { SectorResult } from '../types'
@@ -142,25 +138,7 @@ function GeneralCard({
 }
 
 export function SectorCardsGrid({ searchParams }: SearchParamsType) {
-  const period = (searchParams?.period as PeriodType) || 'current_month'
-  const hasExplicitDates = searchParams?.startDate && searchParams?.endDate
-
-  const filters = (() => {
-    if (hasExplicitDates) {
-      return {
-        startDate: searchParams.startDate as string,
-        endDate: searchParams.endDate as string,
-      }
-    }
-    const dates = calculatePeriodDates(period)
-    if (dates) {
-      return {
-        startDate: formatDateToISO(dates.startDate),
-        endDate: formatDateToISO(dates.endDate),
-      }
-    }
-    return {}
-  })()
+  const filters = periodFiltersOf(searchParams)
 
   const { data, isLoading } = useQuery({
     queryKey: ['sector-results', filters],
