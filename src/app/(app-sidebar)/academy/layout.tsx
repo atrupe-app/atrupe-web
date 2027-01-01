@@ -1,6 +1,7 @@
 // Components
 import { PlanLogo } from './_components/PlanLogo'
 import TopActions from './_components/TopActions'
+import { HelpButton } from '@/components/common/HelpButton'
 
 export default function AcademyLayout({
   children,
@@ -13,6 +14,7 @@ export default function AcademyLayout({
         <PlanLogo />
         <div className="flex items-center gap-4">
           <TopActions />
+          <HelpButton />
         </div>
       </div>
       {children}
