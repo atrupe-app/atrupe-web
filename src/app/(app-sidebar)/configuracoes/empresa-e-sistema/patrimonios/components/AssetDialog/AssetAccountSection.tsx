@@ -15,6 +15,12 @@ import {
   EditPriceModal,
   type PriceEditHandle,
 } from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
+import {
+  SUMMARY_CARD,
+  SUMMARY_LINE,
+  SUMMARY_ROW,
+  SUMMARY_TITLE,
+} from '@/app/(app-sidebar)/precificacao/components/PriceBoard'
 import { PermissionGate } from '@/components/common/PermissionGate'
 
 import { getPricingItemsByIds } from '@/actions/pricing'
@@ -25,10 +31,6 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { PRODUCTION_SLOT_ID } from './AssetForm'
 
 import type { AssetRecord } from '../../types'
-
-const CARD_TITLE =
-  'border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700'
-const CARD_ROW = 'flex items-center justify-between gap-3 px-4 py-2.5 text-sm'
 
 const sumOf = (asset: AssetRecord, nature: string) =>
   asset.costs
@@ -145,20 +147,17 @@ export function AssetAccountSection({
           24/12/2026): o que o bem custa por mês e a carga de produção que
           divide esse custo. No mesmo desenho do resumo de precificação */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="overflow-hidden rounded-lg border border-gray-200">
-          <p className={CARD_TITLE}>Custo do mês</p>
+        <div className={SUMMARY_CARD}>
+          <p className={SUMMARY_TITLE}>Custo do mês</p>
           {rows.map(([label, value]) => (
-            <div
-              key={label}
-              className={cn(CARD_ROW, 'border-b border-gray-100')}
-            >
+            <div key={label} className={cn(SUMMARY_ROW, SUMMARY_LINE)}>
               <span className="text-gray-900">{label}</span>
               <span className="font-medium tabular-nums text-gray-800">
                 {value === null ? 'Não calculada' : formatMoney(value)}
               </span>
             </div>
           ))}
-          <div className={CARD_ROW}>
+          <div className={SUMMARY_ROW}>
             <span className="font-semibold text-gray-900">Total do mês</span>
             <span className="font-semibold tabular-nums text-gray-900">
               {formatMoney(month)}
@@ -168,8 +167,8 @@ export function AssetAccountSection({
         {/* Do que o custo do mês é feito (Maicol, 24/12/2026): o gráfico
             ocupa o espaço ao lado e mostra o peso de cada parte */}
         {month > 0 && (
-          <div className="overflow-hidden rounded-lg border border-gray-200">
-            <p className={CARD_TITLE}>Composição do custo</p>
+          <div className={SUMMARY_CARD}>
+            <p className={SUMMARY_TITLE}>Composição do custo</p>
             <CompositionDonut
               parts={parts}
               format={formatMoney}
@@ -183,8 +182,13 @@ export function AssetAccountSection({
         {/* O volume do bem sem configuração (e a unidade do equipamento
             de acabamento): o formulário do resumo desenha aqui, e o Salvar
             do rodapé grava. Sem nada a mostrar, o quadro some */}
-        <div className="overflow-hidden rounded-lg border border-gray-200 [&:has(#asset-production-slot:empty)]:hidden">
-          <p className={CARD_TITLE}>Carga de produção</p>
+        <div
+          className={cn(
+            SUMMARY_CARD,
+            '[&:has(#asset-production-slot:empty)]:hidden',
+          )}
+        >
+          <p className={SUMMARY_TITLE}>Carga de produção</p>
           <div id={PRODUCTION_SLOT_ID} className="px-4 py-3" />
         </div>
       </div>
