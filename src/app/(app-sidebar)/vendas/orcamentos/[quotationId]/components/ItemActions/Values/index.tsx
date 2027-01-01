@@ -135,7 +135,8 @@ export function ValuesDialog({ open, quotationData, setOpen, rowData }: Props) {
       newTotalValue = baseValue - totalDiscount
     } else if (discountType === 'PERCENT') {
       const discountPercentage = totalDiscount / 100
-      newTotalValue = baseValue - baseValue * discountPercentage
+      // Em centavos inteiros, como o servidor grava (01/01/2027)
+      newTotalValue = Math.round(baseValue - baseValue * discountPercentage)
     }
 
     setValue('finalValue', newTotalValue)

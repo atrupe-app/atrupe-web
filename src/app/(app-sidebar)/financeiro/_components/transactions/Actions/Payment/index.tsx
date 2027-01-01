@@ -197,14 +197,19 @@ export function PaymentDialog({
 
   useEffect(() => {
     if (open) {
+      // O valor da parcela já com o acréscimo (31/12/2026): a venda de
+      // R$ 1.000 com R$ 50 de acréscimo recebe R$ 1.050.
+      // Em centavos inteiros (01/01/2027): a conta gravada com fração de
+      // centavo (R$ 91,354437, da venda por m² ou com desconto em %) baixa
+      // pelos R$ 91,35 que a tela mostra. Antes, digitar esse mesmo valor
+      // abria um "Saldo" de R$ 0,004 e pedia natureza e categoria para ele
+      const value = Math.round(installmentTotal(rowData))
       reset({
         paidDate: new Date(),
         paymentConditionId: rowData?.paymentCondition?.id || '',
         bankAccountId: rowData?.bankAccount?.id,
-        // O valor da parcela já com o acréscimo (31/12/2026): a venda de
-        // R$ 1.000 com R$ 50 de acréscimo recebe R$ 1.050
-        totalValue: installmentTotal(rowData),
-        amount: installmentTotal(rowData),
+        totalValue: value,
+        amount: value,
         differenceNatureId: '',
         differenceCategoryId: '',
       })

@@ -40,6 +40,7 @@ import {
 } from '@tabler/icons-react'
 
 import { formatCurrencyToBrl } from '@/lib/utils'
+import { splitCents } from '@/lib/paymentFee'
 import { defaultCommissionValues, calculatePercentCommission } from './utils'
 import { FormInput } from '@/components/common/form/FormInput'
 import { PermissionGate } from '@/components/common/PermissionGate'
@@ -227,14 +228,14 @@ export function CommissionDialog({ paymentConditionsForm, disabled }: Props) {
     const installments = paymentConditionsForm.getValues('installments') || []
 
     if (installments.length > 0 && installmentQty) {
-      const qtyNumber = Number(installmentQty)
       const valueToDistribute =
         newTotalValue - (hasDownPayment === 'true' ? downPaymentAmount : 0)
-      const installmentValue = valueToDistribute / qtyNumber
+      // Cada parcela em centavos inteiros, a diferença na última
+      const parts = splitCents(valueToDistribute, installments.length)
 
-      const updatedInstallments = installments.map((installment) => ({
+      const updatedInstallments = installments.map((installment, index) => ({
         ...installment,
-        amount: installmentValue,
+        amount: parts[index],
       }))
 
       paymentConditionsForm.setValue('installments', updatedInstallments)

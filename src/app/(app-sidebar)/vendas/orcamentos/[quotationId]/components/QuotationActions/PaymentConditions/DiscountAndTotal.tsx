@@ -10,6 +10,7 @@ import { useFormContext } from 'react-hook-form'
 
 import type { QuotationPaymentConditionsType } from './schema'
 import { calculatePercentCommission } from './utils'
+import { splitCents } from '@/lib/paymentFee'
 
 // Types
 import type { QuotationType } from '@/types/sales/quotation'
@@ -71,19 +72,18 @@ export function DiscountAndTotal({
     // Se não houver parcelas ou quantidade de parcelas, não faz nada
     if (!installments.length || !installmentQty) return
 
-    const qtyNumber = Number(installmentQty)
-
     // Valor a ser distribuído entre as parcelas (total - entrada)
     const valueToDistribute =
       newTotalValue - (hasDownPayment === 'true' ? downPaymentAmount : 0)
 
-    // Valor de cada parcela
-    const installmentValue = valueToDistribute / qtyNumber
+    // Cada parcela em centavos inteiros, a diferença na última (01/01/2027):
+    // R$ 100,00 em 3 vezes dava 3 × R$ 33,333333
+    const parts = splitCents(valueToDistribute, installments.length)
 
     // Atualizar o valor de cada parcela
-    const updatedInstallments = installments.map((installment) => ({
+    const updatedInstallments = installments.map((installment, index) => ({
       ...installment,
-      amount: installmentValue,
+      amount: parts[index],
     }))
 
     setValue('installments', updatedInstallments, { shouldValidate: true })
@@ -123,10 +123,14 @@ export function DiscountAndTotal({
     } else if (discountType === 'PERCENT') {
       // Para desconto em percentual, calculamos o valor do desconto baseado no percentual
       const discountPercentage = inputDiscount / 100
-      discountTotal = baseValue * discountPercentage
+      // Em centavos inteiros (01/01/2027): 7% de R$ 91,35 dava R$ 6,3945 de
+      // desconto, e o total e as parcelas saíam com fração de centavo
+      discountTotal = Math.round(baseValue * discountPercentage)
       // Valor total = valor base - valor calculado do desconto
       newTotalValue = Math.max(baseValue - discountTotal, 0)
     }
+    // O orçamento gravado antes com fração nos itens: o total fica inteiro
+    newTotalValue = Math.round(newTotalValue)
 
     // Recalcular a comissão se for do tipo percentual
     let newCommissionValue = 0
@@ -180,8 +184,9 @@ export function DiscountAndTotal({
     let discountTotal = 0
 
     if (discountType === 'VALUE') {
-      // Para desconto em valor, calculamos diretamente a diferença
-      newDiscount = Math.max(baseValue - totalWithoutCommission, 0)
+      // Para desconto em valor, calculamos diretamente a diferença, em
+      // centavos inteiros
+      newDiscount = Math.round(Math.max(baseValue - totalWithoutCommission, 0))
       discountTotal = newDiscount
     } else if (discountType === 'PERCENT') {
       // Para desconto percentual, calculamos a porcentagem em relação ao valor base
@@ -191,7 +196,8 @@ export function DiscountAndTotal({
           ((baseValue - totalWithoutCommission) / baseValue) * 100,
           0,
         )
-        discountTotal = (newDiscount / 100) * baseValue
+        // O percentual guarda as casas dele; o valor do desconto é inteiro
+        discountTotal = Math.round((newDiscount / 100) * baseValue)
       } else {
         newDiscount = 0
         discountTotal = 0

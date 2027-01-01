@@ -184,14 +184,18 @@ export const calculatePercentCommission = (
 ): number => {
   const commissionPercentage = percentage / 100
 
+  // A comissão é em centavos inteiros (01/01/2027): 3,5% de R$ 84,96 dava
+  // R$ 2,9736, e a fração ia para o total da venda, para as parcelas e para
+  // a conta a pagar da comissão
+
   // Se for tipo SUB, calcula percentual direto do valor base
   if (type === 'SUB') {
-    return baseValue * commissionPercentage
+    return Math.round(baseValue * commissionPercentage)
   }
 
   // Se for tipo ADD (ou não especificado), mantém o cálculo anterior
   // onde o percentual é adicionado ao valor final
-  return baseValue / (1 - commissionPercentage) - baseValue
+  return Math.round(baseValue / (1 - commissionPercentage) - baseValue)
 }
 
 export function defaultCommissionValues(
