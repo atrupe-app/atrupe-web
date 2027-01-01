@@ -4,9 +4,6 @@
 // Maicol, 31/12/2026): o quadro padrão de precificação, o mesmo da janela
 // "Editar precificação". Quem confere e grava é a API.
 
-// React / Next
-import { useState } from 'react'
-
 // Components
 import { PriceBoard } from '@/app/(app-sidebar)/precificacao/components/PriceBoard'
 
@@ -69,9 +66,6 @@ export function MaterialPriceFields({
   parameters,
   unit,
 }: Props) {
-  // Só para simular o mês: não é gravado
-  const [volume, setVolume] = useState('')
-
   return (
     <div className="rounded-lg border border-gray-200 p-4">
       <p className="mb-4 text-sm font-medium">Precificação</p>
@@ -82,8 +76,6 @@ export function MaterialPriceFields({
         parameters={parameters}
         unit={unit}
         hideUnit
-        volume={volume}
-        onVolumeChange={setVolume}
         noCostText="Informe o custo para calcular o preço de venda."
       />
     </div>

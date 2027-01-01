@@ -3,9 +3,9 @@
 // O modal de precificação do recurso (PR-2, PR-4), no desenho do Figma
 // "Editar precificação": preço variável (informa o lucro, calcula o preço)
 // ou preço fixo (informa o preço, calcula o lucro); o resumo decompõe o preço
-// em custo, tributação, custo financeiro, comissão e lucro, em % e em R$; a
-// estimativa do mês multiplica custo e preço pela média de venda. Não mostra
-// "markup" (DC-13). Alinhado ao design.md em 03/10/2026.
+// em custo, tributação, custo financeiro, comissão e lucro, em % e em R$. A
+// estimativa do mês, só no patrimônio, multiplica custo e preço pelo volume.
+// Não mostra "markup" (DC-13). Alinhado ao design.md em 03/10/2026.
 //
 // A conta daqui é só simulação: quem calcula e grava é a API. Mão de obra e
 // máquinas gravam em /pricing/item; material e produto gravam no próprio
@@ -249,6 +249,7 @@ export function EditPriceModal({
           // (Maicol, 24/12/2026)
           sector={inline ? undefined : item?.sector || '-'}
           unit={item?.unit || ''}
+          withEstimate={inline}
           volume={volume}
           onVolumeChange={setVolume}
           needsCost={needsCost}

@@ -70,8 +70,12 @@ interface Props {
   unit: string
   // A unidade já é um campo da tela em volta
   hideUnit?: boolean
-  volume: string
-  onVolumeChange: (volume: string) => void
+  // O volume do mês e a "Estimativa do mês": só no patrimônio, onde o volume
+  // já vem da carga de produção. Na janela e no material começava sempre
+  // vazio e não dizia nada (Maicol, 01/01/2027)
+  withEstimate?: boolean
+  volume?: string
+  onVolumeChange?: (volume: string) => void
   // Quem grava exige o custo (a rota da Precificação)
   needsCost?: boolean
   // O que dizer quando ainda não há custo, no lugar das frases do quadro
@@ -92,7 +96,8 @@ export function PriceBoard({
   sector,
   unit,
   hideUnit,
-  volume,
+  withEstimate,
+  volume = '',
   onVolumeChange,
   needsCost,
   noCostText,
@@ -259,12 +264,16 @@ export function PriceBoard({
   // O resumo decompõe o preço nos quatro parâmetros oficiais (PR-4), em %
   // do preço e em R$
   const summaryCard = (
-    <div className={SUMMARY_CARD}>
+    <div className={cn(SUMMARY_CARD, 'flex flex-1 flex-col')}>
       <p className={SUMMARY_TITLE}>Resumo de precificação</p>
       {rows.map((row, index) => (
         <div
           key={row.label}
-          className={cn(SUMMARY_ROW, index < rows.length - 1 && SUMMARY_LINE)}
+          className={cn(
+            SUMMARY_ROW,
+            'flex-1',
+            index < rows.length - 1 && SUMMARY_LINE,
+          )}
         >
           <span className="text-gray-900">{row.label}</span>
           <span className="flex items-center gap-4">
@@ -357,54 +366,56 @@ export function PriceBoard({
           </div>
         </div>
 
-        {sector !== undefined && (
-          <div className="flex flex-col">
-            <Label htmlFor="pricing-sector" className="mb-2">
-              Setor
-            </Label>
-            <Input id="pricing-sector" value={sector} disabled />
+        {(sector !== undefined || !hideUnit || withEstimate) && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {sector !== undefined && (
+              <div className="flex flex-col">
+                <Label htmlFor="pricing-sector" className="mb-2">
+                  Setor
+                </Label>
+                <Input id="pricing-sector" value={sector} disabled />
+              </div>
+            )}
+            {!hideUnit && (
+              <div className="flex flex-col">
+                <Label htmlFor="pricing-unit" className="mb-2">
+                  Unidade comercial
+                </Label>
+                <Input id="pricing-unit" value={unit} disabled />
+              </div>
+            )}
+            {withEstimate && (
+              <div className="flex flex-col">
+                {/* Volume mensal (17/11/2026, P-21): o mesmo número do
+                      patrimônio, aqui só para simular o mês; não grava */}
+                <div className="flex items-center gap-1.5 mb-2">
+                  <Label htmlFor="pricing-volume">Volume mensal</Label>
+                  <InfoHint title="Volume mensal">
+                    <p>
+                      Informe um volume para simular o resultado do mês nesta
+                      janela. Não é gravado.
+                    </p>
+                  </InfoHint>
+                </div>
+                <Input
+                  id="pricing-volume"
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  inputMode="decimal"
+                  placeholder="para simular o mês"
+                  endAdornment={
+                    <span className="whitespace-nowrap text-sm text-gray">
+                      {unit}
+                    </span>
+                  }
+                  value={volume}
+                  onChange={(event) => onVolumeChange?.(event.target.value)}
+                />
+              </div>
+            )}
           </div>
         )}
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {!hideUnit && (
-            <div className="flex flex-col">
-              <Label htmlFor="pricing-unit" className="mb-2">
-                Unidade comercial
-              </Label>
-              <Input id="pricing-unit" value={unit} disabled />
-            </div>
-          )}
-          {/* Sem a unidade ao lado, ocupa a linha inteira */}
-          <div className={cn('flex flex-col', hideUnit && 'sm:col-span-2')}>
-            {/* Volume mensal (17/11/2026, P-21): o mesmo número do
-                      patrimônio, aqui só para simular o mês; não grava */}
-            <div className="flex items-center gap-1.5 mb-2">
-              <Label htmlFor="pricing-volume">Volume mensal</Label>
-              <InfoHint title="Volume mensal">
-                <p>
-                  Informe um volume para simular o resultado do mês nesta
-                  janela. Não é gravado.
-                </p>
-              </InfoHint>
-            </div>
-            <Input
-              id="pricing-volume"
-              type="number"
-              min={0}
-              step="0.01"
-              inputMode="decimal"
-              placeholder="para simular o mês"
-              endAdornment={
-                <span className="whitespace-nowrap text-sm text-gray">
-                  {unit}
-                </span>
-              }
-              value={volume}
-              onChange={(event) => onVolumeChange(event.target.value)}
-            />
-          </div>
-        </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col">
@@ -484,25 +495,35 @@ export function PriceBoard({
           <p className="text-sm text-error-700">{variableProblem}</p>
         )}
 
-        {/* A composição fica embaixo dos campos, e as duas colunas terminam
-            na mesma altura (Maicol, 01/01/2027). No patrimônio ela sobe com
-            a estimativa */}
-        {!estimateSlot && priceBar}
+        {/* A composição do preço fecha o quadro (Maicol, 01/01/2027): embaixo
+            dos campos quando eles são poucos, na largura toda na janela. No
+            patrimônio ela sobe com a estimativa */}
+        {!withEstimate && sector === undefined && priceBar}
       </div>
 
       <div className="flex flex-col gap-4">
         {summaryCard}
 
-        {estimateSlot
-          ? createPortal(
+        {withEstimate &&
+          (estimateSlot ? (
+            createPortal(
               <div className="space-y-4">
                 {estimateCard}
                 {priceBar}
               </div>,
               estimateSlot,
             )
-          : estimateCard}
+          ) : (
+            <>
+              {estimateCard}
+              {priceBar}
+            </>
+          ))}
       </div>
+
+      {!withEstimate && sector !== undefined && (
+        <div className="flex lg:col-span-2">{priceBar}</div>
+      )}
     </div>
   )
   return board

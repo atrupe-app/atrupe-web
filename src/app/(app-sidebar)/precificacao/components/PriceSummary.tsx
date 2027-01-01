@@ -41,8 +41,6 @@ export function PriceSummary({ cost, price }: Props) {
       cost={cost}
       parameters={data?.data || undefined}
       unit=""
-      volume=""
-      onVolumeChange={noop}
     />
   )
 }
