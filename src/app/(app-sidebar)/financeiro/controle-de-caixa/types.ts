@@ -45,8 +45,11 @@ export type MethodRule = {
   isDefault: boolean
   // "Compensar sozinho na data" (01/01/2027): só na regra que provisiona o
   // recebimento, em caixa ou banco. Na data de cada parcela, a provisionada
-  // vira paga sozinha, com a taxa cadastrada na forma lançada como despesa
-  autoCompensate: boolean
+  // vira paga sozinha, com a taxa cadastrada na forma lançada como despesa.
+  // Sem valor enquanto o servidor não manda o campo (as telas publicadas
+  // antes do servidor): aí a opção não aparece e o campo não é enviado, porque
+  // o servidor recusa o campo que não conhece
+  autoCompensate?: boolean
 }
 
 export type BankAccount = {

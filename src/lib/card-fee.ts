@@ -36,17 +36,13 @@ export const suggestedCardFeeOfAll = (
   )
 
 /**
- * A forma é cartão, de crédito ou de débito? Vale o tipo da forma (CRD, DEB);
- * na forma sem tipo, o nome.
+ * A forma é cartão, de crédito ou de débito? Vale o tipo da forma (CRD, DEB),
+ * que toda forma tem. O servidor que ainda não manda o tipo também não sabe
+ * baixar várias parcelas de uma vez: sem o tipo, a resposta é não.
  */
 export function isCardCondition(
   condition: PaymentConditionsType | undefined,
 ): boolean {
   const code = condition?.paymentMethod?.code
-  if (code) return code === 'CRD' || code === 'DEB'
-  const plain = (condition?.paymentMethod?.name ?? '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-  return plain.includes('cartao')
+  return code === 'CRD' || code === 'DEB'
 }

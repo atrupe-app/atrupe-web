@@ -166,7 +166,6 @@ const presetRules = (kind: AccountKind, methods: Method[]): MethodRule[] =>
         (kind === 'CREDIT' && isCredit),
       paymentType: 'PAYSOFF',
       isDefault: false,
-      autoCompensate: false,
     }
   })
 
@@ -249,8 +248,13 @@ export function AccountDialog({
 
   const isNew = !draft.id
   // "Compensar sozinho na data" é do caixa e do banco: a operadora de cartão
-  // se acerta pela liquidação, e o cartão de crédito da empresa não recebe
-  const canAutoCompensate = draft.kind === 'BANK' || draft.kind === 'CASH'
+  // se acerta pela liquidação, e o cartão de crédito da empresa não recebe.
+  // Só aparece quando o servidor já manda a opção nas contas da empresa
+  const autoCompensateKnown = [...accounts, ...(account ? [account] : [])].some(
+    (item) => item.rules.some((rule) => rule.autoCompensate !== undefined),
+  )
+  const canAutoCompensate =
+    autoCompensateKnown && (draft.kind === 'BANK' || draft.kind === 'CASH')
   // O saldo inicial e a data dele se corrigem enquanto a conta não tem
   // nenhum lançamento (regra de 23/10/2026; a API só trava a data depois do
   // histórico, CX-2). Com lançamento, a correção é uma ação própria, com
@@ -744,7 +748,8 @@ export function AccountDialog({
                                 setRule(rule.methodId, {
                                   incomeType: value as SettleMode,
                                   // A opção é só de quem provisiona
-                                  ...(value === 'PROVISION'
+                                  ...(value === 'PROVISION' ||
+                                  rule.autoCompensate === undefined
                                     ? {}
                                     : { autoCompensate: false }),
                                 })
@@ -759,7 +764,7 @@ export function AccountDialog({
                               <div className="mt-2 flex items-center gap-1.5">
                                 <label className="inline-flex cursor-pointer select-none items-center gap-2 text-sm text-gray-700">
                                   <Checkbox
-                                    checked={rule.autoCompensate}
+                                    checked={!!rule.autoCompensate}
                                     onCheckedChange={(checked) =>
                                       setRule(rule.methodId, {
                                         autoCompensate: !!checked,
