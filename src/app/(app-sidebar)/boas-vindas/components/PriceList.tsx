@@ -66,7 +66,7 @@ export function PriceList({
       if (rows) rows.push(product)
       else bySector.set(product.sector, [product])
     }
-    return [...bySector.entries()]
+    return Array.from(bySector.entries())
   }, [products, search, showAll])
 
   const items = products.flatMap((product): PriceItem[] => {

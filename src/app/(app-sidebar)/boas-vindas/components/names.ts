@@ -28,7 +28,7 @@ export function tidyName(text: string | null | undefined) {
         return word
       }
       return lower.replace(
-        /(^|[-/('’.&])(\p{L})/gu,
+        /(^|[-/('’.&])([a-zà-ÿ])/g,
         (_, before: string, letter: string) => before + letter.toUpperCase(),
       )
     })

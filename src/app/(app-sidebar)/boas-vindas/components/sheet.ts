@@ -44,7 +44,9 @@ export function centsOf(cell: unknown): number | null {
 }
 
 const isName = (cell: unknown): cell is string =>
-  typeof cell === 'string' && /\p{L}{2,}/u.test(cell) && centsOf(cell) === null
+  typeof cell === 'string' &&
+  /[A-Za-zÀ-ÿ]{2,}/.test(cell) &&
+  centsOf(cell) === null
 
 /** A coluna com mais células que servem; o cabeçalho certo desempata. */
 function bestColumn(

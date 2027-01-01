@@ -123,7 +123,7 @@ function examplesOf(products: SetupBaseProduct[]) {
   const names = products
     .slice(0, 3)
     .map(({ name }, index) =>
-      index && !/^\S*\p{Lu}{2}/u.test(name)
+      index && !/^\S*[A-ZÀ-Þ]{2}/.test(name)
         ? name.charAt(0).toLowerCase() + name.slice(1)
         : name,
     )
