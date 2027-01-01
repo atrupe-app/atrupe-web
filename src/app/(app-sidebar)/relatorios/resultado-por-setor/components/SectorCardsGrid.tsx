@@ -20,7 +20,7 @@ import { formatCurrencyToBrl } from '@/lib/utils'
 import { periodFiltersOf } from '../period'
 
 // Types
-import type { SectorResult } from '../types'
+import type { SectorPortion, SectorResult } from '../types'
 import type { SearchParamsType } from '@/types/coreTypes'
 import { Separator } from '@/components/ui/separator'
 
@@ -31,11 +31,19 @@ function Figures({
   value,
   cost,
   result,
+  parts,
   strong,
 }: {
   value: number
   cost?: number
   result?: number
+  // A venda por natureza, como no legado: o que o setor cobrou pelo próprio
+  // trabalho separado do material e do terceirizado
+  parts?: {
+    work?: SectorPortion
+    material?: SectorPortion
+    outsourced?: SectorPortion
+  }
   strong?: boolean
 }) {
   const label = strong ? 'type-kpi-label' : 'text-sm text-gray'
@@ -59,6 +67,30 @@ function Figures({
           {formatCurrencyToBrl(value)}
         </span>
       </div>
+      {/* Do que a venda é feita: só aparece no setor que vendeu. O
+          terceirizado, só quando houve */}
+      {value > 0 &&
+        parts?.work &&
+        (
+          [
+            // O serviço do setor: o que ele cobrou por máquina e mão de obra
+            ['Serviço', parts.work.value],
+            ['Material', parts.material?.value ?? 0],
+            ['Terceirizado', parts.outsourced?.value ?? 0],
+          ] as const
+        )
+          .filter(([name, part]) => name !== 'Terceirizado' || part > 0)
+          .map(([name, part]) => (
+            <div
+              key={name}
+              className="flex items-center justify-between gap-3 pl-3"
+            >
+              <span className="text-sm text-gray">{name}</span>
+              <span className="whitespace-nowrap text-sm text-gray-700">
+                {formatCurrencyToBrl(part)}
+              </span>
+            </div>
+          ))}
       <div className="flex items-center justify-between">
         <span className="text-sm text-gray">Custo</span>
         <span className="text-sm text-gray-900">
@@ -103,7 +135,12 @@ function SectorCard({ sector }: { sector: SectorResult }) {
         {sector.isActive === false && <Badge variant="neutral">Inativo</Badge>}
       </div>
       <Separator />
-      <Figures value={sector.value} cost={sector.cost} result={sector.result} />
+      <Figures
+        value={sector.value}
+        cost={sector.cost}
+        result={sector.result}
+        parts={sector}
+      />
     </Card>
   )
 }
@@ -112,10 +149,16 @@ function GeneralCard({
   total,
   cost,
   result,
+  parts,
 }: {
   total: number
   cost?: number
   result?: number
+  parts?: {
+    work?: SectorPortion
+    material?: SectorPortion
+    outsourced?: SectorPortion
+  }
 }) {
   return (
     <Card className="p-6">
@@ -132,7 +175,7 @@ function GeneralCard({
         <span className="font-semibold text-gray-900">Geral</span>
       </div>
       <Separator />
-      <Figures value={total} cost={cost} result={result} strong />
+      <Figures value={total} cost={cost} result={result} parts={parts} strong />
     </Card>
   )
 }
@@ -197,6 +240,11 @@ export function SectorCardsGrid({ searchParams }: SearchParamsType) {
             total={data.generalTotal}
             cost={data.generalCost}
             result={data.generalResult}
+            parts={{
+              work: data.generalWork,
+              material: data.generalMaterial,
+              outsourced: data.generalOutsourced,
+            }}
           />
         </div>
       </div>

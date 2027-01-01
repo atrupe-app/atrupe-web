@@ -29507,8 +29507,16 @@
     "es": "{percentage} del administrativo",
     "en": "{percentage} of administrative cost"
   },
-  "da654f3df5": {
-    "es": ", es cuánto necesita vender cada sector para pagar su propio costo. La cuenta no descuenta el material de cada trabajo.",
-    "en": ", this is how much each department needs to sell to cover its own cost. The calculation does not deduct the material of each job."
+  "a3e65222b9": {
+    "es": "Servicio vendido",
+    "en": "Service sold"
+  },
+  "5743a80e70": {
+    "es": "Ventas del sector",
+    "en": "Department sales"
+  },
+  "e8c11d7cbb": {
+    "es": ", es cuánto necesita vender cada sector para pagar su propio costo. La cuenta compara con el servicio vendido por el sector (máquina y mano de obra): el material y lo tercerizado quedan aparte.",
+    "en": ", this is how much each department needs to sell to cover its own cost. The calculation compares against the service sold by the department (machine and labor): material and outsourced work are kept apart."
   }
 }

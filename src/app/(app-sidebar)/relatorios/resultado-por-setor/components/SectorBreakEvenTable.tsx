@@ -4,7 +4,9 @@
 // custos do legado (legado-vivasign-relatorios.md §1; Maicol, 01/01/2027):
 // uma linha por setor com o custo próprio, o administrativo recebido com o
 // percentual, o custo total e quanto o setor precisa vender para pagá-lo, ao
-// lado do que vendeu no período. Em dois blocos, como lá e como a aba "Por
+// lado do que vendeu no período em máquina e mão de obra (o material e o
+// terceirizado saem à parte: são custo variável da venda e quase sempre dão
+// resultado; o que nem sempre se paga é o equipamento e o custo do setor). Em dois blocos, como lá e como a aba "Por
 // setor" da Base de custos: os produtivos, com o ponto, e os administrativos,
 // cujo custo é o que os produtivos recebem. Só no plano com a Base de custos
 // e para quem a vê: sem isso a API não responde e o quadro não aparece.
@@ -122,6 +124,19 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
       ['Outros custos', row.other],
     ] as const
 
+  // O que o setor vendeu, por natureza; o terceirizado só quando houve
+  const sales = (row: SectorBreakEvenRow) =>
+    (
+      [
+        ['Serviço (máquina e mão de obra)', row.work],
+        ['Material', row.material],
+        ['Terceirizado', row.outsourced],
+      ] as const
+    ).filter(
+      ([label, part]) =>
+        label !== 'Terceirizado' || part.value > 0 || part.cost > 0,
+    )
+
   // ActionButton usa Tooltip, que exige um TooltipProvider acima
   return (
     <Card>
@@ -144,7 +159,7 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
                   <TableHead numeric>
                     Precisa vender {periodLabel(data)}
                   </TableHead>
-                  <TableHead numeric>Vendido</TableHead>
+                  <TableHead numeric>Serviço vendido</TableHead>
                   <TableHead numeric>Falta vender</TableHead>
                 </TableRow>
               </TableHeader>
@@ -197,18 +212,70 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
                         </TableCell>
                       </TableRow>
                       {isExpanded && (
-                        <TableRow className="bg-gray-50">
+                        <TableRow className="bg-gray-50 hover:bg-gray-50">
                           <TableCell />
                           <TableCell colSpan={data.isDistributing ? 7 : 6}>
-                            <div className="flex flex-wrap gap-x-8 gap-y-1 text-sm">
-                              {origins(row).map(([label, value]) => (
-                                <span key={label}>
-                                  <span className="text-gray">{label}</span>{' '}
-                                  <span className="font-medium text-gray-900">
-                                    {money(value)}
+                            <div className="space-y-3 py-1">
+                              {/* De onde vem o custo do setor, com os nomes
+                                  da Base de custos */}
+                              <div className="flex flex-wrap gap-x-8 gap-y-1 text-sm">
+                                {origins(row).map(([label, value]) => (
+                                  <span key={label}>
+                                    <span className="text-gray">{label}</span>{' '}
+                                    <span className="font-medium text-gray-900">
+                                      {money(value)}
+                                    </span>
                                   </span>
-                                </span>
-                              ))}
+                                ))}
+                              </div>
+                              {/* O que o setor vendeu, por natureza: o
+                                  material e o terceirizado à parte do que
+                                  foi cobrado pelo trabalho dele, como no
+                                  legado */}
+                              <table className="w-full max-w-[560px] text-sm">
+                                <thead>
+                                  <tr className="text-left text-gray">
+                                    <th className="py-1 font-normal">
+                                      Vendas do setor
+                                    </th>
+                                    <th className="py-1 text-right font-normal">
+                                      Vendido
+                                    </th>
+                                    <th className="py-1 text-right font-normal">
+                                      Custo
+                                    </th>
+                                    <th className="py-1 text-right font-normal">
+                                      Resultado
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {sales(row).map(([label, part]) => (
+                                    <tr key={label}>
+                                      <td className="py-1 text-gray-900">
+                                        {label}
+                                      </td>
+                                      <td className="py-1 text-right">
+                                        {formatCurrencyToBrl(part.value)}
+                                      </td>
+                                      <td className="py-1 text-right">
+                                        {formatCurrencyToBrl(part.cost)}
+                                      </td>
+                                      <td
+                                        className={`py-1 text-right font-medium ${
+                                          part.value - part.cost < 0
+                                            ? 'text-error-700'
+                                            : 'text-success-700'
+                                        }`}
+                                      >
+                                        {formatCurrencyToBrl(
+                                          part.value - part.cost,
+                                        )}
+                                      </td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
                             </div>
                           </TableCell>
                         </TableRow>
@@ -296,7 +363,8 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
             Precificação
           </Link>
           , é quanto cada setor precisa vender para pagar o próprio custo. A
-          conta não desconta o material de cada trabalho.
+          conta compara com o serviço vendido pelo setor (máquina e mão de
+          obra): o material e o terceirizado ficam à parte.
         </p>
       </CardContent>
     </Card>

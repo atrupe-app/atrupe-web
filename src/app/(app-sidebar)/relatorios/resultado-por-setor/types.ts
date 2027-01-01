@@ -1,5 +1,11 @@
 // Types for Sector Report (Resultado por Setor)
 
+// A venda e o custo de uma parte, em centavos
+export interface SectorPortion {
+  value: number
+  cost: number
+}
+
 export interface SectorResult {
   id: string
   name: string
@@ -12,6 +18,11 @@ export interface SectorResult {
   // com a base de custos no plano e a permissão do resultado da venda
   cost?: number
   result?: number
+  // A venda e o custo por natureza, como no legado: o trabalho do setor
+  // (máquina e mão de obra), o material e o terceirizado
+  work?: SectorPortion
+  material?: SectorPortion
+  outsourced?: SectorPortion
 }
 
 export interface SectorReportData {
@@ -19,6 +30,9 @@ export interface SectorReportData {
   generalTotal: number
   generalCost?: number
   generalResult?: number
+  generalWork?: SectorPortion
+  generalMaterial?: SectorPortion
+  generalOutsourced?: SectorPortion
 }
 
 // O custo e o ponto de equilíbrio de cada setor, no modelo do relatório de
@@ -45,7 +59,14 @@ export interface SectorBreakEvenRow {
   percentage: number
   receivedCost: number | null
   totalCost: number | null
+  // O que o setor cobrou pelo próprio trabalho (máquina e mão de obra): é
+  // com ele que o ponto de equilíbrio compara
   sold: number
+  work: SectorPortion
+  // O material e o terceirizado vendidos pelo setor, à parte
+  material: SectorPortion
+  outsourced: SectorPortion
+  soldTotal: number
   // O setor administrativo não tem ponto: o custo dele é o que os
   // produtivos recebem
   breakEven: SectorBreakEven | null

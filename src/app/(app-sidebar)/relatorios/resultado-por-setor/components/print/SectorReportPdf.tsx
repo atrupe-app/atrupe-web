@@ -56,9 +56,10 @@ const styles = StyleSheet.create({
   },
   colSector: { width: '70%' },
   colValue: { width: '30%', textAlign: 'right' },
-  // Com o custo (01/01/2027): setor, vendas, custo e resultado
-  colSectorNarrow: { width: '40%' },
-  colFigure: { width: '20%', textAlign: 'right' },
+  // Com o custo (01/01/2027): setor; a venda por natureza (máquina e mão de
+  // obra, material e terceirizado); vendas, custo e resultado
+  colSectorNarrow: { width: '28%' },
+  colFigure: { width: '12%', textAlign: 'right' },
   // Table Row
   tableRow: {
     flexDirection: 'row',
@@ -125,6 +126,14 @@ export function SectorReportPdf({ data, exportSignature }: Props) {
           {sector.isActive === false ? `${sector.name} (inativo)` : sector.name}
         </Text>
       </View>
+      {withCost &&
+        [sector.work, sector.material, sector.outsourced].map((part, index) => (
+          <View key={index} style={styles.colFigure}>
+            <Text style={styles.cellValue}>
+              {formatCurrencyToBrl(part?.value ?? 0)}
+            </Text>
+          </View>
+        ))}
       <View style={valueCol}>
         <Text style={styles.cellValue}>
           {formatCurrencyToBrl(sector.value)}
@@ -166,6 +175,12 @@ export function SectorReportPdf({ data, exportSignature }: Props) {
             <View style={sectorCol}>
               <Text style={styles.tableHeaderCell}>SETOR</Text>
             </View>
+            {withCost &&
+              ['SERVIÇO', 'MATERIAL', 'TERCEIRIZADO'].map((label) => (
+                <View key={label} style={styles.colFigure}>
+                  <Text style={styles.tableHeaderCell}>{label}</Text>
+                </View>
+              ))}
             <View style={valueCol}>
               <Text style={styles.tableHeaderCell}>
                 {withCost ? 'VENDAS' : 'RESULTADO'}
@@ -191,6 +206,18 @@ export function SectorReportPdf({ data, exportSignature }: Props) {
             <View style={sectorCol}>
               <Text style={styles.totalText}>TOTAL GERAL</Text>
             </View>
+            {withCost &&
+              [
+                data.generalWork,
+                data.generalMaterial,
+                data.generalOutsourced,
+              ].map((part, index) => (
+                <View key={index} style={styles.colFigure}>
+                  <Text style={styles.totalValue}>
+                    {formatCurrencyToBrl(part?.value ?? 0)}
+                  </Text>
+                </View>
+              ))}
             <View style={valueCol}>
               <Text style={styles.totalValue}>
                 {formatCurrencyToBrl(data.generalTotal)}

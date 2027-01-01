@@ -18,7 +18,15 @@ export function generateSectorExcel(
   // Header row
   rows.push(
     withCost
-      ? ['Setor', 'Vendas', 'Custo', 'Resultado']
+      ? [
+          'Setor',
+          'Serviço',
+          'Material',
+          'Terceirizado',
+          'Vendas',
+          'Custo',
+          'Resultado',
+        ]
       : ['Setor', 'Resultado'],
   )
 
@@ -26,6 +34,14 @@ export function generateSectorExcel(
   data.sectors.forEach((sector) => {
     rows.push([
       sector.isActive === false ? `${sector.name} (inativo)` : sector.name,
+      // A venda por natureza, antes do total
+      ...(withCost
+        ? [
+            sector.work?.value ?? 0,
+            sector.material?.value ?? 0,
+            sector.outsourced?.value ?? 0,
+          ]
+        : []),
       sector.value,
       ...(withCost ? [sector.cost ?? 0, sector.result ?? 0] : []),
     ])
@@ -34,6 +50,13 @@ export function generateSectorExcel(
   // Total row
   rows.push([
     'TOTAL GERAL',
+    ...(withCost
+      ? [
+          data.generalWork?.value ?? 0,
+          data.generalMaterial?.value ?? 0,
+          data.generalOutsourced?.value ?? 0,
+        ]
+      : []),
     data.generalTotal,
     ...(withCost ? [data.generalCost ?? 0, data.generalResult ?? 0] : []),
   ])
@@ -45,14 +68,15 @@ export function generateSectorExcel(
   // Set column widths
   ws['!cols'] = [
     { wch: 35 }, // Setor
-    { wch: 20 }, // Resultado (ou Vendas)
-    ...(withCost ? [{ wch: 20 }, { wch: 20 }] : []), // Custo e Resultado
+    // Sem o custo: só o Resultado. Com ele: as três partes da venda, Vendas,
+    // Custo e Resultado
+    ...Array.from({ length: withCost ? 6 : 1 }, () => ({ wch: 22 })),
   ]
 
   // Format value columns as currency
   const range = XLSX.utils.decode_range(ws['!ref'] || 'A1')
   for (let r = 1; r <= range.e.r; r++) {
-    for (let c = 1; c <= (withCost ? 3 : 1); c++) {
+    for (let c = 1; c <= (withCost ? 6 : 1); c++) {
       const valueCell = ws[XLSX.utils.encode_cell({ r, c })]
       if (valueCell && typeof valueCell.v === 'number') {
         valueCell.t = 's'
