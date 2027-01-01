@@ -151,7 +151,10 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
                 <TableRow className="bg-gray-50">
                   <TableHead className="w-[5%]" />
                   <TableHead className="w-[20%]">Setores produtivos</TableHead>
-                  <TableHead numeric>Custo próprio</TableHead>
+                  {/* O custo próprio fica no detalhe do setor: com o
+                      repasse ligado, a coluna a mais empurrava "Falta
+                      vender" para fora da tela em 1.085 px; sem repasse,
+                      repetia o custo total */}
                   {data.isDistributing && (
                     <TableHead numeric>Administrativo recebido</TableHead>
                   )}
@@ -185,7 +188,6 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
                         <TableCell className="font-medium">
                           {row.name}
                         </TableCell>
-                        <TableCell numeric>{money(row.ownCost)}</TableCell>
                         {data.isDistributing && (
                           <TableCell numeric>
                             {money(row.receivedCost)}
@@ -214,12 +216,15 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
                       {isExpanded && (
                         <TableRow className="bg-gray-50 hover:bg-gray-50">
                           <TableCell />
-                          <TableCell colSpan={data.isDistributing ? 7 : 6}>
+                          <TableCell colSpan={data.isDistributing ? 6 : 5}>
                             <div className="space-y-3 py-1">
                               {/* De onde vem o custo do setor, com os nomes
                                   da Base de custos */}
                               <div className="flex flex-wrap gap-x-8 gap-y-1 text-sm">
-                                {origins(row).map(([label, value]) => (
+                                {[
+                                  ...origins(row),
+                                  ['Custo próprio', row.ownCost] as const,
+                                ].map(([label, value]) => (
                                   <span key={label}>
                                     <span className="text-gray">{label}</span>{' '}
                                     <span className="font-medium text-gray-900">
@@ -286,9 +291,6 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
                 <TableRow className="bg-gray-50 hover:bg-gray-50">
                   <TableCell />
                   <TableCell className="font-semibold">Total</TableCell>
-                  <TableCell numeric className="font-semibold">
-                    {formatCurrencyToBrl(sum(productive, (row) => row.ownCost))}
-                  </TableCell>
                   {data.isDistributing && (
                     <TableCell numeric className="font-semibold">
                       {formatCurrencyToBrl(
