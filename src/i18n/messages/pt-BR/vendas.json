@@ -519,6 +519,7 @@
     "startingAt": "a partir de",
     "enterTheServiceName": "Informe o nome do serviço",
     "enterTheSupplier": "Informe o fornecedor",
+    "enterTheDepartment": "Informe o setor",
     "enterTheQuantity": "Informe a quantidade",
     "enterTheOutsourcedCost": "Informe o custo do terceirizado",
     "editOutsourcedItem": "Editar terceirizado",
