@@ -259,13 +259,20 @@ export const transcribeAiMedia = async (formData: FormData) => {
 export const createAiQuotationDraft = async ({
   text,
   quotationId,
+  sampleClient,
 }: {
   text: string
   quotationId?: string
+  // Sem cliente no pedido, vale o Cliente Exemplo (o primeiro orçamento)
+  sampleClient?: boolean
 }) => {
   const res = await createItemNew({
     route: `${BASE_ROUTE}/quotation-draft`,
-    data: { text, ...(quotationId ? { quotationId } : {}) },
+    data: {
+      text,
+      ...(quotationId ? { quotationId } : {}),
+      ...(sampleClient ? { sampleClient } : {}),
+    },
   })
   if (!res.success) {
     return {

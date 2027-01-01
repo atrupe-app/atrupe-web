@@ -40,6 +40,7 @@ import {
   channelFromParam,
   channelUrl,
 } from '@/config/channels'
+import { WELCOME_PAGE } from '@/config/routes'
 
 // Icons
 import { IconArrowRight, IconLock, IconMail } from '@tabler/icons-react'
@@ -71,25 +72,6 @@ const noSubscription = () => () => {}
 /** Por onde a pessoa chegou ao beta, para a saudação acima do formulário. */
 type BetaWelcome = 'aceite' | 'cadastro' | 'provedor'
 
-/**
- * Liga o Academy na entrada do usuário que acabou de entrar, como o fim do
- * cadastro faz no endereço de sempre.
- */
-async function rememberAcademyOnLogin() {
-  // Aguardar um momento para a sessão ser estabelecida
-  await new Promise((resolve) => setTimeout(resolve, 100))
-  const { getSession } = await import('next-auth/react')
-  // Sem o aviso às abas (lib/cookies-da-sessao.ts), como abaixo
-  const session = await getSession({ broadcast: false })
-  const userId = session?.user?.userId
-  if (!userId) return
-  const academyPrefs = JSON.parse(
-    localStorage.getItem('academyPreferences') || '{}',
-  )
-  academyPrefs[userId] = true
-  localStorage.setItem('academyPreferences', JSON.stringify(academyPrefs))
-}
-
 export function LoginForm({
   provedores,
   emailSemConta = null,
@@ -119,9 +101,6 @@ export function LoginForm({
     channelFromParam(searchParams.get('versao')),
   )
 
-  // Só destinos internos: um ?to=https://… levaria a pessoa para fora logo
-  // depois de ela digitar a senha.
-  const redirectUrl = safeRedirectPath(searchParams.get('to'))
   // A sessão caiu por bloqueio (SEG-4): o motivo aparece já na entrada
   const blockedOnArrival = searchParams.has('bloqueado')
   // Veio do endereço de sempre, e o ingresso já tinha vencido
@@ -143,6 +122,16 @@ export function LoginForm({
   // ela entra pelo mesmo botão, e não com senha
   const arrivedFromProviderSignup =
     IS_BETA_APP && searchParams.get('cadastro') === 'provedor'
+  // Só destinos internos: um ?to=https://… levaria a pessoa para fora logo
+  // depois de ela digitar a senha.
+  const requested = safeRedirectPath(searchParams.get('to'))
+  // O cadastro do endereço de sempre ainda manda a conta nova ao Academy, que
+  // deu lugar à conversa de boas-vindas (31/12/2026)
+  const redirectUrl =
+    (arrivedFromSignup || arrivedFromProviderSignup) &&
+    requested === '/academy/start'
+      ? WELCOME_PAGE
+      : requested
   // Chegou do aceite da entrada no beta (caixa de aviso do endereço de
   // sempre): a empresa já está aqui, e a pessoa entra com o mesmo usuário
   const [welcomeToBeta, setWelcomeToBeta] = useState<BetaWelcome | null>(() => {
@@ -248,10 +237,6 @@ export function LoginForm({
       // fundo gravado só aparecia depois de um F5 (03/12/2026). A entrada é
       // uma navegação completa, como a saída (/logout)
       const enter = (target: string) => window.location.assign(target)
-      // A conta acabou de nascer no endereço de sempre, cujo cadastro liga o
-      // Academy na entrada. A preferência fica guardada por endereço, e aqui
-      // ela ainda não existe
-      if (arrivedFromSignup) await rememberAcademyOnLogin()
       // Se não há URL de redirecionamento específica, verificar preferência da academy
       if (!redirectUrl) {
         // Aguardar um momento para a sessão ser estabelecida

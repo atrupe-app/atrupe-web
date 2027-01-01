@@ -11,7 +11,7 @@ export const AI_ACCESS_KEY = ['ai-access-status']
 
 export function useAiAccess() {
   const queryClient = useQueryClient()
-  const { data, refetch } = useQuery({
+  const { data, isLoading, refetch } = useQuery({
     queryKey: AI_ACCESS_KEY,
     queryFn: () => getAiAccessStatus(),
     staleTime: 60_000,
@@ -38,7 +38,15 @@ export function useAiAccess() {
     [queryClient],
   )
 
-  return { access, visible, exceeded, unavailable, refetch, setQuotaExceeded }
+  return {
+    access,
+    visible,
+    exceeded,
+    unavailable,
+    isLoading,
+    refetch,
+    setQuotaExceeded,
+  }
 }
 
 // "12 de 300 mensagens este mês · renova em 01/11"

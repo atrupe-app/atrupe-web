@@ -5,10 +5,12 @@
 // vai para o campo, para a pessoa conferir. No chat vale só o áudio, e a
 // pergunta segue sozinha ao parar a gravação (30/12/2026). O arquivo não
 // fica guardado. No "Montar com IA" a leitura conta uma mensagem na cota; no
-// chat, só a pergunta conta.
+// chat, só a pergunta conta. No primeiro orçamento das boas-vindas, os dois
+// botões ficam ao lado do campo, e o pedido também segue sozinho (31/12/2026).
 
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import {
+  IconCamera,
   IconMicrophone,
   IconPaperclip,
   IconPlayerStopFilled,
@@ -16,21 +18,13 @@ import {
 } from '@tabler/icons-react'
 import { toast } from 'sonner'
 
-import { transcribeAiMedia } from '@/actions/ai-chat'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { useAiAccess } from '@/hooks/useAiAccess'
 import { cn } from '@/lib/utils'
 import type { AiTranscription } from '@/types/ai-chat'
-import {
-  AI_AUDIO_ACCEPT,
-  AI_IMAGE_ACCEPT,
-  AI_MEDIA_MAX_BYTES,
-  isImageFile,
-  recordingTime,
-  shrinkImage,
-} from './ai-media'
+import { AI_AUDIO_ACCEPT, AI_IMAGE_ACCEPT, recordingTime } from './ai-media'
 import { recorderErrorMessage, useAiRecorder } from './useAiRecorder'
+import { useAiTranscription } from './useAiTranscription'
 
 export function AiMediaInput({
   purpose,
@@ -41,38 +35,19 @@ export function AiMediaInput({
   // order: o "Montar com IA" (áudio e foto); chat: o microfone do chat
   purpose: 'order' | 'chat'
   disabled?: boolean
-  // Só os ícones, ao lado do campo do chat
+  // Só os ícones, ao lado do campo
   compact?: boolean
   onText: (transcription: AiTranscription) => void
 }) {
-  const { setQuotaExceeded, refetch } = useAiAccess()
-  const [busy, setBusy] = useState(false)
+  const { busy, transcribe } = useAiTranscription(purpose)
   const fileInput = useRef<HTMLInputElement>(null)
   const recorder = useAiRecorder((file) => {
-    transcribe(file)
+    read(file)
   })
 
-  async function transcribe(original: File) {
-    const file = isImageFile(original) ? await shrinkImage(original) : original
-    if (file.size > AI_MEDIA_MAX_BYTES) {
-      toast.error(
-        'O arquivo passa de 4 MB. Envie um áudio mais curto ou uma foto menor.',
-      )
-      return
-    }
-    setBusy(true)
-    const form = new FormData()
-    form.append('file', file, file.name)
-    form.append('purpose', purpose)
-    const res = await transcribeAiMedia(form)
-    setBusy(false)
-    if (!res.success || !res.data) {
-      if (res.status === 429) setQuotaExceeded()
-      toast.error(res.message || 'Não foi possível ler o arquivo.')
-      return
-    }
-    refetch()
-    onText(res.data)
+  async function read(file: File) {
+    const transcription = await transcribe(file)
+    if (transcription) onText(transcription)
   }
 
   async function startRecording() {
@@ -84,9 +59,11 @@ export function AiMediaInput({
   }
 
   const accept =
-    purpose === 'order'
-      ? `${AI_AUDIO_ACCEPT},${AI_IMAGE_ACCEPT}`
-      : AI_AUDIO_ACCEPT
+    purpose === 'chat'
+      ? AI_AUDIO_ACCEPT
+      : compact
+        ? AI_IMAGE_ACCEPT
+        : `${AI_AUDIO_ACCEPT},${AI_IMAGE_ACCEPT}`
 
   const fileField = (
     <input
@@ -97,7 +74,7 @@ export function AiMediaInput({
       onChange={(event) => {
         const file = event.target.files?.[0]
         event.target.value = ''
-        if (file) transcribe(file)
+        if (file) read(file)
       }}
     />
   )
@@ -190,19 +167,38 @@ export function AiMediaInput({
   }
 
   if (compact) {
+    const chat = purpose === 'chat'
     return (
-      <Button
-        type="button"
-        variant="neutralOutline"
-        size="iconMd"
-        isLoading={busy}
-        disabled={disabled || busy}
-        aria-label="Gravar a pergunta por áudio"
-        title="Gravar a pergunta por áudio"
-        onClick={startRecording}
-      >
-        <Icon icon={IconMicrophone} size="md" />
-      </Button>
+      <>
+        {!chat && (
+          <Button
+            type="button"
+            variant="neutralOutline"
+            size="iconMd"
+            disabled={disabled || busy}
+            aria-label="Enviar uma foto"
+            title="Enviar uma foto"
+            onClick={() => fileInput.current?.click()}
+          >
+            <Icon icon={IconCamera} size="md" />
+          </Button>
+        )}
+        <Button
+          type="button"
+          variant="neutralOutline"
+          size="iconMd"
+          isLoading={busy}
+          disabled={disabled || busy}
+          aria-label={
+            chat ? 'Gravar a pergunta por áudio' : 'Responder por áudio'
+          }
+          title={chat ? 'Gravar a pergunta por áudio' : 'Responder por áudio'}
+          onClick={startRecording}
+        >
+          <Icon icon={IconMicrophone} size="md" />
+        </Button>
+        {!chat && fileField}
+      </>
     )
   }
 

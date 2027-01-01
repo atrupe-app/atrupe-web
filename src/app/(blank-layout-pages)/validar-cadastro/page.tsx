@@ -27,6 +27,7 @@ import { safeRedirectPath } from '@/lib/safeRedirect'
 
 // Config
 import { BETA_APP_URL, IS_BETA_APP, channelUrl } from '@/config/channels'
+import { WELCOME_PAGE } from '@/config/routes'
 
 // Components
 import { toast } from 'sonner'
@@ -148,7 +149,7 @@ export default function ValidationPage() {
         // antes da saída, o que também dá tempo ao evento do cadastro.
         const startsInBeta = signupResponse.data?.beta
         if (startsInBeta !== undefined && startsInBeta !== IS_BETA_APP) {
-          const destination = safeRedirectPath(redirectTo) ?? '/academy/start'
+          const destination = safeRedirectPath(redirectTo) ?? WELCOME_PAGE
           clearSignupData()
           while (currentProgress < 100) {
             await new Promise((resolve) => setTimeout(resolve, 60))
@@ -207,27 +208,10 @@ export default function ValidationPage() {
           clearSignupData()
           setProgress(100)
 
-          // Buscar a sessão para obter o userId
-          const { getSession } = await import('next-auth/react')
-          // Sem o aviso às abas: a própria aba também o recebe e busca a sessão
-          // de novo, sem esperar, enquanto a página seguinte já grava a dela
-          // (lib/cookies-da-sessao.ts)
-          const session = await getSession({ broadcast: false })
-
-          if (session?.user?.userId) {
-            const academyPrefs = JSON.parse(
-              localStorage.getItem('academyPreferences') || '{}',
-            )
-            academyPrefs[session.user.userId] = true
-            localStorage.setItem(
-              'academyPreferences',
-              JSON.stringify(academyPrefs),
-            )
-          }
-
           // Quem veio de um endereço protegido volta para ele; os demais
-          // começam pelo Academy.
-          router.replace(destination ?? '/academy/start')
+          // começam pela conversa que prepara a conta (31/12/2026), com o
+          // Academy a um clique.
+          router.replace(destination ?? WELCOME_PAGE)
         }
       } catch (error) {
         setProgress(0)

@@ -18,6 +18,7 @@ import {
   useDashboardValues,
 } from './DashboardValuesContext'
 
+import { SetupCard } from '@/components/account-setup/SetupCard'
 import { FollowUpToday } from './FollowUpToday'
 import { FiscalOnboardingBanner } from './FiscalOnboardingBanner'
 import { ProductionSectorsBanner } from './ProductionSectorsSetup'
@@ -227,6 +228,9 @@ function DashboardContent() {
           <ReleaseNotesBell />
         </div>
       </div>
+
+      {/* A configuração inicial, até a conta ficar pronta (31/12/2026) */}
+      <SetupCard />
 
       {/* As ações a conferir: só do administrador (24/12/2026) */}
       {isAdmin && <SuspiciousActions />}

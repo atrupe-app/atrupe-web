@@ -2,6 +2,7 @@
 import Link from 'next/link'
 
 // Components
+import { OutsideWelcome } from '@/components/account-setup/OutsideWelcome'
 import { Button } from '@/components/ui/button'
 
 // Icons
@@ -42,7 +43,7 @@ export async function TrialExpiredAlert() {
       (1000 * 60 * 60 * 24),
   )
 
-  return (
+  const strip = (
     <div
       className={cn(
         'border-b z-50',
@@ -94,5 +95,12 @@ export async function TrialExpiredAlert() {
         </Button>
       </div>
     </div>
+  )
+
+  // Com dias pela frente, a faixa não disputa a primeira conversa
+  return isExpired || trialOneDayLeft ? (
+    strip
+  ) : (
+    <OutsideWelcome>{strip}</OutsideWelcome>
   )
 }

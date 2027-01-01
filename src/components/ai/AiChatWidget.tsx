@@ -13,6 +13,10 @@
 //
 // Desde 29/12/2026, o aviso que a pessoa ainda não viu abre um balão ao lado
 // do botão (AiNoticeBalloon).
+//
+// Desde 31/12/2026, a configuração inicial da conta aparece aqui: o anel do
+// botão com os passos prontos, o balão do próximo e a lista dos seis, na
+// conversa "Boas-vindas". Sem a IA na conta, o botão leva só à lista.
 
 import {
   FormEvent,
@@ -36,6 +40,12 @@ import { Icon } from '@/components/ui/icon'
 import { toast } from 'sonner'
 
 import {
+  SetupBalloon,
+  SetupList,
+  SetupRing,
+} from '@/components/account-setup/SetupGuide'
+import { isSetupRunning, welcomePath } from '@/components/account-setup/steps'
+import {
   deleteAiConversation,
   getAiConversations,
   getAiMessages,
@@ -52,6 +62,7 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
+import { HOME_PAGE, WELCOME_PAGE } from '@/config/routes'
 import { cn } from '@/lib/utils'
 import type {
   AiMessage,
@@ -65,6 +76,7 @@ import { AiAnswerFooter } from './AiAnswerFooter'
 import { AiMediaInput } from './AiMediaInput'
 import { AiNoticeBalloon } from './AiNoticeBalloon'
 import { AiStartPanel, SuggestionChip } from './AiStartPanel'
+import { useAccountSetup } from '@/hooks/useAccountSetup'
 import { useAiAccess, quotaText } from '@/hooks/useAiAccess'
 import { useAiDailySummary } from '@/hooks/useAiDailySummary'
 import { useAiNotices } from '@/hooks/useAiNotices'
@@ -117,7 +129,18 @@ export function AiChatWidget() {
   const { access, visible, exceeded, refetch, setQuotaExceeded } = useAiAccess()
   const daily = useAiDailySummary(visible)
   const { mark } = useAiNotices()
+  const { setup, refresh: refreshSetup } = useAccountSetup()
   const [open, setOpen] = useState(false)
+  // A configuração inicial em andamento: o anel, o balão e a lista
+  const guide = isSetupRunning(setup)
+  // A que a pessoa já encerrou só traz os passos quando a janela abre
+  const { setup: closedSetup } = useAccountSetup({
+    full: true,
+    enabled: open && !!setup?.closed,
+  })
+  const progress = setup?.steps ? setup : closedSetup
+  // A conversa "Boas-vindas", com os passos, no lugar do chat
+  const [guideOpen, setGuideOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [slow, setSlow] = useState(false)
   const [loadingMessages, setLoadingMessages] = useState(false)
@@ -145,10 +168,15 @@ export function AiChatWidget() {
   }, [refetch])
 
   useEffect(() => {
-    if (!open) return
+    if (!open || !visible) return
     loadConversations()
     refetch()
-  }, [loadConversations, open, refetch])
+  }, [loadConversations, open, visible, refetch])
+
+  // O que a pessoa fez na tela de onde veio pode ter terminado um passo
+  useEffect(() => {
+    if (guide) refreshSetup()
+  }, [pathname, guide, refreshSetup])
 
   // Rola só a conversa: o scrollIntoView rolava também a janela, e sobrava
   // uma faixa branca embaixo. A conversa vazia começa do topo
@@ -174,7 +202,7 @@ export function AiChatWidget() {
     () => (daily.data?.items || []).filter((item) => item.isNew),
     [daily.data],
   )
-  const listShown = open && !messages.length && !loadingMessages
+  const listShown = open && !guideOpen && !messages.length && !loadingMessages
   useEffect(() => {
     if (listShown && fresh.length) mark('seen', fresh)
   }, [listShown, fresh, mark])
@@ -187,6 +215,7 @@ export function AiChatWidget() {
 
   async function selectConversation(id: string) {
     setConversationId(id)
+    setGuideOpen(false)
     setListOpen(false)
     setLoadingMessages(true)
     try {
@@ -204,7 +233,15 @@ export function AiChatWidget() {
     setConversationId(undefined)
     setMessages([])
     setMessage('')
+    setGuideOpen(false)
     setListOpen(false)
+  }
+
+  // A pergunta feita a partir dos passos começa uma conversa nova
+  function openGuide() {
+    startNewConversation()
+    setGuideOpen(true)
+    setOpen(true)
   }
 
   async function removeConversation(id: string) {
@@ -238,6 +275,7 @@ export function AiChatWidget() {
 
     setMessages((current) => [...current, userMessage])
     setMessage('')
+    setGuideOpen(false)
     setLoading(true)
 
     const response = await sendAiChatMessage({
@@ -315,7 +353,8 @@ export function AiChatWidget() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [request, visible])
 
-  if (!visible) return null
+  // A conversa de boas-vindas já é com o assistente
+  if (pathname === WELCOME_PAGE || (!visible && !guide)) return null
 
   const quota = quotaText(access.quota)
   const attention = daily.data?.attention || 0
@@ -335,6 +374,14 @@ export function AiChatWidget() {
     questions[index] = lastQuestion
     lastAssistant = index
   })
+  const steps = progress?.steps && (
+    <SetupList
+      setup={progress}
+      steps={progress.steps}
+      ai={access.enabled}
+      onOpen={openPath}
+    />
+  )
 
   return (
     <>
@@ -349,13 +396,31 @@ export function AiChatWidget() {
             onClose={() => mark('seen', fresh)}
           />
         )}
+        {/* No painel, o cartão já diz o próximo passo */}
+        {!open &&
+          !fresh.length &&
+          guide &&
+          setup?.next &&
+          pathname !== HOME_PAGE && (
+            <SetupBalloon
+              key={setup.next}
+              setup={setup}
+              next={setup.next}
+              onStart={() => router.push(welcomePath(setup.next ?? undefined))}
+              onList={openGuide}
+            />
+          )}
         <Button
           type="button"
           size="iconLg"
           rounded="full"
           // A posição fica no layout, que empilha este botão com o do suporte.
           className="shadow-xl"
-          onClick={() => setOpen(true)}
+          // Sem uma conversa em curso, os passos que faltam vêm primeiro
+          onClick={() => {
+            if (guide && !conversationId && !message) setGuideOpen(true)
+            setOpen(true)
+          }}
           aria-label={
             attention
               ? `Abrir assistente IA: ${attention} ${attention === 1 ? 'aviso' : 'avisos'} para hoje`
@@ -364,9 +429,14 @@ export function AiChatWidget() {
         >
           <Icon icon={Bot} size="lg" />
         </Button>
+        {guide && setup && <SetupRing done={setup.done} total={setup.total} />}
         {attention > 0 && (
           <span
-            className="pointer-events-none absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-error-600 px-1 text-xs font-semibold text-white ring-2 ring-white"
+            className={cn(
+              'pointer-events-none absolute -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-error-600 px-1 text-xs font-semibold text-white ring-2 ring-white',
+              // À direita fica o número dos passos
+              guide ? '-left-1' : '-right-1',
+            )}
             aria-hidden="true"
           >
             {attention > 9 ? '9+' : attention}
@@ -374,7 +444,22 @@ export function AiChatWidget() {
         )}
       </span>
 
-      <Dialog open={open} onOpenChange={setOpen}>
+      {/* Sem a IA na conta, só os passos */}
+      <Dialog open={open && !visible} onOpenChange={setOpen}>
+        <DialogContent className="flex max-h-[82vh] max-w-2xl flex-col gap-0 overflow-hidden p-0">
+          <DialogHeader className="shrink-0 px-5 py-4">
+            <DialogTitle>Boas-vindas</DialogTitle>
+            <DialogDescription>
+              Os seis passos para deixar a sua conta pronta.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="min-h-0 overflow-y-auto bg-gray-50 p-5 max-sm:p-3">
+            {steps}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={open && visible} onOpenChange={setOpen}>
         <DialogContent className="flex h-[82vh] max-w-5xl flex-col gap-0 overflow-hidden p-0 max-sm:h-[100dvh] max-sm:overflow-hidden">
           <DialogHeader className="shrink-0 px-5 py-4">
             <DialogTitle>Assistente IA</DialogTitle>
@@ -405,6 +490,24 @@ export function AiChatWidget() {
               </div>
               <ScrollArea className={cn('min-h-0 flex-1', SCROLL_BLOCK)}>
                 <div className="p-2 space-y-1">
+                  {progress?.steps && (
+                    <button
+                      type="button"
+                      aria-current={guideOpen || undefined}
+                      className={cn(
+                        'flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm text-gray-700 hover:bg-gray-100',
+                        guideOpen && 'bg-brand-50',
+                      )}
+                      onClick={openGuide}
+                    >
+                      <Icon
+                        icon={MessageSquare}
+                        size="sm"
+                        className="shrink-0 text-gray-500"
+                      />
+                      Boas-vindas
+                    </button>
+                  )}
                   {conversations.map((item) => (
                     <div
                       key={item.id}
@@ -439,7 +542,7 @@ export function AiChatWidget() {
                       </Button>
                     </div>
                   ))}
-                  {!conversations.length && (
+                  {!conversations.length && !progress?.steps && (
                     <p className="px-2 py-3 text-xs text-gray-500">
                       Nenhuma conversa ainda.
                     </p>
@@ -466,7 +569,9 @@ export function AiChatWidget() {
                   <Icon icon={Messages} size="sm" />
                 </Button>
                 <p className="min-w-0 flex-1 truncate text-sm font-semibold text-gray-800">
-                  {activeConversation?.title || 'Nova conversa'}
+                  {guideOpen
+                    ? 'Boas-vindas'
+                    : activeConversation?.title || 'Nova conversa'}
                 </p>
                 <Button
                   type="button"
@@ -484,7 +589,9 @@ export function AiChatWidget() {
                 className={cn('min-h-0 flex-1 bg-gray-50', SCROLL_BLOCK)}
               >
                 <div className="space-y-4 p-5 max-sm:p-3">
-                  {loadingMessages ? (
+                  {guideOpen && steps ? (
+                    steps
+                  ) : loadingMessages ? (
                     // Esqueleto no formato da conversa
                     <div className="space-y-4" aria-label="Carregando">
                       <Skeleton className="ml-auto h-10 w-2/3 rounded-2xl" />

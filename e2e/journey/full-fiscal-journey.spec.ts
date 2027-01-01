@@ -252,11 +252,12 @@ async function createFreshUser(page: Page, emailSuffix: string) {
   }
 
   // ── ETAPA 4: validar-cadastro → redireciona automaticamente ──────────────
-  await page.waitForURL(/\/(validar-cadastro|dashboard|assinatura|academy)/, {
-    timeout: 20_000,
-  })
+  await page.waitForURL(
+    /\/(validar-cadastro|dashboard|assinatura|academy|boas-vindas)/,
+    { timeout: 20_000 },
+  )
   if (page.url().includes('/validar-cadastro')) {
-    await page.waitForURL(/\/(dashboard|assinatura|academy)/, {
+    await page.waitForURL(/\/(dashboard|assinatura|academy|boas-vindas)/, {
       timeout: 30_000,
     })
   }

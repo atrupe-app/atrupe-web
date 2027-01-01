@@ -41,6 +41,8 @@ export function useAiRecorder(onRecorded: (file: File) => void) {
   // A tentativa em curso: cancelar enquanto o microfone abre a invalida
   const attempt = useRef(0)
   const recorded = useRef(onRecorded)
+  // O volume do último pedaço gravado, de 0 a 1: a onda da tela lê daqui
+  const level = useRef(0)
 
   useEffect(() => {
     recorded.current = onRecorded
@@ -120,7 +122,11 @@ export function useAiRecorder(onRecorded: (file: File) => void) {
       source = context.createMediaStreamSource(stream)
       processor = context.createScriptProcessor(4096, 1, 1)
       processor.onaudioprocess = (event) => {
-        chunks.push(new Float32Array(event.inputBuffer.getChannelData(0)))
+        const samples = event.inputBuffer.getChannelData(0)
+        chunks.push(new Float32Array(samples))
+        let sum = 0
+        for (let i = 0; i < samples.length; i++) sum += samples[i] ** 2
+        level.current = Math.sqrt(sum / samples.length)
         const current = session.current
         if (!current || current.timer !== null) return
         // O primeiro som: agora, sim, está gravando
@@ -161,5 +167,5 @@ export function useAiRecorder(onRecorded: (file: File) => void) {
     [release],
   )
 
-  return { status, seconds, start, stop, cancel }
+  return { status, seconds, level, start, stop, cancel }
 }

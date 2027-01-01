@@ -49,6 +49,7 @@ import { MaskPhoneNumber } from '@/lib/utils'
 import { safeRedirectPath } from '@/lib/safeRedirect'
 import { AUTH_BUTTON, AUTH_FIELD } from '@/components/auth/estilos'
 import { BETA_APP_URL, IS_BETA_APP, channelUrl } from '@/config/channels'
+import { WELCOME_PAGE } from '@/config/routes'
 import { COOKIE_DA_ORIGEM } from '@/lib/provedores-de-entrada'
 
 const PROVIDER_LABEL = { GOOGLE: 'Google', MICROSOFT: 'Microsoft' } as const
@@ -148,7 +149,7 @@ export function CompanyDataForm({
     })
     useAttributionStore.getState().clear()
 
-    const destination = safeRedirectPath(redirectTo) ?? '/academy/start'
+    const destination = safeRedirectPath(redirectTo) ?? WELCOME_PAGE
 
     // A conta começa na outra versão do Atrupe (a beta ou a de sempre): a
     // API daqui recusaria a entrada. A pessoa vai ao outro endereço e clica

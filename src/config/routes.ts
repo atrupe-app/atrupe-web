@@ -93,6 +93,8 @@ export const isDemoRoute = (pathname: string) => {
 
 /** Páginas de destino */
 export const HOME_PAGE = '/dashboard'
+/** A conversa que prepara a conta: o primeiro acesso de quem a criou */
+export const WELCOME_PAGE = '/boas-vindas'
 export const SYSTEM_HOME_PAGE = '/admin'
 export const SUBSCRIPTION_PAGE = '/assinatura'
 export const BLOCKED_PAGE = '/blocked'
