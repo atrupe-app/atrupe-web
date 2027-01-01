@@ -14691,6 +14691,30 @@
     "es": "Por eso pueden ser diferentes de lo Cobrado y lo Pagado del Flujo de caja, que cuentan solo las cuentas por cobrar y por pagar.",
     "en": "That is why they can differ from Received and Paid in the Cash flow, which count only receivables and payables."
   },
+  "ed055e33cf": {
+    "es": "Qué entra en Realizado",
+    "en": "What counts as Completed"
+  },
+  "88e4530ab4": {
+    "es": "Suma lo que ya se cobró y se pagó de las cuentas que vencen en el período, aunque el pago haya ocurrido en otro mes.",
+    "en": "It adds up what has already been received and paid out of the receivables and payables due in the period, even when the payment happened in another month."
+  },
+  "31425659ed": {
+    "es": "Ejemplo: la cuenta que vence en diciembre y se pagó en noviembre aparece en lo Cobrado de diciembre.",
+    "en": "Example: an invoice due in December and paid in November shows under Received for December."
+  },
+  "41391207ba": {
+    "es": "Para ver el dinero que entró y salió en el período, use Más filtros › Ver por › Fecha de pago.",
+    "en": "To see the money that came in and went out in the period, use More filters › View by › Payment date."
+  },
+  "1745777a8d": {
+    "es": "Suma el dinero que entró y salió en el período, por la fecha de pago, incluso de cuentas que vencen en otro mes.",
+    "en": "It adds up the money that came in and went out in the period, by payment date, even for receivables and payables due in another month."
+  },
+  "31dc6d990b": {
+    "es": "Para ver cuánto ya se cobró y se pagó de las cuentas que vencen en el período, use Más filtros › Ver por › Fecha de vencimiento.",
+    "en": "To see how much has already been received and paid out of what falls due in the period, use More filters › View by › Due date."
+  },
   "45e8e4a0ba": {
     "es": "Vencidas por cobrar (total)",
     "en": "Overdue receivables (total)"

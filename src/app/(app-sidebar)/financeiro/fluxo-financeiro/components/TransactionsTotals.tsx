@@ -11,6 +11,7 @@ import { useQuery } from '@tanstack/react-query'
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
 
 // Components
+import { InfoHint } from '@/components/common/InfoHint'
 import { Skeleton } from '@/components/ui/skeleton'
 
 // Types
@@ -161,6 +162,38 @@ export function TransactionsTotalsCard({ searchParams }: Props) {
         <div className="flex items-center gap-3">
           <FeaturedIcon size="sm" Icon={IconThumbUp} tone="success" />
           <span className="font-semibold text-gray-700">Realizado</span>
+          {/* O "Recebido" e o "Pago" daqui não são o dinheiro que entrou e
+              saiu no período, e a tela não dizia isso com clareza (Maicol,
+              01/01/2027): a explicação fica no (i) */}
+          <InfoHint title="O que entra em Realizado">
+            {byPaidDate ? (
+              <>
+                <p>
+                  Soma o dinheiro que entrou e saiu no período, pela data do
+                  pagamento, mesmo de contas que vencem em outro mês.
+                </p>
+                <p>
+                  Para ver quanto já foi recebido e pago das contas que vencem
+                  no período, use Mais filtros › Ver por › Data de vencimento.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Soma o que já foi recebido e pago das contas que vencem no
+                  período, mesmo quando o pagamento aconteceu em outro mês.
+                </p>
+                <p>
+                  Exemplo: a conta que vence em dezembro e foi paga em novembro
+                  aparece no Recebido de dezembro.
+                </p>
+                <p>
+                  Para ver o dinheiro que entrou e saiu no período, use Mais
+                  filtros › Ver por › Data de pagamento.
+                </p>
+              </>
+            )}
+          </InfoHint>
           <span className="text-xs text-gray">
             {byPaidDate
               ? 'movimentado no período'

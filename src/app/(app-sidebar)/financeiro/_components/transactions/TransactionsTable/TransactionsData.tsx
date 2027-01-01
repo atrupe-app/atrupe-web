@@ -229,7 +229,13 @@ export function TransactionsData({ type, searchParams }: Props) {
                                 item?.expenseSource === 'EMPLOYEE'
 
                               return (
-                                <TableRow key={item?.id}>
+                                // A linha é da parcela: o título com duas
+                                // parcelas no mesmo dia repetia a chave, e ao
+                                // trocar o filtro sobravam linhas do filtro
+                                // anterior (01/01/2027)
+                                <TableRow
+                                  key={currentInstallment?.id ?? item?.id}
+                                >
                                   {type === 'receivable' && (
                                     <TableCell className="w-10">
                                       <Checkbox
