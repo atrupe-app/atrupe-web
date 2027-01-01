@@ -148,27 +148,14 @@ export function PricingList({
   return (
     <TooltipProvider>
       <Card>
-        <CardHeader className="flex-row flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1.5">
-            <CardTitle>{pricingGroupObj[group]}</CardTitle>
-            <CardDescription>
-              {description}
-              {referenceMonth ? ` Mês de referência: ${referenceMonth}.` : ''}
-            </CardDescription>
-          </div>
-          <PermissionGate permissions={['cost:pricing:edit']}>
-            <Button
-              variant="neutralOutline"
-              LeftIcon={IconWand}
-              disabled={!selected.length}
-              onClick={() => setApplying(true)}
-            >
-              Usar preço sugerido
-              {selected.length ? ` (${selected.length})` : ''}
-            </Button>
-          </PermissionGate>
+        <CardHeader className="space-y-1.5">
+          <CardTitle>{pricingGroupObj[group]}</CardTitle>
+          <CardDescription>
+            {description}
+            {referenceMonth ? ` Mês de referência: ${referenceMonth}.` : ''}
+          </CardDescription>
         </CardHeader>
-        <TableFiltersHeader searchParams={searchParams}>
+        <div className="px-6">
           <Tabs value={status} className="overflow-x-auto">
             <TabsList>
               {statusTabs.map((tab) => (
@@ -178,7 +165,27 @@ export function PricingList({
               ))}
             </TabsList>
           </Tabs>
-        </TableFiltersHeader>
+        </div>
+        {/* As abas não cabiam na linha da busca numa janela de 1.085 px, e a
+            busca saía do cartão (01/01/2027) */}
+        <div className="flex flex-wrap items-center">
+          <div className="pl-6 empty:hidden">
+            <PermissionGate permissions={['cost:pricing:edit']}>
+              <Button
+                variant="neutralOutline"
+                LeftIcon={IconWand}
+                disabled={!selected.length}
+                onClick={() => setApplying(true)}
+              >
+                Usar preço sugerido
+                {selected.length ? ` (${selected.length})` : ''}
+              </Button>
+            </PermissionGate>
+          </div>
+          <div className="min-w-0 flex-1">
+            <TableFiltersHeader searchParams={searchParams} compact />
+          </div>
+        </div>
         <FetchingRegion isFetching={isPlaceholderData}>
           {data && !data.success ? (
             <LoadError message={data.message} />
