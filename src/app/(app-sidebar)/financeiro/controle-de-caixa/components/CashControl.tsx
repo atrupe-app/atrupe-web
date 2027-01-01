@@ -46,6 +46,7 @@ import {
 import { CashDayDetail } from './CashDayDetail'
 import { AccountMovementsDialog } from './AccountMovementsDialog'
 import { AccountIcon } from './AccountIcon'
+import { EntriesExitsHint } from './EntriesExitsHint'
 
 import { useSession } from 'next-auth/react'
 
@@ -650,7 +651,12 @@ export function CashControl(_: SearchParamsType) {
                   <TableRow className="bg-gray-50">
                     <TableHead className="w-full">Conta</TableHead>
                     <TableHead className="text-right">Abertura</TableHead>
-                    <TableHead className="text-right">Entradas</TableHead>
+                    <TableHead className="text-right">
+                      <span className="inline-flex items-center gap-1">
+                        Entradas
+                        <EntriesExitsHint />
+                      </span>
+                    </TableHead>
                     <TableHead className="text-right">Saídas</TableHead>
                     <TableHead className="text-right">Retroativo</TableHead>
                     <TableHead numeric>Saldo</TableHead>

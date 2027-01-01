@@ -9003,6 +9003,58 @@
     "es": "El navegador bloqueó la ventana del comprobante.",
     "en": "The browser blocked the receipt window."
   },
+  "1eeab19a37": {
+    "es": "Marque las cuentas que este movimiento paga. Marcadas: {valor}, sumando {total} de {lineValue} del extracto.",
+    "en": "Select the bills this entry pays. Selected: {valor}, adding up to {total} of {lineValue} on the statement."
+  },
+  "0d9929d97a": {
+    "es": "El extracto tiene {lineValue} y la cuenta, {total}.",
+    "en": "The statement shows {lineValue} and the bill, {total}."
+  },
+  "3ce2793c51": {
+    "es": "El extracto tiene {lineValue} y las {valor} cuentas marcadas suman {total}.",
+    "en": "The statement shows {lineValue} and the {valor} selected bills add up to {total}."
+  },
+  "79b91d95ff": {
+    "es": "¿Este movimiento paga otras cuentas también?",
+    "en": "Does this entry pay other bills too?"
+  },
+  "d1e0ae8b57": {
+    "es": "Pagar más de una cuenta",
+    "en": "Pay more than one bill"
+  },
+  "033c56d2e9": {
+    "es": "Registrar la diferencia: la cuenta se da de baja completa y los {difference} entran aparte, como descuento.",
+    "en": "Book the difference: the bill is settled in full and the {difference} is recorded separately, as a discount."
+  },
+  "4fb85b01f7": {
+    "es": "Quedó debiendo: la cuenta se da de baja por {valor} y los {difference} siguen abiertos, con el mismo vencimiento.",
+    "en": "Still owed: the bill is settled for {valor} and the {difference} stays open, with the same due date."
+  },
+  "e961e48198": {
+    "es": "Quedó debiendo: la última cuenta marcada se da de baja por {valor} y los {difference} siguen abiertos, con el mismo vencimiento.",
+    "en": "Still owed: the last selected bill is settled for {valor} and the {difference} stays open, with the same due date."
+  },
+  "d2c5e51f82": {
+    "es": "El extracto no alcanza la última cuenta marcada. Desmárquela.",
+    "en": "The statement does not reach the last selected bill. Unselect it."
+  },
+  "dd9d1e0fbe": {
+    "es": "La cuenta se da de baja y la diferencia de {valor} se registra aparte.",
+    "en": "The bill is settled and the difference of {valor} is recorded separately."
+  },
+  "4402f29e43": {
+    "es": "Las cuentas se dan de baja y la diferencia de {valor} se registra aparte.",
+    "en": "The bills are settled and the difference of {valor} is recorded separately."
+  },
+  "87398b898d": {
+    "es": "Entra como gasto (intereses, multa, tarifa o descuento).",
+    "en": "It is booked as an expense (interest, penalty, fee, or discount)."
+  },
+  "f74efcc38e": {
+    "es": "Entra como ingreso (intereses, multa, tarifa o descuento).",
+    "en": "It is booked as income (interest, penalty, fee, or discount)."
+  },
   "8de8300ac7": {
     "es": "Estructura productiva",
     "en": "Production structure"
@@ -14618,6 +14670,46 @@
   "ebf5e4db3b": {
     "es": "En cero",
     "en": "Out of stock"
+  },
+  "5e3074eaa2": {
+    "es": "Identificada como {label}, en {nature} › {category}. Si es otra cosa, cámbiela abajo.",
+    "en": "Identified as {label}, under {nature} › {category}. If it is something else, change it below."
+  },
+  "79a2048857": {
+    "es": "Parece ser {differenceLabel}. Elija abajo dónde registrarla.",
+    "en": "It looks like {differenceLabel}. Choose below where to post it."
+  },
+  "ee5525fb33": {
+    "es": "Qué entra en Entradas y Salidas",
+    "en": "What counts as Inflows and Outflows"
+  },
+  "4ac680f593": {
+    "es": "Suman todo lo que movió el saldo de la cuenta: cobros, pagos, transferencias entre cuentas, reversiones y ajustes.",
+    "en": "They add up everything that moved the account balance: receipts, payments, transfers between accounts, reversals and adjustments."
+  },
+  "63b1ff1043": {
+    "es": "Por eso pueden ser diferentes de lo Cobrado y lo Pagado del Flujo de caja, que cuentan solo las cuentas por cobrar y por pagar.",
+    "en": "That is why they can differ from Received and Paid in the Cash flow, which count only receivables and payables."
+  },
+  "45e8e4a0ba": {
+    "es": "Vencidas por cobrar (total)",
+    "en": "Overdue receivables (total)"
+  },
+  "5dbf68a1ff": {
+    "es": "Vencidas por pagar (total)",
+    "en": "Overdue payables (total)"
+  },
+  "8b6ee6b71d": {
+    "es": "El valor incluye {additionalFee} de recargo.",
+    "en": "The amount includes a {additionalFee} surcharge."
+  },
+  "28381e4832": {
+    "es": "Vencidas en el período ({valor})",
+    "en": "Past due in the period ({valor})"
+  },
+  "02fee9b302": {
+    "es": "Más {outside} vencidos fuera del período",
+    "en": "Plus {outside} past due outside the period"
   },
   "ebff51bcd8": {
     "es": "{total} · la venta sale de la caja y pasa al flujo de caja, a nombre del cliente.",
