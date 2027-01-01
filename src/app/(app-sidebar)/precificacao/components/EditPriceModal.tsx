@@ -249,7 +249,8 @@ export function EditPriceModal({
           // (Maicol, 24/12/2026)
           sector={inline ? undefined : item?.sector || '-'}
           unit={item?.unit || ''}
-          withEstimate={inline}
+          // Só com o volume já conhecido: vazia, não diz nada
+          withEstimate={inline && !!initialVolume}
           volume={volume}
           onVolumeChange={setVolume}
           needsCost={needsCost}
@@ -318,14 +319,14 @@ export function EditPriceModal({
   // mesmo quadro, sem a janela em volta
   if (inline) {
     return (
-      <div className="rounded-lg border border-gray-200 bg-white">
+      <div className="rounded-lg border border-gray-300 bg-white">
         <div className="p-5">{body}</div>
         {onInlineHandle ? (
           // O preço é gravado pelo Salvar da tela em volta. O item ainda sem
           // preço mostra a sugestão: só grava se a pessoa aceitar ou mexer
           item?.price === null &&
           canSave && (
-            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 px-5 py-3">
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-gray-200 px-5 py-3">
               <p className="text-sm text-gray">
                 {dirty
                   ? 'Este preço será gravado ao salvar.'
@@ -344,7 +345,7 @@ export function EditPriceModal({
             </div>
           )
         ) : (
-          <div className="flex justify-end border-t border-gray-100 px-5 py-3">
+          <div className="flex justify-end border-t border-gray-200 px-5 py-3">
             {saveButton}
           </div>
         )}

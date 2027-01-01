@@ -29566,5 +29566,9 @@
   "2f18b8153f": {
     "es": "El gasto fijo es el costo de la empresa en el período. Los gastos de la venta son la tributación, la comisión y el costo financiero.",
     "en": "The fixed expense is the company's cost in the period. Sale expenses are taxation, commission and financial cost."
+  },
+  "f138e8a34e": {
+    "es": "No hay ninguna configuración productiva registrada. Sin ella, el bien usa el volumen mensual previsto de la sección Precios, en {unit}/mes.",
+    "en": "No production setup registered. Without one, the asset uses the expected monthly volume from the Pricing section, in {unit}/month."
   }
 }

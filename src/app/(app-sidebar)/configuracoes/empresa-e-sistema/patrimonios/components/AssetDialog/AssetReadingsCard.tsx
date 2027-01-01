@@ -5,6 +5,7 @@
 // de custos usa esse volume antes do vendido e da produtividade do cadastro
 
 // React
+import { SUMMARY_CARD } from '@/app/(app-sidebar)/precificacao/components/PriceBoard'
 import { InfoHint } from '@/components/common/InfoHint'
 import { useRef, useState } from 'react'
 
@@ -17,7 +18,6 @@ import {
   TableHead,
   TableHeader,
 } from '@/components/ui/table'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
@@ -54,6 +54,18 @@ const today = () => {
 
 const formatDate = (date: string) =>
   date ? new Date(`${date}T00:00:00`).toLocaleDateString('pt-BR') : '-'
+
+export function ReadingsHint() {
+  return (
+    <InfoHint title="Leituras do contador">
+      <p>
+        Hodômetro, horímetro ou contador de m². A diferença entre as leituras é
+        o volume do bem no período, e o comparativo da base de custos usa esse
+        volume para prever os custos por unidade.
+      </p>
+    </InfoHint>
+  )
+}
 
 export function AssetReadingsCard({
   assetId,
@@ -123,61 +135,50 @@ export function AssetReadingsCard({
     })
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-1.5">
-          <CardTitle>Leituras do contador</CardTitle>
-          <InfoHint title="Leituras do contador">
-            <p>
-              Hodômetro, horímetro ou contador de m². A diferença entre as
-              leituras é o volume do bem no período, e o comparativo da base de
-              custos usa esse volume para prever os custos por unidade.
-            </p>
-          </InfoHint>
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-4 px-6 pb-6">
-        <PermissionGate permissions={['cost:base:edit']}>
-          <div className="flex flex-wrap items-end gap-3">
-            <div className="space-y-2">
-              <Label htmlFor="reading-date">Data</Label>
-              <Input
-                id="reading-date"
-                type="date"
-                value={date}
-                max={today()}
-                onChange={(event) => setDate(event.target.value)}
-                className="w-44"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="reading-value">
-                O contador marca{unitLabel ? ` (${unitLabel})` : ''}
-              </Label>
-              <Input
-                id="reading-value"
-                type="number"
-                min={0}
-                step="0.01"
-                value={value}
-                onChange={(event) => setValue(event.target.value)}
-                className="w-44"
-              />
-            </div>
-            <Button
-              type="button"
-              onClick={save}
-              isLoading={saving}
-              disabled={!date || value === ''}
-            >
-              Registrar leitura
-            </Button>
+    <div className="space-y-4">
+      <PermissionGate permissions={['cost:base:edit']}>
+        <div className="flex flex-wrap items-end gap-3">
+          <div className="space-y-2">
+            <Label htmlFor="reading-date">Data</Label>
+            <Input
+              id="reading-date"
+              type="date"
+              value={date}
+              max={today()}
+              onChange={(event) => setDate(event.target.value)}
+              className="w-44"
+            />
           </div>
-        </PermissionGate>
+          <div className="space-y-2">
+            <Label htmlFor="reading-value">
+              O contador marca{unitLabel ? ` (${unitLabel})` : ''}
+            </Label>
+            <Input
+              id="reading-value"
+              type="number"
+              min={0}
+              step="0.01"
+              value={value}
+              onChange={(event) => setValue(event.target.value)}
+              className="w-44"
+            />
+          </div>
+          <Button
+            type="button"
+            size="lg"
+            onClick={save}
+            isLoading={saving}
+            disabled={!date || value === ''}
+          >
+            Registrar leitura
+          </Button>
+        </div>
+      </PermissionGate>
 
-        {isLoading ? (
-          <Skeleton className="h-24 w-full" />
-        ) : readings.length ? (
+      {isLoading ? (
+        <Skeleton className="h-24 w-full" />
+      ) : readings.length ? (
+        <div className={SUMMARY_CARD}>
           <Table>
             <TableHeader>
               <TableRow className="bg-gray-50">
@@ -211,13 +212,13 @@ export function AssetReadingsCard({
               ))}
             </TableBody>
           </Table>
-        ) : (
-          <p className="text-sm text-gray">
-            Nenhuma leitura registrada. Sem leituras, o comparativo usa o
-            vendido pelas composições ou o volume mensal previsto do cadastro.
-          </p>
-        )}
-      </CardContent>
-    </Card>
+        </div>
+      ) : (
+        <p className="text-sm text-gray">
+          Nenhuma leitura registrada. Sem leituras, o comparativo usa o vendido
+          pelas composições ou o volume mensal previsto do cadastro.
+        </p>
+      )}
+    </div>
   )
 }

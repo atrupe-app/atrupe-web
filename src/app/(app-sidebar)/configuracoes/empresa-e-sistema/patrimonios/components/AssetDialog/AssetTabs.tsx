@@ -20,6 +20,10 @@ import {
 
 // Components
 import { CostModal } from './CostModal'
+import {
+  SUMMARY_CARD,
+  SUMMARY_TITLE,
+} from '@/app/(app-sidebar)/precificacao/components/PriceBoard'
 import { SetupModal } from './SetupModal'
 import { ActionButton } from '@/components/common/ActionButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
@@ -36,7 +40,7 @@ import type {
 import { deleteAssetCost, deleteAssetSetup } from '@/actions/asset'
 
 // Hooks / Store / Consts
-import { formatCurrencyToBrl } from '@/lib/utils'
+import { cn, formatCurrencyToBrl } from '@/lib/utils'
 import { useAlertDialog } from '@/store/useAlertDialog'
 import { costNatureObj, assetUnitShort } from '@/consts/assets'
 
@@ -70,6 +74,37 @@ const formatTime = (minutes: number) => {
   const hours = Math.floor(minutes / 60)
   const rest = minutes - hours * 60
   return rest ? `${hours} h ${num(rest)} min` : `${hours} h`
+}
+
+// As explicações ficam ao lado do título da seção
+export function SetupsHint() {
+  return (
+    <InfoHint title="Configurações produtivas">
+      <p>
+        Os modos de trabalho do equipamento, cada um com o seu tempo e o seu
+        volume mensal. Exemplo: uma impressora em alta qualidade e em modo
+        rápido.
+      </p>
+      <p>
+        O volume mensal previsto do bem é a soma das configurações, e o custo da
+        máquina é repartido entre elas pelo tempo de atividade.
+      </p>
+    </InfoHint>
+  )
+}
+
+export function CostsHint() {
+  return (
+    <InfoHint title="Custos do bem">
+      <p>
+        Os custos próprios do equipamento: manutenção, energia, peças, seguro.
+      </p>
+      <p>
+        Cada custo aponta para uma conta do plano de contas. Assim o comparativo
+        da base de custos mostra o previsto e o que foi lançado de verdade.
+      </p>
+    </InfoHint>
+  )
 }
 
 function useRefresh(assetId: string) {
@@ -124,99 +159,80 @@ export function SetupsTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex items-center gap-1.5 text-xs text-gray">
-          Como funciona
-          <InfoHint title="Configurações produtivas">
-            <p>
-              Os modos de trabalho do equipamento, cada um com o seu tempo e o
-              seu volume mensal. Exemplo: uma impressora em alta qualidade e em
-              modo rápido.
-            </p>
-            <p>
-              O volume mensal previsto do bem é a soma das configurações, e o
-              custo da máquina é repartido entre elas pelo tempo de atividade.
-            </p>
-          </InfoHint>
-        </div>
-        {!isInactive && (
-          <PermissionGate permissions={EDIT}>
-            <SetupModal asset={asset} />
-          </PermissionGate>
-        )}
-      </div>
       {asset.setups.length ? (
-        <Table>
-          <TableHeader>
-            <TableRow className="bg-gray-50">
-              <TableHead className="w-[24%]">Configuração</TableHead>
-              <TableHead className="w-[16%]">Tempo por unidade</TableHead>
-              <TableHead className="w-[16%] text-right">
-                Volume previsto
-              </TableHead>
-              <TableHead className="w-[14%] text-right">
-                Tempo em atividade
-              </TableHead>
-              <TableHead numeric className="w-[10%]">
-                Custo
-              </TableHead>
-              <TableHead numeric className="w-[10%]">
-                Preço de venda
-              </TableHead>
-              <TableHead className="w-[10%]" />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {asset.setups.map((setup) => (
-              <TableRow key={setup.id}>
-                <TableCell>
-                  <p className="font-medium">{setup.name}</p>
-                  <p className="text-sm text-gray">{setup.abbreviation}</p>
-                </TableCell>
-                <TableCell className="text-sm">
-                  {formatTime(setup.timePerUnit)} por{' '}
-                  {assetUnitShort[setup.unit]}
-                </TableCell>
-                <TableCell className="text-right text-sm">
-                  {`${num(setup.monthlyProductivity)} ${assetUnitShort[setup.unit]}/mês`}
-                </TableCell>
-                <TableCell className="text-right text-sm text-gray">
-                  {Math.round(setup.activityHours)} h/mês
-                </TableCell>
-                <TableCell numeric>{formatValue(setup.unitCost)}</TableCell>
-                <TableCell numeric>{formatValue(setup.salePrice)}</TableCell>
-                <TableCell>
-                  <div className="flex justify-end gap-1">
-                    <ActionButton
-                      Icon={IconCurrencyReal}
-                      tooltip={`Precificar ${setup.name}`}
-                      link="/precificacao/maquinas"
-                    />
-                    {!isInactive && (
-                      <PermissionGate permissions={EDIT}>
-                        <ActionButton
-                          Icon={IconPencil}
-                          tooltip={`Editar ${setup.name}`}
-                          onClick={() => setEditing(setup)}
-                        />
-                        <ActionButton
-                          Icon={IconTrash}
-                          variant="errorGhost"
-                          tooltip={`Excluir ${setup.name}`}
-                          onClick={() => remove(setup)}
-                        />
-                      </PermissionGate>
-                    )}
-                  </div>
-                </TableCell>
+        <div className={SUMMARY_CARD}>
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-gray-50">
+                <TableHead className="w-[18%]">Configuração</TableHead>
+                <TableHead className="w-[16%]">Tempo por unidade</TableHead>
+                <TableHead className="w-[15%] text-right">
+                  Volume previsto
+                </TableHead>
+                <TableHead className="w-[16%] text-right">
+                  Tempo em atividade
+                </TableHead>
+                <TableHead numeric className="w-[10%]">
+                  Custo
+                </TableHead>
+                <TableHead numeric className="w-[12%]">
+                  Preço de venda
+                </TableHead>
+                <TableHead className="w-[13%]" />
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {asset.setups.map((setup) => (
+                <TableRow key={setup.id}>
+                  <TableCell>
+                    <p className="font-medium">{setup.name}</p>
+                    <p className="text-sm text-gray">{setup.abbreviation}</p>
+                  </TableCell>
+                  <TableCell className="text-sm">
+                    {formatTime(setup.timePerUnit)} por{' '}
+                    {assetUnitShort[setup.unit]}
+                  </TableCell>
+                  <TableCell className="text-right text-sm">
+                    {`${num(setup.monthlyProductivity)} ${assetUnitShort[setup.unit]}/mês`}
+                  </TableCell>
+                  <TableCell className="text-right text-sm text-gray">
+                    {Math.round(setup.activityHours)} h/mês
+                  </TableCell>
+                  <TableCell numeric>{formatValue(setup.unitCost)}</TableCell>
+                  <TableCell numeric>{formatValue(setup.salePrice)}</TableCell>
+                  <TableCell>
+                    <div className="flex justify-end gap-1">
+                      <ActionButton
+                        Icon={IconCurrencyReal}
+                        tooltip={`Precificar ${setup.name}`}
+                        link="/precificacao/maquinas"
+                      />
+                      {!isInactive && (
+                        <PermissionGate permissions={EDIT}>
+                          <ActionButton
+                            Icon={IconPencil}
+                            tooltip={`Editar ${setup.name}`}
+                            onClick={() => setEditing(setup)}
+                          />
+                          <ActionButton
+                            Icon={IconTrash}
+                            variant="errorGhost"
+                            tooltip={`Excluir ${setup.name}`}
+                            onClick={() => remove(setup)}
+                          />
+                        </PermissionGate>
+                      )}
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       ) : (
         <p className="rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray">
           Nenhuma configuração produtiva cadastrada. Sem ela, o bem usa o volume
-          mensal previsto da aba Patrimônio, em {unit}/mês.
+          mensal previsto da seção Precificação, em {unit}/mês.
         </p>
       )}
       <SetupModal
@@ -316,27 +332,18 @@ export function CostsTab({
     })
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex items-center gap-1.5 text-xs text-gray">
-          Como funciona
-          <InfoHint title="Custos do bem">
-            <p>
-              Os custos próprios do equipamento: manutenção, energia, peças,
-              seguro.
-            </p>
-            <p>
-              Cada custo aponta para uma conta do plano de contas. Assim o
-              comparativo da base de custos mostra o previsto e o que foi
-              lançado de verdade.
-            </p>
-          </InfoHint>
-        </div>
-      </div>
+    <div className="space-y-4">
       {costGroups.map(({ key, title, nature, setupId, costs }) => (
-        <div key={key} className="space-y-2">
-          <div className="flex items-center justify-between gap-3 rounded-md bg-gray-50 px-3 py-1.5">
-            <p className="text-sm font-medium">{title}</p>
+        <div key={key} className={SUMMARY_CARD}>
+          {/* O mesmo quadro do resumo de precificação: o título na faixa, com
+              o "+" do grupo, e os custos embaixo */}
+          <div
+            className={cn(
+              SUMMARY_TITLE,
+              'flex min-h-11 items-center justify-between gap-3 py-1 pl-6',
+            )}
+          >
+            <p>{title}</p>
             {!isInactive && (
               <PermissionGate permissions={EDIT}>
                 <ActionButton
@@ -351,12 +358,14 @@ export function CostsTab({
             <Table>
               <TableHeader>
                 <TableRow className="bg-gray-50">
-                  <TableHead className="w-[26%]">Custo</TableHead>
-                  <TableHead className="w-[22%]">Regra</TableHead>
-                  <TableHead className="w-[22%]">Plano de contas</TableHead>
-                  <TableHead className="w-[12%]">Última ocorrência</TableHead>
-                  <TableHead className="w-[10%] text-right">Por mês</TableHead>
-                  <TableHead className="w-[8%]" />
+                  <TableHead className="w-[24%]">Custo</TableHead>
+                  <TableHead className="w-[20%]">Regra</TableHead>
+                  <TableHead className="w-[18%]">Plano de contas</TableHead>
+                  <TableHead className="w-[17%] whitespace-nowrap">
+                    Última ocorrência
+                  </TableHead>
+                  <TableHead className="w-[12%] text-right">Por mês</TableHead>
+                  <TableHead className="w-[9%]" />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -407,7 +416,7 @@ export function CostsTab({
               </TableBody>
             </Table>
           ) : (
-            <p className="py-2 text-sm text-gray">Nenhum custo lançado.</p>
+            <p className="px-6 py-3 text-sm text-gray">Nenhum custo lançado.</p>
           )}
         </div>
       ))}

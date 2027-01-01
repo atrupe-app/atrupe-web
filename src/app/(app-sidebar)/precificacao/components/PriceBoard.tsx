@@ -80,8 +80,8 @@ interface Props {
   needsCost?: boolean
   // O que dizer quando ainda não há custo, no lugar das frases do quadro
   noCostText?: string
-  // Onde desenhar a "Estimativa do mês", quando a tela em volta a quer
-  // noutro lugar
+  // Onde desenhar a composição do preço e a "Estimativa do mês", quando a
+  // tela em volta as quer noutro lugar (o alto da seção do patrimônio)
   estimateSlot?: HTMLElement | null
   // Só o resumo e a composição do preço, sem os campos (01/01/2027): no
   // produto e no processo, que não têm preço variável ou fixo próprio
@@ -254,7 +254,7 @@ export function PriceBoard({
       {effectivePrice && barParts.length ? (
         <CompositionBar parts={barParts} className="my-auto px-4 py-4" />
       ) : (
-        <p className="px-4 py-3 text-sm text-gray">
+        <p className="my-auto px-4 py-4 text-center text-sm text-gray">
           Aparece quando há custo e preço.
         </p>
       )}
@@ -498,30 +498,23 @@ export function PriceBoard({
         {/* A composição do preço fecha o quadro (Maicol, 01/01/2027): embaixo
             dos campos quando eles são poucos, na largura toda na janela. No
             patrimônio ela sobe com a estimativa */}
-        {!withEstimate && sector === undefined && priceBar}
+        {estimateSlot === undefined && sector === undefined && priceBar}
       </div>
 
       <div className="flex flex-col gap-4">
         {summaryCard}
 
-        {withEstimate &&
-          (estimateSlot ? (
-            createPortal(
-              <div className="space-y-4">
-                {estimateCard}
-                {priceBar}
-              </div>,
-              estimateSlot,
-            )
-          ) : (
-            <>
-              {estimateCard}
+        {estimateSlot &&
+          createPortal(
+            <div className="flex h-full flex-col gap-4">
+              {withEstimate && estimateCard}
               {priceBar}
-            </>
-          ))}
+            </div>,
+            estimateSlot,
+          )}
       </div>
 
-      {!withEstimate && sector !== undefined && (
+      {estimateSlot === undefined && sector !== undefined && (
         <div className="flex lg:col-span-2">{priceBar}</div>
       )}
     </div>
