@@ -52,7 +52,7 @@ const REVENUE = 'var(--success-600)'
 
 // O eixo em valores curtos ("10 mil"): o quadro pode ser uma coluna estreita.
 // O valor exato fica na legenda
-const axisText = (cents: number) => {
+export const axisText = (cents: number) => {
   const value = cents / 100
   const short = (amount: number) =>
     amount.toLocaleString('pt-BR', { maximumFractionDigits: 1 })
