@@ -144,8 +144,10 @@ export function CompensateDialog({
       paymentConditionId: rowData?.paymentCondition?.id || '',
       bankId: '',
       bankAccountId: '',
-      totalValue: installmentTotal(rowData),
-      amount: installmentPaid(rowData),
+      // Em centavos inteiros, como a baixa (01/01/2027): a conta antiga
+      // gravada com fração compensa pelo valor que a tela mostra
+      totalValue: Math.round(installmentTotal(rowData)),
+      amount: Math.round(installmentPaid(rowData)),
     })
   }, [open, rowData, reset])
 
