@@ -29518,5 +29518,13 @@
   "e8c11d7cbb": {
     "es": ", es cuánto necesita vender cada sector para pagar su propio costo. La cuenta compara con el servicio vendido por el sector (máquina y mano de obra): el material y lo tercerizado quedan aparte.",
     "en": ", this is how much each department needs to sell to cover its own cost. The calculation compares against the service sold by the department (machine and labor): material and outsourced work are kept apart."
+  },
+  "9ee0785951": {
+    "es": "Gasto y servicio vendido por sector",
+    "en": "Expense and service sold by department"
+  },
+  "33b190463a": {
+    "es": "El gasto fijo es el costo del sector en el período. El variable crece con el servicio vendido: impuestos, comisión y costo financiero.",
+    "en": "The fixed expense is the department's cost in the period. The variable one grows with the service sold: taxes, commission and financial cost."
   }
 }
