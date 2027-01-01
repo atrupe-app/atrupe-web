@@ -30,6 +30,7 @@ import { BrlInput } from '@/components/common/BrlInput'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
+import { Checkbox } from '@/components/ui/checkbox'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { SearchSelectBasic } from '@/components/common/form/SearchSelectBasic'
 
@@ -165,6 +166,7 @@ const presetRules = (kind: AccountKind, methods: Method[]): MethodRule[] =>
         (kind === 'CREDIT' && isCredit),
       paymentType: 'PAYSOFF',
       isDefault: false,
+      autoCompensate: false,
     }
   })
 
@@ -225,7 +227,8 @@ export function AccountDialog({
   // O que o plano não tem não aparece (START; decisão 6 da atualização do
   // Start, 02/12/2026): sem o recurso, o servidor ignora a troca do controle
   // de caixa e recusa o "Provisionar na baixa"
-  const { hasFeature, canProvision } = usePlanFeatures()
+  const { hasFeature, canProvision, canCreatePaymentDifference } =
+    usePlanFeatures()
   const canSwitchCashControl = hasFeature(
     FEATURES.FINANCIAL.BANK_ACCOUNT_CASH_CONTROL_SWITCH,
   )
@@ -245,6 +248,9 @@ export function AccountDialog({
   }, [open, account, methods])
 
   const isNew = !draft.id
+  // "Compensar sozinho na data" é do caixa e do banco: a operadora de cartão
+  // se acerta pela liquidação, e o cartão de crédito da empresa não recebe
+  const canAutoCompensate = draft.kind === 'BANK' || draft.kind === 'CASH'
   // O saldo inicial e a data dele se corrigem enquanto a conta não tem
   // nenhum lançamento (regra de 23/10/2026; a API só trava a data depois do
   // histórico, CX-2). Com lançamento, a correção é uma ação própria, com
@@ -737,10 +743,60 @@ export function AccountDialog({
                               onChange={(value) =>
                                 setRule(rule.methodId, {
                                   incomeType: value as SettleMode,
+                                  // A opção é só de quem provisiona
+                                  ...(value === 'PROVISION'
+                                    ? {}
+                                    : { autoCompensate: false }),
                                 })
                               }
                             />
                           )}
+                          {/* "Compensar sozinho na data" (01/01/2027): só na
+                              forma que a conta provisiona, em caixa ou banco */}
+                          {rule.acceptIncomes &&
+                            rule.incomeType === 'PROVISION' &&
+                            canAutoCompensate && (
+                              <div className="mt-2 flex items-center gap-1.5">
+                                <label className="inline-flex cursor-pointer select-none items-center gap-2 text-sm text-gray-700">
+                                  <Checkbox
+                                    checked={rule.autoCompensate}
+                                    onCheckedChange={(checked) =>
+                                      setRule(rule.methodId, {
+                                        autoCompensate: !!checked,
+                                      })
+                                    }
+                                    aria-label={`Compensar sozinho na data em ${rule.methodName}`}
+                                  />
+                                  <span>Compensar sozinho na data</span>
+                                </label>
+                                <InfoHint title="Compensar sozinho na data">
+                                  <p>
+                                    Na data de cada parcela, a Provisionada vira
+                                    Paga sozinha, e o valor entra nesta conta.
+                                  </p>
+                                  {/* A taxa lançada é recurso do plano, o
+                                      mesmo da diferença na baixa */}
+                                  {canCreatePaymentDifference() && (
+                                    <p>
+                                      A taxa cadastrada na forma de pagamento
+                                      sai como despesa, no nome do fornecedor
+                                      que fica com ela.
+                                    </p>
+                                  )}
+                                  <p>
+                                    Vale do dia em que a opção é ligada em
+                                    diante. As parcelas com data anterior
+                                    continuam esperando o botão Compensar ou a
+                                    conciliação.
+                                  </p>
+                                  <p>
+                                    Desligada, nada muda sozinho: você confirma
+                                    cada recebimento pelo botão Compensar ou
+                                    pela conciliação.
+                                  </p>
+                                </InfoHint>
+                              </div>
+                            )}
                         </TableCell>
                         <TableCell>
                           <Switch

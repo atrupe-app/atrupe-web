@@ -107,6 +107,7 @@ const toRule = (row: Raw): MethodRule => ({
   acceptPayments: !!row.acceptPayments,
   paymentType: (row.paymentType ?? 'PAYSOFF') as SettleMode,
   isDefault: !!row.isDefault,
+  autoCompensate: !!row.autoCompensate,
 })
 
 const toAccount = (row: Raw): BankAccount => ({
@@ -233,6 +234,12 @@ export const saveBankAccount = async (
       acceptPayments: rule.acceptPayments,
       paymentType: rule.paymentType,
       isDefault: rule.isDefault,
+      // Só existe na regra que provisiona o recebimento, em caixa ou banco;
+      // o servidor desliga nas outras
+      autoCompensate:
+        rule.autoCompensate &&
+        rule.acceptIncomes &&
+        rule.incomeType === 'PROVISION',
     })),
   }
   const res: ApiResult = input.id

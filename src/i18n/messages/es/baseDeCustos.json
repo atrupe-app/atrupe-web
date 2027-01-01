@@ -10,7 +10,6 @@
     "accountsComeFromTheChart": "Las cuentas vienen del plan de cuentas, salvo los gastos administrativos, que quedan en su propia pestaña.",
     "plannedInThePeriod": "Previsto en el período",
     "actualInThePeriod": "Realizado en el período",
-    "collapse": "Contraer {name}",
     "showDetailsFor": "Detallar {name}",
     "noForecast": "sin previsión",
     "noComparison": "sin comparación",
