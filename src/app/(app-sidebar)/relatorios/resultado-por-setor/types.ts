@@ -80,5 +80,14 @@ export interface SectorBreakEvenData {
   months: number | null
   chargesPercent: number
   isDistributing: boolean
+  // A empresa inteira, para as barras de despesas e receitas: o custo do
+  // mês da Base de custos, tudo o que foi vendido no período e o custo do
+  // material e do terceirizado gravado nessas vendas. Em centavos
+  company: {
+    fixedCost: number
+    sold: number
+    materialCost: number
+    outsourcedCost: number
+  }
   sectors: SectorBreakEvenRow[]
 }

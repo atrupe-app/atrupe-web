@@ -29550,5 +29550,21 @@
   "33b190463a": {
     "es": "El gasto fijo es el costo del sector en el período. El variable crece con el servicio vendido: impuestos, comisión y costo financiero.",
     "en": "The fixed expense is the department's cost in the period. The variable one grows with the service sold: taxes, commission and financial cost."
+  },
+  "5667ed279c": {
+    "es": "Punto de equilibrio por sector",
+    "en": "Break-even point by department"
+  },
+  "a835a69006": {
+    "es": "{label} {total}",
+    "en": "{label} {total}"
+  },
+  "0b46bc545a": {
+    "es": "Material y tercerizado",
+    "en": "Material and outsourced"
+  },
+  "2f18b8153f": {
+    "es": "El gasto fijo es el costo de la empresa en el período. Los gastos de la venta son la tributación, la comisión y el costo financiero.",
+    "en": "The fixed expense is the company's cost in the period. Sale expenses are taxation, commission and financial cost."
   }
 }
