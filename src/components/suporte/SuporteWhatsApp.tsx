@@ -6,10 +6,7 @@
 
 import { createContext, useContext, type PropsWithChildren } from 'react'
 import { useSession } from 'next-auth/react'
-import { IconBrandWhatsapp } from '@tabler/icons-react'
 
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
 import { linkDoSuporte } from '@/lib/suporte-whatsapp'
 
 const NumeroDoSuporte = createContext<string | null>(null)
@@ -44,30 +41,5 @@ export function useSuporteWhatsApp(pergunta?: string) {
     duvida
       ? `${saudacao} Perguntei ao assistente e não resolveu: "${duvida}"`
       : saudacao,
-  )
-}
-
-/** O botão flutuante do WhatsApp, no canto da tela, acima do assistente de IA. */
-export function SuporteWhatsAppBotao() {
-  const link = useSuporteWhatsApp()
-  if (!link) return null
-  return (
-    <Button
-      asChild
-      variant="success"
-      size="iconLg"
-      rounded="full"
-      className="shadow-xl"
-    >
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Falar com o suporte no WhatsApp"
-        title="Falar com o suporte no WhatsApp"
-      >
-        <Icon icon={IconBrandWhatsapp} size="lg" />
-      </a>
-    </Button>
   )
 }

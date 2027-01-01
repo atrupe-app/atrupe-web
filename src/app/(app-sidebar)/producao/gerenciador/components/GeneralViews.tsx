@@ -58,6 +58,7 @@ export function ProductionFilters({
   onPeriod,
   before,
   after,
+  end,
 }: {
   search: string
   onSearch: (value: string) => void
@@ -73,6 +74,8 @@ export function ProductionFilters({
   // O que vai na mesma linha: as abas da tela antes, o (i) depois
   before?: React.ReactNode
   after?: React.ReactNode
+  // Depois da busca, no canto direito (a Ajuda)
+  end?: React.ReactNode
 }) {
   // Uma linha só, sem a caixa em volta (24/11/2026: mais espaço para a
   // agenda nas telas da produção)
@@ -134,6 +137,7 @@ export function ProductionFilters({
         value={search}
         onChange={(event) => onSearch(event.target.value)}
       />
+      {end}
     </div>
   )
 }

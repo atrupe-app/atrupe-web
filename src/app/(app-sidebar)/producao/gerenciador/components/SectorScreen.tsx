@@ -1,5 +1,6 @@
 'use client'
 
+import { HelpButton } from '@/components/common/HelpButton'
 import Link from 'next/link'
 
 // A tela de um setor (GP-45, GP-46; 29/10/2026). O modelo é do gerenciador
@@ -757,6 +758,7 @@ export function SectorScreen({ id }: { id: string }) {
               </p>
             )
           }
+          end={<HelpButton />}
         />
 
         {/* Os tipos de tarefa como caixas, como no legado: separa os

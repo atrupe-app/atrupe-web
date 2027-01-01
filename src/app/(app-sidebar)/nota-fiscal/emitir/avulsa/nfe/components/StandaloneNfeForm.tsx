@@ -1,5 +1,6 @@
 'use client'
 
+import { HelpButton } from '@/components/common/HelpButton'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/hooks/useRouter'
 import { useRascunhoAvulso } from '@/components/common/fiscal/useRascunhoAvulso'
@@ -741,6 +742,7 @@ export function StandaloneNfeForm() {
                 )}
               </div>
             </div>
+            <HelpButton />
           </div>
 
           {/* Action Bar */}

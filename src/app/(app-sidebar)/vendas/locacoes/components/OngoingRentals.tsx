@@ -8,6 +8,7 @@
 // com os mesmos itens e o mesmo período, a partir do dia seguinte ao fim
 // (o mesmo botão da ordem de serviço).
 
+import { HelpButton } from '@/components/common/HelpButton'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { useQuery } from '@tanstack/react-query'
@@ -83,13 +84,16 @@ export function OngoingRentals() {
   return (
     <div className="p-4">
       <Card>
-        <CardHeader>
-          <CardTitle>Locações em andamento</CardTitle>
-          <CardDescription>
-            As vendas aprovadas com locação que ainda não terminou, das que
-            vencem primeiro às que vencem depois. A locação termina sozinha na
-            data do fim e sai desta lista.
-          </CardDescription>
+        <CardHeader className="flex-row items-start justify-between gap-4">
+          <div className="space-y-1.5">
+            <CardTitle>Locações em andamento</CardTitle>
+            <CardDescription>
+              As vendas aprovadas com locação que ainda não terminou, das que
+              vencem primeiro às que vencem depois. A locação termina sozinha na
+              data do fim e sai desta lista.
+            </CardDescription>
+          </div>
+          <HelpButton />
         </CardHeader>
         <CardContent className="px-6 pb-6">
           {isLoading ? (

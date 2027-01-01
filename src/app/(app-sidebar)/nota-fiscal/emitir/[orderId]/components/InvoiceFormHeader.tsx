@@ -1,5 +1,6 @@
 'use client'
 
+import { HelpButton } from '@/components/common/HelpButton'
 import { useRouter } from '@/hooks/useRouter'
 import { useState } from 'react'
 
@@ -128,6 +129,7 @@ export function InvoiceFormHeader({
             </Badge>
           </div>
         </div>
+        <HelpButton />
       </div>
 
       {showActionBar ? (

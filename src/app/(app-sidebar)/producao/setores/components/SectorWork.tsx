@@ -5,6 +5,7 @@
 // ícone do setor na Agenda de entrega, e o contrário também: é o mesmo
 // registro (a etapa do item). Quem concluiu fica gravado.
 
+import { HelpButton } from '@/components/common/HelpButton'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { toast } from 'sonner'
@@ -268,6 +269,7 @@ export function SectorWork({ sectorId }: { sectorId: string }) {
             aria-label="Buscar nos trabalhos deste setor"
             className="min-w-[110px] max-w-[220px] flex-1"
           />
+          <HelpButton />
         </div>
       </div>
 
