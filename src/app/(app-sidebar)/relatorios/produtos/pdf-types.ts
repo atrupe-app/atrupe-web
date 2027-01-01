@@ -29,4 +29,6 @@ export interface ProductsReportPdfData {
   period: { start: string; end: string }
   products: ProductSold[]
   totalValue: number
+  totalCost?: number
+  totalResult?: number
 }

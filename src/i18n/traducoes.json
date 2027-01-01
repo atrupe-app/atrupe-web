@@ -14711,6 +14711,30 @@
     "es": "Por eso pueden ser diferentes de lo Cobrado y lo Pagado del Flujo de caja, que cuentan solo las cuentas por cobrar y por pagar.",
     "en": "That is why they can differ from Received and Paid in the Cash flow, which count only receivables and payables."
   },
+  "ed055e33cf": {
+    "es": "Qué entra en Realizado",
+    "en": "What counts as Completed"
+  },
+  "88e4530ab4": {
+    "es": "Suma lo que ya se cobró y se pagó de las cuentas que vencen en el período, aunque el pago haya ocurrido en otro mes.",
+    "en": "It adds up what has already been received and paid out of the receivables and payables due in the period, even when the payment happened in another month."
+  },
+  "31425659ed": {
+    "es": "Ejemplo: la cuenta que vence en diciembre y se pagó en noviembre aparece en lo Cobrado de diciembre.",
+    "en": "Example: an invoice due in December and paid in November shows under Received for December."
+  },
+  "41391207ba": {
+    "es": "Para ver el dinero que entró y salió en el período, use Más filtros › Ver por › Fecha de pago.",
+    "en": "To see the money that came in and went out in the period, use More filters › View by › Payment date."
+  },
+  "1745777a8d": {
+    "es": "Suma el dinero que entró y salió en el período, por la fecha de pago, incluso de cuentas que vencen en otro mes.",
+    "en": "It adds up the money that came in and went out in the period, by payment date, even for receivables and payables due in another month."
+  },
+  "31dc6d990b": {
+    "es": "Para ver cuánto ya se cobró y se pagó de las cuentas que vencen en el período, use Más filtros › Ver por › Fecha de vencimiento.",
+    "en": "To see how much has already been received and paid out of what falls due in the period, use More filters › View by › Due date."
+  },
   "45e8e4a0ba": {
     "es": "Vencidas por cobrar (total)",
     "en": "Overdue receivables (total)"
@@ -29466,5 +29490,85 @@
   "259584d8c9": {
     "es": "Busque el producto o el material por el nombre",
     "en": "Search for the product or material by name"
+  },
+  "8f01c8458b": {
+    "es": "La simulación tiene otra medida. Vuelva al estándar para definir el precio.",
+    "en": "The simulation uses a different size. Go back to the default to set the price."
+  },
+  "e5cd36eddd": {
+    "es": "No se pudo guardar el precio.",
+    "en": "The price could not be saved."
+  },
+  "c04db90d1e": {
+    "es": "Aparece cuando hay costo y precio.",
+    "en": "Shown when there is a cost and a price."
+  },
+  "a6b8e74d28": {
+    "es": "Precio aún no guardado. Lo demás ya está guardado.",
+    "en": "Price not saved yet. Everything else is already saved."
+  },
+  "fed791e279": {
+    "es": "Precio aún no guardado. Las líneas ya están guardadas.",
+    "en": "Price not saved yet. The lines are already saved."
+  },
+  "fc28d08ca2": {
+    "es": "Por {valor}, con el costo de la medida que está en la simulación.",
+    "en": "Per {valor}, with the cost of the size in the simulation."
+  },
+  "9177e9a7ce": {
+    "es": "Por {valor}, en la medida estándar del producto.",
+    "en": "Per {valor}, at the product's standard size."
+  },
+  "89d2aa73be": {
+    "es": "VENTAS",
+    "en": "SALES"
+  },
+  "2c9bfce303": {
+    "es": "COSTO",
+    "en": "COST"
+  },
+  "9a10f4ac93": {
+    "es": "Indique el sector",
+    "en": "Enter the department"
+  },
+  "cf6e1429cc": {
+    "es": "Participación en las ventas",
+    "en": "Share of sales"
+  },
+  "b1151fa9e4": {
+    "es": "Costo y resultado de las ventas",
+    "en": "Cost and result of sales"
+  },
+  "e8d65867c3": {
+    "es": "+ {periodRequired}",
+    "en": "+ {periodRequired}"
+  },
+  "7caf1ccf0a": {
+    "es": "Costo y punto de equilibrio por sector",
+    "en": "Cost and break-even point by department"
+  },
+  "3b3b75b114": {
+    "es": "{percentage} del administrativo",
+    "en": "{percentage} of administrative cost"
+  },
+  "a3e65222b9": {
+    "es": "Servicio vendido",
+    "en": "Service sold"
+  },
+  "5743a80e70": {
+    "es": "Ventas del sector",
+    "en": "Department sales"
+  },
+  "e8c11d7cbb": {
+    "es": ", es cuánto necesita vender cada sector para pagar su propio costo. La cuenta compara con el servicio vendido por el sector (máquina y mano de obra): el material y lo tercerizado quedan aparte.",
+    "en": ", this is how much each department needs to sell to cover its own cost. The calculation compares against the service sold by the department (machine and labor): material and outsourced work are kept apart."
+  },
+  "9ee0785951": {
+    "es": "Gasto y servicio vendido por sector",
+    "en": "Expense and service sold by department"
+  },
+  "33b190463a": {
+    "es": "El gasto fijo es el costo del sector en el período. El variable crece con el servicio vendido: impuestos, comisión y costo financiero.",
+    "en": "The fixed expense is the department's cost in the period. The variable one grows with the service sold: taxes, commission and financial cost."
   }
 }

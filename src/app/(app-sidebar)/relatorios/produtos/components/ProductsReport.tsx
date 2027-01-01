@@ -5,6 +5,7 @@ import { useMemo } from 'react'
 
 // Components
 import { ProductsTable } from './ProductsTable'
+import { ProductsCharts } from './ProductsCharts'
 import { Topbar } from '@/components/common/Topbar'
 import { ProductsReportPrintButton } from './print/ProductsReportPrintButton'
 // Mesmos filtros do relatório de vendas (vendedor, origem, cliente, série e
@@ -53,6 +54,9 @@ export function ProductsReport({ searchParams }: SearchParamsType) {
 
       {/* Filters */}
       <FiltersBar searchParams={searchParams} />
+
+      {/* Os gráficos do início da tela (01/01/2027) */}
+      <ProductsCharts searchParams={effectiveSearchParams} />
 
       {/* Table */}
       <ProductsTable searchParams={effectiveSearchParams} />

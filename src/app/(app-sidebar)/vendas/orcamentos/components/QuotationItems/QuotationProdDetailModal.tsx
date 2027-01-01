@@ -350,7 +350,9 @@ export function QuotationProdDetailModal({
       }
 
       const measurementValue = item.unitCost * Math.max(measurement(), minRaw)
-      const total = measurementValue
+      // O valor da linha é em centavos inteiros (01/01/2027): o preço por m²
+      // vezes a medida dava fração (R$ 91,354437), e ela era gravada no item
+      const total = Math.round(measurementValue)
 
       return {
         measurementValue,
@@ -379,7 +381,8 @@ export function QuotationProdDetailModal({
 
     const measurementValue = item.unitCost * Math.max(measurement(), minRaw)
 
-    const total = measurementValue
+    // Em centavos inteiros, como na edição
+    const total = Math.round(measurementValue)
 
     return {
       measurementValue,

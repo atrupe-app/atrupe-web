@@ -76,14 +76,42 @@ type Item = QuotationResultData['items'][number]
 
 // A venda de cada recurso: o preço do item repartido pela venda sugerida
 // do retrato, como a Estimativa de Custos do legado. Assim a coluna soma o
-// preço do item, mesmo com desconto
+// preço do item, mesmo com desconto. A linha acrescentada (processo, item
+// pronto, terceirizado) tem preço próprio, fora do desconto: o valor dela
+// fica com os recursos dela, pela venda sugerida ou, sem ela, pelo custo
+// (01/01/2027). Antes ele se somava aos recursos das etapas
 const salesOf = (item: Item) => {
-  const resources = item.lines.flatMap((line) => line.resolved)
-  const suggested = resources.reduce((sum, r) => sum + (r.sale ?? 0), 0)
-  return (resource: ResultResource) =>
-    suggested > 0 && resource.sale !== null && resource.sale !== undefined
-      ? (resource.sale / suggested) * item.total
-      : null
+  const shares = new Map<ResultResource, number>()
+  const split = (
+    resources: ResultResource[],
+    amount: number,
+    weightOf: (resource: ResultResource) => number | null | undefined,
+  ) => {
+    const total = resources.reduce((sum, r) => sum + (weightOf(r) ?? 0), 0)
+    if (!(total > 0)) return
+    resources.forEach((resource) => {
+      const weight = weightOf(resource)
+      if (weight !== null && weight !== undefined) {
+        shares.set(resource, (weight / total) * amount)
+      }
+    })
+  }
+  const own = (line: Item['lines'][number]) =>
+    line.price !== null && line.price !== undefined
+  const added = item.lines.filter(own)
+  const addedTotal = added.reduce((sum, line) => sum + (line.price ?? 0), 0)
+  split(
+    item.lines.filter((line) => !own(line)).flatMap((line) => line.resolved),
+    Math.max(0, item.total - addedTotal),
+    (resource) => resource.sale,
+  )
+  for (const line of added) {
+    const suggested = line.resolved.some((r) => (r.sale ?? 0) > 0)
+    split(line.resolved, line.price ?? 0, (resource) =>
+      suggested ? resource.sale : resource.cost,
+    )
+  }
+  return (resource: ResultResource) => shares.get(resource) ?? null
 }
 
 // Resultado previsto da venda (ORC-8 e ORC-9), no layout da Estimativa de

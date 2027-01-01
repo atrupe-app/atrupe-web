@@ -274,7 +274,11 @@ export function FinancialFlowData({ searchParams, showTotals }: Props) {
 
                               return (
                                 <TableRow
-                                  key={item?.id}
+                                  // A linha é da parcela: o título com duas
+                                  // parcelas no mesmo dia repetia a chave, e
+                                  // ao trocar o filtro sobravam linhas do
+                                  // filtro anterior (01/01/2027)
+                                  key={currentInstallment?.id ?? item?.id}
                                   className="text-nowrap"
                                 >
                                   <TableCell className="w-10">

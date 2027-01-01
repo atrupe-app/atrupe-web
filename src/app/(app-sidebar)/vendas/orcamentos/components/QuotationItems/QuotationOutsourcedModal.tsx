@@ -2,9 +2,10 @@
 
 // O serviço terceirizado avulso como item do orçamento (T-6, 24/10/2026):
 // o botão "Terceirizado" do "Qual item deseja adicionar?", como no legado.
-// Nome, fornecedor do cadastro, quantidade e custo unitário; o preço vem
-// sugerido pela API (custo + acréscimo sobre o custo) e quem vê valores
-// pode alterar. Vira um item do orçamento; ao aprovar, a conta a pagar ao
+// Nome, fornecedor do cadastro, setor da venda (01/01/2027, como no legado:
+// é para onde a venda e o custo vão no resultado por setor), quantidade e
+// custo unitário; o preço vem sugerido pela API (custo + acréscimo sobre o
+// custo) e quem vê valores pode alterar. Vira um item do orçamento; ao aprovar, a conta a pagar ao
 // fornecedor nasce como a do terceirizado dentro do item. Com `itemId`, a
 // mesma janela edita o terceirizado já lançado (Lite 4, 29/10/2026).
 
@@ -30,6 +31,7 @@ import { FormInput } from '@/components/common/form/FormInput'
 import { FormBrlInput } from '@/components/common/form/FormBrlInput'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { SupplierSelector } from '@/components/common/form/global-inputs/SupplierAsyncSelect'
+import { SelectSectorField } from '@/components/common/form/global-inputs/SectorSelectField'
 
 import {
   addOutsourcedItem,
@@ -47,6 +49,7 @@ const schema = z.object({
     .object({ value: z.string(), label: z.string() })
     .nullable()
     .refine((value) => !!value?.value, 'Informe o fornecedor'),
+  sectorId: z.string().min(1, 'Informe o setor'),
   quantity: z.coerce.number().int().min(1, 'Informe a quantidade'),
   cost: z.number().min(1, 'Informe o custo do terceirizado'),
   price: z.number().min(0).optional().nullable(),
@@ -56,6 +59,7 @@ type FormType = z.infer<typeof schema>
 const EMPTY: FormType = {
   name: '',
   supplier: null,
+  sectorId: '',
   quantity: 1,
   cost: 0,
   price: null,
@@ -117,6 +121,8 @@ export function QuotationOutsourcedModal({
       supplier: item.supplierId
         ? { value: item.supplierId, label: item.supplierName }
         : null,
+      // O terceirizado lançado antes de existir o campo vem sem setor
+      sectorId: item.sectorId ?? '',
       quantity: item.quantity,
       cost: item.cost ?? 0,
       price: item.price ?? null,
@@ -145,6 +151,7 @@ export function QuotationOutsourcedModal({
     const body = {
       name: values.name,
       supplierId: values.supplier!.value,
+      sectorId: values.sectorId,
       quantity: values.quantity,
       cost: values.cost,
       ...(canSeeValues && values.price != null ? { price: values.price } : {}),
@@ -193,6 +200,12 @@ export function QuotationOutsourcedModal({
                 name="supplier"
                 label="Fornecedor"
                 width="flex-[1_0_280px]"
+              />
+              <SelectSectorField<FormType>
+                name="sectorId"
+                label="Setor"
+                placeholder="Selecione"
+                width="flex-[1_0_200px]"
               />
               <FormInput
                 name="quantity"
