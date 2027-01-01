@@ -82,6 +82,7 @@ import { Topbar } from '@/components/common/Topbar'
 import { ActionButton } from '@/components/common/ActionButton'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { PermissionGate } from '@/components/common/PermissionGate'
+import { PriceSummary } from '@/app/(app-sidebar)/precificacao/components/PriceSummary'
 import {
   formatDuration,
   type DurationPrecision,
@@ -189,8 +190,6 @@ import { ProductFields } from './ProductFields'
 import { ProductFormulas } from './ProductFormulas'
 import { ChargeCosts } from './ChargeCosts'
 import { SuggestedIsCost } from './SuggestedIsCost'
-import { ProductPriceBoard } from './ProductPriceBoard'
-import type { PriceEditHandle } from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
 import { SimulationCard } from './SimulationCard'
 import { CompositionDonut } from '@/components/common/charts/CompositionDonut'
 import { useCompanySectors } from '@/hooks/queries/useCompanySectors'
@@ -570,8 +569,6 @@ function AssemblyEditorBody({
   // O bloco Produto já vem resolvido do cadastro: nasce recolhido, com um
   // resumo em linha, e abre para quem precisar mexer (03/10/2026)
   const [productOpen, setProductOpen] = useState(true)
-  // O preço mudado no quadro de precificação, que o Salvar da página grava
-  const [priceHandle, setPriceHandle] = useState<PriceEditHandle | null>(null)
   // A página em abas (18/11/2026): a composição é o principal e abre
   // primeiro; simulação, dados de venda e descritivo ficam nas suas abas.
   // O principal de cada aba aberto, o secundário recolhido
@@ -923,11 +920,8 @@ function AssemblyEditorBody({
   // descritivo técnico, que tem campo livre; o resto grava por ação
   const PRODUCTS_PATH = '/configuracoes/produtos'
   const pendingDescription = description !== assembly.technicalDescription
-  const pendingPrice = !!priceHandle?.dirty
   const saveComposition = () =>
     track('save', async () => {
-      // O quadro avisa o que impediu
-      if (priceHandle?.dirty && !(await priceHandle.save())) return
       if (pendingDescription) {
         const res = await updateAssembly({
           productId,
@@ -939,14 +933,11 @@ function AssemblyEditorBody({
       router.push(PRODUCTS_PATH)
     })
   const closeComposition = () => {
-    if (!pendingDescription && !pendingPrice) return router.push(PRODUCTS_PATH)
+    if (!pendingDescription) return router.push(PRODUCTS_PATH)
     alertDialog.open({
-      title: pendingPrice
-        ? 'Sair sem salvar o preço?'
-        : 'Sair sem salvar o descritivo?',
-      description: pendingPrice
-        ? 'As etapas e os recursos já estão gravados. Só o preço mudado em Dados de venda ainda não foi salvo.'
-        : 'As etapas e os recursos já estão gravados. Só o descritivo técnico digitado ainda não foi salvo.',
+      title: 'Sair sem salvar o descritivo?',
+      description:
+        'As etapas e os recursos já estão gravados. Só o descritivo técnico digitado ainda não foi salvo.',
       confirmLabel: 'Sair',
       cancelLabel: 'Cancelar',
       onConfirm: async () => {
@@ -2560,10 +2551,11 @@ function AssemblyEditorBody({
         </Card>
       )}
 
-      {/* O quadro padrão de precificação no cadastro do produto (Maicol,
-          31/12/2026), a partir do PRO: com o custo montado, da margem sai o
-          preço. Com mais de uma cobrança o preço é de cada linha, e o
-          impresso tem a tabela de valores: os dois ficam sem ele */}
+      {/* O resumo de precificação no cadastro do produto (Maicol, 01/01/2027),
+          a partir do PRO: do que o preço é feito, com o custo da composição.
+          Preço variável ou fixo é da base (máquina, material e mão de obra),
+          não do produto. Com mais de uma cobrança o preço é de cada linha, e
+          o impresso tem a tabela de valores: os dois ficam sem ele */}
       {!embedded &&
         pageTab === 'sale' &&
         !isPrint &&
@@ -2573,44 +2565,24 @@ function AssemblyEditorBody({
         assembly.cost > 0 &&
         hasFeature(FEATURES.COSTS.PRICING_CENTER) && (
           <PermissionGate permissions={['values:values:view']}>
-            <PermissionGate permissions={EDIT}>
-              <Card>
-                <CardHeader>
-                  <CardTitle>Precificação</CardTitle>
-                </CardHeader>
-                <CardContent className="px-6 pb-6">
-                  {measureChanged ? (
-                    // O preço se define na medida padrão, como o sugerido
-                    <div className="flex flex-wrap items-center gap-3">
-                      <p className="text-sm text-gray">
-                        A simulação está com outra medida. Volte ao padrão para
-                        definir o preço.
-                      </p>
-                      <Button
-                        size="sm"
-                        type="button"
-                        variant="neutralOutline"
-                        onClick={() => setMeasure(saved)}
-                      >
-                        Voltar ao padrão
-                      </Button>
-                    </div>
-                  ) : (
-                    <ProductPriceBoard
-                      productId={productId}
-                      name={assembly.name}
-                      unit={unitSymbol[assembly.unitKind]}
-                      cost={Math.round(
-                        assembly.cost / Math.max(assembly.saleAmount, 0.0001),
-                      )}
-                      price={assembly.unitPrice}
-                      onSaved={refresh}
-                      onPriceHandle={setPriceHandle}
-                    />
+            <Card>
+              <CardHeader>
+                <CardTitle>Precificação</CardTitle>
+                <CardDescription>
+                  {measureChanged
+                    ? `Por ${unitSymbol[assembly.unitKind]}, com o custo da medida que está na simulação.`
+                    : `Por ${unitSymbol[assembly.unitKind]}, na medida padrão do produto.`}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="px-6 pb-6">
+                <PriceSummary
+                  cost={Math.round(
+                    assembly.cost / Math.max(assembly.saleAmount, 0.0001),
                   )}
-                </CardContent>
-              </Card>
-            </PermissionGate>
+                  price={assembly.unitPrice}
+                />
+              </CardContent>
+            </Card>
           </PermissionGate>
         )}
 
@@ -3166,13 +3138,11 @@ function AssemblyEditorBody({
                 com o relógio, para não repetir no cabeçalho (03/10/2026) */}
             <p className="inline-flex items-center gap-1.5 text-sm text-gray">
               <IconClock size={ICON_SIZE.sm} aria-hidden="true" />
-              {pendingPrice
-                ? 'Preço ainda não salvo. O resto já está gravado.'
-                : pendingDescription
-                  ? 'Descritivo técnico ainda não salvo. O resto já está gravado.'
-                  : savedAt
-                    ? `Salvo automaticamente às ${savedAt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
-                    : 'Salvo automaticamente a cada alteração'}
+              {pendingDescription
+                ? 'Descritivo técnico ainda não salvo. O resto já está gravado.'
+                : savedAt
+                  ? `Salvo automaticamente às ${savedAt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
+                  : 'Salvo automaticamente a cada alteração'}
             </p>
             <div className="flex gap-3">
               <Button

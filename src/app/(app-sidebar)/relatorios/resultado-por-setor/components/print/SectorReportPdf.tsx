@@ -56,6 +56,9 @@ const styles = StyleSheet.create({
   },
   colSector: { width: '70%' },
   colValue: { width: '30%', textAlign: 'right' },
+  // Com o custo (01/01/2027): setor, vendas, custo e resultado
+  colSectorNarrow: { width: '40%' },
+  colFigure: { width: '20%', textAlign: 'right' },
   // Table Row
   tableRow: {
     flexDirection: 'row',
@@ -110,18 +113,37 @@ interface Props {
 }
 
 export function SectorReportPdf({ data, exportSignature }: Props) {
+  // A API manda o custo só com a base de custos e a permissão do resultado
+  const withCost = data.generalCost !== undefined
+  const sectorCol = withCost ? styles.colSectorNarrow : styles.colSector
+  const valueCol = withCost ? styles.colFigure : styles.colValue
+
   const renderSector = (sector: SectorPdfSector) => (
     <View key={sector.id} style={styles.tableRow} wrap={false}>
-      <View style={styles.colSector}>
+      <View style={sectorCol}>
         <Text style={styles.cellText}>
           {sector.isActive === false ? `${sector.name} (inativo)` : sector.name}
         </Text>
       </View>
-      <View style={styles.colValue}>
+      <View style={valueCol}>
         <Text style={styles.cellValue}>
           {formatCurrencyToBrl(sector.value)}
         </Text>
       </View>
+      {withCost && (
+        <>
+          <View style={styles.colFigure}>
+            <Text style={styles.cellValue}>
+              {formatCurrencyToBrl(sector.cost ?? 0)}
+            </Text>
+          </View>
+          <View style={styles.colFigure}>
+            <Text style={styles.cellValue}>
+              {formatCurrencyToBrl(sector.result ?? 0)}
+            </Text>
+          </View>
+        </>
+      )}
     </View>
   )
 
@@ -141,12 +163,24 @@ export function SectorReportPdf({ data, exportSignature }: Props) {
 
           {/* Table Header */}
           <View style={styles.tableHeader} fixed>
-            <View style={styles.colSector}>
+            <View style={sectorCol}>
               <Text style={styles.tableHeaderCell}>SETOR</Text>
             </View>
-            <View style={styles.colValue}>
-              <Text style={styles.tableHeaderCell}>RESULTADO</Text>
+            <View style={valueCol}>
+              <Text style={styles.tableHeaderCell}>
+                {withCost ? 'VENDAS' : 'RESULTADO'}
+              </Text>
             </View>
+            {withCost && (
+              <>
+                <View style={styles.colFigure}>
+                  <Text style={styles.tableHeaderCell}>CUSTO</Text>
+                </View>
+                <View style={styles.colFigure}>
+                  <Text style={styles.tableHeaderCell}>RESULTADO</Text>
+                </View>
+              </>
+            )}
           </View>
 
           {/* Sector Rows */}
@@ -154,14 +188,28 @@ export function SectorReportPdf({ data, exportSignature }: Props) {
 
           {/* Total Row */}
           <View style={styles.totalRow} wrap={false}>
-            <View style={styles.colSector}>
+            <View style={sectorCol}>
               <Text style={styles.totalText}>TOTAL GERAL</Text>
             </View>
-            <View style={styles.colValue}>
+            <View style={valueCol}>
               <Text style={styles.totalValue}>
                 {formatCurrencyToBrl(data.generalTotal)}
               </Text>
             </View>
+            {withCost && (
+              <>
+                <View style={styles.colFigure}>
+                  <Text style={styles.totalValue}>
+                    {formatCurrencyToBrl(data.generalCost ?? 0)}
+                  </Text>
+                </View>
+                <View style={styles.colFigure}>
+                  <Text style={styles.totalValue}>
+                    {formatCurrencyToBrl(data.generalResult ?? 0)}
+                  </Text>
+                </View>
+              </>
+            )}
           </View>
         </View>
         <PdfFooter signature={exportSignature} />

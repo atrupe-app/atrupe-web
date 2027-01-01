@@ -29466,5 +29466,25 @@
   "fed791e279": {
     "es": "Precio aún no guardado. Las líneas ya están guardadas.",
     "en": "Price not saved yet. The lines are already saved."
+  },
+  "fc28d08ca2": {
+    "es": "Por {valor}, con el costo de la medida que está en la simulación.",
+    "en": "Per {valor}, with the cost of the size in the simulation."
+  },
+  "9177e9a7ce": {
+    "es": "Por {valor}, en la medida estándar del producto.",
+    "en": "Per {valor}, at the product's standard size."
+  },
+  "89d2aa73be": {
+    "es": "VENTAS",
+    "en": "SALES"
+  },
+  "2c9bfce303": {
+    "es": "COSTO",
+    "en": "COST"
+  },
+  "9a10f4ac93": {
+    "es": "Indique el sector",
+    "en": "Enter the department"
   }
 }

@@ -47,7 +47,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 // Icons
 import { IconCircleCheck } from '@tabler/icons-react'
-import { cn } from '@/lib/utils'
 
 export type PriceEditHandle = {
   dirty: boolean
@@ -83,9 +82,6 @@ interface Props {
   // No produto, a tabela por faixa de quantidade (FQ-1) fica aqui, junto do
   // preço (orientação do time, 03/10/2026)
   priceTiers?: { productId: string; unitKind: string }
-  // Dentro de um quadro que já tem a moldura dele (o produto e o processo):
-  // sem a borda própria, e com as colunas pela largura do lugar
-  bare?: boolean
 }
 
 export function EditPriceModal({
@@ -99,7 +95,6 @@ export function EditPriceModal({
   initialVolume,
   onInlineHandle,
   estimateSlot,
-  bare,
 }: Props) {
   const queryClient = useQueryClient()
   const [rule, setRule] = useState<PriceRule>('VARIABLE')
@@ -258,7 +253,6 @@ export function EditPriceModal({
           onVolumeChange={setVolume}
           needsCost={needsCost}
           estimateSlot={estimateSlot}
-          fit={bare}
         />
       )}
       {priceTiers && (
@@ -323,21 +317,14 @@ export function EditPriceModal({
   // mesmo quadro, sem a janela em volta
   if (inline) {
     return (
-      <div
-        className={cn(!bare && 'rounded-lg border border-gray-200 bg-white')}
-      >
-        <div className={cn(!bare && 'p-5')}>{body}</div>
+      <div className="rounded-lg border border-gray-200 bg-white">
+        <div className="p-5">{body}</div>
         {onInlineHandle ? (
           // O preço é gravado pelo Salvar da tela em volta. O item ainda sem
           // preço mostra a sugestão: só grava se a pessoa aceitar ou mexer
           item?.price === null &&
           canSave && (
-            <div
-              className={cn(
-                'flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 py-3',
-                bare ? 'mt-5' : 'px-5',
-              )}
-            >
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 px-5 py-3">
               <p className="text-sm text-gray">
                 {dirty
                   ? 'Este preço será gravado ao salvar.'

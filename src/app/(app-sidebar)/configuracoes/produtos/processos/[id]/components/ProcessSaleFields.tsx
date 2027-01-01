@@ -7,7 +7,7 @@
 // separadas: a composição dá o custo sempre; o preço é escolha à parte.
 // Substitui a faixa "Oferecer no pedido" e os botões de aprovar de 29/12.
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // UI
 import { Button } from '@/components/ui/button'
@@ -19,11 +19,6 @@ import { InfoHint } from '@/components/common/InfoHint'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { typeBrl } from '@/components/common/BrlInput'
 import { convertRawToUnitCost } from '@/components/common/form/global-inputs/products/UnitCostInput'
-import {
-  EditPriceModal,
-  type PriceEditHandle,
-} from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
-import type { PricingItem } from '@/app/(app-sidebar)/precificacao/types'
 import { PriceTableDialog } from '../../../components/PriceTableDialog'
 import { ComplementFormatPriceDialog } from '../../../components/ComplementFormatPriceDialog'
 import {
@@ -45,6 +40,7 @@ import type { ProcessComplement } from '@/actions/processes'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { usePermissions } from '@/hooks/usePermissions'
 import { FEATURES } from '@/consts/features'
+import { PriceSummary } from '@/app/(app-sidebar)/precificacao/components/PriceSummary'
 
 // Third-party
 import { formatCurrencyToBrl } from '@/lib/utils'
@@ -79,8 +75,6 @@ interface Props {
   onClosedPrice: () => void
   // Escolher como o preço se forma: pela composição ou pelo preço tabelado
   onPriceMode: (byComposition: boolean) => void
-  // Na página, o preço mudado no quadro é gravado pelo Salvar dela
-  onPriceHandle?: (handle: PriceEditHandle | null) => void
 }
 
 export function ProcessSaleFields({
@@ -96,7 +90,6 @@ export function ProcessSaleFields({
   onChanged,
   onClosedPrice,
   onPriceMode,
-  onPriceHandle,
 }: Props) {
   const queryClient = useQueryClient()
   const { hasFeature } = usePlanFeatures()
@@ -133,12 +126,7 @@ export function ProcessSaleFields({
 
   // Grava a forma de cobrar e o preço. O processo que ainda não tem preço
   // ganha o cadastro de venda no primeiro preço informado
-  const persist = async (
-    nextUnit: string,
-    nextPrice: string,
-    // O quadro de precificação dá o próprio aviso
-    quiet = false,
-  ) => {
+  const persist = async (nextUnit: string, nextPrice: string) => {
     const cents = toCents(nextPrice)
     if (cents === null) {
       if (sale) setPrice(priceText(sale.unitPrice))
@@ -182,7 +170,7 @@ export function ProcessSaleFields({
       toast.error(res.message || 'Não foi possível gravar o preço.')
       return false
     }
-    if (!quiet) toast.success('Preço gravado')
+    toast.success('Preço gravado')
     refresh()
     return true
   }
@@ -207,36 +195,23 @@ export function ProcessSaleFields({
     onPriceMode(next)
   }
   const byComposition = !!complement?.approved
-  // O quadro de precificação (Maicol, 31/12/2026), a partir do PRO: com a
-  // composição montada e o preço tabelado, do custo e da margem sai o preço
+  // O resumo de precificação (Maicol, 01/01/2027), a partir do PRO: do que o
+  // preço do processo é feito, com o custo da composição. Preço variável ou
+  // fixo é da base (máquina, material e mão de obra), não do processo
   const unitCost = perUnit ? Math.round(cost / perUnit) : 0
-  const showBoard =
+  const showSummary =
     hasFeature(FEATURES.COSTS.PRICING_CENTER) &&
     canSeeValues &&
-    canEdit &&
     !isLoading &&
     composed &&
     unitMeasure &&
-    unitCost > 0 &&
-    !byComposition
-  const unitLabel = unitShort(unitKind)
-  const salePrice = sale?.unitPrice ?? null
-  const boardItem = useMemo<PricingItem>(
-    () => ({
-      id: processId,
-      name: processName,
-      code: null,
-      sector,
-      unit: unitLabel,
-      cost: unitCost,
-      costUpdatedAt: null,
-      rule: 'FIXED',
-      price: salePrice,
-      margin: null,
-      status: 'PENDING',
-    }),
-    [processId, processName, sector, unitLabel, unitCost, salePrice],
-  )
+    unitCost > 0
+  // Pela composição, o preço é a soma da venda dos recursos; tabelado, o
+  // do cadastro
+  const summaryPrice =
+    byComposition && perUnit
+      ? Math.round(suggested / perUnit)
+      : (sale?.unitPrice ?? null)
   const showFormat =
     hasPapers && !!sale && (sale.inPrintProduct || sale.hasFormatPrices)
 
@@ -335,21 +310,7 @@ export function ProcessSaleFields({
           Monte a composição acima e depois informe o preço.
         </p>
       ) : null}
-      {showBoard && (
-        <EditPriceModal
-          inline
-          bare
-          open
-          group="products"
-          item={boardItem}
-          onOpenChange={() => undefined}
-          onInlineHandle={onPriceHandle}
-          onSave={async ({ price: cents }) => ({
-            success: await persist(unitKind, priceText(cents), true),
-            message: 'Não foi possível gravar o preço.',
-          })}
-        />
-      )}
+      {showSummary && <PriceSummary cost={unitCost} price={summaryPrice} />}
       {sale && canEdit && canSeeValues && (
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm text-gray-500">Tabelas</span>

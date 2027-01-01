@@ -44,6 +44,11 @@ export function ProductsTable({ searchParams }: SearchParamsType) {
 
   const products = data?.products ?? []
   const totalValue = data?.totalValue ?? 0
+  // Com a base de custos (PRO em diante) e a permissão do resultado da
+  // venda, a API manda o custo gravado e o que sobra (01/01/2027)
+  const withCost = data?.totalCost !== undefined
+  const resultClass = (result?: number) =>
+    (result ?? 0) < 0 ? 'text-error-700' : 'text-success-700'
 
   return (
     <Card>
@@ -93,6 +98,12 @@ export function ProductsTable({ searchParams }: SearchParamsType) {
                 <TableHead className="text-right">Qtd. vendida</TableHead>
                 <TableHead>Un. comercial</TableHead>
                 <TableHead className="text-right">Valor total</TableHead>
+                {withCost && (
+                  <>
+                    <TableHead className="text-right">Custo</TableHead>
+                    <TableHead className="text-right">Resultado</TableHead>
+                  </>
+                )}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -114,9 +125,25 @@ export function ProductsTable({ searchParams }: SearchParamsType) {
                   <TableCell className="text-gray-600">
                     {formatUnit(product.unit)}
                   </TableCell>
-                  <TableCell className="text-right text-success-700 text-nowrap">
+                  <TableCell
+                    className={`text-right text-nowrap ${
+                      withCost ? 'text-gray-900' : 'text-success-700'
+                    }`}
+                  >
                     {formatCurrencyToBrl(product.value)}
                   </TableCell>
+                  {withCost && (
+                    <>
+                      <TableCell className="text-right text-gray-600 text-nowrap">
+                        {formatCurrencyToBrl(product.cost ?? 0)}
+                      </TableCell>
+                      <TableCell
+                        className={`text-right text-nowrap ${resultClass(product.result)}`}
+                      >
+                        {formatCurrencyToBrl(product.result ?? 0)}
+                      </TableCell>
+                    </>
+                  )}
                 </TableRow>
               ))}
               <TableRow className="bg-gray-50 border-t border-gray-200">
@@ -126,6 +153,18 @@ export function ProductsTable({ searchParams }: SearchParamsType) {
                 <TableCell className="text-right font-semibold text-nowrap">
                   {formatCurrencyToBrl(totalValue)}
                 </TableCell>
+                {withCost && (
+                  <>
+                    <TableCell className="text-right font-semibold text-nowrap">
+                      {formatCurrencyToBrl(data?.totalCost ?? 0)}
+                    </TableCell>
+                    <TableCell
+                      className={`text-right font-semibold text-nowrap ${resultClass(data?.totalResult)}`}
+                    >
+                      {formatCurrencyToBrl(data?.totalResult ?? 0)}
+                    </TableCell>
+                  </>
+                )}
               </TableRow>
             </TableBody>
           </Table>

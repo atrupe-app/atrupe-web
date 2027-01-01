@@ -28,10 +28,15 @@ export interface SectorPdfSector {
   icon: string
   value: number
   isActive?: boolean
+  // Com a base de custos e a permissão do resultado da venda (01/01/2027)
+  cost?: number
+  result?: number
 }
 
 export interface SectorReportPdfData {
   company: SectorPdfCompany
   sectors: SectorPdfSector[]
   generalTotal: number
+  generalCost?: number
+  generalResult?: number
 }

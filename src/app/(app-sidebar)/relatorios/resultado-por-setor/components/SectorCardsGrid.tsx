@@ -28,6 +28,69 @@ import type { SectorResult } from '../types'
 import type { SearchParamsType } from '@/types/coreTypes'
 import { Separator } from '@/components/ui/separator'
 
+// Com a base de custos (PRO em diante) e a permissão do resultado da venda,
+// a API manda o custo gravado nas vendas e o que sobra (01/01/2027): o cartão
+// mostra vendas, custo e resultado. Sem isso, o cartão de sempre
+function Figures({
+  value,
+  cost,
+  result,
+  strong,
+}: {
+  value: number
+  cost?: number
+  result?: number
+  strong?: boolean
+}) {
+  const label = strong ? 'type-kpi-label' : 'text-sm text-gray'
+  const figure = strong ? 'type-kpi-value' : 'text-sm'
+  if (cost === undefined || result === undefined) {
+    return (
+      <div className="flex items-center justify-between mt-8">
+        <span className={label}>Resultado</span>
+        <span className={`${figure} text-success-700`}>
+          {formatCurrencyToBrl(value)}
+        </span>
+      </div>
+    )
+  }
+  const margin = value > 0 ? (result / value) * 100 : null
+  return (
+    <div className="mt-6 space-y-2">
+      <div className="flex items-center justify-between">
+        <span className="text-sm text-gray">Vendas</span>
+        <span className="text-sm text-gray-900">
+          {formatCurrencyToBrl(value)}
+        </span>
+      </div>
+      <div className="flex items-center justify-between">
+        <span className="text-sm text-gray">Custo</span>
+        <span className="text-sm text-gray-900">
+          {formatCurrencyToBrl(cost)}
+        </span>
+      </div>
+      {/* A margem embaixo do valor: ao lado, os dois não cabem no cartão */}
+      <div className="flex items-baseline justify-between gap-3">
+        <span className={label}>Resultado</span>
+        <span className="text-right">
+          <span
+            className={`${figure} block whitespace-nowrap ${
+              result < 0 ? 'text-error-700' : 'text-success-700'
+            }`}
+          >
+            {formatCurrencyToBrl(result)}
+          </span>
+          {margin !== null && (
+            <span className="block text-xs text-gray">
+              {margin.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%
+            </span>
+          )}
+        </span>
+      </div>
+    </div>
+  )
+}
+
 function SectorCard({ sector }: { sector: SectorResult }) {
   const sectorConfig = sectorIcons[sector.icon]
   const Icon = sectorConfig?.icon
@@ -44,17 +107,20 @@ function SectorCard({ sector }: { sector: SectorResult }) {
         {sector.isActive === false && <Badge variant="neutral">Inativo</Badge>}
       </div>
       <Separator />
-      <div className="flex items-center justify-between mt-8">
-        <span className="text-sm text-gray">Resultado</span>
-        <span className="text-sm text-success-700">
-          {formatCurrencyToBrl(sector.value)}
-        </span>
-      </div>
+      <Figures value={sector.value} cost={sector.cost} result={sector.result} />
     </Card>
   )
 }
 
-function GeneralCard({ total }: { total: number }) {
+function GeneralCard({
+  total,
+  cost,
+  result,
+}: {
+  total: number
+  cost?: number
+  result?: number
+}) {
   return (
     <Card className="p-6">
       <div className="flex items-center gap-3 mb-4">
@@ -70,12 +136,7 @@ function GeneralCard({ total }: { total: number }) {
         <span className="font-semibold text-gray-900">Geral</span>
       </div>
       <Separator />
-      <div className="flex items-center justify-between mt-8">
-        <span className="type-kpi-label">Resultado</span>
-        <span className="type-kpi-value text-success-700">
-          {formatCurrencyToBrl(total)}
-        </span>
-      </div>
+      <Figures value={total} cost={cost} result={result} strong />
     </Card>
   )
 }
@@ -154,7 +215,11 @@ export function SectorCardsGrid({ searchParams }: SearchParamsType) {
       </div>
       <div>
         <div className="md:sticky md:top-4">
-          <GeneralCard total={data.generalTotal} />
+          <GeneralCard
+            total={data.generalTotal}
+            cost={data.generalCost}
+            result={data.generalResult}
+          />
         </div>
       </div>
     </div>

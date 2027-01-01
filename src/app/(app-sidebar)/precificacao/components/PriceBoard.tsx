@@ -63,9 +63,9 @@ interface Props {
   // Onde desenhar a "Estimativa do mês", quando a tela em volta a quer
   // noutro lugar
   estimateSlot?: HTMLElement | null
-  // Dentro de uma página: as colunas seguem a largura do lugar onde o quadro
-  // está, e não a da janela (com o menu aberto sobra menos)
-  fit?: boolean
+  // Só o resumo e a composição do preço, sem os campos (01/01/2027): no
+  // produto e no processo, que não têm preço variável ou fixo próprio
+  summaryOnly?: boolean
 }
 
 export function PriceBoard({
@@ -81,7 +81,7 @@ export function PriceBoard({
   needsCost,
   noCostText,
   estimateSlot,
-  fit,
+  summaryOnly,
 }: Props) {
   const { rule } = form
   const chargesTenths = chargesOf(parameters)
@@ -274,15 +274,49 @@ export function PriceBoard({
     </div>
   )
 
+  // O resumo decompõe o preço nos quatro parâmetros oficiais (PR-4), em %
+  // do preço e em R$
+  const summaryCard = (
+    <div className="overflow-hidden rounded-lg border border-gray-200">
+      <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
+        Resumo de precificação
+      </p>
+      {rows.map((row, index) => (
+        <div
+          key={row.label}
+          className={cn(
+            'flex items-center justify-between gap-3 px-4 py-2.5 text-sm',
+            index < rows.length - 1 && 'border-b border-gray-100',
+          )}
+        >
+          <span className="text-gray-900">{row.label}</span>
+          <span className="flex items-center gap-4">
+            <span className="w-14 text-right text-gray">
+              {percentText(row.percent)}
+            </span>
+            <span className={cn('w-24 text-right font-medium', row.tone)}>
+              {row.value === null ? '-' : formatCurrencyToBrl(row.value)}
+            </span>
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+
+  // Sem os campos: o resumo e a barra lado a lado, pela largura do lugar
+  if (summaryOnly) {
+    return (
+      <div className="[container-type:inline-size]">
+        <div className="grid content-start gap-4 [@container(min-width:620px)]:grid-cols-2">
+          {summaryCard}
+          {priceBar}
+        </div>
+      </div>
+    )
+  }
+
   const board = (
-    <div
-      className={cn(
-        'grid grid-cols-1 gap-6',
-        fit
-          ? '[@container(min-width:780px)]:grid-cols-[1fr_360px]'
-          : 'lg:grid-cols-[1fr_360px]',
-      )}
-    >
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
       <div className="space-y-5">
         {/* A regra: variável calcula o preço pelo lucro, fixo calcula o
                   lucro pelo preço (PR-2) */}
@@ -467,39 +501,8 @@ export function PriceBoard({
         )}
       </div>
 
-      <div
-        className={
-          fit
-            ? 'grid content-start gap-4 [@container(min-width:560px)]:grid-cols-2 [@container(min-width:780px)]:grid-cols-1'
-            : 'space-y-4'
-        }
-      >
-        {/* O resumo decompõe o preço nos quatro parâmetros oficiais
-                  (PR-4), em % do preço e em R$ */}
-        <div className="overflow-hidden rounded-lg border border-gray-200">
-          <p className="border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700">
-            Resumo de precificação
-          </p>
-          {rows.map((row, index) => (
-            <div
-              key={row.label}
-              className={cn(
-                'flex items-center justify-between gap-3 px-4 py-2.5 text-sm',
-                index < rows.length - 1 && 'border-b border-gray-100',
-              )}
-            >
-              <span className="text-gray-900">{row.label}</span>
-              <span className="flex items-center gap-4">
-                <span className="w-14 text-right text-gray">
-                  {percentText(row.percent)}
-                </span>
-                <span className={cn('w-24 text-right font-medium', row.tone)}>
-                  {row.value === null ? '-' : formatCurrencyToBrl(row.value)}
-                </span>
-              </span>
-            </div>
-          ))}
-        </div>
+      <div className="space-y-4">
+        {summaryCard}
 
         {estimateSlot ? (
           createPortal(
@@ -518,10 +521,5 @@ export function PriceBoard({
       </div>
     </div>
   )
-  // A largura que conta é a do lugar onde o quadro está, não a da janela
-  return fit ? (
-    <div className="[container-type:inline-size]">{board}</div>
-  ) : (
-    board
-  )
+  return board
 }

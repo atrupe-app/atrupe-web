@@ -24,6 +24,8 @@ export async function previewOutsourcedItem({
 type OutsourcedBody = {
   name: string
   supplierId: string
+  // O setor da venda (01/01/2027); nulo no que foi lançado antes
+  sectorId?: string | null
   quantity: number
   cost: number
   price?: number
