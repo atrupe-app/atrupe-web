@@ -52,6 +52,8 @@ export function SoldBy({
       name={id}
       label={`Vendido por, ${product}`}
       hideLabel
+      // A letra das outras linhas da coluna: "1.000 unidades" cabe inteiro
+      className="[--campo-texto:0.875rem]"
       disabled={disabled}
       options={options.map((value) => ({
         value: String(value),

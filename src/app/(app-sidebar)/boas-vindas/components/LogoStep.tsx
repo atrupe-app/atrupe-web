@@ -139,7 +139,7 @@ export function LogoStep() {
                 seller={seller}
                 products={products ?? []}
               />
-              <div className="flex flex-[1_1_180px] flex-col gap-3 pb-5">
+              <div className="flex flex-[1_1_150px] flex-col gap-3 pb-5">
                 <h4 className="text-sm font-semibold text-gray-800">
                   Ela também entra em
                 </h4>

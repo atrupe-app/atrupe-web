@@ -473,7 +473,13 @@ export function PricesStep() {
         <WayButton
           icon={IconMicrophone}
           title="Falar"
-          text={recording ? 'Gravando agora' : 'Como fala com o cliente'}
+          text={
+            recorder.status === 'recording'
+              ? 'Gravando agora'
+              : recording
+                ? 'Abrindo o microfone'
+                : 'Como fala com o cliente'
+          }
           active={recording}
           disabled={busy}
           onClick={recording ? recorder.stop : record}
@@ -592,7 +598,7 @@ function PricesCard({
       onCancel={onRestart}
     >
       <Panel className="overflow-hidden">
-        <PriceHead />
+        <PriceHead removable />
         <ul className="divide-y divide-gray-100">
           {rows.map((row) => (
             <PriceLine

@@ -70,7 +70,7 @@ export function ProposalPreview({
     <div
       role="img"
       aria-label={`Topo da proposta impressa, com a logo da ${name}`}
-      className="w-full max-w-[392px] flex-[0_1_392px] border border-b-0 border-[#EAECF0] bg-[#FFFFFF] text-[9px] leading-[13px] text-[#344054] shadow-sm"
+      className="w-full max-w-[392px] flex-[999_1_300px] border border-b-0 border-[#EAECF0] bg-[#FFFFFF] text-[9px] leading-[13px] text-[#344054] shadow-sm"
     >
       <div className="flex items-center gap-4 bg-[#F2F4F7] px-5 py-3.5">
         {/* eslint-disable-next-line @next/next/no-img-element */}

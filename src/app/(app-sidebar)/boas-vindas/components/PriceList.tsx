@@ -144,8 +144,8 @@ export function PriceList({
         <Question
           title={
             pending
-              ? 'Estes seguem com o preço de fábrica'
-              : 'Todos os preços já são seus'
+              ? 'Estes seguem com o preço de fábrica.'
+              : 'Todos os preços já são seus.'
           }
           text="Acerte os que você vende. Os que você não vende podem ficar como estão."
         />

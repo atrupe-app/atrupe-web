@@ -1,8 +1,8 @@
 'use client'
 
 // "O que a sua empresa faz?" (31/12/2026): as respostas marcadas viram
-// setores e produtos da lista pronta do Atrupe. Este passo não usa a IA e
-// funciona em qualquer conta.
+// setores e produtos da lista pronta do Atrupe. Este passo funciona em
+// qualquer conta: a IA só transcreve a resposta falada, onde está ligada.
 
 import { useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -12,6 +12,7 @@ import {
   IconChevronDown,
   IconChevronUp,
   IconDots,
+  IconMicrophone,
   IconTag,
 } from '@tabler/icons-react'
 
@@ -30,6 +31,7 @@ import {
   IconWoodwork,
 } from '@/assets/icons/pictogramas'
 import { stepInfo } from '@/components/account-setup/steps'
+import { AiMediaInput } from '@/components/ai/AiMediaInput'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Icon, type IconComponentType } from '@/components/ui/icon'
@@ -96,6 +98,13 @@ const OPTIONS: { key: SetupOption; label: string; icon: IconComponentType }[] =
     { key: 'outra', label: 'Outra coisa', icon: IconDots },
   ]
 
+const MAX_TEXT = 1000
+
+interface Spoken {
+  text: string
+  icon?: IconComponentType
+}
+
 interface PlanRow {
   sector: SetupSector
   // Os produtos das respostas que ainda não estão no cadastro
@@ -118,22 +127,40 @@ function planOf(business: SetupBusiness, answers: SetupOption[]): PlanRow[] {
   })
 }
 
-/** "Lona impressa, banner, faixa e mais 25": só a sigla fica em maiúscula. */
+/** O tipo do produto é a primeira palavra do nome: lona, banner, faixa. */
+const kindOf = ({ name }: SetupBaseProduct) =>
+  name.toLowerCase().split(/[\s-]/)[0]
+
+/** "Banner com bastão e cordão" vira "Banner"; "Panfleto A5", "Panfleto". */
+const shortName = ({ name }: SetupBaseProduct) =>
+  name.replace(/\s+(?:[(—].*|(?:com|em|para|\S*\d)(?:\s.*)?)$/, '')
+
+/**
+ * "Lona impressa, banner, faixa e mais 25": um de cada tipo, e só a sigla
+ * fica em maiúscula.
+ */
 function examplesOf(products: SetupBaseProduct[]) {
-  const names = products
+  const shown = products
+    .filter(
+      (product, index) =>
+        products.findIndex((other) => kindOf(other) === kindOf(product)) ===
+        index,
+    )
     .slice(0, 3)
-    .map(({ name }, index) =>
+  const names = shown
+    .map(shortName)
+    .map((name, index) =>
       index && !/^\S*[A-ZÀ-Þ]{2}/.test(name)
         ? name.charAt(0).toLowerCase() + name.slice(1)
         : name,
     )
     .join(', ')
-  const others = products.length - 3
+  const others = products.length - shown.length
   return others > 0 ? `${names} e mais ${others}` : names
 }
 
 export function BusinessStep() {
-  const { phone, finish, skip, skipping } = useWelcome()
+  const { ai, phone, finish, skip, skipping } = useWelcome()
   const { notifyActionError } = usePlanErrorToast()
   const router = useRouter()
   const field = useRef<HTMLTextAreaElement>(null)
@@ -142,8 +169,8 @@ export function BusinessStep() {
   const [mode, setMode] = useState<'pick' | 'tell' | 'card'>('pick')
   const [answers, setAnswers] = useState<SetupOption[]>([])
   const [text, setText] = useState('')
-  // A resposta escrita, no lugar das opções marcadas
-  const [said, setSaid] = useState<string | null>(null)
+  // A resposta escrita ou falada, no lugar das opções marcadas
+  const [said, setSaid] = useState<Spoken | null>(null)
   const [reading, setReading] = useState(false)
   const [notFound, setNotFound] = useState(false)
   // Os códigos que ficam, por setor; o setor desmarcado sai daqui
@@ -185,7 +212,7 @@ export function BusinessStep() {
     )
   }
 
-  const review = (keys: SetupOption[], spoken: string | null) => {
+  const review = (keys: SetupOption[], spoken: Spoken | null) => {
     if (!data) return
     setAnswers(keys)
     setSaid(spoken)
@@ -206,23 +233,28 @@ export function BusinessStep() {
     field.current?.focus()
   }
 
-  const readText = async (spoken: string) => {
+  const readText = async (spoken: string, icon?: IconComponentType) => {
     setReading(true)
     setNotFound(false)
-    const res = await readSetupBusiness(spoken)
+    const res = await readSetupBusiness(spoken.slice(0, MAX_TEXT))
     setReading(false)
-    if (!res.success) return notifyActionError(res)
+    if (!res.success) {
+      // O que a pessoa disse vai para o campo, para não se perder
+      setText(spoken)
+      return notifyActionError(res)
+    }
     const found = res.data.options.filter(
       (key) =>
         !applied.includes(key) && offered.some((option) => option.key === key),
     )
     if (!data || !planOf(data, found).length) {
+      setText(spoken)
       setNotFound(true)
       setMode('pick')
       return
     }
     setText('')
-    review(found, spoken)
+    review(found, { text: spoken, icon })
   }
 
   const apply = async () => {
@@ -310,8 +342,8 @@ export function BusinessStep() {
         screen={mode}
         foot={foot}
       >
-        <Answer>
-          {said ??
+        <Answer icon={said?.icon}>
+          {said?.text ??
             OPTIONS.filter(({ key }) => answers.includes(key))
               .map(({ label }) => label)
               .join(' · ')}
@@ -366,7 +398,7 @@ export function BusinessStep() {
           autoFocus
           rows={5}
           value={text}
-          maxLength={1000}
+          maxLength={MAX_TEXT}
           aria-label="O que a sua empresa faz"
           placeholder="Faço banner, adesivo e cartão de visita"
           onChange={(event) => setText(event.target.value)}
@@ -432,9 +464,19 @@ export function BusinessStep() {
             onChange={setText}
             onSend={(spoken) => spoken.length > 1 && readText(spoken)}
             busy={reading}
-            maxLength={1000}
+            maxLength={MAX_TEXT}
             placeholder="Ou conte com as suas palavras: faço banner, adesivo e cartão de visita"
-          />
+          >
+            {ai && (
+              <AiMediaInput
+                purpose="chat"
+                compact
+                reply
+                disabled={reading}
+                onText={(heard) => readText(heard.text, IconMicrophone)}
+              />
+            )}
+          </Composer>
         )
       }
     >

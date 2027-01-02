@@ -146,7 +146,7 @@ function NextStep({
 
   return (
     <Card className="flex flex-wrap gap-x-8 gap-y-6">
-      <div className="flex max-w-[440px] flex-[1_1_320px] flex-col gap-3.5">
+      <div className="flex flex-[1_1_320px] flex-col gap-3.5 min-[1130px]:max-w-[440px]">
         <div className="flex items-baseline justify-between gap-3">
           {title}
           <span className="shrink-0 text-sm text-gray-600">
@@ -173,7 +173,7 @@ function NextStep({
         steps={steps}
         next={next}
         // Na tela estreita a lista cai para a linha de baixo
-        className="flex-[1_1_380px] grid-flow-col grid-cols-2 grid-rows-3 gap-x-6 border-gray-200 min-[1100px]:border-l min-[1100px]:pl-8"
+        className="flex-[1_1_380px] grid-flow-col grid-cols-2 grid-rows-3 gap-x-6 border-gray-200 min-[1130px]:border-l min-[1130px]:pl-8"
       />
     </Card>
   )

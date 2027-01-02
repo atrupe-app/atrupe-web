@@ -11,6 +11,7 @@ import {
   IconSparkles,
 } from '@tabler/icons-react'
 
+import { HelpButton } from '@/components/common/HelpButton'
 import { Button } from '@/components/ui/button'
 import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { Icon } from '@/components/ui/icon'
@@ -57,8 +58,13 @@ export function Arrival({
 
   if (phone) {
     return (
-      // Fica dentro do sistema, com o menu: só as perguntas tomam a tela toda
-      <div className="space-y-6 pt-1">
+      // Fica dentro do sistema, com o menu: só as perguntas tomam a tela toda.
+      // A margem negativa desfaz o respiro do layout (pb-24): os botões ficam
+      // no pé, à mão do polegar
+      <div className="relative -mb-24 flex min-h-[calc(100%+6rem)] flex-col gap-6 pb-6 pt-1">
+        <div className="absolute right-0 top-0">
+          <HelpButton />
+        </div>
         <div className="flex flex-col items-center gap-3 text-center">
           <FeaturedIcon Icon={IconRobot} size="lg" />
           <h1 className="text-balance text-2xl font-semibold text-gray-800">
@@ -90,7 +96,7 @@ export function Arrival({
         <p className="text-pretty text-center text-sm text-gray-600">
           Se tiver à mão, separe a tabela de preços, o CNPJ e a logo.
         </p>
-        <div className="space-y-2">
+        <div className="mt-auto flex flex-col items-center gap-5">
           <Button
             type="button"
             className="h-12 w-full text-base"
@@ -103,7 +109,7 @@ export function Arrival({
           <Button
             type="button"
             variant="neutralGhost"
-            className="h-11 w-full"
+            className="h-11"
             onClick={later}
           >
             Continuar depois

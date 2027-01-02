@@ -324,7 +324,7 @@ export function AiProposalCard({
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0">
+                <div className="min-w-0 flex-[1_1_12rem]">
                   <p className="text-sm font-medium text-gray-800">
                     {item.productName || item.description || item.text}
                   </p>

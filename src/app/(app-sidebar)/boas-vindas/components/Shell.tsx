@@ -15,6 +15,7 @@ import {
   StepDot,
   StepResult,
 } from '@/components/account-setup/StepParts'
+import { HelpButton } from '@/components/common/HelpButton'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { Heading } from '@/components/ui/typography'
@@ -95,17 +96,20 @@ export function Shell({
   }
 
   return (
-    // A margem negativa desfaz o respiro que o layout deixa para os botões
-    // flutuantes (pb-36): aqui a conversa vai até o pé da tela
+    // A margem negativa desfaz o respiro que o layout deixa para o botão
+    // flutuante (pb-24), que não aparece aqui: a conversa vai até o pé da tela
     <div
       ref={top}
-      className="-mb-36 flex min-h-[calc(100%+9rem)] max-w-[1200px] scroll-mt-6 flex-col gap-5 pb-6"
+      className="-mb-24 flex min-h-[calc(100%+6rem)] max-w-[1200px] scroll-mt-6 flex-col gap-5 pb-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <Heading as="h1">Boas-vindas</Heading>
-        <Button type="button" variant="neutralOutline" onClick={later}>
-          Continuar depois
-        </Button>
+        <div className="flex items-center gap-3">
+          <Button type="button" variant="neutralOutline" onClick={later}>
+            Continuar depois
+          </Button>
+          <HelpButton />
+        </div>
       </div>
       <div className="flex flex-1 gap-6">
         <section
@@ -129,8 +133,9 @@ export function Shell({
           </div>
           <div className="flex flex-1 flex-col gap-4 p-5">{children}</div>
           {foot && (
-            // Sem os passos ao lado, o botão do suporte fica sobre este canto
-            <div className="sticky bottom-0 z-10 border-t border-gray-200 bg-white px-4 py-3 max-xl:pr-20">
+            // O respiro do layout (pb-24) fica fora da área em que a barra
+            // gruda: sem o -bottom-24 ela para antes do pé da tela
+            <div className="sticky -bottom-24 z-10 border-t border-gray-200 bg-white px-4 py-3">
               {foot}
             </div>
           )}
@@ -148,7 +153,7 @@ function StepsPanel({ current }: { current?: SetupStep }) {
   return (
     <section
       aria-label="Passos da configuração"
-      className="hidden w-[312px] shrink-0 flex-col gap-3.5 self-start rounded-xl border border-gray-200 bg-white px-4 py-5 shadow-xs xl:flex"
+      className="sticky top-0 hidden w-[312px] shrink-0 flex-col gap-3.5 self-start rounded-xl border border-gray-200 bg-white px-4 py-5 shadow-xs xl:flex"
     >
       <div className="flex items-baseline justify-between px-2">
         <h2 className="text-base font-semibold text-gray-800">A sua conta</h2>
@@ -196,9 +201,11 @@ function StepsPanel({ current }: { current?: SetupStep }) {
           )
         })}
       </ol>
-      <p className="px-2 text-xs text-gray-600">
-        Pode parar quando quiser. O que você já aplicou fica gravado.
-      </p>
+      {setup.done < setup.total && (
+        <p className="px-2 text-xs text-gray-600">
+          Pode parar quando quiser. O que você já aplicou fica gravado.
+        </p>
+      )}
     </section>
   )
 }

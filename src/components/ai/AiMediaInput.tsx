@@ -30,6 +30,7 @@ export function AiMediaInput({
   purpose,
   disabled,
   compact,
+  reply,
   onText,
 }: {
   // order: o "Montar com IA" (áudio e foto); chat: o microfone do chat
@@ -37,6 +38,8 @@ export function AiMediaInput({
   disabled?: boolean
   // Só os ícones, ao lado do campo
   compact?: boolean
+  // A gravação responde a uma pergunta da tela, em vez de fazer uma
+  reply?: boolean
   onText: (transcription: AiTranscription) => void
 }) {
   const { busy, transcribe } = useAiTranscription(purpose)
@@ -168,6 +171,7 @@ export function AiMediaInput({
 
   if (compact) {
     const chat = purpose === 'chat'
+    const asks = chat && !reply
     return (
       <>
         {!chat && (
@@ -190,9 +194,9 @@ export function AiMediaInput({
           isLoading={busy}
           disabled={disabled || busy}
           aria-label={
-            chat ? 'Gravar a pergunta por áudio' : 'Responder por áudio'
+            asks ? 'Gravar a pergunta por áudio' : 'Responder por áudio'
           }
-          title={chat ? 'Gravar a pergunta por áudio' : 'Responder por áudio'}
+          title={asks ? 'Gravar a pergunta por áudio' : 'Responder por áudio'}
           onClick={startRecording}
         >
           <Icon icon={IconMicrophone} size="md" />
