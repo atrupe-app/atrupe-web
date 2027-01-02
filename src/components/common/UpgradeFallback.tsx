@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { IconLock } from '@tabler/icons-react'
 
 import { Button } from '@/components/ui/button'
+import { HelpButton } from '@/components/common/HelpButton'
 import { FeaturedIcon } from '@/components/ui/featured-icon'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SUBSCRIPTION_PAGE } from '@/config/routes'
@@ -126,11 +127,17 @@ export function UpgradeWallView({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center min-h-[400px] p-8 text-center',
+        'relative flex flex-col items-center justify-center min-h-[400px] p-8 text-center',
         className,
       )}
       aria-busy={loading || undefined}
     >
+      {/* A tela inteira é a parede: sem o cabeçalho, a Ajuda vem aqui */}
+      {pageTitle ? (
+        <div className="absolute right-0 top-0">
+          <HelpButton />
+        </div>
+      ) : null}
       <FeaturedIcon Icon={IconLock} tone="neutral" size="lg" className="mb-6" />
       <Heading className="type-card-title mb-2">{title}</Heading>
       {description ? (

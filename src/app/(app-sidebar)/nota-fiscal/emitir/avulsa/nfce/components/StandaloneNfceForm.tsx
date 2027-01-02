@@ -1,5 +1,6 @@
 'use client'
 
+import { HelpButton } from '@/components/common/HelpButton'
 import { useRouter } from '@/hooks/useRouter'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useRascunhoAvulso } from '@/components/common/fiscal/useRascunhoAvulso'
@@ -456,6 +457,7 @@ export function StandaloneNfceForm({ orderId }: { orderId?: string }) {
                 </p>
               </div>
             </div>
+            <HelpButton />
           </div>
 
           <div className="flex justify-between items-center">

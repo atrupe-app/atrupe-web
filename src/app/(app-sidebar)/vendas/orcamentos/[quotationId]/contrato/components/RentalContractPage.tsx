@@ -8,6 +8,7 @@
 // itens e só a locação (Maicol, 28/11/2026). Imprimir usa a impressão do
 // navegador, que também salva em PDF.
 
+import { HelpButton } from '@/components/common/HelpButton'
 import { PrintSignature } from '@/components/common/PrintSignature'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -124,6 +125,7 @@ export function RentalContractPage({ quotationId }: { quotationId: string }) {
             >
               Imprimir contrato
             </Button>
+            <HelpButton />
           </div>
         </div>
 
