@@ -65,7 +65,6 @@ import {
   formulaOptionsFor,
   formulaChoiceValue,
   parseFormulaChoice,
-  resourceKindOptions,
   dimensionRuleOptions,
   NEW_FIELD,
   otherFormulaOptions,
@@ -485,7 +484,6 @@ const emptyLine = (kind: ResourceKind): NewLineValues => ({
   optionalDefault: true,
   fieldName: '',
   fieldDefault: 0,
-  people: 1,
 })
 
 // O recurso por m² já entra calculado pela área (29/12/2026): em "Unidade",
@@ -493,36 +491,6 @@ const emptyLine = (kind: ResourceKind): NewLineValues => ({
 // depende do uso (metro pode ser perímetro ou largura) e fica com a pessoa
 const defaultFormula = (unit?: string): FormulaKey =>
   unit === 'm²' ? 'PER_AREA' : 'PER_UNIT'
-
-// Pessoas na mão de obra (IP-13, decidido em 05/10/2026): quantas trabalham
-// ao mesmo tempo. Multiplica o tempo da linha: duas pessoas por 30 minutos
-// são 60 minutos de mão de obra. Inteiro, padrão 1
-function PeopleField({
-  id,
-  value,
-  onChange,
-}: {
-  id: string
-  value: number
-  onChange: (people: number) => void
-}) {
-  return (
-    <div className="space-y-2">
-      <Label htmlFor={id}>Pessoas</Label>
-      <Input
-        id={id}
-        type="number"
-        min={1}
-        step="1"
-        inputMode="numeric"
-        value={value}
-        onChange={(event) =>
-          onChange(Math.max(1, Math.round(Number(event.target.value) || 1)))
-        }
-      />
-    </div>
-  )
-}
 
 // Opcional é escolha do vendedor (a cantoneira do quadro com lona); linha sem
 // recurso é outra coisa — erro de cadastro, que o sistema não deixa criar
@@ -851,25 +819,10 @@ export function NewLineDialog({
                 onChange={(event) => set('name', event.target.value)}
               />
             </div>
-            <SelectBasic
-              name="new-line-kind"
-              label="Tipo de recurso"
-              options={resourceKindOptions}
-              value={values.kind}
-              onChange={(value) => {
-                setValues((current) => ({
-                  ...current,
-                  kind: value as ResourceKind,
-                  optionIds: [],
-                }))
-                setSearch('')
-                setUnitFilter('')
-              }}
-            />
-          </div>
-
-          {!paperPick && (
-            <>
+            {/* O tipo (máquina, material, mão de obra) já foi escolhido no
+                botão que abriu a janela: não se pergunta de novo (Maicol,
+                02/01/2027) */}
+            {!paperPick && (
               <SelectBasic
                 name="new-line-mode"
                 label="Como funciona"
@@ -886,14 +839,17 @@ export function NewLineDialog({
                   }))
                 }
               />
-              <p className="-mt-2 text-sm text-gray">
-                {values.mode === 'SINGLE'
-                  ? 'Um recurso, sempre o mesmo: a impressora, a lona, a hora do setor.'
-                  : values.mode === 'CHOOSE'
-                    ? 'Um grupo com várias opções de mesma unidade, e o vendedor escolhe uma no orçamento: o grupo "Papel" com couché 150 g, couché 300 g e offset 90 g. Entra no custo só a escolhida.'
-                    : 'O vendedor informa no orçamento quanto usou de cada item (o metalon de uma base de ACM).'}
-              </p>
-            </>
+            )}
+          </div>
+
+          {!paperPick && (
+            <p className="-mt-2 text-sm text-gray">
+              {values.mode === 'SINGLE'
+                ? 'Um recurso, sempre o mesmo: a impressora, a lona, a hora do setor.'
+                : values.mode === 'CHOOSE'
+                  ? 'Um grupo com várias opções de mesma unidade, e o vendedor escolhe uma no orçamento: o grupo "Papel" com couché 150 g, couché 300 g e offset 90 g. Entra no custo só a escolhida.'
+                  : 'O vendedor informa no orçamento quanto usou de cada item (o metalon de uma base de ACM).'}
+            </p>
           )}
 
           <div className="space-y-2">
@@ -1168,14 +1124,26 @@ export function NewLineDialog({
                   }}
                 />
               )}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div
+                className={`grid grid-cols-1 gap-4 ${isTime ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}
+              >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <Label htmlFor="new-line-per-unit">
-                      {isTime
-                        ? 'Tempo'
-                        : `Consumo${unit && !hoursUnit ? ` (${unit === 'dia' ? 'por dia' : unit})` : ''}`}
-                    </Label>
+                    <div className="flex items-center gap-1.5">
+                      <Label htmlFor="new-line-per-unit">
+                        {isTime
+                          ? 'Tempo'
+                          : `Consumo${unit && !hoursUnit ? ` (${unit === 'dia' ? 'por dia' : unit})` : ''}`}
+                      </Label>
+                      {isTime && (
+                        <InfoHint title="Tempo">
+                          <p>
+                            Informe o tempo total de trabalho. Com duas pessoas
+                            juntas, informe o dobro.
+                          </p>
+                        </InfoHint>
+                      )}
+                    </div>
                     {timeField && (
                       <TimePrecisionPicker
                         value={values.timePrecision}
@@ -1261,25 +1229,7 @@ export function NewLineDialog({
                     />
                   )}
                 </div>
-                {values.kind === 'LABOR' && (
-                  <PeopleField
-                    id="new-line-people"
-                    value={values.people || 1}
-                    onChange={(people) => set('people', people)}
-                  />
-                )}
               </div>
-              {values.kind === 'LABOR' && (
-                <div className="flex items-center gap-1.5 text-xs text-gray">
-                  Como conta
-                  <InfoHint title="Pessoas">
-                    <p>
-                      O número de pessoas multiplica o tempo: duas pessoas por
-                      30 minutos são 60 minutos de mão de obra.
-                    </p>
-                  </InfoHint>
-                </div>
-              )}
             </>
           )}
           {!paperPick && (
@@ -1350,7 +1300,7 @@ export type LineValues = {
   fieldDefault?: number
   // A fórmula do produto, quando o tipo é 'CUSTOM' (IP-2)
   formulaId?: string
-  // Pessoas na mão de obra (IP-13)
+  // Só nas linhas antigas que leem o tempo da etapa (ver `joinPeople`)
   people?: number
   // Aproveitamento de folha (AP-3, AP-4)
   sheetMargin?: number
@@ -1547,16 +1497,28 @@ export function LineDialog({
               }}
             />
           )}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div
+            className={`grid grid-cols-1 gap-4 ${isTime ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}
+          >
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <Label htmlFor="line-per-unit">
-                  {isTime
-                    ? 'Tempo'
-                    : hoursUnit
-                      ? 'Consumo'
-                      : `Consumo (${unit})`}
-                </Label>
+                <div className="flex items-center gap-1.5">
+                  <Label htmlFor="line-per-unit">
+                    {isTime
+                      ? 'Tempo'
+                      : hoursUnit
+                        ? 'Consumo'
+                        : `Consumo (${unit})`}
+                  </Label>
+                  {isTime && (
+                    <InfoHint title="Tempo">
+                      <p>
+                        Informe o tempo total de trabalho. Com duas pessoas
+                        juntas, informe o dobro.
+                      </p>
+                    </InfoHint>
+                  )}
+                </div>
                 {timeField && (
                   <TimePrecisionPicker
                     value={values.timePrecision}
@@ -1653,19 +1615,10 @@ export function LineDialog({
                 </div>
               </>
             )}
-            {line?.kind === 'LABOR' && (
-              <PeopleField
-                id="line-people"
-                value={values.people || 1}
-                onChange={(people) =>
-                  setValues((current) => ({ ...current, people }))
-                }
-              />
-            )}
           </div>
           <p className="text-sm text-gray">
             {isTime
-              ? 'O tempo mínimo impede que a peça pequena saia com tempo irreal: o preparo que existe mesmo para uma unidade. Pessoas multiplicam o tempo.'
+              ? 'O tempo mínimo impede que a peça pequena saia com tempo irreal: o preparo que existe mesmo para uma unidade.'
               : 'A perda é somada ao consumo (a sobra do corte). O mínimo impede que a peça pequena saia com custo irreal.'}
           </p>
           {!variationName &&

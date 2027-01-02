@@ -3,23 +3,16 @@
 // Lib
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 
 // Components
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
-import { CustomButton } from '@/components/common/CustomButton'
-
-// Icons
-import { IconFileTypePdf } from '@tabler/icons-react'
 
 // Assets
 import atrupeAcademy from '@/assets/images/academy-logo.png'
 
 export default function TopActions() {
-  const pathname = usePathname()
-  const currentPlan = pathname.split('/').pop() || 'start'
   const [isAcademyEnabled, setIsAcademyEnabled] = useState(true)
   const { data: session } = useSession()
 
@@ -32,13 +25,6 @@ export default function TopActions() {
     const isEnabled = academyPrefs[session.user.userId] === true
     setIsAcademyEnabled(isEnabled)
   }, [session?.user?.userId])
-
-  const handleOpenManual = () => {
-    window.open(
-      'https://files-atrupe.s3.us-east-1.amazonaws.com/atrupe_academy_start-35b123aa-c87f-437b-8f14-5ad20967c89d.pdf',
-      '_blank',
-    )
-  }
 
   const handleToggleAcademy = (value: boolean) => {
     if (!session?.user?.userId) return
@@ -53,13 +39,8 @@ export default function TopActions() {
 
   return (
     <>
-      <CustomButton
-        icon={IconFileTypePdf}
-        iconTone="error"
-        title={`Manual completo ${currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1)}`}
-        className="h-14"
-        onClick={handleOpenManual}
-      />
+      {/* O botão "Manual completo" saiu por enquanto (Maicol, 02/01/2027): o
+          PDF era o do START antigo, em todos os planos */}
       <Label htmlFor="atrupe-academy">
         <div className="flex items-center gap-3 justify-start shadow bg-white px-6 py-4 rounded-lg border h-14">
           <Switch

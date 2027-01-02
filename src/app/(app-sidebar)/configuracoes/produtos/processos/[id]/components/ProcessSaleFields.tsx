@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
 // Components
-import { InfoHint } from '@/components/common/InfoHint'
+import { SellByCompositionSwitch } from '../../../[id]/composicao/components/SellByCompositionSwitch'
 import { SelectBasic } from '@/components/common/form/FormSelect'
 import { typeBrl } from '@/components/common/BrlInput'
 import { convertRawToUnitCost } from '@/components/common/form/global-inputs/products/UnitCostInput'
@@ -52,9 +52,6 @@ import { IconDimensions, IconStairs, IconTable } from '@tabler/icons-react'
 
 const EDIT = 'product_settings:composition:edit'
 const VALUES = 'values:values:view'
-
-const TABLED = 'TABLED'
-const COMPOSITION = 'COMPOSITION'
 
 const priceText = (cents: number | null) =>
   cents === null ? '' : (cents / 100).toFixed(2).replace('.', ',')
@@ -221,64 +218,49 @@ export function ProcessSaleFields({
         disabled={!canEdit || saving}
         className="grid grid-cols-1 items-start gap-4 sm:grid-cols-3"
       >
-        <SelectBasic
-          name="process-unit"
-          label="Como cobra"
-          className="w-full"
-          options={UNITS.map(({ value, label }) => ({ value, label }))}
-          value={unitKind}
-          onChange={(value) => {
-            const next = String(value)
-            setUnitKind(next)
-            persist(next, price)
-          }}
+        <SellByCompositionSwitch
+          name="process-price-mode"
+          className="w-full pt-1"
+          disabled={!sale && !composed}
+          byComposition={byComposition}
+          onChange={pickMode}
         />
-        {canSeeValues && (
-          <div className="flex flex-col">
-            <Label htmlFor="process-price" className="mb-2" requiredMark>
-              {`Preço por ${unitShort(unitKind)}`}
-            </Label>
-            <Input
-              id="process-price"
-              inputMode="numeric"
-              placeholder="0,00"
-              startAdornment={<span className="text-sm">R$</span>}
-              value={price}
-              onChange={(event) => setPrice(typeBrl(event.target.value))}
-              onBlur={() => persist(unitKind, price)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') event.currentTarget.blur()
+        {/* Pela composição, como cobra e o preço não são pedidos */}
+        {!byComposition && (
+          <>
+            <SelectBasic
+              name="process-unit"
+              label="Como cobra"
+              className="w-full"
+              options={UNITS.map(({ value, label }) => ({ value, label }))}
+              value={unitKind}
+              onChange={(value) => {
+                const next = String(value)
+                setUnitKind(next)
+                persist(next, price)
               }}
             />
-          </div>
+            {canSeeValues && (
+              <div className="flex flex-col">
+                <Label htmlFor="process-price" className="mb-2" requiredMark>
+                  {`Preço por ${unitShort(unitKind)}`}
+                </Label>
+                <Input
+                  id="process-price"
+                  inputMode="numeric"
+                  placeholder="0,00"
+                  startAdornment={<span className="text-sm">R$</span>}
+                  value={price}
+                  onChange={(event) => setPrice(typeBrl(event.target.value))}
+                  onBlur={() => persist(unitKind, price)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') event.currentTarget.blur()
+                  }}
+                />
+              </div>
+            )}
+          </>
         )}
-        <SelectBasic
-          name="process-price-mode"
-          label="Preço de venda"
-          className="w-full"
-          labelSuffix={
-            <InfoHint title="Preço de venda">
-              <p>
-                Escolha Preço tabelado para vender pelo preço e pelas tabelas
-                deste processo.
-              </p>
-              <p>
-                Escolha Pela composição para o preço sair do que o processo usa.
-                Antes, monte a composição logo acima.
-              </p>
-            </InfoHint>
-          }
-          disabled={!sale && !composed}
-          options={[
-            { value: TABLED, label: 'Preço tabelado' },
-            { value: COMPOSITION, label: 'Pela composição' },
-          ]}
-          value={byComposition ? COMPOSITION : TABLED}
-          onChange={(value) => {
-            const next = String(value) === COMPOSITION
-            if (next !== byComposition) pickMode(next)
-          }}
-        />
       </fieldset>
       {/* Uma linha só, na largura toda: embaixo do campo, os textos
           empurravam as linhas de baixo (Maicol, 31/12/2026) */}

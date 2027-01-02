@@ -19,6 +19,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react'
+import { createPortal } from 'react-dom'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/hooks/useRouter'
 import { useTaskTypeOptions } from '@/hooks/useTaskTypeOptions'
@@ -113,7 +114,6 @@ import {
   unitAmountLabel,
   productDimensionObj,
   formulaInputs,
-  sellsByEquipment,
   type FormulaInput,
   type UnitKind,
   type ComputedLine,
@@ -190,6 +190,7 @@ import { ProductFields } from './ProductFields'
 import { ProductFormulas } from './ProductFormulas'
 import { ChargeCosts } from './ChargeCosts'
 import { SuggestedIsCost } from './SuggestedIsCost'
+import { SellByCompositionSwitch } from './SellByCompositionSwitch'
 import { SimulationCard } from './SimulationCard'
 import { CompositionDonut } from '@/components/common/charts/CompositionDonut'
 import { useCompanySectors } from '@/hooks/queries/useCompanySectors'
@@ -378,6 +379,9 @@ const toFlowNode = (
 type EditorProps = {
   productId: string
   embedded?: boolean
+  // No diálogo, qual aba está aberta: montar a composição ou simular. O editor
+  // é um só nas duas, para a medida simulada não se perder na troca
+  section?: 'composition' | 'simulation'
   // Na página, o editor desenha o Topbar para pôr a Situação no canto
   // superior direito da tela (pedido do time, 03/10/2026)
   topbar?: { title: string; supportText?: string; previousPage?: string }
@@ -532,16 +536,21 @@ const paperLineOf = (block: ComputedBlock) =>
 function AssemblyEditorBody({
   productId,
   embedded = false,
+  section = 'composition',
   topbar,
   variantTabs,
   topbarExtra,
   printProduct = false,
+  statusSlot,
 }: EditorProps & {
   // O produto do tipo Gráfica (19/12/2026): só ele tem impressão
   printProduct?: boolean
   // As abas de variação e o botão "+ Variação", desenhados pelo invólucro
   variantTabs?: ReactNode
   topbarExtra?: ReactNode
+  // Na janela do produto, onde a Situação é desenhada: ao lado de
+  // "+ Variação" (Maicol, 02/01/2027). Na página ficava no alto da tela
+  statusSlot?: HTMLElement | null
 }) {
   // O preparo é só tempo, do gerenciador de produção: sem ele, não aparece
   const { hasFeature } = usePlanFeatures()
@@ -575,7 +584,6 @@ function AssemblyEditorBody({
   const [pageTab, setPageTab] = useState<
     'composition' | 'simulation' | 'sale' | 'description'
   >('composition')
-  const [summaryOpen, setSummaryOpen] = useState(false)
   // Etapas recolhidas (18/11/2026): todas nascem abertas (são o principal);
   // a pessoa recolhe as que já acertou
   const [closedStages, setClosedStages] = useState<Set<string>>(new Set())
@@ -868,6 +876,9 @@ function AssemblyEditorBody({
     )
   const canFollowPrice = !inVariation && !!assembly.canFollowComposition
   const followsPrice = canFollowPrice && !!assembly.priceFromComposition
+  // Forma de venda: preço tabelado ou pela composição, como no processo
+  const canPickMode =
+    canFollowPrice && assembly.blocks.length > 0 && assembly.cost > 0
   // O sugerido já em uso: nada a fazer no botão
   const suggestedInUse =
     followsPrice ||
@@ -1770,7 +1781,8 @@ function AssemblyEditorBody({
                                   desta opção
                                 </p>
                               )}
-                              {/* Pessoas multiplicam o tempo (IP-13) */}
+                              {/* Só na linha antiga que lê o tempo da etapa; nas
+                                  outras o tempo já vem somado */}
                               {line.kind === 'LABOR' &&
                                 (line.people || 1) > 1 && (
                                   <p className="text-xs text-gray">
@@ -1998,13 +2010,6 @@ function AssemblyEditorBody({
               <PermissionGate permissions={EDIT}>
                 <div className="border-t border-gray-100 px-5 py-2.5">
                   <ResourceKindButtons
-                    disabled={
-                      sellsByEquipment(resources?.sectorSales, item.sector)
-                        ? {
-                            LABOR: `${item.sector} vende por ${resources?.sectorSales[item.sector]}: quem trabalha nele já está dentro do custo do equipamento. Não há linha de mão de obra deste setor; o acabamento feito por outro setor entra pela mão de obra dele.`,
-                          }
-                        : {}
-                    }
                     onPick={(lineKind) =>
                       setDialog({ kind: 'newLine', block: item, lineKind })
                     }
@@ -2024,9 +2029,42 @@ function AssemblyEditorBody({
   }
 
   const status = assemblyStatusObj[assembly.status]
+  // A parte à vista: a aba da página ou, no diálogo, a aba dele
+  const view = embedded ? section : pageTab
+  const awaitsApproval =
+    assembly.status === 'DRAFT' && assembly.blocks.length > 0
+  // A lista da situação: aprovada ou parte, volta para montagem ou troca
+  const statusSelect = (
+    <Select
+      value={assembly.status}
+      onValueChange={(value) =>
+        run(
+          updateAssembly({
+            productId,
+            values: { status: value as AssemblyStatus },
+          }),
+          assemblyStatusObj[value as AssemblyStatus].text,
+        )
+      }
+    >
+      <SelectTrigger
+        aria-label="Status"
+        title={status.help}
+        className="w-[220px]"
+      >
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {(Object.keys(assemblyStatusObj) as AssemblyStatus[]).map((key) => (
+          <SelectItem key={key} value={key}>
+            {assemblyStatusObj[key].text}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
 
   return (
-    // Embutido no diálogo do produto, o fluxo sobe para o topo (order-first)
     <div className="flex flex-col gap-5">
       {/* 1. O produto: a cobrança é a do cadastro do START (IP-17) —
           unidade comercial, valor de venda e padrão de medidas */}
@@ -2036,70 +2074,23 @@ function AssemblyEditorBody({
           supportText={topbar.supportText}
           previousPage={topbar.previousPage}
           primaryCta={
-            // No celular os três não cabem numa linha: quebra, e o
-            // "Aprovar composição" desce ocupando a largura
             <div className="flex flex-wrap items-center gap-2">
               {topbarExtra}
               <PermissionGate
                 permissions={EDIT}
                 fallback={<Badge variant={status.variant}>{status.text}</Badge>}
               >
-                {/* A situação da composição (IP-14 revisto em 29/10/2026):
-                    em montagem, o botão aprova; aprovada ou parte, a lista
-                    volta para montagem ou troca */}
-                {assembly.status === 'DRAFT' ? (
-                  <>
-                    <Badge variant={status.variant} title={status.help}>
-                      {status.text}
-                    </Badge>
-                    <Button
-                      type="button"
-                      LeftIcon={IconCircleCheck}
-                      className="max-sm:grow"
-                      title={assemblyStatusObj.RELEASED.help}
-                      onClick={() =>
-                        run(
-                          updateAssembly({
-                            productId,
-                            values: { status: 'RELEASED' },
-                          }),
-                          'Composição aprovada: o custo passa a valer no orçamento',
-                        )
-                      }
-                    >
-                      Aprovar composição
-                    </Button>
-                  </>
+                {/* A situação da composição (IP-14 revisto em 29/10/2026).
+                    Em montagem, quem aprova é a faixa logo abaixo: dois
+                    botões iguais na mesma tela confundiam (Maicol,
+                    02/01/2027). Aprovada ou parte, a lista volta para
+                    montagem ou troca */}
+                {awaitsApproval ? null : assembly.status === 'DRAFT' ? (
+                  <Badge variant={status.variant} title={status.help}>
+                    {status.text}
+                  </Badge>
                 ) : (
-                  <Select
-                    value={assembly.status}
-                    onValueChange={(value) =>
-                      run(
-                        updateAssembly({
-                          productId,
-                          values: { status: value as AssemblyStatus },
-                        }),
-                        assemblyStatusObj[value as AssemblyStatus].text,
-                      )
-                    }
-                  >
-                    <SelectTrigger
-                      aria-label="Status"
-                      title={status.help}
-                      className="w-[220px]"
-                    >
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {(Object.keys(assemblyStatusObj) as AssemblyStatus[]).map(
-                        (key) => (
-                          <SelectItem key={key} value={key}>
-                            {assemblyStatusObj[key].text}
-                          </SelectItem>
-                        ),
-                      )}
-                    </SelectContent>
-                  </Select>
+                  statusSelect
                 )}
               </PermissionGate>
             </div>
@@ -2108,42 +2099,52 @@ function AssemblyEditorBody({
       )}
 
       {/* As variações como abas (03/10/2026): Padrão e as cópias */}
-      {variantTabs && (
-        <div className={cn(embedded && 'order-first')}>{variantTabs}</div>
-      )}
+      {variantTabs && <div>{variantTabs}</div>}
+      {embedded &&
+        section === 'composition' &&
+        statusSlot &&
+        !awaitsApproval &&
+        assembly.status !== 'DRAFT' &&
+        createPortal(
+          <PermissionGate
+            permissions={EDIT}
+            fallback={<Badge variant={status.variant}>{status.text}</Badge>}
+          >
+            {statusSelect}
+          </PermissionGate>,
+          statusSlot,
+        )}
 
       {/* A composição em montagem não vale no orçamento: nem custo, nem
           campos, nem opcionais. O botão do topo passava despercebido
           (20/11/2026): a faixa avisa e aprova daqui */}
-      {!embedded &&
-        assembly.status === 'DRAFT' &&
-        assembly.blocks.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-warning-300 bg-warning-50 px-4 py-3">
-            <p className="text-sm text-warning-800">
-              <span className="font-semibold">Composição em montagem.</span> O
-              orçamento ainda não usa o custo, os campos nem os opcionais deste
-              produto.
-            </p>
-            <PermissionGate permissions={EDIT}>
-              <Button
-                type="button"
-                size="sm"
-                LeftIcon={IconCircleCheck}
-                onClick={() =>
-                  run(
-                    updateAssembly({
-                      productId,
-                      values: { status: 'RELEASED' },
-                    }),
-                    'Composição aprovada: o custo passa a valer no orçamento',
-                  )
-                }
-              >
-                Aprovar composição
-              </Button>
-            </PermissionGate>
-          </div>
-        )}
+      {awaitsApproval && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-warning-300 bg-warning-50 px-4 py-3">
+          <p className="text-sm text-warning-800">
+            <span className="font-semibold">Composição em montagem.</span> O
+            orçamento ainda não usa o custo, os campos nem os opcionais deste
+            produto.
+          </p>
+          <PermissionGate permissions={EDIT}>
+            <Button
+              type="button"
+              size="sm"
+              LeftIcon={IconCircleCheck}
+              onClick={() =>
+                run(
+                  updateAssembly({
+                    productId,
+                    values: { status: 'RELEASED' },
+                  }),
+                  'Composição aprovada: o custo passa a valer no orçamento',
+                )
+              }
+            >
+              Aprovar composição
+            </Button>
+          </PermissionGate>
+        </div>
+      )}
 
       {/* As abas da página (18/11/2026): a composição primeiro; simulação,
           dados de venda e descritivo cada um na sua aba */}
@@ -2154,9 +2155,9 @@ function AssemblyEditorBody({
         >
           <TabsList>
             <TabsTrigger value="composition">Composição</TabsTrigger>
-            {!isPrint && (
-              <TabsTrigger value="simulation">Simulação</TabsTrigger>
-            )}
+            <TabsTrigger value="simulation">
+              {isPrint ? 'Resumo' : 'Simulação'}
+            </TabsTrigger>
             <TabsTrigger value="sale">Dados de venda</TabsTrigger>
             <TabsTrigger value="description">Descritivo técnico</TabsTrigger>
           </TabsList>
@@ -2314,111 +2315,143 @@ function AssemblyEditorBody({
                     da Simulação, com "Salvar como padrão" lá (PAD-6,
                     05/10/2026) */}
                 <div className="grid min-w-0 flex-1 grid-cols-2 content-start items-end gap-4 sm:grid-cols-4">
-                  <SelectBasic
-                    name="assembly-unit"
-                    className="col-span-2 w-full"
-                    label="Unidade comercial"
-                    options={toOptions(unitKindObj)}
-                    value={assembly.unitKind}
-                    onChange={(value) =>
-                      run(
-                        updateAssembly({
-                          productId,
-                          values: { unitKind: value as UnitKind },
-                        }),
-                      )
-                    }
-                  />
-                  {assembly.unitKind !== 'AREA' &&
-                    assembly.unitKind !== 'UNITY' && (
-                      <div className="flex flex-col">
-                        <Label htmlFor="assembly-unit-amount" className="mb-2">
-                          {unitAmountLabel[assembly.unitKind]}
-                        </Label>
-                        <Input
-                          key={`amount-${assembly.unitAmount}`}
-                          id="assembly-unit-amount"
-                          type="number"
-                          min={0}
-                          step="0.01"
-                          endAdornment={
-                            <span className="text-sm text-gray">
-                              {unitSymbol[assembly.unitKind]}
-                            </span>
-                          }
-                          defaultValue={assembly.unitAmount}
-                          onBlur={(event) =>
-                            run(
+                  {canPickMode && (
+                    <SellByCompositionSwitch
+                      name="assembly-price-mode"
+                      className="col-span-2 w-full"
+                      byComposition={followsPrice}
+                      disabled={!canEdit || (!suggestedPays && !followsPrice)}
+                      onChange={(byComposition) =>
+                        byComposition
+                          ? adoptSuggested()
+                          : run(
                               updateAssembly({
                                 productId,
-                                values: {
-                                  unitAmount: Number(event.target.value) || 0,
-                                },
+                                values: { unitPrice: assembly.unitPrice },
                               }),
+                              'O valor de venda passa a ser o tabelado',
                             )
-                          }
-                        />
-                      </div>
-                    )}
-                  {assembly.unitKind === 'AREA' && (
-                    <div className="flex flex-col">
-                      <Label className="mb-2">Área total</Label>
-                      <Input
-                        value={`${num(assembly.saleAmount)} m²`}
-                        disabled
-                      />
-                    </div>
+                      }
+                    />
                   )}
-                  <PermissionGate permissions={['values:values:view']}>
-                    <div className="flex flex-col">
-                      <Label htmlFor="assembly-unit-price" className="mb-2">
-                        {unitSaleLabel[assembly.unitKind]}
-                      </Label>
-                      <Input
-                        key={`${assembly.unitKind}-${assembly.unitPrice}`}
-                        id="assembly-unit-price"
-                        // O campo de valor padrão: os algarismos entram
-                        // pelos centavos, sem digitar vírgula (30/12/2026)
-                        inputMode="numeric"
-                        startAdornment={<span className="text-sm">R$</span>}
-                        placeholder="0,00"
-                        defaultValue={
-                          assembly.unitPrice === null
-                            ? ''
-                            : formatCents(assembly.unitPrice)
-                        }
-                        onChange={(event) => {
-                          event.target.value = typeBrl(event.target.value)
-                        }}
-                        onBlur={(event) => {
-                          const value =
-                            event.target.value === ''
-                              ? null
-                              : parseCents(event.target.value)
-                          // Só passar pelo campo não informa preço: o que
-                          // acompanha a composição continuaria tabelado
-                          if (value === assembly.unitPrice) return
+                  {/* Pela composição, a unidade e o preço não são pedidos. Sem
+                      custo não há conta: eles voltam */}
+                  {!(followsPrice && canPickMode) && (
+                    <>
+                      <SelectBasic
+                        name="assembly-unit"
+                        className="col-span-2 w-full"
+                        label="Unidade comercial"
+                        options={toOptions(unitKindObj)}
+                        value={assembly.unitKind}
+                        onChange={(value) =>
                           run(
                             updateAssembly({
                               productId,
-                              values: { unitPrice: value },
+                              values: { unitKind: value as UnitKind },
                             }),
                           )
-                        }}
+                        }
                       />
-                    </div>
-                    <div className="flex flex-col">
-                      <Label className="mb-2">Preço de venda</Label>
-                      <Input
-                        value={money(assembly.priceForMeasure)}
-                        disabled
-                        className="font-semibold text-gray-900"
-                      />
-                    </div>
-                  </PermissionGate>
+                      {assembly.unitKind !== 'AREA' &&
+                        assembly.unitKind !== 'UNITY' && (
+                          <div className="flex flex-col">
+                            <Label
+                              htmlFor="assembly-unit-amount"
+                              className="mb-2"
+                            >
+                              {unitAmountLabel[assembly.unitKind]}
+                            </Label>
+                            <Input
+                              key={`amount-${assembly.unitAmount}`}
+                              id="assembly-unit-amount"
+                              type="number"
+                              min={0}
+                              step="0.01"
+                              endAdornment={
+                                <span className="text-sm text-gray">
+                                  {unitSymbol[assembly.unitKind]}
+                                </span>
+                              }
+                              defaultValue={assembly.unitAmount}
+                              onBlur={(event) =>
+                                run(
+                                  updateAssembly({
+                                    productId,
+                                    values: {
+                                      unitAmount:
+                                        Number(event.target.value) || 0,
+                                    },
+                                  }),
+                                )
+                              }
+                            />
+                          </div>
+                        )}
+                      {assembly.unitKind === 'AREA' && (
+                        <div className="flex flex-col">
+                          <Label className="mb-2">Área total</Label>
+                          <Input
+                            value={`${num(assembly.saleAmount)} m²`}
+                            disabled
+                          />
+                        </div>
+                      )}
+                      <PermissionGate permissions={['values:values:view']}>
+                        <div className="flex flex-col">
+                          <Label htmlFor="assembly-unit-price" className="mb-2">
+                            {unitSaleLabel[assembly.unitKind]}
+                          </Label>
+                          <Input
+                            key={`${assembly.unitKind}-${assembly.unitPrice}`}
+                            id="assembly-unit-price"
+                            // O campo de valor padrão: os algarismos entram
+                            // pelos centavos, sem digitar vírgula (30/12/2026)
+                            inputMode="numeric"
+                            startAdornment={<span className="text-sm">R$</span>}
+                            placeholder="0,00"
+                            defaultValue={
+                              assembly.unitPrice === null
+                                ? ''
+                                : formatCents(assembly.unitPrice)
+                            }
+                            onChange={(event) => {
+                              event.target.value = typeBrl(event.target.value)
+                            }}
+                            onBlur={(event) => {
+                              const value =
+                                event.target.value === ''
+                                  ? null
+                                  : parseCents(event.target.value)
+                              // Só passar pelo campo não informa preço: o que
+                              // acompanha a composição continuaria tabelado
+                              if (value === assembly.unitPrice) return
+                              run(
+                                updateAssembly({
+                                  productId,
+                                  values: { unitPrice: value },
+                                }),
+                              )
+                            }}
+                          />
+                        </div>
+                        <div className="flex flex-col">
+                          <Label className="mb-2">Preço de venda</Label>
+                          <Input
+                            value={money(assembly.priceForMeasure)}
+                            disabled
+                            className="font-semibold text-gray-900"
+                          />
+                        </div>
+                      </PermissionGate>
+                    </>
+                  )}
                   <SelectBasic
                     name="assembly-dimension"
-                    className="col-span-2 w-full sm:col-span-3"
+                    className={cn(
+                      'col-span-2 w-full',
+                      !canPickMode && 'sm:col-span-3',
+                    )}
                     label="Medida no orçamento"
                     options={toOptions(productDimensionObj)}
                     value={assembly.dimension}
@@ -2489,7 +2522,7 @@ function AssemblyEditorBody({
                         {followsPrice ? (
                           <span className="text-gray">
                             {suggestedPays
-                              ? 'O valor de venda acompanha a composição. Para fixar, digite um preço.'
+                              ? 'O valor de venda acompanha a composição.'
                               : 'O valor de venda volta a acompanhar a composição quando o sugerido passar do custo.'}
                           </span>
                         ) : suggestedInUse ? (
@@ -2498,7 +2531,7 @@ function AssemblyEditorBody({
                           </span>
                         ) : !suggestedPays ? (
                           <SuggestedIsCost />
-                        ) : (
+                        ) : canPickMode ? null : (
                           <PermissionGate permissions={EDIT}>
                             <Button
                               type="button"
@@ -2533,18 +2566,6 @@ function AssemblyEditorBody({
                     ? ' Largura e altura não mudam o valor de venda: servem para calcular a composição.'
                     : ''}
                 </p>
-              </div>
-
-              {/* Os campos do orçamento (IP-4, IP-6) ficam junto de largura,
-                  altura e quantidade: são as entradas do produto na venda
-                  (orientação do time, 03/10/2026) */}
-              <div className="mt-5 border-t border-gray-100 pt-5">
-                <ProductFields
-                  bare
-                  print={isPrint}
-                  productId={productId}
-                  fields={assembly.fields}
-                />
               </div>
             </CardContent>
           )}
@@ -2590,9 +2611,8 @@ function AssemblyEditorBody({
           composição tem etapa com custo, custo, preço, sugerido e margem
           nessa medida. O mesmo desenho da Simulação do processo. A medida
           padrão do produto só muda pelo "Salvar como padrão" */}
-      {!isPrint && (embedded || pageTab === 'simulation') && (
+      {!isPrint && view === 'simulation' && (
         <SimulationCard
-          className={cn(embedded && 'order-first')}
           idPrefix="measure"
           description="Confira custo, preço e margem numa medida. Não grava nada: o padrão do produto só muda com “Salvar como padrão”."
           measure={measure}
@@ -2775,13 +2795,10 @@ function AssemblyEditorBody({
           recursos, e uma linha "Nova etapa" embaixo de cada uma. A etapa nova
           entra depois da anterior, numa linha contínua; o fluxo acima é onde
           essa linha se altera */}
-      {(embedded || pageTab === 'composition') && (
+      {view === 'composition' && (
         // A composição não é mais um card com cards dentro (redesenho de
         // 25/11/2026): as etapas ficam direto na página, como a rota
-        <section
-          aria-labelledby="composicao-titulo"
-          className={cn('space-y-4', embedded && 'order-first')}
-        >
+        <section aria-labelledby="composicao-titulo" className="space-y-4">
           <div className="flex flex-row flex-wrap items-start justify-between gap-4">
             <div className="min-w-0 flex-1 basis-80">
               <div className="flex items-center gap-1.5">
@@ -2829,18 +2846,6 @@ function AssemblyEditorBody({
             )}
           </div>
           <div className="space-y-3">
-            {/* No diálogo do produto não há o bloco Produto: os campos do
-              orçamento abrem a composição */}
-            {embedded && (
-              <div className="border-b border-gray-100 pb-5">
-                <ProductFields
-                  bare
-                  print={isPrint}
-                  productId={productId}
-                  fields={assembly.fields}
-                />
-              </div>
-            )}
             {assembly.blocks.length === 0 ? (
               <PermissionGate permissions={EDIT} fallback={readOnlyEmpty}>
                 {ownStageEmpty}
@@ -2924,206 +2929,201 @@ function AssemblyEditorBody({
           setor, ligada às que vêm antes dela. Nasce recolhido, em uma linha
           na ordem das etapas (03/10/2026); abre para quem quer mudar a ordem,
           dividir o fluxo ou juntar caminhos */}
-      {(embedded || pageTab === 'composition') &&
-        assembly.blocks.length > 0 && (
-          <Card className={cn(embedded && 'order-first')}>
-            <CardHeader className="flex-row flex-wrap items-center justify-between gap-4 space-y-0">
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <CardTitle>Fluxo de produção</CardTitle>
-                  <InfoHint title="Fluxo de produção">
-                    <p>
-                      O desenho das etapas na ordem da produção. Cada caixa é a
-                      etapa de um setor.
-                    </p>
-                    <p>
-                      O &quot;+&quot; acrescenta a etapa seguinte; o menu da
-                      caixa liga, desliga e troca a etapa. Dá para dividir o
-                      fluxo em caminhos que andam ao mesmo tempo.
-                    </p>
-                  </InfoHint>
-                </div>
-                <CardDescription>
-                  {flowOpen
-                    ? inVariation
-                      ? `O que você acrescentar aqui existe só em ${variation?.name}. As etapas da base continuam valendo.`
-                      : null
-                    : flowSummary}
-                </CardDescription>
+      {view === 'composition' && assembly.blocks.length > 0 && (
+        <Card>
+          <CardHeader className="flex-row flex-wrap items-center justify-between gap-4 space-y-0">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <CardTitle>Fluxo de produção</CardTitle>
+                <InfoHint title="Fluxo de produção">
+                  <p>
+                    O desenho das etapas na ordem da produção. Cada caixa é a
+                    etapa de um setor.
+                  </p>
+                  <p>
+                    O &quot;+&quot; acrescenta a etapa seguinte; o menu da caixa
+                    liga, desliga e troca a etapa. Dá para dividir o fluxo em
+                    caminhos que andam ao mesmo tempo.
+                  </p>
+                </InfoHint>
               </div>
-              <Button
-                type="button"
-                size="md"
-                variant="neutralOutline"
-                RightIcon={flowOpen ? IconChevronUp : IconChevronDown}
-                onClick={() => setFlowOpen((open) => !open)}
-              >
-                {flowOpen ? 'Recolher' : 'Ver e alterar o fluxo'}
-              </Button>
-            </CardHeader>
-            {flowOpen && (
-              <CardContent className="px-6 pb-6">
-                <PermissionGate
-                  permissions={EDIT}
-                  fallback={
-                    <FlowCanvas
-                      readOnly
-                      nodes={flowNodes}
-                      selectedId={selectedBlock?.id}
-                      onSelect={setSelectedId}
-                      expandedPartId={expandedPart}
-                      onTogglePart={(id) =>
-                        setExpandedPart((current) =>
-                          current === id ? null : id,
-                        )
-                      }
-                      empty={readOnlyEmpty}
-                    />
-                  }
-                >
+              <CardDescription>
+                {flowOpen
+                  ? inVariation
+                    ? `O que você acrescentar aqui existe só em ${variation?.name}. As etapas da base continuam valendo.`
+                    : null
+                  : flowSummary}
+              </CardDescription>
+            </div>
+            <Button
+              type="button"
+              size="md"
+              variant="neutralOutline"
+              RightIcon={flowOpen ? IconChevronUp : IconChevronDown}
+              onClick={() => setFlowOpen((open) => !open)}
+            >
+              {flowOpen ? 'Recolher' : 'Ver e alterar o fluxo'}
+            </Button>
+          </CardHeader>
+          {flowOpen && (
+            <CardContent className="px-6 pb-6">
+              <PermissionGate
+                permissions={EDIT}
+                fallback={
                   <FlowCanvas
+                    readOnly
                     nodes={flowNodes}
                     selectedId={selectedBlock?.id}
                     onSelect={setSelectedId}
-                    menu={stageMenu}
                     expandedPartId={expandedPart}
                     onTogglePart={(id) =>
                       setExpandedPart((current) => (current === id ? null : id))
                     }
-                    onAddAfter={(node) => {
-                      const after = assembly.blocks.find(
-                        (item) => item.id === node.id,
-                      )
-                      if (after) setDialog({ kind: 'next', after })
-                    }}
-                    onInsertBetween={
-                      inVariation
-                        ? undefined
-                        : (from, to) => {
-                            const after = assembly.blocks.find(
-                              (item) => item.id === from.id,
-                            )
-                            const before = assembly.blocks.find(
-                              (item) => item.id === to.id,
-                            )
-                            if (after && before) {
-                              setDialog({ kind: 'next', after, before })
-                            }
-                          }
-                    }
-                    onAddPath={
-                      inVariation
-                        ? undefined
-                        : () => setDialog({ kind: 'next', after: null })
-                    }
-                    addPathLabel={
-                      assembly.blocks.length ? 'Novo caminho' : 'Primeira etapa'
-                    }
-                    empty={ownStageEmpty}
+                    empty={readOnlyEmpty}
                   />
-                </PermissionGate>
-              </CardContent>
-            )}
-          </Card>
-        )}
-
-      {/* O que o produto consome, cada recurso uma vez (IP-34) */}
-      {(embedded || pageTab === 'composition') &&
-        assembly.resourceSummary.length > 0 && (
-          <Card className={cn(embedded && 'order-first')}>
-            <CardHeader className="flex-row flex-wrap items-center justify-between gap-4 space-y-0">
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <CardTitle>Resumo por recurso</CardTitle>
-                  <InfoHint title="Resumo por recurso">
-                    <p>
-                      Cada recurso uma vez, somado de todas as etapas, na medida
-                      simulada. É a lista do que o produto consome.
-                    </p>
-                  </InfoHint>
-                </div>
-              </div>
-              <Button
-                type="button"
-                size="md"
-                variant="neutralOutline"
-                RightIcon={summaryOpen ? IconChevronUp : IconChevronDown}
-                onClick={() => setSummaryOpen((open) => !open)}
+                }
               >
-                {summaryOpen ? 'Recolher' : 'Ver o resumo'}
-              </Button>
-            </CardHeader>
-            {summaryOpen && (
-              <CardContent>
-                <Table className="min-w-[640px]">
-                  <TableHeader>
-                    <TableRow className="bg-gray-50">
-                      <TableHead className="w-[40%]">Recurso</TableHead>
-                      <TableHead className="w-[15%]">Tipo</TableHead>
-                      <TableHead numeric className="w-[15%]">
-                        Quantidade
-                      </TableHead>
-                      <TableHead numeric className="w-[15%]">
-                        Custo
-                      </TableHead>
-                      <TableHead className="w-[15%] text-right">
-                        Venda
-                      </TableHead>
+                <FlowCanvas
+                  nodes={flowNodes}
+                  selectedId={selectedBlock?.id}
+                  onSelect={setSelectedId}
+                  menu={stageMenu}
+                  expandedPartId={expandedPart}
+                  onTogglePart={(id) =>
+                    setExpandedPart((current) => (current === id ? null : id))
+                  }
+                  onAddAfter={(node) => {
+                    const after = assembly.blocks.find(
+                      (item) => item.id === node.id,
+                    )
+                    if (after) setDialog({ kind: 'next', after })
+                  }}
+                  onInsertBetween={
+                    inVariation
+                      ? undefined
+                      : (from, to) => {
+                          const after = assembly.blocks.find(
+                            (item) => item.id === from.id,
+                          )
+                          const before = assembly.blocks.find(
+                            (item) => item.id === to.id,
+                          )
+                          if (after && before) {
+                            setDialog({ kind: 'next', after, before })
+                          }
+                        }
+                  }
+                  onAddPath={
+                    inVariation
+                      ? undefined
+                      : () => setDialog({ kind: 'next', after: null })
+                  }
+                  addPathLabel={
+                    assembly.blocks.length ? 'Novo caminho' : 'Primeira etapa'
+                  }
+                  empty={ownStageEmpty}
+                />
+              </PermissionGate>
+            </CardContent>
+          )}
+        </Card>
+      )}
+
+      {/* Campos do orçamento (IP-4, IP-6): recurso avançado. A base é a
+          máquina, o material e a mão de obra, e o campo extra vem depois
+          dela, recolhido até alguém criar o primeiro (Maicol, 02/01/2027) */}
+      {view === 'composition' && (
+        <Card>
+          <CardContent className="px-6 py-5">
+            <ProductFields
+              bare
+              print={isPrint}
+              productId={productId}
+              fields={assembly.fields}
+            />
+          </CardContent>
+        </Card>
+      )}
+
+      {/* O que o produto consome, cada recurso uma vez (IP-34), junto da
+          simulação: os valores são os da medida simulada */}
+      {view === 'simulation' && (
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-1.5">
+              <CardTitle>Resumo por recurso</CardTitle>
+              <InfoHint title="Resumo por recurso">
+                <p>
+                  Cada recurso uma vez, somado de todas as etapas, na medida
+                  simulada. É a lista do que o produto consome.
+                </p>
+              </InfoHint>
+            </div>
+          </CardHeader>
+          <CardContent
+            className={cn(!assembly.resourceSummary.length && 'px-6 pb-6')}
+          >
+            {assembly.resourceSummary.length ? (
+              <Table className="min-w-[640px]">
+                <TableHeader>
+                  <TableRow className="bg-gray-50">
+                    <TableHead className="w-[40%]">Recurso</TableHead>
+                    <TableHead className="w-[15%]">Tipo</TableHead>
+                    <TableHead numeric className="w-[15%]">
+                      Quantidade
+                    </TableHead>
+                    <TableHead numeric className="w-[15%]">
+                      Custo
+                    </TableHead>
+                    <TableHead className="w-[15%] text-right">Venda</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {assembly.resourceSummary.map((resource) => (
+                    <TableRow key={resource.id}>
+                      <TableCell className="text-sm font-medium text-gray-800">
+                        {resource.name}
+                      </TableCell>
+                      <TableCell className="text-sm text-gray">
+                        <ResourceKindLabel
+                          kind={resource.kind}
+                          label={resourceKindObj[resource.kind]}
+                        />
+                      </TableCell>
+                      <TableCell numeric className="whitespace-nowrap text-sm">
+                        {amount(resource.quantity, resource.unit)}
+                      </TableCell>
+                      <TableCell numeric className="whitespace-nowrap text-sm">
+                        <PermissionGate
+                          permissions={['values:values:view']}
+                          fallback={<span>•••</span>}
+                        >
+                          {money(resource.cost)}
+                        </PermissionGate>
+                      </TableCell>
+                      <TableCell
+                        numeric
+                        className="whitespace-nowrap text-sm font-medium text-gray-900"
+                      >
+                        <PermissionGate
+                          permissions={['values:values:view']}
+                          fallback={<span>•••</span>}
+                        >
+                          {money(resource.sale)}
+                        </PermissionGate>
+                      </TableCell>
                     </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {assembly.resourceSummary.map((resource) => (
-                      <TableRow key={resource.id}>
-                        <TableCell className="text-sm font-medium text-gray-800">
-                          {resource.name}
-                        </TableCell>
-                        <TableCell className="text-sm text-gray">
-                          <ResourceKindLabel
-                            kind={resource.kind}
-                            label={resourceKindObj[resource.kind]}
-                          />
-                        </TableCell>
-                        <TableCell
-                          numeric
-                          className="whitespace-nowrap text-sm"
-                        >
-                          {amount(resource.quantity, resource.unit)}
-                          {(resource.people || 1) > 1 && (
-                            <span className="block text-xs text-gray">
-                              até {resource.people} pessoas ao mesmo tempo
-                            </span>
-                          )}
-                        </TableCell>
-                        <TableCell
-                          numeric
-                          className="whitespace-nowrap text-sm"
-                        >
-                          <PermissionGate
-                            permissions={['values:values:view']}
-                            fallback={<span>•••</span>}
-                          >
-                            {money(resource.cost)}
-                          </PermissionGate>
-                        </TableCell>
-                        <TableCell
-                          numeric
-                          className="whitespace-nowrap text-sm font-medium text-gray-900"
-                        >
-                          <PermissionGate
-                            permissions={['values:values:view']}
-                            fallback={<span>•••</span>}
-                          >
-                            {money(resource.sale)}
-                          </PermissionGate>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </CardContent>
+                  ))}
+                </TableBody>
+              </Table>
+            ) : (
+              <p className="text-sm text-gray">
+                O resumo aparece quando a composição tiver recursos.
+              </p>
             )}
-          </Card>
-        )}
+          </CardContent>
+        </Card>
+      )}
 
       {/* Rodapé da página (pedido do time, 03/10/2026): mesmo com a gravação
           por ação (IP-40), a pessoa precisa de um Salvar e um Fechar para não
@@ -3561,6 +3561,11 @@ export function AssemblyEditor(props: EditorProps) {
       </Button>
     ) : null
 
+  // Na janela, a Situação da composição é desenhada aqui pelo editor
+  const [statusSlot, setStatusSlot] = useState<HTMLElement | null>(null)
+  const statusSpot = props.embedded ? (
+    <span ref={setStatusSlot} className="empty:hidden" />
+  ) : null
   // Sem variação, não há abas: a tela fica como sempre foi
   const tabs =
     variants.length > 0 ? (
@@ -3596,10 +3601,14 @@ export function AssemblyEditor(props: EditorProps) {
             />
           </TooltipProvider>
         )}
+        {statusSpot}
         {props.embedded && addButton}
       </div>
-    ) : props.embedded && addButton ? (
-      <div className="flex justify-end">{addButton}</div>
+    ) : props.embedded ? (
+      <div className="flex items-center justify-end gap-2 empty:hidden">
+        {statusSpot}
+        {addButton}
+      </div>
     ) : null
 
   return (
@@ -3609,22 +3618,31 @@ export function AssemblyEditor(props: EditorProps) {
         {...props}
         productId={activeId}
         printProduct={!!printerOffer?.printProduct}
+        statusSlot={statusSlot}
         variantTabs={
-          <>
-            {tabs}
-            {/* Gráfica rápida no PRO (18/12/2026): papéis, cores e a tabela
-                de valores, na composição padrão */}
-            {activeId === productId && (
-              <PrintVariationsCard
-                productId={productId}
-                onChanged={() =>
-                  queryClient.invalidateQueries({
-                    queryKey: ['assembly', productId],
-                  })
-                }
-              />
-            )}
-          </>
+          // Na aba Simulação da janela ficam só as abas das variações, para
+          // escolher qual simular; os papéis e a tabela ficam na Composição
+          props.embedded && props.section === 'simulation' ? (
+            variants.length > 0 ? (
+              tabs
+            ) : null
+          ) : (
+            <>
+              {tabs}
+              {/* Gráfica rápida no PRO (18/12/2026): papéis, cores e a tabela
+                  de valores, na composição padrão */}
+              {activeId === productId && (
+                <PrintVariationsCard
+                  productId={productId}
+                  onChanged={() =>
+                    queryClient.invalidateQueries({
+                      queryKey: ['assembly', productId],
+                    })
+                  }
+                />
+              )}
+            </>
+          )
         }
         topbarExtra={addButton}
       />

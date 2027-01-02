@@ -160,7 +160,7 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
                       vender" para fora da tela em 1.085 px; sem repasse,
                       repetia o custo total */}
                   {data.isDistributing && (
-                    <TableHead numeric>Administrativo recebido</TableHead>
+                    <TableHead numeric>Administrativo</TableHead>
                   )}
                   <TableHead numeric>Custo total</TableHead>
                   <TableHead numeric>

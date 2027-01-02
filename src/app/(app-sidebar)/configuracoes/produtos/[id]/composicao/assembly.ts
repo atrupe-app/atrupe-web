@@ -222,8 +222,9 @@ export type AssemblyLine = {
   fieldName?: string
   // A fórmula do produto que a linha usa, quando o tipo é 'CUSTOM'
   formulaId?: string
-  // Mão de obra: quantas pessoas trabalham ao mesmo tempo (IP-13, decidido
-  // em 05/10/2026). Multiplica o tempo da linha; padrão 1
+  // Mão de obra: o número de pessoas saiu da tela (Maicol, 02/01/2027): com
+  // duas pessoas, informa-se o dobro do tempo. Fica só para ler as linhas
+  // gravadas antes disso (ver `joinPeople`)
   people?: number
   // Aproveitamento de folha (AP-3, AP-4), na linha que escolhe a folha:
   // margem da borda e espaçamento entre peças, em milímetros; e se cobra a
@@ -486,9 +487,6 @@ export type ResourceSummary = {
   quantity: number
   cost: number
   sale: number
-  // Mão de obra: o maior número de pessoas entre as linhas somadas (IP-13);
-  // a quantidade já é o tempo multiplicado por elas
-  people?: number
 }
 
 export type ComputedAssembly = Omit<ProductAssembly, 'blocks'> & {
@@ -610,20 +608,7 @@ export type AssemblyResources = {
   // Os setores de exemplo do mock: a tela usa o cadastro de setores da
   // empresa e cai aqui só quando ele não responde (05/10/2026)
   sectors: string[]
-  // "Como este setor vende" (29/09/2026, área 8 §3.13): 'hora', ou a unidade
-  // do equipamento (m², metro, unidade, km). A composição não oferece mão de
-  // obra de setor que vende por equipamento
-  sectorSales: { [sector: string]: string }
   resources: AssemblyResource[]
-}
-
-// O setor vende a produção do equipamento, e não horas
-export const sellsByEquipment = (
-  sectorSales: { [sector: string]: string } | undefined,
-  sector: string,
-) => {
-  const unit = sectorSales?.[sector]
-  return !!unit && unit !== 'hora'
 }
 
 export type NewLineValues = {
@@ -643,8 +628,6 @@ export type NewLineValues = {
   fieldDefault?: number
   // A fórmula do produto, quando o tipo é 'CUSTOM'
   formulaId?: string
-  // Pessoas na mão de obra (IP-13); padrão 1
-  people?: number
   timePrecision?: TimePrecision
 }
 
@@ -833,3 +816,28 @@ export const TASK_TYPES = [
   'Acabamento',
   'Instalação',
 ]
+
+// Estes cálculos usam o tempo da etapa, e não o da linha: nas linhas antigas
+// com mais de uma pessoa, o número continua na linha para o custo não mudar
+const KEEPS_PEOPLE = ['EQUAL_TIME', 'PER_TIME', 'SELLER']
+
+/**
+ * A linha gravada com duas ou mais pessoas aparece com o tempo já somado
+ * (2 pessoas × 30 min = 1 h). O custo é o mesmo, e salvar grava assim.
+ */
+export const joinPeople = (line: ComputedLine): ComputedLine => {
+  const people = line.people || 1
+  if (people <= 1 || KEEPS_PEOPLE.includes(line.formula)) return line
+  const total = (value: number) => Math.round(value * people * 1e6) / 1e6
+  return {
+    ...line,
+    people: 1,
+    perUnit: total(line.perUnit),
+    options: line.options.map((option) =>
+      option.perUnit === undefined
+        ? option
+        : { ...option, perUnit: total(option.perUnit) },
+    ),
+    effective: { ...line.effective, perUnit: total(line.effective.perUnit) },
+  }
+}

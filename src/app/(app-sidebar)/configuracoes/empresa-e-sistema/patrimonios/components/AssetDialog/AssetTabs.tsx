@@ -25,6 +25,7 @@ import {
   SUMMARY_TITLE,
 } from '@/app/(app-sidebar)/precificacao/components/PriceBoard'
 import { SetupModal } from './SetupModal'
+import { EditPriceModal } from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
 import { ActionButton } from '@/components/common/ActionButton'
 import { PermissionGate } from '@/components/common/PermissionGate'
 
@@ -38,6 +39,8 @@ import type {
 
 // Actions
 import { deleteAssetCost, deleteAssetSetup } from '@/actions/asset'
+import { getPricingItemsByIds } from '@/actions/pricing'
+import type { PricingItem } from '@/app/(app-sidebar)/precificacao/types'
 
 // Hooks / Store / Consts
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
@@ -46,7 +49,7 @@ import { assetUnitFor, assetUnitShort, costNatureObj } from '@/consts/assets'
 
 // Third-party
 import { toast } from 'sonner'
-import { useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 // Icons
 import {
@@ -57,6 +60,16 @@ import {
 } from '@tabler/icons-react'
 
 const EDIT = ['cost:base:edit']
+
+// O modo de trabalho do grupo tem o nome da configuração, sem acento nem
+// caixa (como o servidor compara)
+const modeKey = (name: string) =>
+  name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
 
 // Sem valor calculado mostra `-`, nunca R$ 0,00 (design.md §7)
 const formatValue = (value: number | null) =>
@@ -111,6 +124,7 @@ function useRefresh(assetId: string) {
   const queryClient = useQueryClient()
   return () =>
     Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['asset-pricing'] }),
       queryClient.invalidateQueries({ queryKey: ['asset', assetId] }),
       queryClient.invalidateQueries({ queryKey: ['assets'] }),
     ])
@@ -127,6 +141,35 @@ export function SetupsTab({
   const refresh = useRefresh(asset.id)
   const [editing, setEditing] = useState<AssetSetupItem>()
   const unit = asset.unit ? assetUnitShort[asset.unit] : 'un'
+
+  // O R$ abre a precificação da configuração aqui mesmo (Maicol,
+  // 02/01/2027): é o mesmo registro da tela Precificação, sem sair do
+  // cadastro. Na máquina de um grupo de equivalentes, o preço é o do modo de
+  // trabalho do grupo
+  const [pricing, setPricing] = useState<{
+    item: PricingItem
+    volume: number
+  }>()
+  const setupIds = asset.setups.map((setup) => `setup:${setup.id}`)
+  const { data: priceItems = [] } = useQuery({
+    enabled: setupIds.length > 0,
+    queryKey: ['asset-pricing', asset.id, 'setups', asset.groupId, setupIds],
+    queryFn: async () => {
+      const res = await getPricingItemsByIds({
+        group: 'machines',
+        ids: setupIds,
+        prefixes: asset.groupId ? [`groupmode:${asset.groupId}~`] : [],
+      })
+      return res.success ? res.data : []
+    },
+  })
+  const priceItemOf = (setup: AssetSetupItem) =>
+    priceItems.find((item) => item.id === `setup:${setup.id}`) ??
+    priceItems.find(
+      (item) =>
+        item.id.startsWith('groupmode:') &&
+        modeKey(item.name.split(' · ').pop() || '') === modeKey(setup.name),
+    )
 
   const remove = (setup: AssetSetupItem) =>
     alertDialog.open({
@@ -203,14 +246,27 @@ export function SetupsTab({
                       : `${Math.round(setup.activityHours)} h/mês`}
                   </TableCell>
                   <TableCell numeric>{formatValue(setup.unitCost)}</TableCell>
-                  <TableCell numeric>{formatValue(setup.salePrice)}</TableCell>
+                  <TableCell numeric>
+                    {formatValue(priceItemOf(setup)?.price ?? setup.salePrice)}
+                  </TableCell>
                   <TableCell>
                     <div className="flex justify-end gap-1">
-                      <ActionButton
-                        Icon={IconCurrencyReal}
-                        tooltip={`Precificar ${setup.name}`}
-                        link="/precificacao/maquinas"
-                      />
+                      <PermissionGate permissions={['cost:pricing:edit']}>
+                        <ActionButton
+                          Icon={IconCurrencyReal}
+                          tooltip={`Precificar ${setup.name}`}
+                          disabled={!priceItemOf(setup)}
+                          onClick={() => {
+                            const item = priceItemOf(setup)
+                            if (item) {
+                              setPricing({
+                                item,
+                                volume: setup.monthlyProductivity,
+                              })
+                            }
+                          }}
+                        />
+                      </PermissionGate>
                       {!isInactive && (
                         <PermissionGate permissions={EDIT}>
                           <ActionButton
@@ -244,6 +300,16 @@ export function SetupsTab({
         setup={editing}
         open={!!editing}
         onOpenChange={(open) => !open && setEditing(undefined)}
+      />
+      <EditPriceModal
+        group="machines"
+        item={pricing?.item}
+        initialVolume={pricing?.volume}
+        open={!!pricing}
+        onOpenChange={() => {
+          setPricing(undefined)
+          refresh()
+        }}
       />
     </div>
   )

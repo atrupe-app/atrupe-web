@@ -149,7 +149,13 @@ const PRODUCT_FISCAL_EXPORT_COLUMNS: ExportColumn<ProductListType>[] = [
 export function Products({ searchParams: urlParams }: SearchParamsType) {
   // ?produto=<id> abre o cadastro dele (o Corrigir das pendências fiscais e o
   // Resultado da locação, 01/01/2027); não é filtro da lista
-  const { produto: linkedProductId, ...searchParams } = urlParams
+  // &aba=composicao abre a janela na aba Composição (o lugar da antiga
+  // página da composição)
+  const {
+    produto: linkedProductId,
+    aba: linkedTab,
+    ...searchParams
+  } = urlParams
   const [openDialog, setOpenDialog] = useState<string>('')
   const [selectedProductId, setSelectedProductId] = useState<string>('')
   const [selectedProductName, setSelectedProductName] = useState<string>('')
@@ -165,13 +171,21 @@ export function Products({ searchParams: urlParams }: SearchParamsType) {
   useEffect(() => {
     if (!linkedProductId) return
     setSelectedProductId(linkedProductId as string)
-    setOpenDialog('edit-product')
-  }, [linkedProductId])
+    setOpenDialog(
+      linkedTab === 'composicao' && canCompose
+        ? 'compose-product'
+        : 'edit-product',
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [linkedProductId, linkedTab])
 
-  // No PRO, o produto novo segue para a página da composição, que termina em
-  // Dados de venda: a unidade e o preço (Maicol, 31/12/2026)
+  // No PRO, o produto novo reabre na aba Composição, que termina no bloco
+  // Venda: a unidade e o preço (Maicol, 31/12/2026 e 02/01/2027)
   const openComposition = (product: { id: string }) =>
-    router.push(`/configuracoes/produtos/${product.id}/composicao`)
+    setTimeout(() => {
+      setSelectedProductId(product.id)
+      setOpenDialog('compose-product')
+    }, 500)
 
   const openAfterCreate = (product: { id: string; name: string }) => {
     setTimeout(() => {
@@ -396,6 +410,14 @@ export function Products({ searchParams: urlParams }: SearchParamsType) {
               setOpenDialog('')
               setSelectedProductId('')
               setSelectedProductName('')
+              // Aberta pelo endereço, ele volta ao da lista
+              if (linkedProductId) {
+                router.replace(
+                  `/configuracoes/produtos?${new URLSearchParams(
+                    searchParams as Record<string, string>,
+                  )}`,
+                )
+              }
             }
           }}
         />

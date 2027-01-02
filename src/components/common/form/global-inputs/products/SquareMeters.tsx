@@ -38,6 +38,8 @@ interface Props<T extends FieldValues>
   defaultUnit?: string
   getUnitAbbreviation?: (code: string) => string
   belowMinimum?: boolean
+  // O total escrito como texto, e não num campo que não se preenche
+  totalAsText?: boolean
 }
 
 export function SquareMeters<T extends FieldValues>({
@@ -52,6 +54,7 @@ export function SquareMeters<T extends FieldValues>({
   defaultUnit = 'MT',
   getUnitAbbreviation = (code) => code.toLowerCase(),
   belowMinimum = false,
+  totalAsText = false,
   ...props
 }: Props<T>) {
   const { watch } = useFormContext()
@@ -90,6 +93,15 @@ export function SquareMeters<T extends FieldValues>({
   // Converter apenas para exibição (mm² → m²)
   const totalAreaInSquareMeters = totalAreaInSquareMillimeters / 1_000_000
 
+  // Sempre com casas: 0,3 × 0,3 m é 0,09 m², não "0 m²" (corrigido em
+  // 27/10/2026)
+  const totalText = totalAreaInSquareMeters
+    ? `${totalAreaInSquareMeters.toLocaleString('pt-BR', {
+        minimumFractionDigits: Math.max(2, getDecimalPlaces(defaultUnit)),
+        maximumFractionDigits: 4,
+      })} m²`
+    : ''
+
   // Subcomponente para campo de número com rótulo
   const renderLinearMeter = (fieldName: string, label: string) => (
     <LinearMeter<T>
@@ -103,6 +115,28 @@ export function SquareMeters<T extends FieldValues>({
       {...props}
     />
   )
+
+  if (totalAsText) {
+    return (
+      <>
+        {renderLinearMeter(`items[${index}].width`, 'Largura')}
+        {renderLinearMeter(`items[${index}].height`, 'Altura')}
+        {totalText && (
+          <p className="-mt-2 w-full text-sm text-gray">
+            {label}:{' '}
+            <span
+              className={cn(
+                'font-medium',
+                belowMinimum ? 'text-error-600' : 'text-gray-800',
+              )}
+            >
+              {totalText}
+            </span>
+          </p>
+        )}
+      </>
+    )
+  }
 
   return (
     <>
@@ -121,19 +155,7 @@ export function SquareMeters<T extends FieldValues>({
                   <Input
                     disabled
                     placeholder={placeholder || label}
-                    // Sempre com casas: 0,3 × 0,3 m é 0,09 m², não "0 m²"
-                    // (corrigido em 27/10/2026)
-                    value={
-                      totalAreaInSquareMeters
-                        ? `${totalAreaInSquareMeters.toLocaleString('pt-BR', {
-                            minimumFractionDigits: Math.max(
-                              2,
-                              getDecimalPlaces(defaultUnit),
-                            ),
-                            maximumFractionDigits: 4,
-                          })} m²`
-                        : ''
-                    }
+                    value={totalText}
                     className={cn(
                       className,
                       belowMinimum &&

@@ -37,6 +37,7 @@ import type {
   SheetYield,
   UnitKind,
 } from '@/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/assembly'
+import { joinPeople } from '@/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/assembly'
 import type { ResourceKind } from '@/app/(app-sidebar)/configuracoes/produtos/processos/types'
 
 // Actions
@@ -281,48 +282,49 @@ const toOption = (option: ApiOption): ResourceOption => ({
   ...(option.minimum !== null ? { minimum: option.minimum } : {}),
 })
 
-const toLine = (line: ApiLine): ComputedLine => ({
-  id: line.id,
-  name: line.name,
-  kind: line.kind,
-  mode: line.mode,
-  ...(line.saleVariations
-    ? {
-        saleVariations: line.saleVariations,
-        variationPicked: !!line.variationPicked,
-      }
-    : {}),
-  options: line.options.map(toOption),
-  selectedId: line.selectedId ?? '',
-  perUnit: line.perUnit,
-  formula: line.formula,
-  lossPercent: line.lossPercent,
-  minimum: line.minimum,
-  overridden: line.overridden,
-  // A linha que acompanha um processo guarda a origem (CP-21)
-  ...(line.addedHere ? { addedHere: true } : {}),
-  optional: line.optional,
-  ...(line.optional ? { optionalDefault: line.optionalDefault } : {}),
-  ...(line.fieldName ? { fieldName: line.fieldName } : {}),
-  ...(line.formulaId ? { formulaId: line.formulaId } : {}),
-  ...(line.people !== null ? { people: line.people } : {}),
-  ...(line.sheetMargin !== null ? { sheetMargin: line.sheetMargin } : {}),
-  ...(line.sheetGap !== null ? { sheetGap: line.sheetGap } : {}),
-  ...(line.timePrecision ? { timePrecision: line.timePrecision } : {}),
-  ...(line.chargeWholeSheets !== null
-    ? { chargeWholeSheets: line.chargeWholeSheets }
-    : {}),
-  variationOverride: false,
-  extraValue: line.extraValue,
-  formulaName: line.formulaName,
-  sheetYield: line.sheetYield,
-  selected: line.selected ? toOption(line.selected) : null,
-  quantity: line.quantity,
-  minimumApplied: line.minimumApplied,
-  effective: line.effective,
-  cost: line.cost ?? null,
-  sale: line.sale ?? null,
-})
+const toLine = (line: ApiLine): ComputedLine =>
+  joinPeople({
+    id: line.id,
+    name: line.name,
+    kind: line.kind,
+    mode: line.mode,
+    ...(line.saleVariations
+      ? {
+          saleVariations: line.saleVariations,
+          variationPicked: !!line.variationPicked,
+        }
+      : {}),
+    options: line.options.map(toOption),
+    selectedId: line.selectedId ?? '',
+    perUnit: line.perUnit,
+    formula: line.formula,
+    lossPercent: line.lossPercent,
+    minimum: line.minimum,
+    overridden: line.overridden,
+    // A linha que acompanha um processo guarda a origem (CP-21)
+    ...(line.addedHere ? { addedHere: true } : {}),
+    optional: line.optional,
+    ...(line.optional ? { optionalDefault: line.optionalDefault } : {}),
+    ...(line.fieldName ? { fieldName: line.fieldName } : {}),
+    ...(line.formulaId ? { formulaId: line.formulaId } : {}),
+    ...(line.people !== null ? { people: line.people } : {}),
+    ...(line.sheetMargin !== null ? { sheetMargin: line.sheetMargin } : {}),
+    ...(line.sheetGap !== null ? { sheetGap: line.sheetGap } : {}),
+    ...(line.timePrecision ? { timePrecision: line.timePrecision } : {}),
+    ...(line.chargeWholeSheets !== null
+      ? { chargeWholeSheets: line.chargeWholeSheets }
+      : {}),
+    variationOverride: false,
+    extraValue: line.extraValue,
+    formulaName: line.formulaName,
+    sheetYield: line.sheetYield,
+    selected: line.selected ? toOption(line.selected) : null,
+    quantity: line.quantity,
+    minimumApplied: line.minimumApplied,
+    effective: line.effective,
+    cost: line.cost ?? null,
+    sale: line.sale ?? null,
+  })
 
 const toBlock = (block: ApiBlock): ComputedBlock => {
   const lines = block.lines.map(toLine)
@@ -398,7 +400,6 @@ const toAssembly = (hostId: string, api: ApiAssembly): ComputedAssembly => ({
     quantity: entry.quantity,
     cost: entry.cost ?? 0,
     sale: entry.sale ?? 0,
-    ...(entry.people !== null ? { people: entry.people } : {}),
   })),
   fields: api.fields,
   formulas: api.formulas.map(({ processId, ...formula }) => ({
@@ -957,7 +958,6 @@ export const addAssemblyLine = async ({
       fieldName: values.fieldName,
       fieldDefault: values.fieldDefault,
       formulaId: values.formulaId,
-      people: values.kind === 'LABOR' ? values.people : undefined,
       timePrecision: values.timePrecision,
     },
   })

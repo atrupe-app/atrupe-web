@@ -20,6 +20,8 @@ interface MeasurementInputProps<T extends FieldValues>
   onHasChanged?: () => void
   // Medida abaixo da quantidade mínima do produto: o total fica em vermelho
   belowMinimum?: boolean
+  // A área total como texto (a janela do item do orçamento)
+  totalAsText?: boolean
 }
 
 export function MeasurementInput<T extends FieldValues>({
@@ -29,6 +31,7 @@ export function MeasurementInput<T extends FieldValues>({
   unitKind,
   onHasChanged,
   belowMinimum = false,
+  totalAsText = false,
   ...props
 }: MeasurementInputProps<T>) {
   const { data: unitOfMeasure } = useUnitOfMeasure()
@@ -78,6 +81,7 @@ export function MeasurementInput<T extends FieldValues>({
             width={commonProps.width as string}
             onHasChanged={onHasChanged}
             belowMinimum={belowMinimum}
+            totalAsText={totalAsText}
             defaultUnit={companyDefaults?.LENGTH}
             getUnitAbbreviation={getUnitAbbreviation}
           />

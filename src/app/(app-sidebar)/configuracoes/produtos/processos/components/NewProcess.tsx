@@ -76,7 +76,7 @@ import { ICON_SIZE } from '@/components/ui/icon'
 // Utils
 import { cn } from '@/lib/utils'
 
-export type ProcessTab = 'general' | 'composition' | 'steps'
+export type ProcessTab = 'general' | 'composition' | 'simulation' | 'steps'
 
 interface Props {
   open: boolean
@@ -180,7 +180,6 @@ export function ProcessDialog({
   // O que o card Processo tem pendente e como gravar (PAD-5)
   const [saveHandle, setSaveHandle] = useState<ProcessSaveHandle | null>(null)
   const [inactivateOpen, setInactivateOpen] = useState(false)
-  const [simulationOpen, setSimulationOpen] = useState(false)
 
   // Os setores da empresa, do cadastro de setores (05/10/2026). Enquanto a
   // lista carrega, o campo diz isso em vez de parecer travado; se falhou,
@@ -281,7 +280,7 @@ export function ProcessDialog({
             onValueChange={(value) => setActiveTab(value as ProcessTab)}
             className="flex flex-col h-full"
           >
-            <div className="flex items-center justify-between gap-4 px-6 pt-4 border-b border-gray-100">
+            <div className="px-6 pt-4 border-b border-gray-100">
               <TabsList>
                 <TabsTrigger value="general">
                   <IconListCheck
@@ -299,6 +298,18 @@ export function ProcessDialog({
                   />
                   Composição
                 </TabsTrigger>
+                {/* Conferir custo e venda numa medida, como no produto (Maicol,
+                    02/01/2027) */}
+                {ready && (
+                  <TabsTrigger value="simulation">
+                    <IconCalculator
+                      aria-hidden
+                      size={ICON_SIZE.sm}
+                      className="mr-1.5"
+                    />
+                    Simulação
+                  </TabsTrigger>
+                )}
                 <TabsTrigger value="steps">
                   <IconRoute
                     aria-hidden
@@ -308,18 +319,6 @@ export function ProcessDialog({
                   Etapas
                 </TabsTrigger>
               </TabsList>
-              {/* A Simulação fica separada da composição (28/10/2026) */}
-              {ready && activeTab === 'composition' && (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="neutralOutline"
-                  LeftIcon={IconCalculator}
-                  onClick={() => setSimulationOpen(true)}
-                >
-                  Simular
-                </Button>
-              )}
             </div>
 
             <ScrollArea className="flex-1 max-h-[calc(100vh-280px)]">
@@ -449,22 +448,28 @@ export function ProcessDialog({
                 )}
               </TabsContent>
 
-              <TabsContent value="composition" className="mt-0 p-6">
-                {ready ? (
-                  <ProcessEditor
-                    id={processId!}
-                    embedded
-                    section="resources"
-                    simulationOpen={simulationOpen}
-                    onSimulationOpenChange={setSimulationOpen}
-                  />
-                ) : (
+              {/* A composição e a simulação são o mesmo editor: a medida
+                  simulada vale nas duas abas */}
+              {ready &&
+                (activeTab === 'composition' || activeTab === 'simulation') && (
+                  <div role="tabpanel" className="p-6">
+                    <ProcessEditor
+                      id={processId!}
+                      embedded
+                      section={
+                        activeTab === 'simulation' ? 'simulation' : 'resources'
+                      }
+                    />
+                  </div>
+                )}
+              {!ready && (
+                <TabsContent value="composition" className="mt-0 p-6">
                   <AfterSave
                     title="Os recursos e o tempo vêm depois de salvar"
                     text="Preencha a aba Processo e salve. O processo reabre nesta aba para você montar as linhas: máquina, material, mão de obra e tempo."
                   />
-                )}
-              </TabsContent>
+                </TabsContent>
+              )}
 
               <TabsContent value="steps" className="mt-0 p-6">
                 {ready ? (
