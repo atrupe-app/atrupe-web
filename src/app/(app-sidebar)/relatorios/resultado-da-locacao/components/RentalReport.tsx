@@ -21,12 +21,13 @@ import {
   TableHeader,
 } from '@/components/ui/table'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Icon, ICON_SIZE } from '@/components/ui/icon'
+import { Icon } from '@/components/ui/icon'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipProvider } from '@/components/ui/tooltip'
 
 // Components
 import { ActionButton } from '@/components/common/ActionButton'
+import { ItemPhoto } from '@/components/common/ItemPhoto'
 import { Topbar } from '@/components/common/Topbar'
 import { FiltersBar } from '../../resultado-por-setor/components/FiltersBar'
 
@@ -46,7 +47,6 @@ import {
   IconChevronDown,
   IconChevronRight,
   IconCoin,
-  IconPhoto,
   IconReceiptDollar,
 } from '@tabler/icons-react'
 
@@ -56,26 +56,6 @@ const dayOf = (value: string | null) =>
 
 const resultColor = (value: number) =>
   value < 0 ? 'text-error-700' : 'text-success-700'
-
-// A foto do patrimônio, na miniatura 4:3 das outras listas; sem foto, o
-// quadro vazio do item do orçamento, para os nomes ficarem alinhados
-function PanelPhoto({ row }: { row: RentalResultRow }) {
-  return row.imageUrl ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={row.imageUrl}
-      alt={row.name}
-      className="aspect-[4/3] w-12 shrink-0 rounded-md border border-gray-200 object-cover"
-    />
-  ) : (
-    <span
-      aria-hidden
-      className="grid aspect-[4/3] w-12 shrink-0 place-items-center rounded-md border border-gray-200 bg-gray-50 text-gray-300"
-    >
-      <IconPhoto size={ICON_SIZE.sm} />
-    </span>
-  )
-}
 
 // Os dias alugados no período, com a barra; a cor de atenção é a do painel
 // que ficou abaixo da ocupação de referência do patrimônio
@@ -311,7 +291,10 @@ export function RentalReport({ searchParams }: SearchParamsType) {
                               </TableCell>
                               <TableCell className="font-medium">
                                 <div className="flex items-center gap-3">
-                                  <PanelPhoto row={row} />
+                                  <ItemPhoto
+                                    url={row.imageUrl}
+                                    name={row.name}
+                                  />
                                   {row.name}
                                 </div>
                               </TableCell>

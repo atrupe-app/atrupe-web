@@ -179,6 +179,8 @@ export const deleteContractModel = async (id: string) =>
 export type OngoingRental = {
   id: string
   name: string
+  // A imagem do item no orçamento ou, sem ela, a do produto
+  imageUrl: string | null
   period: string | null
   quantity: number
   client: string | null
