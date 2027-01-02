@@ -9815,6 +9815,1178 @@
     "es": "{plate} · {valor} salida(s) · {km} km previstos",
     "en": "{plate} · {valor} trip(s) · {km} km planned"
   },
+  "19e76a4bbb": {
+    "es": "Usted responde",
+    "en": "You answer"
+  },
+  "7f327f673d": {
+    "es": "Con un clic, por escrito, hablando o con una foto.",
+    "en": "By clicking, typing, talking or with a photo."
+  },
+  "aa00b461a4": {
+    "es": "Tocando, hablando o con una foto.",
+    "en": "By tapping, talking or with a photo."
+  },
+  "390346fa22": {
+    "es": "Haciendo clic y completando lo que falte.",
+    "en": "By clicking and filling in what's missing."
+  },
+  "2cd495212a": {
+    "es": "Yo lo armo",
+    "en": "I set it up"
+  },
+  "fb4e59b469": {
+    "es": "Sectores, productos, precios y la propuesta con su logo.",
+    "en": "Departments, products, prices and the proposal with your logo."
+  },
+  "f657c4f957": {
+    "es": "Sectores, productos, precios y propuesta.",
+    "en": "Departments, products, prices and proposal."
+  },
+  "07e49566ac": {
+    "es": "Usted revisa",
+    "en": "You check it"
+  },
+  "aa46be481e": {
+    "es": "Nada se guarda antes de que haga clic en Aplicar.",
+    "en": "Nothing is saved before you click Apply."
+  },
+  "d9a05dada2": {
+    "es": "Nada se guarda antes de que lo aplique.",
+    "en": "Nothing is saved before you apply it."
+  },
+  "ae2739e0a3": {
+    "es": "Hola, {firstName}.",
+    "en": "Hi, {firstName}."
+  },
+  "0a5d2863f5": {
+    "es": "Hola.",
+    "en": "Hi."
+  },
+  "0daf1e8a71": {
+    "es": "Vamos a preparar Atrupe para",
+    "en": "Let's get Atrupe ready for"
+  },
+  "faefaf4c1c": {
+    "es": "Son cinco preguntas, unos diez minutos. Al final, la primera cotización queda lista.",
+    "en": "It's five questions, about ten minutes. At the end, your first quote is ready."
+  },
+  "fd5f3cb0f8": {
+    "es": "Si los tiene a mano, separe la lista de precios, el CNPJ y el logo.",
+    "en": "If you have them handy, get your price list, CNPJ and logo."
+  },
+  "1bd2871012": {
+    "es": "Empecemos",
+    "en": "Let's start"
+  },
+  "1c49d803be": {
+    "es": "Continuar después",
+    "en": "Continue later"
+  },
+  "f83b21f708": {
+    "es": "Toma unos diez minutos",
+    "en": "Takes about ten minutes"
+  },
+  "892302769c": {
+    "es": "Son cinco preguntas. Al final, los productos están en el registro, los que más se venden ya tienen su precio y la primera cotización queda lista.",
+    "en": "It's five questions. At the end, your products are registered, your best sellers have your price, and your first quote is ready."
+  },
+  "2a08965a09": {
+    "es": "Prefiero ver los videos de Academy",
+    "en": "I'd rather watch the Academy videos"
+  },
+  "d58611aa69": {
+    "es": "Si los tiene a mano, separe la lista de precios, el CNPJ y el logo. Lo que falte queda para después.",
+    "en": "If you have them handy, get your price list, CNPJ and logo. Whatever is missing can wait."
+  },
+  "d574acedc4": {
+    "es": "Pendones, lonas y vinilos",
+    "en": "Banners, tarps and vinyl"
+  },
+  "4c9be4ec33": {
+    "es": "Tarjetas, volantes e impresos",
+    "en": "Cards, flyers and print jobs"
+  },
+  "b1d91ea54b": {
+    "es": "Placas, fachadas y letreros",
+    "en": "Signs, storefronts and lettering"
+  },
+  "af76d41a79": {
+    "es": "Tazas, camisetas y artículos promocionales",
+    "en": "Mugs, T-shirts and promotional items"
+  },
+  "520da9348c": {
+    "es": "Corte láser, router y 3D",
+    "en": "Laser cutting, router and 3D"
+  },
+  "4d1d185945": {
+    "es": "Etiquetas y empaques",
+    "en": "Labels and packaging"
+  },
+  "b3c6ae0683": {
+    "es": "Uniformes y confección",
+    "en": "Uniforms and garments"
+  },
+  "fa2f690097": {
+    "es": "Exhibidores, mostradores y stands",
+    "en": "Displays, counters and booths"
+  },
+  "36bd6cf5ec": {
+    "es": "Instalación en el cliente",
+    "en": "Installation at the customer's site"
+  },
+  "25448d58aa": {
+    "es": "Diseño del arte",
+    "en": "Artwork design"
+  },
+  "a5d853a7b6": {
+    "es": "Vallas y paneles en alquiler",
+    "en": "Billboards and panels for rent"
+  },
+  "266400347b": {
+    "es": "Otra cosa",
+    "en": "Something else"
+  },
+  "2cd931b81a": {
+    "es": "{valor} y {valor2} en el registro",
+    "en": "{valor} and {valor2} registered"
+  },
+  "0967b8a0be": {
+    "es": "{valor} en el registro",
+    "en": "{valor} registered"
+  },
+  "b8ce8b721a": {
+    "es": "Pregunta 1 de 5",
+    "en": "Question 1 of 5"
+  },
+  "8185bd3a9c": {
+    "es": "¿Qué hace su empresa?",
+    "en": "What does your company do?"
+  },
+  "c3c4878f75": {
+    "es": "Marque todo lo que vende. Yo activo los sectores correctos y traigo los productos.",
+    "en": "Check everything you sell. I turn on the right departments and bring in the products."
+  },
+  "43bc641822": {
+    "es": "No pude cargar las opciones ahora.",
+    "en": "I couldn't load the options right now."
+  },
+  "769f571cdb": {
+    "es": "Los sectores de esta cuenta no tienen la lista preparada de Atrupe. Active los suyos en Sectores y registre los productos allí.",
+    "en": "This account's departments don't have Atrupe's ready-made list. Turn yours on in Departments and add the products there."
+  },
+  "e67a36fc2a": {
+    "es": "Abrir Sectores",
+    "en": "Open Departments"
+  },
+  "945bed04c7": {
+    "es": "Omitir por ahora",
+    "en": "Skip for now"
+  },
+  "948c1a984f": {
+    "es": "Volver a las opciones",
+    "en": "Back to the options"
+  },
+  "27f1c20288": {
+    "es": "Cuente qué hace su empresa",
+    "en": "Tell me what your company does"
+  },
+  "063be8d6c9": {
+    "es": "Escríbalo como se lo dice al cliente.",
+    "en": "Write it the way you'd say it to a customer."
+  },
+  "1ebc037ee8": {
+    "es": "Hago pendones, vinilos y tarjetas de presentación",
+    "en": "I make banners, stickers and business cards"
+  },
+  "eb2550e2be": {
+    "es": "Lo cuenta en la próxima pantalla",
+    "en": "You'll tell me on the next screen"
+  },
+  "412f5ce9b6": {
+    "es": "Cuente qué es en el campo de abajo",
+    "en": "Say what it is in the field below"
+  },
+  "0456577d04": {
+    "es": "Eso ya está en el registro",
+    "en": "That's already registered"
+  },
+  "4efd510f15": {
+    "es": "Marque al menos una opción",
+    "en": "Check at least one option"
+  },
+  "4ee387b184": {
+    "es": "No encontré nada nuevo en la lista de Atrupe.",
+    "en": "I didn't find anything new in Atrupe's list."
+  },
+  "03d33838c2": {
+    "es": "Marque lo que más se parezca. Lo que no esté en las opciones se registra después en Sectores.",
+    "en": "Check what's closest. Anything not in the options can be added later in Departments."
+  },
+  "1330ad61b9": {
+    "es": "O cuéntelo con sus palabras: hago pendones, vinilos y tarjetas de presentación",
+    "en": "Or say it in your own words: I make banners, stickers and business cards"
+  },
+  "ca6db77043": {
+    "es": "Marque todo lo que vende.",
+    "en": "Check everything you sell."
+  },
+  "03ea3e8a13": {
+    "es": "Lo que ya está marcado entró en el registro. Para quitar un producto, use la pantalla de Productos.",
+    "en": "What's already checked has been registered. To remove a product, use the Products screen."
+  },
+  "d4dacf632c": {
+    "es": "En la próxima pantalla ve la lista y quita lo que no vende.",
+    "en": "On the next screen you see the list and remove what you don't sell."
+  },
+  "52d512c518": {
+    "es": "Ya está en el registro",
+    "en": "Already registered"
+  },
+  "3c944a1c79": {
+    "es": "Traer {valor}",
+    "en": "Bring in {valor}"
+  },
+  "68b93a545c": {
+    "es": "Activar {valor} y traer {valor2}",
+    "en": "Turn on {valor} and bring in {valor2}"
+  },
+  "96a37b8135": {
+    "es": "Activar {valor}",
+    "en": "Turn on {valor}"
+  },
+  "d3fe58987b": {
+    "es": "Cambiar la respuesta",
+    "en": "Change the answer"
+  },
+  "8eaa138e2d": {
+    "es": "Sus productos ya están en el registro",
+    "en": "Its products are already registered"
+  },
+  "1da33db5ed": {
+    "es": "Ver la lista",
+    "en": "See the list"
+  },
+  "7e3ec43ca6": {
+    "es": "Entran con R$ 100,00, solo para no quedar sin precio. Los que más se venden los ajustamos ahora.",
+    "en": "They come in at R$ 100.00, just so they have a price. We'll set the best sellers now."
+  },
+  "0053415d73": {
+    "es": "Lo que no esté en esta lista se registra después en Productos.",
+    "en": "Anything not on this list can be added later in Products."
+  },
+  "5bb7352154": {
+    "es": "Pregunte lo que quiera: cómo imprimo, cómo invito al equipo",
+    "en": "Ask anything: how do I print, how do I invite the team"
+  },
+  "4067074d21": {
+    "es": "{valor} de {valor2} respondidas",
+    "en": "{valor} of {valor2} answered"
+  },
+  "20741cebcc": {
+    "es": "Listo, {firstName}.",
+    "en": "Done, {firstName}."
+  },
+  "3eef4ac113": {
+    "es": "{company} ya tiene {gains}.",
+    "en": "{company} now has {gains}."
+  },
+  "7b84f719f0": {
+    "es": "Las preguntas quedan aquí para cuando quiera responderlas.",
+    "en": "The questions stay here for whenever you want to answer them."
+  },
+  "4f63ea2996": {
+    "es": "Quedó para después: {valor}. Puede retomarlo cuando quiera, desde el panel.",
+    "en": "Left for later: {valor}. You can pick it up anytime from the dashboard."
+  },
+  "65bab8547f": {
+    "es": "Las próximas cotizaciones ya salen en la serie",
+    "en": "Your next quotes already go out in the series"
+  },
+  "7df8c86ad5": {
+    "es": "Está en la serie",
+    "en": "It's in the series"
+  },
+  "ed49ac2e0c": {
+    "es": ", separada para que pruebe sin miedo.",
+    "en": ", kept separate so you can test freely."
+  },
+  "a0c30b3fca": {
+    "es": "Las cotizaciones salen en la serie",
+    "en": "Quotes go out in the series"
+  },
+  "b96014bc07": {
+    "es": "¿Qué quiere hacer ahora?",
+    "en": "What do you want to do now?"
+  },
+  "831a0fbaef": {
+    "es": "Empezar de verdad",
+    "en": "Go live"
+  },
+  "da710dad00": {
+    "es": "Las próximas cotizaciones ya son de verdad, y usted decide si borra la práctica.",
+    "en": "Your next quotes are for real, and you choose whether to delete the practice ones."
+  },
+  "da005b8cd7": {
+    "es": "Practicar un poco más",
+    "en": "Practice a little more"
+  },
+  "6eaea3c0c5": {
+    "es": "Haga todas las cotizaciones que quiera. El último paso queda esperando en el panel.",
+    "en": "Make as many quotes as you like. The last step waits on the dashboard."
+  },
+  "8b11b1e7dd": {
+    "es": "El CNPJ tiene 14 números. Revise lo que escribió.",
+    "en": "A CNPJ has 14 digits. Check what you typed."
+  },
+  "737c9ae881": {
+    "es": "Falta la razón social.",
+    "en": "The legal name is missing."
+  },
+  "24f148fba3": {
+    "es": "Correo no válido. Revise la dirección.",
+    "en": "Invalid email. Check the address."
+  },
+  "704d080c0a": {
+    "es": "Los datos de la empresa ya salen en la propuesta",
+    "en": "Your company details now show on the proposal"
+  },
+  "50c334d06c": {
+    "es": "¿Cuál es el CNPJ de la empresa?",
+    "en": "What is the company's CNPJ?"
+  },
+  "5906904e68": {
+    "es": "Yo busco el nombre y la dirección.",
+    "en": "I'll look up the name and address."
+  },
+  "255dc7b142": {
+    "es": "Pregunta 3 de 5",
+    "en": "Question 3 of 5"
+  },
+  "6809518e43": {
+    "es": "No pude cargar los datos de la empresa ahora.",
+    "en": "I couldn't load the company details right now."
+  },
+  "bda6fe7e76": {
+    "es": "Todavía no tengo CNPJ",
+    "en": "I don't have a CNPJ yet"
+  },
+  "9cebc2a38d": {
+    "es": "Es la consulta pública del CNPJ. El número no pasa por la IA.",
+    "en": "This is the public CNPJ lookup. The number doesn't go through the AI."
+  },
+  "ba9d3e5d07": {
+    "es": "Buscando los datos de la empresa",
+    "en": "Looking up the company details"
+  },
+  "2528a16880": {
+    "es": "Los datos que salen en su propuesta",
+    "en": "The details shown on your proposal"
+  },
+  "a0f86626c4": {
+    "es": "No encontré los datos en la consulta pública. Complete lo que tenga a mano, o revise el número y busque de nuevo.",
+    "en": "I couldn't get the details from the public lookup. Fill in what you have handy, or check the number and search again."
+  },
+  "0cd27ebeee": {
+    "es": "No informado",
+    "en": "Not provided"
+  },
+  "822f87aef2": {
+    "es": "de su registro",
+    "en": "from your record"
+  },
+  "b6f0d88f35": {
+    "es": "Listo. Las próximas cotizaciones ya son de verdad.",
+    "en": "Done. Your next quotes are for real."
+  },
+  "90cf8b00cf": {
+    "es": "Último paso",
+    "en": "Last step"
+  },
+  "ab66663615": {
+    "es": "La cuenta ya está en uso real.",
+    "en": "The account is already live."
+  },
+  "cfedc79bfc": {
+    "es": "Las próximas cotizaciones salen en la serie",
+    "en": "Your next quotes go out in the series"
+  },
+  "4e8d4ed4e0": {
+    "es": "No pude revisar la práctica ahora.",
+    "en": "I couldn't check the practice data right now."
+  },
+  "e071e340ba": {
+    "es": "La cuenta solo tiene la serie de práctica.",
+    "en": "The account only has the practice series."
+  },
+  "8e143762d2": {
+    "es": "Cree una serie de venta y vuelva aquí para empezar de verdad.",
+    "en": "Create a sales series and come back here to go live."
+  },
+  "3c255570ed": {
+    "es": "Abrir Series de venta",
+    "en": "Open Sales series"
+  },
+  "b78af4a771": {
+    "es": "Las próximas cotizaciones van a salir en la serie",
+    "en": "Your next quotes will go out in the series"
+  },
+  "22bd3ddfb0": {
+    "es": "Falta decidir qué hacer con lo que está en la práctica.",
+    "en": "You just need to decide what to do with the practice data."
+  },
+  "7e91c4c1ec": {
+    "es": "Salir de la práctica",
+    "en": "Leave practice mode"
+  },
+  "05306e7d8f": {
+    "es": "Seguir practicando",
+    "en": "Keep practicing"
+  },
+  "80837b5ed9": {
+    "es": "Qué hacer con la práctica",
+    "en": "What to do with the practice data"
+  },
+  "2a95dd2b94": {
+    "es": "Borrar lo que es práctica",
+    "en": "Delete the practice data"
+  },
+  "7daed662b6": {
+    "es": "No se puede deshacer.",
+    "en": "This can't be undone."
+  },
+  "6a4ff149b2": {
+    "es": "Guardar la práctica",
+    "en": "Keep the practice data"
+  },
+  "bbbf4a8225": {
+    "es": "La cotización sigue en la lista, marcada con la serie {valor}.",
+    "en": "The quote stays on the list, marked with the {valor} series."
+  },
+  "d43bbdfc88": {
+    "es": "Las cotizaciones siguen en la lista, marcadas con la serie {valor}.",
+    "en": "The quotes stay on the list, marked with the {valor} series."
+  },
+  "148b95a8f6": {
+    "es": "Productos, precios, clientes, equipo y datos de la empresa quedan como están.",
+    "en": "Products, prices, customers, team and company details stay as they are."
+  },
+  "46f9e03054": {
+    "es": "No hay orden de trabajo ni movimiento en finanzas.",
+    "en": "There are no work orders or finance entries."
+  },
+  "63038ccb22": {
+    "es": "También se van {valor}.",
+    "en": "Along with it go {valor}."
+  },
+  "1670de8c08": {
+    "es": "El logo debe ser una imagen PNG, JPG o WebP.",
+    "en": "The logo must be a PNG, JPG or WebP image."
+  },
+  "3c6c68b52d": {
+    "es": "La imagen supera los 10 MB. Envíe una más pequeña.",
+    "en": "The image is over 10 MB. Send a smaller one."
+  },
+  "598e36339f": {
+    "es": "Su logo ya sale en la propuesta",
+    "en": "Your logo now shows on the proposal"
+  },
+  "19c5edc524": {
+    "es": "No fue posible leer esta imagen. Guárdela en PNG o JPG y envíela de nuevo.",
+    "en": "Couldn't read this image. Save it as PNG or JPG and send it again."
+  },
+  "972b64c03d": {
+    "es": "Pregunta 4 de 5",
+    "en": "Question 4 of 5"
+  },
+  "3768098e93": {
+    "es": "Ahora su marca.",
+    "en": "Now your brand."
+  },
+  "0615e84bae": {
+    "es": "Envíe el logo y vea cómo le llega la propuesta al cliente.",
+    "en": "Send your logo and see how the proposal reaches the customer."
+  },
+  "7c59e96ccf": {
+    "es": "Elegir el logo",
+    "en": "Choose the logo"
+  },
+  "2968a680eb": {
+    "es": "Su propuesta con el logo",
+    "en": "Your proposal with the logo"
+  },
+  "824bfe273f": {
+    "es": "Usar este logo",
+    "en": "Use this logo"
+  },
+  "05e1155c5b": {
+    "es": "Continuar con este logo",
+    "en": "Continue with this logo"
+  },
+  "602735edfa": {
+    "es": "Cambiar la imagen",
+    "en": "Change the image"
+  },
+  "d1cea45321": {
+    "es": "También aparece en",
+    "en": "It also shows on"
+  },
+  "c918600ea2": {
+    "es": "Recibos e informes",
+    "en": "Receipts and reports"
+  },
+  "d65dfe302c": {
+    "es": "Parte superior del menú, en lugar de la marca de Atrupe",
+    "en": "The top of the menu, in place of the Atrupe brand"
+  },
+  "9efbec86cf": {
+    "es": "Elegir la imagen",
+    "en": "Choose the image"
+  },
+  "6be23cc0e2": {
+    "es": "PNG, JPG o WebP, hasta 10 MB. El PNG conserva el fondo transparente.",
+    "en": "PNG, JPG or WebP, up to 10 MB. PNG keeps the transparent background."
+  },
+  "dc706dce8e": {
+    "es": "Nada cambia hasta que confirme.",
+    "en": "Nothing changes until you confirm."
+  },
+  "8e1a4d574f": {
+    "es": "Nada se guarda hasta que lo aplique.",
+    "en": "Nothing is saved until you apply it."
+  },
+  "dc7fb5a59e": {
+    "es": "Su respuesta",
+    "en": "Your answer"
+  },
+  "782ac2704b": {
+    "es": "Aplique hasta 500 precios por vez.",
+    "en": "Apply up to 500 prices at a time."
+  },
+  "482cf8afa2": {
+    "es": "Pregunta 2 de 5",
+    "en": "Question 2 of 5"
+  },
+  "0bb6529f41": {
+    "es": "{valor} para aplicar",
+    "en": "{valor} to apply"
+  },
+  "a4da1341ae": {
+    "es": "Complete solo lo que vende. El resto queda como está.",
+    "en": "Fill in only what you sell. The rest stays as it is."
+  },
+  "f3b51f07ed": {
+    "es": "Estos siguen con el precio de fábrica.",
+    "en": "These still have the default price."
+  },
+  "9774bb5529": {
+    "es": "Todos los precios ya son los suyos.",
+    "en": "All the prices are already yours."
+  },
+  "e27e41ab55": {
+    "es": "Ajuste los que vende. Los que no vende pueden quedar como están.",
+    "en": "Set the ones you sell. The ones you don't can stay as they are."
+  },
+  "5a85a01e63": {
+    "es": "¿Cuáles son los que más se venden, y a cuánto?",
+    "en": "What are your best sellers, and how much are they?"
+  },
+  "a54d434f1d": {
+    "es": "Escriba el precio de los que más se venden. Con unos cinco basta para empezar.",
+    "en": "Type the price of your best sellers. About five is enough to start."
+  },
+  "b6203a5034": {
+    "es": "Buscar producto",
+    "en": "Search product"
+  },
+  "5539618c44": {
+    "es": "Enviar planilla",
+    "en": "Send spreadsheet"
+  },
+  "d7591c957c": {
+    "es": "Mostrar también los que ya tienen su precio",
+    "en": "Also show the ones that already have your price"
+  },
+  "23806c1af3": {
+    "es": "Precio de {name}",
+    "en": "Price of {name}"
+  },
+  "8ad896cdaf": {
+    "es": "Ningún producto espera precio.",
+    "en": "No product is waiting for a price."
+  },
+  "9730d89572": {
+    "es": "La planilla supera los 5 MB. Deje solo el nombre y el precio.",
+    "en": "The spreadsheet is over 5 MB. Keep only the name and the price."
+  },
+  "3bf2549c0a": {
+    "es": "No encontré precios en la planilla. Necesita una columna con el nombre del producto y otra con el precio.",
+    "en": "I didn't find prices in the spreadsheet. It needs one column with the product name and another with the price."
+  },
+  "90e1bf2ca3": {
+    "es": "{valor} con su precio",
+    "en": "{valor} with your price"
+  },
+  "876b8005a9": {
+    "es": "Para corregir o agregar, escriba aquí",
+    "en": "To correct or add something, write here"
+  },
+  "d69bb1fdac": {
+    "es": "O escriba los precios aquí",
+    "en": "Or type the prices here"
+  },
+  "bc8ff10f15": {
+    "es": "Responder por audio",
+    "en": "Answer by audio"
+  },
+  "9048f8b126": {
+    "es": "No pude cargar los productos ahora.",
+    "en": "I couldn't load the products right now."
+  },
+  "4dca53e48b": {
+    "es": "Antes de los precios, necesito los productos.",
+    "en": "Before the prices, I need the products."
+  },
+  "4ce046bc68": {
+    "es": "Marque lo que hace su empresa y entran en el registro.",
+    "en": "Check what your company does and they get registered."
+  },
+  "336fc6dd1c": {
+    "es": "Sus productos tienen más de un precio.",
+    "en": "Your products have more than one price."
+  },
+  "49ab7dadb7": {
+    "es": "Varían por tamaño, acabado o cantidad, y se ajustan en la pantalla de Productos.",
+    "en": "They vary by size, finishing or quantity, and you set them on the Products screen."
+  },
+  "68df0656d9": {
+    "es": "Elegir qué hace la empresa",
+    "en": "Choose what the company does"
+  },
+  "6d2bd6a3b5": {
+    "es": "Abrir Productos",
+    "en": "Open Products"
+  },
+  "3a696803c0": {
+    "es": "No encontré esos productos en el registro.",
+    "en": "I couldn't find those products in your records."
+  },
+  "99a507d3d6": {
+    "es": "Diga el nombre como aparece en Productos, o regístrelo después.",
+    "en": "Say the name as it appears in Products, or add it later."
+  },
+  "41219190af": {
+    "es": "Decir los precios",
+    "en": "Say the prices"
+  },
+  "6c9de78595": {
+    "es": "Hable como le habla al cliente. Con unos cinco basta para empezar.",
+    "en": "Talk the way you talk to customers. About five is enough to start."
+  },
+  "4866ea6d9e": {
+    "es": "Por ejemplo: “El pendón sale a 70 el metro, el vinilo recortado a 90, y el millar de la tarjeta 4 por 4 es 120.”",
+    "en": "For example: “Banners are 70 per meter, die-cut stickers are 90, and a thousand 4-by-4 cards is 120.”"
+  },
+  "642cde33a6": {
+    "es": "Escribir",
+    "en": "Type"
+  },
+  "7da3daae52": {
+    "es": "Como salga",
+    "en": "However it comes out"
+  },
+  "0f5e4f0872": {
+    "es": "Foto",
+    "en": "Photo"
+  },
+  "682993cd6b": {
+    "es": "Aunque sea en papel",
+    "en": "Even on paper"
+  },
+  "866d77ba24": {
+    "es": "Planilla",
+    "en": "Spreadsheet"
+  },
+  "d1a317fe84": {
+    "es": "Con nombre y precio",
+    "en": "With name and price"
+  },
+  "6333e950ba": {
+    "es": "Hablar",
+    "en": "Talk"
+  },
+  "7bd8ff6c0d": {
+    "es": "Grabando ahora",
+    "en": "Recording now"
+  },
+  "a5c4150862": {
+    "es": "Como le habla al cliente",
+    "en": "The way you talk to customers"
+  },
+  "2b3c516324": {
+    "es": "Foto de la lista",
+    "en": "Photo of the list"
+  },
+  "a96b9a2f03": {
+    "es": "Por ejemplo: el pendón sale a 70 el metro, el vinilo recortado a 90, y el millar de la tarjeta 4 por 4 es 120.",
+    "en": "For example: banners are 70 per meter, die-cut stickers are 90, and a thousand 4-by-4 cards is 120."
+  },
+  "d8b9626d27": {
+    "es": "Leyendo los precios",
+    "en": "Reading the prices"
+  },
+  "b6f95db306": {
+    "es": "Falta el precio de {name}.",
+    "en": "The price of {name} is missing."
+  },
+  "e21ea613b4": {
+    "es": "Entendí {valor}",
+    "en": "I got {valor}"
+  },
+  "c0c905d164": {
+    "es": "Grabar de nuevo",
+    "en": "Record again"
+  },
+  "9d6aaf6a11": {
+    "es": "Responder de nuevo",
+    "en": "Answer again"
+  },
+  "1172d74a86": {
+    "es": "Usé el mismo precio de {sameAs}. ¿Está bien?",
+    "en": "I used the same price as {sameAs}. Is that right?"
+  },
+  "4e56abeffb": {
+    "es": "Hay otros parecidos. ¿Es este?",
+    "en": "There are similar ones. Is this the one?"
+  },
+  "0f888d6c4b": {
+    "es": "En el registro se vende por {unit}. ¿El precio es ese?",
+    "en": "In your records it's sold by {unit}. Is that the price?"
+  },
+  "71f9070785": {
+    "es": "Quitar {name} de la lista",
+    "en": "Remove {name} from the list"
+  },
+  "0f71390de9": {
+    "es": "La lista quedó vacía. Responda de nuevo o escriba más precios.",
+    "en": "The list is empty. Answer again or type more prices."
+  },
+  "b52bd23f8f": {
+    "es": "No encontré en el registro: {valor}. Se puede registrar después, en Productos.",
+    "en": "Not found in your records: {valor}. You can add them later, in Products."
+  },
+  "dbe3cfda7f": {
+    "es": "El otro producto sigue con R$ 100,00 y queda en una lista para que lo revise después.",
+    "en": "The other product stays at R$ 100.00 and goes on a list for you to check later."
+  },
+  "bd65041ec9": {
+    "es": "Los otros {others} siguen con R$ 100,00 y quedan en una lista para que los revise después.",
+    "en": "The other {others} stay at R$ 100.00 and go on a list for you to check later."
+  },
+  "47dd6721f4": {
+    "es": "Parte superior de la propuesta impresa, con el logo de {name}",
+    "en": "Top of the printed proposal, with the {name} logo"
+  },
+  "474ed02e9d": {
+    "es": "Cliente de ejemplo",
+    "en": "Sample customer"
+  },
+  "a5d350e017": {
+    "es": "Cotización 1-T1",
+    "en": "Quote 1-T1"
+  },
+  "f9d65be12a": {
+    "es": "Validez: {valor}",
+    "en": "Valid until: {valor}"
+  },
+  "731ad8202a": {
+    "es": "Cotización {reference}",
+    "en": "Quote {reference}"
+  },
+  "233aa87e87": {
+    "es": "Imprimir la propuesta",
+    "en": "Print the proposal"
+  },
+  "2ee767eaa4": {
+    "es": "Pegue o escriba el pedido del cliente",
+    "en": "Paste or type the customer's request"
+  },
+  "4e543b13b4": {
+    "es": "Pregunta 5 de 5",
+    "en": "Question 5 of 5"
+  },
+  "3e397bfe8a": {
+    "es": "La primera cotización ya está lista.",
+    "en": "Your first quote is ready."
+  },
+  "59f32f0b96": {
+    "es": "Si quiere armar otra, pegue el pedido de un cliente.",
+    "en": "To build another one, paste a customer's request."
+  },
+  "8555316490": {
+    "es": "¿Hacemos la primera cotización?",
+    "en": "Shall we make your first quote?"
+  },
+  "5378a969c2": {
+    "es": "Pegue un pedido que un cliente ya le haya enviado. También sirve un audio o una foto.",
+    "en": "Paste a request a customer has already sent you. Audio or a photo works too."
+  },
+  "fc394a2d34": {
+    "es": "Haga clic en Nueva cotización, elija \"Cliente Exemplo\" y agregue un producto. Cuando vuelva, este paso ya aparece listo.",
+    "en": "Click New quote, choose \"Cliente Exemplo\" and add a product. When you come back, this step shows as done."
+  },
+  "513f056e58": {
+    "es": "Armando el borrador",
+    "en": "Building the draft"
+  },
+  "66455efdc3": {
+    "es": "Abrir Cotizaciones",
+    "en": "Open Quotes"
+  },
+  "afb1c42b71": {
+    "es": "Grabando",
+    "en": "Recording"
+  },
+  "1b15e182b1": {
+    "es": "Abriendo el micrófono",
+    "en": "Opening the microphone"
+  },
+  "2520bc8774": {
+    "es": "Grabación",
+    "en": "Recording"
+  },
+  "b16460f950": {
+    "es": "Al detener, la respuesta sigue sola",
+    "en": "When you stop, the answer goes through on its own"
+  },
+  "ba3da7b56d": {
+    "es": "Conversación con el asistente",
+    "en": "Conversation with the assistant"
+  },
+  "0b2fa5bb9d": {
+    "es": "Asistente de Atrupe",
+    "en": "Atrupe assistant"
+  },
+  "8e66ccbb91": {
+    "es": "Pasos de la configuración",
+    "en": "Setup steps"
+  },
+  "26d163d0c8": {
+    "es": "Su cuenta",
+    "en": "Your account"
+  },
+  "e0bde8b010": {
+    "es": "{done} de {total} listos",
+    "en": "{done} of {total} done"
+  },
+  "809cae572d": {
+    "es": "Ahora",
+    "en": "Now"
+  },
+  "6a7c670c9b": {
+    "es": "Puede parar cuando quiera. Lo que ya aplicó queda guardado.",
+    "en": "You can stop anytime. What you've applied stays saved."
+  },
+  "6d5b99a6f5": {
+    "es": "Se vende por, {product}",
+    "en": "Sold by, {product}"
+  },
+  "0927245690": {
+    "es": "No pude cargar la configuración de la cuenta ahora.",
+    "en": "I couldn't load the account setup right now."
+  },
+  "056d143625": {
+    "es": "No tiene permiso para configurar la cuenta de la empresa.",
+    "en": "You don't have permission to set up the company account."
+  },
+  "9903c613d6": {
+    "es": "Configuración de la cuenta",
+    "en": "Account setup"
+  },
+  "70dc7d77da": {
+    "es": "Hacerlo con el asistente",
+    "en": "Do it with the assistant"
+  },
+  "b115c91402": {
+    "es": "Hacerlo ahora",
+    "en": "Do it now"
+  },
+  "6bf740d3af": {
+    "es": "Siga donde se quedó",
+    "en": "Pick up where you left off"
+  },
+  "d7f222f556": {
+    "es": "Vamos a preparar su cuenta",
+    "en": "Let's get your account ready"
+  },
+  "f67aa9d392": {
+    "es": "{done} de {total}",
+    "en": "{done} of {total}"
+  },
+  "3c2bebbdb2": {
+    "es": "Próximo paso: {label}",
+    "en": "Next step: {label}"
+  },
+  "a007737e0e": {
+    "es": "Ocultar los pasos",
+    "en": "Hide the steps"
+  },
+  "09733af4fb": {
+    "es": "Ver los seis pasos",
+    "en": "See the six steps"
+  },
+  "313ae0797c": {
+    "es": "Hacerlo en la pantalla",
+    "en": "Do it on the screen"
+  },
+  "8e64ce16c4": {
+    "es": "Próximo paso",
+    "en": "Next step"
+  },
+  "a8d95928e5": {
+    "es": "Invitar al equipo",
+    "en": "Invite the team"
+  },
+  "3e1d5865f0": {
+    "es": "Cada persona con su acceso",
+    "en": "Each person with their own access"
+  },
+  "c3e8fea994": {
+    "es": "Traer los clientes",
+    "en": "Bring in your customers"
+  },
+  "db50677956": {
+    "es": "Desde una planilla que ya tiene",
+    "en": "From a spreadsheet you already have"
+  },
+  "e99f6334e2": {
+    "es": "Certificado y datos fiscales",
+    "en": "Certificate and tax details"
+  },
+  "8f7c1c979f": {
+    "es": "Todo listo. A partir de ahora es de verdad",
+    "en": "All set. From now on it's for real"
+  },
+  "28b19edc42": {
+    "es": "Las nuevas cotizaciones salen en la serie {series}.",
+    "en": "New quotes go out in the {series} series."
+  },
+  "35575d1121": {
+    "es": "La cotización de práctica se borró, y las nuevas salen en la serie {series}.",
+    "en": "The practice quote was deleted, and new ones go out in the {series} series."
+  },
+  "da11c74a8f": {
+    "es": "Cuando quiera, también ayudo con",
+    "en": "Whenever you like, I can also help with"
+  },
+  "4ef5fa5a39": {
+    "es": "{done} de {total} pasos listos",
+    "en": "{done} of {total} steps done"
+  },
+  "0ff9a5dc38": {
+    "es": "Ver los pasos",
+    "en": "See the steps"
+  },
+  "db1e310a80": {
+    "es": "Sigamos donde nos quedamos",
+    "en": "Let's pick up where we left off"
+  },
+  "8a8b4cff01": {
+    "es": "{done} de {total} listos. Lo reviso en los datos de la cuenta: lo que haga en las pantallas también cuenta.",
+    "en": "{done} of {total} done. I check the account data: what you do on the screens counts too."
+  },
+  "df95d634e2": {
+    "es": "Para cambiar algo, solo abra el paso.",
+    "en": "To change something, just open the step."
+  },
+  "9e320a61b6": {
+    "es": "Revisar lo que falta",
+    "en": "Check what's missing"
+  },
+  "18117c1c52": {
+    "es": "Revisar los otros {pending}",
+    "en": "Check the other {pending}"
+  },
+  "9d559b267d": {
+    "es": "{products} productos en el registro",
+    "en": "{products} products registered"
+  },
+  "4685d25857": {
+    "es": "1 sector y 1 producto",
+    "en": "1 department and 1 product"
+  },
+  "0843059aed": {
+    "es": "1 sector y {products} productos",
+    "en": "1 department and {products} products"
+  },
+  "7d30ec115b": {
+    "es": "{sectors} sectores y {products} productos",
+    "en": "{sectors} departments and {products} products"
+  },
+  "d0b77132f7": {
+    "es": "1 producto con su precio",
+    "en": "1 product with your price"
+  },
+  "f10ed33955": {
+    "es": "{priced} productos con su precio",
+    "en": "{priced} products with your price"
+  },
+  "496c85f8ab": {
+    "es": "Por ahora, sin CNPJ",
+    "en": "No CNPJ for now"
+  },
+  "98d1cfca86": {
+    "es": "Ya sale en cada propuesta",
+    "en": "Already on every proposal"
+  },
+  "5eb75431cd": {
+    "es": "Hecho en la práctica",
+    "en": "Done in practice"
+  },
+  "a37689bad9": {
+    "es": "{value}, en la serie de práctica",
+    "en": "{value}, in the practice series"
+  },
+  "c123d773eb": {
+    "es": "Las cotizaciones ya son de verdad",
+    "en": "Quotes are now for real"
+  },
+  "d4187bea24": {
+    "es": "qué hace su empresa",
+    "en": "what your company does"
+  },
+  "07a10daf98": {
+    "es": "Marque lo que vende y los productos entran en el registro.",
+    "en": "Check what you sell and the products get registered."
+  },
+  "8a56ed41ac": {
+    "es": "Es el primer paso. Toma un minuto.",
+    "en": "It's the first step. Takes a minute."
+  },
+  "8fdda59ab6": {
+    "es": "Precios de los más vendidos",
+    "en": "Best-seller prices"
+  },
+  "1c4168359f": {
+    "es": "los precios de los más vendidos",
+    "en": "your best-seller prices"
+  },
+  "28908ae7f1": {
+    "es": "Hable, escriba o envíe la lista. Con unos cinco basta.",
+    "en": "Talk, type or send the list. About five is enough."
+  },
+  "6d6757195c": {
+    "es": "Faltan los precios de los más vendidos",
+    "en": "Your best-seller prices are missing"
+  },
+  "e1eaa88ef7": {
+    "es": "Es el próximo paso. Toma unos dos minutos.",
+    "en": "It's the next step. Takes about two minutes."
+  },
+  "81b19a198f": {
+    "es": "Hable, escriba o envíe la lista de precios.",
+    "en": "Talk, type or send the price list."
+  },
+  "8bb170c423": {
+    "es": "Escriba los precios de los que más se venden. Con unos cinco basta.",
+    "en": "Type the prices of your best sellers. About five is enough."
+  },
+  "bf2cbae570": {
+    "es": "Escriba los precios de los que más se venden.",
+    "en": "Type the prices of your best sellers."
+  },
+  "3448b585b7": {
+    "es": "Datos de la empresa",
+    "en": "Company details"
+  },
+  "fe4c602d0a": {
+    "es": "los datos de la empresa",
+    "en": "your company details"
+  },
+  "0fe5303dba": {
+    "es": "Con el CNPJ, el nombre y la dirección ya vienen listos.",
+    "en": "With the CNPJ, the name and address come filled in."
+  },
+  "77580ff155": {
+    "es": "Faltan los datos de la empresa",
+    "en": "Your company details are missing"
+  },
+  "e0be2387f2": {
+    "es": "Es el próximo paso. Toma un minuto.",
+    "en": "It's the next step. Takes a minute."
+  },
+  "9e73f73658": {
+    "es": "Logo en la propuesta",
+    "en": "Logo on the proposal"
+  },
+  "9c82b1743b": {
+    "es": "su logo en la propuesta",
+    "en": "your logo on the proposal"
+  },
+  "855d23e6ae": {
+    "es": "Envíe la imagen y vea al instante cómo queda la propuesta.",
+    "en": "Send the image and see right away how the proposal looks."
+  },
+  "35de129666": {
+    "es": "Tome una foto o elija la imagen.",
+    "en": "Take a photo or choose the image."
+  },
+  "dd2d4c8ea3": {
+    "es": "Falta su logo en la propuesta",
+    "en": "Your logo is missing from the proposal"
+  },
+  "95b483ed1b": {
+    "es": "Envíe la imagen y vea la propuesta al instante.",
+    "en": "Send the image and see the proposal right away."
+  },
+  "a3d3241e7d": {
+    "es": "Primera cotización",
+    "en": "First quote"
+  },
+  "d82f05bc29": {
+    "es": "la primera cotización",
+    "en": "your first quote"
+  },
+  "f87ce7775d": {
+    "es": "Pegue un pedido que un cliente ya le haya enviado, grabe o envíe una foto.",
+    "en": "Paste a request a customer already sent, record it or send a photo."
+  },
+  "c8b02e121c": {
+    "es": "Falta la primera cotización",
+    "en": "Your first quote is missing"
+  },
+  "731bb8a89d": {
+    "es": "Pegue un pedido, grabe o envíe una foto.",
+    "en": "Paste a request, record it or send a photo."
+  },
+  "dae066a94e": {
+    "es": "Arme una con sus productos y vea cómo queda la propuesta.",
+    "en": "Build one with your products and see how the proposal looks."
+  },
+  "7fd49b9feb": {
+    "es": "empezar de verdad",
+    "en": "going live"
+  },
+  "1b684653d8": {
+    "es": "Las próximas cotizaciones dejan de ser práctica.",
+    "en": "Your next quotes are no longer practice."
+  },
+  "9f51a871e4": {
+    "es": "Falta empezar de verdad",
+    "en": "You still have to go live"
+  },
+  "9509db7fcd": {
+    "es": "Es el último paso. Toma un minuto.",
+    "en": "It's the last step. Takes a minute."
+  },
+  "c2ecb38ea9": {
+    "es": "Los seis pasos para dejar lista su cuenta.",
+    "en": "The six steps to get your account ready."
+  },
+  "6c08633e04": {
+    "es": "Enviar una foto",
+    "en": "Send a photo"
+  },
   "9a8523fe7f": {
     "es": "Exportar",
     "en": "Export"

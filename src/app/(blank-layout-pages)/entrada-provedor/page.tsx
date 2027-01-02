@@ -3,14 +3,15 @@
 import { useEffect, useRef } from 'react'
 
 import Loading from '@/app/loading'
+import { WELCOME_PAGE } from '@/config/routes'
 import { safeRedirectPath } from '@/lib/safeRedirect'
 
 /**
  * A chegada de quem entrou pelo Google ou pela Microsoft (17/12/2026). A
  * sessão já existe; aqui se decide o destino, como o formulário de login faz
  * depois da senha: o endereço que a pessoa pediu, ou o Academy para quem o
- * deixou ligado. A conta que acabou de nascer (`?novo=1`) começa com o
- * Academy ligado, como no cadastro por e-mail.
+ * deixou ligado. A conta que acabou de nascer (`?novo=1`) começa pela conversa
+ * que a prepara, como no cadastro por e-mail.
  */
 export default function ProviderArrival() {
   const started = useRef(false)
@@ -35,14 +36,13 @@ export default function ProviderArrival() {
       const academyPrefs = JSON.parse(
         localStorage.getItem('academyPreferences') || '{}',
       )
-      if (isNew) {
-        academyPrefs[userId] = true
-        localStorage.setItem('academyPreferences', JSON.stringify(academyPrefs))
-      }
+      const start = isNew
+        ? WELCOME_PAGE
+        : academyPrefs[userId] === true
+          ? '/academy/start'
+          : '/'
       // Navegação completa: o layout raiz é redesenhado já com a sessão
-      window.location.replace(
-        destination ?? (academyPrefs[userId] === true ? '/academy/start' : '/'),
-      )
+      window.location.replace(destination ?? start)
     }
     enter()
   }, [])

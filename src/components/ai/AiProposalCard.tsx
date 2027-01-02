@@ -92,6 +92,8 @@ interface Props {
   summary?: string
   // A proposta já carregada (o "Montar com IA" recebe inteira)
   initial?: AiAction
+  // A série em que o orçamento novo sai, quando importa dizer (a de treino)
+  seriesName?: string | null
   onApplied?: (action: AiAction, result: Record<string, unknown>) => void
   onDiscarded?: (action: AiAction) => void
 }
@@ -100,6 +102,7 @@ export function AiProposalCard({
   actionId,
   summary,
   initial,
+  seriesName,
   onApplied,
   onDiscarded,
 }: Props) {
@@ -294,6 +297,9 @@ export function AiProposalCard({
               : payload.quickSale
                 ? 'Nova venda rápida'
                 : 'Novo orçamento'}
+            {seriesName &&
+              payload.target !== 'CURRENT' &&
+              ` · série ${seriesName}`}
             {payload.deliveryDate &&
               ` · entrega ${payload.deliveryDate.split('-').reverse().join('/')}`}
           </p>
@@ -318,7 +324,7 @@ export function AiProposalCard({
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0">
+                <div className="min-w-0 flex-[1_1_12rem]">
                   <p className="text-sm font-medium text-gray-800">
                     {item.productName || item.description || item.text}
                   </p>
