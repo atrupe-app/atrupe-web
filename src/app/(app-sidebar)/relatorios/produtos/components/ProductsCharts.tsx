@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { CompositionBar } from '@/components/common/charts/CompositionBar'
 import { CompositionDonut } from '@/components/common/charts/CompositionDonut'
 import { TopProductsChart } from '../../vendas/components/TopProductsChart'
+import { UnknownCostAlert } from '../../UnknownCostAlert'
 
 // Types
 import type { SearchParamsType } from '@/types/coreTypes'
@@ -19,6 +20,7 @@ import type { SearchParamsType } from '@/types/coreTypes'
 // Hooks / Store / Consts
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { useProductsSold } from '../useProductsSold'
+import { costFigure, costUnknown } from '../../unknown-cost'
 
 // Na rosca, os maiores produtos; o resto vai junto
 const BIGGEST = 5
@@ -44,9 +46,20 @@ export function ProductsCharts({ searchParams }: SearchParamsType) {
   const totalResult = data?.totalResult ?? 0
   const withCost = totalCost !== undefined && totalValue > 0
   const costPercent = withCost ? (totalCost / totalValue) * 100 : 0
+  // Sem nenhum custo conhecido (02/01/2027), o custo e o resultado ficam com
+  // `-`, e a barra não aparece: ela mostraria 100% de resultado
+  const noCost = costUnknown(totalCost, data?.totalUnknownCostValue)
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      {/* Quanto das vendas do período está sem custo conhecido: o aviso
+          ocupa a linha inteira, acima dos gráficos */}
+      {withCost && (
+        <UnknownCostAlert
+          value={data?.totalUnknownCostValue}
+          className="lg:col-span-2"
+        />
+      )}
       <TopProductsChart searchParams={searchParams} />
 
       <Card>
@@ -74,35 +87,41 @@ export function ProductsCharts({ searchParams }: SearchParamsType) {
               <div className="flex flex-col">
                 <span className="type-kpi-label">Custo</span>
                 <span className="type-kpi-value">
-                  {formatCurrencyToBrl(totalCost)}
+                  {costFigure(totalCost, noCost)}
                 </span>
               </div>
               <div className="flex flex-col">
                 <span className="type-kpi-label">Resultado</span>
                 <span
                   className={`type-kpi-value ${
-                    totalResult < 0 ? 'text-error-700' : 'text-success-700'
+                    noCost
+                      ? 'text-gray'
+                      : totalResult < 0
+                        ? 'text-error-700'
+                        : 'text-success-700'
                   }`}
                 >
-                  {formatCurrencyToBrl(totalResult)}
+                  {costFigure(totalResult, noCost)}
                 </span>
               </div>
             </div>
             {/* Custo acima das vendas: a barra inteira é custo */}
-            <CompositionBar
-              parts={[
-                {
-                  label: 'Custo',
-                  percent: Math.min(100, costPercent),
-                  color: 'bg-warning-500',
-                },
-                {
-                  label: 'Resultado',
-                  percent: Math.max(0, 100 - costPercent),
-                  color: 'bg-success-500',
-                },
-              ]}
-            />
+            {!noCost && (
+              <CompositionBar
+                parts={[
+                  {
+                    label: 'Custo',
+                    percent: Math.min(100, costPercent),
+                    color: 'bg-warning-500',
+                  },
+                  {
+                    label: 'Resultado',
+                    percent: Math.max(0, 100 - costPercent),
+                    color: 'bg-success-500',
+                  },
+                ]}
+              />
+            )}
           </CardContent>
         </Card>
       )}

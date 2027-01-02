@@ -35,6 +35,8 @@ export interface SectorPdfSector {
   work?: { value: number; cost: number }
   material?: { value: number; cost: number }
   outsourced?: { value: number; cost: number }
+  // Quanto da venda do setor está sem custo conhecido (02/01/2027)
+  unknownCostValue?: number
 }
 
 export interface SectorReportPdfData {
@@ -43,6 +45,7 @@ export interface SectorReportPdfData {
   generalTotal: number
   generalCost?: number
   generalResult?: number
+  generalUnknownCostValue?: number
   generalWork?: { value: number; cost: number }
   generalMaterial?: { value: number; cost: number }
   generalOutsourced?: { value: number; cost: number }

@@ -92,7 +92,10 @@
     "youDonTHavePermission": "You don't have permission to view the financial report."
   },
   "inicio": {
-    "youDonTHavePermission": "You don't have permission to access reports."
+    "youDonTHavePermission": "You don't have permission to access reports.",
+    "salesWithNoKnownCost": "Sales with no known cost",
+    "ofThePeriodSSales": "{value} of the period's sales have no known cost and count in the result as if they had no cost.",
+    "thatIsWhyTheResult": "That is why the result looks higher than it is. This happens with a product that has no build-up and no cost in its record, and with outsourced items or materials from older sales."
   },
   "produtos": {
     "periodTo": "Period: {start} to {end}",
@@ -102,6 +105,8 @@
     "productsSold": "Products sold",
     "qtySold": "Qty. sold",
     "salesUnit": "Sales unit",
+    "noKnownCost": "No known cost",
+    "ofSalesWithNoKnown": "{valor} of sales with no known cost",
     "productsTotalForThePeriod": "Products total for the period",
     "noProductsSold": "No products sold",
     "weDidnTFindAny": "We didn't find any products sold in the selected period.",
@@ -169,6 +174,7 @@
     "with": ". With",
     "ofTaxesCommissionAndFinancial": "of taxes, commission and financial cost from",
     "thisIsHowMuchEach": ", this is how much each department needs to sell to cover its own cost. The calculation compares against the service sold by the department (machine and labor): material and outsourced work are kept apart.",
+    "salesWithNoCost": "Sales with no cost",
     "overall": "Overall",
     "resultsByDepartment2": "Results by department",
     "resultByDepartment": "Result by department",

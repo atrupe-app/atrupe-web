@@ -14,6 +14,9 @@ export interface ProductSold {
   // com a base de custos no plano e a permissão do resultado da venda
   cost?: number
   result?: number
+  // Quanto da venda está sem custo conhecido (02/01/2027): vem junto com o
+  // custo. O servidor antigo não manda
+  unknownCostValue?: number
 }
 
 export interface ProductsSoldData {
@@ -21,4 +24,5 @@ export interface ProductsSoldData {
   totalValue: number
   totalCost?: number
   totalResult?: number
+  totalUnknownCostValue?: number
 }

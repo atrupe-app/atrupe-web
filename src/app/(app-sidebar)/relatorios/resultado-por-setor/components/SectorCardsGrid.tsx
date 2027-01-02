@@ -15,9 +15,13 @@ import { Icon as UiIcon, ICON_SIZE, ICON_STROKE } from '@/components/ui/icon'
 // Actions
 import { getSectorResults } from '@/actions/sector-report'
 
+// Components
+import { UnknownCostAlert } from '../../UnknownCostAlert'
+
 // Utils
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { periodFiltersOf } from '../period'
+import { costFigure, costUnknown, NO_COST } from '../../unknown-cost'
 
 // Types
 import type { SectorPortion, SectorResult } from '../types'
@@ -32,12 +36,15 @@ function Figures({
   value,
   cost,
   result,
+  unknown,
   parts,
   strong,
 }: {
   value: number
   cost?: number
   result?: number
+  // Quanto da venda está sem custo conhecido (02/01/2027)
+  unknown?: number
   // A venda por natureza, como no legado: o que o setor cobrou pelo próprio
   // trabalho separado do material e do terceirizado
   parts?: {
@@ -59,7 +66,10 @@ function Figures({
       </div>
     )
   }
-  const margin = value > 0 ? (result / value) * 100 : null
+  // Sem nenhum custo conhecido, o custo e o resultado não são R$ 0,00 nem
+  // 100% da venda: ficam com `-`
+  const noCost = costUnknown(cost, unknown)
+  const margin = !noCost && value > 0 ? (result / value) * 100 : null
   return (
     <div className="mt-6 space-y-2">
       <div className="flex items-center justify-between">
@@ -95,19 +105,33 @@ function Figures({
       <div className="flex items-center justify-between">
         <span className="text-sm text-gray">Custo</span>
         <span className="text-sm text-gray-900">
-          {formatCurrencyToBrl(cost)}
+          {costFigure(cost, noCost)}
         </span>
       </div>
+      {/* Quanto da venda está sem custo conhecido: o resultado conta essa
+          parte como se não tivesse custo */}
+      {(unknown ?? 0) > 0 && (
+        <div className="flex items-center justify-between gap-3 pl-3">
+          <span className="text-sm text-warning-700">Vendas sem custo</span>
+          <span className="whitespace-nowrap text-sm text-warning-700">
+            {formatCurrencyToBrl(unknown ?? 0)}
+          </span>
+        </div>
+      )}
       {/* A margem embaixo do valor: ao lado, os dois não cabem no cartão */}
       <div className="flex items-baseline justify-between gap-3">
         <span className={label}>Resultado</span>
         <span className="text-right">
           <span
             className={`${figure} block whitespace-nowrap ${
-              result < 0 ? 'text-error-700' : 'text-success-700'
+              noCost
+                ? 'text-gray'
+                : result < 0
+                  ? 'text-error-700'
+                  : 'text-success-700'
             }`}
           >
-            {formatCurrencyToBrl(result)}
+            {noCost ? NO_COST : formatCurrencyToBrl(result)}
           </span>
           {margin !== null && (
             <span className="block text-xs text-gray">
@@ -140,6 +164,7 @@ function SectorCard({ sector }: { sector: SectorResult }) {
         value={sector.value}
         cost={sector.cost}
         result={sector.result}
+        unknown={sector.unknownCostValue}
         parts={sector}
       />
     </Card>
@@ -150,11 +175,13 @@ function GeneralCard({
   total,
   cost,
   result,
+  unknown,
   parts,
 }: {
   total: number
   cost?: number
   result?: number
+  unknown?: number
   parts?: {
     work?: SectorPortion
     material?: SectorPortion
@@ -176,7 +203,14 @@ function GeneralCard({
         <span className="font-semibold text-gray-900">Geral</span>
       </div>
       <Separator />
-      <Figures value={total} cost={cost} result={result} parts={parts} strong />
+      <Figures
+        value={total}
+        cost={cost}
+        result={result}
+        unknown={unknown}
+        parts={parts}
+        strong
+      />
     </Card>
   )
 }
@@ -236,6 +270,12 @@ export function SectorCardsGrid({
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* Quanto das vendas do período está sem custo conhecido (02/01/2027):
+          o aviso ocupa a linha inteira, acima dos cartões */}
+      <UnknownCostAlert
+        value={data.generalUnknownCostValue}
+        className="md:col-span-3"
+      />
       <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
         {data.sectors.map((sector) => (
           <SectorCard key={sector.id} sector={sector} />
@@ -249,6 +289,7 @@ export function SectorCardsGrid({
             total={data.generalTotal}
             cost={data.generalCost}
             result={data.generalResult}
+            unknown={data.generalUnknownCostValue}
             parts={{
               work: data.generalWork,
               material: data.generalMaterial,

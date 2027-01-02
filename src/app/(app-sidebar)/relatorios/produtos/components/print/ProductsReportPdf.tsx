@@ -14,6 +14,7 @@ import type { ProductSold } from '../../types'
 // Utils
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { formatQuantity, formatUnit } from '../../utils'
+import { costFigure, costUnknown } from '../../../unknown-cost'
 
 const styles = StyleSheet.create({
   page: {
@@ -103,6 +104,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1D2939',
   },
+  // O aviso da venda sem custo conhecido (02/01/2027)
+  note: {
+    fontSize: 8,
+    color: '#667085',
+    marginTop: 10,
+  },
   // Page Number
   pageNumber: {
     position: 'absolute',
@@ -114,6 +121,14 @@ const styles = StyleSheet.create({
     color: '#667085',
   },
 })
+
+// O aviso da venda sem custo conhecido (02/01/2027): a mesma frase da tela
+const UnknownCostNote = ({ value }: { value: number }) => (
+  <Text style={styles.note}>
+    {formatCurrencyToBrl(value)} das vendas do período estão sem custo conhecido
+    e entram no resultado como se não tivessem custo.
+  </Text>
+)
 
 interface Props {
   /** A identificação de quem gerou, no rodapé (SEG-3) */
@@ -137,6 +152,9 @@ export function ProductsReportPdf({ data, exportSignature }: Props) {
         unit: styles.colUnit,
         value: styles.colValue,
       }
+
+  // Sem nenhum custo conhecido, o custo e o resultado saem com `-`
+  const totalNoCost = costUnknown(data.totalCost, data.totalUnknownCostValue)
 
   const renderProduct = (product: ProductSold) => (
     <View
@@ -162,12 +180,18 @@ export function ProductsReportPdf({ data, exportSignature }: Props) {
         <>
           <View style={styles.colFigure}>
             <Text style={styles.cellText}>
-              {formatCurrencyToBrl(product.cost ?? 0)}
+              {costFigure(
+                product.cost,
+                costUnknown(product.cost, product.unknownCostValue),
+              )}
             </Text>
           </View>
           <View style={styles.colFigure}>
             <Text style={styles.cellText}>
-              {formatCurrencyToBrl(product.result ?? 0)}
+              {costFigure(
+                product.result,
+                costUnknown(product.cost, product.unknownCostValue),
+              )}
             </Text>
           </View>
         </>
@@ -243,17 +267,22 @@ export function ProductsReportPdf({ data, exportSignature }: Props) {
               <>
                 <View style={styles.colFigure}>
                   <Text style={styles.totalText}>
-                    {formatCurrencyToBrl(data.totalCost ?? 0)}
+                    {costFigure(data.totalCost, totalNoCost)}
                   </Text>
                 </View>
                 <View style={styles.colFigure}>
                   <Text style={styles.totalText}>
-                    {formatCurrencyToBrl(data.totalResult ?? 0)}
+                    {costFigure(data.totalResult, totalNoCost)}
                   </Text>
                 </View>
               </>
             )}
           </View>
+
+          {/* Quanto das vendas está sem custo conhecido */}
+          {withCost && (data.totalUnknownCostValue ?? 0) > 0 && (
+            <UnknownCostNote value={data.totalUnknownCostValue ?? 0} />
+          )}
         </View>
         <PdfFooter signature={exportSignature} />
       </Page>

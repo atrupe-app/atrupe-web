@@ -6,6 +6,7 @@ import type { ExportSignature } from '@/lib/export-signature'
 import type { ProductsReportPdfData } from '../../pdf-types'
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { formatUnit } from '../../utils'
+import { costUnknown, NO_COST, unknownCostNote } from '../../../unknown-cost'
 
 // Coluna de valor (índice base 0), formatada como texto no fim
 const VALUE_COL = 3
@@ -36,7 +37,12 @@ export function generateProductsExcel(
       product.quantity,
       formatUnit(product.unit),
       product.value,
-      ...(withCost ? [product.cost ?? 0, product.result ?? 0] : []),
+      // Sem nenhum custo conhecido, `-` no lugar de R$ 0,00 (02/01/2027)
+      ...(withCost
+        ? costUnknown(product.cost, product.unknownCostValue)
+          ? [NO_COST, NO_COST]
+          : [product.cost ?? 0, product.result ?? 0]
+        : []),
     ])
   })
 
@@ -45,8 +51,17 @@ export function generateProductsExcel(
     '',
     '',
     data.totalValue,
-    ...(withCost ? [data.totalCost ?? 0, data.totalResult ?? 0] : []),
+    ...(withCost
+      ? costUnknown(data.totalCost, data.totalUnknownCostValue)
+        ? [NO_COST, NO_COST]
+        : [data.totalCost ?? 0, data.totalResult ?? 0]
+      : []),
   ])
+
+  // Quanto das vendas está sem custo conhecido
+  if (withCost && (data.totalUnknownCostValue ?? 0) > 0) {
+    rows.push([unknownCostNote(data.totalUnknownCostValue ?? 0)])
+  }
 
   // SEG-3: a identificação no rodapé, como nas planilhas das listas
   rows.push(...buildSignatureRows(signature))
