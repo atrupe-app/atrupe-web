@@ -5115,6 +5115,26 @@
     "es": "Elija un sector activo",
     "en": "Choose an active department"
   },
+  "4b28125fd4": {
+    "es": "Activar sectores",
+    "en": "Activate departments"
+  },
+  "265dac5ec5": {
+    "es": "Su cuenta aún no tiene productos: active los sectores de su empresa y elija lo que vende en cada uno.",
+    "en": "Your account has no products yet: activate your company's departments and choose what you sell in each one."
+  },
+  "1f499c277c": {
+    "es": "Su cuenta aún no tiene productos: pida al administrador de la cuenta que active los sectores de la empresa.",
+    "en": "Your account has no products yet: ask the account administrator to activate the company's departments."
+  },
+  "a7658a78a2": {
+    "es": "Active los sectores de su empresa y elija, entre los productos sugeridos de cada uno, los que vende.",
+    "en": "Activate your company's departments and choose, from the suggested products in each one, the ones you sell."
+  },
+  "1e8f2a4584": {
+    "es": "Pida al administrador de la cuenta que active los sectores de la empresa, que ya vienen con productos sugeridos.",
+    "en": "Ask the account administrator to activate the company's departments, which come with suggested products."
+  },
   "523871aadf": {
     "es": "La caja n.º {number} se abrió el {valor} y quedó abierta. Ciérrela, revisando el cajón, para volver a cobrar: no se registra nada al día siguiente con la caja anterior abierta.",
     "en": "Register no. {number} was opened on {valor} and left open. Close it, checking the drawer, to take payments again: nothing can be posted the next day while the previous register is open."

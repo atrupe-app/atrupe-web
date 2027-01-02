@@ -15,12 +15,12 @@ async function fetchData(): Promise<ISector[]> {
 }
 
 export function useSectorWithProducts() {
-  const { data, isError, isLoading } = useQuery({
+  const { data, isError, isLoading, isFetching, refetch } = useQuery({
     queryKey: ['sectors-with-products'],
     queryFn: () => fetchData(),
     staleTime: Infinity,
   })
-  return { data, isError, isLoading }
+  return { data, isError, isLoading, isFetching, refetch }
 }
 
 /**

@@ -107,7 +107,8 @@ export interface AiDailyItem {
   count: number
   title: string
   detail?: string
-  href: string
+  // Sem a tela para abrir (falta a permissão), o aviso é só a frase
+  href?: string
   ask?: string
   // A marca de cada registro por trás do aviso: volta à API como veio, para
   // o que entrar depois seguir como novo

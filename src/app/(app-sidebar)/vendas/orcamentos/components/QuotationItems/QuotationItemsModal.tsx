@@ -36,6 +36,10 @@ import { TableSkeletonRows } from '@/components/common/TableSkeleton'
 // Components
 import { Form } from '@/components/ui/form'
 import { FeatureGate } from '@/components/common/FeatureGate'
+import {
+  ActivateSectorsButton,
+  useCanActivateSectors,
+} from '@/components/common/ActivateSectorsButton'
 import { CollapsibleFilters } from '@/components/common/CollapsibleFilters'
 import { CategorySelectField } from '@/components/common/form/global-inputs/CategorySelectField'
 import { convertRawToUnitCost } from '@/components/common/form/global-inputs/products/UnitCostInput'
@@ -68,6 +72,7 @@ import { FEATURES } from '@/consts/features'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 
 // Actions
+import { getDataOld } from '@/actions/_cruds'
 import { getDirectSaleMaterials } from '@/actions/material-item'
 
 // Utils
@@ -156,13 +161,29 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
     )
   }
 
-  const { data: sectorsRes, isLoading: loadingSectors } =
-    useSectorWithProducts()
+  const {
+    data: sectorsRes,
+    isLoading: firstLoadSectors,
+    isFetching: fetchingSectors,
+    refetch: refetchSectors,
+  } = useSectorWithProducts()
   const {
     data: productsList,
     isLoading: loadingProducts,
     refetch,
   } = useProducts()
+  const noSectors = Array.isArray(sectorsRes) && !sectorsRes.length
+  // O total conta os inativos, que a lista de produtos deixa de fora: quem
+  // desligou todos os setores tem produtos, e a frase da conta vazia não vale
+  const { data: totals, isLoading: loadingTotals } = useQuery({
+    queryKey: ['product-totals'],
+    queryFn: () => getDataOld({ route: 'productTotalsRoute' }),
+    enabled: open && noSectors,
+    retry: false,
+  })
+  // Sem setor na lista, a janela confere de novo antes de dizer que falta algo
+  const loadingSectors =
+    firstLoadSectors || (noSectors && (fetchingSectors || loadingTotals))
   // Os materiais de venda direta, do cadastro de materiais (Fase 4.4): sem
   // a base de custos no plano, a API devolve a lista vazia
   const { data: materialsRes, isLoading: loadingMaterials } = useQuery({
@@ -179,16 +200,19 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
   const { hasFeature } = usePlanFeatures()
   const printByTable = hasFeature(FEATURES.COSTS.COST_BASE)
 
-  // Revalida a lista de produtos e volta à grade sempre que o modal abrir
+  // Revalida os produtos e os setores e volta à grade sempre que o modal
+  // abrir. A lista de setores fica guardada sem prazo, e o setor pode ter sido
+  // ativado em outra aba
   useEffect(() => {
     if (open) {
       refetch()
+      refetchSectors()
       setSearch('')
       setSectorId('')
       setTab('products')
       setStep('sectors')
     }
-  }, [open, refetch])
+  }, [open, refetch, refetchSectors])
 
   const form = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -231,6 +255,10 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
   const loadingGrid =
     loadingSectors ||
     (!targetItem && (loadingMaterials || loadingCompanySectors))
+  // A conta sem nenhum produto (31/12/2026): a grade abria só com o
+  // Terceirizado, sem dizer que os produtos vêm da ativação dos setores
+  const canActivateSectors = useCanActivateSectors()
+  const noProducts = !sectors.length && totals?.TOTAL === 0
   const currentSector = sectors.find((sector) => sector.id === sectorId)
 
   const term = normalize(search.trim())
@@ -380,6 +408,16 @@ export function QuotationItemsModal({ open }: { open: boolean }) {
             </DialogDescription>
           </DialogHeader>
           <DialogBody>
+            {!loadingGrid && noProducts && (
+              <div className="mx-auto mb-6 flex max-w-xs flex-col items-center gap-4 text-center">
+                <p className="text-sm text-gray-600">
+                  {canActivateSectors
+                    ? 'Sua conta ainda não tem produtos: ative os setores da sua empresa e escolha o que você vende em cada um.'
+                    : 'Sua conta ainda não tem produtos: peça ao administrador da conta para ativar os setores da empresa.'}
+                </p>
+                {canActivateSectors && <ActivateSectorsButton />}
+              </div>
+            )}
             {loadingGrid ? (
               <div className="flex justify-center py-8">
                 <span className="size-6 animate-spin rounded-full border-2 border-gray-300 border-t-transparent" />
