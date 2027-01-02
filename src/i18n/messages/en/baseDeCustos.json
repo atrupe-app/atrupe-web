@@ -135,7 +135,7 @@
   "maoDeObra": {
     "laborByDepartment": "Labor by department",
     "theHourlyCostIsThe": "The hourly cost is the department's cost divided by the production load.",
-    "theHourlyPriceIsIn": "The hourly price is in",
+    "theHourlyPriceIsSet": "The hourly price is set with the R$ button of each sector, here or in",
     "noProductionDepartmentsYet": "No production departments yet",
     "addTheCompanySDepartments": "Add the company's departments to calculate the hourly labor cost.",
     "distributedCost": "Distributed cost",

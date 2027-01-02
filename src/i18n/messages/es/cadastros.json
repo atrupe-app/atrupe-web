@@ -174,7 +174,6 @@
     "paperStockUpdated": "Papel actualizado",
     "paperStockAddedFrom": "Papel registrado a partir de {name}",
     "paperStockAdded": "Papel registrado",
-    "edit": "Editar {name}",
     "duplicate": "Duplicar {name}",
     "newPaper": "Nuevo papel",
     "duplicatePaperStock": "Duplicar papel",

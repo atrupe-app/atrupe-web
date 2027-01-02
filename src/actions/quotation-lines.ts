@@ -6,7 +6,7 @@
 // não vem (ORC-7) e o terceirizado grava o preço sugerido.
 
 // Actions
-import { createItemNew, deleteItemNew } from '@/actions/_cruds'
+import { createItemNew, deleteItemNew, updateItemNew } from '@/actions/_cruds'
 
 type Measure = { quantity: number; width: number; height: number }
 
@@ -21,6 +21,8 @@ export type ItemLineInput =
       measure?: Measure
       fields?: { fieldId: string; value: number }[]
       choices?: LineChoice[]
+      // A linha em edição: mantém o que a tela não mandou
+      replaces?: string
     }
   | {
       kind: 'PART'
@@ -33,7 +35,7 @@ export type ItemLineInput =
       extra?: number
       // O que o vendedor escolheu nas listas do processo do complemento
       choices?: LineChoice[]
-      // A linha que esta substitui (edição da quantidade): mantém a escolha
+      // A linha em edição: mantém o que a tela não mandou
       replaces?: string
     }
   | {
@@ -135,6 +137,30 @@ export const addItemLine = async ({
         data: null,
         message: res.message || 'Não foi possível acrescentar.',
       }
+}
+
+// A medida, a quantidade ou o material de uma linha já lançada: a linha é
+// refeita no lugar dela (Maicol, 02/01/2027)
+export const updateItemLine = async ({
+  quotationId,
+  itemId,
+  lineId,
+  line,
+}: {
+  quotationId: string
+  itemId: string
+  lineId: string
+  line: ItemLineInput
+}): Promise<Result<null>> => {
+  const res = await updateItemNew({
+    route: `${routeOf(quotationId, itemId)}/${lineId}`,
+    data: bodyOf(line),
+  })
+  return {
+    success: !!res.success,
+    data: null,
+    message: res.success ? '' : res.message || 'Não foi possível salvar.',
+  }
 }
 
 export const removeItemLine = async ({

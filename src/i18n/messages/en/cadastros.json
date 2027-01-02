@@ -174,7 +174,6 @@
     "paperStockUpdated": "Paper stock updated",
     "paperStockAddedFrom": "Paper stock added from {name}",
     "paperStockAdded": "Paper stock added",
-    "edit": "Edit {name}",
     "duplicate": "Duplicate {name}",
     "newPaper": "New paper",
     "duplicatePaperStock": "Duplicate paper stock",

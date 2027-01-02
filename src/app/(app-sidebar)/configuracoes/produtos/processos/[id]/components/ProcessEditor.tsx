@@ -46,14 +46,6 @@ import {
 } from '@/components/ui/card'
 
 // Components
-import {
-  Dialog,
-  DialogBody,
-  DialogTitle,
-  DialogHeader,
-  DialogContent,
-  DialogDescription,
-} from '@/components/ui/dialog'
 import { Topbar } from '@/components/common/Topbar'
 import { ActionButton } from '@/components/common/ActionButton'
 import { SelectBasic } from '@/components/common/form/FormSelect'
@@ -79,7 +71,6 @@ import {
   type ComputedBlock,
   type AssemblyMeasure,
   type AfterBase,
-  sellsByEquipment,
 } from '../../../[id]/composicao/assembly'
 import type { ResourceKind, DimensionRule } from '../../types'
 import { ClosedPriceDialog } from './ClosedPriceDialog'
@@ -192,7 +183,12 @@ type Dialog =
   | { kind: 'options'; lineId: string }
   | null
 
-export type ProcessSection = 'config' | 'resources' | 'usage' | 'steps'
+export type ProcessSection =
+  | 'config'
+  | 'resources'
+  | 'simulation'
+  | 'usage'
+  | 'steps'
 
 // O que o rodapé precisa para salvar o card Processo (PAD-5): se há algo
 // pendente e a ação de gravar. O diálogo e a página chamam no Salvar
@@ -205,21 +201,16 @@ const PROCESSES_PATH = '/configuracoes/produtos/processos'
 
 // `embedded`: dentro do diálogo do processo (mesmo desenho do diálogo do
 // produto, design.md §17). Cada aba monta uma seção: Processo (config),
-// Composição (recursos e simulação) e Uso (usado em, fluxo dos produtos)
+// Composição (recursos), Simulação e Etapas
 export function ProcessEditor({
   id,
   embedded = false,
   section,
   onSaveHandle,
-  simulationOpen,
-  onSimulationOpenChange,
 }: {
   id: string
   embedded?: boolean
   section?: ProcessSection
-  // No diálogo, a Simulação abre separada pelo botão das abas
-  simulationOpen?: boolean
-  onSimulationOpenChange?: (open: boolean) => void
   // O diálogo recebe o handle e põe o Salvar no rodapé dele (PAD-5)
   onSaveHandle?: (handle: ProcessSaveHandle | null) => void
 }) {
@@ -424,13 +415,6 @@ export function ProcessEditor({
   const lineOf = (lineId: string) =>
     block.lines.find((line) => line.id === lineId)
 
-  // "Como este setor vende" (29/09/2026): setor que vende por equipamento
-  // não tem linha de mão de obra; o impressor já está dentro do m²
-  const sectorSales = resourcesRes?.data?.sectorSales
-  const laborBlocked = sellsByEquipment(sectorSales, block.sector)
-    ? `${block.sector} vende por ${sectorSales?.[block.sector]}: quem trabalha nele já está dentro do custo do equipamento. Não há linha de mão de obra deste setor; o acabamento feito por outro setor entra pela mão de obra dele.`
-    : undefined
-
   // O que a fórmula do processo pode ler (IP-2): as medidas simuladas, os
   // campos do processo e o material das outras linhas (MT-10.1)
   const lineRefs: { [name: string]: number } = {}
@@ -606,7 +590,6 @@ export function ProcessEditor({
   // regras herdadas entram na conta (§9.1)
   const simulation = (
     <SimulationCard
-      hideHeader={embedded}
       idPrefix="process-sim"
       description="Confira o consumo numa medida. Não grava nada."
       measure={measure}
@@ -720,7 +703,80 @@ export function ProcessEditor({
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 gap-4 px-6 sm:grid-cols-3">
+                <CardContent className="grid grid-cols-1 items-start gap-4 px-6 sm:grid-cols-3">
+                  {/* O nome e a tarefa ficam com o resto do cadastro: a
+                      Composição começa direto no que o processo usa (Maicol,
+                      02/01/2027) */}
+                  <div className="flex flex-col sm:col-span-2">
+                    <Label htmlFor="process-name-field" className="mb-2">
+                      Nome
+                    </Label>
+                    <PermissionGate
+                      permissions={EDIT}
+                      fallback={
+                        <p className="flex h-[var(--campo-h)] items-center text-base font-semibold text-gray-900">
+                          {block.name}
+                        </p>
+                      }
+                    >
+                      <Input
+                        id="process-name-field"
+                        key={block.name}
+                        aria-label="Nome do processo"
+                        defaultValue={block.name}
+                        onBlur={(event) => {
+                          const value = event.target.value.trim()
+                          if (value && value !== block.name) {
+                            saveStage({}, { name: value }, 'Processo renomeado')
+                          } else {
+                            event.target.value = block.name
+                          }
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') event.currentTarget.blur()
+                        }}
+                      />
+                    </PermissionGate>
+                  </div>
+                  <PermissionGate
+                    permissions={EDIT}
+                    fallback={
+                      <div className="flex flex-col">
+                        <Label className="mb-2">Tarefa na produção</Label>
+                        <p className="flex h-[var(--campo-h)] items-center text-sm text-gray-800">
+                          {block.taskType}
+                        </p>
+                      </div>
+                    }
+                  >
+                    <SelectBasic
+                      name="process-task"
+                      label="Tarefa na produção"
+                      className="w-full"
+                      labelSuffix={
+                        <InfoHint title="Tarefa na produção">
+                          <p>
+                            Escolha o tipo de tarefa que este processo vira na
+                            produção. É ele que leva o trabalho ao gerenciador
+                            certo.
+                          </p>
+                        </InfoHint>
+                      }
+                      options={Array.from(
+                        new Set([block.taskType, ...taskTypes.options]),
+                      ).map((type) => ({ value: type, label: type }))}
+                      value={block.taskType}
+                      onChange={(value) =>
+                        value &&
+                        value !== block.taskType &&
+                        saveStage(
+                          {},
+                          { taskType: value },
+                          'Tipo de tarefa alterado',
+                        )
+                      }
+                    />
+                  </PermissionGate>
                   <SelectBasic
                     name="process-sector"
                     label="Setor"
@@ -843,10 +899,12 @@ export function ProcessEditor({
             )}
 
             {/* 2. Simulação (PAD-6): na página, ao lado do card Processo. No
-                diálogo ela abre separada, pelo "Simular" das abas (28/10/2026) */}
+                diálogo ela é uma aba, como no produto (Maicol, 02/01/2027) */}
             {!embedded && simulation}
           </div>
         )}
+
+        {embedded && section === 'simulation' && simulation}
 
         {/* 3. As linhas: o que o setor usa nesta etapa */}
         {show('resources') && (
@@ -891,93 +949,9 @@ export function ProcessEditor({
               )}
             </CardHeader>
             <CardContent>
-              {/* A ficha em três partes, cada uma com o seu título (Maicol,
-                  30/12/2026): antes o setor aparecia três vezes, as regras de
-                  venda eram frases dentro dos seletores e a venda era uma
-                  faixa com duas frases. Cada campo tem o rótulo em cima e a
-                  explicação na bolinha */}
+              {/* Cada campo tem o rótulo em cima e a explicação na bolinha
+                  (Maicol, 30/12/2026) */}
               <div className="space-y-5 px-6 pb-5">
-                <section className="space-y-2">
-                  <p className="type-eyebrow text-gray-500">O processo</p>
-                  <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
-                    <div className="flex flex-col sm:col-span-2">
-                      <Label htmlFor="process-name-field" className="mb-2">
-                        Nome
-                      </Label>
-                      <PermissionGate
-                        permissions={EDIT}
-                        fallback={
-                          <p className="flex h-[var(--campo-h)] items-center text-base font-semibold text-gray-900">
-                            {block.name}
-                          </p>
-                        }
-                      >
-                        <Input
-                          id="process-name-field"
-                          key={block.name}
-                          aria-label="Nome do processo"
-                          defaultValue={block.name}
-                          onBlur={(event) => {
-                            const value = event.target.value.trim()
-                            if (value && value !== block.name) {
-                              saveStage(
-                                {},
-                                { name: value },
-                                'Processo renomeado',
-                              )
-                            } else {
-                              event.target.value = block.name
-                            }
-                          }}
-                          onKeyDown={(event) => {
-                            if (event.key === 'Enter')
-                              event.currentTarget.blur()
-                          }}
-                        />
-                      </PermissionGate>
-                    </div>
-                    <PermissionGate
-                      permissions={EDIT}
-                      fallback={
-                        <div className="flex flex-col">
-                          <Label className="mb-2">Tarefa na produção</Label>
-                          <p className="flex h-[var(--campo-h)] items-center text-sm text-gray-800">
-                            {block.taskType}
-                          </p>
-                        </div>
-                      }
-                    >
-                      <SelectBasic
-                        name="process-task"
-                        label="Tarefa na produção"
-                        className="w-full"
-                        labelSuffix={
-                          <InfoHint title="Tarefa na produção">
-                            <p>
-                              Escolha o tipo de tarefa que este processo vira na
-                              produção. É ele que leva o trabalho ao gerenciador
-                              certo.
-                            </p>
-                          </InfoHint>
-                        }
-                        options={Array.from(
-                          new Set([block.taskType, ...taskTypes.options]),
-                        ).map((type) => ({ value: type, label: type }))}
-                        value={block.taskType}
-                        onChange={(value) =>
-                          value &&
-                          value !== block.taskType &&
-                          saveStage(
-                            {},
-                            { taskType: value },
-                            'Tipo de tarefa alterado',
-                          )
-                        }
-                      />
-                    </PermissionGate>
-                  </div>
-                </section>
-
                 <section className="space-y-2">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="type-eyebrow text-gray-500">
@@ -993,7 +967,6 @@ export function ProcessEditor({
                       tabela, como na etapa do produto (03/10/2026) */}
                   <PermissionGate permissions={EDIT}>
                     <ResourceKindButtons
-                      disabled={laborBlocked ? { LABOR: laborBlocked } : {}}
                       onPick={(lineKind) =>
                         setDialog({ kind: 'newLine', lineKind })
                       }
@@ -1143,7 +1116,8 @@ export function ProcessEditor({
                                   desta opção
                                 </p>
                               )}
-                              {/* Pessoas multiplicam o tempo (IP-13) */}
+                              {/* Só na linha antiga que lê o tempo da etapa; nas
+                                  outras o tempo já vem somado */}
                               {line.kind === 'LABOR' &&
                                 (line.people || 1) > 1 && (
                                   <p className="text-xs text-gray">
@@ -1546,24 +1520,6 @@ export function ProcessEditor({
         )}
       </div>
 
-      {/* No diálogo do processo a simulação fica separada da composição:
-          abre pelo "Simular" ao lado das abas (28/10/2026) */}
-      {embedded && show('resources') && (
-        <Dialog
-          open={!!simulationOpen}
-          onOpenChange={(open) => onSimulationOpenChange?.(open)}
-        >
-          <DialogContent className="sm:max-w-[640px]">
-            <DialogHeader>
-              <DialogTitle>Simulação · {block.name}</DialogTitle>
-              <DialogDescription>
-                Confira o consumo numa medida. Não grava nada.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogBody>{simulation}</DialogBody>
-          </DialogContent>
-        </Dialog>
-      )}
       <NewLineDialog
         block={dialog?.kind === 'newLine' ? block : undefined}
         initialKind={dialog?.kind === 'newLine' ? dialog.lineKind : undefined}

@@ -10,13 +10,13 @@
 
 // React
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 // UI
 import { Input } from '@/components/ui/input'
 
 // Components
 import { SelectBasic } from '@/components/common/form/FormSelect'
-import { InfoHint } from '@/components/common/InfoHint'
 import { useSectorColor } from '@/hooks/useSectorColor'
 import { StageImagesField } from './StageImagesField'
 import { VariationPicker } from './VariationPicker'
@@ -47,6 +47,9 @@ interface Props {
   // O impresso da gráfica rápida mostra as folhas no quadro Folhas, igual
   // ao LITE (20/12/2026): aqui o aproveitamento não se repete
   hideSheetUsage?: boolean
+  // Onde ficam as observações para a produção: no fim da janela, longe do
+  // que se preenche em todo item. Sem ele, ficam aqui mesmo
+  notesSlot?: HTMLElement | null
   // Sem composição no produto, devolve undefined: o formulário segue igual
   onChange: (composition: ItemComposition | undefined) => void
 }
@@ -85,6 +88,7 @@ export function SaleCompositionFields({
   measure,
   onChange,
   hideSheetUsage = false,
+  notesSlot,
 }: Props) {
   const { data: saleFormRes } = useQuery({
     enabled: !!productId,
@@ -281,47 +285,77 @@ export function SaleCompositionFields({
     saleForm.stages.find((stage) => stage.name === name)?.sector
   const usedExtras = saleForm.extras.filter(isUsed)
   const unusedExtras = saleForm.extras.filter((extra) => !isUsed(extra))
-  // No impresso da gráfica rápida sem escolha nenhuma (20/12/2026), o painel
-  // vira só o link das observações para a produção, embaixo do quadro Folhas
-  const onlyNotes =
-    hideSheetUsage &&
-    saleForm.extras.length +
-      saleForm.choices.length +
-      saleForm.times.length +
-      saleForm.lists.length +
-      saleForm.optionals.length ===
-      0
+  // Observação de produção por etapa (MS-13): vai para quem produz, não
+  // para o cliente
+  const notesField = (
+    <div className="space-y-2">
+      <button
+        type="button"
+        className="text-sm font-medium text-brand-700 hover:underline"
+        onClick={() => setShowNotes((current) => !current)}
+      >
+        {showNotes
+          ? 'Ocultar observações e imagens para a produção'
+          : 'Observações e imagens para a produção'}
+      </button>
+      {showNotes && (
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {saleForm.stages.map((stage) => (
+            <div key={stage.blockId} className="space-y-1.5">
+              <label
+                htmlFor={`note-${stage.blockId}`}
+                className="text-sm text-gray-700"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <SectorDot sector={stage.sector} />
+                  {stage.name}
+                </span>
+                <span className="text-gray"> · {stage.sector}</span>
+              </label>
+              <Input
+                id={`note-${stage.blockId}`}
+                placeholder="Ex.: cliente leva a arte em PDF"
+                value={
+                  notes.find((item) => item.blockId === stage.blockId)?.text ||
+                  ''
+                }
+                onChange={(event) =>
+                  setNotes((current) => [
+                    ...current.filter((item) => item.blockId !== stage.blockId),
+                    { blockId: stage.blockId, text: event.target.value },
+                  ])
+                }
+              />
+              {/* As imagens do que este setor deve produzir */}
+              <StageImagesField
+                blockId={stage.blockId}
+                stageName={stage.name}
+                images={images.filter((item) => item.blockId === stage.blockId)}
+                onChange={(next) =>
+                  setImages((current) => [
+                    ...current.filter((item) => item.blockId !== stage.blockId),
+                    ...next,
+                  ])
+                }
+              />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
 
   return (
-    // As escolhas do produto num painel próprio, separado das medidas e do
-    // preço: são elas que a produção vai usar (rodada de 24/11/2026, item 4,
-    // e redesenho de 25/11/2026)
+    // As escolhas do produto seguem na mesma sequência da quantidade e da
+    // medida, sem quadro separado (Maicol, 02/01/2027)
     <section
-      aria-labelledby="escolhas-do-produto"
-      className={
-        onlyNotes
-          ? 'space-y-2'
-          : 'space-y-4 rounded-xl border border-gray-200 bg-gray-50 p-4'
-      }
+      aria-label="Escolhas do produto"
+      className="space-y-4 empty:hidden"
     >
-      <div className={onlyNotes ? 'sr-only' : 'flex items-center gap-1.5'}>
-        <h3
-          id="escolhas-do-produto"
-          className="text-sm font-semibold text-gray-900"
-        >
-          Escolhas do produto
-        </h3>
-        <InfoHint title="Escolhas do produto">
-          <p>
-            O que a produção vai usar neste item, vindo da composição do
-            produto. Muda o custo.
-          </p>
-        </InfoHint>
-      </div>
       {usedExtras.length + saleForm.choices.length + saleForm.times.length >
         0 && (
         // No celular (390 px), uma coluna só (PDF de 24/11, item 4)
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {saleForm.times.map((time) => (
             <div key={time.blockId} className="space-y-1.5">
               <label
@@ -543,69 +577,9 @@ export function SaleCompositionFields({
         </div>
       ) : null}
 
-      {/* Observação de produção por etapa (MS-13): vai para quem produz,
-          não para o cliente */}
-      <div className="space-y-2">
-        <button
-          type="button"
-          className="text-sm font-medium text-brand-700 hover:underline"
-          onClick={() => setShowNotes((current) => !current)}
-        >
-          {showNotes
-            ? 'Ocultar observações e imagens para a produção'
-            : 'Observações e imagens para a produção'}
-        </button>
-        {showNotes && (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {saleForm.stages.map((stage) => (
-              <div key={stage.blockId} className="space-y-1.5">
-                <label
-                  htmlFor={`note-${stage.blockId}`}
-                  className="text-sm text-gray-700"
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    <SectorDot sector={stage.sector} />
-                    {stage.name}
-                  </span>
-                  <span className="text-gray"> · {stage.sector}</span>
-                </label>
-                <Input
-                  id={`note-${stage.blockId}`}
-                  placeholder="Ex.: cliente leva a arte em PDF"
-                  value={
-                    notes.find((item) => item.blockId === stage.blockId)
-                      ?.text || ''
-                  }
-                  onChange={(event) =>
-                    setNotes((current) => [
-                      ...current.filter(
-                        (item) => item.blockId !== stage.blockId,
-                      ),
-                      { blockId: stage.blockId, text: event.target.value },
-                    ])
-                  }
-                />
-                {/* As imagens do que este setor deve produzir */}
-                <StageImagesField
-                  blockId={stage.blockId}
-                  stageName={stage.name}
-                  images={images.filter(
-                    (item) => item.blockId === stage.blockId,
-                  )}
-                  onChange={(next) =>
-                    setImages((current) => [
-                      ...current.filter(
-                        (item) => item.blockId !== stage.blockId,
-                      ),
-                      ...next,
-                    ])
-                  }
-                />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      {notesSlot === undefined
+        ? notesField
+        : notesSlot && createPortal(notesField, notesSlot)}
     </section>
   )
 }

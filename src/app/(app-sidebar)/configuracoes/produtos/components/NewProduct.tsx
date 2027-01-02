@@ -38,6 +38,14 @@ import {
   type PendingRental,
 } from './ProductRentalSettings'
 import { AssemblyEditor } from '../[id]/composicao/components/AssemblyEditor'
+import { SellByCompositionSwitch } from '../[id]/composicao/components/SellByCompositionSwitch'
+import {
+  AssemblySaleOptions,
+  type AssemblySaleValues,
+} from '../[id]/composicao/components/AssemblySaleOptions'
+import { updateAssembly } from '@/actions/assembly'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { useCompositionSale } from './useCompositionSale'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { FormInput } from '@/components/common/form/FormInput'
 import { FormSwitch } from '@/components/common/form/FormSwitch'
@@ -99,6 +107,7 @@ import {
   IconPencil,
   IconReceiptTax,
   IconHierarchy2,
+  IconCalculator,
   IconTrash,
 } from '@tabler/icons-react'
 import { ICON_SIZE } from '@/components/ui/icon'
@@ -152,7 +161,7 @@ export function suggestProductCode(name: string) {
   return code.slice(0, 5)
 }
 
-export type ProductTab = 'general' | 'composition' | 'fiscal'
+export type ProductTab = 'general' | 'composition' | 'simulation' | 'fiscal'
 
 interface Props {
   editMode?: boolean
@@ -295,6 +304,13 @@ function NewProductModal({
   useEffect(() => {
     if (open) setActiveTab(initialTab)
   }, [open, initialTab])
+  // O editor da composição só é montado quando a pessoa abre uma das abas dele
+  const [editorOpened, setEditorOpened] = useState(false)
+  useEffect(() => {
+    if (!open) setEditorOpened(false)
+    else if (activeTab === 'composition' || activeTab === 'simulation')
+      setEditorOpened(true)
+  }, [open, activeTab])
 
   const { data: product, isLoading } = useQuery({
     staleTime: Infinity,
@@ -478,8 +494,8 @@ function NewProductModal({
   const tableOnlyPrice = printTable && !showCompositionTab
   // Do PRO em diante, primeiro a composição e depois o preço (Maicol,
   // 31/12/2026): o produto novo não pergunta a unidade comercial nem o valor.
-  // Com o custo montado, os dois são definidos em Dados de venda, na página
-  // da composição. A gráfica, a locação e o terceirizado têm o preço próprio
+  // Com o custo montado, os dois são definidos no bloco Venda, abaixo da
+  // composição. A gráfica, a locação e o terceirizado têm o preço próprio
   const composeFirst =
     showCompositionTab && !editMode && (!structure || structure === 'STANDARD')
   useEffect(() => {
@@ -516,6 +532,192 @@ function NewProductModal({
       width="flex-[1_0_160px]"
     />
   )
+  // Do LITE em diante o descritivo técnico fecha o cadastro (Maicol,
+  // 02/01/2027); no START continua antes das chaves, como estava
+  const lateDescription = showCompositionTab || hasLiteProducts
+  const description = (
+    <>
+      <FormTextarea
+        name="technicalDescription"
+        label="Descritivo técnico"
+        placeholder="Digite aqui."
+      />
+      {/* O assistente escreve o descritivo do produto já cadastrado (IA-5,
+          seção 9) */}
+      {productId && (
+        <AiContextButton
+          label="Escrever descritivo com IA"
+          message="Escreva o descritivo técnico deste produto."
+          context={{ productId }}
+        />
+      )}
+    </>
+  )
+  const editSwitches = (
+    <div className="flex gap-6">
+      <div className="flex items-center gap-1.5">
+        <FormSwitch name="allowEditValues" label="Permitir editar valor" />
+        <AllowEditValueHint />
+      </div>
+      <div className="flex items-center gap-1.5">
+        <FormSwitch
+          name="allowEditDescription"
+          label="Permitir editar descrição"
+        />
+        <AllowEditDescriptionHint />
+      </div>
+    </div>
+  )
+  // A forma de venda do produto composto (Maicol, 02/01/2027): preço tabelado
+  // ou pela composição, escolhida aqui, onde estão a unidade e o preço
+  const compositionSale = useCompositionSale({
+    form,
+    product,
+    productId: productId ?? '',
+    enabled:
+      open &&
+      !!editMode &&
+      !!productId &&
+      showCompositionTab &&
+      structure === 'STANDARD',
+  })
+  // Do PRO em diante, no produto Padrão já cadastrado, a unidade e o preço
+  // ficam só na aba Composição, no bloco Venda, abaixo do que foi montado:
+  // primeiro se define a composição, depois se acertam os valores (Maicol,
+  // 02/01/2027). Vendendo pela composição, a unidade e o preço não são
+  // pedidos: a unidade gravada continua valendo para a medida do orçamento
+  const saleInComposition =
+    showCompositionTab &&
+    !!editMode &&
+    !!productId &&
+    structure === 'STANDARD' &&
+    items?.fields?.length === 1
+  // A medida no orçamento e o renomear das etapas, que ficavam só na página
+  // da composição: só o que foi mudado, gravado pelo Salvar da janela
+  const [saleOptions, setSaleOptions] = useState<AssemblySaleValues>({})
+  useEffect(() => {
+    setSaleOptions({})
+  }, [open, productId])
+  const hasSaleBlock = showCompositionTab && !!editMode && !!productId
+  const saleFields =
+    items?.fields?.length === 1 ? (
+      <>
+        {/* Primeira linha: Seletor de unidade comercial e valor unitário */}
+        {/* No Produto de gráfica do LITE o preço vem da
+                              tabela e a venda é por unidade: a linha do
+                              preço único não aparece (Maicol, 20/12/2026) */}
+        <div
+          className={
+            tableOnlyPrice || composeFirst
+              ? 'hidden'
+              : saleInComposition
+                ? 'flex w-full flex-wrap gap-4'
+                : 'flex flex-[3_0_380px] flex-wrap gap-4'
+          }
+        >
+          {compositionSale.available && (
+            <SellByCompositionSwitch
+              name="product-price-mode"
+              className="flex-[1_0_250px] pt-1"
+              byComposition={compositionSale.byComposition}
+              disabled={!compositionSale.canPick}
+              note={composeFirst ? undefined : compositionSale.note}
+              onChange={compositionSale.pick}
+            />
+          )}
+          {!compositionSale.byComposition && (
+            <>
+              <UnitOfMeasureField
+                name="items.0.unitKind"
+                requiredMark
+                width="flex-[1_0_225px]"
+              />
+              {soldByTable ? (
+                // O impresso do PRO é vendido pela tabela de
+                // valores (18/12/2026): no lugar do preço
+                // único, o aviso e o atalho para a tabela
+                <div className="flex flex-[1_0_140px] flex-col">
+                  <p className="mb-2 text-sm font-medium">Preço de venda</p>
+                  {/* Um botão só, com o nome do que abre
+                                    (Maicol, 18/12/2026) */}
+                  <Button
+                    type="button"
+                    variant="neutralOutline"
+                    LeftIcon={IconTable}
+                    className="w-full justify-center"
+                    onClick={() => setPriceTableOpen(true)}
+                  >
+                    Tabela de valores
+                  </Button>
+                </div>
+              ) : (
+                <UnitCostInput
+                  name="items.0.unitCost"
+                  width="flex-[1_0_140px]"
+                  index={0}
+                />
+              )}
+            </>
+          )}
+        </div>
+        {soldByTable && productId && (
+          <PriceTableDialog
+            open={priceTableOpen}
+            onOpenChange={setPriceTableOpen}
+            productId={productId}
+            productName={watch('name') || ''}
+            basePriceCents={Math.round(
+              convertRawToUnitCost(
+                watch('items.0.unitKind') || 'UNITY',
+                Number(watch('items.0.unitCost')) || 0,
+              ),
+            )}
+          />
+        )}
+        {/* Seção "Padrão de medidas do produto" */}
+        {!composeFirst &&
+          !compositionSale.byComposition &&
+          watch('items.0.unitKind') &&
+          watch('items.0.unitKind') !== 'UNITY' && (
+            <div className="w-full">
+              <div className="mb-2 flex items-center gap-1.5">
+                <h4 className="type-card-title">
+                  Padrão de medidas do produto
+                </h4>
+                <InfoHint title="Padrão de medidas do produto">
+                  <p>
+                    Informe a medida com que este produto costuma ser vendido: o
+                    tempo, a largura e a altura, o comprimento, o peso, conforme
+                    a unidade comercial.
+                  </p>
+                  <p>
+                    O orçamento já abre com essa medida, e o vendedor muda
+                    quando o pedido for diferente.
+                  </p>
+                  <p>
+                    O valor ao lado serve para você conferir o preço do produto
+                    nessa medida.
+                  </p>
+                </InfoHint>
+              </div>
+              <div className="flex flex-wrap gap-3 p-6 bg-blue-light-50 rounded-xl border border-blue-light-300">
+                <MeasurementInput
+                  control={control}
+                  index={0}
+                  unitKind={watch('items.0.unitKind')}
+                />
+                <FormBrlInput
+                  name={`items.0.salePrice`}
+                  label="Valor"
+                  startAdornment={<>R$</>}
+                  width="flex-[1_0_140px]"
+                  disabled
+                />
+              </div>
+            </div>
+          )}
+      </>
+    ) : null
   const showAdvancedSale =
     items?.fields?.length === 1 &&
     ((showVariationsBlock && !printTable) ||
@@ -649,12 +851,20 @@ function NewProductModal({
       ...minimums,
       imageUrl: data.imageUrl || null,
       imageSize: data.imageSize || null,
+      ...compositionSale.body,
       items: data.items?.map((item, itemIndex) => ({
         id: editMode ? item.id : undefined,
         name: item.name,
         unitKind: item.unitKind,
         // Sem preço, e não preço zero: ele vem depois da composição
-        unitCost: composeFirst ? null : item.unitCost,
+        // Pela composição, o preço não vai: mandá-lo voltaria ao tabelado
+        unitCost: composeFirst
+          ? null
+          : itemIndex === 0 &&
+              data.items.length === 1 &&
+              compositionSale.keepsPrice(item.unitKind)
+            ? undefined
+            : item.unitCost,
         salePrice: item.salePrice,
         // ✅ Valores brutos das dimensões (enviados conforme preenchidos pelo usuário)
         // No impresso (tipo Gráfica) a largura e a altura são o tamanho da
@@ -823,6 +1033,29 @@ function NewProductModal({
         }
       }
 
+      const saleError = await compositionSale.afterSave(
+        data.items?.[0]?.unitKind,
+      )
+      if (saleError) {
+        toast.warning(
+          `Produto salvo, mas a venda pela composição não foi gravada: ${saleError}`,
+        )
+      }
+      if (hasSaleBlock && productId && Object.keys(saleOptions).length) {
+        const optionsRes = await updateAssembly({
+          productId,
+          values: saleOptions,
+        })
+        if (!optionsRes.success) {
+          toast.warning(
+            `Produto salvo, mas a medida no orçamento não foi gravada: ${optionsRes.message}`,
+          )
+        }
+        await queryClient.invalidateQueries({
+          queryKey: ['assembly', productId],
+        })
+      }
+
       const intent = afterSave.current
       afterSave.current = null
       if (!insertAnother || intent) {
@@ -864,10 +1097,12 @@ function NewProductModal({
   // O Tabs desmonta a aba inativa, então o <form id="new-product"> não existe no
   // DOM enquanto "Dados fiscais" está aberta e um submit nativo não encontraria
   // o formulário. Disparar o handleSubmit direto salva a partir de qualquer aba.
-  const handleSave = handleSubmit(onSubmit, () => {
+  const handleSave = handleSubmit(onSubmit, (errors) => {
     afterSave.current = null
-    // Os campos inválidos estão na aba Produto — traz o usuário até eles
-    setActiveTab('general')
+    // Leva até a aba do campo inválido: no PRO, a unidade e o preço ficam na
+    // aba Composição
+    const onlySale = Object.keys(errors).every((key) => key === 'items')
+    setActiveTab(saleInComposition && onlySale ? 'composition' : 'general')
     toast.error('Verifique os campos obrigatórios do produto.')
   })
 
@@ -908,7 +1143,7 @@ function NewProductModal({
       <Dialog open={open} onOpenChange={handleToggleModal}>
         <DialogContent
           className={cn(
-            activeTab === 'composition'
+            activeTab === 'composition' || activeTab === 'simulation'
               ? 'sm:max-w-[1180px]'
               : 'sm:max-w-[855px]',
           )}
@@ -962,6 +1197,18 @@ function NewProductModal({
                       Composição
                     </TabsTrigger>
                   )}
+                  {/* A simulação e o resumo por recurso saíram da frente da
+                      composição (Maicol, 02/01/2027) */}
+                  {showCompositionTab && editMode && productId && (
+                    <TabsTrigger value="simulation">
+                      <IconCalculator
+                        aria-hidden
+                        size={ICON_SIZE.sm}
+                        className="mr-1.5"
+                      />
+                      {structure === 'SHEET' ? 'Resumo' : 'Simulação'}
+                    </TabsTrigger>
+                  )}
                   {showFiscalTab && (
                     <TabsTrigger value="fiscal">
                       <IconReceiptTax
@@ -1010,6 +1257,34 @@ function NewProductModal({
                             name="sectorId"
                             label="Setor"
                             requiredMark
+                            labelSuffix={
+                              showCompositionTab || hasLiteProducts ? (
+                                <InfoHint title="Setor">
+                                  <p>
+                                    Escolha o setor onde este produto é
+                                    produzido.
+                                  </p>
+                                  {showCompositionTab ? (
+                                    <p>
+                                      Se ele passa por mais de um, escolha o que
+                                      começa a produção. Os outros setores
+                                      entram na Composição.
+                                    </p>
+                                  ) : canShowProductionStages ? (
+                                    <p>
+                                      Se ele passa por mais de um, escolha o
+                                      principal. Os outros setores entram nas
+                                      etapas de produção.
+                                    </p>
+                                  ) : (
+                                    <p>
+                                      Se ele passa por mais de um, escolha o
+                                      principal.
+                                    </p>
+                                  )}
+                                </InfoHint>
+                              ) : undefined
+                            }
                             width="flex-[1_0_190px]"
                           />
                           <div className="flex flex-[1_0_190px] gap-2">
@@ -1095,111 +1370,7 @@ function NewProductModal({
                           />
                         </div>
                       </div>
-                      {items?.fields?.length === 1 && (
-                        <>
-                          {/* Primeira linha: Seletor de unidade comercial e valor unitário */}
-                          {/* No Produto de gráfica do LITE o preço vem da
-                              tabela e a venda é por unidade: a linha do
-                              preço único não aparece (Maicol, 20/12/2026) */}
-                          <div
-                            className={
-                              tableOnlyPrice || composeFirst
-                                ? 'hidden'
-                                : 'flex flex-[3_0_380px] flex-wrap gap-4'
-                            }
-                          >
-                            <UnitOfMeasureField
-                              name="items.0.unitKind"
-                              requiredMark
-                              width="flex-[1_0_225px]"
-                            />
-                            {soldByTable ? (
-                              // O impresso do PRO é vendido pela tabela de
-                              // valores (18/12/2026): no lugar do preço
-                              // único, o aviso e o atalho para a tabela
-                              <div className="flex flex-[1_0_140px] flex-col">
-                                <p className="mb-2 text-sm font-medium">
-                                  Preço de venda
-                                </p>
-                                {/* Um botão só, com o nome do que abre
-                                    (Maicol, 18/12/2026) */}
-                                <Button
-                                  type="button"
-                                  variant="neutralOutline"
-                                  LeftIcon={IconTable}
-                                  className="w-full justify-center"
-                                  onClick={() => setPriceTableOpen(true)}
-                                >
-                                  Tabela de valores
-                                </Button>
-                              </div>
-                            ) : (
-                              <UnitCostInput
-                                name="items.0.unitCost"
-                                width="flex-[1_0_140px]"
-                                index={0}
-                              />
-                            )}
-                          </div>
-                          {soldByTable && productId && (
-                            <PriceTableDialog
-                              open={priceTableOpen}
-                              onOpenChange={setPriceTableOpen}
-                              productId={productId}
-                              productName={watch('name') || ''}
-                              basePriceCents={Math.round(
-                                convertRawToUnitCost(
-                                  watch('items.0.unitKind') || 'UNITY',
-                                  Number(watch('items.0.unitCost')) || 0,
-                                ),
-                              )}
-                            />
-                          )}
-                          {/* Seção "Padrão de medidas do produto" */}
-                          {!composeFirst &&
-                            watch('items.0.unitKind') &&
-                            watch('items.0.unitKind') !== 'UNITY' && (
-                              <div className="w-full">
-                                <div className="mb-2 flex items-center gap-1.5">
-                                  <h4 className="type-card-title">
-                                    Padrão de medidas do produto
-                                  </h4>
-                                  <InfoHint title="Padrão de medidas do produto">
-                                    <p>
-                                      Informe a medida com que este produto
-                                      costuma ser vendido: o tempo, a largura e
-                                      a altura, o comprimento, o peso, conforme
-                                      a unidade comercial.
-                                    </p>
-                                    <p>
-                                      O orçamento já abre com essa medida, e o
-                                      vendedor muda quando o pedido for
-                                      diferente.
-                                    </p>
-                                    <p>
-                                      O valor ao lado serve para você conferir o
-                                      preço do produto nessa medida.
-                                    </p>
-                                  </InfoHint>
-                                </div>
-                                <div className="flex flex-wrap gap-3 p-6 bg-blue-light-50 rounded-xl border border-blue-light-300">
-                                  <MeasurementInput
-                                    control={control}
-                                    index={0}
-                                    unitKind={watch('items.0.unitKind')}
-                                  />
-                                  <FormBrlInput
-                                    name={`items.0.salePrice`}
-                                    label="Valor"
-                                    startAdornment={<>R$</>}
-                                    width="flex-[1_0_140px]"
-                                    disabled
-                                  />
-                                </div>
-                              </div>
-                            )}
-                        </>
-                      )}
+                      {!saleInComposition && saleFields}
                       {items?.fields?.length > 1 &&
                         items?.fields?.map((item, index) => (
                           <div
@@ -1292,45 +1463,13 @@ function NewProductModal({
                       {composeFirst && (
                         <p className="w-full rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray">
                           Ao salvar, você monta a composição. A unidade
-                          comercial e o preço de venda vêm depois, em Dados de
-                          venda, já com o custo calculado.
+                          comercial e o preço de venda vêm depois, no bloco
+                          Venda, já com o custo calculado.
                         </p>
                       )}
                       {isOutsourced && <OutsourcedProductFields />}
-                      {!printTable && (
-                        <>
-                          <FormTextarea
-                            name="technicalDescription"
-                            label="Descritivo técnico"
-                            placeholder="Digite aqui."
-                          />
-                          {/* O assistente escreve o descritivo do produto já
-                            cadastrado (IA-5, seção 9) */}
-                          {productId && (
-                            <AiContextButton
-                              label="Escrever descritivo com IA"
-                              message="Escreva o descritivo técnico deste produto."
-                              context={{ productId }}
-                            />
-                          )}
-                          <div className="flex gap-6">
-                            <div className="flex items-center gap-1.5">
-                              <FormSwitch
-                                name="allowEditValues"
-                                label="Permitir editar valor"
-                              />
-                              <AllowEditValueHint />
-                            </div>
-                            <div className="flex items-center gap-1.5">
-                              <FormSwitch
-                                name="allowEditDescription"
-                                label="Permitir editar descrição"
-                              />
-                              <AllowEditDescriptionHint />
-                            </div>
-                          </div>
-                        </>
-                      )}
+                      {!printTable && !lateDescription && description}
+                      {!printTable && editSwitches}
                       {/* Configurações avançadas de venda (16/11/2026): o
                           produto é composto acima (dados e unidades de
                           venda); numa sanfona ficam o terceirizado e as
@@ -1426,40 +1565,8 @@ function NewProductModal({
                           )}
                         </>
                       )}
-                      {printTable && (
-                        <>
-                          <FormTextarea
-                            name="technicalDescription"
-                            label="Descritivo técnico"
-                            placeholder="Digite aqui."
-                          />
-                          {/* O assistente escreve o descritivo do produto já
-                            cadastrado (IA-5, seção 9) */}
-                          {productId && (
-                            <AiContextButton
-                              label="Escrever descritivo com IA"
-                              message="Escreva o descritivo técnico deste produto."
-                              context={{ productId }}
-                            />
-                          )}
-                          <div className="flex gap-6">
-                            <div className="flex items-center gap-1.5">
-                              <FormSwitch
-                                name="allowEditValues"
-                                label="Permitir editar valor"
-                              />
-                              <AllowEditValueHint />
-                            </div>
-                            <div className="flex items-center gap-1.5">
-                              <FormSwitch
-                                name="allowEditDescription"
-                                label="Permitir editar descrição"
-                              />
-                              <AllowEditDescriptionHint />
-                            </div>
-                          </div>
-                        </>
-                      )}
+                      {printTable && !lateDescription && description}
+                      {printTable && editSwitches}
                       {/* Complementos (Maicol, 20/12/2026): o que se
                           acrescenta ao item depois de lançado, em qualquer
                           produto do LITE em diante. O produto precisa existir
@@ -1625,31 +1732,80 @@ function NewProductModal({
                           </>
                         </ProductFormAccordion>
                       )}
+                      {lateDescription && description}
                     </form>
                   </Form>
                 </TabsContent>
 
-                {showCompositionTab && (
-                  <TabsContent value="composition" className="mt-0 p-6">
-                    {editMode && productId ? (
+                {/* A composição e a simulação são o mesmo editor, que continua
+                    montado na troca de aba: a medida simulada não se perde */}
+                {showCompositionTab &&
+                  editMode &&
+                  productId &&
+                  editorOpened && (
+                    <div
+                      role="tabpanel"
+                      className="p-6"
+                      hidden={
+                        !['composition', 'simulation'].includes(activeTab)
+                      }
+                    >
                       <TooltipProvider>
-                        <div className="space-y-5">
-                          <AssemblyEditor productId={productId} embedded />
-                        </div>
+                        <AssemblyEditor
+                          productId={productId}
+                          embedded
+                          section={
+                            activeTab === 'simulation'
+                              ? 'simulation'
+                              : 'composition'
+                          }
+                        />
                       </TooltipProvider>
-                    ) : (
-                      <div className="flex flex-col items-center gap-3 py-16 text-center">
-                        <FeaturedIcon tone="brand" Icon={IconHierarchy2} />
-                        <p className="text-base font-semibold text-gray-700">
-                          O fluxo de etapas vem depois de salvar
-                        </p>
-                        <p className="max-w-md text-sm text-gray">
-                          Preencha a aba Produto e salve. O produto reabre nesta
-                          aba para você montar as etapas, com os processos,
-                          materiais e tempos de cada uma.
-                        </p>
-                      </div>
-                    )}
+                    </div>
+                  )}
+                {/* O bloco Venda, abaixo da composição. Sempre montado: o
+                    Salvar vale a partir de qualquer aba */}
+                {hasSaleBlock && (
+                  <div
+                    className="px-6 pb-6"
+                    hidden={activeTab !== 'composition'}
+                  >
+                    <Form {...form}>
+                      {/* Sem nada a mostrar (a composição ainda não foi
+                          lida), o bloco não aparece vazio */}
+                      <Card className="[&:has([data-sale-content]:empty)]:hidden">
+                        <CardHeader>
+                          <CardTitle>Venda</CardTitle>
+                        </CardHeader>
+                        <CardContent
+                          data-sale-content
+                          className="flex flex-col gap-4 px-6 pb-6"
+                        >
+                          {saleInComposition && saleFields}
+                          <AssemblySaleOptions
+                            productId={productId ?? ''}
+                            enabled={open && hasSaleBlock}
+                            value={saleOptions}
+                            onChange={setSaleOptions}
+                          />
+                        </CardContent>
+                      </Card>
+                    </Form>
+                  </div>
+                )}
+                {showCompositionTab && !(editMode && productId) && (
+                  <TabsContent value="composition" className="mt-0 p-6">
+                    <div className="flex flex-col items-center gap-3 py-16 text-center">
+                      <FeaturedIcon tone="brand" Icon={IconHierarchy2} />
+                      <p className="text-base font-semibold text-gray-700">
+                        O fluxo de etapas vem depois de salvar
+                      </p>
+                      <p className="max-w-md text-sm text-gray">
+                        Preencha a aba Produto e salve. O produto reabre nesta
+                        aba para você montar as etapas, com os processos,
+                        materiais e tempos de cada uma.
+                      </p>
+                    </div>
                   </TabsContent>
                 )}
 

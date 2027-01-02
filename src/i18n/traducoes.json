@@ -29834,5 +29834,141 @@
   "90f7d54c52": {
     "es": "al contado",
     "en": "paid in full"
+  },
+  "722c192618": {
+    "es": "El valor de venta acompaña la composición.",
+    "en": "The sale price follows the composition."
+  },
+  "7ad665bb93": {
+    "es": "El resumen aparece cuando la composición tenga recursos.",
+    "en": "The summary appears once the composition has resources."
+  },
+  "bdbcfa102f": {
+    "es": "Forma de venta",
+    "en": "Pricing method"
+  },
+  "707ff424cf": {
+    "es": "Elija Precio de tabla para vender siempre al precio que usted indique.",
+    "en": "Choose List price to always sell at the price you enter."
+  },
+  "1afdbe580a": {
+    "es": "Elija Por la composición para que el precio salga de lo que se armó en ella.",
+    "en": "Choose By composition to get the price from what was built in it."
+  },
+  "3aec14c4f9": {
+    "es": "Producto guardado, pero la venta por la composición no se guardó: {saleError}",
+    "en": "Product saved, but selling by composition was not saved: {saleError}"
+  },
+  "493b6fe0ba": {
+    "es": "Elija el sector donde se produce este producto.",
+    "en": "Choose the department where this product is made."
+  },
+  "fd45713778": {
+    "es": "Si pasa por más de uno, elija el que inicia la producción. Los otros sectores entran en la Composición.",
+    "en": "If it goes through more than one, choose the one that starts production. The other departments go in the Composition."
+  },
+  "7d5310b17f": {
+    "es": "Si pasa por más de uno, elija el principal. Los otros sectores entran en las etapas de producción.",
+    "en": "If it goes through more than one, choose the main one. The other departments go in the production stages."
+  },
+  "ffb0beab93": {
+    "es": "Si pasa por más de uno, elija el principal.",
+    "en": "If it goes through more than one, choose the main one."
+  },
+  "e9134cea2e": {
+    "es": "Cambie el material, la cantidad o la medida. El valor del ítem se recalcula.",
+    "en": "Change the material, quantity or size. The item value is recalculated."
+  },
+  "e095c9e389": {
+    "es": "Se recalcula si el ítem cambia.",
+    "en": "It is recalculated if the item changes."
+  },
+  "e3c3f00266": {
+    "es": "Queda como está si el ítem cambia.",
+    "en": "It stays as is if the item changes."
+  },
+  "79b9d5da34": {
+    "es": "Medida del papel:",
+    "en": "Paper size:"
+  },
+  "41e3445665": {
+    "es": "{sheetWidth} × {sheetHeight} mm",
+    "en": "{sheetWidth} × {sheetHeight} mm"
+  },
+  "ab87535317": {
+    "es": "Informe la cantidad y la medida del ítem para calcular el valor.",
+    "en": "Enter the item's quantity and size to calculate the value."
+  },
+  "27cdbfeaae": {
+    "es": "El ítem está sin descripción. Active \"Permitir editar descripción\" en el registro del producto para informarla.",
+    "en": "The item has no description. Turn on \"Allow editing description\" in the product record to enter one."
+  },
+  "fa4f8965e3": {
+    "es": "Revise los campos del ítem.",
+    "en": "Check the item fields."
+  },
+  "9d92a887e9": {
+    "es": "Informa el tiempo total de trabajo. Con dos personas juntas, informa el doble.",
+    "en": "Enter the total working time. With two people together, enter double."
+  },
+  "d18f11c84a": {
+    "es": "El tiempo mínimo evita que la pieza pequeña salga con un tiempo irreal: la preparación que existe incluso para una unidad.",
+    "en": "The minimum time keeps a small piece from getting an unrealistic time: the setup that exists even for a single unit."
+  },
+  "f56cca3191": {
+    "es": "Cambia el material. La cantidad y la medida son las del ítem.",
+    "en": "Change the material. The quantity and the size are the item's."
+  },
+  "b8877739c0": {
+    "es": "Nada que cambiar aquí: la cantidad y la medida son las del ítem.",
+    "en": "Nothing to change here: the quantity and the size are the item's."
+  },
+  "fe91fc6585": {
+    "es": "Marca los procesos de {itemName}. Desmarcar los quita del ítem.",
+    "en": "Check the processes for {itemName}. Unchecking removes them from the item."
+  },
+  "c69c322597": {
+    "es": "El precio de la hora se define en el R$ de cada sector, aquí o en",
+    "en": "The hourly price is set with the R$ button of each sector, here or in"
+  },
+  "42305cd562": {
+    "es": "El precio de cada configuración se define en su R$, en Configuraciones productivas.",
+    "en": "The price of each setup is set with its R$ button, under Production setups."
+  },
+  "a98a053aa3": {
+    "es": "Este bien está en un grupo de bienes equivalentes: el precio es el del grupo y vale para todos sus bienes.",
+    "en": "This asset belongs to a group of equivalent assets: the price is the group's and applies to all of its assets."
+  },
+  "65912a9743": {
+    "es": "Permitir renombrar etapas",
+    "en": "Allow renaming stages"
+  },
+  "3de22f3526": {
+    "es": "Vender por la composición",
+    "en": "Sell by the composition"
+  },
+  "d23b790513": {
+    "es": "Actívalo para que el precio salga de lo que se montó en la composición.",
+    "en": "Turn it on for the price to come from what was built in the composition."
+  },
+  "95cd4593d2": {
+    "es": "Desactivada, vale el precio que informes.",
+    "en": "When off, the price you enter applies."
+  },
+  "5e231d606b": {
+    "es": "Producto guardado, pero la medida en el presupuesto no se grabó: {message}",
+    "en": "Product saved, but the size in the quote was not saved: {message}"
+  },
+  "b0d9214720": {
+    "es": "Al guardar, montas la composición. La unidad comercial y el precio de venta vienen después, en el bloque Venta, ya con el costo calculado.",
+    "en": "After saving, you build the composition. The commercial unit and the sale price come next, in the Sale block, with the cost already calculated."
+  },
+  "de8a4f0518": {
+    "es": "{calculated} por {valor}",
+    "en": "{calculated} per {valor}"
+  },
+  "3b023e45c9": {
+    "es": ", calculado por la composición.",
+    "en": ", calculated by the composition."
   }
 }

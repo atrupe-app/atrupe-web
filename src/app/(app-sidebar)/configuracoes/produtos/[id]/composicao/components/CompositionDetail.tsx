@@ -17,7 +17,10 @@ import { unitSymbol, type UnitKind } from '../assembly'
 import { FEATURES } from '@/consts/features'
 
 // Third-party
+import { useEffect } from 'react'
+import { useRouter } from '@/hooks/useRouter'
 import { useQuery } from '@tanstack/react-query'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 
 interface Props {
   id: string
@@ -27,6 +30,17 @@ interface Props {
 // área 8 §3.4.1), com as variações dentro dela, e os campos que o vendedor
 // preenche.
 export function CompositionDetail({ id }: Props) {
+  // A composição passou a ser montada só na janela do produto (Maicol,
+  // 02/01/2027): a unidade e o preço estavam em dois lugares. Quem chega por
+  // um endereço antigo é levado à janela, na aba Composição
+  const router = useRouter()
+  const { hasFeature } = usePlanFeatures()
+  const inWindow = hasFeature(FEATURES.COSTS.COST_BASE)
+  useEffect(() => {
+    if (inWindow) {
+      router.replace(`/configuracoes/produtos?produto=${id}&aba=composicao`)
+    }
+  }, [inWindow, id, router])
   // O cabeçalho mostra o produto do cadastro (nome, código, unidade), como
   // o diálogo do produto; o mock só serve aos exemplos sem cadastro
   const isCatalogId = /^[0-9a-f-]{32,36}$/i.test(id)
@@ -46,7 +60,7 @@ export function CompositionDetail({ id }: Props) {
   ]
 
   // O Topbar não espera a composição: o título entra quando chegar
-  if (isLoading)
+  if (isLoading || inWindow)
     return (
       <AssemblyEditorSkeleton
         topbar={{ title: title || '', previousPage: '/configuracoes/produtos' }}

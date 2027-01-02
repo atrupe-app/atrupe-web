@@ -63,13 +63,12 @@ test.describe('Processos (PRO)', () => {
     await save.click()
 
     await expect(page.getByText('Processo criado')).toBeVisible()
-    // Reabre na aba Composição; a simulação fica no botão Simular, separada
-    // da composição (28/10/2026)
+    // Reabre na aba Composição; a simulação fica na aba dela (02/01/2027)
     const editor = page.getByRole('dialog')
     await expect(
       editor.getByRole('tab', { name: /Composição/ }),
     ).toHaveAttribute('data-state', 'active')
-    await expect(editor.getByRole('button', { name: 'Simular' })).toBeVisible()
+    await expect(editor.getByRole('tab', { name: 'Simulação' })).toBeVisible()
     await page.keyboard.press('Escape')
 
     const row = processRow(page, name)
