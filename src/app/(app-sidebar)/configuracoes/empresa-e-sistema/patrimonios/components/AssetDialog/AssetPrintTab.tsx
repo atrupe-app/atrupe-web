@@ -48,6 +48,19 @@ const BLACK_LABEL = 'Preto e branco (1x0, 1x1)'
 const looksColor = (name: string) => /color|cor\b|cmyk/i.test(name)
 const looksBlack = (name: string) => /pret|p&b|\bpb\b|mono/i.test(name)
 
+// A explicação da impressora digital: fica ao lado do título da seção
+export function PrintHint() {
+  return (
+    <InfoHint title="Impressora digital">
+      <p>Diga como você vende a impressão desta máquina.</p>
+      <p>
+        Os produtos que imprimem nela passam a oferecer só essas cores. Os
+        papéis você escolhe em cada produto, na composição.
+      </p>
+    </InfoHint>
+  )
+}
+
 export function AssetPrintTab({
   asset,
   canEdit,
@@ -214,17 +227,6 @@ export function AssetPrintTab({
 
   return (
     <fieldset disabled={!canEdit || saving} className="space-y-5">
-      <div className="flex items-center gap-1.5 text-xs text-gray">
-        Como funciona
-        <InfoHint title="Impressora digital">
-          <p>Diga como você vende a impressão desta máquina.</p>
-          <p>
-            Os produtos que imprimem nela passam a oferecer só essas cores. Os
-            papéis você escolhe em cada produto, na composição.
-          </p>
-        </InfoHint>
-      </div>
-
       <SaleQuestion value={sale} onChange={changeSale} />
 
       {missingSetup && (

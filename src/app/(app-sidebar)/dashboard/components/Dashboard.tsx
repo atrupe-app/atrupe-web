@@ -1,5 +1,6 @@
 'use client'
 
+import { HelpButton } from '@/components/common/HelpButton'
 import { useMemo, useState } from 'react'
 
 import { IconEye, IconEyeOff } from '@tabler/icons-react'
@@ -225,6 +226,7 @@ function DashboardContent() {
             <DashboardPeriodFilter value={period} onChange={setPeriod} />
           )}
           <ToggleValuesButton />
+          <HelpButton />
           <ReleaseNotesBell />
         </div>
       </div>

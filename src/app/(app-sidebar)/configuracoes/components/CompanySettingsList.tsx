@@ -1,6 +1,7 @@
 'use client'
 
 // Next Imports
+import { HelpButton } from '@/components/common/HelpButton'
 import Link from 'next/link'
 
 // UI component Imports
@@ -60,7 +61,10 @@ export function CompanySettingsList({
       {visibleSettings.map((setting, index) => (
         <div key={index} className="space-y-4">
           {setting.category ? (
-            <h1 className="type-page-title">{setting.category}</h1>
+            <div className="flex items-center justify-between gap-4">
+              <h1 className="type-page-title">{setting.category}</h1>
+              {index === 0 ? <HelpButton /> : null}
+            </div>
           ) : null}
           <div className="space-y-4">
             {setting.items.map((item, itemIndex) => (

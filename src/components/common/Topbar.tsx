@@ -24,9 +24,6 @@ import { Skeleton } from '../ui/skeleton'
 import { HelpButton } from './HelpButton'
 import { ReleaseNotesBell } from './ReleaseNotes/ReleaseNotesBell'
 
-// Hooks
-import { useHelpData } from '@/hooks/queries/useHelpData'
-
 // Revisão (temporário)
 
 export type TabNavType = {
@@ -76,10 +73,6 @@ export function Topbar({
   classNames,
   countsLoading,
 }: Props) {
-  const { helpData } = useHelpData()
-  const hasHelpContent =
-    helpData && (helpData.video || (helpData.files?.length ?? 0) > 0)
-
   // Aba marcada no clique, antes de a página nova chegar
   // (design/openspec/changes/archive/2026-10-07-microinteracoes, Decisão 5)
   const [selectedTab, setSelectedTab] = useState(activeTab)
@@ -158,12 +151,17 @@ export function Topbar({
             primaryCta && !label && 'max-sm:[&>*:last-child]:grow',
           )}
         >
-          {hasHelpContent && !label ? <HelpButton data={helpData} /> : null}
           {secondaryCta || null}
           {primaryCta || null}
           {iconCta || null}
-          {/* As novidades do sistema (19/11/2026), no topo de toda tela */}
-          {!label ? <ReleaseNotesBell /> : null}
+          {/* A ajuda e as novidades do sistema (19/11/2026), no topo de toda
+              tela. Juntas, para o sino não esticar sozinho no celular */}
+          {!label ? (
+            <div className="flex items-center gap-3">
+              <HelpButton />
+              <ReleaseNotesBell />
+            </div>
+          ) : null}
         </div>
       </div>
       {tabs?.length ? (

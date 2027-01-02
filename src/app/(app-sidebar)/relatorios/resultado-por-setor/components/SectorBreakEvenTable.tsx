@@ -10,6 +10,8 @@
 // setor" da Base de custos: os produtivos, com o ponto, e os administrativos,
 // cujo custo é o que os produtivos recebem. Só no plano com a Base de custos
 // e para quem a vê: sem isso a API não responde e o quadro não aparece.
+// As barras do ponto de equilíbrio ficam ao lado dos cartões, embaixo do
+// "Geral" (SectorBreakEvenChart).
 
 // React / Next
 import { Fragment, useState } from 'react'
@@ -31,7 +33,6 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 
 // Components
 import { ActionButton } from '@/components/common/ActionButton'
-import { BreakEvenBars } from '@/components/common/charts/BreakEvenBars'
 
 // Actions
 import { getSectorBreakEven } from '@/actions/sector-report'
@@ -138,19 +139,6 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
         label !== 'Terceirizado' || part.value > 0 || part.cost > 0,
     )
 
-  // As barras: a despesa fixa é o custo do setor no período (o do mês, pelos
-  // meses ou pelos dias, como no gráfico da empresa); a variável acompanha o
-  // serviço vendido. Só o setor que tem custo ou vendeu serviço
-  const periodFactor = data.months ?? Math.max(data.days, 1) / 30
-  const bars = productive
-    .filter((row) => (row.totalCost ?? 0) > 0 || row.sold > 0)
-    .map((row) => ({
-      name: row.name,
-      fixed: Math.round((row.totalCost ?? 0) * periodFactor),
-      variable: Math.round((row.sold * data.chargesPercent) / 100),
-      revenue: row.sold,
-    }))
-
   // ActionButton usa Tooltip, que exige um TooltipProvider acima
   return (
     <Card>
@@ -158,22 +146,6 @@ export function SectorBreakEvenTable({ searchParams }: SearchParamsType) {
         <CardTitle>Custo e ponto de equilíbrio por setor</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* As barras do ponto de equilíbrio, um par por setor (Maicol,
-            01/01/2027): a despesa do setor no período e o serviço que ele
-            vendeu */}
-        {bars.length > 0 && (
-          <div className="px-6">
-            <BreakEvenBars
-              grouped
-              title="Despesa e serviço vendido por setor"
-              revenueLabel="Serviço vendido"
-              groups={bars}
-            >
-              A despesa fixa é o custo do setor no período. A variável cresce
-              com o serviço vendido: tributação, comissão e custo financeiro.
-            </BreakEvenBars>
-          </div>
-        )}
         <TooltipProvider>
           {productive.length > 0 && (
             <Table>

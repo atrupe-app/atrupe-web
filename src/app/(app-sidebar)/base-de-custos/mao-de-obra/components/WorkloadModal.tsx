@@ -27,6 +27,12 @@ import {
   formatHoursLabel,
 } from '@/components/common/RateInput'
 
+import {
+  SUMMARY_CARD,
+  SUMMARY_LINE,
+  SUMMARY_TITLE,
+} from '../../../precificacao/components/PriceBoard'
+
 // Types
 import type { LaborSector } from '../../types'
 
@@ -34,7 +40,7 @@ import type { LaborSector } from '../../types'
 import { updateLaborHours } from '@/actions/cost-base'
 
 // Hooks / Store / Consts
-import { formatCurrencyToBrl } from '@/lib/utils'
+import { cn, formatCurrencyToBrl } from '@/lib/utils'
 
 // Third-party
 import { toast } from 'sonner'
@@ -94,43 +100,45 @@ export function WorkloadModal({ sector, open, onOpenChange }: Props) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[640px]">
         <DialogHeader>
-          <div className="flex items-center gap-4">
-            <DialogTitle>Carga de produção por colaborador</DialogTitle>
-            <DialogDescription className="sr-only">
-              Informe quantas horas cada colaborador dedica à produção do setor.
-            </DialogDescription>
-          </div>
+          <DialogTitle>Carga de produção por colaborador</DialogTitle>
+          <DialogDescription>{sector?.name}</DialogDescription>
         </DialogHeader>
-        <DialogBody>
-          <div className="grid grid-cols-3 gap-4 pb-5 max-sm:grid-cols-2">
-            <div>
-              <p className="type-kpi-label">Custo distribuído</p>
-              <p className="type-kpi-value">
-                {cost ? formatCurrencyToBrl(cost) : '-'}
-              </p>
-            </div>
-            <div>
-              <p className="type-kpi-label">Carga horária estimada</p>
-              <p className="type-kpi-value">
-                {totalHours ? formatHoursLabel(totalHours) : '-'}
-              </p>
-            </div>
-            <div>
-              <p className="type-kpi-label">Custo hora estimado</p>
-              <p className="type-kpi-value">
-                {costPerHour ? formatCurrencyToBrl(costPerHour) : '-'}
-              </p>
-            </div>
+        {/* Os quadros são os da janela de precificação (Maicol, 01/01/2027) */}
+        <DialogBody className="space-y-4">
+          <div className="grid grid-cols-3 gap-4 max-sm:grid-cols-1">
+            {[
+              {
+                label: 'Custo distribuído',
+                value: cost ? formatCurrencyToBrl(cost) : '-',
+              },
+              {
+                label: 'Carga horária estimada',
+                value: totalHours ? formatHoursLabel(totalHours) : '-',
+              },
+              {
+                label: 'Custo hora estimado',
+                value: costPerHour ? formatCurrencyToBrl(costPerHour) : '-',
+              },
+            ].map((card) => (
+              <div key={card.label} className={SUMMARY_CARD}>
+                <p className={SUMMARY_TITLE}>{card.label}</p>
+                <p className="type-kpi-value px-4 py-3">{card.value}</p>
+              </div>
+            ))}
           </div>
 
           {sector?.collaborators.length ? (
-            <div className="space-y-4">
-              {sector.collaborators.map((person) => (
+            <div className={SUMMARY_CARD}>
+              <p className={SUMMARY_TITLE}>Colaboradores</p>
+              {sector.collaborators.map((person, index) => (
                 <div
                   key={person.id}
-                  className="flex flex-wrap items-center gap-4"
+                  className={cn(
+                    'flex flex-wrap items-center gap-4 px-4 py-3',
+                    index < sector.collaborators.length - 1 && SUMMARY_LINE,
+                  )}
                 >
-                  <div className="min-w-[160px]">
+                  <div className="w-[180px]">
                     <p className="text-sm font-medium">{person.name}</p>
                     <p className="text-sm text-gray">{person.role}</p>
                   </div>
@@ -168,11 +176,14 @@ export function WorkloadModal({ sector, open, onOpenChange }: Props) {
               ))}
             </div>
           ) : (
-            <EmptyState
-              iconType="data"
-              title="Nenhum colaborador ativo neste setor"
-              description="Para estimar o custo hora deste setor é necessário ao menos um colaborador cadastrado."
-            />
+            <div className={SUMMARY_CARD}>
+              <p className={SUMMARY_TITLE}>Colaboradores</p>
+              <EmptyState
+                iconType="data"
+                title="Nenhum colaborador ativo neste setor"
+                description="Para estimar o custo hora deste setor é necessário ao menos um colaborador cadastrado."
+              />
+            </div>
           )}
         </DialogBody>
         <DialogFooter>

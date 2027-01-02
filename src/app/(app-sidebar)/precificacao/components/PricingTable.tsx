@@ -122,7 +122,13 @@ export function PricingTable({
                 {/* Código e setor podem vir nulos (o grupo de bens não tem
                     código) */}
                 <p className="text-sm text-gray">
-                  {[item.code, item.sector].filter(Boolean).join(' · ') || '-'}
+                  {[
+                    item.code,
+                    // Na mão de obra o item é o próprio setor
+                    item.sector === item.name ? null : item.sector,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ') || '-'}
                 </p>
                 {/* Junto do nome, e não na coluna Status: numa janela estreita
                     as últimas colunas ficam fora da vista (30/12/2026). O

@@ -4,7 +4,7 @@
 // (26/11/2026)
 //
 // Altura mínima, e não fixa (02/12/2026): com `h-full`, a página longa passava
-// da altura do embrulho e o <main> perdia o espaço do pé (o pb-36 do layout).
+// da altura do embrulho e o <main> perdia o espaço do pé (o pb-24 do layout).
 // Os botões flutuantes do suporte e do assistente cobriam o fim da tela, como
 // a paginação. Medido no Chromium: 0 px depois do conteúdo, contra 144 px.
 

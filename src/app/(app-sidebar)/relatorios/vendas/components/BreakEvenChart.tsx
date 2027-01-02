@@ -3,7 +3,7 @@
 // O gráfico do ponto de equilíbrio da empresa (PR-5), como o da primeira
 // versão do Atrupe (Maicol, 28/11/2026): duas barras, despesa e receita do
 // período. O desenho é o de `BreakEvenBars`, que o Resultado por setor usa
-// com um par de barras por setor (01/01/2027).
+// embaixo do cartão "Geral" (01/01/2027).
 //
 // Guardado: saiu do relatório de vendas em 28/11/2026 (lá fica a receita dia
 // a dia) e espera um dashboard, onde o gráfico menor cabe melhor.
@@ -25,7 +25,9 @@ export function BreakEvenChart({ data }: { data: SalesBreakEven }) {
   return (
     <BreakEvenBars
       title="Despesa e receita do período"
-      groups={[{ name: '', fixed, variable, revenue: data.sold }]}
+      fixed={fixed}
+      variables={[{ label: 'Despesa variável', value: variable }]}
+      revenue={data.sold}
     >
       A despesa fixa é o custo do mês. A variável cresce com a venda:
       tributação, comissão e custo financeiro.

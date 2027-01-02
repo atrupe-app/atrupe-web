@@ -15,6 +15,7 @@ import {
 import { SummaryCards } from './SummaryCards'
 import { LoadError } from '../../components/LoadError'
 import { AdminExpensesData } from './AdminExpensesData'
+import { MonthlyPaidChart } from './MonthlyPaidChart'
 import { EditCriterionModal } from './EditCriterion'
 import { ExpenseAllocationDialog } from './ExpenseAllocationDialog'
 import { AdminExpensesFilter } from './AdminExpensesFilter'
@@ -85,11 +86,17 @@ export function AdminExpenses({ searchParams }: SearchParamsType) {
       <div className="space-y-5">
         <SummaryCards totals={totals?.data} isLoading={isLoadingTotals} />
         {ranked.length > 1 && (
-          <Card className="p-5">
-            <p className="mb-3 text-sm font-medium text-gray-700">
-              Composição do custo mensal de referência
-            </p>
-            <CompositionDonut parts={shareParts} side />
+          <Card className="flex flex-wrap gap-x-10 gap-y-6 p-5">
+            <MonthlyPaidChart
+              accounts={accounts}
+              referenceMonth={data?.data?.referenceMonth ?? ''}
+            />
+            <div>
+              <p className="mb-3 text-sm font-medium text-gray-700">
+                Composição do custo mensal de referência
+              </p>
+              <CompositionDonut parts={shareParts} side />
+            </div>
           </Card>
         )}
         <Card>

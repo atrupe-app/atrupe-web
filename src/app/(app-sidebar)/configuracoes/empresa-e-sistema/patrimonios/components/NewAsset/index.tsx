@@ -13,6 +13,7 @@
 // impressora gráfica pergunta também o processo (gráfica rápida ou offset),
 // que não existia no desenho original.
 
+import { cn } from '@/lib/utils'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -322,8 +323,17 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
           </div>
           {current && (
             <>
-              <div className="flex flex-wrap items-end gap-4">
-                <div className="min-w-[180px] flex-1">
+              {/* Em grade, para as linhas fecharem: quatro campos em duas
+                  linhas de dois; senão, três por linha */}
+              <div
+                className={cn(
+                  'grid grid-cols-1 items-end gap-4',
+                  caption && type !== 'finishing'
+                    ? 'md:grid-cols-2'
+                    : 'md:grid-cols-3',
+                )}
+              >
+                <div>
                   <SelectBasic
                     name="sector"
                     label="Setor"
@@ -336,7 +346,7 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
                     emptyMessage="Nenhum setor ativo"
                   />
                 </div>
-                <div className="w-[160px] space-y-1.5">
+                <div className="space-y-1.5">
                   <div className="flex items-center gap-1.5">
                     <label htmlFor="asset-date" className="text-sm font-medium">
                       Data da aquisição
@@ -350,7 +360,7 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
                     onChange={(event) => setAcquisitionDate(event.target.value)}
                   />
                 </div>
-                <div className="w-[160px] space-y-1.5">
+                <div className="space-y-1.5">
                   <div className="flex items-center gap-1.5">
                     <label
                       htmlFor="asset-value"
@@ -370,7 +380,7 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
                   />
                 </div>
                 {type === 'finishing' && (
-                  <div className="w-[160px]">
+                  <div>
                     <SelectBasic
                       name="asset-unit"
                       label="Unidade"
@@ -386,7 +396,12 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
                   </div>
                 )}
                 {caption && (
-                  <div className="w-[240px] space-y-1.5">
+                  <div
+                    className={cn(
+                      'space-y-1.5',
+                      type === 'finishing' && 'md:col-span-2',
+                    )}
+                  >
                     <div className="flex items-center gap-1.5">
                       <label
                         htmlFor="asset-productivity"

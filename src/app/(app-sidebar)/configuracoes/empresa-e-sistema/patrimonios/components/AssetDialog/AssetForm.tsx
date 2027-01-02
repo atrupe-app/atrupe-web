@@ -492,14 +492,16 @@ export function AssetForm({
                   min={0}
                   max={99}
                   value={form.residualPercent}
-                  endAdornment={<span className="text-sm">%</span>}
+                  // O valor em reais dentro do campo: embaixo, desalinhava a linha
+                  endAdornment={
+                    <span className="whitespace-nowrap text-sm">
+                      % · {formatCurrencyToBrl(residualValue)}
+                    </span>
+                  }
                   onChange={(event) =>
                     set('residualPercent', event.target.value)
                   }
                 />
-                <p className="text-sm text-gray">
-                  {formatCurrencyToBrl(residualValue)}
-                </p>
               </div>
               <div className="space-y-1.5 md:col-span-2">
                 <div className="flex items-center gap-1.5">

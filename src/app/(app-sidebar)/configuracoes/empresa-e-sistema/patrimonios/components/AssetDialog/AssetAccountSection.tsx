@@ -15,6 +15,12 @@ import {
   EditPriceModal,
   type PriceEditHandle,
 } from '@/app/(app-sidebar)/precificacao/components/EditPriceModal'
+import {
+  SUMMARY_CARD,
+  SUMMARY_LINE,
+  SUMMARY_ROW,
+  SUMMARY_TITLE,
+} from '@/app/(app-sidebar)/precificacao/components/PriceBoard'
 import { PermissionGate } from '@/components/common/PermissionGate'
 
 import { getPricingItemsByIds } from '@/actions/pricing'
@@ -25,10 +31,6 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { PRODUCTION_SLOT_ID } from './AssetForm'
 
 import type { AssetRecord } from '../../types'
-
-const CARD_TITLE =
-  'border-b border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-700'
-const CARD_ROW = 'flex items-center justify-between gap-3 px-4 py-2.5 text-sm'
 
 const sumOf = (asset: AssetRecord, nature: string) =>
   asset.costs
@@ -144,52 +146,60 @@ export function AssetAccountSection({
       {/* Os dois quadros de cima contam de onde o custo vem (Maicol,
           24/12/2026): o que o bem custa por mês e a carga de produção que
           divide esse custo. No mesmo desenho do resumo de precificação */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="overflow-hidden rounded-lg border border-gray-200">
-          <p className={CARD_TITLE}>Custo do mês</p>
-          {rows.map(([label, value]) => (
-            <div
-              key={label}
-              className={cn(CARD_ROW, 'border-b border-gray-100')}
-            >
-              <span className="text-gray-900">{label}</span>
-              <span className="font-medium tabular-nums text-gray-800">
-                {value === null ? 'Não calculada' : formatMoney(value)}
+      <div className="grid grid-cols-1 gap-4 lg:auto-cols-fr lg:grid-flow-col">
+        {/* Uma coluna só: a carga de produção embaixo do custo, sem sobrar
+            uma linha quase vazia (Maicol, 01/01/2027) */}
+        <div className="flex flex-col gap-4">
+          <div className={cn(SUMMARY_CARD, 'flex flex-1 flex-col')}>
+            <p className={SUMMARY_TITLE}>Custo do mês</p>
+            {rows.map(([label, value]) => (
+              <div
+                key={label}
+                className={cn(SUMMARY_ROW, SUMMARY_LINE, 'flex-1')}
+              >
+                <span className="text-gray-900">{label}</span>
+                <span className="font-medium tabular-nums text-gray-800">
+                  {value === null ? 'Não calculada' : formatMoney(value)}
+                </span>
+              </div>
+            ))}
+            <div className={cn(SUMMARY_ROW, 'flex-1')}>
+              <span className="font-semibold text-gray-900">Total do mês</span>
+              <span className="font-semibold tabular-nums text-gray-900">
+                {formatMoney(month)}
               </span>
             </div>
-          ))}
-          <div className={CARD_ROW}>
-            <span className="font-semibold text-gray-900">Total do mês</span>
-            <span className="font-semibold tabular-nums text-gray-900">
-              {formatMoney(month)}
-            </span>
+          </div>
+          {/* O volume do bem sem configuração (e a unidade do equipamento
+            de acabamento): o formulário do resumo desenha aqui, e o Salvar
+            do rodapé grava. Sem nada a mostrar, o quadro some */}
+          <div
+            className={cn(
+              SUMMARY_CARD,
+              '[&:has(#asset-production-slot:empty)]:hidden',
+            )}
+          >
+            <p className={SUMMARY_TITLE}>Carga de produção</p>
+            <div id={PRODUCTION_SLOT_ID} className="px-4 py-3" />
           </div>
         </div>
         {/* Do que o custo do mês é feito (Maicol, 24/12/2026): o gráfico
             ocupa o espaço ao lado e mostra o peso de cada parte */}
         {month > 0 && (
-          <div className="overflow-hidden rounded-lg border border-gray-200">
-            <p className={CARD_TITLE}>Composição do custo</p>
+          <div className={cn(SUMMARY_CARD, 'flex flex-col')}>
+            <p className={SUMMARY_TITLE}>Composição do custo</p>
             <CompositionDonut
               parts={parts}
               format={formatMoney}
-              className="px-4 py-4"
+              className="my-auto px-4 py-4"
             />
           </div>
         )}
         {/* A estimativa do mês da configuração aberta sobe para cá (Maicol,
             24/12/2026): o quadro de precificação desenha neste lugar */}
         <div ref={setEstimateSlot} className="empty:hidden" />
-        {/* O volume do bem sem configuração (e a unidade do equipamento
-            de acabamento): o formulário do resumo desenha aqui, e o Salvar
-            do rodapé grava. Sem nada a mostrar, o quadro some */}
-        <div className="overflow-hidden rounded-lg border border-gray-200 [&:has(#asset-production-slot:empty)]:hidden">
-          <p className={CARD_TITLE}>Carga de produção</p>
-          <div id={PRODUCTION_SLOT_ID} className="px-4 py-3" />
-        </div>
       </div>
       <div>
-        <p className="mb-2 text-sm font-medium text-gray-800">Precificação</p>
         {isLoading ? (
           <Skeleton className="h-40 w-full" />
         ) : items.length === 0 ? (
@@ -287,16 +297,19 @@ export function AssetUsageSection({ asset }: { asset: AssetRecord }) {
     )
   }
   return (
-    <div className="grid gap-4 text-sm sm:grid-cols-2">
+    <div className="grid grid-cols-1 items-start gap-4 sm:auto-cols-fr sm:grid-flow-col">
       {asset.processes.length > 0 && (
-        <div>
-          <p className="mb-1.5 font-medium text-gray-800">Processos</p>
-          <ul className="space-y-1 text-gray-700">
+        <div className={SUMMARY_CARD}>
+          <p className={SUMMARY_TITLE}>Processos</p>
+          <ul>
             {asset.processes.map((process) => (
-              <li key={process.id}>
+              <li
+                key={process.id}
+                className={cn(SUMMARY_ROW, SUMMARY_LINE, 'last:border-0')}
+              >
                 {process.name}
                 {process.taskType ? (
-                  <span className="text-gray"> · {process.taskType}</span>
+                  <span className="text-gray">{process.taskType}</span>
                 ) : null}
               </li>
             ))}
@@ -304,11 +317,16 @@ export function AssetUsageSection({ asset }: { asset: AssetRecord }) {
         </div>
       )}
       {asset.products.length > 0 && (
-        <div>
-          <p className="mb-1.5 font-medium text-gray-800">Produtos</p>
-          <ul className="space-y-1 text-gray-700">
+        <div className={SUMMARY_CARD}>
+          <p className={SUMMARY_TITLE}>Produtos</p>
+          <ul>
             {asset.products.map((product) => (
-              <li key={product.id}>{product.name}</li>
+              <li
+                key={product.id}
+                className={cn(SUMMARY_ROW, SUMMARY_LINE, 'last:border-0')}
+              >
+                {product.name}
+              </li>
             ))}
           </ul>
         </div>

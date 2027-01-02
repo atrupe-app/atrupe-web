@@ -8,10 +8,7 @@ import { AiChatWidgetLazy } from '@/components/ai/AiChatWidgetLazy'
 import { ReleaseAcceptanceGate } from '@/components/common/ReleaseNotes/ReleaseAcceptanceGate'
 import { TrialWatch } from '@/components/seguranca/TrialWatch'
 import { ScreenTrap } from '@/components/seguranca/ScreenTrap'
-import {
-  SuporteWhatsAppBotao,
-  SuporteWhatsAppProvider,
-} from '@/components/suporte/SuporteWhatsApp'
+import { SuporteWhatsAppProvider } from '@/components/suporte/SuporteWhatsApp'
 
 // Lib
 import { buscarNumeroDoSuporte } from '@/lib/suporte-whatsapp.server'
@@ -43,16 +40,15 @@ export default async function AppLayout({ children }: PropsWithChildren) {
         <div className="app-ground flex flex-1 overflow-hidden">
           <Sidebar />
           {/* Margens da área de trabalho com respiro (26/11/2026): 32 px à
-              esquerda, 24 px no topo e à direita. Embaixo, o pb-36 de 25/11:
-              o fim da tela sobe acima dos dois botões flutuantes */}
-          <main className="flex-1 pl-8 pr-6 pt-6 overflow-y-auto pb-36 max-lg:px-4">
+              esquerda, 24 px no topo e à direita. Embaixo, o pb-24:
+              o fim da tela sobe acima do botão flutuante */}
+          <main className="flex-1 pl-8 pr-6 pt-6 overflow-y-auto pb-24 max-lg:px-4">
             {children}
           </main>
-          {/* Os botões flutuantes, um sobre o outro: o suporte no WhatsApp e
-              o assistente de IA (este só com acesso à IA, carregado depois da
-              tela) */}
+          {/* O assistente de IA (só com acesso à IA, carregado depois da
+              tela). O suporte no WhatsApp foi para a Ajuda, no alto da tela
+              (Maicol, 01/01/2027) */}
           <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
-            <SuporteWhatsAppBotao />
             <AiChatWidgetLazy />
           </div>
         </div>

@@ -4,6 +4,7 @@
 // de produção, com os trabalhos abertos nele. Cada cartão abre a tela do
 // setor. A Agenda de entrega continua sendo a visão de todos os trabalhos.
 
+import { HelpButton } from '@/components/common/HelpButton'
 import { useQuery } from '@tanstack/react-query'
 
 import { ReleaseNotesBell } from '@/components/common/ReleaseNotes/ReleaseNotesBell'
@@ -65,6 +66,7 @@ export function SectorsHome() {
                 open: work?.counts?.[sector.id] ?? 0,
               }))}
             />
+            <HelpButton />
             <ReleaseNotesBell />
           </div>
           {/* No PRO e no ELITE, o aviso que estava no subtítulo */}

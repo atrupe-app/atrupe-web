@@ -36,11 +36,13 @@ import {
 // Components
 import { AssetForm, type AssetSaveHandle } from './AssetForm'
 import { AssetLinksBlock } from './AssetLinks'
-import { SetupsTab, CostsTab } from './AssetTabs'
+import { SetupModal } from './SetupModal'
+import { CostsHint, CostsTab, SetupsHint, SetupsTab } from './AssetTabs'
 import { SellAssetModal } from './SellAssetModal'
 import { DuplicateAssetModal } from './DuplicateAssetModal'
-import { AssetReadingsCard } from './AssetReadingsCard'
+import { AssetReadingsCard, ReadingsHint } from './AssetReadingsCard'
 import { AssetPrintingTab } from './AssetPrintingTab'
+import { PrintHint } from './AssetPrintTab'
 import { AssetAccountSection, AssetUsageSection } from './AssetAccountSection'
 import { PermissionGate } from '@/components/common/PermissionGate'
 
@@ -70,6 +72,8 @@ import {
   IconBan,
   IconCopy,
   IconGauge,
+  IconLink,
+  IconListDetails,
   IconChevronDown,
   IconPrinter,
   IconReceipt,
@@ -199,10 +203,16 @@ function AssetSection({
   id,
   title,
   Icon,
+  hint,
+  action,
   children,
   className,
 }: {
   className?: string
+  // A explicação da seção, ao lado do título
+  hint?: React.ReactNode
+  // O botão da seção, só com ela aberta
+  action?: React.ReactNode
   id: AssetTab
   title: string
   Icon: typeof IconGauge
@@ -214,7 +224,7 @@ function AssetSection({
     <section
       id={`asset-section-${id}`}
       className={cn(
-        'scroll-mt-4 rounded-lg border border-gray-200 bg-white',
+        'scroll-mt-4 overflow-hidden rounded-lg border border-gray-300 bg-white',
         className,
       )}
     >
@@ -222,26 +232,42 @@ function AssetSection({
           20/12/2026) */}
       {/* eslint-disable-next-line no-restricted-syntax -- 18 px fora da escala de propósito: teste de layout */}
       <h3 className="text-[18px] leading-6 font-semibold text-gray-900">
-        <button
-          type="button"
-          aria-expanded={sectionOpen}
-          onClick={() => toggle(id)}
+        {/* A faixa cinza é a do cabeçalho das janelas (Maicol, 01/01/2027) */}
+        <div
           className={cn(
-            'flex w-full items-center gap-2.5 px-5 py-3.5 text-left',
-            sectionOpen && 'border-b border-gray-100',
+            'flex items-center gap-2 bg-gray-100 pr-5',
+            sectionOpen && 'border-b border-gray-300',
           )}
         >
-          <Icon aria-hidden size={18} className="text-gray-600" />
-          <span className="flex-1">{title}</span>
-          <IconChevronDown
-            aria-hidden
-            size={ICON_SIZE.md}
+          <button
+            type="button"
+            aria-expanded={sectionOpen}
+            onClick={() => toggle(id)}
             className={cn(
-              'shrink-0 text-gray-500 transition-transform',
-              sectionOpen && 'rotate-180',
+              'flex items-center gap-2.5 py-3.5 pl-5 text-left',
+              !hint && 'flex-1',
             )}
-          />
-        </button>
+          >
+            <Icon aria-hidden size={18} className="text-gray-600" />
+            <span>{title}</span>
+          </button>
+          {hint && <div className="flex flex-1 items-center">{hint}</div>}
+          {sectionOpen && action}
+          <button
+            type="button"
+            aria-hidden
+            tabIndex={-1}
+            onClick={() => toggle(id)}
+          >
+            <IconChevronDown
+              size={ICON_SIZE.md}
+              className={cn(
+                'shrink-0 text-gray-500 transition-transform',
+                sectionOpen && 'rotate-180',
+              )}
+            />
+          </button>
+        </div>
       </h3>
       <div className={cn('p-5', !sectionOpen && 'hidden')}>{children}</div>
     </section>
@@ -512,7 +538,7 @@ export function AssetDialog({
                       key={item.id}
                       type="button"
                       onClick={() => goTo(item.id)}
-                      className="rounded-md border border-gray-200 px-3 py-1 text-sm text-gray-700 hover:border-primary hover:text-primary"
+                      className="rounded-md border border-gray-300 px-3 py-1 text-sm text-gray-700 hover:border-primary hover:text-primary"
                     >
                       {item.label}
                     </button>
@@ -541,6 +567,12 @@ export function AssetDialog({
                           id="print"
                           title="Impressão"
                           Icon={IconPrinter}
+                          hint={
+                            quickPrint &&
+                            asset.registerType !== 'OFFSET_PRINTER' && (
+                              <PrintHint />
+                            )
+                          }
                         >
                           <AssetPrintingTab
                             asset={asset}
@@ -570,6 +602,7 @@ export function AssetDialog({
                             id="costs"
                             title="Centro de custos"
                             Icon={IconReceipt}
+                            hint={<CostsHint />}
                           >
                             <CostsTab asset={asset} isInactive={isInactive} />
                           </AssetSection>
@@ -577,13 +610,21 @@ export function AssetDialog({
                             id="setups"
                             title="Configurações produtivas"
                             Icon={IconAdjustments}
+                            hint={<SetupsHint />}
+                            action={
+                              !isInactive && (
+                                <PermissionGate permissions={EDIT}>
+                                  <SetupModal asset={asset} />
+                                </PermissionGate>
+                              )
+                            }
                           >
                             <SetupsTab asset={asset} isInactive={isInactive} />
                           </AssetSection>
                           <AssetSection
                             id="account"
                             title="Precificação"
-                            Icon={IconReceipt}
+                            Icon={IconCurrencyReal}
                           >
                             <AssetAccountSection
                               asset={asset}
@@ -594,7 +635,7 @@ export function AssetDialog({
                             <AssetSection
                               id="other"
                               title="Outras configurações"
-                              Icon={IconAdjustments}
+                              Icon={IconLink}
                             >
                               <AssetLinksBlock
                                 asset={asset}
@@ -607,6 +648,7 @@ export function AssetDialog({
                             id="readings"
                             title="Leituras"
                             Icon={IconGauge}
+                            hint={<ReadingsHint />}
                           >
                             <AssetReadingsCard
                               assetId={asset.id}
@@ -618,7 +660,7 @@ export function AssetDialog({
                       <AssetSection
                         id="usage"
                         title="Utilização"
-                        Icon={IconAdjustments}
+                        Icon={IconListDetails}
                       >
                         <AssetUsageSection asset={asset} />
                       </AssetSection>
