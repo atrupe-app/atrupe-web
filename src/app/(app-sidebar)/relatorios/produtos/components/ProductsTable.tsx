@@ -18,11 +18,13 @@ import { FilteredDataEmpty } from '@/components/common/TableEmptyState'
 
 // Types
 import type { SearchParamsType } from '@/types/coreTypes'
+import type { ProductSold } from '../types'
 
 // Utils
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { formatQuantity, formatUnit } from '../utils'
 import { useProductsSold } from '../useProductsSold'
+import { costFigure, costUnknown } from '../../unknown-cost'
 
 export function ProductsTable({ searchParams }: SearchParamsType) {
   const { data, isLoading } = useProductsSold(searchParams)
@@ -32,8 +34,20 @@ export function ProductsTable({ searchParams }: SearchParamsType) {
   // Com a base de custos (PRO em diante) e a permissão do resultado da
   // venda, a API manda o custo gravado e o que sobra (01/01/2027)
   const withCost = data?.totalCost !== undefined
-  const resultClass = (result?: number) =>
-    (result ?? 0) < 0 ? 'text-error-700' : 'text-success-700'
+  // Sem nenhum custo conhecido, o custo e o resultado ficam com `-`, e não
+  // com R$ 0,00 e 100% da venda (02/01/2027)
+  const resultClass = (result?: number, noCost = false) =>
+    noCost
+      ? 'text-gray'
+      : (result ?? 0) < 0
+        ? 'text-error-700'
+        : 'text-success-700'
+  // Quanto da venda do produto está sem custo conhecido
+  const unknownOf = (product: ProductSold) =>
+    withCost ? (product.unknownCostValue ?? 0) : 0
+  const noCostOf = (product: ProductSold) =>
+    costUnknown(product.cost, unknownOf(product))
+  const totalNoCost = costUnknown(data?.totalCost, data?.totalUnknownCostValue)
 
   return (
     <Card>
@@ -103,6 +117,13 @@ export function ProductsTable({ searchParams }: SearchParamsType) {
                         {product.type}
                       </span>
                     )}
+                    {unknownOf(product) > 0 && (
+                      <span className="block text-xs font-normal text-warning-700">
+                        {noCostOf(product)
+                          ? 'Sem custo conhecido'
+                          : `${formatCurrencyToBrl(unknownOf(product))} das vendas sem custo conhecido`}
+                      </span>
+                    )}
                   </TableCell>
                   <TableCell className="text-right text-gray-600 text-nowrap">
                     {formatQuantity(product.quantity)}
@@ -120,12 +141,12 @@ export function ProductsTable({ searchParams }: SearchParamsType) {
                   {withCost && (
                     <>
                       <TableCell className="text-right text-gray-600 text-nowrap">
-                        {formatCurrencyToBrl(product.cost ?? 0)}
+                        {costFigure(product.cost, noCostOf(product))}
                       </TableCell>
                       <TableCell
-                        className={`text-right text-nowrap ${resultClass(product.result)}`}
+                        className={`text-right text-nowrap ${resultClass(product.result, noCostOf(product))}`}
                       >
-                        {formatCurrencyToBrl(product.result ?? 0)}
+                        {costFigure(product.result, noCostOf(product))}
                       </TableCell>
                     </>
                   )}
@@ -141,12 +162,12 @@ export function ProductsTable({ searchParams }: SearchParamsType) {
                 {withCost && (
                   <>
                     <TableCell className="text-right font-semibold text-nowrap">
-                      {formatCurrencyToBrl(data?.totalCost ?? 0)}
+                      {costFigure(data?.totalCost, totalNoCost)}
                     </TableCell>
                     <TableCell
-                      className={`text-right font-semibold text-nowrap ${resultClass(data?.totalResult)}`}
+                      className={`text-right font-semibold text-nowrap ${resultClass(data?.totalResult, totalNoCost)}`}
                     >
-                      {formatCurrencyToBrl(data?.totalResult ?? 0)}
+                      {costFigure(data?.totalResult, totalNoCost)}
                     </TableCell>
                   </>
                 )}

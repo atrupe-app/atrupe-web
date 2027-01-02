@@ -5,6 +5,7 @@ import { buildSignatureRows } from '@/lib/export-excel'
 import type { ExportSignature } from '@/lib/export-signature'
 import type { SectorReportPdfData } from '../../pdf-types'
 import { formatCurrencyToBrl } from '@/lib/utils'
+import { costUnknown, NO_COST, unknownCostNote } from '../../../unknown-cost'
 
 export function generateSectorExcel(
   data: SectorReportPdfData,
@@ -43,7 +44,12 @@ export function generateSectorExcel(
           ]
         : []),
       sector.value,
-      ...(withCost ? [sector.cost ?? 0, sector.result ?? 0] : []),
+      // Sem nenhum custo conhecido, `-` no lugar de R$ 0,00 (02/01/2027)
+      ...(withCost
+        ? costUnknown(sector.cost, sector.unknownCostValue)
+          ? [NO_COST, NO_COST]
+          : [sector.cost ?? 0, sector.result ?? 0]
+        : []),
     ])
   })
 
@@ -58,8 +64,17 @@ export function generateSectorExcel(
         ]
       : []),
     data.generalTotal,
-    ...(withCost ? [data.generalCost ?? 0, data.generalResult ?? 0] : []),
+    ...(withCost
+      ? costUnknown(data.generalCost, data.generalUnknownCostValue)
+        ? [NO_COST, NO_COST]
+        : [data.generalCost ?? 0, data.generalResult ?? 0]
+      : []),
   ])
+
+  // Quanto das vendas está sem custo conhecido
+  if (withCost && (data.generalUnknownCostValue ?? 0) > 0) {
+    rows.push([unknownCostNote(data.generalUnknownCostValue ?? 0)])
+  }
 
   // SEG-3: a identificação no rodapé, como nas planilhas das listas
   rows.push(...buildSignatureRows(signature))

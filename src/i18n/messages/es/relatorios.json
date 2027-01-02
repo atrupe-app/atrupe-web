@@ -92,7 +92,10 @@
     "youDonTHavePermission": "Usted no tiene permiso para ver el informe financiero."
   },
   "inicio": {
-    "youDonTHavePermission": "Usted no tiene permiso para acceder a los informes."
+    "youDonTHavePermission": "Usted no tiene permiso para acceder a los informes.",
+    "salesWithNoKnownCost": "Ventas sin costo conocido",
+    "ofThePeriodSSales": "{value} de las ventas del período no tienen costo conocido y entran en el resultado como si no tuvieran costo.",
+    "thatIsWhyTheResult": "Por eso el resultado aparece mayor de lo que es. Esto ocurre con el producto sin composición y sin costo en el registro, y con el tercerizado o el material de ventas antiguas."
   },
   "produtos": {
     "periodTo": "Período: {start} a {end}",
@@ -102,6 +105,8 @@
     "productsSold": "Productos vendidos",
     "qtySold": "Cant. vendida",
     "salesUnit": "Unid. comercial",
+    "noKnownCost": "Sin costo conocido",
+    "ofSalesWithNoKnown": "{valor} de las ventas sin costo conocido",
     "productsTotalForThePeriod": "Total de los productos en el período",
     "noProductsSold": "Ningún producto vendido",
     "weDidnTFindAny": "No encontramos productos vendidos en el período seleccionado.",
@@ -169,6 +174,7 @@
     "with": ". Con",
     "ofTaxesCommissionAndFinancial": "de impuestos, comisión y costo financiero de",
     "thisIsHowMuchEach": ", es cuánto necesita vender cada sector para pagar su propio costo. La cuenta compara con el servicio vendido por el sector (máquina y mano de obra): el material y lo tercerizado quedan aparte.",
+    "salesWithNoCost": "Ventas sin costo",
     "overall": "General",
     "resultsByDepartment2": "Resultados por sector",
     "resultByDepartment": "Resultado por sector",
