@@ -102,7 +102,13 @@ test.describe('Ciclo de Vida do Pedido (Orçamento -> OS)', () => {
     const paymentDialog = page.getByRole('dialog').last()
     await expect(paymentDialog).toBeVisible({ timeout: 8000 })
 
-    // Seleciona a Forma de Pagamento (ex: "Dinheiro")
+    // Seleciona a Forma de Pagamento: de preferência cartão, que não usa o
+    // limite de crédito do cliente (no cartão o cliente paga no ato, e as
+    // parcelas são da operadora). A primeira da lista é o boleto à vista, que
+    // deixava R$ 100,00 em aberto no primeiro cliente a cada rodada: em
+    // 02/01/2027 ele chegou ao limite de R$ 5.000,00, a aprovação passou a
+    // pedir o pagamento antes ("Aprovar com pagamento antes?") e a venda
+    // deixou de virar O.S. Sem cartão na lista, vai a primeira, como antes
     const formaCombobox = paymentDialog.getByRole('combobox', {
       name: 'Forma de pagamento',
     })
@@ -111,11 +117,18 @@ test.describe('Ciclo de Vida do Pedido (Orçamento -> OS)', () => {
     await page.waitForTimeout(1500)
 
     // O listbox de opções pode ter role="option" ou ser div-based (react-select)
-    const paymentMethodOption = page
+    const firstOption = page
       .getByRole('option')
       .first()
       .or(page.locator('[role="option"]').first())
-    await expect(paymentMethodOption).toBeVisible({ timeout: 5000 })
+    await expect(firstOption).toBeVisible({ timeout: 5000 })
+    const cardOption = page
+      .getByRole('option')
+      .filter({ hasText: /cartão/i })
+      .first()
+    const paymentMethodOption = (await cardOption.count())
+      ? cardOption
+      : firstOption
     await paymentMethodOption.click()
     await page.waitForTimeout(500)
 
