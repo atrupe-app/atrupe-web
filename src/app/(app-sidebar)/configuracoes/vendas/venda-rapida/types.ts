@@ -28,4 +28,7 @@ export type QuickSaleSettings = {
   // O arredondamento no balcão da frente padrão (FC-18), só leitura
   roundingType?: 'VALUE' | 'PERCENT'
   roundingLimit?: number
+  // O servidor sabe receber o cartão parcelado no balcão (02/01/2027), só
+  // leitura: com ele, o recebimento mostra o campo "Parcelas"
+  cardInstallments?: boolean
 }

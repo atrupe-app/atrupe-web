@@ -26,6 +26,7 @@ import {
 // Types
 import {
   cashOnHand,
+  installmentCardTotal,
   paymentMethodDestination,
   paymentMethodLabel,
   totalByMethod,
@@ -389,18 +390,20 @@ export function CloseCashDialog({
   // Fora da tolerância (ou sem ela), a diferença pede explicação, como no
   // fechamento do dia do controle de caixa
   const needsNote = forgotten || needsExplanation(expected, counted, tolerance)
+  // O cartão parcelado que ficou em parcelas no Fluxo financeiro
+  // (02/01/2027): o caixa o recebeu, mas o fechamento não o lança na conta
+  const installmentCard = installmentCardTotal(session)
+  // O que entrou por forma; o cartão, sem o parcelado, que vem na linha dele
+  const received = (method: PaymentMethod) =>
+    totalByMethod(session, method) - (method === 'CARD' ? installmentCard : 0)
   const transfers = [
     {
       method: 'CASH' as const,
       amount: Math.max(0, counted - keep),
       note: keep > 0 ? `ficam ${money(keep)} na gaveta` : '',
     },
-    { method: 'PIX' as const, amount: totalByMethod(session, 'PIX'), note: '' },
-    {
-      method: 'CARD' as const,
-      amount: totalByMethod(session, 'CARD'),
-      note: '',
-    },
+    { method: 'PIX' as const, amount: received('PIX'), note: '' },
+    { method: 'CARD' as const, amount: received('CARD'), note: '' },
   ].filter((transfer) => transfer.amount > 0)
 
   const save = async () => {
@@ -447,10 +450,18 @@ export function CloseCashDialog({
                   {paymentMethodDestination[method]}
                 </span>
                 <span className="font-medium text-gray-700">
-                  {money(totalByMethod(session, method))}
+                  {money(received(method))}
                 </span>
               </div>
             ))}
+            {installmentCard !== 0 && (
+              <div className="flex justify-between gap-4 text-sm text-gray">
+                <span>Cartão parcelado · parcelas no Fluxo financeiro</span>
+                <span className="font-medium text-gray-700">
+                  {money(installmentCard)}
+                </span>
+              </div>
+            )}
             <div className="flex justify-between gap-4 text-sm text-gray">
               <span>
                 Dinheiro esperado na gaveta (abertura{' '}
@@ -577,6 +588,15 @@ export function CloseCashDialog({
                     </p>
                   ))}
                 </div>
+              )}
+
+              {/* O cartão parcelado não passa pelo movimento do fechamento */}
+              {installmentCard !== 0 && (
+                <p className="text-sm text-gray">
+                  O cartão parcelado ({money(installmentCard)}) não entra na
+                  conta no fechamento: ele já está no Fluxo financeiro em
+                  parcelas, e cada uma entra na conta quando for compensada.
+                </p>
               )}
             </>
           )}

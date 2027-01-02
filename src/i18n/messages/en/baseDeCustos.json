@@ -75,6 +75,8 @@
     "amountReceivedInReais": "Amount received in reais — {name}",
     "staysInOverhead": "{remainder} stays in overhead",
     "saveAllocation": "Save allocation",
+    "paidThisMonth": "Paid this month",
+    "paidInTheLast12": "Paid in the last 12 months",
     "accountsInTheBase": "Accounts in the base",
     "byAverage": "By average",
     "manual": "Manual"
@@ -143,7 +145,6 @@
     "workloadSaved": "Workload saved",
     "errorSavingTheWorkload": "Error saving the workload",
     "productionWorkloadPerTeamMember": "Production workload per team member",
-    "enterHowManyHoursEach": "Enter how many hours each team member spends on the department's production.",
     "estimatedWorkloadHours": "Estimated workload hours",
     "estimatedHourlyCost": "Estimated hourly cost",
     "workloadHours": "Workload hours — {name}",

@@ -14883,6 +14883,18 @@
     "es": "¿El cliente pasó la tarjeta una sola vez? Marque para no dejar ninguna cuota abierta.",
     "en": "Was the customer’s card charged only once? Check this so no installment is left open."
   },
+  "a4dc939cc5": {
+    "es": "Tarjeta en cuotas · cuotas en el Flujo de caja",
+    "en": "Card in installments · installments in Cash flow"
+  },
+  "88b25911b8": {
+    "es": "La tarjeta en cuotas ({installmentCard}) no entra en la cuenta en el cierre: ya está en el Flujo de caja en cuotas, y cada una entra en la cuenta cuando se compensa.",
+    "en": "The card paid in installments ({installmentCard}) does not go into the account at closing: it is already in Cash flow as installments, and each one goes into the account when it is cleared."
+  },
+  "c05b8f075a": {
+    "es": "La tarjeta en cuotas también entra por el valor completo. En el Flujo de caja queda en cuotas, una por mes; en cuenta bancaria, cada cuota entra en la cuenta cuando se compensa.",
+    "en": "A card paid in installments also enters at the full value. In Cash flow it is kept as installments, one per month; in a bank account, each installment goes into the account when it is cleared."
+  },
   "f546881755": {
     "es": "El valor recibido debe ser el total de las cuotas",
     "en": "The amount received must be the total of the installments"

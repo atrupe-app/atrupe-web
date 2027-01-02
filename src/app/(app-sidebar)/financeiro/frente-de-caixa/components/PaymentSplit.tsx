@@ -35,6 +35,7 @@ import { SelectBankFilterConditionField } from '@/components/common/form/global-
 
 // Types
 import {
+  installmentsLabel,
   paymentMethodLabel,
   DEFAULT_ROUNDING_LIMIT,
   type PaymentPart,
@@ -89,6 +90,8 @@ const partSchema = z.object({
   bankId: z.string().optional(),
   bankAccountId: z.string().optional(),
   amount: z.number(),
+  // Cartão parcelado (02/01/2027): em quantas vezes, como no orçamento
+  installments: z.string().optional(),
 })
 
 export const receiptSchema = z.object({
@@ -110,6 +113,10 @@ export function useCashReceipt(
     // Cobrar na venda (VR-10): não há gaveta, o dinheiro entra direto numa
     // conta da empresa, então ele também mostra banco e conta
     direct?: boolean
+    // O servidor sabe receber o cartão parcelado (02/01/2027): sem isso, o
+    // campo "Parcelas" não aparece e nada é enviado, para o servidor antigo
+    // não recusar o recebimento
+    cardInstallments?: boolean
   } = {},
 ) {
   const roundingLimit = options.roundingLimit ?? DEFAULT_ROUNDING_LIMIT
@@ -123,6 +130,7 @@ export function useCashReceipt(
           bankId: '',
           bankAccountId: '',
           amount: remaining,
+          installments: '',
         },
       ],
     },
@@ -136,21 +144,38 @@ export function useCashReceipt(
   // para a gaveta e, no fechamento, para a conta Caixa. PIX ou cartão sem
   // conta não têm onde dar baixa
   const conditionOptions = useMemo(() => {
-    const list: { value: string; label: string; method: PaymentMethod }[] =
-      conditions?.length
-        ? conditions.flatMap((condition) => {
-            const method = methodOfCode(condition.paymentMethod?.code)
-            return method
-              ? [{ value: condition.id, label: condition.name, method }]
-              : []
-          })
-        : [
+    const list: {
+      value: string
+      label: string
+      method: PaymentMethod
+      // As parcelas que o cadastro da forma aceita (só o cartão que parcela)
+      installments?: { min: number; max: number }
+    }[] = conditions?.length
+      ? conditions.flatMap((condition) => {
+          const method = methodOfCode(condition.paymentMethod?.code)
+          if (!method) return []
+          const max = condition.acceptInstallments
+            ? Math.max(1, condition.maxInstallments || 1)
+            : 1
+          const min = Math.min(max, Math.max(1, condition.minInstallments || 1))
+          return [
             {
-              value: 'CASH',
-              label: paymentMethodLabel.CASH,
-              method: 'CASH' as PaymentMethod,
+              value: condition.id,
+              label: condition.name,
+              method,
+              ...(method === 'CARD' && max > 1
+                ? { installments: { min, max } }
+                : {}),
             },
           ]
+        })
+      : [
+          {
+            value: 'CASH',
+            label: paymentMethodLabel.CASH,
+            method: 'CASH' as PaymentMethod,
+          },
+        ]
     if (!options.methods) return list
     return list.filter((option) => options.methods!.includes(option.method))
   }, [conditions, options.methods])
@@ -159,6 +184,12 @@ export function useCashReceipt(
     conditionOptions.find((option) => option.value === id)?.label
   const methodOf = (id: string): PaymentMethod =>
     conditionOptions.find((option) => option.value === id)?.method ?? 'CASH'
+  // As parcelas que a forma aceita no balcão: só o cartão que parcela, e só
+  // quando o servidor sabe recebê-las
+  const installmentsOf = (id: string) =>
+    (options.cardInstallments &&
+      conditionOptions.find((option) => option.value === id)?.installments) ||
+    null
 
   const parts = watch('parts') || []
   // O balcão abre em Dinheiro (CX-2; decisão do produto, 26/10/2026): a
@@ -194,6 +225,9 @@ export function useCashReceipt(
           amount -= taken
           changeLeft -= taken
         }
+        // Cartão parcelado: só vai quando a forma aceita e são duas ou mais
+        const range = installmentsOf(part.paymentConditionId)
+        const times = range ? Math.round(Number(part.installments) || 1) : 1
         // A forma do cadastro e a conta vão junto: a API guarda as duas
         // em cada parte (FC-9)
         return {
@@ -201,6 +235,7 @@ export function useCashReceipt(
           amount,
           paymentConditionId: part.paymentConditionId,
           bankAccountId: part.bankAccountId || undefined,
+          ...(times > 1 ? { installments: times } : {}),
         }
       })
       .filter((part) => part.amount > 0)
@@ -215,6 +250,7 @@ export function useCashReceipt(
           bankId: '',
           bankAccountId: '',
           amount: value,
+          installments: '',
         },
       ],
     })
@@ -230,6 +266,7 @@ export function useCashReceipt(
       bankId: '',
       bankAccountId: '',
       amount: rawMissing,
+      installments: '',
     })
 
   return {
@@ -252,6 +289,7 @@ export function useCashReceipt(
     conditionOptions,
     conditionName,
     methodOf,
+    installmentsOf,
     direct: !!options.direct,
   }
 }
@@ -274,6 +312,14 @@ function PartRow({
   const conditionId = watch(`parts.${index}.paymentConditionId`) || ''
   const bankId = watch(`parts.${index}.bankId`) || ''
   const bankAccountId = watch(`parts.${index}.bankAccountId`) || ''
+  const amount = watch(`parts.${index}.amount`) || 0
+  const installments = watch(`parts.${index}.installments`) || ''
+  // Cartão parcelado (02/01/2027): as parcelas do cadastro da forma, como no
+  // orçamento. O caixa recebe o valor cheio; o que muda é em quantas parcelas
+  // ele entra no Fluxo financeiro
+  const range = receipt.installmentsOf(conditionId)
+  const minInstallments = range?.min
+  const maxInstallments = range?.max
   // Dinheiro fica na gaveta do caixa até o fechamento: não há banco nem conta
   // a escolher. PIX e cartão vão para a conta, como na baixa do Fluxo. No
   // "Cobrar na venda" não há gaveta: o dinheiro também vai para a conta
@@ -299,6 +345,37 @@ function PartRow({
       setValue(`parts.${index}.bankAccountId`, bankAccounts[0].id)
     }
   }, [bankAccounts, bankId, bankAccountId, index, setValue])
+
+  // Ao trocar de forma, as parcelas voltam para o começo da faixa dela; a
+  // forma que não parcela fica sem parcelas
+  useEffect(() => {
+    if (!minInstallments || !maxInstallments) {
+      if (installments) setValue(`parts.${index}.installments`, '')
+      return
+    }
+    const current = Number(installments) || 0
+    if (current < minInstallments || current > maxInstallments) {
+      setValue(`parts.${index}.installments`, String(minInstallments))
+    }
+  }, [minInstallments, maxInstallments, installments, index, setValue])
+
+  const installmentOptions =
+    minInstallments && maxInstallments
+      ? Array.from(
+          { length: maxInstallments - minInstallments + 1 },
+          (_, position) => {
+            const times = position + minInstallments
+            return {
+              value: String(times),
+              // "4x de R$ 250,00": o valor de cada parcela ao lado das vezes
+              label:
+                times > 1 && amount > 0
+                  ? installmentsLabel(amount, times)
+                  : `${times}x`,
+            }
+          },
+        )
+      : []
 
   return (
     <div className="flex w-full flex-wrap gap-4">
@@ -341,6 +418,14 @@ function PartRow({
         startAdornment={<>R$</>}
         width="flex-[1_0_140px]"
       />
+      {installmentOptions.length > 0 && (
+        <FormSelect<ReceiptValues>
+          name={`parts.${index}.installments`}
+          label="Parcelas"
+          width="flex-[1_0_160px]"
+          options={installmentOptions}
+        />
+      )}
       <div className="mt-6 flex gap-1">
         <Tooltip>
           <TooltipTrigger asChild>

@@ -75,6 +75,8 @@
     "amountReceivedInReais": "Quanto recebe em reais — {name}",
     "staysInOverhead": "{remainder} fica no administrativo",
     "saveAllocation": "Salvar rateio",
+    "paidThisMonth": "Pago no mês",
+    "paidInTheLast12": "Pago nos últimos 12 meses",
     "accountsInTheBase": "Contas na base",
     "byAverage": "Por média",
     "manual": "Manuais"
@@ -143,7 +145,6 @@
     "workloadSaved": "Carga horária salva",
     "errorSavingTheWorkload": "Erro ao salvar a carga horária",
     "productionWorkloadPerTeamMember": "Carga de produção por colaborador",
-    "enterHowManyHoursEach": "Informe quantas horas cada colaborador dedica à produção do setor.",
     "estimatedWorkloadHours": "Carga horária estimada",
     "estimatedHourlyCost": "Custo hora estimado",
     "workloadHours": "Carga horária — {name}",
