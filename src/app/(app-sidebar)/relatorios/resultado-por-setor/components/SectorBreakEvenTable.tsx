@@ -63,6 +63,8 @@ const sum = (
 function periodLabel(data: SectorBreakEvenData) {
   if (data.months === 1) return 'no mês'
   if (data.months) return `nos ${data.months} meses`
+  // Período de um dia só: "no dia", e não "nos 1 dias"
+  if (data.days === 1) return 'no dia'
   return `nos ${data.days} dias`
 }
 
