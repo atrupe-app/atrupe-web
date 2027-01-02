@@ -19,6 +19,7 @@ import { buscarTermosDoTeste } from '@/actions/protecao-cadastro'
 
 // Lib
 import { COOKIE_DO_VALE, lerVale } from '@/lib/provedores-de-entrada'
+import { buscarNumeroDoSuporte } from '@/lib/suporte-whatsapp.server'
 
 export const metadata: Metadata = {
   title: 'Dados da sua empresa',
@@ -39,7 +40,10 @@ export default async function CompanyDataPage({
   const vale = lerVale(cookies().get(COOKIE_DO_VALE)?.value)
   if (!vale) redirect('/cadastro/inicio')
 
-  const termos = await buscarTermosDoTeste()
+  const [termos, numeroDoSuporte] = await Promise.all([
+    buscarTermosDoTeste(),
+    buscarNumeroDoSuporte(),
+  ])
 
   return (
     <>
@@ -59,6 +63,7 @@ export default async function CompanyDataPage({
           redirectTo={searchParams?.to}
           termsVersion={termos?.version ?? 1}
           entersBeta={termos?.entersBeta === true}
+          numeroDoSuporte={numeroDoSuporte}
         />
       </CardContent>
     </>

@@ -9003,58 +9003,6 @@
     "es": "El navegador bloqueó la ventana del comprobante.",
     "en": "The browser blocked the receipt window."
   },
-  "1eeab19a37": {
-    "es": "Marque las cuentas que este movimiento paga. Marcadas: {valor}, sumando {total} de {lineValue} del extracto.",
-    "en": "Select the bills this entry pays. Selected: {valor}, adding up to {total} of {lineValue} on the statement."
-  },
-  "0d9929d97a": {
-    "es": "El extracto tiene {lineValue} y la cuenta, {total}.",
-    "en": "The statement shows {lineValue} and the bill, {total}."
-  },
-  "3ce2793c51": {
-    "es": "El extracto tiene {lineValue} y las {valor} cuentas marcadas suman {total}.",
-    "en": "The statement shows {lineValue} and the {valor} selected bills add up to {total}."
-  },
-  "79b91d95ff": {
-    "es": "¿Este movimiento paga otras cuentas también?",
-    "en": "Does this entry pay other bills too?"
-  },
-  "d1e0ae8b57": {
-    "es": "Pagar más de una cuenta",
-    "en": "Pay more than one bill"
-  },
-  "033c56d2e9": {
-    "es": "Registrar la diferencia: la cuenta se da de baja completa y los {difference} entran aparte, como descuento.",
-    "en": "Book the difference: the bill is settled in full and the {difference} is recorded separately, as a discount."
-  },
-  "4fb85b01f7": {
-    "es": "Quedó debiendo: la cuenta se da de baja por {valor} y los {difference} siguen abiertos, con el mismo vencimiento.",
-    "en": "Still owed: the bill is settled for {valor} and the {difference} stays open, with the same due date."
-  },
-  "e961e48198": {
-    "es": "Quedó debiendo: la última cuenta marcada se da de baja por {valor} y los {difference} siguen abiertos, con el mismo vencimiento.",
-    "en": "Still owed: the last selected bill is settled for {valor} and the {difference} stays open, with the same due date."
-  },
-  "d2c5e51f82": {
-    "es": "El extracto no alcanza la última cuenta marcada. Desmárquela.",
-    "en": "The statement does not reach the last selected bill. Unselect it."
-  },
-  "dd9d1e0fbe": {
-    "es": "La cuenta se da de baja y la diferencia de {valor} se registra aparte.",
-    "en": "The bill is settled and the difference of {valor} is recorded separately."
-  },
-  "4402f29e43": {
-    "es": "Las cuentas se dan de baja y la diferencia de {valor} se registra aparte.",
-    "en": "The bills are settled and the difference of {valor} is recorded separately."
-  },
-  "87398b898d": {
-    "es": "Entra como gasto (intereses, multa, tarifa o descuento).",
-    "en": "It is booked as an expense (interest, penalty, fee, or discount)."
-  },
-  "f74efcc38e": {
-    "es": "Entra como ingreso (intereses, multa, tarifa o descuento).",
-    "en": "It is booked as income (interest, penalty, fee, or discount)."
-  },
   "8de8300ac7": {
     "es": "Estructura productiva",
     "en": "Production structure"
@@ -14671,70 +14619,6 @@
     "es": "En cero",
     "en": "Out of stock"
   },
-  "5e3074eaa2": {
-    "es": "Identificada como {label}, en {nature} › {category}. Si es otra cosa, cámbiela abajo.",
-    "en": "Identified as {label}, under {nature} › {category}. If it is something else, change it below."
-  },
-  "79a2048857": {
-    "es": "Parece ser {differenceLabel}. Elija abajo dónde registrarla.",
-    "en": "It looks like {differenceLabel}. Choose below where to post it."
-  },
-  "ee5525fb33": {
-    "es": "Qué entra en Entradas y Salidas",
-    "en": "What counts as Inflows and Outflows"
-  },
-  "4ac680f593": {
-    "es": "Suman todo lo que movió el saldo de la cuenta: cobros, pagos, transferencias entre cuentas, reversiones y ajustes.",
-    "en": "They add up everything that moved the account balance: receipts, payments, transfers between accounts, reversals and adjustments."
-  },
-  "63b1ff1043": {
-    "es": "Por eso pueden ser diferentes de lo Cobrado y lo Pagado del Flujo de caja, que cuentan solo las cuentas por cobrar y por pagar.",
-    "en": "That is why they can differ from Received and Paid in the Cash flow, which count only receivables and payables."
-  },
-  "ed055e33cf": {
-    "es": "Qué entra en Realizado",
-    "en": "What counts as Completed"
-  },
-  "88e4530ab4": {
-    "es": "Suma lo que ya se cobró y se pagó de las cuentas que vencen en el período, aunque el pago haya ocurrido en otro mes.",
-    "en": "It adds up what has already been received and paid out of the receivables and payables due in the period, even when the payment happened in another month."
-  },
-  "31425659ed": {
-    "es": "Ejemplo: la cuenta que vence en diciembre y se pagó en noviembre aparece en lo Cobrado de diciembre.",
-    "en": "Example: an invoice due in December and paid in November shows under Received for December."
-  },
-  "41391207ba": {
-    "es": "Para ver el dinero que entró y salió en el período, use Más filtros › Ver por › Fecha de pago.",
-    "en": "To see the money that came in and went out in the period, use More filters › View by › Payment date."
-  },
-  "1745777a8d": {
-    "es": "Suma el dinero que entró y salió en el período, por la fecha de pago, incluso de cuentas que vencen en otro mes.",
-    "en": "It adds up the money that came in and went out in the period, by payment date, even for receivables and payables due in another month."
-  },
-  "31dc6d990b": {
-    "es": "Para ver cuánto ya se cobró y se pagó de las cuentas que vencen en el período, use Más filtros › Ver por › Fecha de vencimiento.",
-    "en": "To see how much has already been received and paid out of what falls due in the period, use More filters › View by › Due date."
-  },
-  "45e8e4a0ba": {
-    "es": "Vencidas por cobrar (total)",
-    "en": "Overdue receivables (total)"
-  },
-  "5dbf68a1ff": {
-    "es": "Vencidas por pagar (total)",
-    "en": "Overdue payables (total)"
-  },
-  "8b6ee6b71d": {
-    "es": "El valor incluye {additionalFee} de recargo.",
-    "en": "The amount includes a {additionalFee} surcharge."
-  },
-  "28381e4832": {
-    "es": "Vencidas en el período ({valor})",
-    "en": "Past due in the period ({valor})"
-  },
-  "02fee9b302": {
-    "es": "Más {outside} vencidos fuera del período",
-    "en": "Plus {outside} past due outside the period"
-  },
   "ebff51bcd8": {
     "es": "{total} · la venta sale de la caja y pasa al flujo de caja, a nombre del cliente.",
     "en": "{total} · the sale leaves the register and goes to cash flow, under the customer's name."
@@ -14826,110 +14710,6 @@
   "edaae17df9": {
     "es": "Formato de correo electrónico inválido",
     "en": "Invalid email format"
-  },
-  "d206b675ef": {
-    "es": "Compensar solo en la fecha en {methodName}",
-    "en": "Clear on its own on the date for {methodName}"
-  },
-  "5307f0ad12": {
-    "es": "Compensar solo en la fecha",
-    "en": "Clear on its own on the date"
-  },
-  "0cc2978438": {
-    "es": "En la fecha de cada cuota, la Provisionada pasa a Pagada sola, y el valor entra en esta cuenta.",
-    "en": "On each installment’s date, a Provisioned one becomes Paid on its own, and the amount goes into this account."
-  },
-  "20dd8a1a68": {
-    "es": "La tasa registrada en la forma de pago sale como gasto, a nombre del proveedor que se queda con ella.",
-    "en": "The fee registered for the payment method is recorded as an expense, under the supplier that keeps it."
-  },
-  "fc51a196ad": {
-    "es": "Vale desde el día en que se activa la opción en adelante. Las cuotas con fecha anterior siguen esperando el botón Compensar o la conciliación.",
-    "en": "It applies from the day the option is turned on. Installments with an earlier date still wait for the Clear button or reconciliation."
-  },
-  "7c4550f4dc": {
-    "es": "Desactivada, nada cambia solo: usted confirma cada cobro con el botón Compensar o con la conciliación.",
-    "en": "When off, nothing changes on its own: you confirm each receipt with the Clear button or through reconciliation."
-  },
-  "990255bcfe": {
-    "es": "· compensa en la fecha",
-    "en": "· clears on the date"
-  },
-  "bca79d4b04": {
-    "es": "Para dar de baja todas las cuotas de una vez, el valor recibido debe ser el total de ellas. Con diferencia por registrar, dé de baja una cuota a la vez.",
-    "en": "To settle all installments at once, the amount received must be their total. With a difference to post, settle one installment at a time."
-  },
-  "2d9677e68e": {
-    "es": "Dar de baja las {valor} cuotas abiertas de una vez ({openTotal})",
-    "en": "Settle the {valor} open installments at once ({openTotal})"
-  },
-  "51257741ee": {
-    "es": "Dar de baja todas las cuotas",
-    "en": "Settle all installments"
-  },
-  "7129aa5d89": {
-    "es": "Úselo cuando el cliente pasó la tarjeta una sola vez, por el valor de todas las cuotas.",
-    "en": "Use it when the customer’s card was charged only once, for the amount of all installments."
-  },
-  "9759728225": {
-    "es": "En la cuenta que provisiona, las cuotas quedan Provisionadas, y cada una pasa a Pagada cuando se compensa. En la cuenta que compensa al dar de baja, todas quedan Pagadas ahora.",
-    "en": "In an account that provisions, the installments become Provisioned, and each one becomes Paid when it is cleared. In an account that clears on settlement, all of them become Paid now."
-  },
-  "f8e0fcc827": {
-    "es": "Ninguna queda abierta para vencer. Las Observaciones de la cuenta por cobrar guardan lo que se hizo.",
-    "en": "None is left open to become overdue. The receivable’s Notes keep a record of what was done."
-  },
-  "e3dc89a8b6": {
-    "es": "¿El cliente pasó la tarjeta una sola vez? Marque para no dejar ninguna cuota abierta.",
-    "en": "Was the customer’s card charged only once? Check this so no installment is left open."
-  },
-  "a4dc939cc5": {
-    "es": "Tarjeta en cuotas · cuotas en el Flujo de caja",
-    "en": "Card in installments · installments in Cash flow"
-  },
-  "88b25911b8": {
-    "es": "La tarjeta en cuotas ({installmentCard}) no entra en la cuenta en el cierre: ya está en el Flujo de caja en cuotas, y cada una entra en la cuenta cuando se compensa.",
-    "en": "The card paid in installments ({installmentCard}) does not go into the account at closing: it is already in Cash flow as installments, and each one goes into the account when it is cleared."
-  },
-  "c05b8f075a": {
-    "es": "La tarjeta en cuotas también entra por el valor completo. En el Flujo de caja queda en cuotas, una por mes; en cuenta bancaria, cada cuota entra en la cuenta cuando se compensa.",
-    "en": "A card paid in installments also enters at the full value. In Cash flow it is kept as installments, one per month; in a bank account, each installment goes into the account when it is cleared."
-  },
-  "331342ba88": {
-    "es": "Sin costo conocido",
-    "en": "No known cost"
-  },
-  "74f5c9847b": {
-    "es": "{valor} de las ventas sin costo conocido",
-    "en": "{valor} of sales with no known cost"
-  },
-  "5fa1851e3d": {
-    "es": "Ventas sin costo",
-    "en": "Sales with no cost"
-  },
-  "07dddab9d4": {
-    "es": "Ventas sin costo conocido",
-    "en": "Sales with no known cost"
-  },
-  "56db9a226c": {
-    "es": "{value} de las ventas del período no tienen costo conocido y entran en el resultado como si no tuvieran costo.",
-    "en": "{value} of the period's sales have no known cost and count in the result as if they had no cost."
-  },
-  "0555d56b8c": {
-    "es": "Por eso el resultado aparece mayor de lo que es. Esto ocurre con el producto sin composición y sin costo en el registro, y con el tercerizado o el material de ventas antiguas.",
-    "en": "That is why the result looks higher than it is. This happens with a product that has no build-up and no cost in its record, and with outsourced items or materials from older sales."
-  },
-  "f546881755": {
-    "es": "El valor recibido debe ser el total de las cuotas",
-    "en": "The amount received must be the total of the installments"
-  },
-  "9435adba07": {
-    "es": "Para dar de baja todas de una vez, no puede haber diferencia por registrar. Con intereses, descuento u otra diferencia, dé de baja una cuota a la vez.",
-    "en": "To settle all at once, there can be no difference to post. With interest, a discount or another difference, settle one installment at a time."
-  },
-  "839cc54b84": {
-    "es": "El valor pasa a ser el de las cuotas {openNumbers}. El recibo sigue siendo el de cada cuota.",
-    "en": "The amount becomes that of installments {openNumbers}. The receipt is still the one for each installment."
   },
   "edb27bc2fd": {
     "es": "Déjelo activado solo en los productos de precio variable. Para vender algo que no está registrado, use el Producto base del sector.",
@@ -29351,6 +29131,38 @@
     "es": "Detener y enviar",
     "en": "Stop and send"
   },
+  "65dec21de9": {
+    "es": "Verificando su conexión…",
+    "en": "Checking your connection…"
+  },
+  "f4c1d225d0": {
+    "es": "Para continuar, complete la verificación de seguridad a continuación.",
+    "en": "To continue, complete the security check below."
+  },
+  "512dbfe669": {
+    "es": "La verificación de seguridad está tardando más de lo normal. Espere un poco más o intente de nuevo.",
+    "en": "The security check is taking longer than usual. Wait a little longer or try again."
+  },
+  "b9e967d579": {
+    "es": "La verificación de seguridad no se completó. Intente de nuevo. Si continúa, desactive la VPN y las extensiones del navegador o use otro navegador.",
+    "en": "The security check was not completed. Try again. If it continues, turn off your VPN and browser extensions or use another browser."
+  },
+  "03ef296cc1": {
+    "es": "Este navegador no es compatible con la verificación de seguridad. Actualice el navegador o use otro.",
+    "en": "This browser does not support the security check. Update your browser or use another one."
+  },
+  "0d9e79a1f0": {
+    "es": "La verificación de seguridad no se cargó. Un bloqueador de anuncios, el antivirus, la VPN o la red puede estar impidiéndolo. Desactive el bloqueo o use otra red e intente de nuevo.",
+    "en": "The security check did not load. An ad blocker, your antivirus, a VPN or the network may be blocking it. Turn off the blocker or use another network and try again."
+  },
+  "bd881f16b1": {
+    "es": "La verificación de seguridad no se completó porque la fecha o la hora de este dispositivo parece incorrecta. Ajuste el reloj e intente de nuevo.",
+    "en": "The security check was not completed because the date or time on this device looks wrong. Fix the clock and try again."
+  },
+  "a67c395576": {
+    "es": "Código para soporte: {errorCode}",
+    "en": "Code for support: {errorCode}"
+  },
   "0e0109d568": {
     "es": "¿Es normal que {who} revierta una transferencia entre cuentas?",
     "en": "Is it normal for {who} to reverse a transfer between accounts?"
@@ -29446,6 +29258,98 @@
   "74e65ec802": {
     "es": "El perímetro solo vale con la medida del ítem. Con la medida informada en la venta, el vendedor escribe los metros.",
     "en": "The perimeter only applies with the item's measure. With the measure entered at the sale, the seller types the metres."
+  },
+  "1eeab19a37": {
+    "es": "Marque las cuentas que este movimiento paga. Marcadas: {valor}, sumando {total} de {lineValue} del extracto.",
+    "en": "Select the bills this entry pays. Selected: {valor}, adding up to {total} of {lineValue} on the statement."
+  },
+  "0d9929d97a": {
+    "es": "El extracto tiene {lineValue} y la cuenta, {total}.",
+    "en": "The statement shows {lineValue} and the bill, {total}."
+  },
+  "3ce2793c51": {
+    "es": "El extracto tiene {lineValue} y las {valor} cuentas marcadas suman {total}.",
+    "en": "The statement shows {lineValue} and the {valor} selected bills add up to {total}."
+  },
+  "79b91d95ff": {
+    "es": "¿Este movimiento paga otras cuentas también?",
+    "en": "Does this entry pay other bills too?"
+  },
+  "d1e0ae8b57": {
+    "es": "Pagar más de una cuenta",
+    "en": "Pay more than one bill"
+  },
+  "033c56d2e9": {
+    "es": "Registrar la diferencia: la cuenta se da de baja completa y los {difference} entran aparte, como descuento.",
+    "en": "Book the difference: the bill is settled in full and the {difference} is recorded separately, as a discount."
+  },
+  "4fb85b01f7": {
+    "es": "Quedó debiendo: la cuenta se da de baja por {valor} y los {difference} siguen abiertos, con el mismo vencimiento.",
+    "en": "Still owed: the bill is settled for {valor} and the {difference} stays open, with the same due date."
+  },
+  "e961e48198": {
+    "es": "Quedó debiendo: la última cuenta marcada se da de baja por {valor} y los {difference} siguen abiertos, con el mismo vencimiento.",
+    "en": "Still owed: the last selected bill is settled for {valor} and the {difference} stays open, with the same due date."
+  },
+  "d2c5e51f82": {
+    "es": "El extracto no alcanza la última cuenta marcada. Desmárquela.",
+    "en": "The statement does not reach the last selected bill. Unselect it."
+  },
+  "dd9d1e0fbe": {
+    "es": "La cuenta se da de baja y la diferencia de {valor} se registra aparte.",
+    "en": "The bill is settled and the difference of {valor} is recorded separately."
+  },
+  "4402f29e43": {
+    "es": "Las cuentas se dan de baja y la diferencia de {valor} se registra aparte.",
+    "en": "The bills are settled and the difference of {valor} is recorded separately."
+  },
+  "87398b898d": {
+    "es": "Entra como gasto (intereses, multa, tarifa o descuento).",
+    "en": "It is booked as an expense (interest, penalty, fee, or discount)."
+  },
+  "f74efcc38e": {
+    "es": "Entra como ingreso (intereses, multa, tarifa o descuento).",
+    "en": "It is booked as income (interest, penalty, fee, or discount)."
+  },
+  "5e3074eaa2": {
+    "es": "Identificada como {label}, en {nature} › {category}. Si es otra cosa, cámbiela abajo.",
+    "en": "Identified as {label}, under {nature} › {category}. If it is something else, change it below."
+  },
+  "79a2048857": {
+    "es": "Parece ser {differenceLabel}. Elija abajo dónde registrarla.",
+    "en": "It looks like {differenceLabel}. Choose below where to post it."
+  },
+  "ee5525fb33": {
+    "es": "Qué entra en Entradas y Salidas",
+    "en": "What counts as Inflows and Outflows"
+  },
+  "4ac680f593": {
+    "es": "Suman todo lo que movió el saldo de la cuenta: cobros, pagos, transferencias entre cuentas, reversiones y ajustes.",
+    "en": "They add up everything that moved the account balance: receipts, payments, transfers between accounts, reversals and adjustments."
+  },
+  "63b1ff1043": {
+    "es": "Por eso pueden ser diferentes de lo Cobrado y lo Pagado del Flujo de caja, que cuentan solo las cuentas por cobrar y por pagar.",
+    "en": "That is why they can differ from Received and Paid in the Cash flow, which count only receivables and payables."
+  },
+  "45e8e4a0ba": {
+    "es": "Vencidas por cobrar (total)",
+    "en": "Overdue receivables (total)"
+  },
+  "5dbf68a1ff": {
+    "es": "Vencidas por pagar (total)",
+    "en": "Overdue payables (total)"
+  },
+  "8b6ee6b71d": {
+    "es": "El valor incluye {additionalFee} de recargo.",
+    "en": "The amount includes a {additionalFee} surcharge."
+  },
+  "28381e4832": {
+    "es": "Vencidas en el período ({valor})",
+    "en": "Past due in the period ({valor})"
+  },
+  "02fee9b302": {
+    "es": "Más {outside} vencidos fuera del período",
+    "en": "Plus {outside} past due outside the period"
   },
   "dcf46a5f28": {
     "es": "Por hora de mano de obra",
@@ -29574,6 +29478,134 @@
   "259584d8c9": {
     "es": "Busque el producto o el material por el nombre",
     "en": "Search for the product or material by name"
+  },
+  "ed055e33cf": {
+    "es": "Qué entra en Realizado",
+    "en": "What counts as Completed"
+  },
+  "88e4530ab4": {
+    "es": "Suma lo que ya se cobró y se pagó de las cuentas que vencen en el período, aunque el pago haya ocurrido en otro mes.",
+    "en": "It adds up what has already been received and paid out of the receivables and payables due in the period, even when the payment happened in another month."
+  },
+  "31425659ed": {
+    "es": "Ejemplo: la cuenta que vence en diciembre y se pagó en noviembre aparece en lo Cobrado de diciembre.",
+    "en": "Example: an invoice due in December and paid in November shows under Received for December."
+  },
+  "41391207ba": {
+    "es": "Para ver el dinero que entró y salió en el período, use Más filtros › Ver por › Fecha de pago.",
+    "en": "To see the money that came in and went out in the period, use More filters › View by › Payment date."
+  },
+  "1745777a8d": {
+    "es": "Suma el dinero que entró y salió en el período, por la fecha de pago, incluso de cuentas que vencen en otro mes.",
+    "en": "It adds up the money that came in and went out in the period, by payment date, even for receivables and payables due in another month."
+  },
+  "31dc6d990b": {
+    "es": "Para ver cuánto ya se cobró y se pagó de las cuentas que vencen en el período, use Más filtros › Ver por › Fecha de vencimiento.",
+    "en": "To see how much has already been received and paid out of what falls due in the period, use More filters › View by › Due date."
+  },
+  "d206b675ef": {
+    "es": "Compensar solo en la fecha en {methodName}",
+    "en": "Clear on its own on the date for {methodName}"
+  },
+  "5307f0ad12": {
+    "es": "Compensar solo en la fecha",
+    "en": "Clear on its own on the date"
+  },
+  "0cc2978438": {
+    "es": "En la fecha de cada cuota, la Provisionada pasa a Pagada sola, y el valor entra en esta cuenta.",
+    "en": "On each installment’s date, a Provisioned one becomes Paid on its own, and the amount goes into this account."
+  },
+  "20dd8a1a68": {
+    "es": "La tasa registrada en la forma de pago sale como gasto, a nombre del proveedor que se queda con ella.",
+    "en": "The fee registered for the payment method is recorded as an expense, under the supplier that keeps it."
+  },
+  "fc51a196ad": {
+    "es": "Vale desde el día en que se activa la opción en adelante. Las cuotas con fecha anterior siguen esperando el botón Compensar o la conciliación.",
+    "en": "It applies from the day the option is turned on. Installments with an earlier date still wait for the Clear button or reconciliation."
+  },
+  "7c4550f4dc": {
+    "es": "Desactivada, nada cambia solo: usted confirma cada cobro con el botón Compensar o con la conciliación.",
+    "en": "When off, nothing changes on its own: you confirm each receipt with the Clear button or through reconciliation."
+  },
+  "990255bcfe": {
+    "es": "· compensa en la fecha",
+    "en": "· clears on the date"
+  },
+  "bca79d4b04": {
+    "es": "Para dar de baja todas las cuotas de una vez, el valor recibido debe ser el total de ellas. Con diferencia por registrar, dé de baja una cuota a la vez.",
+    "en": "To settle all installments at once, the amount received must be their total. With a difference to post, settle one installment at a time."
+  },
+  "2d9677e68e": {
+    "es": "Dar de baja las {valor} cuotas abiertas de una vez ({openTotal})",
+    "en": "Settle the {valor} open installments at once ({openTotal})"
+  },
+  "51257741ee": {
+    "es": "Dar de baja todas las cuotas",
+    "en": "Settle all installments"
+  },
+  "7129aa5d89": {
+    "es": "Úselo cuando el cliente pasó la tarjeta una sola vez, por el valor de todas las cuotas.",
+    "en": "Use it when the customer’s card was charged only once, for the amount of all installments."
+  },
+  "9759728225": {
+    "es": "En la cuenta que provisiona, las cuotas quedan Provisionadas, y cada una pasa a Pagada cuando se compensa. En la cuenta que compensa al dar de baja, todas quedan Pagadas ahora.",
+    "en": "In an account that provisions, the installments become Provisioned, and each one becomes Paid when it is cleared. In an account that clears on settlement, all of them become Paid now."
+  },
+  "f8e0fcc827": {
+    "es": "Ninguna queda abierta para vencer. Las Observaciones de la cuenta por cobrar guardan lo que se hizo.",
+    "en": "None is left open to become overdue. The receivable’s Notes keep a record of what was done."
+  },
+  "e3dc89a8b6": {
+    "es": "¿El cliente pasó la tarjeta una sola vez? Marque para no dejar ninguna cuota abierta.",
+    "en": "Was the customer’s card charged only once? Check this so no installment is left open."
+  },
+  "a4dc939cc5": {
+    "es": "Tarjeta en cuotas · cuotas en el Flujo de caja",
+    "en": "Card in installments · installments in Cash flow"
+  },
+  "88b25911b8": {
+    "es": "La tarjeta en cuotas ({installmentCard}) no entra en la cuenta en el cierre: ya está en el Flujo de caja en cuotas, y cada una entra en la cuenta cuando se compensa.",
+    "en": "The card paid in installments ({installmentCard}) does not go into the account at closing: it is already in Cash flow as installments, and each one goes into the account when it is cleared."
+  },
+  "c05b8f075a": {
+    "es": "La tarjeta en cuotas también entra por el valor completo. En el Flujo de caja queda en cuotas, una por mes; en cuenta bancaria, cada cuota entra en la cuenta cuando se compensa.",
+    "en": "A card paid in installments also enters at the full value. In Cash flow it is kept as installments, one per month; in a bank account, each installment goes into the account when it is cleared."
+  },
+  "331342ba88": {
+    "es": "Sin costo conocido",
+    "en": "No known cost"
+  },
+  "74f5c9847b": {
+    "es": "{valor} de las ventas sin costo conocido",
+    "en": "{valor} of sales with no known cost"
+  },
+  "5fa1851e3d": {
+    "es": "Ventas sin costo",
+    "en": "Sales with no cost"
+  },
+  "07dddab9d4": {
+    "es": "Ventas sin costo conocido",
+    "en": "Sales with no known cost"
+  },
+  "56db9a226c": {
+    "es": "{value} de las ventas del período no tienen costo conocido y entran en el resultado como si no tuvieran costo.",
+    "en": "{value} of the period's sales have no known cost and count in the result as if they had no cost."
+  },
+  "0555d56b8c": {
+    "es": "Por eso el resultado aparece mayor de lo que es. Esto ocurre con el producto sin composición y sin costo en el registro, y con el tercerizado o el material de ventas antiguas.",
+    "en": "That is why the result looks higher than it is. This happens with a product that has no build-up and no cost in its record, and with outsourced items or materials from older sales."
+  },
+  "f546881755": {
+    "es": "El valor recibido debe ser el total de las cuotas",
+    "en": "The amount received must be the total of the installments"
+  },
+  "9435adba07": {
+    "es": "Para dar de baja todas de una vez, no puede haber diferencia por registrar. Con intereses, descuento u otra diferencia, dé de baja una cuota a la vez.",
+    "en": "To settle all at once, there can be no difference to post. With interest, a discount or another difference, settle one installment at a time."
+  },
+  "839cc54b84": {
+    "es": "El valor pasa a ser el de las cuotas {openNumbers}. El recibo sigue siendo el de cada cuota.",
+    "en": "The amount becomes that of installments {openNumbers}. The receipt is still the one for each installment."
   },
   "8f01c8458b": {
     "es": "La simulación tiene otra medida. Vuelva al estándar para definir el precio.",

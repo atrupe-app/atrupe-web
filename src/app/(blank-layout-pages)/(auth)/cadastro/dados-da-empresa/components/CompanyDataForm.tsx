@@ -21,6 +21,7 @@ import { toast } from 'sonner'
 import { FormInput } from '@/components/common/form/FormInput'
 import {
   Turnstile,
+  type TurnstileStatus,
   navegadorAutomatizado,
   turnstileEnabled,
 } from '@/components/seguranca/Turnstile'
@@ -47,6 +48,7 @@ import { trackRegistrationCompleted, hashString } from '@/lib/analytics'
 
 import { MaskPhoneNumber } from '@/lib/utils'
 import { safeRedirectPath } from '@/lib/safeRedirect'
+import { linkDoSuporte } from '@/lib/suporte-whatsapp'
 import { AUTH_BUTTON, AUTH_FIELD } from '@/components/auth/estilos'
 import { BETA_APP_URL, IS_BETA_APP, channelUrl } from '@/config/channels'
 import { COOKIE_DA_ORIGEM } from '@/lib/provedores-de-entrada'
@@ -64,6 +66,7 @@ export function CompanyDataForm({
   redirectTo,
   termsVersion,
   entersBeta = false,
+  numeroDoSuporte = null,
 }: {
   /** O nome que veio do provedor: pode ser corrigido. */
   name: string
@@ -75,10 +78,13 @@ export function CompanyDataForm({
   termsVersion: number
   /** A conta nova começa no beta: o aviso fica junto do aceite. */
   entersBeta?: boolean
+  /** O WhatsApp do suporte, para quem não passa da verificação. */
+  numeroDoSuporte?: string | null
 }) {
   // O token da verificação contra robôs vale uma vez: a cada envio, outro.
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const [turnstileKey, setTurnstileKey] = useState(0)
+  const [verificacao, setVerificacao] = useState<TurnstileStatus>('checking')
   // Conta criada: a tela espera a volta do provedor, já com a sessão
   const [entrando, setEntrando] = useState(false)
 
@@ -92,10 +98,14 @@ export function CompanyDataForm({
   const {
     setValue,
     handleSubmit,
-    formState: { isSubmitting },
+    formState: { isSubmitting, isValid },
   } = form
 
   const aguardandoVerificacao = turnstileEnabled() && !turnstileToken
+  // Com o formulário pronto, o botão diz que só falta a verificação; na
+  // falha, quem explica é o Turnstile
+  const verificando =
+    isValid && aguardandoVerificacao && verificacao === 'checking'
 
   const onSubmit = async (data: CompanyDataType) => {
     // Atribuição capturada na entrada do funil: vai com a conta e com o
@@ -269,21 +279,26 @@ export function CompanyDataForm({
           key={turnstileKey}
           action="cadastro"
           onToken={setTurnstileToken}
+          onStatus={setVerificacao}
+          suporte={
+            numeroDoSuporte &&
+            linkDoSuporte(
+              numeroDoSuporte,
+              'Olá! Não consigo criar minha conta no Atrupe: a verificação de segurança não conclui.',
+            )
+          }
         />
 
         <Button
           type="submit"
           disabled={
-            isSubmitting ||
-            entrando ||
-            !form.formState.isValid ||
-            aguardandoVerificacao
+            isSubmitting || entrando || !isValid || aguardandoVerificacao
           }
           className={AUTH_BUTTON}
-          RightIcon={IconArrowNarrowRight}
+          RightIcon={verificando ? undefined : IconArrowNarrowRight}
           isLoading={isSubmitting || entrando}
         >
-          Criar conta
+          {verificando ? 'Verificando sua conexão…' : 'Criar conta'}
         </Button>
 
         <div className="text-center text-sm font-medium text-gray-700 mb-2">
