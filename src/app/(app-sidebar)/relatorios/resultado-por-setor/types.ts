@@ -23,6 +23,9 @@ export interface SectorResult {
   work?: SectorPortion
   material?: SectorPortion
   outsourced?: SectorPortion
+  // Quanto da venda do setor está sem custo conhecido (02/01/2027): vem
+  // junto com o custo. O servidor antigo não manda
+  unknownCostValue?: number
 }
 
 export interface SectorReportData {
@@ -30,6 +33,7 @@ export interface SectorReportData {
   generalTotal: number
   generalCost?: number
   generalResult?: number
+  generalUnknownCostValue?: number
   generalWork?: SectorPortion
   generalMaterial?: SectorPortion
   generalOutsourced?: SectorPortion

@@ -14895,6 +14895,30 @@
     "es": "La tarjeta en cuotas también entra por el valor completo. En el Flujo de caja queda en cuotas, una por mes; en cuenta bancaria, cada cuota entra en la cuenta cuando se compensa.",
     "en": "A card paid in installments also enters at the full value. In Cash flow it is kept as installments, one per month; in a bank account, each installment goes into the account when it is cleared."
   },
+  "331342ba88": {
+    "es": "Sin costo conocido",
+    "en": "No known cost"
+  },
+  "74f5c9847b": {
+    "es": "{valor} de las ventas sin costo conocido",
+    "en": "{valor} of sales with no known cost"
+  },
+  "5fa1851e3d": {
+    "es": "Ventas sin costo",
+    "en": "Sales with no cost"
+  },
+  "07dddab9d4": {
+    "es": "Ventas sin costo conocido",
+    "en": "Sales with no known cost"
+  },
+  "56db9a226c": {
+    "es": "{value} de las ventas del período no tienen costo conocido y entran en el resultado como si no tuvieran costo.",
+    "en": "{value} of the period's sales have no known cost and count in the result as if they had no cost."
+  },
+  "0555d56b8c": {
+    "es": "Por eso el resultado aparece mayor de lo que es. Esto ocurre con el producto sin composición y sin costo en el registro, y con el tercerizado o el material de ventas antiguas.",
+    "en": "That is why the result looks higher than it is. This happens with a product that has no build-up and no cost in its record, and with outsourced items or materials from older sales."
+  },
   "f546881755": {
     "es": "El valor recibido debe ser el total de las cuotas",
     "en": "The amount received must be the total of the installments"

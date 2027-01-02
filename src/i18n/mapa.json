@@ -21492,14 +21492,14 @@
    "src/app/(app-sidebar)/precificacao/components/PriceBoard.tsx:213 (jsx)",
    "src/app/(app-sidebar)/precificacao/components/PriceBoard.tsx:236 (propriedade:label)",
    "src/app/(app-sidebar)/precificacao/resumo/components/PricingSummaryView.tsx:108 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:75 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:95 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:88 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:216 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:88 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:113 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:102 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:240 (jsx)",
    "src/app/(app-sidebar)/relatorios/resultado-da-locacao/components/RentalReport.tsx:203 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/resultado-da-locacao/components/RentalReport.tsx:267 (jsx)",
    "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorBreakEvenTable.tsx:252 (jsx)",
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:96 (jsx)",
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:106 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Delivery/index.tsx:424 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/resultado/components/QuotationResult.tsx:382 (jsx)",
    "src/app/sandbox/locacao/components/RentalComposition.tsx:119 (jsx)",
@@ -22535,7 +22535,7 @@
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettings.tsx:444 (jsx)",
    "src/app/(app-sidebar)/configuracoes/producao/components/ProductionSettings.tsx:687 (jsx)",
    "src/app/(app-sidebar)/configuracoes/vendas/series-de-venda/components/Main.tsx:129 (jsx)",
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:136 (jsx)",
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:160 (jsx)",
    "src/consts/assets.ts:72 (propriedade:text)",
    "src/consts/client.ts:9 (propriedade:text)",
    "src/consts/companySettings.ts:8 (propriedade:text)",
@@ -23899,9 +23899,9 @@
    "src/app/(app-sidebar)/configuracoes/produtos/materiais/components/InactivateMaterialDialog.tsx:145 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/processos/components/InactivateProcessDialog.tsx:141 (jsx)",
    "src/app/(app-sidebar)/configuracoes/produtos/separemateriais/components/SeparateTable.tsx:254 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:51 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:82 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:202 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:65 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:96 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:226 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/AddToItem.tsx:704 (jsx)",
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:314 (jsx)",
    "src/app/sandbox/locacao/components/RentalStartSimple.tsx:130 (jsx)",
@@ -24471,14 +24471,14 @@
   ],
   "usos": [
    "src/app/(app-sidebar)/admin/sistema/registro/components/AuditPanel.tsx:166 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:81 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:100 (propriedade:label)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:89 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:219 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:94 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:118 (propriedade:label)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:103 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:243 (jsx)",
    "src/app/(app-sidebar)/relatorios/resultado-da-locacao/components/RentalReport.tsx:206 (propriedade:label)",
    "src/app/(app-sidebar)/relatorios/resultado-da-locacao/components/RentalReport.tsx:268 (jsx)",
    "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorBreakEvenTable.tsx:255 (jsx)",
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:103 (jsx)",
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:123 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/resultado/components/QuotationResult.tsx:352 (jsx)",
    "src/app/sandbox/locacao/components/RentalComposition.tsx:346 (jsx)"
   ]
@@ -24581,9 +24581,9 @@
    "src/app/(app-sidebar)/dashboard/components/SalesBySeller/Chart.tsx:29 (propriedade:label)",
    "src/app/(app-sidebar)/dashboard/components/SalesBySeller/Chart.tsx:39 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/FinancialTable.tsx:232 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:69 (jsx)",
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:55 (jsx)",
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:66 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:82 (jsx)",
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:62 (jsx)",
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:76 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:241 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/components/SalesTable.tsx:298 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/SalesReportPdf.tsx:239 (jsx)",
@@ -25344,9 +25344,9 @@
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/ReceiptPdf.tsx:248 (jsx)",
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/TransactionDetails/index.tsx:332 (jsx)",
    "src/app/(app-sidebar)/nota-fiscal/emitir-nfse/[orderId]/components/NfseTomadorSection.tsx:104 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:54 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:85 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:211 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:68 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:99 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:235 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemActions/Values/index.tsx:305 (atributo:label)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/DiscountAndTotal.tsx:286 (atributo:label)"
   ]
@@ -65178,9 +65178,9 @@
    "src/app/(app-sidebar)/relatorios/comissoes/components/print/CommissionReportPdf.tsx:228 (jsx)",
    "src/app/(app-sidebar)/relatorios/dfc/components/print/DfcReportPdf.tsx:192 (jsx)",
    "src/app/(app-sidebar)/relatorios/financeiro/components/print/FinancialReportPdf.tsx:213 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:191 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:215 (jsx)",
    "src/app/(app-sidebar)/relatorios/projecao-de-caixa/components/print/CashFlowReportPdf.tsx:197 (jsx)",
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:170 (jsx)",
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:211 (jsx)",
    "src/app/(app-sidebar)/relatorios/vendas/components/print/SalesReportPdf.tsx:238 (jsx)"
   ]
  },
@@ -65617,6 +65617,29 @@
    "src/app/(app-sidebar)/relatorios/financeiro/page.tsx:25 (jsx)"
   ]
  },
+ "relatorios.inicio.ofThePeriodSSales": {
+  "pt": "{value} das vendas do período estão sem custo conhecido e entram no resultado como se não tivessem custo.",
+  "vars": [
+   "value"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/UnknownCostAlert.tsx:25 (frase)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:127 (frase)",
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:133 (frase)"
+  ]
+ },
+ "relatorios.inicio.salesWithNoKnownCost": {
+  "pt": "Vendas sem custo conhecido",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/UnknownCostAlert.tsx:22 (jsx)"
+  ]
+ },
+ "relatorios.inicio.thatIsWhyTheResult": {
+  "pt": "Por isso o resultado aparece maior do que é. Isso acontece com o produto sem composição e sem custo no cadastro, e com o terceirizado ou o material de vendas antigas.",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/UnknownCostAlert.tsx:30 (jsx)"
+  ]
+ },
  "relatorios.inicio.youDonTHavePermission": {
   "pt": "Você não tem permissão para acessar os relatórios.",
   "usos": [
@@ -65626,13 +65649,28 @@
  "relatorios.produtos.costAndResultOfSales": {
   "pt": "Custo e resultado das vendas",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:64 (jsx)"
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:77 (jsx)"
+  ]
+ },
+ "relatorios.produtos.noKnownCost": {
+  "pt": "Sem custo conhecido",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:123 (jsx)"
   ]
  },
  "relatorios.produtos.noProductsSold": {
   "pt": "Nenhum produto vendido",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:159 (atributo:title)"
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:180 (atributo:title)"
+  ]
+ },
+ "relatorios.produtos.ofSalesWithNoKnown": {
+  "pt": "{valor} das vendas sem custo conhecido",
+  "vars": [
+   "valor"
+  ],
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:124 (jsx)"
   ]
  },
  "relatorios.produtos.periodTo": {
@@ -65642,7 +65680,7 @@
    "end"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:194 (frase)"
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:218 (frase)"
   ]
  },
  "relatorios.produtos.productsReport": {
@@ -65660,43 +65698,43 @@
  "relatorios.produtos.productsSold": {
   "pt": "Produtos vendidos",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:41 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:192 (jsx)"
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:55 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:216 (jsx)"
   ]
  },
  "relatorios.produtos.productsTotalForThePeriod": {
   "pt": "Total dos produtos no período",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:136 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:232 (jsx)"
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:157 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:256 (jsx)"
   ]
  },
  "relatorios.produtos.qtySold": {
   "pt": "Qtd. vendida",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:52 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:83 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:205 (jsx)"
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:66 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:97 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:229 (jsx)"
   ]
  },
  "relatorios.produtos.salesUnit": {
   "pt": "Un. comercial",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:53 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:84 (jsx)",
-   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:208 (jsx)"
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:67 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:98 (jsx)",
+   "src/app/(app-sidebar)/relatorios/produtos/components/print/ProductsReportPdf.tsx:232 (jsx)"
   ]
  },
  "relatorios.produtos.shareOfSales": {
   "pt": "Participação nas vendas",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:54 (jsx)"
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsCharts.tsx:67 (jsx)"
   ]
  },
  "relatorios.produtos.weDidnTFindAny": {
   "pt": "Não encontramos produtos vendidos no período selecionado.",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:160 (atributo:description)"
+   "src/app/(app-sidebar)/relatorios/produtos/components/ProductsTable.tsx:181 (atributo:description)"
   ]
  },
  "relatorios.produtos.youDonTHavePermission": {
@@ -65934,7 +65972,7 @@
  "relatorios.resultadoPorSetor.cost": {
   "pt": "CUSTO",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:190 (jsx)"
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:231 (jsx)"
   ]
  },
  "relatorios.resultadoPorSetor.costAndBreakEvenPoint": {
@@ -65946,7 +65984,7 @@
  "relatorios.resultadoPorSetor.department": {
   "pt": "SETOR",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:176 (jsx)"
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:217 (jsx)"
   ]
  },
  "relatorios.resultadoPorSetor.departmentSales": {
@@ -65958,7 +65996,7 @@
  "relatorios.resultadoPorSetor.grandTotal": {
   "pt": "TOTAL GERAL",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:205 (jsx)"
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:246 (jsx)"
   ]
  },
  "relatorios.resultadoPorSetor.inactive": {
@@ -65967,7 +66005,7 @@
    "name"
   ],
   "usos": [
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:126 (jsx)"
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:163 (jsx)"
   ]
  },
  "relatorios.resultadoPorSetor.materialAndOutsourced": {
@@ -66022,13 +66060,13 @@
  "relatorios.resultadoPorSetor.overall": {
   "pt": "Geral",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:176 (jsx)"
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:203 (jsx)"
   ]
  },
  "relatorios.resultadoPorSetor.result": {
   "pt": "RESULTADO",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:193 (jsx)"
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:234 (jsx)"
   ]
  },
  "relatorios.resultadoPorSetor.resultByDepartment": {
@@ -66041,7 +66079,7 @@
  "relatorios.resultadoPorSetor.resultsByDepartment": {
   "pt": "Resultados por Setor",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:171 (jsx)"
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:212 (jsx)"
   ]
  },
  "relatorios.resultadoPorSetor.resultsByDepartment2": {
@@ -66060,7 +66098,13 @@
  "relatorios.resultadoPorSetor.sales": {
   "pt": "VENDAS",
   "usos": [
-   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:185 (jsx)"
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/print/SectorReportPdf.tsx:226 (jsx)"
+  ]
+ },
+ "relatorios.resultadoPorSetor.salesWithNoCost": {
+  "pt": "Vendas sem custo",
+  "usos": [
+   "src/app/(app-sidebar)/relatorios/resultado-por-setor/components/SectorCardsGrid.tsx:115 (jsx)"
   ]
  },
  "relatorios.resultadoPorSetor.serviceSold": {
