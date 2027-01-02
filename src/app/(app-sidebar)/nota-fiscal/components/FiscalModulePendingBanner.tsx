@@ -11,12 +11,45 @@ import {
 import { Icon } from '@/components/ui/icon'
 
 export function FiscalModulePendingBanner() {
-  const { isPending, needsSetup, isLoading, pendingMessage } =
+  const { isPending, needsSetup, needsFix, isLoading, pendingMessage } =
     useFiscalOnboardingStatus()
   const [modalOpen, setModalOpen] = useState(false)
 
   // Some enquanto carrega; ao aparecer, entra suave (não empurra a tela)
   if (isLoading) return null
+
+  // Pendência que depende de um campo do cadastro: o cliente precisa ver qual
+  // é e poder reabrir o formulário.
+  if (needsFix) {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setModalOpen(true)}
+          className="w-full rounded-lg border border-error-200 bg-error-50 p-4 flex items-center gap-3 hover:bg-error-100 transition-colors group text-left animate-in fade-in-0 duration-fast"
+        >
+          <Icon
+            icon={IconAlertTriangle}
+            size="md"
+            className="text-error-600 flex-shrink-0"
+          />
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-error-800">
+              Módulo fiscal não foi ativado
+            </p>
+            <p className="text-xs text-error-600">{pendingMessage}</p>
+          </div>
+          <Icon
+            icon={IconArrowRight}
+            size="sm"
+            className="text-error-400 group-hover:text-error-600 transition-colors"
+          />
+        </button>
+
+        <FiscalOnboardingModal open={modalOpen} onOpenChange={setModalOpen} />
+      </>
+    )
+  }
 
   if (needsSetup) {
     return (

@@ -11,6 +11,7 @@ import {
   IconReceipt,
   IconSettings,
   IconClock,
+  IconAlertTriangle,
 } from '@tabler/icons-react'
 import { Icon } from '@/components/ui/icon'
 
@@ -22,11 +23,13 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import { useFiscalOnboardingStatus } from '@/hooks/useFiscalOnboardingStatus'
 import { FeaturedIcon } from '@/components/ui/featured-icon'
+import { pedirAtivacaoFiscal } from '@/lib/abrir-ativacao-fiscal'
 
 export function Step5() {
   const { hasFeature } = usePlanFeatures()
   const hasFiscalModule = hasFeature('nota_fiscal')
-  const { isLoading, isActive, isPending } = useFiscalOnboardingStatus()
+  const { data, isLoading, isActive, isPending, needsFix, pendingMessage } =
+    useFiscalOnboardingStatus()
 
   // Loading state
   if (isLoading) {
@@ -63,6 +66,31 @@ export function Step5() {
     )
   }
 
+  // A ativação parou num ponto que o cliente resolve: o motivo e o caminho
+  if (needsFix) {
+    return (
+      <div className="flex flex-col items-center justify-center py-10 gap-5 text-center">
+        <FeaturedIcon tone="error" size="lg" Icon={IconAlertTriangle} />
+        <div className="space-y-1">
+          <h3 className="type-card-title">Módulo fiscal não foi ativado</h3>
+          <p className="text-sm text-gray-500 max-w-sm mx-auto">
+            {pendingMessage}
+          </p>
+        </div>
+        <Button
+          type="button"
+          variant="neutralOutline"
+          RightIcon={IconArrowRight}
+          asChild
+        >
+          <Link href="/dashboard" onClick={pedirAtivacaoFiscal}>
+            Corrigir e enviar de novo
+          </Link>
+        </Button>
+      </div>
+    )
+  }
+
   // Módulo contratado mas pendente/não configurado
   if (!isActive) {
     return (
@@ -76,7 +104,8 @@ export function Step5() {
           </h3>
           <p className="text-sm text-gray-500 max-w-xs mx-auto">
             {isPending
-              ? 'Seus dados foram enviados e estão sendo processados. Em breve o módulo será ativado.'
+              ? data?.errorMessage ||
+                'Seus dados foram enviados e estão sendo processados. Em breve o módulo será ativado.'
               : 'Inicie a configuração do módulo fiscal.'}
           </p>
         </div>
@@ -87,15 +116,7 @@ export function Step5() {
             RightIcon={IconArrowRight}
             asChild
           >
-            <Link
-              href="/dashboard"
-              onClick={() => {
-                try {
-                  localStorage.removeItem('fiscal-setup-modal-dismissed')
-                  localStorage.setItem('force_open_fiscal_form', 'true')
-                } catch {}
-              }}
-            >
+            <Link href="/dashboard" onClick={pedirAtivacaoFiscal}>
               Configurar módulo fiscal
             </Link>
           </Button>

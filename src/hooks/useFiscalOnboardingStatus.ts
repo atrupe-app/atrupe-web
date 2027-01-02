@@ -16,6 +16,8 @@ interface FiscalOnboardingStatus {
   hasConfig: boolean
   createdAt?: string
   errorMessage?: string
+  /** A pendência depende de um campo do formulário, não da equipe Atrupe. */
+  corrigivelPeloCliente?: boolean
 }
 
 const PRAZO = 1000 * 60 * 5 // 5 minutos
@@ -52,11 +54,21 @@ export function useFiscalOnboardingStatus() {
 
   const isActive = data?.status === 'ACTIVE' && data?.hasConfig
   const needsSetup = data?.status === 'NOT_STARTED'
+
+  // O motivo da pendência vem do backend já em português e sem detalhe
+  // técnico. Trocá-lo por "aguarde" deixava o cliente num banner girando sem
+  // saber que bastava corrigir um campo do próprio cadastro.
+  //
+  // O pedido encerrado sem ativar (REJECTED: a troca de CNPJ da empresa fecha
+  // o que estava em curso) também volta para o cliente, que envia de novo.
+  const isRejected = data?.status === 'REJECTED' && !data?.hasConfig
+  const needsFix =
+    isRejected || (!!data?.corrigivelPeloCliente && !!data?.errorMessage)
   const pendingMessage =
-    data?.errorMessage?.includes('partner Atrupe') ||
-    data?.errorMessage?.includes('Migrate/Invoicy')
-      ? data.errorMessage
-      : 'Seus dados foram recebidos e a configuracao esta sendo processada. Voce sera notificado quando o modulo estiver disponivel.'
+    data?.errorMessage ||
+    (isRejected
+      ? 'O pedido de ativação foi encerrado sem ativar o módulo. Confira os dados da empresa e envie de novo.'
+      : 'Seus dados foram recebidos e a configuracao esta sendo processada. Voce sera notificado quando o modulo estiver disponivel.')
 
   return {
     data,
@@ -64,6 +76,7 @@ export function useFiscalOnboardingStatus() {
     isPending,
     isActive,
     needsSetup,
+    needsFix,
     pendingMessage,
   }
 }

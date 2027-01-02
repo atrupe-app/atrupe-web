@@ -13,6 +13,7 @@ import {
   IconFileInvoice,
   IconSettings,
   IconHourglass,
+  IconAlertTriangle,
 } from '@tabler/icons-react'
 import { ICON_SIZE } from '@/components/ui/icon'
 
@@ -23,7 +24,7 @@ interface FiscalModuleGateProps {
 export function FiscalModuleGate({ children }: FiscalModuleGateProps) {
   const router = useRouter()
   const { hasFeature } = usePlanFeatures()
-  const { needsSetup, isPending, isLoading, pendingMessage } =
+  const { needsSetup, needsFix, isPending, isLoading, pendingMessage } =
     useFiscalOnboardingStatus()
   const [modalOpen, setModalOpen] = useState(false)
 
@@ -72,6 +73,30 @@ export function FiscalModuleGate({ children }: FiscalModuleGateProps) {
           <Button onClick={() => setModalOpen(true)}>
             <IconFileInvoice aria-hidden size={ICON_SIZE.md} className="mr-2" />
             Configurar agora
+          </Button>
+        </div>
+
+        <FiscalOnboardingModal open={modalOpen} onOpenChange={setModalOpen} />
+      </>
+    )
+  }
+
+  // A ativação parou num ponto que o cliente resolve: o motivo e o formulário,
+  // em vez da espera
+  if (needsFix) {
+    return (
+      <>
+        <div className="flex flex-col items-center justify-center py-20 px-4">
+          <FeaturedIcon tone="error" size="lg" Icon={IconAlertTriangle} />
+          <h2 className="type-section-title mt-6 mb-2 text-center">
+            Módulo fiscal não foi ativado
+          </h2>
+          <p className="text-sm text-gray text-center max-w-md mb-6">
+            {pendingMessage}
+          </p>
+          <Button onClick={() => setModalOpen(true)}>
+            <IconFileInvoice aria-hidden size={ICON_SIZE.md} className="mr-2" />
+            Corrigir e enviar de novo
           </Button>
         </div>
 
