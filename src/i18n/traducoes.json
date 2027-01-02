@@ -29794,5 +29794,13 @@
   "d018883a50": {
     "es": "Sin panel en la composición, fuera de este resultado:",
     "en": "No panel in the composition, left out of this result:"
+  },
+  "fb89a72169": {
+    "es": "(Anticipo) +",
+    "en": "(Down payment) +"
+  },
+  "90f7d54c52": {
+    "es": "al contado",
+    "en": "paid in full"
   }
 }

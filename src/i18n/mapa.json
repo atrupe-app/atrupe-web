@@ -15765,7 +15765,7 @@
  "comum.components.deliveryAndPaymentTermsWill": {
   "pt": "*Entrega e condições de pagamento serão definidas posteriormente e poderão impactar o valor final desta proposta.",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1961 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1969 (jsx)"
   ]
  },
  "comum.components.deliveryOn": {
@@ -15776,15 +15776,6 @@
   ],
   "usos": [
    "src/components/common/PrintQuotation/GeneratePdf.tsx:1792 (frase)"
-  ]
- },
- "comum.components.deposit": {
-  "pt": "{valor} (Entrada) +",
-  "vars": [
-   "valor"
-  ],
-  "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1915 (frase)"
   ]
  },
  "comum.components.descrevaACorrecaoASer": {
@@ -15879,6 +15870,12 @@
   ],
   "usos": [
    "src/components/common/fiscal/preview/DanfePreviewPdf.tsx:550 (jsx)"
+  ]
+ },
+ "comum.components.downPayment": {
+  "pt": "(Entrada) +",
+  "usos": [
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1921 (jsx)"
   ]
  },
  "comum.components.eGBankTransfer": {
@@ -17142,6 +17139,12 @@
    "src/components/UnderConstruction.tsx:11 (jsx)"
   ]
  },
+ "comum.components.paidInFull": {
+  "pt": "à vista",
+  "usos": [
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1922 (jsx)"
+  ]
+ },
  "comum.components.paraEmitirADoCliente": {
   "pt": "Para emitir a {note} do cliente {valor}, faltam no cadastro: {valor2}. Como encontro e completo esses dados? Se der para buscar pelo CPF ou CNPJ, me diga o que você encontrou antes de eu salvar.",
   "vars": [
@@ -17801,7 +17804,7 @@
  "comum.components.sincerely": {
   "pt": "Atenciosamente",
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1979 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1987 (jsx)"
   ]
  },
  "comum.components.somenteNumeros": {
@@ -18248,7 +18251,7 @@
   "pt": "*A Combinar",
   "usos": [
    "src/components/common/PrintQuotation/GeneratePdf.tsx:1762 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1954 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1962 (jsx)"
   ]
  },
  "comum.components.today": {
@@ -18310,7 +18313,7 @@
    "totalInstallments"
   ],
   "usos": [
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1924 (frase)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1932 (frase)"
   ]
  },
  "comum.components.updateAccepted": {
@@ -20225,7 +20228,7 @@
    "src/app/(app-sidebar)/admin/atendimento/_components/SugestoesConhecimento.tsx:115 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashControl.tsx:374 (jsx)",
    "src/app/(app-sidebar)/financeiro/controle-de-caixa/components/CashDayDetail.tsx:139 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:375 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:377 (jsx)",
    "src/app/sandbox/locacao/components/RentalQuotationItem.tsx:277 (jsx)"
   ]
  },
@@ -20776,12 +20779,12 @@
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/ItemComplements.tsx:717 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuickSaleCheckout.tsx:302 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuickSaleCheckout.tsx:361 (propriedade:cancelLabel)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:297 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:370 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:299 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:372 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Delivery/index.tsx:454 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/DiscardQuickSale.tsx:62 (propriedade:cancelLabel)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Duplicate/index.tsx:182 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:222 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:225 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/OpenQuotation.tsx:115 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/Commission.tsx:419 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/index.tsx:469 (jsx)",
@@ -22267,10 +22270,10 @@
    "src/app/(app-sidebar)/producao/gerenciador/components/TaskDetailDialog.tsx:1784 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/AddToItem.tsx:635 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/CompositionReport.tsx:272 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:297 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:299 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/Duplicate/index.tsx:213 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:258 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:282 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:261 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:285 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/AiQuotationDraftDialog.tsx:173 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/ImportQuotation/ImportQuotationModal.tsx:384 (jsx)",
    "src/app/(app-sidebar)/vendas/ordens-de-servico/[orderId]/components/OrderActions/CutPlanButton.tsx:157 (jsx)",
@@ -23800,7 +23803,7 @@
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollItems.tsx:267 (atributo:tooltip)",
    "src/app/(app-sidebar)/producao/agenda-de-entrega/components/DeliveryScheduleTable/DeliveryScheduleData.tsx:1000 (atributo:tooltip)",
    "src/app/(app-sidebar)/producao/projetos/[id]/ficha/components/ProductionSheet.tsx:72 (jsx)",
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:288 (jsx)",
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:291 (jsx)",
    "src/app/(app-sidebar)/vendas/orcamentos/components/QuotationsTable/QuotationsData.tsx:501 (atributo:tooltip)",
    "src/components/common/PrintQuotation/PrintQuotationDialog.tsx:496 (jsx)"
   ]
@@ -50999,7 +51002,7 @@
   "usos": [
    "src/app/(app-sidebar)/financeiro/_components/transactions/Actions/Payment/ReceiptPdf.tsx:264 (jsx)",
    "src/app/(app-sidebar)/financeiro/folha-de-pagamento/[payrollId]/components/PayrollPdf.tsx:412 (jsx)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1985 (jsx)"
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1993 (jsx)"
   ]
  },
  "financeiro.components.alreadyPaidOrReceived": {
@@ -75186,25 +75189,25 @@
  "vendas.orcamentos.approveOnHold": {
   "pt": "Aprovar com pendência",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:375 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:377 (jsx)"
   ]
  },
  "vendas.orcamentos.approveQuote": {
   "pt": "Aprovar orçamento",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:235 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:237 (atributo:title)"
   ]
  },
  "vendas.orcamentos.approveSale": {
   "pt": "Aprovar venda",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:235 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:237 (atributo:title)"
   ]
  },
  "vendas.orcamentos.approveWithPrepayment": {
   "pt": "Aprovar com pagamento antecipado?",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:354 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:356 (jsx)"
   ]
  },
  "vendas.orcamentos.approvedOnHoldOn": {
@@ -75666,7 +75669,7 @@
    "suggestedDownPayment"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:309 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:311 (jsx)"
   ]
  },
  "vendas.orcamentos.color": {
@@ -76131,7 +76134,7 @@
  "vendas.orcamentos.enterPaymentTerms": {
   "pt": "Informar condição de pagamento",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:322 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:324 (jsx)"
   ]
  },
  "vendas.orcamentos.enterTheContactDate": {
@@ -76361,19 +76364,19 @@
  "vendas.orcamentos.finish": {
   "pt": "Concluir orçamento",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:192 (atributo:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:195 (atributo:title)"
   ]
  },
  "vendas.orcamentos.finish2": {
   "pt": "Concluir mesmo assim?",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:207 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:210 (jsx)"
   ]
  },
  "vendas.orcamentos.finish3": {
   "pt": "Concluir mesmo assim",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:224 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:227 (jsx)"
   ]
  },
  "vendas.orcamentos.finishedOn": {
@@ -77611,7 +77614,7 @@
  "vendas.orcamentos.quoteFinished": {
   "pt": "Orçamento concluído",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:276 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:279 (jsx)"
   ]
  },
  "vendas.orcamentos.quoteHistory": {
@@ -77832,7 +77835,7 @@
  "vendas.orcamentos.replaceOrRemoveTheItem": {
   "pt": "Troque ou retire o item em Itens para aprovar. Aprovado, o orçamento viraria uma ordem de serviço com um produto que a empresa não vende mais.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:281 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:283 (jsx)"
   ]
  },
  "vendas.orcamentos.roundDown": {
@@ -77866,7 +77869,7 @@
    "holdAmount"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:192 (aviso)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:194 (aviso)"
   ]
  },
  "vendas.orcamentos.salePrice": {
@@ -78576,7 +78579,7 @@
  "vendas.orcamentos.theQuoteDidnTGo": {
   "pt": "Orçamento não passou pelo checkout",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:149 (propriedade:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:152 (propriedade:title)"
   ]
  },
  "vendas.orcamentos.theQuoteMovesToRejected": {
@@ -78597,7 +78600,7 @@
  "vendas.orcamentos.theQuoteWentThroughCheckout": {
   "pt": "O orçamento passou pelo checkout, o que deseja fazer agora?",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:278 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:281 (jsx)"
   ]
  },
  "vendas.orcamentos.theRefundWasRecordedAt": {
@@ -78685,7 +78688,7 @@
  "vendas.orcamentos.theWorkOrderIsCreated": {
   "pt": "A ordem de serviço nasce com as parcelas e a forma de pagamento, então elas precisam estar informadas antes.",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:288 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:290 (jsx)"
   ]
  },
  "vendas.orcamentos.thereIsNoEarlierSale": {
@@ -78697,7 +78700,7 @@
  "vendas.orcamentos.theseItemsHaveADeactivated": {
   "pt": "Estes itens têm produto inativado:",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:273 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:275 (jsx)"
   ]
  },
  "vendas.orcamentos.thisActionCanTBe": {
@@ -78724,7 +78727,7 @@
    "holdAmount"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:363 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:365 (jsx)"
   ]
  },
  "vendas.orcamentos.thisInformationGoesOnThe": {
@@ -78739,7 +78742,7 @@
  "vendas.orcamentos.thisItemHasADeactivated": {
   "pt": "Este item tem produto inativado:",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:272 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:274 (jsx)"
   ]
  },
  "vendas.orcamentos.thisProductAcceptsSeveralRentals": {
@@ -78818,7 +78821,7 @@
   "pt": "A definir",
   "usos": [
    "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/PaymentConditions/TypeAndBilling.tsx:13 (propriedade:label)",
-   "src/components/common/PrintQuotation/GeneratePdf.tsx:1944 (jsx)",
+   "src/components/common/PrintQuotation/GeneratePdf.tsx:1952 (jsx)",
    "src/consts/quotations.ts:37 (propriedade:text)"
   ]
  },
@@ -78962,7 +78965,7 @@
    "suggestedDownPayment"
   ],
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:310 (jsx)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/ApproveQuotation.tsx:312 (jsx)"
   ]
  },
  "vendas.orcamentos.useTheSuggestedPrice": {
@@ -79000,7 +79003,7 @@
  "vendas.orcamentos.validatingQuote": {
   "pt": "Validando orçamento...",
   "usos": [
-   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:137 (propriedade:title)"
+   "src/app/(app-sidebar)/vendas/orcamentos/[quotationId]/components/QuotationActions/FinishQuotation.tsx:140 (propriedade:title)"
   ]
  },
  "vendas.orcamentos.valueByTierOf": {

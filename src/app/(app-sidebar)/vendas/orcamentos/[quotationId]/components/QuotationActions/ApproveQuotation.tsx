@@ -36,6 +36,7 @@ import { FeaturedIcon } from '@/components/ui/featured-icon'
 // Components
 import { CustomButton } from '@/components/common/CustomButton'
 import { PaymentConditionsDialog } from './PaymentConditions'
+import { isFullUpfront } from './PaymentConditions/utils'
 
 // Third-party
 import { useQueryClient } from '@tanstack/react-query'
@@ -98,6 +99,7 @@ export function ApproveQuotation({ data }: Props) {
   const isNoInvoice = data?.paymentConditions?.billing === 'NO_INVOICE'
   const hasPaymentCondition =
     isNoInvoice ||
+    isFullUpfront(data) ||
     (hasInstallments && !!data?.paymentConditions?.paymentCondition?.id)
 
   const { inactiveItems } = useInactiveQuotationItems(data)
