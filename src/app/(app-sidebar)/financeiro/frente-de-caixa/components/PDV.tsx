@@ -5,7 +5,7 @@
 
 // React / Next
 import { InfoHint } from '@/components/common/InfoHint'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/hooks/useRouter'
@@ -50,7 +50,7 @@ import {
   daysWaiting,
   saleRemaining,
   cashMovementLabel,
-  paymentMethodLabel,
+  paymentPartLabel,
   type PendingSale,
 } from '../types'
 
@@ -712,10 +712,17 @@ export function PDV() {
                         </TableCell>
                         <TableCell className="text-sm text-gray">
                           <div className="flex items-center gap-2">
+                            {/* Cada forma fica inteira numa linha: "Cartão
+                                4x de R$ 250,00" não quebra no meio */}
                             <span>
-                              {movement.parts
-                                .map((part) => paymentMethodLabel[part.method])
-                                .join(' + ')}
+                              {movement.parts.map((part, index) => (
+                                <Fragment key={index}>
+                                  {index > 0 ? ' + ' : null}
+                                  <span className="whitespace-nowrap">
+                                    {paymentPartLabel(part, money)}
+                                  </span>
+                                </Fragment>
+                              ))}
                             </span>
                             {/* O comprovante continua depois de recebida a
                                 venda (Lista Lite 19/11, item 13) */}
@@ -833,6 +840,12 @@ export function PDV() {
                         No fechamento, o valor vai para a conta da operadora; a
                         taxa da operadora só aparece quando o dinheiro cai
                         (liquidação).
+                      </p>
+                      <p>
+                        O cartão parcelado também entra pelo valor cheio. No
+                        Fluxo financeiro ele fica em parcelas, uma por mês; em
+                        conta de banco, cada parcela entra na conta quando for
+                        compensada.
                       </p>
                       <p>Os totais do caixa aparecem no fechamento.</p>
                     </InfoHint>

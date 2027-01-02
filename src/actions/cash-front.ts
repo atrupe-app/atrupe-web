@@ -38,12 +38,17 @@ const fail = <T>(message: string | undefined, data: T) => ({
   message: message || 'Não foi possível concluir.',
 })
 
-// A parte vai com a forma do cadastro e a conta escolhida (FC-9)
+// A parte vai com a forma do cadastro e a conta escolhida (FC-9). As
+// parcelas do cartão (02/01/2027) só vão quando são duas ou mais: o servidor
+// que ainda não as conhece recusaria o campo
 const partBody = (part: PaymentPart) => ({
   method: part.method,
   paymentConditionId: part.paymentConditionId,
   bankAccountId: part.method === 'CASH' ? null : part.bankAccountId || null,
   amount: part.amount,
+  ...(part.method === 'CARD' && (part.installments ?? 1) > 1
+    ? { installments: part.installments }
+    : {}),
 })
 
 export const getCashFront = async () => {
@@ -163,6 +168,14 @@ type CloseResult = {
     amount: number
     destination: string
     pending?: boolean
+  }[]
+  // O cartão parcelado do caixa, por conta (02/01/2027): está no Fluxo
+  // financeiro em parcelas e não foi lançado na conta. O servidor antigo
+  // não manda
+  installmentCards?: {
+    amount: number
+    bankAccountId: string
+    destination: string
   }[]
   billed: {
     reference: string

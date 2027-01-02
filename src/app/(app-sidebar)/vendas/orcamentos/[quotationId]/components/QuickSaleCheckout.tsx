@@ -50,6 +50,7 @@ import { QuotationType } from '@/types/sales/quotation'
 import {
   roundingFor,
   paymentMethodLabel,
+  paymentPartLabel,
   type PaymentMethod,
   type QuickSaleCheckout,
 } from '@/app/(app-sidebar)/financeiro/frente-de-caixa/types'
@@ -176,6 +177,9 @@ export function useQuickSale(data: QuotationType) {
       total,
     ),
     methods: CASH_METHODS,
+    // O servidor sabe receber o cartão parcelado (02/01/2027): o "Cobrar"
+    // mostra o campo "Parcelas"
+    cardInstallments: !!settings?.cardInstallments,
     total,
     itemCount,
     origin,
@@ -223,6 +227,7 @@ function ChargeNowDialog({
     roundingLimit: sale.roundingLimit,
     rounding,
     direct: true,
+    cardInstallments: sale.cardInstallments,
   })
   const refresh = useRefresh(sale.origin.quotationId)
 
@@ -699,7 +704,7 @@ export function QuickSaleStatusCard({
           <div className="flex flex-wrap gap-x-6 gap-y-1 border-t border-gray-200 pt-4 text-sm">
             {checkout.parts.map((part, index) => (
               <span key={index} className="text-gray">
-                {paymentMethodLabel[part.method]}{' '}
+                {paymentPartLabel(part, money)}{' '}
                 <span className="font-medium text-gray-800">
                   {money(part.amount)}
                 </span>

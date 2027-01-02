@@ -28,7 +28,7 @@ import { getQuickSaleCheckout } from '@/actions/cash-front'
 import { formatMoney } from '@/lib/utils'
 import type { QuotationType } from '@/types/sales/quotation'
 import type { QuickSaleCheckout } from '../types'
-import { paymentMethodLabel } from '../types'
+import { paymentPartLabel } from '../types'
 
 type Layout = 'a4' | 'thermal'
 
@@ -102,7 +102,7 @@ function viaHtml(
   const parts = (checkout?.parts ?? [])
     .map(
       (part) =>
-        `<tr><td colspan="3">${esc(paymentMethodLabel[part.method] ?? part.method)}</td><td class="r">${formatMoney(part.amount)}</td></tr>`,
+        `<tr><td colspan="3">${esc(paymentPartLabel(part))}</td><td class="r">${formatMoney(part.amount)}</td></tr>`,
     )
     .join('')
   const reference = `${quotation.serie?.quotation ?? ''}-${quotation.serie?.code ?? ''}`

@@ -4,6 +4,10 @@
 // A operação de referência é a gráfica rápida com três atendentes e uma
 // pessoa no caixa: os vendedores tiram o pedido, o caixa recebe.
 
+// Utils
+import { formatMoney } from '@/lib/utils'
+import { splitCents } from '@/lib/paymentFee'
+
 export type PaymentMethod = 'CASH' | 'PIX' | 'CARD'
 
 export const paymentMethodLabel: Record<PaymentMethod, string> = {
@@ -35,6 +39,42 @@ export type PaymentPart = {
   // as duas em cada parte, e o estorno volta por elas (FC-13)
   paymentConditionId?: string
   bankAccountId?: string | null
+  // Cartão parcelado (02/01/2027): em quantas vezes. O caixa recebe o valor
+  // cheio, e o Fluxo financeiro ganha uma parcela por mês
+  installments?: number
+  // Quem marca é o servidor: o cartão parcelado em conta de banco fica em
+  // parcelas provisionadas no Fluxo financeiro e não entra no movimento do
+  // fechamento. Na conta da operadora não vem marcado: lá o valor segue
+  // cheio no fechamento (FC-10)
+  provisioned?: boolean
+}
+
+// Em quantas vezes a parte foi recebida: só o cartão parcela
+export const partInstallments = (part: PaymentPart) =>
+  part.method === 'CARD' ? Math.max(1, Math.round(part.installments || 1)) : 1
+
+// O formatador de dinheiro da tela: a que esconde valores passa o dela
+type Money = (value: number) => string
+
+// "4x de R$ 250,00": as parcelas do valor, em centavos inteiros, com a
+// diferença na última (a mesma conta do servidor e do orçamento)
+export const installmentsLabel = (
+  amount: number,
+  times: number,
+  money: Money = formatMoney,
+) => `${times}x de ${money(splitCents(amount, times)[0])}`
+
+// A forma como o caixa a mostra: "Cartão 4x de R$ 250,00" quando o cartão
+// foi parcelado; o valor ao lado continua sendo o cheio
+export const paymentPartLabel = (
+  part: PaymentPart,
+  money: Money = formatMoney,
+) => {
+  const label = paymentMethodLabel[part.method] ?? part.method
+  const times = partInstallments(part)
+  return times > 1
+    ? `${label} ${installmentsLabel(part.amount, times, money)}`
+    : label
 }
 
 export type CashMovementKind = 'SALE' | 'WITHDRAWAL' | 'SUPPLY' | 'REVERSAL'
@@ -191,6 +231,24 @@ export const totalByMethod = (session: CashSession, method: PaymentMethod) =>
 
 export const sessionTotal = (session: CashSession) =>
   session.movements.reduce((total, movement) => total + signed(movement), 0)
+
+// O cartão parcelado que ficou em parcelas no Fluxo financeiro (02/01/2027),
+// já descontados os estornos: o caixa o recebeu, mas o fechamento não o lança
+// na conta, porque cada parcela entra nela quando for compensada
+export const installmentCardTotal = (session: CashSession) =>
+  session.movements
+    .filter(
+      (movement) => movement.kind === 'SALE' || movement.kind === 'REVERSAL',
+    )
+    .reduce(
+      (total, movement) =>
+        total +
+        movement.parts
+          .filter((part) => part.method === 'CARD' && part.provisioned)
+          .reduce((sum, part) => sum + part.amount, 0) *
+          (movement.kind === 'REVERSAL' ? -1 : 1),
+      0,
+    )
 
 export const saleRemaining = (sale: PendingSale) =>
   Math.max(0, sale.total - sale.paid)

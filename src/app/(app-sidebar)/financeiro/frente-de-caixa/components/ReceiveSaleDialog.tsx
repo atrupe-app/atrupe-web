@@ -83,6 +83,7 @@ export function ReceiveSaleDialog({
   const receipt = useCashReceipt(remaining, {
     roundingLimit: roundingFor(roundingLimit, roundingType, sale?.total ?? 0),
     rounding,
+    cardInstallments: !!settings?.cardInstallments,
   })
   const { form, received, missing, discount } = receipt
 
