@@ -29654,5 +29654,77 @@
   "0085ce04a0": {
     "es": "Ayuda",
     "en": "Help"
+  },
+  "0cd27ebeee": {
+    "es": "No informado",
+    "en": "Not specified"
+  },
+  "a06dbd4c44": {
+    "es": "Elija el panel o el equipo que este producto alquila. Sus costos, como el alquiler del terreno, la energía y el mantenimiento, quedan en el registro del activo.",
+    "en": "Choose the panel or equipment this product rents out. Its costs, such as land rent, power and maintenance, are kept in the asset record."
+  },
+  "304b0c4021": {
+    "es": "El resultado de cada uno aparece en Informes, en Resultado del alquiler.",
+    "en": "The result of each one appears in Reports, under Rental results."
+  },
+  "6bacb44d84": {
+    "es": "referencia: {referenceDays}",
+    "en": "reference: {referenceDays}"
+  },
+  "5a9c1c202d": {
+    "es": "Costos del activo",
+    "en": "Asset costs"
+  },
+  "74dbc32d5b": {
+    "es": "En el período",
+    "en": "In the period"
+  },
+  "2462e803b5": {
+    "es": "Ningún costo en el activo.",
+    "en": "No costs on the asset."
+  },
+  "37dd4fef70": {
+    "es": "Abrir el activo",
+    "en": "Open the asset"
+  },
+  "7455b9de63": {
+    "es": "Alquileres cobrados",
+    "en": "Rentals received"
+  },
+  "e5e5df8aec": {
+    "es": "Nada cobrado en el período.",
+    "en": "Nothing received in the period."
+  },
+  "027b959a44": {
+    "es": "Resultado del alquiler",
+    "en": "Rental results"
+  },
+  "bc5f5e0cbe": {
+    "es": "Resultado por panel o equipo",
+    "en": "Result by panel or equipment"
+  },
+  "87632313e4": {
+    "es": "Panel o equipo",
+    "en": "Panel or equipment"
+  },
+  "03677eecaa": {
+    "es": "Ningún producto de alquiler con activo. En el registro del producto, en el cuadro Alquiler, elija el activo que alquila.",
+    "en": "No rental product has an asset. In the product record, in the Rental box, choose the asset it rents out."
+  },
+  "24d507cac9": {
+    "es": "Sin activo, fuera de este resultado:",
+    "en": "No asset, left out of this result:"
+  },
+  "290ceb68fc": {
+    "es": "No tiene permiso para ver el resultado del alquiler.",
+    "en": "You do not have permission to view the rental results."
+  },
+  "549fa8eba5": {
+    "es": "Lo que cada panel cobró, costó y dejó en el período.",
+    "en": "What each panel received, cost and left in the period."
+  },
+  "72a2b4a27b": {
+    "es": "{occupiedDays} de {days} días",
+    "en": "{occupiedDays} of {days} days"
   }
 }

@@ -88,6 +88,9 @@ export interface MainNavigationType {
   // Recurso do plano necessário para exibir o item (com lista, basta um). A
   // composição dos planos é configurada pelo superadmin.
   requiredFeature?: string | string[]
+  // Com lista, exige todos os recursos (o Resultado da locação usa a locação
+  // e a Base de custos); sem, basta um
+  requireAllFeatures?: boolean
   // Recurso do plano que esconde o item: a tela foi para outro lugar nesse
   // plano (Papéis vai para Materiais no PRO, 20/11/2026)
   hiddenWithFeature?: string
@@ -475,6 +478,20 @@ export const defaultMainNavigation: MainNavigationType[] = [
         path: '/relatorios/resultado-por-setor',
         permission: ['reports:sector_result:view', 'values:values:view'],
         requireAllPermissions: true,
+      },
+      // O que cada painel recebeu, custou e deixou (área 14, 01/01/2027)
+      {
+        icon: IconCalendarEvent,
+        title: 'Resultado da locação',
+        path: '/relatorios/resultado-da-locacao',
+        permission: [
+          'reports:sector_result:view',
+          'values:values:view',
+          'cost:base:view',
+        ],
+        requireAllPermissions: true,
+        requiredFeature: ['rental', 'cost_base'],
+        requireAllFeatures: true,
       },
       {
         icon: IconCoin,

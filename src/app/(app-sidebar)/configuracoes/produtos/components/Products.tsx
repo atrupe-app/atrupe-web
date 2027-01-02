@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // UI
 import { Card } from '@/components/ui/card'
@@ -146,7 +146,10 @@ const PRODUCT_FISCAL_EXPORT_COLUMNS: ExportColumn<ProductListType>[] = [
   },
 ]
 
-export function Products({ searchParams }: SearchParamsType) {
+export function Products({ searchParams: urlParams }: SearchParamsType) {
+  // ?produto=<id> abre o cadastro dele (o Corrigir das pendências fiscais e o
+  // Resultado da locação, 01/01/2027); não é filtro da lista
+  const { produto: linkedProductId, ...searchParams } = urlParams
   const [openDialog, setOpenDialog] = useState<string>('')
   const [selectedProductId, setSelectedProductId] = useState<string>('')
   const [selectedProductName, setSelectedProductName] = useState<string>('')
@@ -158,6 +161,12 @@ export function Products({ searchParams }: SearchParamsType) {
   // No PRO o produto recém-criado reabre na aba Composição (CP-16)
   const canCompose = hasFeature(FEATURES.COSTS.COST_BASE)
   const router = useRouter()
+
+  useEffect(() => {
+    if (!linkedProductId) return
+    setSelectedProductId(linkedProductId as string)
+    setOpenDialog('edit-product')
+  }, [linkedProductId])
 
   // No PRO, o produto novo segue para a página da composição, que termina em
   // Dados de venda: a unidade e o preço (Maicol, 31/12/2026)
@@ -357,6 +366,23 @@ export function Products({ searchParams }: SearchParamsType) {
             else if (intent === 'table') openTableAfterCreate(product)
             else if (canCompose || canConfigureProductFiscalData) {
               openAfterCreate(product)
+            }
+          }}
+        />
+        <NewProduct
+          open={openDialog === 'edit-product'}
+          editMode
+          productId={selectedProductId}
+          onOpenChange={(open) => {
+            if (!open) {
+              setOpenDialog('')
+              setSelectedProductId('')
+              // O endereço volta ao da lista: o mesmo atalho abre de novo
+              router.replace(
+                `/configuracoes/produtos?${new URLSearchParams(
+                  searchParams as Record<string, string>,
+                )}`,
+              )
             }
           }}
         />

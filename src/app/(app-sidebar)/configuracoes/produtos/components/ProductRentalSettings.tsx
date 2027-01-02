@@ -14,12 +14,16 @@ import { toast } from 'sonner'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { InfoHint } from '@/components/common/InfoHint'
+import { SearchSelectBasic } from '@/components/common/form/SearchSelectBasic'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 
+import { FEATURES } from '@/consts/features'
+import { usePlanFeatures } from '@/hooks/usePlanFeatures'
 import {
+  getRentalAssets,
   getRentalSettings,
   saveRentalSettings,
   type RentalSettings,
@@ -46,6 +50,8 @@ export type PendingRental = {
   days: number | null
   single: boolean
   spot: RentalSpot
+  // Só vai no plano com o patrimônio (PRO)
+  assetId?: string | null
   variationDays: { name: string; days: number | null }[]
 }
 
@@ -64,6 +70,15 @@ export function ProductRentalSettings({
   onLocalChange,
 }: Props) {
   const queryClient = useQueryClient()
+  // O custo do painel vem do patrimônio (PRO; Maicol, 01/01/2027)
+  const { hasFeature } = usePlanFeatures()
+  const hasAssets = hasFeature(FEATURES.COSTS.COST_BASE)
+  const { data: assets, isLoading: assetsLoading } = useQuery({
+    queryKey: ['rental-assets'],
+    queryFn: () => getRentalAssets(),
+    enabled: hasAssets,
+  })
+  const [assetId, setAssetId] = useState('')
   // As variações são gravadas por outra ação: a lista daqui acompanha a delas
   const { data: variationsData } = useQuery<unknown>({
     queryKey: ['product-variations', productId],
@@ -121,6 +136,7 @@ export function ProductRentalSettings({
     setDays(settings.days === null ? '' : String(settings.days))
     setSingle(settings.single)
     setSpot(settings.spot ?? EMPTY_SPOT)
+    setAssetId(settings.asset?.id ?? '')
     setHasSpot(
       !!settings.spot &&
         !!(
@@ -148,15 +164,28 @@ export function ProductRentalSettings({
       days: hasVariations ? null : daysOrNull(days),
       single,
       spot,
+      ...(hasAssets ? { assetId: assetId || null } : {}),
       variationDays: settings.variations.map((variation) => ({
         name: variation.name,
         days: daysOrNull(variationDays[variation.id] ?? ''),
       })),
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [productId, settings, days, single, spot, variationDays])
+  }, [productId, settings, days, single, spot, assetId, variationDays])
 
   if ((productId && isLoading) || !settings) return null
+
+  // O patrimônio já ligado continua na lista mesmo depois de inativado
+  const assetOptions = [
+    { value: '', label: 'Não informado' },
+    ...(settings.asset &&
+    !(assets ?? []).some((asset) => asset.id === settings.asset?.id)
+      ? [settings.asset]
+      : []
+    )
+      .concat(assets ?? [])
+      .map((asset) => ({ value: asset.id, label: asset.name })),
+  ]
 
   const handleSave = async () => {
     if (!productId) return
@@ -165,6 +194,7 @@ export function ProductRentalSettings({
       ...(hasVariations ? {} : { days: daysOrNull(days) }),
       single,
       spot,
+      ...(hasAssets ? { assetId: assetId || null } : {}),
       variations: settings.variations.map((variation) => ({
         id: variation.id,
         days: daysOrNull(variationDays[variation.id] ?? ''),
@@ -202,61 +232,91 @@ export function ProductRentalSettings({
         </InfoHint>
       </div>
 
-      {hasVariations ? (
-        <div className="space-y-2">
-          <p className="text-sm font-medium">Dias de cada período</p>
-          <p className="text-xs text-gray">
-            Cada variação do produto é um período. Sem os dias, o período vale 1
-            dia.
-          </p>
-          {settings.variations.map((variation) => (
-            <div key={variation.id} className="flex items-center gap-3">
-              <label
-                htmlFor={`rental-days-${variation.id}`}
-                className="flex-1 text-sm text-gray-700"
-              >
-                {variation.name}
+      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+        {hasVariations ? (
+          <div className="space-y-2 md:col-span-2">
+            <p className="text-sm font-medium">Dias de cada período</p>
+            <p className="text-xs text-gray">
+              Cada variação do produto é um período. Sem os dias, o período vale
+              1 dia.
+            </p>
+            {settings.variations.map((variation) => (
+              <div key={variation.id} className="flex items-center gap-3">
+                <label
+                  htmlFor={`rental-days-${variation.id}`}
+                  className="flex-1 text-sm text-gray-700"
+                >
+                  {variation.name}
+                </label>
+                <Input
+                  id={`rental-days-${variation.id}`}
+                  type="number"
+                  min={1}
+                  step="1"
+                  placeholder="1"
+                  className="w-28"
+                  endAdornment={<span className="text-sm">dias</span>}
+                  value={variationDays[variation.id] ?? ''}
+                  onChange={(event) =>
+                    setVariationDays((current) => ({
+                      ...current,
+                      [variation.id]: event.target.value,
+                    }))
+                  }
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="rental-days" className="text-sm font-medium">
+              Dias do período
+            </label>
+            <Input
+              id="rental-days"
+              type="number"
+              min={1}
+              step="1"
+              placeholder="1"
+              endAdornment={<span className="text-sm">dias</span>}
+              value={days}
+              onChange={(event) => setDays(event.target.value)}
+            />
+            <p className="text-xs text-gray">
+              Diária = 1, bissemana = 14, mês = 30. O preço de venda do produto
+              é o valor deste período.
+            </p>
+          </div>
+        )}
+
+        {hasAssets && (
+          <div className="flex flex-col gap-1.5">
+            <div className="flex items-center gap-1.5">
+              <label htmlFor="rental-asset" className="text-sm font-medium">
+                Patrimônio
               </label>
-              <Input
-                id={`rental-days-${variation.id}`}
-                type="number"
-                min={1}
-                step="1"
-                placeholder="1"
-                className="w-28"
-                endAdornment={<span className="text-sm">dias</span>}
-                value={variationDays[variation.id] ?? ''}
-                onChange={(event) =>
-                  setVariationDays((current) => ({
-                    ...current,
-                    [variation.id]: event.target.value,
-                  }))
-                }
-              />
+              <InfoHint title="Patrimônio">
+                <p>
+                  Escolha o painel ou o equipamento que este produto aluga. Os
+                  custos dele, como o aluguel do terreno, a energia e a
+                  manutenção, ficam no cadastro do patrimônio.
+                </p>
+                <p>
+                  O resultado de cada um aparece em Relatórios, em Resultado da
+                  locação.
+                </p>
+              </InfoHint>
             </div>
-          ))}
-        </div>
-      ) : (
-        <div className="flex max-w-xs flex-col gap-1.5">
-          <label htmlFor="rental-days" className="text-sm font-medium">
-            Dias do período
-          </label>
-          <Input
-            id="rental-days"
-            type="number"
-            min={1}
-            step="1"
-            placeholder="1"
-            endAdornment={<span className="text-sm">dias</span>}
-            value={days}
-            onChange={(event) => setDays(event.target.value)}
-          />
-          <p className="text-xs text-gray">
-            Diária = 1, bissemana = 14, mês = 30. O preço de venda do produto é
-            o valor deste período.
-          </p>
-        </div>
-      )}
+            <SearchSelectBasic
+              id="rental-asset"
+              options={assetOptions}
+              value={assetId}
+              onChange={setAssetId}
+              isLoading={assetsLoading}
+            />
+          </div>
+        )}
+      </div>
 
       <div className="flex items-start gap-3">
         <Switch
