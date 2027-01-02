@@ -30,6 +30,8 @@ const percentOf = (value: number) => formatPercent(value, DEFAULT_LOCALE, 1)
 function periodLabel(data: SalesBreakEven) {
   if (data.months === 1) return 'no mês'
   if (data.months) return `nos ${data.months} meses`
+  // Período de um dia só: "no dia", e não "nos 1 dias do período"
+  if (data.days === 1) return 'no dia'
   return `nos ${data.days} dias do período`
 }
 
