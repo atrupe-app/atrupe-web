@@ -32,7 +32,7 @@ test.describe('Composição do produto (PRO)', () => {
     // O filtro "Composição" e a ação "Composição de <produto>" de cada linha
     await expect(page.getByLabel('Composição', { exact: true })).toBeVisible()
     await expect(
-      page.getByRole('link', { name: /^Composição de / }).first(),
+      page.getByRole('button', { name: /^Composição de / }).first(),
     ).toBeVisible()
   })
 
@@ -48,16 +48,18 @@ test.describe('Composição do produto (PRO)', () => {
     }
   })
 
-  test('a página da composição abre com a Simulação', async ({ page }) => {
+  test('a composição abre na janela do produto, com a Simulação', async ({
+    page,
+  }) => {
     await page.goto(`${PRODUCTS}?composicao=com`)
     await page.waitForLoadState('networkidle')
-    const link = page.locator(`a[href$="/composicao"]`).first()
+    const link = page.getByRole('button', { name: /^Composição de / }).first()
     test.skip(
       (await link.count()) === 0,
       'A conta do PRO ainda não tem produto composto.',
     )
 
     await link.click()
-    await expect(page.getByText('Simulação').first()).toBeVisible()
+    await expect(page.getByRole('tab', { name: 'Simulação' })).toBeVisible()
   })
 })

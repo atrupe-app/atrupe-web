@@ -23,6 +23,7 @@ import type {
   SaleRules,
   UsualNeighbor,
 } from '@/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/assembly'
+import { joinPeople } from '@/app/(app-sidebar)/configuracoes/produtos/[id]/composicao/assembly'
 import type { ResourceKind } from '@/app/(app-sidebar)/configuracoes/produtos/processos/types'
 
 // Actions
@@ -244,41 +245,42 @@ const toOption = (option: ApiOption): ResourceOption => ({
   ...(option.minimum !== null ? { minimum: option.minimum } : {}),
 })
 
-const toLine = (line: ApiLine): ComputedLine => ({
-  id: line.id,
-  name: line.name,
-  kind: line.kind,
-  mode: line.mode,
-  options: line.options.map(toOption),
-  selectedId: line.selectedId ?? '',
-  perUnit: line.perUnit,
-  formula: line.formula,
-  lossPercent: line.lossPercent,
-  minimum: line.minimum,
-  overridden: line.overridden,
-  ...(line.addedHere ? { addedHere: true } : {}),
-  optional: line.optional,
-  ...(line.optional ? { optionalDefault: line.optionalDefault } : {}),
-  ...(line.fieldName ? { fieldName: line.fieldName } : {}),
-  ...(line.formulaId ? { formulaId: line.formulaId } : {}),
-  ...(line.people !== null ? { people: line.people } : {}),
-  ...(line.sheetMargin !== null ? { sheetMargin: line.sheetMargin } : {}),
-  ...(line.sheetGap !== null ? { sheetGap: line.sheetGap } : {}),
-  ...(line.timePrecision ? { timePrecision: line.timePrecision } : {}),
-  ...(line.chargeWholeSheets !== null
-    ? { chargeWholeSheets: line.chargeWholeSheets }
-    : {}),
-  variationOverride: false,
-  extraValue: line.extraValue,
-  formulaName: line.formulaName,
-  sheetYield: line.sheetYield,
-  selected: line.selected ? toOption(line.selected) : null,
-  quantity: line.quantity,
-  minimumApplied: line.minimumApplied,
-  effective: line.effective,
-  cost: line.cost ?? null,
-  sale: line.sale ?? null,
-})
+const toLine = (line: ApiLine): ComputedLine =>
+  joinPeople({
+    id: line.id,
+    name: line.name,
+    kind: line.kind,
+    mode: line.mode,
+    options: line.options.map(toOption),
+    selectedId: line.selectedId ?? '',
+    perUnit: line.perUnit,
+    formula: line.formula,
+    lossPercent: line.lossPercent,
+    minimum: line.minimum,
+    overridden: line.overridden,
+    ...(line.addedHere ? { addedHere: true } : {}),
+    optional: line.optional,
+    ...(line.optional ? { optionalDefault: line.optionalDefault } : {}),
+    ...(line.fieldName ? { fieldName: line.fieldName } : {}),
+    ...(line.formulaId ? { formulaId: line.formulaId } : {}),
+    ...(line.people !== null ? { people: line.people } : {}),
+    ...(line.sheetMargin !== null ? { sheetMargin: line.sheetMargin } : {}),
+    ...(line.sheetGap !== null ? { sheetGap: line.sheetGap } : {}),
+    ...(line.timePrecision ? { timePrecision: line.timePrecision } : {}),
+    ...(line.chargeWholeSheets !== null
+      ? { chargeWholeSheets: line.chargeWholeSheets }
+      : {}),
+    variationOverride: false,
+    extraValue: line.extraValue,
+    formulaName: line.formulaName,
+    sheetYield: line.sheetYield,
+    selected: line.selected ? toOption(line.selected) : null,
+    quantity: line.quantity,
+    minimumApplied: line.minimumApplied,
+    effective: line.effective,
+    cost: line.cost ?? null,
+    sale: line.sale ?? null,
+  })
 
 // O processo é uma etapa sozinha (MS-11): as regras dele são as originais,
 // e `rules` é o que valeu na simulação (com a base simulada, as da posição)
@@ -319,18 +321,7 @@ const toSummary = (
   quantity: entry.quantity,
   cost: entry.cost ?? 0,
   sale: entry.sale ?? 0,
-  ...(entry.people !== null ? { people: entry.people } : {}),
 })
-
-const SALE_UNIT_LABEL: { [key in NonNullable<ApiSector['saleUnit']>]: string } =
-  {
-    HOUR: 'hora',
-    MACHINE_HOUR: 'hora do equipamento',
-    M2: 'm²',
-    M: 'metro',
-    UN: 'unidade',
-    KM: 'km',
-  }
 
 const sectorsOf = async () => {
   const res: ApiResult = await getItem({
@@ -647,12 +638,11 @@ export const setUsualNext = async ({
   return res.success ? ok(null) : fail(res, null)
 }
 
-// Os recursos que a linha do processo pode usar, e como cada setor vende
-// (AB-19): a tela não oferece mão de obra de setor que vende por equipamento
+// Os recursos que a linha do processo pode usar. A mão de obra vem só dos
+// setores que vendem por hora, e serve a qualquer etapa (Maicol, 02/01/2027)
 export const getProcessResources = async () => {
   const empty = {
     sectors: [] as string[],
-    sectorSales: {} as { [sector: string]: string },
     resources: [] as AssemblyResource[],
   }
   const { res: sectorsRes, sectors } = await sectorsOf()
@@ -672,12 +662,6 @@ export const getProcessResources = async () => {
   const active = sectors.filter((sector) => sector.isActive)
   return ok({
     sectors: active.map((sector) => sector.name),
-    sectorSales: Object.fromEntries(
-      active.map((sector) => [
-        sector.name,
-        SALE_UNIT_LABEL[sector.saleUnit ?? 'HOUR'],
-      ]),
-    ),
     resources: resources.map(
       (resource): AssemblyResource => ({
         id: resource.resourceId,
@@ -783,7 +767,6 @@ export const addProcessLine = async ({
       fieldName: values.fieldName,
       fieldDefault: values.fieldDefault,
       formulaId: values.formulaId,
-      people: values.kind === 'LABOR' ? values.people : undefined,
       timePrecision: values.timePrecision,
     },
   })

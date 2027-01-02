@@ -56,7 +56,7 @@ import { IconPlus } from '@tabler/icons-react'
 
 import { QUOTATION_DATA_QUERY_KEY } from './Quotation'
 
-const UNIT: Record<string, string> = {
+export const UNIT: Record<string, string> = {
   UNITY: 'un',
   AREA: 'm²',
   LENGTH: 'm',
@@ -94,6 +94,10 @@ interface Props {
   measure: { quantity: number; width: number; height: number }
   // Quantas vezes cada complemento já está no item (pelo nome da linha)
   addedNames: string[]
+  // No PRO, as linhas do item: a janela abre com o que já está nele marcado,
+  // e desmarcar retira (Maicol, 02/01/2027). Um produto usa vários processos;
+  // trocar um por outro é desmarcar e marcar aqui
+  lines?: QuotationItemLineView[]
 }
 
 export function ItemComplements({
@@ -105,6 +109,7 @@ export function ItemComplements({
   productId,
   measure,
   addedNames,
+  lines,
 }: Props) {
   const queryClient = useQueryClient()
   const { data: complements = [], isLoading } = useItemComplements(productId)
@@ -130,16 +135,27 @@ export function ItemComplements({
     [id: string]: NonNullable<LinePreview['choices']>
   }>({})
   const [saving, setSaving] = useState(false)
+  const manage = !!lines
+  const linesOf = (id: string) =>
+    (lines ?? []).filter(
+      (line) => line.kind === 'PART' && line.productId === id,
+    )
+  const present = (id: string) => linesOf(id).length > 0
 
   useEffect(() => {
     if (open) {
-      setPicked([])
+      setPicked(
+        complements
+          .filter((complement) => complement.isActive && present(complement.id))
+          .map((complement) => complement.id),
+      )
       setOwn({})
       setExtra({})
       setChoices({})
       lastChoiceLists.current = {}
     }
-  }, [open, itemId])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, itemId, isLoading])
 
   const ownOf = (id: string) =>
     own[id] ?? { quantity: '1', width: '', height: '' }
@@ -200,7 +216,15 @@ export function ItemComplements({
   }
 
   // O preço de cada complemento marcado, pelo servidor
-  const chosen = active.filter((complement) => picked.includes(complement.id))
+  // O que entra agora: o marcado que ainda não está no item. O que já está
+  // nele se altera pelo lápis da linha
+  const chosen = active.filter(
+    (complement) => picked.includes(complement.id) && !present(complement.id),
+  )
+  // O que estava no item e foi desmarcado: sai
+  const removed = active.filter(
+    (complement) => present(complement.id) && !picked.includes(complement.id),
+  )
   const previews = useQueries({
     queries: chosen.map((complement) => {
       const line = lineOf(complement)
@@ -250,7 +274,7 @@ export function ItemComplements({
     0,
   )
   const ready =
-    chosen.length > 0 &&
+    chosen.length + removed.length > 0 &&
     chosen.every((complement) => !!lineOf(complement)) &&
     !chosen.some((complement) => missingVariation(complement.id)) &&
     !chosen.some((complement) => errorOf(complement.id))
@@ -268,14 +292,42 @@ export function ItemComplements({
       }
       names.push(complement.name)
     }
+    // Só retira depois de tudo o que foi marcado ter entrado
+    let taken = 0
+    if (names.length === chosen.length) {
+      const leaving = removed.flatMap((complement) =>
+        linesOf(complement.id).map((line) => ({ complement, line })),
+      )
+      for (const { complement, line } of leaving) {
+        const res = await removeItemLine({
+          quotationId,
+          itemId,
+          lineId: line.id,
+        })
+        if (!res.success) {
+          toast.error(`${complement.name}: ${res.message}`)
+          break
+        }
+        taken += 1
+      }
+    }
     setSaving(false)
     queryClient.invalidateQueries({ queryKey: [QUOTATION_DATA_QUERY_KEY] })
-    if (!names.length) return
-    toast.success(
-      names.length === 1
-        ? `${names[0]} acrescentado a ${itemName}`
-        : `${names.length} processos acrescentados a ${itemName}`,
-    )
+    if (!names.length && !taken) return
+    if (names.length) {
+      toast.success(
+        names.length === 1
+          ? `${names[0]} acrescentado a ${itemName}`
+          : `${names.length} processos acrescentados a ${itemName}`,
+      )
+    }
+    if (taken) {
+      toast.success(
+        removed.length === 1
+          ? `${removed[0].name} retirado de ${itemName}`
+          : `${removed.length} processos retirados de ${itemName}`,
+      )
+    }
     onClose()
   }
 
@@ -304,7 +356,9 @@ export function ItemComplements({
         <DialogHeader>
           <DialogTitle>Processos</DialogTitle>
           <DialogDescription>
-            {`Marque o que acrescentar a ${itemName}. O valor soma no item.`}
+            {manage
+              ? `Marque os processos de ${itemName}. Desmarcar retira do item.`
+              : `Marque o que acrescentar a ${itemName}. O valor soma no item.`}
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="space-y-2">
@@ -319,7 +373,14 @@ export function ItemComplements({
               const price = priceOf(complement.id)
               const error = errorOf(complement.id)
               const values = ownOf(complement.id)
-              const choiceLists = on ? choiceListsOf(complement.id) : []
+              // O que já está no item não é refeito aqui
+              const here = on && present(complement.id)
+              const herePrice = linesOf(complement.id).reduce(
+                (sum, line) => sum + (line.price ?? 0),
+                0,
+              )
+              const choiceLists =
+                on && !here ? choiceListsOf(complement.id) : []
               return (
                 <div
                   key={complement.id}
@@ -366,19 +427,22 @@ export function ItemComplements({
                         {/* Antes de marcar: o preço tabelado, ou "Pela
                             composição" no processo que cobra por ela (o
                             tabelado dele não é o que será cobrado) */}
-                        {on && price !== null
-                          ? formatCurrencyToBrl(price)
-                          : complement.closedField
-                            ? ''
-                            : complement.byComposition
-                              ? 'Pela composição'
-                              : complement.unitPrice === null
-                                ? ''
-                                : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitOf(complement)}${byPerimeter(complement) ? ' de perímetro' : ''}`}
+                        {here
+                          ? formatCurrencyToBrl(herePrice)
+                          : on && price !== null
+                            ? formatCurrencyToBrl(price)
+                            : complement.closedField
+                              ? ''
+                              : complement.byComposition
+                                ? 'Pela composição'
+                                : complement.unitPrice === null
+                                  ? ''
+                                  : `${formatCurrencyToBrl(complement.unitPrice)} por ${unitOf(complement)}${byPerimeter(complement) ? ' de perímetro' : ''}`}
                       </span>
                     </PermissionGate>
                   </label>
                   {on &&
+                    !here &&
                     (complement.closedField || !complement.followsItem) && (
                       <div className="mt-3 flex flex-wrap items-end gap-3 pl-7">
                         {complement.closedField && (
@@ -539,22 +603,26 @@ export function ItemComplements({
           >
             <p className="text-sm text-gray-700">
               {chosen.length > 0
-                ? `Processos marcados: ${formatCurrencyToBrl(total)}`
+                ? manage
+                  ? `A acrescentar: ${formatCurrencyToBrl(total)}`
+                  : `Processos marcados: ${formatCurrencyToBrl(total)}`
                 : ''}
             </p>
           </PermissionGate>
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={onClose}>
-              {chosen.length ? 'Cancelar' : 'Agora não'}
+              {chosen.length || (manage && picked.length + removed.length)
+                ? 'Cancelar'
+                : 'Agora não'}
             </Button>
             <Button
               type="button"
-              LeftIcon={IconPlus}
+              LeftIcon={manage ? undefined : IconPlus}
               disabled={!ready}
               isLoading={saving}
               onClick={add}
             >
-              Acrescentar ao item
+              {manage ? 'Salvar' : 'Acrescentar ao item'}
             </Button>
           </div>
         </DialogFooter>

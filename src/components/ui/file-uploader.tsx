@@ -42,6 +42,8 @@ export interface FileUploaderProps
    * Sem isto, ela tem a altura do próprio conteúdo
    */
   fill?: boolean
+  /** Caixa pequena: só o convite e o formato, sem o ícone e o botão */
+  compact?: boolean
 }
 
 const IconUploadCloud = () => (
@@ -149,6 +151,7 @@ export function FileUploader(props: FileUploaderProps) {
     onRetry,
     errorStatus = false,
     fill = false,
+    compact = false,
     ...rest
   } = props
 
@@ -273,30 +276,41 @@ export function FileUploader(props: FileUploaderProps) {
                 {...rest}
               >
                 <input {...getInputProps()} />
-                <div className="flex flex-col items-center gap-4">
-                  <IconUploadCloud />
-                  <div className="flex flex-col  items-center flex-grow relative gap-1">
-                    <p className="flex-grow-0 flex-shrink-0 text-sm font-medium text-left text-gray-800">
-                      {titleFirstPart}
+                {compact ? (
+                  <div className="text-center">
+                    <p className="text-sm font-semibold text-brand-700">
+                      Adicionar imagem
                     </p>
-                    <p className="self-stretch flex-grow-0 flex-shrink-0 text-xs text-left text-gray-500 whitespace-pre-wrap">
-                      {helpText}
-                    </p>
+                    <p className="text-xs text-gray-500">PNG ou JPG · 4:3</p>
                   </div>
-                </div>
-                {/* O botão segue o padrão dos botões secundários do sistema
-                    (neutralOutline, 32 px, canto de 4 px). É só a aparência:
-                    o clique é da área inteira, que acende o botão no hover */}
-                <div className="flex justify-center mt-3">
-                  <span
-                    className={cn(
-                      buttonVariants({ variant: 'neutralOutline' }),
-                      'group-hover/dropzone:border-gray-400 group-hover/dropzone:bg-gray-100 group-hover/dropzone:text-gray-600',
-                    )}
-                  >
-                    Selecionar arquivo
-                  </span>
-                </div>
+                ) : (
+                  <>
+                    <div className="flex flex-col items-center gap-4">
+                      <IconUploadCloud />
+                      <div className="flex flex-col  items-center flex-grow relative gap-1">
+                        <p className="flex-grow-0 flex-shrink-0 text-sm font-medium text-left text-gray-800">
+                          {titleFirstPart}
+                        </p>
+                        <p className="self-stretch flex-grow-0 flex-shrink-0 text-xs text-left text-gray-500 whitespace-pre-wrap">
+                          {helpText}
+                        </p>
+                      </div>
+                    </div>
+                    {/* O botão segue o padrão dos botões secundários do sistema
+                        (neutralOutline, 32 px, canto de 4 px). É só a aparência:
+                        o clique é da área inteira, que acende o botão no hover */}
+                    <div className="flex justify-center mt-3">
+                      <span
+                        className={cn(
+                          buttonVariants({ variant: 'neutralOutline' }),
+                          'group-hover/dropzone:border-gray-400 group-hover/dropzone:bg-gray-100 group-hover/dropzone:text-gray-600',
+                        )}
+                      >
+                        Selecionar arquivo
+                      </span>
+                    </div>
+                  </>
+                )}
               </div>
             )
           }}

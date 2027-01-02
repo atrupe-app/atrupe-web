@@ -135,7 +135,7 @@
   "maoDeObra": {
     "laborByDepartment": "Mão de obra por setor",
     "theHourlyCostIsThe": "O custo hora sai do custo do setor dividido pela carga de produção.",
-    "theHourlyPriceIsIn": "O preço da hora fica na",
+    "theHourlyPriceIsSet": "O preço da hora é definido no R$ de cada setor, aqui ou na",
     "noProductionDepartmentsYet": "Nenhum setor produtivo cadastrado",
     "addTheCompanySDepartments": "Cadastre os setores da empresa para calcular o custo da hora de mão de obra.",
     "distributedCost": "Custo distribuído",

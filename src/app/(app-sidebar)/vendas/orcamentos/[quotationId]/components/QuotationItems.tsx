@@ -41,6 +41,7 @@ import { QuotationItemsModal } from '../../components/QuotationItems/QuotationIt
 import { MaterialItemDialog } from '../../components/QuotationItems/MaterialItemDialog'
 import { QuotationComposeModal } from '../../components/QuotationItems/QuotationComposeModal'
 import { QuotationProdDetailModal } from '../../components/QuotationItems/QuotationProdDetailModal'
+import { QuotationProItemModal } from '../../components/QuotationItems/QuotationProItemModal'
 
 // Icons
 import {
@@ -90,6 +91,7 @@ import {
   ItemComplements,
   useItemComplements,
 } from './ItemComplements'
+import { ItemLineEdit } from './ItemLineEdit'
 import { SectorAddBar, type AddPick } from './SectorAddBar'
 import { QuotationOutsourcedModal } from '../../components/QuotationItems/QuotationOutsourcedModal'
 import { ItemStageLines } from './ItemStageLines'
@@ -164,6 +166,14 @@ function ItemComplementsButton({
   )
 }
 
+// As etiquetas da medida da linha ("2 un", "1,5 × 0,8 m", "3 m de
+// perímetro"); as outras são o material escolhido na venda. Na dúvida, a
+// etiqueta conta como escolha e o lápis aparece
+const MEASURE_TAG =
+  /^[\d.,]+ (?:× [\d.,]+ m|(?:un|m|m²|h|km|kg|l)(?: de perímetro)?)$/
+const hasChoiceTag = (tags: string[] = []) =>
+  tags.some((tag) => !MEASURE_TAG.test(tag))
+
 export function QuotationItems({ data }: Props) {
   const [openDialog, setOpenDialog] = useState('')
   const [rowData, setRowData] = useState<QuotationItemType>()
@@ -172,6 +182,10 @@ export function QuotationItems({ data }: Props) {
   const { openChangeModal, openAddInto, modalType } = useQuotation()
   // O "Por que este preço?" é do plano com a Base de custos (IA-4)
   const { hasFeature } = usePlanFeatures()
+  // A janela nova do item e a edição dos processos são do PRO em diante
+  // (Maicol, 02/01/2027): o START e o LITE seguem como estavam
+  const proItem = hasFeature(FEATURES.COSTS.COST_BASE)
+  const ItemModal = proItem ? QuotationProItemModal : QuotationProdDetailModal
 
   const status = data?.status
 
@@ -284,10 +298,10 @@ export function QuotationItems({ data }: Props) {
     itemId: string
     pick: AddPick
   } | null>(null)
-  // O complemento lançado cuja quantidade está sendo alterada
+  // O processo ou produto lançado no item que está sendo alterado
   const [editingLine, setEditingLine] = useState<{
     itemId: string
-    productId: string
+    productId: string | null
     line: QuotationItemLineView
   } | null>(null)
   const removeLine = (item: QuotationItemType, lineId: string, name: string) =>
@@ -876,33 +890,45 @@ export function QuotationItems({ data }: Props) {
                                       permissions={['sale:quotation:edit']}
                                     >
                                       <TooltipProvider>
-                                        {/* A quantidade do complemento que
-                                            não acompanha o item se altera
-                                            aqui (20/12/2026) */}
-                                        {line.product?.isComplement &&
-                                          line.followsBase !== true &&
-                                          item.product?.originalProductId && (
-                                            <ActionButton
-                                              Icon={IconPencil}
-                                              variant="ghost"
-                                              size="iconSm"
-                                              tooltip={`Alterar a quantidade de ${line.name}`}
-                                              onClick={() =>
-                                                setEditingLine({
-                                                  itemId: item.id,
-                                                  productId: String(
-                                                    item.product
-                                                      .originalProductId,
-                                                  ),
-                                                  line,
-                                                })
-                                              }
-                                              disabled={actionDisabled(
-                                                'edit',
-                                                status,
-                                              )}
-                                            />
-                                          )}
+                                        {/* No PRO, altera-se o que foi
+                                            informado no processo: o
+                                            material escolhido e a medida
+                                            própria. O que vem do item não.
+                                            No LITE, só a quantidade do que
+                                            não acompanha o item
+                                            (20/12/2026) */}
+                                        {(proItem
+                                          ? line.kind !== 'LOOSE' &&
+                                            (line.followsBase !== true ||
+                                              hasChoiceTag(line.tags))
+                                          : line.product?.isComplement &&
+                                            line.followsBase !== true &&
+                                            item.product
+                                              ?.originalProductId) && (
+                                          <ActionButton
+                                            Icon={IconPencil}
+                                            variant="ghost"
+                                            size="iconSm"
+                                            tooltip={
+                                              proItem
+                                                ? `Editar ${line.name}`
+                                                : `Alterar a quantidade de ${line.name}`
+                                            }
+                                            onClick={() =>
+                                              setEditingLine({
+                                                itemId: item.id,
+                                                productId:
+                                                  item.product
+                                                    ?.originalProductId ?? null,
+                                                line,
+                                              })
+                                            }
+                                            disabled={actionDisabled(
+                                              'edit',
+                                              status,
+                                            )}
+                                          />
+                                        )}
                                         <ActionButton
                                           Icon={IconTrash}
                                           variant="errorGhost"
@@ -1301,10 +1327,21 @@ export function QuotationItems({ data }: Props) {
           productId={complementsItem.product.originalProductId}
           measure={itemMeasure(complementsItem)}
           addedNames={linesOf(complementsItem).map((line) => line.name)}
+          lines={proItem ? linesOf(complementsItem) : undefined}
         />
       )}
-      {editingLine && (
+      {editingLine && !proItem && (
         <ComplementLineEdit
+          line={editingLine.line}
+          onClose={() => setEditingLine(null)}
+          quotationId={String(data?.id)}
+          itemId={editingLine.itemId}
+          productId={String(editingLine.productId)}
+        />
+      )}
+      {editingLine && proItem && (
+        <ItemLineEdit
+          key={editingLine.line.id}
           line={editingLine.line}
           onClose={() => setEditingLine(null)}
           quotationId={String(data?.id)}
@@ -1312,8 +1349,8 @@ export function QuotationItems({ data }: Props) {
           productId={editingLine.productId}
         />
       )}
-      <QuotationProdDetailModal open={modalType === 'productDetail'} />
-      <QuotationProdDetailModal
+      <ItemModal open={modalType === 'productDetail'} />
+      <ItemModal
         open={modalType === 'productDetailEdit'}
         editMode={true}
         data={rowData}

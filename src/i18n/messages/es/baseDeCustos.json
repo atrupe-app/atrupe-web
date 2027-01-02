@@ -135,7 +135,7 @@
   "maoDeObra": {
     "laborByDepartment": "Mano de obra por sector",
     "theHourlyCostIsThe": "El costo por hora es el costo del sector dividido por la carga de producción.",
-    "theHourlyPriceIsIn": "El precio de la hora está en",
+    "theHourlyPriceIsSet": "El precio de la hora se define en el R$ de cada sector, aquí o en",
     "noProductionDepartmentsYet": "Ningún sector productivo registrado",
     "addTheCompanySDepartments": "Registre los sectores de la empresa para calcular el costo por hora de mano de obra.",
     "distributedCost": "Costo distribuido",

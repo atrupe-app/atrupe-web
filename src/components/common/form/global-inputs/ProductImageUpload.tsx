@@ -33,6 +33,8 @@ interface Props<T extends FieldValues> {
   maxHeight?: string
   /** A caixa de enviar ocupa a altura toda de quem a contém */
   fill?: boolean
+  /** Só o convite e o formato, como no cadastro do produto: caixa pequena */
+  compact?: boolean
   customHelpText?: string
   maxSize?: number
   /**
@@ -58,6 +60,7 @@ export function ProductImageUpload<T extends FieldValues>({
   className,
   maxHeight,
   fill,
+  compact,
   customHelpText,
   maxSize = 1024 * 50, // 50KB
   compress,
@@ -134,6 +137,7 @@ export function ProductImageUpload<T extends FieldValues>({
                   disabled={isUploading || isCompressing}
                   className={cn(className)}
                   fill={fill}
+                  compact={compact}
                 />
               </FormControl>
               <FormMessage />

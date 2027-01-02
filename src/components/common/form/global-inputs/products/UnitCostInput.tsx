@@ -4,7 +4,7 @@
 import { FormItem, FormLabel, FormControl } from '@/components/ui/form'
 
 // Lib Imports
-import { cn } from '@/lib/utils'
+import { cn, formatCurrencyToBrl } from '@/lib/utils'
 
 // Type Imports
 import { useFormContext } from 'react-hook-form'
@@ -26,6 +26,8 @@ interface Props extends React.InputHTMLAttributes<HTMLInputElement> {
    * são calculados sobre ela, e não sobre a medida digitada
    */
   minimumQuantity?: number
+  /** O preço travado vira texto; as contas do item continuam aqui */
+  asText?: boolean
 }
 
 // Função para obter o label baseado na unidade visual (amigável para o usuário)
@@ -283,6 +285,7 @@ export function UnitCostInput({
   index,
   onHasChanged,
   minimumQuantity = 0,
+  asText = false,
   ...props
 }: Props) {
   const { watch, setValue, getValues } = useFormContext()
@@ -412,6 +415,19 @@ export function UnitCostInput({
   // Não renderizar se não houver unidade
   if (!unitKind) {
     return null
+  }
+
+  if (asText) {
+    return (
+      <span className="text-sm text-gray">
+        {dynamicLabel}:{' '}
+        <span className="font-medium text-gray-800">
+          {/* Com a fração de centavo do valor pequeno (R$ 0,109), como no
+              campo */}
+          {formatCurrencyToBrl(convertRawToUnitCost(unitKind, rawUnitCost))}
+        </span>
+      </span>
+    )
   }
 
   return (

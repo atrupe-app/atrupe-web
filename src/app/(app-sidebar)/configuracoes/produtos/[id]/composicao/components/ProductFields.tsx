@@ -61,9 +61,8 @@ interface Props {
   bare?: boolean
   // O processo lê outra consulta: avisa para ela recarregar
   onSaved?: () => void | Promise<unknown>
-  // Impresso da gráfica rápida (18/12/2026): papel, cores e quantidade já
-  // resolvem quase tudo, então o bloco nasce recolhido e os exemplos são os
-  // da gráfica (páginas, vias, dobras)
+  // Impresso da gráfica rápida (18/12/2026): os exemplos são os da gráfica
+  // (páginas, vias, dobras)
   print?: boolean
 }
 
@@ -81,7 +80,7 @@ export function ProductFields({
   onSaved,
   print = false,
 }: Props) {
-  // Sem campo nenhum, o impresso mostra só a linha do título
+  // Sem campo nenhum, aparece só a linha do título (Maicol, 02/01/2027)
   const [expanded, setExpanded] = useState(false)
   const queryClient = useQueryClient()
   // O processo e o produto gravam na API
@@ -323,7 +322,7 @@ export function ProductFields({
   )
 
   if (bare) {
-    const collapsed = print && fields.length === 0 && !expanded
+    const collapsed = fields.length === 0 && !expanded
     return (
       <div className="space-y-3">
         <div className="flex items-center gap-1.5">

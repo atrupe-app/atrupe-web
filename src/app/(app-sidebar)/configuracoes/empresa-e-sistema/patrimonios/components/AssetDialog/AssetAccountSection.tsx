@@ -55,7 +55,9 @@ export function AssetAccountSection({
 
   const setupIds = asset.setups.map((setup) => `setup:${setup.id}`)
   const { data: items = [], isLoading } = useQuery({
-    enabled: grouped || setupIds.length > 0,
+    // Só o bem sem configuração precifica aqui: o do grupo, pela linha do
+    // grupo
+    enabled: grouped && setupIds.length === 0,
     queryKey: ['asset-pricing', asset.id, asset.groupId, setupIds],
     queryFn: async () => {
       const res = await getPricingItemsByIds({
@@ -202,6 +204,21 @@ export function AssetAccountSection({
       <div>
         {isLoading ? (
           <Skeleton className="h-40 w-full" />
+        ) : asset.setups.length > 0 ? (
+          // Com configuração produtiva, o preço é de cada uma e se define no
+          // R$ dela (Maicol, 02/01/2027): aqui não se repete
+          <div className="space-y-1 text-sm text-gray">
+            <p>
+              O preço de cada configuração é definido no R$ dela, em
+              Configurações produtivas.
+            </p>
+            {grouped && (
+              <p>
+                Este bem está num grupo de bens equivalentes: o preço é o do
+                grupo, e vale para todos os bens dele.
+              </p>
+            )}
+          </div>
         ) : items.length === 0 ? (
           <p className="text-sm text-gray">
             {asset.setups.length === 0
