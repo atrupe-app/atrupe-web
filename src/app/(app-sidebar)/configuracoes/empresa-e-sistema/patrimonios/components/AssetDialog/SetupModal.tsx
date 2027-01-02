@@ -77,6 +77,19 @@ export function SetupModal({
     setProductivity(String(editing.monthlyProductivity))
   }, [open, editing])
 
+  // O painel de locação não tem tempo de operação: a janela pede só o nome e
+  // os dias, e a primeira configuração já vem preenchida
+  const byDay = asset.unit === 'DAY'
+  useEffect(() => {
+    if (!open || editing || !byDay || asset.setups.length) return
+    setName('Locação')
+    setProductivity(
+      asset.monthlyProductivity ? String(asset.monthlyProductivity) : '',
+    )
+    // Só ao abrir: o que a pessoa digitar não volta
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
   const unit = asset.unit ? assetUnitShort[asset.unit] : 'un'
   const activityHours = Math.round(
     (Number(minutes || 0) * Number(productivity || 0)) / 60,
@@ -88,7 +101,7 @@ export function SetupModal({
         name,
         abbreviation: abbreviation || name.slice(0, 4).toLowerCase(),
         unit: asset.unit || 'UN',
-        timePerUnit: Number(minutes || 0),
+        timePerUnit: byDay ? 0 : Number(minutes || 0),
         monthlyProductivity: Number(productivity || 0),
       }
       return editing
@@ -176,30 +189,37 @@ export function SetupModal({
                 onChange={(event) => setAbbreviation(event.target.value)}
               />
             </div>
-            <div className="space-y-1.5">
-              <div className="flex min-h-5 items-center gap-1.5">
-                <label htmlFor="setup-minutes" className="text-sm font-medium">
-                  Tempo por {unit}
-                </label>
-                <SetupTimeHint />
+            {!byDay && (
+              <div className="space-y-1.5">
+                <div className="flex min-h-5 items-center gap-1.5">
+                  <label
+                    htmlFor="setup-minutes"
+                    className="text-sm font-medium"
+                  >
+                    Tempo por {unit}
+                  </label>
+                  <SetupTimeHint />
+                </div>
+                <Input
+                  id="setup-minutes"
+                  type="number"
+                  min={0}
+                  step="0.1"
+                  endAdornment={<span className="text-sm">min</span>}
+                  value={minutes}
+                  onChange={(event) => setMinutes(event.target.value)}
+                />
               </div>
-              <Input
-                id="setup-minutes"
-                type="number"
-                min={0}
-                step="0.1"
-                endAdornment={<span className="text-sm">min</span>}
-                value={minutes}
-                onChange={(event) => setMinutes(event.target.value)}
-              />
-            </div>
+            )}
             <div className="space-y-1.5">
               <div className="flex min-h-5 items-center gap-1.5">
                 <label
                   htmlFor="setup-productivity"
                   className="whitespace-nowrap text-sm font-medium"
                 >
-                  Volume mensal previsto ({unit}/mês)
+                  {byDay
+                    ? 'Média mensal de dias alugados'
+                    : `Volume mensal previsto (${unit}/mês)`}
                   <RequiredMark />
                 </label>
                 <SetupVolumeHint />
@@ -214,16 +234,18 @@ export function SetupModal({
             </div>
           </div>
 
-          <div className="rounded-lg border border-gray-200 p-3">
-            <p className="text-sm text-gray">Tempo em atividade</p>
-            <p className="text-lg font-semibold text-gray-900">
-              {activityHours} h/mês
-            </p>
-            <p className="text-sm text-gray">
-              Tempo por {unit} × volume mensal previsto. É a base do rateio do
-              custo da máquina entre as configurações.
-            </p>
-          </div>
+          {!byDay && (
+            <div className="rounded-lg border border-gray-200 p-3">
+              <p className="text-sm text-gray">Tempo em atividade</p>
+              <p className="text-lg font-semibold text-gray-900">
+                {activityHours} h/mês
+              </p>
+              <p className="text-sm text-gray">
+                Tempo por {unit} × volume mensal previsto. É a base do rateio do
+                custo da máquina entre as configurações.
+              </p>
+            </div>
+          )}
 
           <div className="flex items-center gap-1.5 text-xs text-gray">
             Como funciona

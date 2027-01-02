@@ -27,7 +27,7 @@ export function generateSectorExcel(
           'Custo',
           'Resultado',
         ]
-      : ['Setor', 'Resultado'],
+      : ['Setor', 'Vendas'],
   )
 
   // Sector rows
@@ -68,7 +68,7 @@ export function generateSectorExcel(
   // Set column widths
   ws['!cols'] = [
     { wch: 35 }, // Setor
-    // Sem o custo: só o Resultado. Com ele: as três partes da venda, Vendas,
+    // Sem o custo: só as Vendas. Com ele: as três partes da venda, Vendas,
     // Custo e Resultado
     ...Array.from({ length: withCost ? 6 : 1 }, () => ({ wch: 22 })),
   ]

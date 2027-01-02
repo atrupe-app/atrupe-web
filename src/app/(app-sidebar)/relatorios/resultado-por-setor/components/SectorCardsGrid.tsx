@@ -26,7 +26,8 @@ import { Separator } from '@/components/ui/separator'
 
 // Com a base de custos (PRO em diante) e a permissão do resultado da venda,
 // a API manda o custo gravado nas vendas e o que sobra (01/01/2027): o cartão
-// mostra vendas, custo e resultado. Sem isso, o cartão de sempre
+// mostra vendas, custo e resultado. Sem isso, só as vendas: "Resultado" é o
+// nome do que sobra depois do custo (Maicol, 02/01/2027)
 function Figures({
   value,
   cost,
@@ -51,7 +52,7 @@ function Figures({
   if (cost === undefined || result === undefined) {
     return (
       <div className="flex items-center justify-between mt-8">
-        <span className={label}>Resultado</span>
+        <span className={label}>Vendas</span>
         <span className={`${figure} text-success-700`}>
           {formatCurrencyToBrl(value)}
         </span>

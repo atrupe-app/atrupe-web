@@ -182,9 +182,7 @@ export function SectorReportPdf({ data, exportSignature }: Props) {
                 </View>
               ))}
             <View style={valueCol}>
-              <Text style={styles.tableHeaderCell}>
-                {withCost ? 'VENDAS' : 'RESULTADO'}
-              </Text>
+              <Text style={styles.tableHeaderCell}>VENDAS</Text>
             </View>
             {withCost && (
               <>

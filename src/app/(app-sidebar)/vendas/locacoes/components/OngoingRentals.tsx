@@ -30,6 +30,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { ItemPhoto } from '@/components/common/ItemPhoto'
 import { PermissionGate } from '@/components/common/PermissionGate'
 import { createItemNew } from '@/actions/_cruds'
 import { getOngoingRentals, type OngoingRental } from '@/actions/rental'
@@ -118,14 +119,19 @@ export function OngoingRentals() {
                 {rentals.map((rental) => (
                   <TableRow key={rental.id}>
                     <TableCell>
-                      <p className="font-medium text-gray-900">
-                        {rental.quantity > 1 ? `${rental.quantity} × ` : ''}
-                        {rental.name}
-                      </p>
-                      <p className="text-xs text-gray">
-                        Orçamento {rental.quotationNumber ?? '-'}
-                        {rental.seller ? ` · ${rental.seller}` : ''}
-                      </p>
+                      <div className="flex items-center gap-3">
+                        <ItemPhoto url={rental.imageUrl} name={rental.name} />
+                        <div>
+                          <p className="font-medium text-gray-900">
+                            {rental.quantity > 1 ? `${rental.quantity} × ` : ''}
+                            {rental.name}
+                          </p>
+                          <p className="text-xs text-gray">
+                            Orçamento {rental.quotationNumber ?? '-'}
+                            {rental.seller ? ` · ${rental.seller}` : ''}
+                          </p>
+                        </div>
+                      </div>
                     </TableCell>
                     <TableCell>{rental.client ?? '-'}</TableCell>
                     <TableCell>

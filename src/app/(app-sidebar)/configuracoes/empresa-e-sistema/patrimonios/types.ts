@@ -4,7 +4,16 @@
 
 import type { GroupMemberRef } from './group-affinity'
 
-export type AssetUnit = 'HR' | 'M2' | 'M' | 'KM' | 'UN' | 'KG' | 'LT'
+export type AssetUnit =
+  | 'HR'
+  | 'M2'
+  | 'M'
+  | 'KM'
+  | 'UN'
+  | 'KG'
+  | 'LT'
+  // O dia alugado, do painel ou equipamento de locação (01/01/2027)
+  | 'DAY'
 
 export type AssetLifeStatus =
   | 'DEPRECIATING'
@@ -24,6 +33,7 @@ export type AssetRegisterType =
   | 'OFFSET_PRINTER'
   | 'FINISHING'
   | 'VEHICLE'
+  | 'RENTAL'
 
 export type CostNature = 'FIXED' | 'MACHINE_VARIABLE' | 'SETUP_VARIABLE'
 

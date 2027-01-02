@@ -79,6 +79,7 @@ type AssetType =
   | 'offset'
   | 'finishing'
   | 'vehicle'
+  | 'rental'
 const TYPES: {
   value: AssetType
   label: string
@@ -170,6 +171,19 @@ const TYPES: {
     description:
       'Carro, moto ou caminhão. Depois de cadastrar, o veículo fica disponível para os custos e a venda por km.',
   },
+  {
+    // O bem que a empresa aluga entra na composição do produto de locação
+    // como qualquer máquina, medido em dias (Maicol, 01/01/2027)
+    value: 'rental',
+    registerType: 'RENTAL',
+    label: 'Painel ou equipamento de locação',
+    kind: 'MACHINES',
+    detailed: true,
+    unit: 'DAY',
+    caption: 'Média mensal de dias alugados',
+    description:
+      'Outdoor, painel, painel de LED, box truss. Depois de cadastrar, ele fica disponível para as configurações, os custos (aluguel do terreno, energia, manutenção) e a composição dos produtos de locação.',
+  },
 ]
 
 const toNumber = (value: string) => Number(String(value).replace(',', '.')) || 0
@@ -197,16 +211,19 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
         ? (res.data as {
             worksWithQuickPrint?: boolean
             worksWithOffset?: boolean
+            worksWithRental?: boolean
           })
         : null
     },
   })
-  // A impressora de cada processo só entra na lista com o processo ligado
+  // A impressora de cada processo e o bem de locação só entram na lista
+  // com o processo ligado
   // em O que a empresa faz
   const types = TYPES.filter(
     (item) =>
       (item.value !== 'graphic' || lines?.worksWithQuickPrint) &&
-      (item.value !== 'offset' || lines?.worksWithOffset),
+      (item.value !== 'offset' || lines?.worksWithOffset) &&
+      (item.value !== 'rental' || lines?.worksWithRental),
   )
   const current = TYPES.find((item) => item.value === type) ?? null
   const unit: AssetUnit =

@@ -47,6 +47,7 @@ import { formatCurrencyToBrl } from '@/lib/utils'
 import { useSector } from '@/hooks/queries/useSector'
 import {
   assetKindObj,
+  assetUnitFor,
   assetUnitShort,
   assetLifeStatusObj,
 } from '@/consts/assets'
@@ -271,7 +272,7 @@ export function Assets({ searchParams }: SearchParamsType) {
                                   {asset.monthlyProductivity === null ||
                                   !asset.unit
                                     ? '-'
-                                    : `${asset.monthlyProductivity} ${assetUnitShort[asset.unit]}/mês`}
+                                    : `${asset.monthlyProductivity} ${assetUnitFor(asset.unit, asset.monthlyProductivity)}/mês`}
                                 </TableCell>
                                 <TableCell numeric>
                                   {formatValue(asset.monthlyDepreciation)}

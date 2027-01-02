@@ -29654,5 +29654,109 @@
   "0085ce04a0": {
     "es": "Ayuda",
     "en": "Help"
+  },
+  "0cd27ebeee": {
+    "es": "No informado",
+    "en": "Not specified"
+  },
+  "a06dbd4c44": {
+    "es": "Elija el panel o el equipo que este producto alquila. Sus costos, como el alquiler del terreno, la energía y el mantenimiento, quedan en el registro del activo.",
+    "en": "Choose the panel or equipment this product rents out. Its costs, such as land rent, power and maintenance, are kept in the asset record."
+  },
+  "304b0c4021": {
+    "es": "El resultado de cada uno aparece en Informes, en Resultado del alquiler.",
+    "en": "The result of each one appears in Reports, under Rental results."
+  },
+  "6bacb44d84": {
+    "es": "referencia: {referenceDays}",
+    "en": "reference: {referenceDays}"
+  },
+  "5a9c1c202d": {
+    "es": "Costos del activo",
+    "en": "Asset costs"
+  },
+  "74dbc32d5b": {
+    "es": "En el período",
+    "en": "In the period"
+  },
+  "2462e803b5": {
+    "es": "Ningún costo en el activo.",
+    "en": "No costs on the asset."
+  },
+  "37dd4fef70": {
+    "es": "Abrir el activo",
+    "en": "Open the asset"
+  },
+  "7455b9de63": {
+    "es": "Alquileres cobrados",
+    "en": "Rentals received"
+  },
+  "e5e5df8aec": {
+    "es": "Nada cobrado en el período.",
+    "en": "Nothing received in the period."
+  },
+  "027b959a44": {
+    "es": "Resultado del alquiler",
+    "en": "Rental results"
+  },
+  "bc5f5e0cbe": {
+    "es": "Resultado por panel o equipo",
+    "en": "Result by panel or equipment"
+  },
+  "87632313e4": {
+    "es": "Panel o equipo",
+    "en": "Panel or equipment"
+  },
+  "03677eecaa": {
+    "es": "Ningún producto de alquiler con activo. En el registro del producto, en el cuadro Alquiler, elija el activo que alquila.",
+    "en": "No rental product has an asset. In the product record, in the Rental box, choose the asset it rents out."
+  },
+  "24d507cac9": {
+    "es": "Sin activo, fuera de este resultado:",
+    "en": "No asset, left out of this result:"
+  },
+  "290ceb68fc": {
+    "es": "No tiene permiso para ver el resultado del alquiler.",
+    "en": "You do not have permission to view the rental results."
+  },
+  "549fa8eba5": {
+    "es": "Lo que cada panel cobró, costó y dejó en el período.",
+    "en": "What each panel received, cost and left in the period."
+  },
+  "72a2b4a27b": {
+    "es": "{occupiedDays} de {days} días",
+    "en": "{occupiedDays} of {days} days"
+  },
+  "9bbf41faaa": {
+    "es": "Promedio mensual de días alquilados",
+    "en": "Average rented days per month"
+  },
+  "e7c56bcc58": {
+    "es": "{monthlyProductivity} {monthlyProductivity2}/mes",
+    "en": "{monthlyProductivity} {monthlyProductivity2}/month"
+  },
+  "108ef7b19a": {
+    "es": "Panel o equipo de alquiler",
+    "en": "Rental panel or equipment"
+  },
+  "4504157baa": {
+    "es": "Valla publicitaria, panel, panel LED, box truss. Después de registrarlo, queda disponible para las configuraciones, los costos (alquiler del terreno, energía, mantenimiento) y la composición de los productos de alquiler.",
+    "en": "Billboard, panel, LED panel, box truss. Once registered, it becomes available for setups, costs (land rent, power, maintenance) and the composition of rental products."
+  },
+  "241f51fc31": {
+    "es": "Costos del panel",
+    "en": "Panel costs"
+  },
+  "f9ff43c0ed": {
+    "es": "Material, mano de obra y máquinas de los alquileres",
+    "en": "Material, labor and machines of the rentals"
+  },
+  "23f555f582": {
+    "es": "Ningún panel o equipo de alquiler registrado. Regístrelo en Activos e inclúyalo en la composición del producto de alquiler.",
+    "en": "No rental panel or equipment registered. Register it under Assets and include it in the composition of the rental product."
+  },
+  "d018883a50": {
+    "es": "Sin panel en la composición, fuera de este resultado:",
+    "en": "No panel in the composition, left out of this result:"
   }
 }
