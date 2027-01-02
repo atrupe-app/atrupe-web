@@ -214,6 +214,8 @@ export type RentalResultRow = {
   name: string
   // O patrimônio do painel; nulo quando a linha é um grupo de iguais
   assetId: string | null
+  // A foto do cadastro do patrimônio
+  imageUrl: string | null
   occupiedDays: number
   // A ocupação de referência do patrimônio no período; nula quando a média
   // mensal dele não está em dias
