@@ -291,7 +291,9 @@ export function AssetForm({
                 htmlFor="asset-productivity"
                 className="text-sm font-medium"
               >
-                Volume mensal previsto ({assetUnitShort[form.unit]}/mês)
+                {form.unit === 'DAY'
+                  ? 'Média mensal de dias alugados'
+                  : `Volume mensal previsto (${assetUnitShort[form.unit]}/mês)`}
               </label>
               <VolumeHint />
             </div>

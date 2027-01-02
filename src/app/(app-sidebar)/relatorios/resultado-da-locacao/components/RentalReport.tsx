@@ -2,7 +2,7 @@
 
 // O resultado da locação por painel (área 14; Maicol, 01/01/2027): o
 // recebido vem do financeiro, nas datas das parcelas, e o custo vem do
-// cadastro do patrimônio. Do que mais deixa ao que menos deixa; a linha abre
+// cadastro do patrimônio e da composição do que foi alugado. Do que mais deixa ao que menos deixa; a linha abre
 // com os custos do painel e as locações recebidas, como no Resultado por
 // setor.
 
@@ -91,19 +91,23 @@ function Details({ row }: { row: RentalResultRow }) {
       <table className="w-full self-start text-sm">
         <thead>
           <tr className="text-left text-gray">
-            <th className="py-1 font-normal">Custos do patrimônio</th>
-            <th className="py-1 text-right font-normal">Por mês</th>
-            <th className="py-1 text-right font-normal">No período</th>
+            <th className="py-1 font-normal">Custos do painel</th>
+            <th className="whitespace-nowrap py-1 pl-3 text-right font-normal">
+              Por mês
+            </th>
+            <th className="whitespace-nowrap py-1 pl-3 text-right font-normal">
+              No período
+            </th>
           </tr>
         </thead>
         <tbody>
           {row.costs.map((cost) => (
             <tr key={cost.id}>
               <td className="py-1 text-gray-900">{cost.name}</td>
-              <td className="py-1 text-right">
+              <td className="whitespace-nowrap py-1 pl-3 text-right align-top">
                 {formatCurrencyToBrl(cost.monthly)}
               </td>
-              <td className="py-1 text-right font-medium">
+              <td className="whitespace-nowrap py-1 pl-3 text-right align-top font-medium">
                 {formatCurrencyToBrl(cost.value)}
               </td>
             </tr>
@@ -115,16 +119,31 @@ function Details({ row }: { row: RentalResultRow }) {
               </td>
             </tr>
           )}
-          <tr>
-            <td colSpan={3} className="pt-2">
-              <Link
-                href={`/configuracoes/empresa-e-sistema/patrimonios/${row.id}`}
-                className="text-gray-700 underline"
-              >
-                Abrir o patrimônio
-              </Link>
-            </td>
-          </tr>
+          {row.otherCost > 0 && (
+            <tr>
+              <td className="py-1 text-gray-900">
+                Material, mão de obra e máquinas das locações
+              </td>
+              <td className="whitespace-nowrap py-1 pl-3 text-right align-top">
+                -
+              </td>
+              <td className="whitespace-nowrap py-1 pl-3 text-right align-top font-medium">
+                {formatCurrencyToBrl(row.otherCost)}
+              </td>
+            </tr>
+          )}
+          {row.assetId && (
+            <tr>
+              <td colSpan={3} className="pt-2">
+                <Link
+                  href={`/configuracoes/empresa-e-sistema/patrimonios/${row.assetId}`}
+                  className="text-gray-700 underline"
+                >
+                  Abrir o patrimônio
+                </Link>
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
       <table className="w-full self-start text-sm">
@@ -307,20 +326,19 @@ export function RentalReport({ searchParams }: SearchParamsType) {
                 </TooltipProvider>
               ) : (
                 <p className="px-6 pb-6 text-sm text-gray-700">
-                  Nenhum produto de locação com patrimônio. No cadastro do
-                  produto, no quadro Locação, escolha o patrimônio que ele
-                  aluga.
+                  Nenhum painel ou equipamento de locação cadastrado. Cadastre-o
+                  em Patrimônios e inclua-o na composição do produto de locação.
                 </p>
               )}
               {/* O que ficou fora da conta, com o caminho para resolver */}
               {data.unlinked.length > 0 && (
                 <p className="px-6 py-4 text-sm text-gray-700">
-                  Sem patrimônio, fora deste resultado:{' '}
+                  Sem painel na composição, fora deste resultado:{' '}
                   {data.unlinked.map((product, index) => (
                     <Fragment key={product.id}>
                       {index > 0 && ', '}
                       <Link
-                        href={`/configuracoes/produtos?produto=${product.id}`}
+                        href={`/configuracoes/produtos/${product.id}/composicao`}
                         className="underline"
                       >
                         {product.name}

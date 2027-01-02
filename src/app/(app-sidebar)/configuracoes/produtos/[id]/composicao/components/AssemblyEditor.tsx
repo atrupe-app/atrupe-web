@@ -276,7 +276,7 @@ const amount = (
 ) => {
   if (unit === 'min') return formatDuration(value, precision)
   if (unit === 'h') return formatDuration(value * 60, precision)
-  return `${num(value)} ${unit}`
+  return `${num(value)} ${unit === 'dia' && value !== 1 ? 'dias' : unit}`
 }
 
 // O campo que a fórmula consome está zerado nesta etapa? (IP-35)
@@ -1740,11 +1740,15 @@ function AssemblyEditorBody({
                                   ? item.rules.timeFieldDefault
                                     ? `tempo informado (${amount(item.rules.timeFieldDefault, 'min')})`
                                     : `tempo padrão ${amount(line.effective.perUnit, 'min')}`
-                                  : amount(
-                                      line.effective.perUnit,
-                                      unit,
-                                      line.timePrecision,
-                                    )}
+                                  : unit === 'dia'
+                                    ? // O painel: o consumo vale por dia do
+                                      // período, e a quantidade traz os dias
+                                      `${num(line.effective.perUnit)} por dia`
+                                    : amount(
+                                        line.effective.perUnit,
+                                        unit,
+                                        line.timePrecision,
+                                      )}
                               </p>
                               {(line.effective.lossPercent > 0 ||
                                 line.effective.minimum !== null) && (

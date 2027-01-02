@@ -25,8 +25,6 @@ export type RentalSettings = {
   // Bem único: não aluga o mesmo período duas vezes
   single: boolean
   spot: RentalSpot | null
-  // O patrimônio que o produto aluga (PRO): de onde vem o custo do painel
-  asset?: { id: string; name: string } | null
   // Cada variação é um período, com os seus dias
   variations: { id: string; name: string; days: number | null }[]
 }
@@ -35,7 +33,6 @@ export type SaveRentalSettings = {
   days?: number | null
   single?: boolean
   spot?: RentalSpot | null
-  assetId?: string | null
   variations?: { id: string; days: number | null }[]
 }
 
@@ -211,24 +208,21 @@ export const getOngoingRentals = async () => {
   }
 }
 
-// Os patrimônios ativos para ligar ao produto de locação (PRO), só o nome
-export const getRentalAssets = async () => {
-  const res = await getItem({ route: '/rental/assets' })
-  return res.success && Array.isArray(res.data?.data)
-    ? (res.data.data as { id: string; name: string }[])
-    : []
-}
-
 // O resultado da locação por painel (PRO): recebido, custo e o que sobrou
 export type RentalResultRow = {
   id: string
   name: string
+  // O patrimônio do painel; nulo quando a linha é um grupo de iguais
+  assetId: string | null
   occupiedDays: number
   // A ocupação de referência do patrimônio no período; nula quando a média
   // mensal dele não está em dias
   referenceDays: number | null
   received: number
   cost: number
+  // O que as locações recebidas gastaram fora do painel: material, mão de
+  // obra e outras máquinas da composição
+  otherCost: number
   result: number
   costs: { id: string; name: string; monthly: number; value: number }[]
   receipts: {

@@ -17,6 +17,7 @@ export const assetUnitObj: { [key in AssetUnit]: string } = {
   UN: 'UN – Unidade',
   KG: 'KG – Quilograma',
   LT: 'LT – Litro',
+  DAY: 'Dia',
 }
 
 export const assetUnitShort: { [key in AssetUnit]: string } = {
@@ -27,11 +28,17 @@ export const assetUnitShort: { [key in AssetUnit]: string } = {
   UN: 'un',
   KG: 'kg',
   LT: 'l',
+  DAY: 'dia',
 }
 
-export const assetUnitOptions = (Object.keys(assetUnitObj) as AssetUnit[]).map(
-  (unit) => ({ value: unit, label: assetUnitObj[unit] }),
-)
+// A quantidade com a unidade: só o dia tem plural na sigla
+export const assetUnitFor = (unit: AssetUnit, value: number) =>
+  unit === 'DAY' && value !== 1 ? 'dias' : assetUnitShort[unit]
+
+// O dia vem do tipo de patrimônio de locação: não é escolhido numa lista
+export const assetUnitOptions = (Object.keys(assetUnitObj) as AssetUnit[])
+  .filter((unit) => unit !== 'DAY')
+  .map((unit) => ({ value: unit, label: assetUnitObj[unit] }))
 
 // O tipo de cadastro do bem (23/12/2026)
 export const assetRegisterTypeObj: { [key in AssetRegisterType]: string } = {
@@ -42,6 +49,7 @@ export const assetRegisterTypeObj: { [key in AssetRegisterType]: string } = {
   OFFSET_PRINTER: 'Impressora offset',
   FINISHING: 'Equipamento de acabamento',
   VEHICLE: 'Veículo',
+  RENTAL: 'Painel ou equipamento de locação',
 }
 
 // Agrupamento da listagem, mantido depois que os tipos saíram (P-29)

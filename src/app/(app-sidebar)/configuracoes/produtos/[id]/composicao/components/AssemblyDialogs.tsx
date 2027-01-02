@@ -1174,7 +1174,7 @@ export function NewLineDialog({
                     <Label htmlFor="new-line-per-unit">
                       {isTime
                         ? 'Tempo'
-                        : `Consumo${unit && !hoursUnit ? ` (${unit})` : ''}`}
+                        : `Consumo${unit && !hoursUnit ? ` (${unit === 'dia' ? 'por dia' : unit})` : ''}`}
                     </Label>
                     {timeField && (
                       <TimePrecisionPicker

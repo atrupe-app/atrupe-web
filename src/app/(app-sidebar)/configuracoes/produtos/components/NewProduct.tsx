@@ -780,9 +780,6 @@ function NewProductModal({
             ...(savedVariations.length ? {} : { days: pendingRental.days }),
             single: pendingRental.single,
             spot: pendingRental.spot,
-            ...(pendingRental.assetId
-              ? { assetId: pendingRental.assetId }
-              : {}),
             variations: savedVariations.map((variation) => ({
               id: variation.id,
               days:

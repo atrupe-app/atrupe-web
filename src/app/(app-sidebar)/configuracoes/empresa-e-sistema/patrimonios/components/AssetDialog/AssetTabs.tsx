@@ -42,7 +42,7 @@ import { deleteAssetCost, deleteAssetSetup } from '@/actions/asset'
 // Hooks / Store / Consts
 import { cn, formatCurrencyToBrl } from '@/lib/utils'
 import { useAlertDialog } from '@/store/useAlertDialog'
-import { costNatureObj, assetUnitShort } from '@/consts/assets'
+import { assetUnitFor, assetUnitShort, costNatureObj } from '@/consts/assets'
 
 // Third-party
 import { toast } from 'sonner'
@@ -189,14 +189,18 @@ export function SetupsTab({
                     <p className="text-sm text-gray">{setup.abbreviation}</p>
                   </TableCell>
                   <TableCell className="text-sm">
-                    {formatTime(setup.timePerUnit)} por{' '}
-                    {assetUnitShort[setup.unit]}
+                    {/* O bem de locação não tem tempo de operação */}
+                    {setup.unit === 'DAY'
+                      ? '-'
+                      : `${formatTime(setup.timePerUnit)} por ${assetUnitShort[setup.unit]}`}
                   </TableCell>
                   <TableCell className="text-right text-sm">
-                    {`${num(setup.monthlyProductivity)} ${assetUnitShort[setup.unit]}/mês`}
+                    {`${num(setup.monthlyProductivity)} ${assetUnitFor(setup.unit, setup.monthlyProductivity)}/mês`}
                   </TableCell>
                   <TableCell className="text-right text-sm text-gray">
-                    {Math.round(setup.activityHours)} h/mês
+                    {setup.unit === 'DAY'
+                      ? '-'
+                      : `${Math.round(setup.activityHours)} h/mês`}
                   </TableCell>
                   <TableCell numeric>{formatValue(setup.unitCost)}</TableCell>
                   <TableCell numeric>{formatValue(setup.salePrice)}</TableCell>
