@@ -172,6 +172,7 @@ export function AssetLinksBlock({
           <Button
             type="button"
             variant="outline"
+            size="lg"
             LeftIcon={IconLink}
             disabled={!otherId}
             isLoading={saving && pending?.kind !== 'unlink'}

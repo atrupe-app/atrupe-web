@@ -20,7 +20,7 @@ import type { MainNavigationType } from '@/consts/nav'
 export function useNavItemAccess() {
   const { data: session } = useSession()
   const { hasAnyPermission, hasAllPermissions } = usePermissions()
-  const { hasFeature, hasAnyFeature } = usePlanFeatures()
+  const { hasFeature, hasAnyFeature, hasAllFeatures } = usePlanFeatures()
   // "Usar venda rápida" desligado em Configurações › Vendas tira o item
   const quickSaleEnabled = useQuickSaleEnabled()
 
@@ -50,7 +50,7 @@ export function useNavItemAccess() {
     // Recurso do plano que o item exige (declarado em consts/nav.ts)
     if (
       item.requiredFeature &&
-      !hasAnyFeature(
+      !(item.requireAllFeatures ? hasAllFeatures : hasAnyFeature)(
         Array.isArray(item.requiredFeature)
           ? item.requiredFeature
           : [item.requiredFeature],

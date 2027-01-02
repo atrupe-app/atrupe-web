@@ -7,6 +7,7 @@
 // ELITE); o PRO, com a tela por setor (sector_board), vê só os cartões.
 
 // React / Next
+import { HelpButton } from '@/components/common/HelpButton'
 import { useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/hooks/useRouter'
@@ -158,6 +159,7 @@ export function ManagersHome() {
                   : undefined,
               }))}
             />
+            <HelpButton />
             <ReleaseNotesBell />
           </div>
         ) : (

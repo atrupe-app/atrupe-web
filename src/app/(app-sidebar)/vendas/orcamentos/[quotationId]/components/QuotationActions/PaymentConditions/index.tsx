@@ -324,7 +324,7 @@ export function PaymentConditionsDialog({
           <AlertBanner
             variant="info"
             icon={IconAlertTriangle}
-            className="mx-6 mt-4 rounded-lg border"
+            className="mx-6 mt-4 w-auto rounded-lg border"
             title={
               fullPayment
                 ? `Recebimento integral: ${formatCurrencyToBrl(suggestedDownPayment)} à vista, hoje`
@@ -341,7 +341,7 @@ export function PaymentConditionsDialog({
           <AlertBanner
             variant="error"
             icon={IconAlertTriangle}
-            className="mx-6 mt-4 rounded-lg border"
+            className="mx-6 mt-4 w-auto rounded-lg border"
             title="Cliente bloqueado"
             description="As condições podem ser definidas, mas este orçamento não é aprovado nem gera cobrança enquanto o cliente estiver bloqueado no cadastro."
           />

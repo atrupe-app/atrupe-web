@@ -43,6 +43,13 @@ export type MethodRule = {
   // escolha: com várias contas aceitando PIX, o usuário escolhe em qual
   // recebeu; a padrão vale onde ninguém escolhe (CX-2)
   isDefault: boolean
+  // "Compensar sozinho na data" (01/01/2027): só na regra que provisiona o
+  // recebimento, em caixa ou banco. Na data de cada parcela, a provisionada
+  // vira paga sozinha, com a taxa cadastrada na forma lançada como despesa.
+  // Sem valor enquanto o servidor não manda o campo (as telas publicadas
+  // antes do servidor): aí a opção não aparece e o campo não é enviado, porque
+  // o servidor recusa o campo que não conhece
+  autoCompensate?: boolean
 }
 
 export type BankAccount = {

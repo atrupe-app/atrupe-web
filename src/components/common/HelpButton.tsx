@@ -1,5 +1,9 @@
 'use client'
 
+// A ajuda no alto de cada tela (Maicol, 01/01/2027): por enquanto, só o
+// suporte no WhatsApp, que era o botão verde no canto de baixo. O vídeo e o
+// PDF por tela saíram: o material é da versão antiga
+
 // UI
 import {
   DropdownMenu,
@@ -7,97 +11,50 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Icon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 
-// Icon
-import {
-  IconFileText,
-  IconHelpCircle,
-  IconPlayerPlay,
-  IconBrandWhatsapp,
-} from '@tabler/icons-react'
-import { ICON_SIZE } from '@/components/ui/icon'
-
-// Type
-import { VideoDialog } from '@/app/(app-sidebar)/academy/_components/VideoDialog'
+// Components
 import { useSuporteWhatsApp } from '@/components/suporte/SuporteWhatsApp'
-import { useState } from 'react'
 
-interface Props {
-  data: { files?: string[]; video?: string }
-}
+// Icon
+import { IconHelpCircle, IconBrandWhatsapp } from '@tabler/icons-react'
 
-export function HelpButton({ data }: Props) {
-  const [videoDialogOpen, setVideoDialogOpen] = useState(false)
+export function HelpButton() {
   const suporte = useSuporteWhatsApp()
-  const { files, video } = data
+  // Sem número no atendimento, não há o que oferecer
+  if (!suporte) return null
 
   return (
-    <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            type="button"
-            size="iconMd"
-            variant="neutralOutline"
-            RightIcon={IconHelpCircle}
-          />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="min-w-32" align="start">
-          <DropdownMenuItem
-            onClick={() => {
-              setVideoDialogOpen(true)
-            }}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          type="button"
+          size="iconMd"
+          variant="neutralOutline"
+          aria-label="Ajuda"
+          title="Ajuda"
+        >
+          <Icon icon={IconHelpCircle} size="md" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem asChild>
+          <a
+            href={suporte}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cursor-pointer gap-2"
           >
-            <IconPlayerPlay aria-hidden size={ICON_SIZE.md} className="mr-2" />
-            <span>Vídeo</span>
-          </DropdownMenuItem>
-          {files?.length ? (
-            <DropdownMenuItem
-              onClick={() => {
-                window.open(files[0], '_blank')
-              }}
-            >
-              <IconFileText aria-hidden size={ICON_SIZE.md} className="mr-2" />
-              <span>PDF</span>
-            </DropdownMenuItem>
-          ) : null}
-          {/* {files?.length ? (
-            <DropdownMenuItem
-              onClick={() => {
-                window.open(files[1], '_blank')
-              }}
-            >
-              <IconTable size={16} className="mr-2" />
-              <span>Planilha</span>
-            </DropdownMenuItem>
-          ) : null} */}
-          {suporte ? (
-            <DropdownMenuItem
-              onClick={() =>
-                window.open(suporte, '_blank', 'noopener,noreferrer')
-              }
-            >
-              <IconBrandWhatsapp
-                aria-hidden
-                size={ICON_SIZE.md}
-                className="mr-2"
-              />
-              <span>Suporte</span>
-            </DropdownMenuItem>
-          ) : null}
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      {video && (
-        <VideoDialog
-          open={videoDialogOpen}
-          onOpenChange={setVideoDialogOpen}
-          video={video}
-          title={'Vídeo de Ajuda'}
-          description={'Vídeo de Ajuda'}
-        />
-      )}
-    </>
+            <Icon
+              icon={IconBrandWhatsapp}
+              size="md"
+              className="text-success-600"
+            />
+            Falar com o suporte no WhatsApp
+          </a>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

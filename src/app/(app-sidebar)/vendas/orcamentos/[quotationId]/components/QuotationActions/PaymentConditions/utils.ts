@@ -71,6 +71,20 @@ export function calculateScheduledTotal(quotationData: QuotationType) {
 }
 
 /**
+ * A venda inteira paga à vista ("Receber R$ X à vista"): a entrada é o total
+ * de agora e não há parcelas. Vale como condição de pagamento, como no
+ * servidor (02/01/2027).
+ */
+export function isFullUpfront(quotationData: QuotationType) {
+  const conditions = quotationData?.paymentConditions
+  const downPayment = conditions?.downPayment?.amount || 0
+  if (!(downPayment > 0) || conditions?.installments?.length) return false
+
+  const { totalValue } = calculatePaymentTotals(quotationData)
+  return Math.abs(Math.round(downPayment) - Math.round(totalValue)) <= 1
+}
+
+/**
  * Dias até o primeiro vencimento, e entre uma parcela e outra.
  *
  * O intervalo é o do cadastro da condição. Vazio (condição migrada do sistema
@@ -184,14 +198,18 @@ export const calculatePercentCommission = (
 ): number => {
   const commissionPercentage = percentage / 100
 
+  // A comissão é em centavos inteiros (01/01/2027): 3,5% de R$ 84,96 dava
+  // R$ 2,9736, e a fração ia para o total da venda, para as parcelas e para
+  // a conta a pagar da comissão
+
   // Se for tipo SUB, calcula percentual direto do valor base
   if (type === 'SUB') {
-    return baseValue * commissionPercentage
+    return Math.round(baseValue * commissionPercentage)
   }
 
   // Se for tipo ADD (ou não especificado), mantém o cálculo anterior
   // onde o percentual é adicionado ao valor final
-  return baseValue / (1 - commissionPercentage) - baseValue
+  return Math.round(baseValue / (1 - commissionPercentage) - baseValue)
 }
 
 export function defaultCommissionValues(

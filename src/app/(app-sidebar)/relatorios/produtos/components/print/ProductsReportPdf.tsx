@@ -14,6 +14,7 @@ import type { ProductSold } from '../../types'
 // Utils
 import { formatCurrencyToBrl } from '@/lib/utils'
 import { formatQuantity, formatUnit } from '../../utils'
+import { costFigure, costUnknown } from '../../../unknown-cost'
 
 const styles = StyleSheet.create({
   page: {
@@ -69,6 +70,12 @@ const styles = StyleSheet.create({
   colQuantity: { width: '18%', textAlign: 'right', paddingRight: 8 },
   colUnit: { width: '16%' },
   colValue: { width: '20%', textAlign: 'right' },
+  // Com o custo (01/01/2027), seis colunas: produto, quantidade, unidade,
+  // valor, custo e resultado
+  colProductNarrow: { width: '30%', paddingRight: 4 },
+  colQuantityNarrow: { width: '13%', textAlign: 'right', paddingRight: 8 },
+  colUnitNarrow: { width: '12%' },
+  colFigure: { width: '15%', textAlign: 'right' },
   // Table Row
   tableRow: {
     flexDirection: 'row',
@@ -97,6 +104,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1D2939',
   },
+  // O aviso da venda sem custo conhecido (02/01/2027)
+  note: {
+    fontSize: 8,
+    color: '#667085',
+    marginTop: 10,
+  },
   // Page Number
   pageNumber: {
     position: 'absolute',
@@ -109,6 +122,14 @@ const styles = StyleSheet.create({
   },
 })
 
+// O aviso da venda sem custo conhecido (02/01/2027): a mesma frase da tela
+const UnknownCostNote = ({ value }: { value: number }) => (
+  <Text style={styles.note}>
+    {formatCurrencyToBrl(value)} das vendas do período estão sem custo conhecido
+    e entram no resultado como se não tivessem custo.
+  </Text>
+)
+
 interface Props {
   /** A identificação de quem gerou, no rodapé (SEG-3) */
   exportSignature?: ExportSignature
@@ -116,26 +137,65 @@ interface Props {
 }
 
 export function ProductsReportPdf({ data, exportSignature }: Props) {
+  // A API manda o custo só com a base de custos e a permissão do resultado
+  const withCost = data.totalCost !== undefined
+  const col = withCost
+    ? {
+        product: styles.colProductNarrow,
+        quantity: styles.colQuantityNarrow,
+        unit: styles.colUnitNarrow,
+        value: styles.colFigure,
+      }
+    : {
+        product: styles.colProduct,
+        quantity: styles.colQuantity,
+        unit: styles.colUnit,
+        value: styles.colValue,
+      }
+
+  // Sem nenhum custo conhecido, o custo e o resultado saem com `-`
+  const totalNoCost = costUnknown(data.totalCost, data.totalUnknownCostValue)
+
   const renderProduct = (product: ProductSold) => (
     <View
       key={`${product.productId ?? product.name}-${product.unit}`}
       style={styles.tableRow}
       wrap={false}
     >
-      <View style={styles.colProduct}>
+      <View style={col.product}>
         <Text style={styles.cellText}>{product.name}</Text>
       </View>
-      <View style={styles.colQuantity}>
+      <View style={col.quantity}>
         <Text style={styles.cellText}>{formatQuantity(product.quantity)}</Text>
       </View>
-      <View style={styles.colUnit}>
+      <View style={col.unit}>
         <Text style={styles.cellMuted}>{formatUnit(product.unit)}</Text>
       </View>
-      <View style={styles.colValue}>
+      <View style={col.value}>
         <Text style={styles.cellText}>
           {formatCurrencyToBrl(product.value)}
         </Text>
       </View>
+      {withCost && (
+        <>
+          <View style={styles.colFigure}>
+            <Text style={styles.cellText}>
+              {costFigure(
+                product.cost,
+                costUnknown(product.cost, product.unknownCostValue),
+              )}
+            </Text>
+          </View>
+          <View style={styles.colFigure}>
+            <Text style={styles.cellText}>
+              {costFigure(
+                product.result,
+                costUnknown(product.cost, product.unknownCostValue),
+              )}
+            </Text>
+          </View>
+        </>
+      )}
     </View>
   )
 
@@ -162,18 +222,28 @@ export function ProductsReportPdf({ data, exportSignature }: Props) {
 
           {/* Table Header */}
           <View style={styles.tableHeader} fixed>
-            <View style={styles.colProduct}>
+            <View style={col.product}>
               <Text style={styles.tableHeaderCell}>Produto</Text>
             </View>
-            <View style={styles.colQuantity}>
+            <View style={col.quantity}>
               <Text style={styles.tableHeaderCell}>Qtd. vendida</Text>
             </View>
-            <View style={styles.colUnit}>
+            <View style={col.unit}>
               <Text style={styles.tableHeaderCell}>Un. comercial</Text>
             </View>
-            <View style={styles.colValue}>
+            <View style={col.value}>
               <Text style={styles.tableHeaderCell}>Valor total</Text>
             </View>
+            {withCost && (
+              <>
+                <View style={styles.colFigure}>
+                  <Text style={styles.tableHeaderCell}>Custo</Text>
+                </View>
+                <View style={styles.colFigure}>
+                  <Text style={styles.tableHeaderCell}>Resultado</Text>
+                </View>
+              </>
+            )}
           </View>
 
           {/* Products */}
@@ -181,19 +251,38 @@ export function ProductsReportPdf({ data, exportSignature }: Props) {
 
           {/* Total */}
           <View style={styles.totalRow} wrap={false}>
-            <View style={styles.colProduct}>
+            <View style={col.product}>
               <Text style={styles.totalText}>
                 Total dos produtos no período
               </Text>
             </View>
-            <View style={styles.colQuantity} />
-            <View style={styles.colUnit} />
-            <View style={styles.colValue}>
+            <View style={col.quantity} />
+            <View style={col.unit} />
+            <View style={col.value}>
               <Text style={styles.totalText}>
                 {formatCurrencyToBrl(data.totalValue)}
               </Text>
             </View>
+            {withCost && (
+              <>
+                <View style={styles.colFigure}>
+                  <Text style={styles.totalText}>
+                    {costFigure(data.totalCost, totalNoCost)}
+                  </Text>
+                </View>
+                <View style={styles.colFigure}>
+                  <Text style={styles.totalText}>
+                    {costFigure(data.totalResult, totalNoCost)}
+                  </Text>
+                </View>
+              </>
+            )}
           </View>
+
+          {/* Quanto das vendas está sem custo conhecido */}
+          {withCost && (data.totalUnknownCostValue ?? 0) > 0 && (
+            <UnknownCostNote value={data.totalUnknownCostValue ?? 0} />
+          )}
         </View>
         <PdfFooter signature={exportSignature} />
       </Page>

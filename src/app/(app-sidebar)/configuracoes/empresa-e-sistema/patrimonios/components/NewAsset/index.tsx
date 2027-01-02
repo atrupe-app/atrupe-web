@@ -13,6 +13,7 @@
 // impressora gráfica pergunta também o processo (gráfica rápida ou offset),
 // que não existia no desenho original.
 
+import { cn } from '@/lib/utils'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -78,6 +79,7 @@ type AssetType =
   | 'offset'
   | 'finishing'
   | 'vehicle'
+  | 'rental'
 const TYPES: {
   value: AssetType
   label: string
@@ -169,6 +171,19 @@ const TYPES: {
     description:
       'Carro, moto ou caminhão. Depois de cadastrar, o veículo fica disponível para os custos e a venda por km.',
   },
+  {
+    // O bem que a empresa aluga entra na composição do produto de locação
+    // como qualquer máquina, medido em dias (Maicol, 01/01/2027)
+    value: 'rental',
+    registerType: 'RENTAL',
+    label: 'Painel ou equipamento de locação',
+    kind: 'MACHINES',
+    detailed: true,
+    unit: 'DAY',
+    caption: 'Média mensal de dias alugados',
+    description:
+      'Outdoor, painel, painel de LED, box truss. Depois de cadastrar, ele fica disponível para as configurações, os custos (aluguel do terreno, energia, manutenção) e a composição dos produtos de locação.',
+  },
 ]
 
 const toNumber = (value: string) => Number(String(value).replace(',', '.')) || 0
@@ -196,16 +211,19 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
         ? (res.data as {
             worksWithQuickPrint?: boolean
             worksWithOffset?: boolean
+            worksWithRental?: boolean
           })
         : null
     },
   })
-  // A impressora de cada processo só entra na lista com o processo ligado
+  // A impressora de cada processo e o bem de locação só entram na lista
+  // com o processo ligado
   // em O que a empresa faz
   const types = TYPES.filter(
     (item) =>
       (item.value !== 'graphic' || lines?.worksWithQuickPrint) &&
-      (item.value !== 'offset' || lines?.worksWithOffset),
+      (item.value !== 'offset' || lines?.worksWithOffset) &&
+      (item.value !== 'rental' || lines?.worksWithRental),
   )
   const current = TYPES.find((item) => item.value === type) ?? null
   const unit: AssetUnit =
@@ -322,8 +340,17 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
           </div>
           {current && (
             <>
-              <div className="flex flex-wrap items-end gap-4">
-                <div className="min-w-[180px] flex-1">
+              {/* Em grade, para as linhas fecharem: quatro campos em duas
+                  linhas de dois; senão, três por linha */}
+              <div
+                className={cn(
+                  'grid grid-cols-1 items-end gap-4',
+                  caption && type !== 'finishing'
+                    ? 'md:grid-cols-2'
+                    : 'md:grid-cols-3',
+                )}
+              >
+                <div>
                   <SelectBasic
                     name="sector"
                     label="Setor"
@@ -336,7 +363,7 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
                     emptyMessage="Nenhum setor ativo"
                   />
                 </div>
-                <div className="w-[160px] space-y-1.5">
+                <div className="space-y-1.5">
                   <div className="flex items-center gap-1.5">
                     <label htmlFor="asset-date" className="text-sm font-medium">
                       Data da aquisição
@@ -350,7 +377,7 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
                     onChange={(event) => setAcquisitionDate(event.target.value)}
                   />
                 </div>
-                <div className="w-[160px] space-y-1.5">
+                <div className="space-y-1.5">
                   <div className="flex items-center gap-1.5">
                     <label
                       htmlFor="asset-value"
@@ -370,7 +397,7 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
                   />
                 </div>
                 {type === 'finishing' && (
-                  <div className="w-[160px]">
+                  <div>
                     <SelectBasic
                       name="asset-unit"
                       label="Unidade"
@@ -386,7 +413,12 @@ export function NewAssetModal({ sectors, onCreated }: Props) {
                   </div>
                 )}
                 {caption && (
-                  <div className="w-[240px] space-y-1.5">
+                  <div
+                    className={cn(
+                      'space-y-1.5',
+                      type === 'finishing' && 'md:col-span-2',
+                    )}
+                  >
                     <div className="flex items-center gap-1.5">
                       <label
                         htmlFor="asset-productivity"

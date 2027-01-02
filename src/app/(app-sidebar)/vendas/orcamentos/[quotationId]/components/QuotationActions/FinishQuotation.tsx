@@ -53,6 +53,7 @@ import { PaymentConditionsDialog } from './PaymentConditions'
 import {
   calculatePaymentTotals,
   calculateScheduledTotal,
+  isFullUpfront,
 } from './PaymentConditions/utils'
 import { documentCompanyId } from '@/lib/theme/document'
 
@@ -105,7 +106,9 @@ export function FinishQuotation({ data, canFinish }: Props) {
     hasInstallments && Math.abs(expectedTotalValue - scheduledTotal) > 1
 
   const paymentMissing =
-    !isNoInvoice && !(hasInstallments && hasPaymentCondition)
+    !isNoInvoice &&
+    !isFullUpfront(data) &&
+    !(hasInstallments && hasPaymentCondition)
 
   // O que falta, dito antes de concluir
   const missing: string[] = []

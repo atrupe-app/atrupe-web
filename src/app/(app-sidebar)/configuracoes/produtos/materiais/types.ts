@@ -5,7 +5,7 @@
 import type { AssetUnit } from '@/app/(app-sidebar)/configuracoes/empresa-e-sistema/patrimonios/types'
 import type { SheetFormat } from '@/app/(app-sidebar)/cadastros/papeis/types'
 
-export type MaterialUnit = AssetUnit
+export type MaterialUnit = Exclude<AssetUnit, 'DAY'>
 
 export type MaterialVariation = {
   id: string

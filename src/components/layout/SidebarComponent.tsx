@@ -131,7 +131,7 @@ export function SidebarComponent(props: Props) {
   const mainNavigation = getMainNavigation(user)
 
   const { hasAnyPermission, hasAllPermissions } = usePermissions()
-  const { hasFeature, hasAnyFeature } = usePlanFeatures()
+  const { hasFeature, hasAnyFeature, hasAllFeatures } = usePlanFeatures()
   // "Usar venda rápida" desligado em Configurações › Vendas tira o item
   const quickSaleEnabled = useQuickSaleEnabled()
   const { isPending: isFiscalPending, needsSetup: isFiscalNeedsSetup } =
@@ -174,7 +174,7 @@ export function SidebarComponent(props: Props) {
     // Recurso do plano que o item exige (declarado em consts/nav.ts)
     if (
       item.requiredFeature &&
-      !hasAnyFeature(
+      !(item.requireAllFeatures ? hasAllFeatures : hasAnyFeature)(
         Array.isArray(item.requiredFeature)
           ? item.requiredFeature
           : [item.requiredFeature],

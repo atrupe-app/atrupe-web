@@ -46,11 +46,16 @@ export function installmentFee(
   return Math.round(((amount || 0) * transfer) / 100)
 }
 
-/** Divide `total` centavos em `qty` parcelas inteiras; a diferença fica na última. */
+/**
+ * Divide `total` centavos em `qty` parcelas inteiras; a diferença fica na
+ * última. O total com fração de centavo (o desconto ou a comissão em %) é
+ * arredondado antes (01/01/2027): a fração ia inteira para a última parcela.
+ */
 export function splitCents(total: number, qty: number): number[] {
   const count = Math.max(Math.round(qty) || 1, 1)
-  const each = Math.floor((total || 0) / count)
+  const whole = Math.round(total || 0)
+  const each = Math.floor(whole / count)
   return Array.from({ length: count }, (_, index) =>
-    index === count - 1 ? (total || 0) - each * (count - 1) : each,
+    index === count - 1 ? whole - each * (count - 1) : each,
   )
 }

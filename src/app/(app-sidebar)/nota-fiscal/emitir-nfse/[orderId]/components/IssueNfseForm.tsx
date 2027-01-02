@@ -1,5 +1,6 @@
 'use client'
 
+import { HelpButton } from '@/components/common/HelpButton'
 import { RecipientCheckBanner } from '@/components/common/fiscal/RecipientCheckBanner'
 import { useRouter } from '@/hooks/useRouter'
 import { useState, useEffect, useCallback, useRef } from 'react'
@@ -820,6 +821,7 @@ export function IssueNfseForm({ id, orderIds }: Props) {
                 </Badge>
               </div>
             </div>
+            <HelpButton />
           </div>
 
           <div className="flex justify-between items-center">

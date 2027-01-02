@@ -29478,5 +29478,361 @@
   "259584d8c9": {
     "es": "Busque el producto o el material por el nombre",
     "en": "Search for the product or material by name"
+  },
+  "ed055e33cf": {
+    "es": "Qué entra en Realizado",
+    "en": "What counts as Completed"
+  },
+  "88e4530ab4": {
+    "es": "Suma lo que ya se cobró y se pagó de las cuentas que vencen en el período, aunque el pago haya ocurrido en otro mes.",
+    "en": "It adds up what has already been received and paid out of the receivables and payables due in the period, even when the payment happened in another month."
+  },
+  "31425659ed": {
+    "es": "Ejemplo: la cuenta que vence en diciembre y se pagó en noviembre aparece en lo Cobrado de diciembre.",
+    "en": "Example: an invoice due in December and paid in November shows under Received for December."
+  },
+  "41391207ba": {
+    "es": "Para ver el dinero que entró y salió en el período, use Más filtros › Ver por › Fecha de pago.",
+    "en": "To see the money that came in and went out in the period, use More filters › View by › Payment date."
+  },
+  "1745777a8d": {
+    "es": "Suma el dinero que entró y salió en el período, por la fecha de pago, incluso de cuentas que vencen en otro mes.",
+    "en": "It adds up the money that came in and went out in the period, by payment date, even for receivables and payables due in another month."
+  },
+  "31dc6d990b": {
+    "es": "Para ver cuánto ya se cobró y se pagó de las cuentas que vencen en el período, use Más filtros › Ver por › Fecha de vencimiento.",
+    "en": "To see how much has already been received and paid out of what falls due in the period, use More filters › View by › Due date."
+  },
+  "d206b675ef": {
+    "es": "Compensar solo en la fecha en {methodName}",
+    "en": "Clear on its own on the date for {methodName}"
+  },
+  "5307f0ad12": {
+    "es": "Compensar solo en la fecha",
+    "en": "Clear on its own on the date"
+  },
+  "0cc2978438": {
+    "es": "En la fecha de cada cuota, la Provisionada pasa a Pagada sola, y el valor entra en esta cuenta.",
+    "en": "On each installment’s date, a Provisioned one becomes Paid on its own, and the amount goes into this account."
+  },
+  "20dd8a1a68": {
+    "es": "La tasa registrada en la forma de pago sale como gasto, a nombre del proveedor que se queda con ella.",
+    "en": "The fee registered for the payment method is recorded as an expense, under the supplier that keeps it."
+  },
+  "fc51a196ad": {
+    "es": "Vale desde el día en que se activa la opción en adelante. Las cuotas con fecha anterior siguen esperando el botón Compensar o la conciliación.",
+    "en": "It applies from the day the option is turned on. Installments with an earlier date still wait for the Clear button or reconciliation."
+  },
+  "7c4550f4dc": {
+    "es": "Desactivada, nada cambia solo: usted confirma cada cobro con el botón Compensar o con la conciliación.",
+    "en": "When off, nothing changes on its own: you confirm each receipt with the Clear button or through reconciliation."
+  },
+  "990255bcfe": {
+    "es": "· compensa en la fecha",
+    "en": "· clears on the date"
+  },
+  "bca79d4b04": {
+    "es": "Para dar de baja todas las cuotas de una vez, el valor recibido debe ser el total de ellas. Con diferencia por registrar, dé de baja una cuota a la vez.",
+    "en": "To settle all installments at once, the amount received must be their total. With a difference to post, settle one installment at a time."
+  },
+  "2d9677e68e": {
+    "es": "Dar de baja las {valor} cuotas abiertas de una vez ({openTotal})",
+    "en": "Settle the {valor} open installments at once ({openTotal})"
+  },
+  "51257741ee": {
+    "es": "Dar de baja todas las cuotas",
+    "en": "Settle all installments"
+  },
+  "7129aa5d89": {
+    "es": "Úselo cuando el cliente pasó la tarjeta una sola vez, por el valor de todas las cuotas.",
+    "en": "Use it when the customer’s card was charged only once, for the amount of all installments."
+  },
+  "9759728225": {
+    "es": "En la cuenta que provisiona, las cuotas quedan Provisionadas, y cada una pasa a Pagada cuando se compensa. En la cuenta que compensa al dar de baja, todas quedan Pagadas ahora.",
+    "en": "In an account that provisions, the installments become Provisioned, and each one becomes Paid when it is cleared. In an account that clears on settlement, all of them become Paid now."
+  },
+  "f8e0fcc827": {
+    "es": "Ninguna queda abierta para vencer. Las Observaciones de la cuenta por cobrar guardan lo que se hizo.",
+    "en": "None is left open to become overdue. The receivable’s Notes keep a record of what was done."
+  },
+  "e3dc89a8b6": {
+    "es": "¿El cliente pasó la tarjeta una sola vez? Marque para no dejar ninguna cuota abierta.",
+    "en": "Was the customer’s card charged only once? Check this so no installment is left open."
+  },
+  "a4dc939cc5": {
+    "es": "Tarjeta en cuotas · cuotas en el Flujo de caja",
+    "en": "Card in installments · installments in Cash flow"
+  },
+  "88b25911b8": {
+    "es": "La tarjeta en cuotas ({installmentCard}) no entra en la cuenta en el cierre: ya está en el Flujo de caja en cuotas, y cada una entra en la cuenta cuando se compensa.",
+    "en": "The card paid in installments ({installmentCard}) does not go into the account at closing: it is already in Cash flow as installments, and each one goes into the account when it is cleared."
+  },
+  "c05b8f075a": {
+    "es": "La tarjeta en cuotas también entra por el valor completo. En el Flujo de caja queda en cuotas, una por mes; en cuenta bancaria, cada cuota entra en la cuenta cuando se compensa.",
+    "en": "A card paid in installments also enters at the full value. In Cash flow it is kept as installments, one per month; in a bank account, each installment goes into the account when it is cleared."
+  },
+  "331342ba88": {
+    "es": "Sin costo conocido",
+    "en": "No known cost"
+  },
+  "74f5c9847b": {
+    "es": "{valor} de las ventas sin costo conocido",
+    "en": "{valor} of sales with no known cost"
+  },
+  "5fa1851e3d": {
+    "es": "Ventas sin costo",
+    "en": "Sales with no cost"
+  },
+  "07dddab9d4": {
+    "es": "Ventas sin costo conocido",
+    "en": "Sales with no known cost"
+  },
+  "56db9a226c": {
+    "es": "{value} de las ventas del período no tienen costo conocido y entran en el resultado como si no tuvieran costo.",
+    "en": "{value} of the period's sales have no known cost and count in the result as if they had no cost."
+  },
+  "0555d56b8c": {
+    "es": "Por eso el resultado aparece mayor de lo que es. Esto ocurre con el producto sin composición y sin costo en el registro, y con el tercerizado o el material de ventas antiguas.",
+    "en": "That is why the result looks higher than it is. This happens with a product that has no build-up and no cost in its record, and with outsourced items or materials from older sales."
+  },
+  "f546881755": {
+    "es": "El valor recibido debe ser el total de las cuotas",
+    "en": "The amount received must be the total of the installments"
+  },
+  "9435adba07": {
+    "es": "Para dar de baja todas de una vez, no puede haber diferencia por registrar. Con intereses, descuento u otra diferencia, dé de baja una cuota a la vez.",
+    "en": "To settle all at once, there can be no difference to post. With interest, a discount or another difference, settle one installment at a time."
+  },
+  "839cc54b84": {
+    "es": "El valor pasa a ser el de las cuotas {openNumbers}. El recibo sigue siendo el de cada cuota.",
+    "en": "The amount becomes that of installments {openNumbers}. The receipt is still the one for each installment."
+  },
+  "8f01c8458b": {
+    "es": "La simulación tiene otra medida. Vuelva al estándar para definir el precio.",
+    "en": "The simulation uses a different size. Go back to the default to set the price."
+  },
+  "e5cd36eddd": {
+    "es": "No se pudo guardar el precio.",
+    "en": "The price could not be saved."
+  },
+  "c04db90d1e": {
+    "es": "Aparece cuando hay costo y precio.",
+    "en": "Shown when there is a cost and a price."
+  },
+  "a6b8e74d28": {
+    "es": "Precio aún no guardado. Lo demás ya está guardado.",
+    "en": "Price not saved yet. Everything else is already saved."
+  },
+  "fed791e279": {
+    "es": "Precio aún no guardado. Las líneas ya están guardadas.",
+    "en": "Price not saved yet. The lines are already saved."
+  },
+  "fc28d08ca2": {
+    "es": "Por {valor}, con el costo de la medida que está en la simulación.",
+    "en": "Per {valor}, with the cost of the size in the simulation."
+  },
+  "9177e9a7ce": {
+    "es": "Por {valor}, en la medida estándar del producto.",
+    "en": "Per {valor}, at the product's standard size."
+  },
+  "89d2aa73be": {
+    "es": "VENTAS",
+    "en": "SALES"
+  },
+  "2c9bfce303": {
+    "es": "COSTO",
+    "en": "COST"
+  },
+  "9a10f4ac93": {
+    "es": "Indique el sector",
+    "en": "Enter the department"
+  },
+  "cf6e1429cc": {
+    "es": "Participación en las ventas",
+    "en": "Share of sales"
+  },
+  "b1151fa9e4": {
+    "es": "Costo y resultado de las ventas",
+    "en": "Cost and result of sales"
+  },
+  "e8d65867c3": {
+    "es": "+ {periodRequired}",
+    "en": "+ {periodRequired}"
+  },
+  "7caf1ccf0a": {
+    "es": "Costo y punto de equilibrio por sector",
+    "en": "Cost and break-even point by department"
+  },
+  "3b3b75b114": {
+    "es": "{percentage} del administrativo",
+    "en": "{percentage} of administrative cost"
+  },
+  "a3e65222b9": {
+    "es": "Servicio vendido",
+    "en": "Service sold"
+  },
+  "5743a80e70": {
+    "es": "Ventas del sector",
+    "en": "Department sales"
+  },
+  "e8c11d7cbb": {
+    "es": ", es cuánto necesita vender cada sector para pagar su propio costo. La cuenta compara con el servicio vendido por el sector (máquina y mano de obra): el material y lo tercerizado quedan aparte.",
+    "en": ", this is how much each department needs to sell to cover its own cost. The calculation compares against the service sold by the department (machine and labor): material and outsourced work are kept apart."
+  },
+  "9ee0785951": {
+    "es": "Gasto y servicio vendido por sector",
+    "en": "Expense and service sold by department"
+  },
+  "33b190463a": {
+    "es": "El gasto fijo es el costo del sector en el período. El variable crece con el servicio vendido: impuestos, comisión y costo financiero.",
+    "en": "The fixed expense is the department's cost in the period. The variable one grows with the service sold: taxes, commission and financial cost."
+  },
+  "5667ed279c": {
+    "es": "Punto de equilibrio por sector",
+    "en": "Break-even point by department"
+  },
+  "a835a69006": {
+    "es": "{label} {total}",
+    "en": "{label} {total}"
+  },
+  "0b46bc545a": {
+    "es": "Material y tercerizado",
+    "en": "Material and outsourced"
+  },
+  "2f18b8153f": {
+    "es": "El gasto fijo es el costo de la empresa en el período. Los gastos de la venta son la tributación, la comisión y el costo financiero.",
+    "en": "The fixed expense is the company's cost in the period. Sale expenses are taxation, commission and financial cost."
+  },
+  "f138e8a34e": {
+    "es": "No hay ninguna configuración productiva registrada. Sin ella, el bien usa el volumen mensual previsto de la sección Precios, en {unit}/mes.",
+    "en": "No production setup registered. Without one, the asset uses the expected monthly volume from the Pricing section, in {unit}/month."
+  },
+  "c821c5499c": {
+    "es": "Markup - Parámetros de referencia",
+    "en": "Markup - Reference parameters"
+  },
+  "fc47a3ec6a": {
+    "es": "Editar markup",
+    "en": "Edit markup"
+  },
+  "8bafd33430": {
+    "es": "Pagado en los últimos 12 meses",
+    "en": "Paid in the last 12 months"
+  },
+  "0085ce04a0": {
+    "es": "Ayuda",
+    "en": "Help"
+  },
+  "0cd27ebeee": {
+    "es": "No informado",
+    "en": "Not specified"
+  },
+  "a06dbd4c44": {
+    "es": "Elija el panel o el equipo que este producto alquila. Sus costos, como el alquiler del terreno, la energía y el mantenimiento, quedan en el registro del activo.",
+    "en": "Choose the panel or equipment this product rents out. Its costs, such as land rent, power and maintenance, are kept in the asset record."
+  },
+  "304b0c4021": {
+    "es": "El resultado de cada uno aparece en Informes, en Resultado del alquiler.",
+    "en": "The result of each one appears in Reports, under Rental results."
+  },
+  "6bacb44d84": {
+    "es": "referencia: {referenceDays}",
+    "en": "reference: {referenceDays}"
+  },
+  "5a9c1c202d": {
+    "es": "Costos del activo",
+    "en": "Asset costs"
+  },
+  "74dbc32d5b": {
+    "es": "En el período",
+    "en": "In the period"
+  },
+  "2462e803b5": {
+    "es": "Ningún costo en el activo.",
+    "en": "No costs on the asset."
+  },
+  "37dd4fef70": {
+    "es": "Abrir el activo",
+    "en": "Open the asset"
+  },
+  "7455b9de63": {
+    "es": "Alquileres cobrados",
+    "en": "Rentals received"
+  },
+  "e5e5df8aec": {
+    "es": "Nada cobrado en el período.",
+    "en": "Nothing received in the period."
+  },
+  "027b959a44": {
+    "es": "Resultado del alquiler",
+    "en": "Rental results"
+  },
+  "bc5f5e0cbe": {
+    "es": "Resultado por panel o equipo",
+    "en": "Result by panel or equipment"
+  },
+  "87632313e4": {
+    "es": "Panel o equipo",
+    "en": "Panel or equipment"
+  },
+  "03677eecaa": {
+    "es": "Ningún producto de alquiler con activo. En el registro del producto, en el cuadro Alquiler, elija el activo que alquila.",
+    "en": "No rental product has an asset. In the product record, in the Rental box, choose the asset it rents out."
+  },
+  "24d507cac9": {
+    "es": "Sin activo, fuera de este resultado:",
+    "en": "No asset, left out of this result:"
+  },
+  "290ceb68fc": {
+    "es": "No tiene permiso para ver el resultado del alquiler.",
+    "en": "You do not have permission to view the rental results."
+  },
+  "549fa8eba5": {
+    "es": "Lo que cada panel cobró, costó y dejó en el período.",
+    "en": "What each panel received, cost and left in the period."
+  },
+  "72a2b4a27b": {
+    "es": "{occupiedDays} de {days} días",
+    "en": "{occupiedDays} of {days} days"
+  },
+  "9bbf41faaa": {
+    "es": "Promedio mensual de días alquilados",
+    "en": "Average rented days per month"
+  },
+  "e7c56bcc58": {
+    "es": "{monthlyProductivity} {monthlyProductivity2}/mes",
+    "en": "{monthlyProductivity} {monthlyProductivity2}/month"
+  },
+  "108ef7b19a": {
+    "es": "Panel o equipo de alquiler",
+    "en": "Rental panel or equipment"
+  },
+  "4504157baa": {
+    "es": "Valla publicitaria, panel, panel LED, box truss. Después de registrarlo, queda disponible para las configuraciones, los costos (alquiler del terreno, energía, mantenimiento) y la composición de los productos de alquiler.",
+    "en": "Billboard, panel, LED panel, box truss. Once registered, it becomes available for setups, costs (land rent, power, maintenance) and the composition of rental products."
+  },
+  "241f51fc31": {
+    "es": "Costos del panel",
+    "en": "Panel costs"
+  },
+  "f9ff43c0ed": {
+    "es": "Material, mano de obra y máquinas de los alquileres",
+    "en": "Material, labor and machines of the rentals"
+  },
+  "23f555f582": {
+    "es": "Ningún panel o equipo de alquiler registrado. Regístrelo en Activos e inclúyalo en la composición del producto de alquiler.",
+    "en": "No rental panel or equipment registered. Register it under Assets and include it in the composition of the rental product."
+  },
+  "d018883a50": {
+    "es": "Sin panel en la composición, fuera de este resultado:",
+    "en": "No panel in the composition, left out of this result:"
+  },
+  "fb89a72169": {
+    "es": "(Anticipo) +",
+    "en": "(Down payment) +"
+  },
+  "90f7d54c52": {
+    "es": "al contado",
+    "en": "paid in full"
   }
 }

@@ -29,4 +29,8 @@ export interface ProductsReportPdfData {
   period: { start: string; end: string }
   products: ProductSold[]
   totalValue: number
+  totalCost?: number
+  totalResult?: number
+  // Quanto das vendas está sem custo conhecido (02/01/2027)
+  totalUnknownCostValue?: number
 }

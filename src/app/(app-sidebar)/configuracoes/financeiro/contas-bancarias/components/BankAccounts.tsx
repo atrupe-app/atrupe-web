@@ -206,6 +206,9 @@ export function BankAccounts({ searchParams }: SearchParamsType) {
                     {rule.methodName}
                     {rule.isDefault ? ' · padrão' : ''}
                     {rule.incomeType === 'PROVISION' ? ' · provisiona' : ''}
+                    {rule.incomeType === 'PROVISION' && rule.autoCompensate
+                      ? ' · compensa na data'
+                      : ''}
                   </span>
                 ))
               ) : (

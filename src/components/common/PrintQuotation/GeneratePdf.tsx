@@ -1916,10 +1916,18 @@ export function GeneratePdf({ data, printOptions, type, accent }: Props) {
                             {formatCurrencyToBrl(
                               data.payment?.downPayment?.amount,
                             )}{' '}
-                            (Entrada) +
+                            {/* Sem parcelas, a entrada é a venda inteira */}
+                            {data.payment?.totalInstallments > 0
+                              ? '(Entrada) +'
+                              : 'à vista'}
                           </Text>
                         )}
-                        <Text>{data.payment?.method}</Text>
+                        <Text>
+                          {(!data.payment?.totalInstallments &&
+                            data.payment?.downPayment?.paymentCondition
+                              ?.name) ||
+                            data.payment?.method}
+                        </Text>
                         {data.payment?.totalInstallments > 0 && (
                           <Text>
                             Até {data.payment?.totalInstallments}x no pedido
